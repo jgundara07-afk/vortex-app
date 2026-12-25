@@ -1,6 +1,7 @@
 import { CATEGORIES, LIBRARY, type Category, type HarvestedCard } from './library.ts';
 import { cardLearnedReason, cardLearnedScore, type SkillOptState } from './skillopt.ts';
 import { tasteCardMatch, type TasteProfile } from './taste.ts';
+import { teamCardMatch, type TeamStandards } from './team.ts';
 
 export interface RankedCard {
   card: HarvestedCard;
@@ -11,6 +12,7 @@ export interface RankedCard {
   learnedReason?: string;
   taste?: number;
   tasteReason?: string;
+  sharedBy?: string;
 }
 
 /** Taste fit adds to the rank score. Bigger than learned weights so the profile sets the default order. */
@@ -90,6 +92,7 @@ export function rankLibrary(
   cards: HarvestedCard[] = LIBRARY,
   learning?: SkillOptState | null,
   taste?: TasteProfile | null,
+  team?: TeamStandards | null,
 ): RankedCard[] {
   const text = raw.toLowerCase();
   const ideaCategory = guessCategory(raw);
@@ -160,17 +163,20 @@ export function rankLibrary(
     const learnedReason = learning ? cardLearnedReason(learning, card.id, ideaCategory) : '';
     const tasteMatch = taste ? tasteCardMatch(card, taste, ideaCategory) : { score: 0, reason: '' };
     const tasteReason = tasteMatch.reason;
+    const teamMatch = team ? teamCardMatch(card, team) : { score: 0, sharedBy: '', reason: '' };
+    const sharedReason = teamMatch.sharedBy ? `shared from ${teamMatch.sharedBy}` : '';
     const baseReasons = reasons.slice(0, 2);
-    const allReasons = [tasteReason, learnedReason, ...baseReasons].filter(Boolean).slice(0, 2);
+    const allReasons = [sharedReason, tasteReason, learnedReason, ...baseReasons].filter(Boolean).slice(0, 2);
     return {
       card,
-      score: Math.round((score + learned + tasteMatch.score * TASTE_WEIGHT) * 10) / 10,
+      score: Math.round((score + learned + tasteMatch.score * TASTE_WEIGHT + teamMatch.score) * 10) / 10,
       reasons: allReasons,
       rank: index,
       learned,
       learnedReason,
       taste: tasteMatch.score * TASTE_WEIGHT,
       tasteReason,
+      sharedBy: teamMatch.sharedBy || undefined,
     };
   });
 

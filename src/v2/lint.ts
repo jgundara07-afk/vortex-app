@@ -1,9 +1,11 @@
 import type { Session } from '../v3/schema.ts';
+import { teamRuleLabel, type TeamHardRule, type TeamStandards } from './team.ts';
 
 export interface LintContext {
   cardName?: string;
   stackName?: string;
   tokens?: { ground: string; surface: string; ink: string; soft: string; accent: string; line: string; radius: number };
+  team?: TeamStandards | null;
 }
 
 export interface LintRuleResult {
@@ -39,6 +41,71 @@ const FAKE_METRIC =
   /\b(?:trusted|used|loved|joined)\s+by\s+\d[\d,.]*\s*(?:k|m|million|\+)?\s*(?:users?|customers?|teams?|companies|artists?|creators?|businesses|people)?|\b\d[\d,.]*\s*(?:k|m|million)?\+?\s+(?:happy\s+|active\s+)?(?:users?|customers?|teams?|companies|artists?|creators?|businesses|downloads?|installs?|reviews?|ratings?)\b|\b\d(?:\.\d+)?\s*%\s*(?:uptime|faster|more|less|increase|growth|conversion|retention|satisfaction|accuracy)\b|\b\d(?:\.\d+)?\s*\/\s*5\b|\b\d(?:\.\d+)?\s*stars?\b|\b(?:4|5)[- ]star\b|\b10x\b|\b24\/7\b/gi;
 const HEX_TOKEN = /#[0-9A-Za-z]+/g;
 const VALID_HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+const GRADIENT_CSS = /(?:linear|radial|conic)-gradient\s*\(|gradient\s*\(/gi;
+
+function checkTeamHardRule(rule: TeamHardRule, prompt: string): { pass: boolean; matched: string[]; detail: string } {
+  const id = rule.id.toLowerCase();
+  const text = rule.text.toLowerCase();
+  const all = lines(prompt);
+  const kind = id.includes('emoji') || text.includes('emoji')
+    ? 'emoji'
+    : id.includes('em-dash') || text.includes('em dash')
+      ? 'emdash'
+      : id.includes('fake-metric') || text.includes('fake metric') || text.includes('invented number')
+        ? 'metric'
+        : id.includes('placeholder') || text.includes('placeholder')
+          ? 'placeholder'
+          : id.includes('gradient') || text.includes('gradient')
+            ? 'gradient'
+            : '';
+  if (kind === 'emoji') {
+    const count = (prompt.match(EMOJI_ALL) ?? []).length;
+    return {
+      pass: count === 0,
+      matched: unique(all.filter((line) => EMOJI_HAS.test(line))),
+      detail: count === 0 ? '0 emoji found' : `${count} emoji found`,
+    };
+  }
+  if (kind === 'emdash') {
+    const count = (prompt.match(EM_DASH) ?? []).length;
+    return {
+      pass: count === 0,
+      matched: unique(all.filter((line) => EM_DASH_LINE.test(line))),
+      detail: count === 0 ? '0 em dashes found' : `${count} em dashes found`,
+    };
+  }
+  if (kind === 'metric') {
+    const count = (prompt.match(FAKE_METRIC) ?? []).length;
+    return {
+      pass: count === 0,
+      matched: unique(all.filter((line) => (line.match(FAKE_METRIC) ?? []).length > 0)),
+      detail: count === 0 ? '0 fake metrics found' : `${count} fake metric claims found`,
+    };
+  }
+  if (kind === 'placeholder') {
+    const hits: string[] = [];
+    all.forEach((line) => {
+      const trimmed = line.trim();
+      if (/^-\s+(?:No\b|Never:)/.test(trimmed)) return;
+      const matches = line.match(PLACEHOLDER);
+      if (matches) matches.forEach((match) => hits.push(`${match.trim()} in: ${trimmed.slice(0, 120)}`));
+    });
+    return {
+      pass: hits.length === 0,
+      matched: unique(hits),
+      detail: hits.length === 0 ? '0 placeholder markers found' : `${hits.length} placeholder markers found`,
+    };
+  }
+  if (kind === 'gradient') {
+    const count = (prompt.match(GRADIENT_CSS) ?? []).length;
+    return {
+      pass: count === 0,
+      matched: unique(all.filter((line) => (line.match(GRADIENT_CSS) ?? []).length > 0)),
+      detail: count === 0 ? '0 CSS gradients found' : `${count} CSS gradients found`,
+    };
+  }
+  return { pass: true, matched: [], detail: `No local match pattern for this rule: ${rule.text}` };
+}
 
 function lines(text: string): string[] {
   return text.split('\n');
@@ -258,6 +325,20 @@ export function lintPrompt(prompt: string, ctx: LintContext = {}): LintReport {
     pass: fakeMetricCount === 0,
     matched: fakeMetricLines,
     detail: fakeMetricCount === 0 ? '0 fake metrics found' : `${fakeMetricCount} fake metric claims found`,
+  });
+
+  // Team hard rules: one named check per rule. Team rules always win over personal taste.
+  const teamRules = ctx.team?.hardRules ?? [];
+  teamRules.forEach((rule, index) => {
+    const check = checkTeamHardRule(rule, prompt);
+    rules.push({
+      id: `team-rule-${index + 1}-${rule.id}`,
+      name: teamRuleLabel(rule.author),
+      blocking: true,
+      pass: check.pass,
+      matched: check.matched,
+      detail: `${rule.text} ${check.detail}`,
+    });
   });
 
   const failed = rules.filter((rule) => rule.blocking && !rule.pass).map((rule) => rule.id);

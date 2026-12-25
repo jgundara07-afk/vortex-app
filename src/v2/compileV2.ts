@@ -13,6 +13,7 @@ import {
   tasteToneLine,
   type TasteProfile,
 } from './taste.ts';
+import { authorLabel, resolveTeamStack, teamRuleLabel, type TeamStandards } from './team.ts';
 
 export function dialLine(dial: number): string {
   if (dial <= 3) return 'Short prompt. One working version. Hard safeguards stay on.';
@@ -123,7 +124,7 @@ function dialExtras(dial: number): string {
   ].join('\n');
 }
 
-function screenshotLoopBody(session: Session, cardId: string, accentId: string | null): string {
+function screenshotLoopBody(session: Session, cardId: string, accentId: string | null, stackName?: string): string {
   const card = cardById(cardId);
   const accent = accentId && accentId !== card.id ? cardById(accentId) : null;
   const tokens = resolveCardTokens(card.id, accent?.id ?? null);
@@ -131,7 +132,7 @@ function screenshotLoopBody(session: Session, cardId: string, accentId: string |
   const checks = stack.commands.map((command) => `\`${command}\``).join(', ');
   return [
     'This is the last step. Do not report done before it passes.',
-    `1. Build the app with the stack in Part 6: ${stack.name}. Run ${checks}.`,
+    `1. Build the app with the stack in Part 6: ${stackName ?? stack.name}. Run ${checks}.`,
     '2. Start the app and take real screenshots at 1440 x 900 and 375 x 812 for each screen in Part 8. Save them to ./screenshots/ as 1440-<screen>.png and 375-<screen>.png.',
     `3. Open the reference screenshot public${card.image} (source ${card.url}) and the tokens: ground ${tokens.ground}, surface ${tokens.surface}, ink ${tokens.ink}, accent ${tokens.accent}, line ${tokens.line}, ${tokens.radius}px corners.`,
     '4. Write a delta list. One line per difference: "[element] built X, reference Y". No impressions, no adjectives.',
@@ -147,15 +148,16 @@ function designAcceptanceFix(body: string, cardId: string, accentId: string | nu
 }
 
 /** Compiles the v2 screen into one prompt. Reuses the 12-part compiler and adds v2 header, law and loop. */
-export function compileV2(session: Session, dial: number, taste: TasteProfile = seedTasteProfile()): V2Compiled {
+export function compileV2(session: Session, dial: number, taste: TasteProfile = seedTasteProfile(), team?: TeamStandards | null): V2Compiled {
   const cardId = cardById(session.look.reference).id;
   const accentId = session.look.accentFrom && session.look.accentFrom !== cardId ? cardById(session.look.accentFrom).id : null;
   const engineLook = { reference: engineIdFor(cardId), accentFrom: null };
-  const baseSession: Session = { ...session, look: engineLook };
+  const resolvedStack = resolveTeamStack(session.stackId, team);
+  const baseSession: Session = { ...session, look: engineLook, stackId: resolvedStack.base.id };
   const compiled = compileSession(baseSession);
   const card = cardById(cardId);
   const accent = accentId ? cardById(accentId) : null;
-  const stack = stackById(session.stackId);
+  const stack = resolvedStack.base;
   const name = session.brief.name.trim() || deriveNameFromIdea(session.raw) || 'The build';
   const tool = session.build.tool;
   const scope = scopeLabels(session);
@@ -163,12 +165,23 @@ export function compileV2(session: Session, dial: number, taste: TasteProfile = 
   const tone = tasteToneLine(taste);
   const stackTaste = tasteStackLine(taste);
   const tasteChecks = tasteAcceptanceLines(taste);
+  const teamRules = team?.hardRules ?? [];
 
   const parts = compiled.promptParts.map((part) => {
     if (part.n === 5) return { ...part, body: part5Body(session, cardId, accentId) };
+    if (part.n === 6) {
+      let nextBody = part.body.replace(`Recipe box: ${stack.name}`, `Recipe box: ${resolvedStack.name}`);
+      if (resolvedStack.team) {
+        const teamAuthor = authorLabel(resolvedStack.team.author);
+        nextBody += `\nTeam default from ${teamAuthor}: ${resolvedStack.name}${resolvedStack.replacedPersonal ? ' replaces the personal default recipe' : ''}. Builds with ${resolvedStack.base.name}. Team wins on any clash.`;
+      }
+      return { ...part, body: nextBody };
+    }
     if (part.n === 11) {
       const base = designAcceptanceFix(part.body, cardId, accentId);
-      const extra = tasteChecks.map((line) => `- [ ] Taste: ${line}`).join('\n');
+      const tasteExtra = tasteChecks.map((line) => `- [ ] Taste: ${line}`).join('\n');
+      const teamExtra = teamRules.map((rule) => `- [ ] ${teamRuleLabel(rule.author)}: ${rule.text}`).join('\n');
+      const extra = [tasteExtra, teamExtra].filter(Boolean).join('\n');
       return { ...part, body: extra ? `${base}\n${extra}` : base };
     }
     return part;
@@ -186,7 +199,7 @@ export function compileV2(session: Session, dial: number, taste: TasteProfile = 
     `- Users: ${session.brief.users || 'Not stated in the idea.'}`,
     `- Scope: ${scope.join(', ') || firstAction}`,
     `- Done: ${session.brief.goal || 'The core task works and the acceptance checks pass.'}`,
-    `- Defaults: ${stack.name}; design reference ${card.name}${accent ? ` with accent from ${accent.name}` : ''}; input dial ${dial}/10 (${dialLabel(dial)}).`,
+    `- Defaults: ${resolvedStack.name}; design reference ${card.name}${accent ? ` with accent from ${accent.name}` : ''}; input dial ${dial}/10 (${dialLabel(dial)}).`,
     ...(stackTaste ? [`- Stack taste: ${stackTaste}`] : []),
     ...(tone ? [`- Tone: ${tone}`] : []),
     '',
@@ -203,7 +216,7 @@ export function compileV2(session: Session, dial: number, taste: TasteProfile = 
     dialExtras(dial),
     '',
     '## Screenshot delta loop (required, last step)',
-    screenshotLoopBody(session, cardId, accentId),
+    screenshotLoopBody(baseSession, cardId, accentId, resolvedStack.name),
     '',
   ]
     .join('\n')
@@ -212,7 +225,7 @@ export function compileV2(session: Session, dial: number, taste: TasteProfile = 
     .replace(/finish the main task/g, () => `finish this first action: ${firstAction}`)
     .replace(/runs the main task/g, () => `runs this first action: ${firstAction}`);
 
-  const lint = lintPrompt(prompt, { cardName: card.name, stackName: stack.name });
+  const lint = lintPrompt(prompt, { cardName: card.name, stackName: resolvedStack.name, team });
   const lintFailed = lint.rules.filter((rule) => rule.blocking && !rule.pass).map((rule) => rule.name);
   return {
     prompt,

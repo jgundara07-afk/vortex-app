@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Check, Copy, Play, RotateCcw, X } from 'lucide-react';
+import { Check, Copy, Lock, Play, RotateCcw, X } from 'lucide-react';
 import { copyText } from '../engine/download.ts';
 import { emptySession, TOOL_IDS, TOOL_LABELS, type Session, type ToolId } from '../v3/schema.ts';
-import { recommendStack, stackById, STACKS } from '../v3/stacks.ts';
+import { recommendStack } from '../v3/stacks.ts';
 import { cliCommand, compileV2 } from './compileV2.ts';
 import type { SourceKind } from './contracts.ts';
 import { inferLocal, inferWithFreeLane, questionsFor, sessionFromInfer } from './infer.ts';
 import { fixSessionForRule, lintPrompt } from './lint.ts';
-import { CATEGORIES, CATEGORY_LABELS, categoryCounts, type Category } from './library.ts';
+import { CATEGORIES, CATEGORY_LABELS, categoryCounts, LIBRARY, type Category } from './library.ts';
 import { guessCategory, rankLibrary } from './rank.ts';
 import { cardById, resolveCardTokens, type DesignCard } from './refcards.ts';
 import {
@@ -20,6 +20,18 @@ import {
   type SkillOptState,
 } from './skillopt.ts';
 import { applyScope, scopeFromFunctions } from './scope.ts';
+import {
+  authorLabel,
+  emptyTeamStandards,
+  hasTeamStandards,
+  normalizeTeamStandards,
+  resolveTeamStack,
+  teamStackOptions,
+  TEAM_EXPORT_FILE,
+  TEAM_RULE_LIBRARY,
+  type TeamImportPreview,
+  type TeamStandards,
+} from './team.ts';
 import {
   addTasteLine,
   normalizeTasteProfile,
@@ -104,6 +116,7 @@ function SimpleCard({
   isBase,
   isAccent,
   eager,
+  sharedBy,
   onPick,
   onAccent,
 }: {
@@ -112,6 +125,7 @@ function SimpleCard({
   isBase: boolean;
   isAccent: boolean;
   eager: boolean;
+  sharedBy?: string;
   onPick: () => void;
   onAccent: () => void;
 }) {
@@ -122,7 +136,7 @@ function SimpleCard({
         className="v2-card__pick"
         role="radio"
         aria-checked={isBase}
-        aria-label={`${card.name}, ${card.category}. ${card.why}`}
+        aria-label={`${card.name}, ${card.category}. ${card.why}${sharedBy ? ` Shared from ${sharedBy}.` : ''}`}
         onClick={onPick}
       >
         <span className="v2-card__media">
@@ -137,6 +151,7 @@ function SimpleCard({
           <span className="v2-card__cat">{card.category}</span>
           {isBase && <span className="v2-card__badge">Base</span>}
           {isAccent && <span className="v2-card__badge v2-card__badge--accent">Accent</span>}
+          {sharedBy && <span className="v2-card__badge v2-card__badge--shared">Shared from {sharedBy}</span>}
         </span>
         <span className="v2-card__name">{card.name}</span>
         <span className="v2-card__line">{card.why}</span>
@@ -557,6 +572,18 @@ export default function V2App() {
   const [tasteNotice, setTasteNotice] = useState('');
   const [tasteOffer, setTasteOffer] = useState<{ field: string; text: string } | null>(null);
   const tasteFull = taste.lines.length >= TASTE_LIMIT;
+  const [team, setTeam] = useState<TeamStandards>(() => emptyTeamStandards());
+  const [teamNotice, setTeamNotice] = useState('');
+  const [teamError, setTeamError] = useState('');
+  const [teamPreview, setTeamPreview] = useState<{ content: string; preview: TeamImportPreview } | null>(null);
+  const [teamAuthorAsk, setTeamAuthorAsk] = useState('');
+  const [confirmRemoveTeam, setConfirmRemoveTeam] = useState(false);
+  const [teamShareOpen, setTeamShareOpen] = useState(false);
+  const [shareAuthor, setShareAuthor] = useState('');
+  const [shareStacks, setShareStacks] = useState<Record<string, boolean>>({});
+  const [shareCards, setShareCards] = useState<Record<string, boolean>>({});
+  const [shareRules, setShareRules] = useState<Record<string, boolean>>({});
+  const teamFileRef = useRef<HTMLInputElement | null>(null);
   const runRef = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | null>(null);
   const skillQueue = useRef<Promise<void>>(Promise.resolve());
@@ -567,7 +594,8 @@ export default function V2App() {
     [ready, session.brief, session.functions, session.ownAdds],
   );
   const ideaCategory = useMemo(() => guessCategory(raw), [raw]);
-  const stackIds = useMemo(() => STACKS.map((entry) => entry.id), []);
+  const stackOptions = useMemo(() => teamStackOptions(team), [team]);
+  const stackIds = useMemo(() => stackOptions.map((entry) => entry.id), [stackOptions]);
   const learnedStack = useMemo(() => bestLearnedStack(learning, ideaCategory, stackIds), [learning, ideaCategory, stackIds]);
 
   useEffect(() => {
@@ -608,6 +636,23 @@ export default function V2App() {
     };
   }, []);
 
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      try {
+        const response = await fetch('/api/team', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = (await response.json()) as { ok?: boolean; team?: unknown };
+        if (alive && data.ok && data.team) setTeam(normalizeTeamStandards(data.team));
+      } catch {
+        // No local endpoint: keep an empty team state for this session.
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   useEffect(
     () => () => {
       if (copyTimer.current) window.clearTimeout(copyTimer.current);
@@ -616,18 +661,20 @@ export default function V2App() {
   );
 
   const compiled = useMemo(
-    () => (ready && questions.length === 0 ? compileV2(session, dial, taste) : null),
-    [session, dial, ready, questions.length, taste],
+    () => (ready && questions.length === 0 ? compileV2(session, dial, taste, team) : null),
+    [session, dial, ready, questions.length, taste, team],
   );
   const card = cardById(session.look.reference);
   const accent = session.look.accentFrom && session.look.accentFrom !== card.id ? cardById(session.look.accentFrom) : null;
-  const stack = stackById(session.stackId);
+  const resolvedStack = resolveTeamStack(session.stackId, team);
+  const stack = { ...resolvedStack.base, name: resolvedStack.name };
   const ruleRecommended = recommendStack(session.functions, raw);
   const recommended = learnedStack ? learnedStack.id : ruleRecommended;
+  const recommendedStack = resolveTeamStack(recommended, team);
   const stackLearn = stackLearnedReason(learning, session.stackId, ideaCategory);
   const ranked = useMemo(
-    () => (ready ? rankLibrary(raw, session.functions, undefined, learning, taste) : []),
-    [ready, raw, session.functions, learning, taste],
+    () => (ready ? rankLibrary(raw, session.functions, undefined, learning, taste, team) : []),
+    [ready, raw, session.functions, learning, taste, team],
   );
   const counts = useMemo(() => categoryCounts(), []);
   const tasteStack = tasteStackLine(taste);
@@ -636,18 +683,22 @@ export default function V2App() {
     if (!ready) return [];
     const list = category === 'all' ? ranked.slice(0, 6) : ranked.filter((entry) => entry.card.category === category);
     return list.map((entry) => {
-      const signals = [entry.tasteReason, entry.learnedReason].filter(Boolean);
+      const signals = [
+        entry.sharedBy ? `shared from ${entry.sharedBy}` : '',
+        entry.tasteReason,
+        entry.learnedReason,
+      ].filter(Boolean);
       return {
         ...entry,
         card: cardById(entry.card.id),
-        reason: signals.length > 0 ? signals.join(', ') : entry.reasons[0] || `${entry.card.category} fit`,
+        reason: signals.length > 0 ? signals.slice(0, 2).join(', ') : entry.reasons[0] || `${entry.card.category} fit`,
       };
     });
   }, [ready, category, ranked]);
   const lint = useMemo(() => {
     if (!compiled) return null;
-    return lintPrompt(compiled.prompt, { cardName: card.name, stackName: stack.name });
-  }, [compiled, card.name, stack.name]);
+    return lintPrompt(compiled.prompt, { cardName: card.name, stackName: stack.name, team });
+  }, [compiled, card.name, stack.name, team]);
   const cli = ready ? cliCommand(raw, session.build.tool) : '';
   const targetName = TOOL_LABELS[session.build.tool] ?? session.build.tool;
   const held = ready && questions.length > 0;
@@ -658,7 +709,10 @@ export default function V2App() {
       : lint && !lint.pass
         ? `Fix ${lint.failed.length} blocking prompt check${lint.failed.length === 1 ? '' : 's'} first.`
         : '';
-  const runDone = useMemo(() => (compiled ? buildRun(session, compiled).done.map((item) => item.label) : []), [session, compiled]);
+  const runDone = useMemo(
+    () => (compiled ? buildRun(session, compiled, 'local', undefined, undefined, team).done.map((item) => item.label) : []),
+    [session, compiled, team],
+  );
 
   const resetRun = () => {
     setRun(null);
@@ -669,10 +723,10 @@ export default function V2App() {
   useEffect(() => {
     if (!run || run.status !== 'running' || !compiled) return;
     const timer = window.setTimeout(() => {
-      setRun((prev) => (prev ? advanceRun(prev, { type: 'tick' }, session, compiled, new Date()) : prev));
+      setRun((prev) => (prev ? advanceRun(prev, { type: 'tick' }, session, compiled, new Date(), team) : prev));
     }, 850);
     return () => window.clearTimeout(timer);
-  }, [run, session, compiled]);
+  }, [run, session, compiled, team]);
 
   const flash = (message: string) => {
     setNotice(message);
@@ -807,6 +861,118 @@ export default function V2App() {
     }
   };
 
+  const previewTeamFile = async (file: File) => {
+    setTeamError('');
+    setTeamNotice('');
+    setConfirmRemoveTeam(false);
+    try {
+      const content = await file.text();
+      const response = await fetch('/api/team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'preview', content }),
+      });
+      const data = (await response.json()) as { ok?: boolean; reason?: string; preview?: TeamImportPreview };
+      if (!response.ok || !data.ok || !data.preview) {
+        setTeamPreview(null);
+        setTeamError(data.reason || 'Could not read that file.');
+        return;
+      }
+      setTeamPreview({ content, preview: data.preview });
+      setTeamAuthorAsk('');
+    } catch {
+      setTeamPreview(null);
+      setTeamError('Could not read that file.');
+    }
+  };
+
+  const applyTeamPreview = async () => {
+    if (!teamPreview) return;
+    if (teamPreview.preview.authorMissing && teamAuthorAsk.trim().length === 0) {
+      setTeamError('Type an author name for this file.');
+      return;
+    }
+    setTeamError('');
+    try {
+      const response = await fetch('/api/team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'import', content: teamPreview.content, author: teamAuthorAsk.trim() }),
+      });
+      const data = (await response.json()) as { ok?: boolean; reason?: string; team?: unknown; events?: unknown[] };
+      if (!response.ok || !data.ok || !data.team) {
+        setTeamError(data.reason || 'Could not load that file.');
+        return;
+      }
+      setTeam(normalizeTeamStandards(data.team));
+      const count = Array.isArray(data.events) ? data.events.length : 0;
+      setTeamNotice(`Team standards loaded. ${count} merge action${count === 1 ? '' : 's'}.`);
+      setTeamPreview(null);
+      setTeamAuthorAsk('');
+      setConfirmRemoveTeam(false);
+    } catch {
+      setTeamError('Could not load that file.');
+    }
+  };
+
+  const removeTeamStandards = async () => {
+    setTeamError('');
+    try {
+      const response = await fetch('/api/team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'remove' }),
+      });
+      const data = (await response.json()) as { ok?: boolean; team?: unknown };
+      if (!response.ok || !data.ok) {
+        setTeamError('Could not remove team standards.');
+        return;
+      }
+      setTeam(normalizeTeamStandards(data.team ?? emptyTeamStandards()));
+    } catch {
+      setTeam(emptyTeamStandards());
+    }
+    setConfirmRemoveTeam(false);
+    setTeamPreview(null);
+    setTeamShareOpen(false);
+    setTeamAuthorAsk('');
+    setTeamNotice('Team standards removed. Taste and learning stay.');
+  };
+
+  const writeTeamShare = async () => {
+    const author = shareAuthor.trim();
+    if (!author) {
+      setTeamError('Add an author name to share.');
+      return;
+    }
+    const stackDefaults = stackOptions
+      .filter((option) => Boolean(shareStacks[option.id]))
+      .map((option) => ({ name: option.name, stackId: option.stackId }));
+    const referenceCards = LIBRARY.filter((entry) => Boolean(shareCards[entry.id])).map((entry) => ({ id: entry.id, name: entry.name }));
+    const hardRules = TEAM_RULE_LIBRARY.filter((rule) => Boolean(shareRules[rule.id])).map((rule) => ({ id: rule.id, text: rule.text }));
+    if (stackDefaults.length + referenceCards.length + hardRules.length === 0) {
+      setTeamError('Choose at least one item to share.');
+      return;
+    }
+    setTeamError('');
+    try {
+      const response = await fetch('/api/team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'export', author, stackDefaults, referenceCards, hardRules }),
+      });
+      const data = (await response.json()) as { ok?: boolean; reason?: string; file?: string; bytes?: number };
+      if (!response.ok || !data.ok) {
+        setTeamError(data.reason || 'Could not write the share file.');
+        return;
+      }
+      setTeamNotice(`Wrote ${data.file || TEAM_EXPORT_FILE} to the project root. Share it like any file.`);
+      setTeamShareOpen(false);
+    } catch {
+      setTeamError('Could not write the share file.');
+    }
+  };
+
   const showDesigns = async () => {
     if (raw.trim().length < 8) {
       setError('Add a few more words so Vortex has something to read.');
@@ -822,7 +988,7 @@ export default function V2App() {
       result = local;
     }
     let next = sessionFromInfer(raw, result, session);
-    const learnedTopCard = rankLibrary(raw, next.functions, undefined, learning, taste)[0]?.card.id;
+    const learnedTopCard = rankLibrary(raw, next.functions, undefined, learning, taste, team)[0]?.card.id;
     if (learnedTopCard) next = { ...next, look: { ...next.look, reference: learnedTopCard } };
     if (proStack) next = { ...next, stackId: proStack };
     else if (learnedStack) next = { ...next, stackId: learnedStack.id };
@@ -858,7 +1024,7 @@ export default function V2App() {
 
   const patchScope = (value: string) => {
     setScopeText(value);
-    setSession((prev) => applyScope(prev, value));
+    setSession((prev) => applyScope(prev, value, team));
     setLintFixes({});
     resetRun();
   };
@@ -907,7 +1073,7 @@ export default function V2App() {
       line: tokens.line,
       radius: tokens.radius,
     });
-    const after = compileV2(fix.session, dial, taste);
+    const after = compileV2(fix.session, dial, taste, team);
     if (!fix.changed || after.prompt === compiled.prompt) {
       flash('This check cannot be fixed from the current fields. Edit an assumption and try again.');
       return;
@@ -943,7 +1109,7 @@ export default function V2App() {
     setRunError('');
     setRunNote('');
     if (goToRun) void copyText(compiled.prompt).catch(() => false);
-    const built = await startRunThroughAdapter(session, compiled);
+    const built = await startRunThroughAdapter(session, compiled, fetch, team);
     setRun(built);
     setStartingRun(false);
     if (goToRun) {
@@ -960,7 +1126,7 @@ export default function V2App() {
     if (!run || !compiled) return;
     setRunError('');
     setRunNote('');
-    setRun(advanceRun(run, { type: 'accept' }, session, compiled, new Date()));
+    setRun(advanceRun(run, { type: 'accept' }, session, compiled, new Date(), team));
   };
 
   const sendBackCheckpoint = () => {
@@ -973,7 +1139,7 @@ export default function V2App() {
     setRunError('');
     setRunNote('');
     recordSkill({ type: 'send-back', cardId: session.look.reference, stackId: session.stackId });
-    setRun(advanceRun(run, { type: 'send-back', note }, session, compiled, new Date()));
+    setRun(advanceRun(run, { type: 'send-back', note }, session, compiled, new Date(), team));
   };
 
   return (
@@ -1058,10 +1224,12 @@ export default function V2App() {
               <label className="simple-field" htmlFor="simple-pro-stack">
                 <span>Stack</span>
                 <select id="simple-pro-stack" value={proStack} onChange={(event) => setProStack(event.target.value)}>
-                  <option value="">Recommended ({stackById(recommended).name})</option>
-                  {STACKS.map((entry) => (
-                    <option key={entry.id} value={entry.id}>{entry.name}</option>
-                  ))}
+                  <option value="">Recommended ({recommendedStack.name})</option>
+                  {stackOptions.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                                                {entry.name}{entry.team ? ` (from ${authorLabel(entry.team.author)})` : ''}
+                        </option>
+                      ))}
                 </select>
               </label>
               <label className="simple-field" htmlFor="simple-pro-context">
@@ -1072,6 +1240,246 @@ export default function V2App() {
                 <span>Constraints</span>
                 <textarea id="simple-pro-constraints" rows={2} maxLength={600} value={proConstraints} onChange={(event) => setProConstraints(event.target.value)} />
               </label>
+              <div className="simple-team" data-testid="team-section">
+                <span className="simple-micro">Team standards</span>
+                <p className="simple-hint">Shared stacks, reference cards and hard rules from .vortex/team.json. Local files only.</p>
+                {hasTeamStandards(team) ? (
+                  <>
+                    <p className="simple-hint">File author: {authorLabel(team.author)}{team.date ? `, ${team.date}` : ''}</p>
+                    <ul className="simple-team__list" aria-label="Loaded team standards">
+                      {team.stackDefaults.map((entry) => (
+                        <li key={`team-stack-${entry.name}`}>
+                          <span>Stack default: {entry.name} ({entry.stackId})</span>
+                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+                        </li>
+                      ))}
+                      {team.referenceCards.map((entry) => (
+                        <li key={`team-card-${entry.id}`}>
+                          <span>Reference card: {entry.name}</span>
+                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+                        </li>
+                      ))}
+                      {team.hardRules.map((entry) => (
+                        <li key={`team-rule-line-${entry.id}`}>
+                          <span>Hard rule: {entry.text}</span>
+                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p className="simple-hint" data-testid="team-empty">No team standards loaded.</p>
+                )}
+                <div className="simple-team__actions">
+                  <button
+                    type="button"
+                    id="simple-team-share"
+                    className="simple-link"
+                    onClick={() => {
+                      setTeamShareOpen((value) => !value);
+                      setTeamPreview(null);
+                      setTeamError('');
+                      setTeamNotice('');
+                      setConfirmRemoveTeam(false);
+                    }}
+                  >
+                    {teamShareOpen ? 'Close share builder' : 'Share team standards'}
+                  </button>
+                  <button
+                    type="button"
+                    id="simple-team-load"
+                    className="simple-link"
+                    onClick={() => teamFileRef.current?.click()}
+                  >
+                    Load team standards
+                  </button>
+                  <input
+                    ref={teamFileRef}
+                    id="simple-team-file"
+                    className="simple-team__file"
+                    type="file"
+                    accept="application/json,.json"
+                    aria-label="Load team standards file"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) void previewTeamFile(file);
+                      event.currentTarget.value = '';
+                    }}
+                  />
+                  {hasTeamStandards(team) && (
+                    <button
+                      type="button"
+                      id="simple-team-remove"
+                      className="simple-link"
+                      onClick={() => {
+                        setConfirmRemoveTeam(true);
+                        setTeamNotice('');
+                        setTeamError('');
+                      }}
+                    >
+                      Remove team standards
+                    </button>
+                  )}
+                </div>
+                {confirmRemoveTeam && (
+                  <div className="simple-confirm" role="group" aria-label="Remove team standards">
+                    <p className="simple-hint">Remove team standards? Personal taste and learning stay.</p>
+                    <div className="simple-confirm__actions">
+                      <button type="button" id="simple-team-remove-yes" className="simple-link" onClick={() => void removeTeamStandards()}>
+                        Yes, remove
+                      </button>
+                      <button type="button" id="simple-team-remove-no" className="simple-link" onClick={() => setConfirmRemoveTeam(false)}>
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {teamError && <p className="simple-hint simple-team__error" role="alert">{teamError}</p>}
+                {teamNotice && <p className="simple-hint" role="status">{teamNotice}</p>}
+                {teamPreview && (
+                  <div className="simple-team-preview" data-testid="team-preview">
+                    <span className="simple-micro">Import preview</span>
+                    <p className="simple-hint">
+                      From {teamPreview.preview.incoming.author ? authorLabel(teamPreview.preview.incoming.author) : 'no author'}
+                      {teamPreview.preview.incoming.date ? `, ${teamPreview.preview.incoming.date}` : ''}. Nothing changes until you apply.
+                    </p>
+                    <ul className="simple-team__list">
+                      {teamPreview.preview.incoming.stackDefaults.map((entry) => (
+                        <li key={`preview-stack-${entry.name}`}>
+                          <span>Stack default: {entry.name} ({entry.stackId})</span>
+                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+                        </li>
+                      ))}
+                      {teamPreview.preview.incoming.referenceCards.map((entry) => (
+                        <li key={`preview-card-${entry.id}`}>
+                          <span>Reference card: {entry.name}</span>
+                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+                        </li>
+                      ))}
+                      {teamPreview.preview.incoming.hardRules.map((entry) => (
+                        <li key={`preview-rule-${entry.id}`}>
+                          <span>Hard rule: {entry.text}</span>
+                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {teamPreview.preview.warnings.map((warning) => (
+                      <p key={warning} className="simple-hint simple-team__warn">{warning}</p>
+                    ))}
+                    {teamPreview.preview.events.length > 0 && (
+                      <ul className="simple-team__events" aria-label="Merge preview">
+                        {teamPreview.preview.events.map((event, index) => (
+                          <li key={`preview-event-${index}`} data-kind={event.kind}>{event.text}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {teamPreview.preview.authorMissing && (
+                      <label className="simple-field" htmlFor="simple-team-author-ask">
+                        <span>No author in this file. Type a name to import</span>
+                        <input
+                          id="simple-team-author-ask"
+                          type="text"
+                          maxLength={80}
+                          value={teamAuthorAsk}
+                          onChange={(event) => {
+                            setTeamAuthorAsk(event.target.value);
+                            setTeamError('');
+                          }}
+                        />
+                      </label>
+                    )}
+                    <div className="simple-confirm__actions">
+                      <button
+                        type="button"
+                        id="simple-team-apply"
+                        className="simple-link"
+                        disabled={teamPreview.preview.authorMissing && teamAuthorAsk.trim().length === 0}
+                        onClick={() => void applyTeamPreview()}
+                      >
+                        Apply team standards
+                      </button>
+                      <button
+                        type="button"
+                        id="simple-team-cancel"
+                        className="simple-link"
+                        onClick={() => {
+                          setTeamPreview(null);
+                          setTeamAuthorAsk('');
+                          setTeamError('');
+                        }}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {teamShareOpen && (
+                  <div className="simple-team-share" data-testid="team-share">
+                    <span className="simple-micro">Share team standards</span>
+                    <p className="simple-hint">Choose what to share. This writes {TEAM_EXPORT_FILE} in the project root. Taste lines never go in the file.</p>
+                    <label className="simple-field" htmlFor="simple-share-author">
+                      <span>Author name for this share</span>
+                      <input
+                        id="simple-share-author"
+                        type="text"
+                        maxLength={80}
+                        value={shareAuthor}
+                        onChange={(event) => {
+                          setShareAuthor(event.target.value);
+                          setTeamError('');
+                        }}
+                      />
+                    </label>
+                    <fieldset className="simple-team__fieldset">
+                      <legend className="simple-micro">Stack defaults</legend>
+                      {stackOptions.map((option) => (
+                        <label key={`share-stack-${option.id}`} className="simple-team__check">
+                          <input
+                            type="checkbox"
+                            data-share-stack={option.id}
+                            checked={Boolean(shareStacks[option.id])}
+                            onChange={(event) => setShareStacks((prev) => ({ ...prev, [option.id]: event.target.checked }))}
+                          />
+                          <span>{option.name}{option.team ? ` (from ${authorLabel(option.team.author)})` : ''}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                    <fieldset className="simple-team__fieldset">
+                      <legend className="simple-micro">Reference cards</legend>
+                      <div className="simple-team__picklist">
+                        {LIBRARY.map((entry) => (
+                          <label key={`share-card-${entry.id}`} className="simple-team__check">
+                            <input
+                              type="checkbox"
+                              data-share-card={entry.id}
+                              checked={Boolean(shareCards[entry.id])}
+                              onChange={(event) => setShareCards((prev) => ({ ...prev, [entry.id]: event.target.checked }))}
+                            />
+                            <span>{entry.name}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <fieldset className="simple-team__fieldset">
+                      <legend className="simple-micro">Hard rules</legend>
+                      {TEAM_RULE_LIBRARY.map((rule) => (
+                        <label key={`share-rule-${rule.id}`} className="simple-team__check">
+                          <input
+                            type="checkbox"
+                            data-share-rule={rule.id}
+                            checked={Boolean(shareRules[rule.id])}
+                            onChange={(event) => setShareRules((prev) => ({ ...prev, [rule.id]: event.target.checked }))}
+                          />
+                          <span>{rule.text}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                    <button type="button" id="simple-share-write" className="simple-link" onClick={() => void writeTeamShare()}>
+                      Write {TEAM_EXPORT_FILE}
+                    </button>
+                  </div>
+                )}
+              </div>
               <div className="simple-learn">
                 <span className="simple-micro">Learning</span>
                 <p className="simple-hint">Vortex remembers your picks, mixes, summary edits and checkpoint send-backs on this device.</p>
@@ -1128,6 +1536,15 @@ export default function V2App() {
                       </span>
                     </li>
                   ))}
+                  {team.hardRules.map((rule) => (
+                    <li key={`team-rule-lock-${rule.id}`} className="simple-taste__list-team" data-team-rule={rule.id}>
+                      <span className="simple-taste__text">{rule.text}</span>
+                      <span className="simple-taste__meta">
+                        <span className="simple-taste__source">from {authorLabel(rule.author)}</span>
+                        <Lock size={12} strokeWidth={1.6} aria-label={`Team rule locked from ${authorLabel(rule.author)}`} />
+                      </span>
+                    </li>
+                  ))}
                 </ul>
                 <form
                   className="simple-taste__add"
@@ -1174,6 +1591,12 @@ export default function V2App() {
             <span className="simple-micro">Stack</span>
             <p>
               {stack.name}. {stack.why} {stack.cost}
+              {resolvedStack.team ? (
+                <span className="simple-team-line">
+                  {' '}Team default from {authorLabel(resolvedStack.team.author)}. Builds with {resolvedStack.base.name}.
+                  {resolvedStack.replacedPersonal ? ' Team wins over your personal default.' : ''}
+                </span>
+              ) : null}
               {stackLearn ? <span className="simple-learned"> {stackLearn}.</span> : null}
             </p>
             <button
@@ -1190,9 +1613,9 @@ export default function V2App() {
             <div className="simple-stack-adjust">
               <label className="v2-sr" htmlFor="v2-stack">Stack recipe</label>
               <select id="v2-stack" className="simple-select" value={session.stackId} onChange={(event) => chooseStack(event.target.value)}>
-                {STACKS.map((entry) => (
+                {stackOptions.map((entry) => (
                   <option key={entry.id} value={entry.id}>
-                    {entry.name}{entry.id === recommended ? ' (recommended)' : ''}
+                    {entry.name}{entry.team ? ` (from ${authorLabel(entry.team.author)})` : ''}{entry.id === recommended ? ' (recommended)' : ''}
                   </option>
                 ))}
               </select>
@@ -1241,6 +1664,7 @@ export default function V2App() {
                 reason={entry.reason}
                 isBase={session.look.reference === entry.card.id}
                 isAccent={session.look.accentFrom === entry.card.id}
+                sharedBy={entry.sharedBy}
                 eager={index < 6}
                 onPick={() => pickBase(entry.card.id)}
                 onAccent={() => toggleAccent(entry.card.id)}
@@ -1324,6 +1748,17 @@ export default function V2App() {
               <dt>Stack</dt>
               <dd>
                 <strong>{stack.name}</strong>. {stack.line} {stack.cost}
+                {resolvedStack.team ? (
+                  <p className="simple-taste-note simple-team-note">
+                    Team default from {authorLabel(resolvedStack.team.author)}. Builds with {resolvedStack.base.name}.
+                    {resolvedStack.replacedPersonal ? ' Team wins over your personal default.' : ''}
+                  </p>
+                ) : null}
+                {team.stackDefaults.length > 0 ? (
+                  <p className="simple-taste-note simple-team-note">
+                    Team stack defaults: {team.stackDefaults.map((entry) => `${entry.name} from ${authorLabel(entry.author)}`).join('; ')}
+                  </p>
+                ) : null}
                 {tasteStack && <p className="simple-taste-note">From your taste: {tasteStack}</p>}
               </dd>
             </div>
@@ -1340,6 +1775,11 @@ export default function V2App() {
                   <span>Checks compile when every assumption has a value.</span>
                 )}
                 {tasteChecks.length > 0 && <p className="simple-taste-note">From your taste: {tasteChecks.join(' ')}</p>}
+                {team.hardRules.length > 0 ? (
+                  <p className="simple-taste-note simple-team-note">
+                    Team rules: {team.hardRules.map((rule) => `${rule.text} from ${authorLabel(rule.author)}`).join('; ')}
+                  </p>
+                ) : null}
               </dd>
             </div>
           </dl>

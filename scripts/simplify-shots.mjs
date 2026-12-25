@@ -3,6 +3,7 @@
 // Checks calm layout, real images, one primary action per state, editable one-line assumptions,
 // quiet prompt check with details, blocking lint, clipboard copy, live loop and no console errors.
 // Usage: node scripts/simplify-shots.mjs  (BASE=http://... default http://127.0.0.1:3001)
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -529,6 +530,264 @@ async function thinIdeaCheck() {
 }
 
 const STACK_NAMES = { 'local-web': 'Local web app', 'hosted-web': 'Hosted Next.js app', 'cli-node': 'Node CLI tool' };
+const TEAM_EXPORT = resolve('vortex-team.json');
+const TEAM_LOCAL = resolve('.vortex', 'team.json');
+const TASTE_LOCAL = resolve('.vortex', 'taste.md');
+const SKILLOPT_LOCAL = resolve('.vortex', 'skillopt.json');
+
+async function resetTeam() {
+  await fetch(`${BASE}/api/team`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove' }) });
+  rmSync(TEAM_EXPORT, { force: true });
+}
+
+async function teamFlow(width, height, tag) {
+  await resetTeam();
+  await fetch(`${BASE}/api/skillopt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset' }) });
+  const { context, page } = await openPage(width, height, tag);
+  const p = `${tag}-team-`;
+  await page.locator('#v2-idea').waitFor({ timeout: 10000 });
+  await page.locator('.simple-pro summary').click();
+  await page.locator('#simple-team-share').waitFor({ timeout: 5000 });
+
+  // Export lives in Pro options only, writes root vortex-team.json, and holds only chosen items.
+  const emptyTeam = await page.evaluate(async () => {
+    const reply = await fetch('/api/team', { cache: 'no-store' });
+    const data = await reply.json();
+    return {
+      inPro: Boolean(document.querySelector('.simple-team')) && Boolean(document.querySelector('.simple-pro')?.contains(document.querySelector('.simple-team'))),
+      empty: document.querySelector('[data-testid="team-empty"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      items: (data?.team?.stackDefaults?.length ?? 0) + (data?.team?.referenceCards?.length ?? 0) + (data?.team?.hardRules?.length ?? 0),
+      shareVisible: Boolean(document.querySelector('#simple-team-share')),
+      loadVisible: Boolean(document.querySelector('#simple-team-load')),
+    };
+  });
+  await page.locator('#simple-team-share').click();
+  await page.locator('#simple-share-author').fill('Priya');
+  await page.locator('input[data-share-stack="hosted-web"]').check();
+  await page.locator('input[data-share-card="raycast"]').check();
+  await page.locator('input[data-share-rule="no-emoji"]').check();
+  await page.locator('input[data-share-rule="no-fake-metrics"]').check();
+  await shotAt(page, '.simple-team-share', `${p}01-pro-team-share`);
+  await page.locator('#simple-share-write').click();
+  await page.waitForFunction(() => document.querySelector('.simple-team [role="status"]')?.textContent?.includes('Wrote vortex-team.json'), null, { timeout: 8000 });
+  const exportExists = existsSync(TEAM_EXPORT);
+  const exportRaw = exportExists ? readFileSync(TEAM_EXPORT, 'utf8') : '';
+  const exportJson = exportExists ? JSON.parse(exportRaw) : null;
+  const exportNotice = await page.evaluate(() => document.querySelector('.simple-team [role="status"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+  rmSync(TEAM_EXPORT, { force: true });
+  assert(`${p}team-export`, {
+    inProOnly: emptyTeam.inPro && emptyTeam.shareVisible && emptyTeam.loadVisible && emptyTeam.items === 0 && /No team standards loaded/.test(emptyTeam.empty),
+    wroteRootFile: exportExists && exportNotice.includes('vortex-team.json'),
+    onlyChosen: Boolean(exportJson) && Object.keys(exportJson).sort().join(',') === 'author,date,hardRules,referenceCards,stackDefaults' && exportJson.author === 'Priya' && exportJson.stackDefaults.length === 1 && exportJson.stackDefaults[0].name === 'Hosted Next.js app' && exportJson.stackDefaults[0].stackId === 'hosted-web' && exportJson.referenceCards.length === 1 && exportJson.referenceCards[0].id === 'raycast' && exportJson.hardRules.length === 2 && exportJson.hardRules.every((rule) => ['no-emoji', 'no-fake-metrics'].includes(rule.id)),
+    noPrivateData: !/taste|token|api[_-]?key|sk-|\/workspace\/|\/tmp\//i.test(exportRaw),
+    rootExportGone: !existsSync(TEAM_EXPORT),
+  });
+  console.log(`${p}01-pro-team-share`, JSON.stringify({ bytes: exportRaw.length, keys: exportJson ? Object.keys(exportJson) : [], notice: exportNotice }));
+
+  // Import with no author: preview shows no author, asks, and writes nothing before confirm.
+  const priyaFile = JSON.stringify({
+    date: '2026-12-25',
+    stackDefaults: [{ name: 'Hosted Next.js app', stackId: 'local-web' }],
+    referenceCards: [{ id: 'raycast', name: 'Raycast' }],
+    hardRules: [
+      { id: 'no-emoji', text: 'No emoji in any UI.' },
+      { id: 'no-fake-metrics', text: 'No fake metrics or invented numbers.' },
+    ],
+  }, null, 2);
+  const teamBeforeImport = existsSync(TEAM_LOCAL) ? readFileSync(TEAM_LOCAL, 'utf8') : '';
+  await page.setInputFiles('#simple-team-file', { name: 'vortex-team.json', mimeType: 'application/json', buffer: Buffer.from(priyaFile) });
+  await page.locator('.simple-team-preview').waitFor({ timeout: 8000 });
+  const previewState = await page.evaluate(async () => {
+    const reply = await fetch('/api/team', { cache: 'no-store' });
+    const data = await reply.json();
+    const preview = document.querySelector('.simple-team-preview');
+    const apply = document.querySelector('#simple-team-apply');
+    return {
+      text: preview?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      fromNoAuthor: [...(preview?.querySelectorAll('.simple-team__from') ?? [])].every((el) => el.textContent?.trim() === 'from no author'),
+      authorAsk: Boolean(document.querySelector('#simple-team-author-ask')),
+      applyDisabled: Boolean(apply?.disabled),
+      cancelVisible: Boolean(document.querySelector('#simple-team-cancel')),
+      fileItems: (data?.team?.stackDefaults?.length ?? 0) + (data?.team?.referenceCards?.length ?? 0) + (data?.team?.hardRules?.length ?? 0),
+    };
+  });
+  await shotAt(page, '.simple-team-preview', `${p}01-pro-team-preview`);
+  const beforeApplyRaw = existsSync(TEAM_LOCAL) ? readFileSync(TEAM_LOCAL, 'utf8') : '';
+  await page.locator('#simple-team-author-ask').fill('Priya');
+  await page.waitForFunction(() => document.querySelector('#simple-team-apply')?.disabled === false, null, { timeout: 3000 });
+  await page.locator('#simple-team-apply').click();
+  await page.waitForFunction(() => document.querySelector('.simple-team [role="status"]')?.textContent?.includes('Team standards loaded'), null, { timeout: 8000 });
+  const loadedTeam = await page.evaluate(async () => {
+    const reply = await fetch('/api/team', { cache: 'no-store' });
+    const data = await reply.json();
+    const rows = [...document.querySelectorAll('.simple-team__list li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+    return {
+      team: data?.team,
+      rows,
+      sectionText: document.querySelector('.simple-team')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      fromLines: [...document.querySelectorAll('.simple-team__from')].map((el) => el.textContent?.trim() ?? ''),
+      notice: document.querySelector('.simple-team [role="status"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    };
+  });
+  const loadedRaw = readFileSync(TEAM_LOCAL, 'utf8');
+  const loadedJson = JSON.parse(loadedRaw);
+  await shotAt(page, '.simple-team', `${p}01-pro-team`);
+  assert(`${p}team-import`, {
+    previewSaysNoAuthor: /From no author/.test(previewState.text) && previewState.fromNoAuthor && previewState.authorAsk && previewState.applyDisabled && previewState.cancelVisible,
+    nothingBeforeConfirm: previewState.fileItems === 0 && beforeApplyRaw === teamBeforeImport,
+    savedWithAuthor: loadedJson.author === 'Priya' && loadedJson.date === '2026-12-25' && loadedJson.stackDefaults[0].author === 'Priya' && loadedJson.referenceCards[0].author === 'Priya' && loadedJson.hardRules.every((rule) => rule.author === 'Priya'),
+    allLinesShowAuthor: loadedTeam.rows.length === 4 && loadedTeam.sectionText.includes('File author: Priya') && loadedTeam.fromLines.length === 4 && loadedTeam.fromLines.every((line) => line === 'from Priya'),
+    notice: loadedTeam.notice.includes('Team standards loaded'),
+  });
+  console.log(`${p}01-pro-team`, JSON.stringify({ author: loadedJson.author, rows: loadedTeam.rows.length, from: loadedTeam.fromLines }));
+
+  // Team hard rules are locked in the personal taste editor with author and lock icon.
+  const locked = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.simple-taste__list-team')];
+    const tasteRows = [...document.querySelectorAll('.simple-taste__list li')].filter((li) => !li.classList.contains('simple-taste__list-team'));
+    return {
+      lockedRows: rows.length,
+      texts: rows.map((row) => row.querySelector('.simple-taste__text')?.textContent?.trim() ?? ''),
+      sources: rows.map((row) => row.querySelector('.simple-taste__source')?.textContent?.trim() ?? ''),
+      locks: rows.filter((row) => row.querySelector('svg')).length,
+      removeInsideLocked: rows.reduce((sum, row) => sum + row.querySelectorAll('.simple-taste__remove').length, 0),
+      personalTaste: tasteRows.length,
+      personalRemove: document.querySelectorAll('.simple-taste__remove').length,
+    };
+  });
+  await shotAt(page, '.simple-taste', `${p}01-pro-team-rules`);
+  assert(`${p}team-locked-rules`, {
+    lockedInTasteEditor: locked.lockedRows === 2 && locked.locks === 2 && locked.removeInsideLocked === 0,
+    showsAuthor: locked.sources.every((source) => source === 'from Priya') && locked.texts.some((text) => text.includes('No emoji in any UI.')),
+    personalStays: locked.personalTaste >= 10 && locked.personalRemove === 10,
+  });
+  console.log(`${p}01-pro-team-rules`, JSON.stringify({ locked: locked.lockedRows, personal: locked.personalTaste, sources: locked.sources }));
+
+  // Screen 2 uses the team stack default and shared card ranking, with author and clash reason.
+  await page.locator('#v2-idea').fill(BARBER);
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  await loadAllImages(page);
+  const s2team = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.simple-cards .v2-card')];
+    const raycast = cards.find((card) => card.getAttribute('data-card') === 'raycast');
+    return {
+      stackLine: document.querySelector('.simple-stackline')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      order: cards.map((card) => card.getAttribute('data-card')),
+      raycastIndex: cards.findIndex((card) => card.getAttribute('data-card') === 'raycast'),
+      sharedBadge: raycast?.querySelector('.v2-card__badge--shared')?.textContent?.trim() ?? '',
+      sharedReason: raycast?.querySelector('.v2-card__reason')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    };
+  });
+  await page.locator('#simple-stack-toggle').click();
+  const stackOptions = await page.evaluate(() => [...document.querySelectorAll('#v2-stack option')].map((el) => el.textContent?.replace(/\s+/g, ' ').trim() ?? ''));
+  await page.locator('#simple-stack-toggle').click();
+  await shot(page, `${p}02-designs-team`);
+  await shotAt(page, '.simple-cards .v2-card[data-card="raycast"]', `${p}02-designs-team-cards`);
+  assert(`${p}team-screen2`, {
+    stackLineTeam: /Hosted Next\.js app\./.test(s2team.stackLine) && /Team default from Priya\. Builds with Local web app\. Team wins over your personal default\./.test(s2team.stackLine),
+    stackOptionTeam: stackOptions.some((line) => line.includes('Hosted Next.js app (from Priya)')),
+    sharedCardVisible: s2team.raycastIndex >= 0 && s2team.sharedBadge === 'Shared from Priya' && s2team.sharedReason.includes('shared from Priya'),
+    sharedCardRanksUp: s2team.raycastIndex === 2 && s2team.order[0] === 'obsidian' && s2team.order[1] === 'audius',
+    noSideways: s2team.scrollWidth <= s2team.clientWidth,
+  });
+  console.log(`${p}02-designs-team`, JSON.stringify({ stackLine: s2team.stackLine, raycastIndex: s2team.raycastIndex, badge: s2team.sharedBadge, reason: s2team.sharedReason }));
+
+  // Make one real pick so SkillOpt has data to prove the remove path leaves it untouched.
+  await page.locator('.simple-cards .v2-card[data-card="raycast"] .v2-card__pick').click();
+  await page.waitForFunction(async () => {
+    const reply = await fetch('/api/skillopt', { cache: 'no-store' });
+    const data = await reply.json();
+    return (data?.state?.totalEvents ?? 0) > 0;
+  }, null, { timeout: 8000 });
+
+  // Screen 3 shows team notes, 15 checks, and linter rules named team rule from Priya.
+  await page.locator('#simple-to-summary').click();
+  await page.locator('.simple-summary').waitFor({ timeout: 10000 });
+  const s3team = await summaryStats(page);
+  assert(`${p}team-screen3`, {
+    teamStackNote: s3team.tasteNotes.some((note) => note.includes('Team default from Priya. Builds with Local web app. Team wins over your personal default.')) && s3team.tasteNotes.some((note) => note.includes('Team stack defaults: Hosted Next.js app from Priya')),
+    teamRulesNote: s3team.tasteNotes.some((note) => note.includes('Team rules:') && note.includes('from Priya') && note.includes('No emoji in any UI.')),
+    checksCount: s3team.checkMeta.includes('15 of 15 checks'),
+    quietPass: s3team.checkLine.startsWith('Prompt check passed') && s3team.checkOpen === false,
+    noSideways: s3team.scrollWidth <= s3team.clientWidth,
+  });
+  await shot(page, `${p}03-summary-team`);
+  await page.locator('.simple-check__summary').click();
+  await page.waitForFunction(() => document.querySelectorAll('.simple-rule').length === 15, null, { timeout: 5000 });
+  const rulesOpen = await page.evaluate(() => {
+    const rules = [...document.querySelectorAll('.simple-rule')].map((el) => ({
+      name: el.querySelector('.simple-rule__name')?.textContent?.trim() ?? '',
+      pass: el.classList.contains('is-pass'),
+      id: el.getAttribute('data-rule') ?? '',
+    }));
+    return { rules, teamRules: rules.filter((rule) => rule.name === 'team rule from Priya') };
+  });
+  await shotAt(page, '.simple-check', `${p}03-summary-team-rules`);
+  assert(`${p}team-linter-rules`, {
+    fifteenRules: rulesOpen.rules.length === 15 && rulesOpen.rules.every((rule) => rule.pass),
+    twoTeamRules: rulesOpen.teamRules.length === 2 && rulesOpen.teamRules.every((rule) => rule.id.startsWith('team-rule-')),
+  });
+  console.log(`${p}03-summary-team`, JSON.stringify({ notes: s3team.tasteNotes.filter((note) => note.includes('Team') || note.includes('team')), meta: s3team.checkMeta }));
+  await page.locator('.simple-check__summary').click();
+
+  // Remove path: navigate back to screen 1, confirm twice, clear only team standards.
+  await page.locator('.simple-back').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 10000 });
+  await page.locator('.simple-back').click();
+  await page.locator('#v2-idea').waitFor({ timeout: 10000 });
+  const beforeRemove = await page.evaluate(async () => {
+    const tasteReply = await fetch('/api/taste', { cache: 'no-store' });
+    const taste = await tasteReply.json();
+    const learnReply = await fetch('/api/skillopt', { cache: 'no-store' });
+    const learn = await learnReply.json();
+    return { tasteLines: taste?.taste?.lines?.length ?? -1, totalEvents: learn?.state?.totalEvents ?? -1 };
+  });
+  const tasteRawBefore = existsSync(TASTE_LOCAL) ? readFileSync(TASTE_LOCAL, 'utf8') : '';
+  const skilloptRawBefore = existsSync(SKILLOPT_LOCAL) ? readFileSync(SKILLOPT_LOCAL, 'utf8') : '';
+  await page.locator('.simple-pro summary').click();
+  await page.locator('#simple-team-remove').waitFor({ timeout: 5000 });
+  await page.locator('#simple-team-remove').click();
+  await page.locator('#simple-team-remove-yes').waitFor({ timeout: 3000 });
+  const removeAsk = await page.evaluate(() => document.querySelector('.simple-team .simple-confirm')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+  await shotAt(page, '.simple-team', `${p}01-pro-team-remove`);
+  await page.locator('#simple-team-remove-no').click();
+  await page.waitForFunction(() => !document.querySelector('#simple-team-remove-yes'), null, { timeout: 3000 });
+  const afterCancel = JSON.parse(readFileSync(TEAM_LOCAL, 'utf8'));
+  await page.locator('#simple-team-remove').click();
+  await page.locator('#simple-team-remove-yes').click();
+  await page.waitForFunction(() => Boolean(document.querySelector('[data-testid="team-empty"]')), null, { timeout: 8000 });
+  const afterRemove = await page.evaluate(async () => {
+    const tasteReply = await fetch('/api/taste', { cache: 'no-store' });
+    const taste = await tasteReply.json();
+    const learnReply = await fetch('/api/skillopt', { cache: 'no-store' });
+    const learn = await learnReply.json();
+    const teamReply = await fetch('/api/team', { cache: 'no-store' });
+    const team = await teamReply.json();
+    return {
+      tasteLines: taste?.taste?.lines?.length ?? -1,
+      totalEvents: learn?.state?.totalEvents ?? -1,
+      team,
+      removeGone: !document.querySelector('#simple-team-remove'),
+      emptyText: document.querySelector('[data-testid="team-empty"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      notice: document.querySelector('.simple-team [role="status"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    };
+  });
+  const cleared = JSON.parse(readFileSync(TEAM_LOCAL, 'utf8'));
+  assert(`${p}team-remove`, {
+    asksFirst: /Remove team standards\? Personal taste and learning stay\./.test(removeAsk) && /Yes, remove/.test(removeAsk) && /Cancel/.test(removeAsk),
+    cancelKeeps: afterCancel.stackDefaults.length === 1 && afterCancel.referenceCards.length === 1 && afterCancel.hardRules.length === 2,
+    clearedFile: cleared.stackDefaults.length === 0 && cleared.referenceCards.length === 0 && cleared.hardRules.length === 0 && cleared.author === '',
+    uiCleared: afterRemove.removeGone && /No team standards loaded/.test(afterRemove.emptyText) && afterRemove.notice.includes('Team standards removed. Taste and learning stay.'),
+    tasteUntouched: beforeRemove.tasteLines === 10 && afterRemove.tasteLines === 10 && (existsSync(TASTE_LOCAL) ? readFileSync(TASTE_LOCAL, 'utf8') : '') === tasteRawBefore,
+    skilloptHasData: beforeRemove.totalEvents > 0,
+    skilloptUntouched: beforeRemove.totalEvents > 0 && beforeRemove.totalEvents === afterRemove.totalEvents && (existsSync(SKILLOPT_LOCAL) ? readFileSync(SKILLOPT_LOCAL, 'utf8') : '') === skilloptRawBefore,
+  });
+  console.log(`${p}01-pro-team-remove`, JSON.stringify({ ask: removeAsk, tasteBefore: beforeRemove.tasteLines, tasteAfter: afterRemove.tasteLines, events: afterRemove.totalEvents }));
+  await context.close();
+}
 
 async function skilloptFlow(width, height, tag) {
   await fetch(`${BASE}/api/skillopt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset' }) });
@@ -590,11 +849,16 @@ async function skilloptFlow(width, height, tag) {
   await context.close();
 }
 
+await resetTeam();
 await runFlow(1440, 900, '1440');
 await runFlow(375, 812, '375');
+await teamFlow(1440, 900, '1440');
+await teamFlow(375, 812, '375');
+await resetTeam();
 await thinIdeaCheck();
 await skilloptFlow(1440, 900, '1440');
 await skilloptFlow(375, 812, '375');
+rmSync(TEAM_EXPORT, { force: true });
 
 await browser.close();
 if (errors.length > 0) {
@@ -602,7 +866,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log('SIMPLE_SHOTS_OK', JSON.stringify({
-  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-03-summary', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-03-summary', '375-04-run', '375-04-run-done'],
+  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-01-pro-team-share', '1440-01-pro-team-preview', '1440-01-pro-team', '1440-01-pro-team-rules', '1440-01-pro-team-remove', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-02-designs-team', '1440-02-designs-team-cards', '1440-03-summary', '1440-03-summary-team', '1440-03-summary-team-rules', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-01-pro-team-share', '375-01-pro-team-preview', '375-01-pro-team', '375-01-pro-team-rules', '375-01-pro-team-remove', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-02-designs-team', '375-02-designs-team-cards', '375-03-summary', '375-03-summary-team', '375-03-summary-team-rules', '375-04-run', '375-04-run-done'],
   checks: doneChecks,
   consoleErrors: errors.length,
 }));

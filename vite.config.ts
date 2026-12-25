@@ -9,6 +9,7 @@ import { isSkillOptEvent } from './src/v2/skillopt.ts';
 import { loadSkillOpt, recordSkillOptEvent, resetSkillOpt } from './src/v2/skilloptStore.ts';
 import { TASTE_LIMIT, tasteToday } from './src/v2/taste.ts';
 import { addTaste, loadTaste, removeTaste } from './src/v2/tasteStore.ts';
+import { clearTeam, importTeamFromFile, loadTeam, previewTeamFromFile, writeTeamExport } from './src/v2/teamStore.ts';
 
 interface ReqLike {
   method?: string;
@@ -44,7 +45,8 @@ function freeLanePlugin(): Plugin {
       path !== '/api/edit' &&
       path !== '/api/run' &&
       path !== '/api/skillopt' &&
-      path !== '/api/taste'
+      path !== '/api/taste' &&
+      path !== '/api/team'
     ) {
       next();
       return;
@@ -58,6 +60,10 @@ function freeLanePlugin(): Plugin {
     if (path === '/api/taste' && req.method === 'GET') {
       const taste = loadTaste();
       res.end(JSON.stringify({ ok: true, taste, full: taste.lines.length >= TASTE_LIMIT, limit: TASTE_LIMIT }));
+      return;
+    }
+    if (path === '/api/team' && req.method === 'GET') {
+      res.end(JSON.stringify({ ok: true, team: loadTeam() }));
       return;
     }
     if (req.method !== 'POST') {
@@ -79,13 +85,90 @@ function freeLanePlugin(): Plugin {
           return;
         }
         let raw = '';
-        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown; text?: unknown; index?: unknown } = {};
+        let parsedBody: {
+          raw?: unknown;
+          instruction?: unknown;
+          session?: unknown;
+          brief?: unknown;
+          action?: unknown;
+          event?: unknown;
+          text?: unknown;
+          index?: unknown;
+          content?: unknown;
+          author?: unknown;
+          date?: unknown;
+          stackDefaults?: unknown;
+          referenceCards?: unknown;
+          hardRules?: unknown;
+        } = {};
         try {
-          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown; text?: unknown; index?: unknown };
+          parsedBody = JSON.parse(body || '{}') as typeof parsedBody;
           if (typeof parsedBody.raw === 'string') raw = parsedBody.raw.slice(0, 20000);
         } catch {
           res.statusCode = 400;
           res.end(JSON.stringify({ ok: false, reason: 'bad json' }));
+          return;
+        }
+        if (path === '/api/team') {
+          if (parsedBody.action === 'remove') {
+            res.end(JSON.stringify({ ok: true, team: clearTeam() }));
+            return;
+          }
+          if (parsedBody.action === 'preview' || parsedBody.action === 'import') {
+            const content = typeof parsedBody.content === 'string' ? parsedBody.content.slice(0, 100000) : '';
+            const author = typeof parsedBody.author === 'string' ? parsedBody.author.slice(0, 80) : '';
+            const current = loadTeam();
+            if (parsedBody.action === 'preview') {
+              const result = previewTeamFromFile(current, content, author);
+              if (!result.ok) {
+                res.statusCode = 400;
+                res.end(JSON.stringify({ ok: false, reason: result.reason }));
+                return;
+              }
+              res.end(JSON.stringify({ ok: true, preview: result.preview }));
+              return;
+            }
+            if (content.trim().length === 0) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, reason: 'Choose a vortex-team.json file first.' }));
+              return;
+            }
+            const result = importTeamFromFile(current, content, author);
+            if (!result.ok) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, reason: result.reason }));
+              return;
+            }
+            res.end(JSON.stringify({ ok: true, team: result.team, events: result.events, authorMissing: result.authorMissing, warnings: result.warnings }));
+            return;
+          }
+          if (parsedBody.action === 'export') {
+            const author = typeof parsedBody.author === 'string' ? parsedBody.author : '';
+            if (author.trim().length === 0) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, reason: 'Add an author name to share.' }));
+              return;
+            }
+            try {
+              const stackDefaults = Array.isArray(parsedBody.stackDefaults) ? (parsedBody.stackDefaults as Array<{ name: string; stackId: string }>) : [];
+              const referenceCards = Array.isArray(parsedBody.referenceCards) ? (parsedBody.referenceCards as Array<{ id: string; name?: string }>) : [];
+              const hardRules = Array.isArray(parsedBody.hardRules) ? (parsedBody.hardRules as Array<{ id?: string; text: string }>) : [];
+              const exported = writeTeamExport({
+                author,
+                date: typeof parsedBody.date === 'string' ? parsedBody.date : undefined,
+                stackDefaults,
+                referenceCards,
+                hardRules,
+              });
+              res.end(JSON.stringify({ ok: true, file: exported.file, bytes: exported.bytes, payload: exported.payload }));
+            } catch (error) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, reason: error instanceof Error ? error.message : 'Could not write the share file.' }));
+            }
+            return;
+          }
+          res.statusCode = 400;
+          res.end(JSON.stringify({ ok: false, reason: 'bad team action' }));
           return;
         }
         if (path === '/api/taste') {

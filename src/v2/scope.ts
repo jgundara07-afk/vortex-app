@@ -1,6 +1,7 @@
 import { CATALOG, catalogItem } from '../v3/catalog.ts';
 import { ensureConsents, syncDecisions } from '../v3/linter.ts';
-import { recommendStack, stackById } from '../v3/stacks.ts';
+import { recommendStack } from '../v3/stacks.ts';
+import { resolveTeamStack, type TeamStandards } from './team.ts';
 import type { Session } from '../v3/schema.ts';
 
 /** One editable line for Scope, built from the chosen functions and own adds. */
@@ -26,7 +27,7 @@ function matchFunction(token: string): string | null {
  * Turns the edited Scope line back into functions and own adds.
  * Unknown phrases are kept word for word as own adds. Capture is always on.
  */
-export function applyScope(session: Session, textRaw: string): Session {
+export function applyScope(session: Session, textRaw: string, team?: TeamStandards | null): Session {
   const tokens = textRaw
     .split(/[,;\n·]+/)
     .map((part) => part.trim())
@@ -42,7 +43,7 @@ export function applyScope(session: Session, textRaw: string): Session {
     }
   });
   const functionIds = [...functions];
-  const current = stackById(session.stackId);
+  const current = resolveTeamStack(session.stackId, team).base;
   const needsCli = functionIds.includes('cli');
   const needsServer = CATALOG.some((item) => functionIds.includes(item.id) && item.needsServer);
   const stackId = (needsCli && !current.caps.cli) || (needsServer && !current.caps.server) ? recommendStack(functionIds, session.raw) : session.stackId;

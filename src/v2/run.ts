@@ -1,9 +1,9 @@
 import { CATALOG } from '../v3/catalog.ts';
 import type { Session } from '../v3/schema.ts';
-import { stackById } from '../v3/stacks.ts';
 import type { V2Compiled } from './contracts.ts';
 import { deriveFirstActionFromIdea, deriveNameFromIdea, deriveScopeFromIdea } from './infer.ts';
 import { cardById, resolveCardTokens } from './refcards.ts';
+import { resolveTeamStack, type TeamStandards } from './team.ts';
 
 export type AgentId = 'lead' | 'plan' | 'design' | 'build' | 'qa';
 export type AgentState = 'idle' | 'working' | 'waiting' | 'done' | 'failed';
@@ -184,17 +184,18 @@ function snippetSummary(snippet: string[]): string {
 }
 
 /** Real scripted local run plan built from the session and compiled prompt. No model needed. */
-export function buildRun(session: Session, compiled: V2Compiled, source: RunSource = 'local', modelLines?: string[], model?: string): RunState {
+export function buildRun(session: Session, compiled: V2Compiled, source: RunSource = 'local', modelLines?: string[], model?: string, team?: TeamStandards | null): RunState {
   const card = cardById(session.look.reference);
   const tokens = resolveCardTokens(card.id, session.look.accentFrom);
-  const stack = stackById(session.stackId);
+  const resolvedStack = resolveTeamStack(session.stackId, team);
+  const stack = resolvedStack.base;
   const product = productName(session);
   const scope = scopeList(session);
   const done: DoneItem[] = [
     { id: 'scope', label: 'Scope mapped to a done list', detail: scope.slice(0, 3).join(', ') || product, done: false },
     { id: 'card', label: `Reference card linked: ${card.name}`, detail: `${card.closeTo}, ${card.category}`, done: false },
     { id: 'tokens', label: 'Token file written', detail: `ground ${tokens.ground}, surface ${tokens.surface}, ink ${tokens.ink}, accent ${tokens.accent}, radius ${tokens.radius}px`, done: false },
-    { id: 'stack', label: `Stack scaffold ready: ${stack.name}`, detail: `${stack.libs.length} libraries at pinned versions`, done: false },
+    { id: 'stack', label: `Stack scaffold ready: ${resolvedStack.name}`, detail: `${stack.libs.length} libraries at pinned versions`, done: false },
     { id: 'screen', label: `Main screen built: ${product}`, detail: `Layout works at 1440px and 375px with no sideways scroll.`, done: false },
     { id: 'path', label: `Core path built: ${scope.slice(0, 2).join(' + ') || product}`, detail: 'One working path from the first screen to the done state.', done: false },
     { id: 'states', label: 'Empty, loading, error and done states built', detail: 'Each state is reachable and shows plain words.', done: false },
@@ -285,7 +286,7 @@ export function percentDone(done: DoneItem[]): number {
  * Advances the local scripted run by one tick, or resolves a checkpoint.
  * The percent only changes when a definition-of-done item flips to done.
  */
-export function advanceRun(run: RunState, event: RunEvent, session: Session, compiled: V2Compiled, now: Date = new Date()): RunState {
+export function advanceRun(run: RunState, event: RunEvent, session: Session, compiled: V2Compiled, now: Date = new Date(), team?: TeamStandards | null): RunState {
   if (run.status === 'done') return run;
   if (event.type === 'accept' || event.type === 'send-back') {
     const cp = run.checkpoint;
@@ -339,7 +340,8 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, com
   const next = cloneRun(run);
   const card = cardById(session.look.reference);
   const tokens = resolveCardTokens(card.id, session.look.accentFrom);
-  const stack = stackById(session.stackId);
+  const resolvedStack = resolveTeamStack(session.stackId, team);
+  const stack = resolvedStack.base;
   const product = productName(session);
   const slug = slugOf(product);
   const scope = scopeList(session);
@@ -387,7 +389,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, com
         `+ --radius: ${tokens.radius}px;`,
       ]);
       next.stage = 3;
-      narrate(next, `Design wrote the token file from ${card.name}.`, `Build scaffolds ${stack.name} and starts the main screen.`, 'Nothing yet.');
+      narrate(next, `Design wrote the token file from ${card.name}.`, `Build scaffolds ${resolvedStack.name} and starts the main screen.`, 'Nothing yet.');
       break;
     }
     case 3: {

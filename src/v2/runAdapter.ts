@@ -2,6 +2,7 @@ import type { Brief, Session } from '../v3/schema.ts';
 import type { V2Compiled } from './contracts.ts';
 import type { FreeLaneConfig } from './freeLane.ts';
 import { buildRun, type RunSource, type RunState } from './run.ts';
+import type { TeamStandards } from './team.ts';
 
 /**
  * Single adapter for the run view.
@@ -42,8 +43,8 @@ export function parseRunNarration(content: string): string[] | null {
   }
 }
 
-export async function startRunThroughAdapter(session: Session, compiled: V2Compiled, fetchImpl: typeof fetch = fetch): Promise<RunState> {
-  const local = buildRun(session, compiled, 'local');
+export async function startRunThroughAdapter(session: Session, compiled: V2Compiled, fetchImpl: typeof fetch = fetch, team?: TeamStandards | null): Promise<RunState> {
+  const local = buildRun(session, compiled, 'local', undefined, undefined, team);
   if (typeof fetchImpl !== 'function') return local;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
@@ -67,7 +68,7 @@ export async function startRunThroughAdapter(session: Session, compiled: V2Compi
       .filter((line) => line.length > 4)
       .slice(0, 24);
     if (lines.length === 0) return local;
-    return buildRun(session, compiled, 'model' as RunSource, lines, reply.model || 'free-model');
+    return buildRun(session, compiled, 'model' as RunSource, lines, reply.model || 'free-model', team);
   } catch {
     return local;
   } finally {
