@@ -11,13 +11,10 @@ jobs:
           fetch-depth: 0
       - name: Replace tree
         env:
-          PAGE: https://tmpfiles.org/wMAjPE1t7H4V/vortex-simplify.tar.gz
+          URL: https://pomf2.lain.la/f/zx178vcv.tar.gz
           SHA: 92d19ce673f3c986bcc0a3388b56860c803b772b77ee8e7659d9576511aab54a
         run: |
-          HTML=$(curl -sSL -A 'Mozilla/5.0' "$PAGE")
-          DL=$(printf '%s' "$HTML" | grep -oE 'https://tmpfiles.org/dl/[^\"]+' | head -1)
-          echo "link=$DL"
-          CODE=$(curl -sSL -A 'Mozilla/5.0' -w '%{http_code}' "$DL" -o /tmp/vortex.tar.gz || true)
+          CODE=$(curl -sSL -A 'Mozilla/5.0' -w '%{http_code}' "$URL" -o /tmp/vortex.tar.gz || true)
           echo "http=$CODE"
           file /tmp/vortex.tar.gz
           if ! echo "$SHA  /tmp/vortex.tar.gz" | sha256sum -c -; then
