@@ -4,7 +4,7 @@ import type { Brief } from '../v3/schema.ts';
 export type SourceKind = 'local' | 'model';
 
 export interface V2Question {
-  id: 'name' | 'users' | 'goal';
+  id: 'name' | 'users' | 'goal' | 'scope';
   label: string;
 }
 
@@ -35,6 +35,7 @@ export interface V2Compiled {
   wordCount: number;
   lintPass: boolean;
   lintChecks: number;
+  lintPassed: number;
   lintFailed: string[];
   parts: number;
 }

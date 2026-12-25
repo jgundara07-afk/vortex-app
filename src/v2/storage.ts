@@ -28,7 +28,7 @@ export function loadV2(): V2Saved | null {
       ready: Boolean(data.ready),
       scopeText: typeof data.scopeText === 'string' ? data.scopeText : '',
       source: data.source && data.source.kind === 'model' ? { kind: 'model', model: data.source.model } : { kind: 'local' },
-      questions: Array.isArray(data.questions) ? data.questions.filter((q) => q && (q.id === 'name' || q.id === 'users' || q.id === 'goal')).slice(0, 3) : [],
+      questions: Array.isArray(data.questions) ? data.questions.filter((q) => q && (q.id === 'name' || q.id === 'users' || q.id === 'goal' || q.id === 'scope')).slice(0, 3) : [],
     };
   } catch {
     return null;

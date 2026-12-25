@@ -8,8 +8,17 @@ import type { SourceKind } from './contracts.ts';
 import { inferLocal, inferWithFreeLane, questionsFor, sessionFromInfer } from './infer.ts';
 import { fixSessionForRule, lintPrompt } from './lint.ts';
 import { CATEGORIES, CATEGORY_LABELS, categoryCounts, type Category } from './library.ts';
-import { rankLibrary } from './rank.ts';
+import { guessCategory, rankLibrary } from './rank.ts';
 import { cardById, resolveCardTokens, type DesignCard } from './refcards.ts';
+import {
+  applySkillOptEvent,
+  bestLearnedStack,
+  emptySkillOpt,
+  normalizeSkillOpt,
+  stackLearnedReason,
+  type SkillOptEvent,
+  type SkillOptState,
+} from './skillopt.ts';
 import { applyScope, scopeFromFunctions } from './scope.ts';
 import { loadV2, saveV2 } from './storage.ts';
 import { advanceRun, buildRun, doneCount, percentDone, runAgents, runStill, type RunState, type RunStill } from './run.ts';
@@ -79,6 +88,7 @@ function PaletteDots({ card }: { card: DesignCard }) {
 
 function SimpleCard({
   card,
+  reason,
   isBase,
   isAccent,
   eager,
@@ -86,6 +96,7 @@ function SimpleCard({
   onAccent,
 }: {
   card: DesignCard;
+  reason: string;
   isBase: boolean;
   isAccent: boolean;
   eager: boolean;
@@ -117,6 +128,7 @@ function SimpleCard({
         </span>
         <span className="v2-card__name">{card.name}</span>
         <span className="v2-card__line">{card.why}</span>
+        <span className="v2-card__reason">{reason}</span>
       </button>
       <div className="v2-card__foot">
         <PaletteDots card={card} />
@@ -138,12 +150,14 @@ function AssumptionLines({
   idPrefix,
   onBrief,
   onScope,
+  onEdit,
 }: {
   session: Session;
   scopeText: string;
   idPrefix: string;
   onBrief: (key: 'name' | 'users' | 'goal', value: string) => void;
   onScope: (value: string) => void;
+  onEdit?: (field: string) => void;
 }) {
   return (
     <div className="simple-assumptions">
@@ -154,6 +168,13 @@ function AssumptionLines({
           type="text"
           maxLength={80}
           value={session.brief.name}
+          onFocus={(event) => {
+            event.currentTarget.dataset.before = event.currentTarget.value;
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('name');
+            delete event.currentTarget.dataset.before;
+          }}
           onChange={(event) => onBrief('name', event.target.value)}
         />
       </label>
@@ -164,6 +185,13 @@ function AssumptionLines({
           type="text"
           maxLength={400}
           value={session.brief.users}
+          onFocus={(event) => {
+            event.currentTarget.dataset.before = event.currentTarget.value;
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('users');
+            delete event.currentTarget.dataset.before;
+          }}
           onChange={(event) => onBrief('users', event.target.value)}
         />
       </label>
@@ -174,6 +202,13 @@ function AssumptionLines({
           type="text"
           maxLength={600}
           value={scopeText}
+          onFocus={(event) => {
+            event.currentTarget.dataset.before = event.currentTarget.value;
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('scope');
+            delete event.currentTarget.dataset.before;
+          }}
           onChange={(event) => onScope(event.target.value)}
         />
       </label>
@@ -184,6 +219,13 @@ function AssumptionLines({
           type="text"
           maxLength={400}
           value={session.brief.goal}
+          onFocus={(event) => {
+            event.currentTarget.dataset.before = event.currentTarget.value;
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('goal');
+            delete event.currentTarget.dataset.before;
+          }}
           onChange={(event) => onBrief('goal', event.target.value)}
         />
       </label>
@@ -193,70 +235,43 @@ function AssumptionLines({
 
 function StillSvg({ still }: { still: RunStill }) {
   const phone = still.kind === 'mobile';
-  const W = phone ? 375 : 1440;
-  const H = phone ? 812 : 900;
-  const pad = phone ? 20 : 56;
-  const rowStart = phone ? 290 : 386;
-  const rowH = phone ? 64 : 74;
-  const sans = 'Archivo, system-ui, sans-serif';
-  const mono = 'IBM Plex Mono, monospace';
-  const title = still.title.length > (phone ? 20 : 34) ? `${still.title.slice(0, phone ? 19 : 33)}…` : still.title;
-  const subtitle = still.subtitle.length > (phone ? 38 : 84) ? `${still.subtitle.slice(0, phone ? 37 : 83)}…` : still.subtitle;
+  const files = still.codeFiles ?? [];
   return (
-    <svg
-      className={`v5-still-svg${phone ? ' is-phone' : ''}`}
-      viewBox={`0 0 ${W} ${H}`}
+    <div
+      className={`v5-still-svg v5-code-still${phone ? ' is-phone' : ''}`}
       role="img"
-      aria-label={`${still.kind} checkpoint still for ${still.title}, drawn from the compiled prompt tokens`}
+      aria-label={`${still.kind} checkpoint code still for ${still.title}, real files written in this run`}
+      style={{ background: still.ground, color: still.ink, borderColor: still.line }}
     >
-      <rect width={W} height={H} fill={still.ground} />
-      <rect x={0} y={0} width={W} height={phone ? 64 : 72} fill={still.surface} />
-      <text x={pad} y={phone ? 40 : 44} fill={still.ink} fontFamily={sans} fontSize={phone ? 13 : 15} fontWeight={700} letterSpacing="0.12em">
-        {still.brand.slice(0, phone ? 22 : 44)}
-      </text>
-      <rect x={W - pad - (phone ? 68 : 88)} y={phone ? 18 : 21} width={phone ? 68 : 88} height={phone ? 28 : 30} rx={still.radius} fill={still.accent} />
-      <text x={W - pad - (phone ? 34 : 44)} y={phone ? 37 : 41} fill={still.ground} textAnchor="middle" fontFamily={sans} fontSize={phone ? 11 : 12} fontWeight={600}>
-        Start
-      </text>
-      <text x={pad} y={phone ? 138 : 214} fill={still.ink} fontFamily={sans} fontSize={phone ? 34 : 64} fontWeight={700} letterSpacing="-0.02em">
-        {title}
-      </text>
-      <text x={pad} y={phone ? 176 : 258} fill={still.soft} fontFamily={sans} fontSize={phone ? 15 : 22}>
-        {subtitle}
-      </text>
-      <rect x={pad} y={phone ? 204 : 288} width={phone ? 196 : 236} height={phone ? 46 : 54} rx={still.radius} fill={still.accent} />
-      <text x={pad + (phone ? 98 : 118)} y={phone ? 233 : 321} fill={still.ground} textAnchor="middle" fontFamily={sans} fontSize={phone ? 14 : 16} fontWeight={600}>
-        {still.cta.slice(0, 24)}
-      </text>
-      {still.items.map((item, index) => {
-        const y = rowStart + index * rowH;
-        const cy = y + (rowH - 12) / 2;
-        const label = item.length > (phone ? 25 : 46) ? `${item.slice(0, phone ? 24 : 45)}…` : item;
-        return (
-          <g key={`${item}-${index}`}>
-            <rect x={pad} y={y} width={W - pad * 2} height={rowH - 12} rx={still.radius} fill={still.surface} stroke={still.line} />
-            <circle cx={pad + 22} cy={cy} r={5} fill={still.accent} />
-            <text x={pad + 40} y={cy + 5} fill={still.ink} fontFamily={sans} fontSize={phone ? 14 : 18}>
-              {label}
-            </text>
-            <text x={W - pad - 18} y={cy + 4} fill={still.soft} textAnchor="end" fontFamily={mono} fontSize={phone ? 10 : 12}>
-              READY
-            </text>
-          </g>
-        );
-      })}
-      {still.note && (
-        <g>
-          <rect x={pad} y={H - (phone ? 102 : 94)} width={W - pad * 2} height={phone ? 44 : 46} rx={still.radius} fill={still.surface} stroke={still.accent} />
-          <text x={pad + 12} y={H - (phone ? 75 : 66)} fill={still.ink} fontFamily={sans} fontSize={phone ? 12 : 15}>
-            {`Note: ${still.note.slice(0, phone ? 38 : 96)}${still.note.length > (phone ? 38 : 96) ? '…' : ''}`}
-          </text>
-        </g>
+      <div className="v5-code-still__head" style={{ background: still.surface, borderColor: still.line }}>
+        <span className="v5-code-still__brand" style={{ color: still.ink }}>{still.brand}</span>
+        <span className="v5-code-still__tag" style={{ background: still.accent, color: still.ground }}>
+          {phone ? '375 x 812' : '1440 x 900'}
+        </span>
+      </div>
+      <div className="v5-code-still__meta" style={{ color: still.soft }}>
+        {still.cardName}, round {still.round}, {files.length} files written so far
+      </div>
+      {files.length === 0 ? (
+        <p className="v5-code-still__empty" style={{ color: still.soft }}>No code files written yet.</p>
+      ) : (
+        files.map((file) => (
+          <div className="v5-code-still__file" key={file.file}>
+            <div className="v5-code-still__filehead" style={{ background: still.surface, borderColor: still.line, color: still.soft }}>
+              {file.file}
+            </div>
+            <pre className="v5-code-still__pre" style={{ color: still.ink }}>
+              <code>{file.lines.join('\n')}</code>
+            </pre>
+          </div>
+        ))
       )}
-      <text x={pad} y={H - 16} fill={still.soft} fontFamily={mono} fontSize={phone ? 10 : 12} letterSpacing="0.04em">
-        {`TOKENS: ${still.cardName}, ROUND ${still.round}`}
-      </text>
-    </svg>
+      {still.note && (
+        <div className="v5-code-still__note" style={{ borderColor: still.accent, background: still.surface, color: still.ink }}>
+          Note: {still.note}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -403,7 +418,7 @@ function RunPanel({
             <figure className="v5-still" data-testid="run-still">
               <StillSvg still={still} />
               <figcaption>
-                Checkpoint still, {still.kind === 'mobile' ? '375 x 812' : '1440 x 900'}, round {still.round}. Drawn from the compiled prompt tokens. Local demo still, not a screenshot of a built app.
+                Checkpoint code still, {still.kind === 'mobile' ? '375 x 812' : '1440 x 900'}, round {still.round}. Real files written so far: {still.codeFiles.map((file) => file.file).join(', ') || 'none'}. Local demo still, not a screenshot of a built app.
               </figcaption>
             </figure>
           )}
@@ -514,15 +529,42 @@ export default function V2App() {
   const [runNote, setRunNote] = useState('');
   const [runError, setRunError] = useState('');
   const [startingRun, setStartingRun] = useState(false);
+  const [learning, setLearning] = useState<SkillOptState>(() => emptySkillOpt());
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [learnNotice, setLearnNotice] = useState('');
   const runRef = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | null>(null);
+  const skillQueue = useRef<Promise<void>>(Promise.resolve());
 
   const dial = effectiveDial(skill, time);
-  const questions = useMemo(() => (ready ? questionsFor(session.brief) : []), [ready, session.brief]);
+  const questions = useMemo(
+    () => (ready ? questionsFor(session.brief, scopeFromFunctions(session.functions, session.ownAdds)) : []),
+    [ready, session.brief, session.functions, session.ownAdds],
+  );
+  const ideaCategory = useMemo(() => guessCategory(raw), [raw]);
+  const stackIds = useMemo(() => STACKS.map((entry) => entry.id), []);
+  const learnedStack = useMemo(() => bestLearnedStack(learning, ideaCategory, stackIds), [learning, ideaCategory, stackIds]);
 
   useEffect(() => {
     saveV2({ raw, session, dial, ready, scopeText, source, questions });
   }, [raw, session, dial, ready, scopeText, source, questions]);
+
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      try {
+        const response = await fetch('/api/skillopt', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = (await response.json()) as { ok?: boolean; state?: unknown };
+        if (alive && data.ok && data.state) setLearning(normalizeSkillOpt(data.state));
+      } catch {
+        // No local endpoint: keep the empty state and learn in memory for this session.
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(
     () => () => {
@@ -535,13 +577,19 @@ export default function V2App() {
   const card = cardById(session.look.reference);
   const accent = session.look.accentFrom && session.look.accentFrom !== card.id ? cardById(session.look.accentFrom) : null;
   const stack = stackById(session.stackId);
-  const recommended = recommendStack(session.functions, raw);
-  const ranked = useMemo(() => (ready ? rankLibrary(raw, session.functions) : []), [ready, raw, session.functions]);
+  const ruleRecommended = recommendStack(session.functions, raw);
+  const recommended = learnedStack ? learnedStack.id : ruleRecommended;
+  const stackLearn = stackLearnedReason(learning, session.stackId, ideaCategory);
+  const ranked = useMemo(() => (ready ? rankLibrary(raw, session.functions, undefined, learning) : []), [ready, raw, session.functions, learning]);
   const counts = useMemo(() => categoryCounts(), []);
   const shown = useMemo(() => {
     if (!ready) return [];
     const list = category === 'all' ? ranked.slice(0, 6) : ranked.filter((entry) => entry.card.category === category);
-    return list.map((entry) => ({ ...entry, card: cardById(entry.card.id) }));
+    return list.map((entry) => ({
+      ...entry,
+      card: cardById(entry.card.id),
+      reason: entry.learnedReason || entry.reasons[0] || `${entry.card.category} fit`,
+    }));
   }, [ready, category, ranked]);
   const lint = useMemo(() => {
     if (!compiled) return null;
@@ -579,6 +627,50 @@ export default function V2App() {
     copyTimer.current = window.setTimeout(() => setNotice(''), 4200);
   };
 
+  const recordSkill = (event: SkillOptEvent) => {
+    const full: SkillOptEvent = { ...event, ideaCategory: event.ideaCategory ?? ideaCategory };
+    setLearning((prev) => applySkillOptEvent(prev, full));
+    skillQueue.current = skillQueue.current.then(async () => {
+      try {
+        const response = await fetch('/api/skillopt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'record', event: full }),
+        });
+        if (!response.ok) return;
+        const data = (await response.json()) as { ok?: boolean; state?: unknown };
+        if (data.ok && data.state) setLearning(normalizeSkillOpt(data.state));
+      } catch {
+        // Server offline: the optimistic state still teaches this session.
+      }
+    });
+  };
+
+  const clearLearning = () => {
+    setLearning(emptySkillOpt());
+    setConfirmClear(false);
+    setLearnNotice('Learned scores cleared.');
+    setStackOpen(false);
+    skillQueue.current = skillQueue.current.then(async () => {
+      try {
+        const response = await fetch('/api/skillopt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reset' }),
+        });
+        if (!response.ok) return;
+        const data = (await response.json()) as { ok?: boolean; state?: unknown };
+        if (data.ok && data.state) setLearning(normalizeSkillOpt(data.state));
+      } catch {
+        // Empty state stays local.
+      }
+    });
+  };
+
+  const recordSummaryEdit = () => {
+    recordSkill({ type: 'summary-edit', cardId: session.look.reference, stackId: session.stackId });
+  };
+
   const showDesigns = async () => {
     if (raw.trim().length < 8) {
       setError('Add a few more words so Vortex has something to read.');
@@ -594,7 +686,10 @@ export default function V2App() {
       result = local;
     }
     let next = sessionFromInfer(raw, result, session);
+    const learnedTopCard = rankLibrary(raw, next.functions, undefined, learning)[0]?.card.id;
+    if (learnedTopCard) next = { ...next, look: { ...next.look, reference: learnedTopCard } };
     if (proStack) next = { ...next, stackId: proStack };
+    else if (learnedStack) next = { ...next, stackId: learnedStack.id };
     if (proContext.trim()) {
       next = { ...next, brief: { ...next.brief, problem: proContext.replace(/\s+/g, ' ').trim().slice(0, 600) } };
     }
@@ -633,6 +728,8 @@ export default function V2App() {
   };
 
   const pickBase = (id: string) => {
+    const wasBase = session.look.reference === id;
+    recordSkill(wasBase ? { type: 'click', cardId: id } : { type: 'pick', cardId: id });
     setSession((prev) => ({
       ...prev,
       look: { reference: id, accentFrom: prev.look.accentFrom === id ? null : prev.look.accentFrom },
@@ -643,6 +740,7 @@ export default function V2App() {
   };
 
   const toggleAccent = (id: string) => {
+    if (session.look.accentFrom !== id) recordSkill({ type: 'mix', cardId: id });
     setSession((prev) => ({
       ...prev,
       look: { ...prev.look, accentFrom: prev.look.accentFrom === id ? null : id },
@@ -653,6 +751,7 @@ export default function V2App() {
   };
 
   const chooseStack = (id: string) => {
+    if (session.stackId !== id) recordSkill({ type: 'stack-swap', stackId: id });
     setSession((prev) => ({ ...prev, stackId: id, updatedAt: new Date().toISOString() }));
     setLintFixes({});
     resetRun();
@@ -737,6 +836,7 @@ export default function V2App() {
     }
     setRunError('');
     setRunNote('');
+    recordSkill({ type: 'send-back', cardId: session.look.reference, stackId: session.stackId });
     setRun(advanceRun(run, { type: 'send-back', note }, session, compiled, new Date()));
   };
 
@@ -836,6 +936,36 @@ export default function V2App() {
                 <span>Constraints</span>
                 <textarea id="simple-pro-constraints" rows={2} maxLength={600} value={proConstraints} onChange={(event) => setProConstraints(event.target.value)} />
               </label>
+              <div className="simple-learn">
+                <span className="simple-micro">Learning</span>
+                <p className="simple-hint">Vortex remembers your picks, mixes, summary edits and checkpoint send-backs on this device.</p>
+                {!confirmClear ? (
+                  <button
+                    type="button"
+                    id="simple-clear-learning"
+                    className="simple-link"
+                    onClick={() => {
+                      setConfirmClear(true);
+                      setLearnNotice('');
+                    }}
+                  >
+                    Clear what I have learned
+                  </button>
+                ) : (
+                  <div className="simple-confirm" role="group" aria-label="Clear learned scores">
+                    <p className="simple-hint">Clear all learned scores? This cannot be undone.</p>
+                    <div className="simple-confirm__actions">
+                      <button type="button" id="simple-clear-learning-yes" className="simple-link" onClick={clearLearning}>
+                        Yes, clear
+                      </button>
+                      <button type="button" id="simple-clear-learning-no" className="simple-link" onClick={() => setConfirmClear(false)}>
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {learnNotice && <p className="simple-hint" role="status">{learnNotice}</p>}
+              </div>
             </div>
           </details>
           <div className="simple-actions">
@@ -854,7 +984,10 @@ export default function V2App() {
           </section>
           <div className="simple-stackline">
             <span className="simple-micro">Stack</span>
-            <p>{stack.name}. {stack.why} {stack.cost}</p>
+            <p>
+              {stack.name}. {stack.why} {stack.cost}
+              {stackLearn ? <span className="simple-learned"> {stackLearn}.</span> : null}
+            </p>
             <button
               type="button"
               id="simple-stack-toggle"
@@ -917,6 +1050,7 @@ export default function V2App() {
               <SimpleCard
                 key={entry.card.id}
                 card={entry.card}
+                reason={entry.reason}
                 isBase={session.look.reference === entry.card.id}
                 isAccent={session.look.accentFrom === entry.card.id}
                 eager={index < 6}
@@ -936,6 +1070,7 @@ export default function V2App() {
               idPrefix="design"
               onBrief={patchBrief}
               onScope={patchScope}
+              onEdit={recordSummaryEdit}
             />
           </section>
           <div className="simple-actions simple-actions--end">
@@ -1012,6 +1147,7 @@ export default function V2App() {
               idPrefix="summary"
               onBrief={patchBrief}
               onScope={patchScope}
+              onEdit={recordSummaryEdit}
             />
           </section>
           <div className="simple-check" data-testid="prompt-check">

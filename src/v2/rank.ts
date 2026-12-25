@@ -1,10 +1,13 @@
 import { CATEGORIES, LIBRARY, type Category, type HarvestedCard } from './library.ts';
+import { cardLearnedReason, cardLearnedScore, type SkillOptState } from './skillopt.ts';
 
 export interface RankedCard {
   card: HarvestedCard;
   score: number;
   reasons: string[];
   rank: number;
+  learned?: number;
+  learnedReason?: string;
 }
 
 const STOP = new Set(
@@ -75,8 +78,14 @@ function luma(hex: string): number {
 }
 
 /** Ranks the whole library for one idea. The same library gives a booking idea different cards than a music idea. */
-export function rankLibrary(raw: string, functions: string[] = [], cards: HarvestedCard[] = LIBRARY): RankedCard[] {
+export function rankLibrary(
+  raw: string,
+  functions: string[] = [],
+  cards: HarvestedCard[] = LIBRARY,
+  learning?: SkillOptState | null,
+): RankedCard[] {
   const text = raw.toLowerCase();
+  const ideaCategory = guessCategory(raw);
   const ideaWords = new Set(words(raw));
   const ideaForms = new Set<string>();
   ideaWords.forEach((word) => forms(word).forEach((form) => ideaForms.add(form)));
@@ -140,7 +149,11 @@ export function rankLibrary(raw: string, functions: string[] = [], cards: Harves
     if (darkIdea && groundLuma < 90) score += 1.5;
     if (lightIdea && groundLuma > 175) score += 1.5;
 
-    return { card, score: Math.round(score * 10) / 10, reasons: reasons.slice(0, 2), rank: index };
+    const learned = learning ? cardLearnedScore(learning, card.id, ideaCategory) : 0;
+    const learnedReason = learning ? cardLearnedReason(learning, card.id, ideaCategory) : '';
+    const baseReasons = reasons.slice(0, 2);
+    const allReasons = learnedReason ? [learnedReason, ...baseReasons].slice(0, 2) : baseReasons;
+    return { card, score: Math.round((score + learned) * 10) / 10, reasons: allReasons, rank: index, learned, learnedReason };
   });
 
   scored.sort((a, b) => b.score - a.score || a.rank - b.rank);

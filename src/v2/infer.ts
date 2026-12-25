@@ -5,13 +5,15 @@ import { recommendStack, STACKS } from '../v3/stacks.ts';
 import type { V2InferResult, V2ModelPayload, V2Question } from './contracts.ts';
 import { defaultLibraryOrder, rankLibrary } from './rank.ts';
 import { DEFAULT_CARD_ID, hasCard } from './refcards.ts';
+import { scopeFromFunctions } from './scope.ts';
 
 export { EXAMPLES };
 
 /** At most three questions, and only for fields the idea did not answer. */
-export function questionsFor(brief: Brief): V2Question[] {
+export function questionsFor(brief: Brief, scope?: string): V2Question[] {
   const out: V2Question[] = [];
   if (!brief.name.trim()) out.push({ id: 'name', label: 'What is it called?' });
+  if (scope !== undefined && !scope.trim()) out.push({ id: 'scope', label: 'What is the first thing someone does?' });
   if (!brief.users.trim()) out.push({ id: 'users', label: 'Who is it for?' });
   if (!brief.goal.trim()) out.push({ id: 'goal', label: 'What does done look like?' });
   return out.slice(0, 3);
@@ -57,8 +59,33 @@ export function deriveNameFromIdea(raw: string): string {
   return titleWords(phrase).slice(0, 60);
 }
 
+const ACTION_VERBS =
+  'add|book|browse|buy|calculate|chat|check|choose|clean|collect|compare|convert|create|download|edit|export|filter|find|follow|generate|invite|list|listen|log|manage|message|open|order|organize|pay|pick|play|post|print|read|record|rent|reply|reserve|run|save|scan|schedule|search|send|share|shop|sort|start|store|submit|sync|track|type|upload|watch|write';
+
+/** Real first action read from what someone should do in the idea. Empty when the idea does not say. */
+export function deriveFirstActionFromIdea(raw: string): string {
+  const text = stripLead(raw).replace(/\s+/g, ' ');
+  if (!text) return '';
+  const should = new RegExp(
+    `\\b(?:should|can|must|will|needs? to|lets?\\s+(?:me|you|users?|people|clients?|customers?)|helps?\\s+(?:me|you|users?|people|clients?|customers?))\\s+((?:${ACTION_VERBS})\\b.{4,110})`,
+    'i',
+  );
+  const toDo = new RegExp(`\\bto\\s+((?:${ACTION_VERBS})\\b.{4,110})`, 'i');
+  const match = text.match(should) ?? text.match(toDo);
+  if (!match) return '';
+  const phrase = match[1]
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s+(?:so\s+(?:that|they|we|you|i)\b|done when|done looks like|done is)\b.*$/i, '')
+    .replace(/[,;:.!?]+$/, '');
+  if (phrase.length < 6) return '';
+  return `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}`.slice(0, 120);
+}
+
 /** Real scope line read from the idea when no catalog function matched. */
 export function deriveScopeFromIdea(raw: string): string {
+  const action = deriveFirstActionFromIdea(raw);
+  if (action) return action;
   const text = stripLead(raw).replace(/[.!?].*$/, '');
   if (!text) return '';
   const match = text.match(/\b(?:with|that|where|which)\s+(.{8,110})$/i) ?? text.match(/\bfor\s+(.{8,110})$/i);
@@ -118,8 +145,9 @@ export function inferLocal(raw: string): V2InferResult {
   const functions = [...new Set(['capture', ...extracted.functions])];
   const stackId = recommendStack(functions, raw);
   const brief = fillBriefFallbacks(raw, extracted.brief);
-  const derivedScope = functions.some((id) => id !== 'capture') ? '' : deriveScopeFromIdea(raw);
-  const ownAdds = derivedScope ? [derivedScope] : [];
+  const derivedScope = deriveScopeFromIdea(raw);
+  const ownAdds = !functions.some((id) => id !== 'capture') && derivedScope ? [derivedScope] : [];
+  const scopeText = scopeFromFunctions(functions, ownAdds);
   const topCard = rankLibrary(raw, functions)[0]?.card.id ?? defaultLibraryOrder()[0]?.card.id ?? DEFAULT_CARD_ID;
   return {
     brief,
@@ -128,7 +156,7 @@ export function inferLocal(raw: string): V2InferResult {
     nonGoals: extracted.nonGoals,
     look: validLook(topCard),
     stackId,
-    questions: questionsFor(brief),
+    questions: questionsFor(brief, scopeText),
     source: 'local',
   };
 }
@@ -155,14 +183,15 @@ export function mergeModelResult(local: V2InferResult, payload: V2ModelPayload, 
         .map((line) => line.replace(/\s+/g, ' ').trim().slice(0, 180))
         .slice(0, 16)
     : [];
+  const ownAdds = local.ownAdds ?? [];
   return {
     brief: fillBriefFallbacks('', brief),
     functions,
-    ownAdds: local.ownAdds ?? [],
+    ownAdds,
     nonGoals: modelNonGoals.length > 0 ? modelNonGoals : local.nonGoals,
     look: validLook(payload.look, local.look),
     stackId: validStack(payload.stackId, recommendStack(functions, '')),
-    questions: questionsFor(brief),
+    questions: questionsFor(brief, scopeFromFunctions(functions, ownAdds)),
     source: 'model',
     model,
   };

@@ -126,6 +126,7 @@ async function designStats(page) {
       title: text('.simple-title'),
       cards: cards.length,
       cardLinesTruncated: nameBad,
+      cardReasons: cards.filter((card) => (card.querySelector('.v2-card__reason')?.textContent ?? '').trim().length > 0).length,
       cardImagesLoaded: cards.filter((card) => {
         const img = card.querySelector('img');
         return Boolean(img && img.complete && img.naturalWidth > 0);
@@ -152,6 +153,7 @@ async function summaryStats(page) {
       rows: [...document.querySelectorAll('.simple-summary__row dt')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
       checks: document.querySelectorAll('.simple-checks li').length,
       checkLine: text('.simple-check__summary'),
+      checkMeta: text('.simple-check__meta'),
       checkOpen: Boolean(details?.open),
       rules: document.querySelectorAll('.simple-rule').length,
       cli: text('#v4-cli-line'),
@@ -186,9 +188,13 @@ async function runStats(page) {
       waitingAgents: agents.filter((agent) => agent.state === 'waiting').length,
       doneAgents: agents.filter((agent) => agent.state === 'done').length,
       narration: text('[data-testid="run-narration"]'),
+      acceptDetail: [...document.querySelectorAll('.v5-donelist li')].find((el) => el.textContent?.includes('Acceptance checks'))?.querySelector('em')?.textContent?.trim() ?? '',
       approvalVisible: Boolean(document.querySelector('[data-testid="run-approval"]')),
       approvalHead: text('.v5-approve__head'),
       stillVisible: Boolean(document.querySelector('.v5-stage .v5-still-svg')),
+      stillCaption: text('.v5-still figcaption'),
+      codeStillFiles: document.querySelectorAll('.v5-stage .v5-code-still__file').length,
+      codeStillText: text('.v5-stage .v5-code-still'),
       doneVisible: Boolean(document.querySelector('[data-testid="run-done"]')),
       progressBars: document.querySelectorAll('progress, [role="progressbar"]').length,
     };
@@ -224,6 +230,32 @@ async function runFlow(width, height, tag) {
   await shot(page, `${p}01-idea`);
   console.log(`${p}01-idea`, JSON.stringify({ primary: s1.primary, dials: s1Extra.dialGroups, proOpen: s1Extra.proOpen, height: s1.fullHeight }));
 
+  // Reset lives only inside Pro options and asks before clearing.
+  await page.locator('.simple-pro summary').click();
+  await page.locator('#simple-clear-learning').waitFor({ timeout: 5000 });
+  const clearAskBefore = await page.evaluate(() => ({
+    text: document.querySelector('#simple-clear-learning')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    confirmHidden: !document.querySelector('#simple-clear-learning-yes'),
+  }));
+  await page.locator('#simple-clear-learning').click();
+  await page.locator('#simple-clear-learning-yes').waitFor({ timeout: 5000 });
+  const clearAsk = await page.evaluate(() => document.querySelector('.simple-confirm')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+  await shotAt(page, '.simple-pro', `${p}01-pro-clear`);
+  await page.locator('#simple-clear-learning-yes').click();
+  await page.waitForFunction(() => document.querySelector('.simple-learn [role="status"]')?.textContent?.includes('Learned scores cleared'), null, { timeout: 5000 });
+  const clearedBody = await page.evaluate(async () => {
+    const reply = await fetch('/api/skillopt', { cache: 'no-store' });
+    const data = await reply.json();
+    return data?.state?.totalEvents ?? -1;
+  });
+  assert(`${p}reset-control`, {
+    inPro: clearAskBefore.text === 'Clear what I have learned' && clearAskBefore.confirmHidden,
+    asksFirst: /Clear all learned scores\?/.test(clearAsk) && /Yes, clear/.test(clearAsk),
+    clearedFile: clearedBody === 0,
+  });
+  await page.locator('.simple-pro summary').click();
+  await page.waitForFunction(() => document.querySelector('.simple-pro')?.open === false, null, { timeout: 3000 });
+
   // Go to screen 2.
   await page.locator('#v2-idea').fill(BARBER);
   await page.locator('#simple-continue').click();
@@ -236,6 +268,7 @@ async function runFlow(width, height, tag) {
     topSix: s2.cards === 6,
     imagesLoaded: s2.cardImagesLoaded === 6 && s2.brokenImages === 0,
     fullSubtext: s2.cardLinesTruncated === 0,
+    reasonLines: s2.cardReasons === 6,
     stackLineVisible: /Stack/.test(s2.stackLine) && !s2.stackSelectVisible,
     assumptions: s2.assumptions.length === 4 && s2.assumptionsFill === 4 && s2.assumptionTags,
     noForbidden: s2.forbiddenVisible.length === 0,
@@ -277,6 +310,7 @@ async function runFlow(width, height, tag) {
     hasLogo: s3.logo,
     comprehensive: ['Product', 'Users', 'Scope', 'Design direction', 'Stack', 'Acceptance checks'].every((row) => s3.rows.includes(row)) && s3.checks === 10,
     quietCheck: s3.checkLine.startsWith('Prompt check passed') && s3.checkOpen === false,
+    oneCount: s3.checkMeta.includes('11 of 11 checks'),
     cliOnce: s3.cli === `node bin/vortex.mjs "${BARBER}" --tool opencode --out .vortex`,
     assumptions: s3.assumptionsFill === 4,
     noDots: s3.dots === 0,
@@ -324,7 +358,8 @@ async function runFlow(width, height, tag) {
   assert(`${p}screen4-working`, {
     hasLogo: working.logo,
     liveLoop: working.workingAgents >= 1 && working.changes >= 3 && working.doneItems === 10,
-    honestDemo: working.source.includes('Local demo run'),
+    honestDemo: working.source.includes('Local demo run') && working.source.includes('no model configured'),
+    oneCount: working.acceptDetail === 'Compiled prompt passed 11/11 checks.',
     noFakeBar: working.progressBars === 0,
     maxOnePrimary: working.primaryCount <= 1,
     noSideways: working.scrollWidth <= working.clientWidth,
@@ -337,6 +372,8 @@ async function runFlow(width, height, tag) {
   assert(`${p}screen4-checkpoint`, {
     atSeventy: checkpoint.percent === '70%' && checkpoint.doneCount === 7 && checkpoint.waitingChanges === 1,
     stillShown: checkpoint.stillVisible && checkpoint.approvalVisible,
+    codeStill: checkpoint.codeStillFiles >= 2 && checkpoint.codeStillText.includes('<main') && checkpoint.codeStillText.includes('styles/tokens.css'),
+    stillWords: checkpoint.stillCaption.includes('Real files written so far') && checkpoint.stillCaption.includes('not a screenshot'),
     onePrimary: checkpoint.primaryCount === 1 && checkpoint.primary[0] === 'Accept still',
     noSideways: checkpoint.scrollWidth <= checkpoint.clientWidth,
   });
@@ -348,6 +385,7 @@ async function runFlow(width, height, tag) {
   assert(`${p}screen4-done`, {
     finished: done.percent === '100%' && done.doneCount === 10 && done.doneAgents === 5,
     clean: done.waitingChanges === 0 && done.acceptedChanges > 0 && !done.approvalVisible,
+    oneCount: done.acceptDetail === 'Compiled prompt passed 11/11 checks.',
     onePrimary: done.primaryCount === 1 && done.primary[0] === 'Run again',
     noSideways: done.scrollWidth <= done.clientWidth,
   });
@@ -376,9 +414,73 @@ async function thinIdeaCheck() {
   await context.close();
 }
 
+const STACK_NAMES = { 'local-web': 'Local web app', 'hosted-web': 'Hosted Next.js app', 'cli-node': 'Node CLI tool' };
+
+async function skilloptFlow(width, height, tag) {
+  await fetch(`${BASE}/api/skillopt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset' }) });
+  const { context, page } = await openPage(width, height, tag);
+  const p = `${tag}-`;
+  await page.locator('#v2-idea').fill(MUSIC);
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  await loadAllImages(page);
+  const targetId = await page.locator('.simple-cards .v2-card:nth-child(2)').getAttribute('data-card');
+  await page.locator('.simple-cards .v2-card:nth-child(2) .v2-card__pick').click();
+  await page.waitForTimeout(700);
+  await page.locator('.simple-back').click();
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  // The learned top card is now the base. Pick another card, then pick the target again.
+  await page.locator('.simple-cards .v2-card:nth-child(2) .v2-card__pick').click();
+  await page.locator(`.simple-cards .v2-card[data-card="${targetId}"] .v2-card__pick`).click();
+  await page.waitForFunction(
+    (id) => document.querySelector(`.simple-cards .v2-card[data-card="${id}"] .v2-card__reason`)?.textContent?.includes('picked twice for music ideas'),
+    targetId,
+    { timeout: 8000 },
+  );
+
+  await page.locator('#simple-stack-toggle').click();
+  const currentStack = await page.locator('#v2-stack').inputValue();
+  const nextStack = currentStack === 'hosted-web' ? 'local-web' : 'hosted-web';
+  await page.locator('#v2-stack').selectOption(nextStack);
+  await page.waitForFunction(() => document.querySelector('.simple-stackline .simple-learned')?.textContent?.includes('swapped in once for music ideas'), null, { timeout: 8000 });
+
+  await page.locator('.simple-back').click();
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  await loadAllImages(page);
+  await page.waitForFunction((id) => document.querySelector('.simple-cards .v2-card')?.getAttribute('data-card') === id, targetId, { timeout: 8000 });
+  const learned = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.simple-cards .v2-card')];
+    const first = cards[0];
+    return {
+      top: first?.getAttribute('data-card') ?? '',
+      topReason: first?.querySelector('.v2-card__reason')?.textContent?.trim() ?? '',
+      reasonCount: cards.filter((card) => (card.querySelector('.v2-card__reason')?.textContent ?? '').trim().length > 0).length,
+      stackLine: document.querySelector('.simple-stackline')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      dots: (document.body.innerText.match(/·/g) ?? []).length,
+    };
+  });
+  assert(`${p}skillopt-learned`, {
+    targetMovedUp: learned.top === targetId,
+    reasonNamesSignal: learned.topReason.includes('picked twice for music ideas'),
+    everyCardReason: learned.reasonCount === 6,
+    stackLearned: learned.stackLine.includes(STACK_NAMES[nextStack]) && learned.stackLine.includes('swapped in once for music ideas'),
+    noDots: learned.dots === 0,
+    noSideways: learned.scrollWidth <= learned.clientWidth,
+  });
+  await shot(page, `${p}02-designs-learned`);
+  console.log(`${p}02-designs-learned`, JSON.stringify({ top: learned.top, reason: learned.topReason, stack: learned.stackLine }));
+  await context.close();
+}
+
 await runFlow(1440, 900, '1440');
 await runFlow(375, 812, '375');
 await thinIdeaCheck();
+await skilloptFlow(1440, 900, '1440');
+await skilloptFlow(375, 812, '375');
 
 await browser.close();
 if (errors.length > 0) {
@@ -386,7 +488,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log('SIMPLE_SHOTS_OK', JSON.stringify({
-  shots: ['1440-01-idea', '1440-02-designs', '1440-03-summary', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-02-designs', '375-03-summary', '375-04-run', '375-04-run-done'],
+  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-02-designs', '1440-02-designs-learned', '1440-03-summary', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-02-designs', '375-02-designs-learned', '375-03-summary', '375-04-run', '375-04-run-done'],
   checks: doneChecks,
   consoleErrors: errors.length,
 }));

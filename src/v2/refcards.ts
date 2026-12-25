@@ -46,6 +46,76 @@ export const DEFAULT_CARD_ID = 'raycast';
 
 const NEVER = ['purple-blue gradients', 'glow effects', 'glass blur', 'emoji icons', 'generic three-card SaaS layout', 'a line under every heading'];
 
+const HEX6 = /^#[0-9a-fA-F]{6}$/;
+
+function rgbOf(hex: string): [number, number, number] | null {
+  if (!HEX6.test(hex)) return null;
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function lumaOf(hex: string): number {
+  const rgb = rgbOf(hex);
+  if (!rgb) return 128;
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+
+function contrastOf(a: string, b: string): number {
+  const la = lumaOf(a);
+  const lb = lumaOf(b);
+  const bright = Math.max(la, lb) + 5;
+  const dark = Math.min(la, lb) + 5;
+  return bright / dark;
+}
+
+function shiftHex(hex: string, delta: number): string {
+  const rgb = rgbOf(hex);
+  if (!rgb) return hex;
+  return `#${rgb
+    .map((channel) => Math.max(0, Math.min(255, channel + delta)).toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase()}`;
+}
+
+function sameHex(a: string, b: string): boolean {
+  return a.toLowerCase() === b.toLowerCase();
+}
+
+/**
+ * Keeps ground, surface and ink as three separate real values.
+ * A repeated light surface gets one step darker; a black ink or low-contrast ink gets a readable neutral.
+ * Other tokens stay exactly as harvested.
+ */
+export function normalizeHarvestedTokens(t: HarvestedCard['tokens']): HarvestedCard['tokens'] {
+  const keep = (value: string, fallback: string) => (HEX6.test(value) ? value : fallback);
+  const ground = keep(t.ground, '#0B0B10');
+  let surface = keep(t.surface, ground);
+  let ink = keep(t.ink, '#F2F0EA');
+  const soft = keep(t.soft, '#A7A5AE');
+  const accent = keep(t.accent, '#A855F7');
+  const line = keep(t.line, '#262633');
+
+  const lightGround = lumaOf(ground) > 140;
+  if (sameHex(surface, ground)) {
+    surface = shiftHex(ground, lightGround ? -18 : 18);
+    if (sameHex(surface, ground)) surface = lightGround ? '#F2F2F2' : '#1C1C24';
+  }
+
+  const badInk =
+    ink.toLowerCase() === '#000000' ||
+    lumaOf(ink) < 16 ||
+    sameHex(ink, ground) ||
+    sameHex(ink, surface) ||
+    contrastOf(ink, ground) < 4.5;
+  if (badInk) ink = lightGround ? '#17171C' : '#F2F0EA';
+  if (sameHex(ink, ground) || sameHex(ink, surface)) ink = lightGround ? '#17171C' : '#F2F0EA';
+  if (sameHex(surface, ink)) {
+    surface = shiftHex(ground, lightGround ? -24 : 24);
+    if (sameHex(surface, ink) || sameHex(surface, ground)) surface = lightGround ? '#E4E4E4' : '#22222A';
+  }
+  return { ...t, ground, surface, ink, soft, accent, line };
+}
+
 function hostOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, '');
@@ -55,7 +125,7 @@ function hostOf(url: string): string {
 }
 
 export function harvestedToCard(card: HarvestedCard): DesignCard {
-  const t = card.tokens;
+  const t = normalizeHarvestedTokens(card.tokens);
   const category = card.category as Category;
   return {
     id: card.id,

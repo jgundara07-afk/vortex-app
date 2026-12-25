@@ -2,7 +2,7 @@ import { CATALOG } from '../v3/catalog.ts';
 import type { Session } from '../v3/schema.ts';
 import { stackById } from '../v3/stacks.ts';
 import type { V2Compiled } from './contracts.ts';
-import { deriveNameFromIdea, deriveScopeFromIdea } from './infer.ts';
+import { deriveFirstActionFromIdea, deriveNameFromIdea, deriveScopeFromIdea } from './infer.ts';
 import { cardById, resolveCardTokens } from './refcards.ts';
 
 export type AgentId = 'lead' | 'plan' | 'design' | 'build' | 'qa';
@@ -40,6 +40,7 @@ export interface RunStill {
   radius: number;
   note?: string;
   round: number;
+  codeFiles: Array<{ file: string; lines: string[] }>;
 }
 
 export interface RunChange {
@@ -108,8 +109,12 @@ function scopeList(session: Session): string[] {
   const labels = session.functions.filter((id) => id !== 'capture').map((id) => CATALOG.find((item) => item.id === id)?.label ?? id);
   const all = [...labels, ...session.ownAdds].filter((item) => item.trim().length > 0);
   if (all.length > 0) return all;
-  const derived = deriveScopeFromIdea(session.raw) || deriveNameFromIdea(session.raw);
-  return derived ? [derived] : ['The main task'];
+  const derived =
+    deriveFirstActionFromIdea(session.raw) ||
+    deriveScopeFromIdea(session.raw) ||
+    deriveNameFromIdea(session.raw) ||
+    session.brief.name.trim();
+  return derived ? [derived] : [];
 }
 
 function productName(session: Session): string {
@@ -124,15 +129,33 @@ export function timeLabel(date: Date): string {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
-function stillFor(session: Session, kind: 'desktop' | 'mobile', note: string, round: number): RunStill {
+function stillFor(
+  session: Session,
+  kind: 'desktop' | 'mobile',
+  note: string,
+  round: number,
+  changes: RunChange[] = [],
+): RunStill {
   const card = cardById(session.look.reference);
   const tokens = resolveCardTokens(card.id, session.look.accentFrom);
-  const scope = scopeList(session).slice(0, 4);
+  const product = productName(session);
+  const listedScope = scopeList(session).slice(0, 4);
+  const scope = listedScope.length > 0 ? listedScope : [product];
   const hasPayments = session.functions.includes('payments');
   const hasBookings = session.functions.includes('bookings');
-  const product = productName(session);
   const goal = session.brief.goal.trim();
   const cta = hasPayments ? 'Book and pay deposit' : hasBookings ? 'Book a time' : 'Start now';
+  const codeFiles = changes
+    .filter((change) => change.kind === 'file' && change.snippet.length > 0 && !change.file.endsWith('.md'))
+    .slice(0, kind === 'mobile' ? 2 : 4)
+    .map((change) => ({
+      file: change.file,
+      lines: change.snippet.map((line) => {
+        if (line.startsWith('+ ')) return line.slice(2);
+        if (line.startsWith('+') || line.startsWith('-') || line.startsWith(' ')) return line.slice(1);
+        return line;
+      }),
+    }));
   return {
     kind,
     brand: product.toUpperCase(),
@@ -150,6 +173,7 @@ function stillFor(session: Session, kind: 'desktop' | 'mobile', note: string, ro
     radius: tokens.radius,
     note: note.trim() || undefined,
     round,
+    codeFiles,
   };
 }
 
@@ -167,16 +191,16 @@ export function buildRun(session: Session, compiled: V2Compiled, source: RunSour
   const product = productName(session);
   const scope = scopeList(session);
   const done: DoneItem[] = [
-    { id: 'scope', label: 'Scope mapped to a done list', detail: scope.slice(0, 3).join(', '), done: false },
+    { id: 'scope', label: 'Scope mapped to a done list', detail: scope.slice(0, 3).join(', ') || product, done: false },
     { id: 'card', label: `Reference card linked: ${card.name}`, detail: `${card.closeTo}, ${card.category}`, done: false },
     { id: 'tokens', label: 'Token file written', detail: `ground ${tokens.ground}, surface ${tokens.surface}, ink ${tokens.ink}, accent ${tokens.accent}, radius ${tokens.radius}px`, done: false },
     { id: 'stack', label: `Stack scaffold ready: ${stack.name}`, detail: `${stack.libs.length} libraries at pinned versions`, done: false },
     { id: 'screen', label: `Main screen built: ${product}`, detail: `Layout works at 1440px and 375px with no sideways scroll.`, done: false },
-    { id: 'path', label: `Core path built: ${scope.slice(0, 2).join(' + ')}`, detail: 'One working path from the first screen to the done state.', done: false },
+    { id: 'path', label: `Core path built: ${scope.slice(0, 2).join(' + ') || product}`, detail: 'One working path from the first screen to the done state.', done: false },
     { id: 'states', label: 'Empty, loading, error and done states built', detail: 'Each state is reachable and shows plain words.', done: false },
     { id: 'shot1440', label: '1440 screenshot checkpoint accepted', detail: 'Desktop still checked at 1440 x 900.', done: false },
     { id: 'shot375', label: '375 screenshot checkpoint accepted', detail: 'Phone still checked at 375 x 812.', done: false },
-    { id: 'accept', label: 'Acceptance checks pass on the built screen', detail: `Compiled prompt passed ${compiled.lintChecks}/${compiled.lintChecks} checks.`, done: false },
+    { id: 'accept', label: 'Acceptance checks pass on the built screen', detail: `Compiled prompt passed ${compiled.lintPassed}/${compiled.lintChecks} checks.`, done: false },
   ];
   const first: Narration = {
     step: 0,
@@ -261,7 +285,7 @@ export function percentDone(done: DoneItem[]): number {
  * Advances the local scripted run by one tick, or resolves a checkpoint.
  * The percent only changes when a definition-of-done item flips to done.
  */
-export function advanceRun(run: RunState, event: RunEvent, session: Session, _compiled: V2Compiled, now: Date = new Date()): RunState {
+export function advanceRun(run: RunState, event: RunEvent, session: Session, compiled: V2Compiled, now: Date = new Date()): RunState {
   if (run.status === 'done') return run;
   if (event.type === 'accept' || event.type === 'send-back') {
     const cp = run.checkpoint;
@@ -332,7 +356,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
       next.agents.lead = 'working';
       next.agents.plan = 'working';
       next.stage = 1;
-      narrate(next, 'Run started. The prompt passed every acceptance check.', 'The Plan node maps scope into a done list.', 'Nothing yet.');
+      narrate(next, `Run started. The prompt passed ${compiled.lintPassed} of ${compiled.lintChecks} checks.`, 'The Plan node maps scope into a done list.', 'Nothing yet.');
       break;
     }
     case 1: {
@@ -342,7 +366,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
       complete(next, 'card');
       addChange(next, now, 'plan', 'docs/done-list.md', `${next.done.length} done items from Scope and the prompt checks`, [
         `+ done items: ${next.done.length}`,
-        `+ scope: ${scope.slice(0, 3).join(' / ')}`,
+        `+ scope: ${scope.slice(0, 3).join(' / ') || product}`,
         `+ reference: ${card.name}`,
       ]);
       next.stage = 2;
@@ -411,8 +435,8 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
     case 6: {
       next.agents.qa = 'waiting';
       next.agents.lead = 'waiting';
-      const still = stillFor(session, 'desktop', '', 1);
-      const change = addChange(next, now, 'qa', `screenshots/1440-${slug}.png`, '1440 x 900 checkpoint still from the token preview', [], {
+      const still = stillFor(session, 'desktop', '', 1, next.changes);
+      const change = addChange(next, now, 'qa', `screenshots/1440-${slug}.png`, '1440 x 900 checkpoint still of the code written so far', [], {
         kind: 'checkpoint',
         status: 'waiting',
         still,
@@ -428,8 +452,8 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
     case 8: {
       next.agents.qa = 'waiting';
       next.agents.lead = 'waiting';
-      const still = stillFor(session, 'mobile', '', 1);
-      const change = addChange(next, now, 'qa', `screenshots/375-${slug}.png`, '375 x 812 checkpoint still from the token preview', [], {
+      const still = stillFor(session, 'mobile', '', 1, next.changes);
+      const change = addChange(next, now, 'qa', `screenshots/375-${slug}.png`, '375 x 812 checkpoint still of the code written so far', [], {
         kind: 'checkpoint',
         status: 'waiting',
         still,
@@ -447,9 +471,9 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
       next.agents.qa = 'done';
       next.agents.lead = 'done';
       addChange(next, now, 'qa', 'reports/acceptance-run.md', 'Done list and check results for this run', [
-        '+ 10 of 10 done items complete',
+        `+ ${next.done.length} of ${next.done.length} done items complete`,
         '+ 1440 and 375 checkpoints accepted',
-        '+ prompt acceptance checks passed',
+        `+ prompt acceptance checks passed: ${compiled.lintPassed}/${compiled.lintChecks}`,
       ]);
       next.stage = 11;
       next.status = 'done';
@@ -469,7 +493,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
       const cp = next.checkpoint;
       if (cp) {
         const round = cp.round + 1;
-        const still = stillFor(session, 'desktop', next.stillNote, round);
+        const still = stillFor(session, 'desktop', next.stillNote, round, next.changes);
         const change = next.changes.find((entry) => entry.id === cp.fileId);
         if (change) {
           change.still = still;
@@ -498,7 +522,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
       const cp = next.checkpoint;
       if (cp) {
         const round = cp.round + 1;
-        const still = stillFor(session, 'mobile', next.stillNote, round);
+        const still = stillFor(session, 'mobile', next.stillNote, round, next.changes);
         const change = next.changes.find((entry) => entry.id === cp.fileId);
         if (change) {
           change.still = still;
@@ -534,5 +558,5 @@ export function runStill(run: RunState, session: Session): RunStill | null {
     return last?.still ?? null;
   }
   const change = run.changes.find((entry) => entry.id === run.checkpoint?.fileId);
-  return change?.still ?? stillFor(session, run.checkpoint.kind, run.stillNote, run.checkpoint.round);
+  return change?.still ?? stillFor(session, run.checkpoint.kind, run.stillNote, run.checkpoint.round, run.changes);
 }

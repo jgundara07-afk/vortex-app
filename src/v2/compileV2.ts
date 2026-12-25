@@ -3,7 +3,8 @@ import { compileSession } from '../v3/compile.ts';
 import { TOOL_LABELS, type Session } from '../v3/schema.ts';
 import { stackById } from '../v3/stacks.ts';
 import type { V2Compiled } from './contracts.ts';
-import { deriveNameFromIdea } from './infer.ts';
+import { deriveFirstActionFromIdea, deriveNameFromIdea, deriveScopeFromIdea } from './infer.ts';
+import { lintPrompt } from './lint.ts';
 import { cardById, cardFences, engineIdFor, resolveCardTokens } from './refcards.ts';
 
 export function dialLine(dial: number): string {
@@ -35,7 +36,9 @@ export function cliCommand(raw: string, tool: string): string {
 export function scopeLabels(session: Session): string[] {
   const labels = session.functions.filter((id) => id !== 'capture').map((id) => CATALOG.find((item) => item.id === id)?.label ?? id);
   const all = [...labels, ...session.ownAdds].filter((item) => item.trim().length > 0);
-  return all.length > 0 ? all : ['Capture the main thing'];
+  if (all.length > 0) return all;
+  const derived = deriveFirstActionFromIdea(session.raw) || deriveScopeFromIdea(session.raw) || session.brief.name.trim() || deriveNameFromIdea(session.raw);
+  return derived ? [derived] : [];
 }
 
 function part5Body(session: Session, cardId: string, accentId: string | null): string {
@@ -148,6 +151,8 @@ export function compileV2(session: Session, dial: number): V2Compiled {
   const stack = stackById(session.stackId);
   const name = session.brief.name.trim() || deriveNameFromIdea(session.raw) || 'The build';
   const tool = session.build.tool;
+  const scope = scopeLabels(session);
+  const firstAction = deriveFirstActionFromIdea(session.raw) || deriveScopeFromIdea(session.raw) || scope[0] || name;
 
   const parts = compiled.promptParts.map((part) => {
     if (part.n === 5) return { ...part, body: part5Body(session, cardId, accentId) };
@@ -165,7 +170,7 @@ export function compileV2(session: Session, dial: number): V2Compiled {
     '## Assumptions — one line each, edit before build if wrong',
     `- Product: ${name}${session.brief.problem ? ` — ${session.brief.problem}` : ''}`,
     `- Users: ${session.brief.users || 'Not stated in the idea.'}`,
-    `- Scope: ${scopeLabels(session).join(', ') || 'Capture the main thing'}`,
+    `- Scope: ${scope.join(', ') || firstAction}`,
     `- Done: ${session.brief.goal || 'The core task works and the acceptance checks pass.'}`,
     `- Defaults: ${stack.name}; design reference ${card.name}${accent ? ` with accent from ${accent.name}` : ''}; input dial ${dial}/10 (${dialLabel(dial)}).`,
     '',
@@ -186,15 +191,20 @@ export function compileV2(session: Session, dial: number): V2Compiled {
     '',
   ]
     .join('\n')
-    .replace(/\u2014/g, '-');
+    .replace(/\u2014/g, '-')
+    .replace(/Capture the main thing/g, () => firstAction)
+    .replace(/finish the main task/g, () => `finish this first action: ${firstAction}`)
+    .replace(/runs the main task/g, () => `runs this first action: ${firstAction}`);
 
-  const lintFailed = compiled.lint.filter((check) => !check.pass).map((check) => check.label ?? check.id);
+  const lint = lintPrompt(prompt, { cardName: card.name, stackName: stack.name });
+  const lintFailed = lint.rules.filter((rule) => rule.blocking && !rule.pass).map((rule) => rule.name);
   return {
     prompt,
     fileName: 'prompt.md',
     wordCount: prompt.split(/\s+/).filter(Boolean).length,
-    lintPass: compiled.lintPass,
-    lintChecks: compiled.lint.length,
+    lintPass: lint.pass,
+    lintChecks: lint.checks,
+    lintPassed: lint.checks - lint.failed.length,
     lintFailed,
     parts: parts.length,
   };

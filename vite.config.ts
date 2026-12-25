@@ -5,6 +5,8 @@ import { callFreeLane, readFreeLaneConfig } from './src/v2/freeLane.ts';
 import { searchGithubReferences } from './src/v2/supplement.ts';
 import { callEditModel } from './src/v2/editAdapter.ts';
 import { callRunModel } from './src/v2/runAdapter.ts';
+import { isSkillOptEvent } from './src/v2/skillopt.ts';
+import { loadSkillOpt, recordSkillOptEvent, resetSkillOpt } from './src/v2/skilloptStore.ts';
 
 interface ReqLike {
   method?: string;
@@ -34,12 +36,22 @@ const supplementCache = new Map<string, { at: number; cards: unknown[] }>();
 function freeLanePlugin(): Plugin {
   const handle = (req: ReqLike, res: ResLike, next: NextLike) => {
     const path = (req.url ?? '').split('?')[0];
-    if (path !== '/api/infer' && path !== '/api/supplement' && path !== '/api/edit' && path !== '/api/run') {
+    if (
+      path !== '/api/infer' &&
+      path !== '/api/supplement' &&
+      path !== '/api/edit' &&
+      path !== '/api/run' &&
+      path !== '/api/skillopt'
+    ) {
       next();
       return;
     }
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Cache-Control', 'no-store');
+    if (path === '/api/skillopt' && req.method === 'GET') {
+      res.end(JSON.stringify({ ok: true, state: loadSkillOpt() }));
+      return;
+    }
     if (req.method !== 'POST') {
       res.statusCode = 405;
       res.end(JSON.stringify({ ok: false, reason: 'POST only' }));
@@ -59,13 +71,26 @@ function freeLanePlugin(): Plugin {
           return;
         }
         let raw = '';
-        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown } = {};
+        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown } = {};
         try {
-          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown };
+          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown };
           if (typeof parsedBody.raw === 'string') raw = parsedBody.raw.slice(0, 20000);
         } catch {
           res.statusCode = 400;
           res.end(JSON.stringify({ ok: false, reason: 'bad json' }));
+          return;
+        }
+        if (path === '/api/skillopt') {
+          if (parsedBody.action === 'reset') {
+            res.end(JSON.stringify({ ok: true, state: resetSkillOpt() }));
+            return;
+          }
+          if (parsedBody.action !== 'record' || !isSkillOptEvent(parsedBody.event)) {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ ok: false, reason: 'bad skillopt event' }));
+            return;
+          }
+          res.end(JSON.stringify({ ok: true, state: recordSkillOptEvent(parsedBody.event) }));
           return;
         }
         if (path === '/api/edit') {
