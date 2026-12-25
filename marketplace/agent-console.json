@@ -1,0 +1,32 @@
+{
+  "name": "Agent console",
+  "description": "Dark instrument look with mono labels and an event stream for agent and automation ideas.",
+  "author": "vortex seed",
+  "date": "2026-12-25",
+  "stackDefaults": [
+    {
+      "name": "Local web app",
+      "stackId": "local-web"
+    }
+  ],
+  "referenceCards": [
+    {
+      "id": "raycast",
+      "name": "Raycast"
+    },
+    {
+      "id": "linear",
+      "name": "Linear"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode"
+    }
+  ],
+  "hardRules": [
+    {
+      "id": "no-emoji",
+      "text": "No emoji as status icons."
+    }
+  ]
+}

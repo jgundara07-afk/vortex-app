@@ -1,0 +1,23 @@
+{
+  "name": "Supabase app",
+  "description": "Next.js with Supabase auth and one table.",
+  "author": "vortex seed",
+  "date": "2026-12-25",
+  "stackDefaults": [
+    {
+      "name": "Hosted Next.js app",
+      "stackId": "hosted-web"
+    }
+  ],
+  "referenceCards": [
+    {
+      "id": "supabase",
+      "name": "Supabase"
+    },
+    {
+      "id": "retool",
+      "name": "Retool"
+    }
+  ],
+  "hardRules": []
+}

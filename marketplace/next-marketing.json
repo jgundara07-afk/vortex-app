@@ -1,0 +1,32 @@
+{
+  "name": "Next marketing site",
+  "description": "Next.js App Router with Tailwind, shadcn/ui and Motion on a dark ground.",
+  "author": "vortex seed",
+  "date": "2026-12-25",
+  "stackDefaults": [
+    {
+      "name": "Hosted Next.js app",
+      "stackId": "hosted-web"
+    }
+  ],
+  "referenceCards": [
+    {
+      "id": "stripe",
+      "name": "Stripe"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel"
+    },
+    {
+      "id": "framer",
+      "name": "Framer"
+    }
+  ],
+  "hardRules": [
+    {
+      "id": "no-gradient",
+      "text": "No decorative gradients behind copy."
+    }
+  ]
+}

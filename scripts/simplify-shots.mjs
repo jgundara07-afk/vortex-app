@@ -564,6 +564,7 @@ async function thinIdeaCheck() {
   await page.locator('#v2-idea').fill(MUSIC);
   await page.locator('#simple-continue').click();
   await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  await loadAllImages(page);
   const stats = await designStats(page);
   const values = Object.fromEntries(stats.assumptions.map((entry) => [entry.id, entry.value]));
   assert('1440-thin-idea', {
@@ -990,6 +991,258 @@ async function skilloptFlow(width, height, tag) {
   await context.close();
 }
 
+async function marketFlow(width, height, tag) {
+  await resetTeam();
+  await fetch(`${BASE}/api/skillopt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset' }) });
+  const { context, page } = await openPage(width, height, tag);
+  await page.locator('#v2-idea').waitFor({ timeout: 10000 });
+  await page.locator('.simple-pro summary').click();
+  await page.locator('.simple-market').waitFor({ timeout: 8000 });
+  await page.waitForFunction(() => document.querySelectorAll('.simple-market__pack').length >= 5, null, { timeout: 8000 });
+
+  // Marketplace list lives in Pro options only, with name, description, author and counts.
+  const marketList = await page.evaluate(() => {
+    const packs = [...document.querySelectorAll('.simple-market > .simple-market__list > .simple-market__pack')];
+    return {
+      inPro: Boolean(document.querySelector('.simple-market')) && Boolean(document.querySelector('.simple-pro')?.contains(document.querySelector('.simple-market'))),
+      count: packs.length,
+      names: packs.map((pack) => pack.querySelector('.simple-market__name')?.textContent?.trim() ?? ''),
+      descriptions: packs.map((pack) => pack.querySelector('.simple-market__desc')?.textContent?.trim() ?? ''),
+      authors: packs.map((pack) => pack.querySelector('.simple-market__author')?.textContent?.trim() ?? ''),
+      adds: packs.map((pack) => pack.querySelector('.simple-market__adds')?.textContent?.trim() ?? ''),
+      previewButtons: packs.filter((pack) => pack.querySelector('[id^="market-preview-"]')).length,
+      directInstall: packs.reduce((sum, pack) => sum + pack.querySelectorAll('[id^="market-install-"]').length, 0),
+      text: document.querySelector('.simple-market')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    };
+  });
+  assert(`${tag}-market-list`, {
+    inProOnly: marketList.inPro && marketList.count === 5 && marketList.previewButtons === 5 && marketList.directInstall === 0,
+    authorsAllSeed: marketList.authors.length === 5 && marketList.authors.every((author) => author === 'by vortex seed'),
+    realDescriptions: marketList.descriptions.length === 5 && marketList.descriptions.every((line) => line.length > 10 && !/rating|reviews?|users?|installs?|downloads?/i.test(line)),
+    addsCounts: marketList.adds.length === 5 && marketList.adds.every((line) => /^Adds \d+ stacks?, \d+ cards?, \d+ rules?$/.test(line)),
+    noEmojiOrEmDash: !/\p{Extended_Pictographic}|\u2014/u.test(marketList.text),
+  });
+  await shotAt(page, '.simple-market', `${tag}-01-pro-market`);
+  console.log(`${tag}-01-pro-market`, JSON.stringify({ names: marketList.names, authors: marketList.authors, adds: marketList.adds }));
+
+  // Preview a pack; nothing installs until the confirm button.
+  await page.locator('#market-preview-static-portfolio').click();
+  await page.locator('.simple-market .simple-team-preview').waitFor({ timeout: 8000 });
+  const previewOne = await page.evaluate(async () => {
+    const box = document.querySelector('.simple-market .simple-team-preview');
+    const teamReply = await fetch('/api/team', { cache: 'no-store' });
+    const teamData = await teamReply.json();
+    const marketReply = await fetch('/api/marketplace', { cache: 'no-store' });
+    const marketData = await marketReply.json();
+    return {
+      text: box?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      from: [...(box?.querySelectorAll('.simple-team__from') ?? [])].map((el) => el.textContent?.trim() ?? ''),
+      apply: document.querySelector('#simple-team-apply')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      cancel: Boolean(document.querySelector('#simple-team-cancel')),
+      items: ['stackDefaults', 'referenceCards', 'hardRules'].reduce((sum, key) => sum + (teamData?.team?.[key]?.length ?? 0), 0),
+      installed: (marketData?.installed ?? []).length,
+    };
+  });
+  assert(`${tag}-market-preview`, {
+    showsPack: /Pack preview/.test(previewOne.text) && /Static portfolio/.test(previewOne.text) && /From vortex seed/.test(previewOne.text) && /Nothing changes until you install/.test(previewOne.text),
+    itemsAndAuthor: previewOne.from.length === 5 && previewOne.from.every((line) => line === 'from vortex seed') && previewOne.text.includes('Stack default: Local web app') && previewOne.text.includes('Reference card: Savee') && previewOne.text.includes('Hard rule: Use real screenshots, not placeholders.'),
+    staysUninstalled: previewOne.apply === 'Install pack' && previewOne.cancel && previewOne.items === 0 && previewOne.installed === 0,
+  });
+  await page.locator('.simple-market .simple-team-preview').scrollIntoViewIfNeeded();
+  await shotAt(page, '.simple-market .simple-team-preview', `${tag}-01-pro-market-preview`);
+  console.log(`${tag}-01-pro-market-preview`, JSON.stringify({ apply: previewOne.apply, from: previewOne.from, itemsBeforeConfirm: previewOne.items }));
+
+  // Confirm install of the first pack.
+  await page.locator('#simple-team-apply').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="market-notice"]')?.textContent?.includes('Installed Static portfolio'), null, { timeout: 8000 });
+  const installedOne = await page.evaluate(async () => {
+    const teamReply = await fetch('/api/team', { cache: 'no-store' });
+    const teamData = await teamReply.json();
+    const marketReply = await fetch('/api/marketplace', { cache: 'no-store' });
+    const marketData = await marketReply.json();
+    const pack = document.querySelector('.simple-market__pack[data-pack="seed-static-portfolio"]');
+    return {
+      mark: pack?.querySelector('.simple-market__mark')?.textContent?.trim() ?? '',
+      uninstall: Boolean(pack?.querySelector('#market-uninstall-seed-static-portfolio')),
+      notice: document.querySelector('[data-testid="market-notice"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      team: teamData?.team,
+      installed: (marketData?.installed ?? []).map((entry) => entry.id),
+      previewStillOpen: Boolean(document.querySelector('.simple-market .simple-team-preview')),
+    };
+  });
+  assert(`${tag}-market-install`, {
+    savedWithAuthor: installedOne.team.stackDefaults.length === 1 && installedOne.team.stackDefaults[0].author === 'vortex seed' && installedOne.team.referenceCards.length === 2 && installedOne.team.referenceCards.every((entry) => entry.author === 'vortex seed') && installedOne.team.hardRules.length === 2,
+    markedInstalled: installedOne.mark === 'Installed' && installedOne.uninstall && installedOne.notice.includes('Installed Static portfolio') && !installedOne.previewStillOpen,
+    stateRecorded: installedOne.installed.length === 1 && installedOne.installed[0] === 'seed-static-portfolio',
+  });
+
+  // Preview the second pack: the rule clash shows winner vortex seed before install.
+  await page.locator('#market-preview-next-marketing').click();
+  await page.locator('.simple-market .simple-team-preview').waitFor({ timeout: 8000 });
+  const previewTwo = await page.evaluate(async () => {
+    const box = document.querySelector('.simple-market .simple-team-preview');
+    const teamReply = await fetch('/api/team', { cache: 'no-store' });
+    const teamData = await teamReply.json();
+    const marketReply = await fetch('/api/marketplace', { cache: 'no-store' });
+    const marketData = await marketReply.json();
+    return {
+      text: box?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      events: [...(box?.querySelectorAll('.simple-team__events li') ?? [])].map((li) => ({ kind: li.getAttribute('data-kind'), text: li.textContent?.replace(/\s+/g, ' ').trim() ?? '' })),
+      stacks: teamData?.team?.stackDefaults?.length ?? -1,
+      installed: (marketData?.installed ?? []).length,
+    };
+  });
+  const clashEvent = previewTwo.events.find((event) => event.kind === 'clash' && /no-gradient/.test(event.text));
+  assert(`${tag}-market-clash-preview`, {
+    clashShownWithWinner: Boolean(clashEvent) && /vortex seed wins/.test(clashEvent?.text ?? '') && /Next marketing site/.test(previewTwo.text),
+    stillUninstalled: previewTwo.stacks === 1 && previewTwo.installed === 1,
+  });
+  await shotAt(page, '.simple-market .simple-team-preview', `${tag}-01-pro-market-clash`);
+  console.log(`${tag}-01-pro-market-clash`, JSON.stringify({ events: previewTwo.events }));
+
+  // Confirm install of the second pack; stack line and shared card marks follow.
+  await page.locator('#simple-team-apply').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="market-notice"]')?.textContent?.includes('Installed Next marketing site'), null, { timeout: 8000 });
+  await page.locator('#v2-idea').fill(BARBER);
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  await loadAllImages(page);
+  const marketScreen = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.simple-cards .v2-card')];
+    const framer = cards.find((card) => card.getAttribute('data-card') === 'framer');
+    const stripe = cards.find((card) => card.getAttribute('data-card') === 'stripe');
+    return {
+      stackLine: document.querySelector('.simple-stackline')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      order: cards.map((card) => card.getAttribute('data-card')),
+      framerIndex: cards.findIndex((card) => card.getAttribute('data-card') === 'framer'),
+      framerBadge: framer?.querySelector('.v2-card__badge--shared')?.textContent?.trim() ?? '',
+      framerReason: framer?.querySelector('.v2-card__reason')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      stripeSeen: Boolean(stripe),
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    };
+  });
+  await shot(page, `${tag}-02-designs-market`);
+  await shotAt(page, '.simple-cards .v2-card[data-card="framer"]', `${tag}-02-designs-market-card`);
+  assert(`${tag}-market-screen2`, {
+    stackLineInstalled: /Hosted Next\.js app\./.test(marketScreen.stackLine) && /Team default from vortex seed\. Builds with Hosted Next\.js app\. Team wins over your personal default\./.test(marketScreen.stackLine),
+    sharedMarkAndAuthor: marketScreen.framerIndex >= 0 && marketScreen.framerBadge === 'Shared from vortex seed' && marketScreen.framerReason.includes('shared from vortex seed'),
+    sharedCardRanksUp: marketScreen.framerIndex === 2 && marketScreen.order[0] === 'obsidian',
+    noSideways: marketScreen.scrollWidth <= marketScreen.clientWidth,
+  });
+  console.log(`${tag}-02-designs-market`, JSON.stringify({ stackLine: marketScreen.stackLine, order: marketScreen.order, framerIndex: marketScreen.framerIndex, badge: marketScreen.framerBadge }));
+
+  // Back to screen 1: uninstall the first pack only; the second pack stays.
+  await page.locator('.simple-back').click();
+  await page.locator('#v2-idea').waitFor({ timeout: 8000 });
+  await page.locator('.simple-pro summary').click();
+  await page.waitForFunction(() => Boolean(document.querySelector('#market-uninstall-seed-static-portfolio')), null, { timeout: 8000 });
+  await page.locator('.simple-market').scrollIntoViewIfNeeded();
+  await shotAt(page, '.simple-market', `${tag}-01-pro-market-installed`);
+  await page.locator('#market-uninstall-seed-static-portfolio').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="market-notice"]')?.textContent?.includes('Uninstalled Static portfolio'), null, { timeout: 8000 });
+  const afterUninstall = await page.evaluate(async () => {
+    const teamReply = await fetch('/api/team', { cache: 'no-store' });
+    const teamData = await teamReply.json();
+    const marketReply = await fetch('/api/marketplace', { cache: 'no-store' });
+    const marketData = await marketReply.json();
+    const staticPack = document.querySelector('.simple-market__pack[data-pack="seed-static-portfolio"]');
+    const nextPack = document.querySelector('.simple-market__pack[data-pack="seed-next-marketing"]');
+    return {
+      team: teamData?.team,
+      installed: (marketData?.installed ?? []).map((entry) => entry.id),
+      staticMark: staticPack?.querySelector('.simple-market__mark')?.textContent?.trim() ?? '',
+      nextMark: nextPack?.querySelector('.simple-market__mark')?.textContent?.trim() ?? '',
+      notice: document.querySelector('[data-testid="market-notice"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    };
+  });
+  assert(`${tag}-market-uninstall`, {
+    onlyFirstGone: afterUninstall.team.stackDefaults.length === 1 && afterUninstall.team.stackDefaults[0].name === 'Hosted Next.js app' && afterUninstall.team.referenceCards.map((entry) => entry.id).sort().join(',') === 'framer,stripe,vercel' && afterUninstall.team.hardRules.length === 1 && afterUninstall.team.hardRules[0].text === 'No decorative gradients behind copy.',
+    otherPackStays: JSON.stringify(afterUninstall.installed) === JSON.stringify(['seed-next-marketing']) && afterUninstall.staticMark === '' && afterUninstall.nextMark === 'Installed' && afterUninstall.notice.includes('Uninstalled Static portfolio'),
+  });
+  console.log(`${tag}-01-pro-market-installed`, JSON.stringify({ stack: afterUninstall.team.stackDefaults.map((entry) => `${entry.name} from ${entry.author}`), cards: afterUninstall.team.referenceCards.map((entry) => entry.id), rules: afterUninstall.team.hardRules.map((rule) => rule.text), installed: afterUninstall.installed }));
+
+  // Malformed bundle: one plain line with the pack name, nothing applied.
+  const beforeBad = readFileSync(TEAM_LOCAL, 'utf8');
+  await page.setInputFiles('#simple-market-file', { name: 'broken-pack.json', mimeType: 'application/json', buffer: Buffer.from('{ "name": "Broken pack", "author": "vortex seed", ') });
+  await page.locator('[data-testid="market-error"]').waitFor({ timeout: 8000 });
+  const badState = await page.evaluate(async () => {
+    const marketReply = await fetch('/api/marketplace', { cache: 'no-store' });
+    const marketData = await marketReply.json();
+    const line = document.querySelector('[data-testid="market-error"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    return { line, errorCount: document.querySelectorAll('[data-testid="market-error"]').length, previewOpen: Boolean(document.querySelector('.simple-market .simple-team-preview')), installed: (marketData?.installed ?? []).length };
+  });
+  assert(`${tag}-market-malformed`, {
+    onePlainLineWithPackName: badState.errorCount === 1 && /^Could not open broken-pack: This file is not valid JSON\. Nothing was applied\.$/.test(badState.line),
+    appliesNothing: !badState.previewOpen && badState.installed === 1 && readFileSync(TEAM_LOCAL, 'utf8') === beforeBad,
+  });
+  console.log(`${tag}-market-malformed`, JSON.stringify({ line: badState.line, installed: badState.installed }));
+
+  // Open a bundle file: same preview and install path, then uninstall the custom pack.
+  const sentBundle = JSON.stringify({
+    name: 'Sent bundle',
+    description: 'A local bundle file with one stack, one card and one rule.',
+    author: 'local bundle',
+    date: '2026-12-25',
+    stackDefaults: [{ name: 'Node CLI tool', stackId: 'cli-node' }],
+    referenceCards: [{ id: 'plausible', name: 'Plausible' }],
+    hardRules: [{ id: 'no-em-dash', text: 'No em dashes in copy.' }],
+  }, null, 2);
+  await page.setInputFiles('#simple-market-file', { name: 'sent-bundle.json', mimeType: 'application/json', buffer: Buffer.from(sentBundle) });
+  await page.locator('.simple-market .simple-team-preview').waitFor({ timeout: 8000 });
+  const sentPreview = await page.evaluate(() => {
+    const box = document.querySelector('.simple-market .simple-team-preview');
+    return {
+      text: box?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      from: [...(box?.querySelectorAll('.simple-team__from') ?? [])].map((el) => el.textContent?.trim() ?? ''),
+      apply: document.querySelector('#simple-team-apply')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    };
+  });
+  assert(`${tag}-market-file-preview`, {
+    samePreviewPath: /Pack preview/.test(sentPreview.text) && /Sent bundle/.test(sentPreview.text) && /From local bundle/.test(sentPreview.text) && sentPreview.apply === 'Install pack',
+    showsItems: sentPreview.from.length === 3 && sentPreview.from.every((line) => line === 'from local bundle') && sentPreview.text.includes('Stack default: Node CLI tool'),
+  });
+  await page.locator('#simple-team-apply').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="market-notice"]')?.textContent?.includes('Installed Sent bundle'), null, { timeout: 8000 });
+  const sentInstalled = await page.evaluate(async () => {
+    const marketReply = await fetch('/api/marketplace', { cache: 'no-store' });
+    const marketData = await marketReply.json();
+    const custom = document.querySelector('.simple-market__pack[data-pack="file-sent-bundle"]');
+    return {
+      customVisible: Boolean(custom) && Boolean(document.querySelector('.simple-market__custom')),
+      author: custom?.querySelector('.simple-market__author')?.textContent?.trim() ?? '',
+      uninstall: Boolean(custom?.querySelector('#market-uninstall-file-sent-bundle')),
+      installed: (marketData?.installed ?? []).map((entry) => entry.id),
+    };
+  });
+  assert(`${tag}-market-file-install`, {
+    customPackShown: sentInstalled.customVisible && sentInstalled.author === 'by local bundle' && sentInstalled.uninstall && sentInstalled.installed.includes('file-sent-bundle'),
+    secondPackStillInstalled: sentInstalled.installed.includes('seed-next-marketing'),
+  });
+  await page.locator('#market-uninstall-file-sent-bundle').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="market-notice"]')?.textContent?.includes('Uninstalled Sent bundle'), null, { timeout: 8000 });
+  const afterFileUninstall = await page.evaluate(async () => {
+    const teamReply = await fetch('/api/team', { cache: 'no-store' });
+    const teamData = await teamReply.json();
+    const marketReply = await fetch('/api/marketplace', { cache: 'no-store' });
+    const marketData = await marketReply.json();
+    return {
+      stacks: teamData?.team?.stackDefaults?.map((entry) => entry.name) ?? [],
+      cards: teamData?.team?.referenceCards?.map((entry) => entry.id) ?? [],
+      rules: teamData?.team?.hardRules?.map((rule) => rule.id) ?? [],
+      installed: (marketData?.installed ?? []).map((entry) => entry.id),
+      customGone: !document.querySelector('[data-testid="market-custom"]'),
+    };
+  });
+  assert(`${tag}-market-file-uninstall`, {
+    customItemsGone: !afterFileUninstall.stacks.includes('Node CLI tool') && !afterFileUninstall.cards.includes('plausible') && !afterFileUninstall.rules.includes('no-em-dash'),
+    otherPackIntact: afterFileUninstall.stacks.includes('Hosted Next.js app') && afterFileUninstall.cards.sort().join(',') === 'framer,stripe,vercel' && JSON.stringify(afterFileUninstall.installed) === JSON.stringify(['seed-next-marketing']) && afterFileUninstall.customGone,
+  });
+  console.log(`${tag}-market-file`, JSON.stringify({ preview: sentPreview.from, installed: sentInstalled.installed, after: afterFileUninstall.installed }));
+  await context.close();
+  await resetTeam();
+}
+
 await resetTeam();
 await runFlow(1440, 900, '1440');
 await runFlow(375, 812, '375');
@@ -998,6 +1251,8 @@ await teamFlow(375, 812, '375');
 await resetTeam();
 await voiceFlow(1440, 900, '1440');
 await voiceFlow(375, 812, '375');
+await marketFlow(1440, 900, '1440');
+await marketFlow(375, 812, '375');
 await thinIdeaCheck();
 await skilloptFlow(1440, 900, '1440');
 await skilloptFlow(375, 812, '375');
@@ -1009,7 +1264,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log('SIMPLE_SHOTS_OK', JSON.stringify({
-  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-01-pro-team-share', '1440-01-pro-team-preview', '1440-01-pro-team', '1440-01-pro-team-rules', '1440-01-pro-team-remove', '1440-01-voice-listening', '1440-01-voice-transcript', '1440-01-voice-unsupported', '1440-01-voice-denied', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-02-designs-team', '1440-02-designs-team-cards', '1440-03-summary', '1440-03-summary-team', '1440-03-summary-team-rules', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-01-pro-team-share', '375-01-pro-team-preview', '375-01-pro-team', '375-01-pro-team-rules', '375-01-pro-team-remove', '375-01-voice-listening', '375-01-voice-transcript', '375-01-voice-unsupported', '375-01-voice-denied', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-02-designs-team', '375-02-designs-team-cards', '375-03-summary', '375-03-summary-team', '375-03-summary-team-rules', '375-04-run', '375-04-run-done'],
+  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-01-pro-team-share', '1440-01-pro-team-preview', '1440-01-pro-team', '1440-01-pro-team-rules', '1440-01-pro-team-remove', '1440-01-voice-listening', '1440-01-voice-transcript', '1440-01-voice-unsupported', '1440-01-voice-denied', '1440-01-pro-market', '1440-01-pro-market-preview', '1440-01-pro-market-clash', '1440-02-designs-market', '1440-02-designs-market-card', '1440-01-pro-market-installed', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-02-designs-team', '1440-02-designs-team-cards', '1440-03-summary', '1440-03-summary-team', '1440-03-summary-team-rules', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-01-pro-team-share', '375-01-pro-team-preview', '375-01-pro-team', '375-01-pro-team-rules', '375-01-pro-team-remove', '375-01-voice-listening', '375-01-voice-transcript', '375-01-voice-unsupported', '375-01-voice-denied', '375-01-pro-market', '375-01-pro-market-preview', '375-01-pro-market-clash', '375-02-designs-market', '375-02-designs-market-card', '375-01-pro-market-installed', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-02-designs-team', '375-02-designs-team-cards', '375-03-summary', '375-03-summary-team', '375-03-summary-team-rules', '375-04-run', '375-04-run-done'],
   checks: doneChecks,
   consoleErrors: errors.length,
 }));

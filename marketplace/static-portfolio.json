@@ -1,0 +1,32 @@
+{
+  "name": "Static portfolio",
+  "description": "React, Vite and Tailwind with no backend, real screenshots and fast load.",
+  "author": "vortex seed",
+  "date": "2026-12-25",
+  "stackDefaults": [
+    {
+      "name": "Local web app",
+      "stackId": "local-web"
+    }
+  ],
+  "referenceCards": [
+    {
+      "id": "savee",
+      "name": "Savee"
+    },
+    {
+      "id": "cosmos",
+      "name": "Cosmos"
+    }
+  ],
+  "hardRules": [
+    {
+      "id": "no-gradient",
+      "text": "No gradients in any UI."
+    },
+    {
+      "id": "no-placeholder",
+      "text": "Use real screenshots, not placeholders."
+    }
+  ]
+}

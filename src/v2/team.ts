@@ -40,6 +40,8 @@ export interface TeamStandards {
 }
 
 export interface TeamFilePayload {
+  name?: unknown;
+  description?: unknown;
   author?: string;
   date?: string;
   stackDefaults?: Array<{ name?: unknown; stackId?: unknown }>;
@@ -188,6 +190,8 @@ export interface ParsedTeamFile {
   ok: true;
   payload: TeamFilePayload;
   team: TeamStandards;
+  name: string;
+  description: string;
   authorMissing: boolean;
   warnings: string[];
 }
@@ -208,6 +212,8 @@ export function parseTeamFile(text: string): TeamParseResult {
   const source = raw as Record<string, unknown>;
   const author = cleanText(source.author, 80);
   const date = cleanDate(source.date);
+  const name = cleanText(source.name, 80);
+  const description = cleanText(source.description, 160);
   const authorMissing = author.length === 0;
   const warnings: string[] = [];
   const team = normalizeLocal({ ...source, author, date });
@@ -229,7 +235,7 @@ export function parseTeamFile(text: string): TeamParseResult {
       warnings.push(`Reference card "${cleanText(entry.id, 80) || 'unknown'}" skipped: not in the local library.`);
     }
   });
-  return { ok: true, payload, team, authorMissing, warnings };
+  return { ok: true, payload, team, name, description, authorMissing, warnings };
 }
 
 export interface TeamMergeEvent {
@@ -412,6 +418,8 @@ export function mergeTeamStandards(existing: TeamStandards, incomingRaw: TeamSta
 }
 
 export interface TeamImportPreview {
+  name: string;
+  description: string;
   incoming: TeamStandards;
   authorMissing: boolean;
   warnings: string[];
@@ -426,6 +434,8 @@ export function previewTeamImport(existing: TeamStandards, content: string, auth
   return {
     ok: true,
     preview: {
+      name: parsed.name,
+      description: parsed.description,
       incoming: parsed.team,
       authorMissing: parsed.authorMissing,
       warnings: parsed.warnings,

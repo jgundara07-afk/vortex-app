@@ -33,6 +33,14 @@ import {
   type TeamStandards,
 } from './team.ts';
 import {
+  marketplaceAddsLine,
+  marketplaceEmptyLine,
+  marketplaceParseErrorLine,
+  previewHasUsableItems,
+  type InstalledMarketplacePack,
+  type MarketplacePack,
+} from './marketplace.ts';
+import {
   addTasteLine,
   normalizeTasteProfile,
   removeTasteLine,
@@ -59,6 +67,13 @@ import { startRunThroughAdapter } from './runAdapter.ts';
 import './v2.css';
 
 const TOOL_ORDER: ToolId[] = ['opencode', 'claude', 'codex', 'freebuff', 'chat'];
+
+interface PackPreviewMeta {
+  id?: string;
+  file?: string;
+  source: 'seed' | 'file';
+  fallbackName: string;
+}
 
 const SKILL_OPTIONS = [
   { value: 1, label: 'Layman' },
@@ -177,6 +192,94 @@ function SimpleCard({
         )}
       </div>
     </article>
+  );
+}
+
+function TeamPreviewPanel({
+  preview,
+  pack,
+  authorAsk,
+  onAuthorAsk,
+  onApply,
+  onCancel,
+}: {
+  preview: TeamImportPreview;
+  pack?: PackPreviewMeta;
+  authorAsk: string;
+  onAuthorAsk: (value: string) => void;
+  onApply: () => void;
+  onCancel: () => void;
+}) {
+  const title = pack ? 'Pack preview' : 'Import preview';
+  return (
+    <div className="simple-team-preview" data-testid="team-preview" data-market-preview={pack ? 'true' : 'false'}>
+      <span className="simple-micro">{title}</span>
+      {pack && (
+        <p className="simple-hint">
+          {preview.name || pack.fallbackName}{preview.description ? `: ${preview.description}` : ''}
+        </p>
+      )}
+      <p className="simple-hint">
+        From {preview.incoming.author ? authorLabel(preview.incoming.author) : 'no author'}
+        {preview.incoming.date ? `, ${preview.incoming.date}` : ''}. Nothing changes until you {pack ? 'install' : 'apply'}.
+      </p>
+      <ul className="simple-team__list">
+        {preview.incoming.stackDefaults.map((entry) => (
+          <li key={`preview-stack-${entry.name}`}>
+            <span>Stack default: {entry.name} ({entry.stackId})</span>
+            <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+          </li>
+        ))}
+        {preview.incoming.referenceCards.map((entry) => (
+          <li key={`preview-card-${entry.id}`}>
+            <span>Reference card: {entry.name}</span>
+            <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+          </li>
+        ))}
+        {preview.incoming.hardRules.map((entry) => (
+          <li key={`preview-rule-${entry.id}`}>
+            <span>Hard rule: {entry.text}</span>
+            <span className="simple-team__from">from {authorLabel(entry.author)}</span>
+          </li>
+        ))}
+      </ul>
+      {preview.warnings.map((warning) => (
+        <p key={warning} className="simple-hint simple-team__warn">{warning}</p>
+      ))}
+      {preview.events.length > 0 && (
+        <ul className="simple-team__events" aria-label="Merge preview">
+          {preview.events.map((event, index) => (
+            <li key={`preview-event-${index}`} data-kind={event.kind}>{event.text}</li>
+          ))}
+        </ul>
+      )}
+      {preview.authorMissing && (
+        <label className="simple-field" htmlFor="simple-team-author-ask">
+          <span>No author in this file. Type a name to import</span>
+          <input
+            id="simple-team-author-ask"
+            type="text"
+            maxLength={80}
+            value={authorAsk}
+            onChange={(event) => onAuthorAsk(event.target.value)}
+          />
+        </label>
+      )}
+      <div className="simple-confirm__actions">
+        <button
+          type="button"
+          id="simple-team-apply"
+          className="simple-link"
+          disabled={preview.authorMissing && authorAsk.trim().length === 0}
+          onClick={onApply}
+        >
+          {pack ? 'Install pack' : 'Apply team standards'}
+        </button>
+        <button type="button" id="simple-team-cancel" className="simple-link" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -584,7 +687,7 @@ export default function V2App() {
   const [team, setTeam] = useState<TeamStandards>(() => emptyTeamStandards());
   const [teamNotice, setTeamNotice] = useState('');
   const [teamError, setTeamError] = useState('');
-  const [teamPreview, setTeamPreview] = useState<{ content: string; preview: TeamImportPreview } | null>(null);
+  const [teamPreview, setTeamPreview] = useState<{ content: string; preview: TeamImportPreview; pack?: PackPreviewMeta } | null>(null);
   const [teamAuthorAsk, setTeamAuthorAsk] = useState('');
   const [confirmRemoveTeam, setConfirmRemoveTeam] = useState(false);
   const [teamShareOpen, setTeamShareOpen] = useState(false);
@@ -592,7 +695,12 @@ export default function V2App() {
   const [shareStacks, setShareStacks] = useState<Record<string, boolean>>({});
   const [shareCards, setShareCards] = useState<Record<string, boolean>>({});
   const [shareRules, setShareRules] = useState<Record<string, boolean>>({});
+  const [marketPacks, setMarketPacks] = useState<MarketplacePack[]>([]);
+  const [marketInstalled, setMarketInstalled] = useState<InstalledMarketplacePack[]>([]);
+  const [marketNotice, setMarketNotice] = useState('');
+  const [marketError, setMarketError] = useState('');
   const teamFileRef = useRef<HTMLInputElement | null>(null);
+  const marketFileRef = useRef<HTMLInputElement | null>(null);
   const ideaRef = useRef<HTMLTextAreaElement | null>(null);
   const voiceRecRef = useRef<VoiceRecognitionLike | null>(null);
   const voiceFinalRef = useRef('');
@@ -671,6 +779,26 @@ export default function V2App() {
         if (alive && data.ok && data.team) setTeam(normalizeTeamStandards(data.team));
       } catch {
         // No local endpoint: keep an empty team state for this session.
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      try {
+        const response = await fetch('/api/marketplace', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = (await response.json()) as { ok?: boolean; packs?: unknown; installed?: unknown };
+        if (alive && data.ok) {
+          if (Array.isArray(data.packs)) setMarketPacks(data.packs as MarketplacePack[]);
+          if (Array.isArray(data.installed)) setMarketInstalled(data.installed as InstalledMarketplacePack[]);
+        }
+      } catch {
+        // No local endpoint: keep the marketplace list empty for this session.
       }
     })();
     return () => {
@@ -938,6 +1066,112 @@ export default function V2App() {
     }
   };
 
+  const cancelTeamPreview = () => {
+    setTeamPreview(null);
+    setTeamAuthorAsk('');
+    setTeamError('');
+    setMarketError('');
+  };
+
+  const previewMarketPack = async (pack: MarketplacePack) => {
+    setMarketError('');
+    setMarketNotice('');
+    setTeamError('');
+    setTeamNotice('');
+    setConfirmRemoveTeam(false);
+    if (!pack.content) {
+      setTeamPreview(null);
+      setMarketError(marketplaceParseErrorLine(pack.name, 'the seed file could not be read'));
+      return;
+    }
+    try {
+      const response = await fetch('/api/team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'preview', content: pack.content }),
+      });
+      const data = (await response.json()) as { ok?: boolean; reason?: string; preview?: TeamImportPreview };
+      if (!response.ok || !data.ok || !data.preview) {
+        setTeamPreview(null);
+        setMarketError(marketplaceParseErrorLine(pack.name, data.reason || 'the file could not be read'));
+        return;
+      }
+      if (!previewHasUsableItems(data.preview)) {
+        setTeamPreview(null);
+        setMarketError(marketplaceEmptyLine(data.preview.name || pack.name));
+        return;
+      }
+      setTeamPreview({
+        content: pack.content,
+        preview: data.preview,
+        pack: { id: pack.id, file: pack.file, source: 'seed', fallbackName: pack.name },
+      });
+      setTeamAuthorAsk('');
+    } catch {
+      setTeamPreview(null);
+      setMarketError(marketplaceParseErrorLine(pack.name, 'the file could not be read'));
+    }
+  };
+
+  const previewMarketBundleFile = async (file: File) => {
+    setMarketError('');
+    setMarketNotice('');
+    setTeamError('');
+    setTeamNotice('');
+    setConfirmRemoveTeam(false);
+    setTeamPreview(null);
+    const fallback = file.name.replace(/\.json$/i, '') || file.name || 'bundle';
+    try {
+      const content = await file.text();
+      const response = await fetch('/api/team', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'preview', content }),
+      });
+      const data = (await response.json()) as { ok?: boolean; reason?: string; preview?: TeamImportPreview };
+      if (!response.ok || !data.ok || !data.preview) {
+        setMarketError(marketplaceParseErrorLine(fallback, data.reason || 'the file could not be read'));
+        return;
+      }
+      if (!previewHasUsableItems(data.preview)) {
+        setMarketError(marketplaceEmptyLine(data.preview.name || fallback));
+        return;
+      }
+      setTeamPreview({
+        content,
+        preview: data.preview,
+        pack: { source: 'file', file: file.name, fallbackName: data.preview.name || fallback },
+      });
+      setTeamAuthorAsk('');
+    } catch {
+      setMarketError(marketplaceParseErrorLine(fallback, 'the file could not be read'));
+    }
+  };
+
+  const uninstallMarketPack = async (pack: InstalledMarketplacePack) => {
+    setMarketError('');
+    setMarketNotice('');
+    setTeamError('');
+    try {
+      const response = await fetch('/api/marketplace', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'uninstall', packId: pack.id }),
+      });
+      const data = (await response.json()) as { ok?: boolean; reason?: string; team?: unknown; installed?: unknown };
+      if (!response.ok || !data.ok) {
+        setMarketError(data.reason || `Could not uninstall ${pack.name}: that pack is not installed.`);
+        return;
+      }
+      setTeam(normalizeTeamStandards(data.team ?? emptyTeamStandards()));
+      setMarketInstalled(Array.isArray(data.installed) ? (data.installed as InstalledMarketplacePack[]) : []);
+      setMarketNotice(`Uninstalled ${pack.name}. Other packs and personal items stay.`);
+      if (teamPreview?.pack?.id === pack.id) setTeamPreview(null);
+    } catch {
+      setMarketError(`Could not uninstall ${pack.name}: the local file could not be read. Nothing was applied.`);
+    }
+  };
+
   const applyTeamPreview = async () => {
     if (!teamPreview) return;
     if (teamPreview.preview.authorMissing && teamAuthorAsk.trim().length === 0) {
@@ -945,6 +1179,8 @@ export default function V2App() {
       return;
     }
     setTeamError('');
+    setMarketError('');
+    const pack = teamPreview.pack;
     try {
       const response = await fetch('/api/team', {
         method: 'POST',
@@ -958,7 +1194,39 @@ export default function V2App() {
       }
       setTeam(normalizeTeamStandards(data.team));
       const count = Array.isArray(data.events) ? data.events.length : 0;
-      setTeamNotice(`Team standards loaded. ${count} merge action${count === 1 ? '' : 's'}.`);
+      if (pack) {
+        const record = await fetch('/api/marketplace', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'record',
+            content: teamPreview.content,
+            author: teamAuthorAsk.trim(),
+            fallbackName: pack.fallbackName,
+            source: pack.source,
+            file: pack.file,
+            id: pack.id,
+          }),
+        });
+        const recordData = (await record.json()) as {
+          ok?: boolean;
+          reason?: string;
+          pack?: InstalledMarketplacePack;
+          installed?: unknown;
+        };
+        if (!record.ok || !recordData.ok) {
+          setMarketError(recordData.reason || `Could not install ${pack.fallbackName}. Nothing was applied.`);
+          setTeamPreview(null);
+          setTeamAuthorAsk('');
+          return;
+        }
+        setMarketInstalled(Array.isArray(recordData.installed) ? (recordData.installed as InstalledMarketplacePack[]) : []);
+        const packName = recordData.pack?.name || pack.fallbackName;
+        setMarketNotice(`Installed ${packName}. ${count} merge action${count === 1 ? '' : 's'}.`);
+        setTeamNotice('');
+      } else {
+        setTeamNotice(`Team standards loaded. ${count} merge action${count === 1 ? '' : 's'}.`);
+      }
       setTeamPreview(null);
       setTeamAuthorAsk('');
       setConfirmRemoveTeam(false);
@@ -984,6 +1252,7 @@ export default function V2App() {
     } catch {
       setTeam(emptyTeamStandards());
     }
+    setMarketInstalled([]);
     setConfirmRemoveTeam(false);
     setTeamPreview(null);
     setTeamShareOpen(false);
@@ -1670,82 +1939,17 @@ export default function V2App() {
                 )}
                 {teamError && <p className="simple-hint simple-team__error" role="alert">{teamError}</p>}
                 {teamNotice && <p className="simple-hint" role="status">{teamNotice}</p>}
-                {teamPreview && (
-                  <div className="simple-team-preview" data-testid="team-preview">
-                    <span className="simple-micro">Import preview</span>
-                    <p className="simple-hint">
-                      From {teamPreview.preview.incoming.author ? authorLabel(teamPreview.preview.incoming.author) : 'no author'}
-                      {teamPreview.preview.incoming.date ? `, ${teamPreview.preview.incoming.date}` : ''}. Nothing changes until you apply.
-                    </p>
-                    <ul className="simple-team__list">
-                      {teamPreview.preview.incoming.stackDefaults.map((entry) => (
-                        <li key={`preview-stack-${entry.name}`}>
-                          <span>Stack default: {entry.name} ({entry.stackId})</span>
-                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
-                        </li>
-                      ))}
-                      {teamPreview.preview.incoming.referenceCards.map((entry) => (
-                        <li key={`preview-card-${entry.id}`}>
-                          <span>Reference card: {entry.name}</span>
-                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
-                        </li>
-                      ))}
-                      {teamPreview.preview.incoming.hardRules.map((entry) => (
-                        <li key={`preview-rule-${entry.id}`}>
-                          <span>Hard rule: {entry.text}</span>
-                          <span className="simple-team__from">from {authorLabel(entry.author)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    {teamPreview.preview.warnings.map((warning) => (
-                      <p key={warning} className="simple-hint simple-team__warn">{warning}</p>
-                    ))}
-                    {teamPreview.preview.events.length > 0 && (
-                      <ul className="simple-team__events" aria-label="Merge preview">
-                        {teamPreview.preview.events.map((event, index) => (
-                          <li key={`preview-event-${index}`} data-kind={event.kind}>{event.text}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {teamPreview.preview.authorMissing && (
-                      <label className="simple-field" htmlFor="simple-team-author-ask">
-                        <span>No author in this file. Type a name to import</span>
-                        <input
-                          id="simple-team-author-ask"
-                          type="text"
-                          maxLength={80}
-                          value={teamAuthorAsk}
-                          onChange={(event) => {
-                            setTeamAuthorAsk(event.target.value);
-                            setTeamError('');
-                          }}
-                        />
-                      </label>
-                    )}
-                    <div className="simple-confirm__actions">
-                      <button
-                        type="button"
-                        id="simple-team-apply"
-                        className="simple-link"
-                        disabled={teamPreview.preview.authorMissing && teamAuthorAsk.trim().length === 0}
-                        onClick={() => void applyTeamPreview()}
-                      >
-                        Apply team standards
-                      </button>
-                      <button
-                        type="button"
-                        id="simple-team-cancel"
-                        className="simple-link"
-                        onClick={() => {
-                          setTeamPreview(null);
-                          setTeamAuthorAsk('');
-                          setTeamError('');
-                        }}
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
+                {teamPreview && !teamPreview.pack && (
+                  <TeamPreviewPanel
+                    preview={teamPreview.preview}
+                    authorAsk={teamAuthorAsk}
+                    onAuthorAsk={(value) => {
+                      setTeamAuthorAsk(value);
+                      setTeamError('');
+                    }}
+                    onApply={() => void applyTeamPreview()}
+                    onCancel={cancelTeamPreview}
+                  />
                 )}
                 {teamShareOpen && (
                   <div className="simple-team-share" data-testid="team-share">
@@ -1812,6 +2016,118 @@ export default function V2App() {
                       Write {TEAM_EXPORT_FILE}
                     </button>
                   </div>
+                )}
+              </div>
+              <div className="simple-market" data-testid="marketplace-section">
+                <span className="simple-micro">Marketplace</span>
+                <p className="simple-hint">Ready-made packs from the local marketplace folder. Files stay on this device. Nothing installs until you confirm.</p>
+                <div className="simple-team__actions">
+                  <button
+                    type="button"
+                    id="simple-market-bundle"
+                    className="simple-link"
+                    onClick={() => marketFileRef.current?.click()}
+                  >
+                    Open a bundle file
+                  </button>
+                  <input
+                    ref={marketFileRef}
+                    id="simple-market-file"
+                    className="simple-team__file"
+                    type="file"
+                    accept="application/json,.json"
+                    aria-label="Open a marketplace bundle file"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) void previewMarketBundleFile(file);
+                      event.currentTarget.value = '';
+                    }}
+                  />
+                </div>
+                {marketError && <p className="simple-hint simple-team__error" role="alert" data-testid="market-error">{marketError}</p>}
+                {marketNotice && <p className="simple-hint" role="status" data-testid="market-notice">{marketNotice}</p>}
+                <ul className="simple-market__list" aria-label="Marketplace packs">
+                  {marketPacks.map((pack) => {
+                    const installed = marketInstalled.some((entry) => entry.id === pack.id);
+                    return (
+                      <li key={pack.id} className="simple-market__pack" data-pack={pack.id}>
+                        <div className="simple-market__head">
+                          <span className="simple-market__name">{pack.name}</span>
+                          <span className="simple-market__author">by {authorLabel(pack.author)}</span>
+                          {installed && <span className="simple-market__mark">Installed</span>}
+                        </div>
+                        <p className="simple-market__desc">{pack.description || 'No description.'}</p>
+                        <p className="simple-market__adds">{marketplaceAddsLine(pack)}</p>
+                        <div className="simple-market__actions">
+                          <button
+                            type="button"
+                            id={`market-preview-${pack.file.replace(/\.json$/i, '')}`}
+                            className="simple-link"
+                            onClick={() => void previewMarketPack(pack)}
+                          >
+                            Preview
+                          </button>
+                          {installed && (
+                            <button
+                              type="button"
+                              id={`market-uninstall-${pack.id}`}
+                              className="simple-link"
+                              onClick={() => {
+                                const saved = marketInstalled.find((entry) => entry.id === pack.id);
+                                if (saved) void uninstallMarketPack(saved);
+                              }}
+                            >
+                              Uninstall
+                            </button>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {marketPacks.length === 0 && <p className="simple-hint">No marketplace packs found in the local folder.</p>}
+                {marketInstalled.filter((pack) => !marketPacks.some((seed) => seed.id === pack.id)).length > 0 && (
+                  <div className="simple-market__custom" data-testid="market-custom">
+                    <span className="simple-micro">Installed from a file</span>
+                    <ul className="simple-market__list" aria-label="Marketplace packs from files">
+                      {marketInstalled
+                        .filter((pack) => !marketPacks.some((seed) => seed.id === pack.id))
+                        .map((pack) => (
+                          <li key={pack.id} className="simple-market__pack" data-pack={pack.id}>
+                            <div className="simple-market__head">
+                              <span className="simple-market__name">{pack.name}</span>
+                              <span className="simple-market__author">by {authorLabel(pack.author)}</span>
+                              <span className="simple-market__mark">Installed</span>
+                            </div>
+                            {pack.description && <p className="simple-market__desc">{pack.description}</p>}
+                            <p className="simple-market__adds">{marketplaceAddsLine(pack)}</p>
+                            <div className="simple-market__actions">
+                              <button
+                                type="button"
+                                id={`market-uninstall-${pack.id}`}
+                                className="simple-link"
+                                onClick={() => void uninstallMarketPack(pack)}
+                              >
+                                Uninstall
+                              </button>
+                            </div>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                )}
+                {teamPreview && teamPreview.pack && (
+                  <TeamPreviewPanel
+                    preview={teamPreview.preview}
+                    pack={teamPreview.pack}
+                    authorAsk={teamAuthorAsk}
+                    onAuthorAsk={(value) => {
+                      setTeamAuthorAsk(value);
+                      setTeamError('');
+                    }}
+                    onApply={() => void applyTeamPreview()}
+                    onCancel={cancelTeamPreview}
+                  />
                 )}
               </div>
               <div className="simple-learn">

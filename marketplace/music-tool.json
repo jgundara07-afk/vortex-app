@@ -1,0 +1,32 @@
+{
+  "name": "Music tool",
+  "description": "Vite, React and Web Audio for music and audio ideas, with no dependencies beyond Motion.",
+  "author": "vortex seed",
+  "date": "2026-12-25",
+  "stackDefaults": [
+    {
+      "name": "Local web app",
+      "stackId": "local-web"
+    }
+  ],
+  "referenceCards": [
+    {
+      "id": "deezer",
+      "name": "Deezer"
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud"
+    },
+    {
+      "id": "bandlab",
+      "name": "BandLab"
+    }
+  ],
+  "hardRules": [
+    {
+      "id": "no-placeholder",
+      "text": "No placeholder tracks or fake audio controls."
+    }
+  ]
+}

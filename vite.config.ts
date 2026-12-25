@@ -10,6 +10,7 @@ import { loadSkillOpt, recordSkillOptEvent, resetSkillOpt } from './src/v2/skill
 import { TASTE_LIMIT, tasteToday } from './src/v2/taste.ts';
 import { addTaste, loadTaste, removeTaste } from './src/v2/tasteStore.ts';
 import { clearTeam, importTeamFromFile, loadTeam, previewTeamFromFile, writeTeamExport } from './src/v2/teamStore.ts';
+import { clearInstalledPacks, listMarketplace, recordInstalledPack, uninstallPack } from './src/v2/marketplaceStore.ts';
 
 interface ReqLike {
   method?: string;
@@ -46,7 +47,8 @@ function freeLanePlugin(): Plugin {
       path !== '/api/run' &&
       path !== '/api/skillopt' &&
       path !== '/api/taste' &&
-      path !== '/api/team'
+      path !== '/api/team' &&
+      path !== '/api/marketplace'
     ) {
       next();
       return;
@@ -64,6 +66,15 @@ function freeLanePlugin(): Plugin {
     }
     if (path === '/api/team' && req.method === 'GET') {
       res.end(JSON.stringify({ ok: true, team: loadTeam() }));
+      return;
+    }
+    if (path === '/api/marketplace' && req.method === 'GET') {
+      try {
+        res.end(JSON.stringify({ ok: true, ...listMarketplace() }));
+      } catch (error) {
+        res.statusCode = 500;
+        res.end(JSON.stringify({ ok: false, reason: error instanceof Error ? error.message : 'Could not read the marketplace folder.' }));
+      }
       return;
     }
     if (req.method !== 'POST') {
@@ -100,6 +111,11 @@ function freeLanePlugin(): Plugin {
           stackDefaults?: unknown;
           referenceCards?: unknown;
           hardRules?: unknown;
+          packId?: unknown;
+          fallbackName?: unknown;
+          file?: unknown;
+          source?: unknown;
+          id?: unknown;
         } = {};
         try {
           parsedBody = JSON.parse(body || '{}') as typeof parsedBody;
@@ -109,8 +125,41 @@ function freeLanePlugin(): Plugin {
           res.end(JSON.stringify({ ok: false, reason: 'bad json' }));
           return;
         }
+        if (path === '/api/marketplace') {
+          if (parsedBody.action === 'record') {
+            const content = typeof parsedBody.content === 'string' ? parsedBody.content.slice(0, 100000) : '';
+            const authorOverride = typeof parsedBody.author === 'string' ? parsedBody.author.slice(0, 80) : '';
+            const fallbackName = typeof parsedBody.fallbackName === 'string' ? parsedBody.fallbackName.slice(0, 80) : '';
+            const file = typeof parsedBody.file === 'string' ? parsedBody.file.slice(0, 120) : undefined;
+            const id = typeof parsedBody.id === 'string' ? parsedBody.id.slice(0, 80) : undefined;
+            const source = parsedBody.source === 'file' ? 'file' : 'seed';
+            const result = recordInstalledPack({ content, fallbackName, source, file, id, authorOverride });
+            if (!result.ok) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, reason: result.line }));
+              return;
+            }
+            res.end(JSON.stringify({ ok: true, pack: result.pack, installed: result.installed }));
+            return;
+          }
+          if (parsedBody.action === 'uninstall') {
+            const packId = typeof parsedBody.packId === 'string' ? parsedBody.packId.slice(0, 80) : '';
+            const result = uninstallPack(packId);
+            if (!result.ok) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, reason: result.line }));
+              return;
+            }
+            res.end(JSON.stringify({ ok: true, team: result.team, installed: result.installed }));
+            return;
+          }
+          res.statusCode = 400;
+          res.end(JSON.stringify({ ok: false, reason: 'bad marketplace action' }));
+          return;
+        }
         if (path === '/api/team') {
           if (parsedBody.action === 'remove') {
+            clearInstalledPacks();
             res.end(JSON.stringify({ ok: true, team: clearTeam() }));
             return;
           }
@@ -121,7 +170,7 @@ function freeLanePlugin(): Plugin {
             if (parsedBody.action === 'preview') {
               const result = previewTeamFromFile(current, content, author);
               if (!result.ok) {
-                res.statusCode = 400;
+                // Preview errors stay plain UI lines, with no failed-network console noise.
                 res.end(JSON.stringify({ ok: false, reason: result.reason }));
                 return;
               }

@@ -3704,3 +3704,116 @@ body {
   color: var(--v2-tyrian-bright);
 }
 
+/* V10 marketplace: Pro options only. Local seed packs and local bundle files. */
+.simple-market {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--v2-line);
+}
+
+.simple-market p {
+  margin: 0;
+}
+
+.simple-market__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simple-market__pack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--v2-line);
+  border-radius: 4px;
+  background: var(--v2-ground);
+}
+
+.simple-market__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  width: 100%;
+}
+
+.simple-market__name {
+  color: var(--v2-ink);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.simple-market__author,
+.simple-market__mark,
+.simple-market__adds {
+  font-family: var(--v2-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.simple-market__author {
+  margin-left: auto;
+  color: var(--v2-tyrian-bright);
+  white-space: nowrap;
+}
+
+.simple-market__mark {
+  color: var(--v2-ink);
+  border: 1px solid var(--v2-line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.simple-market__desc {
+  color: var(--v2-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.simple-market__adds {
+  color: var(--v2-soft);
+}
+
+.simple-market__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 2px;
+}
+
+.simple-market__custom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.simple-market .simple-team-preview {
+  width: 100%;
+}
+
+.simple-market .simple-link:focus-visible {
+  outline: 2px solid var(--v2-tyrian-bright);
+  outline-offset: 2px;
+}
+
