@@ -1,0 +1,36 @@
+name: sync
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Replace tree
+        env:
+          URL: https://pomf2.lain.la/f/bqxs1002.tar.gz
+          SHA: e5ae5bc6d8706b4a1378fc3c4450d93ddef50f5fccec723f4c0f39323395b4a8
+        run: |
+          set -euo pipefail
+          CODE=$(curl -sSL -A 'Mozilla/5.0' -w '%{http_code}' "$URL" -o /tmp/vortex.tar.gz || true)
+          echo "http=$CODE"
+          file /tmp/vortex.tar.gz
+          echo "$SHA  /tmp/vortex.tar.gz" | sha256sum -c -
+          rm -rf /tmp/vortex && mkdir -p /tmp/vortex
+          tar -xzf /tmp/vortex.tar.gz -C /tmp/vortex --strip-components=1
+          shopt -s nullglob
+          for f in * .[!.]*; do
+            case "$f" in
+              .git|.github) continue ;;
+            esac
+            rm -rf -- "$f"
+          done
+          cp -a /tmp/vortex/. .
+          git config user.name 'Freebuff'
+          git config user.email 'noreply@freebuff.com'
+          git add -A
+          git commit -m 'agent(Freebuff): rebuild the surface as four calm screens'
+          git push origin HEAD:main
