@@ -14,25 +14,6 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '
 const errors = [];
 const report = {};
 
-async function loadAllImages(page) {
-  await page.evaluate(async () => {
-    await new Promise((done) => {
-      let y = 0;
-      const step = () => {
-        y += 700;
-        window.scrollTo(0, y);
-        if (y < document.documentElement.scrollHeight + 400) setTimeout(step, 30);
-        else {
-          window.scrollTo(0, 0);
-          setTimeout(done, 250);
-        }
-      };
-      step();
-    });
-  });
-  await page.waitForFunction(() => [...document.querySelectorAll('img')].every((img) => img.complete), null, { timeout: 30000 });
-}
-
 async function runStats(page) {
   return page.evaluate(() => {
     const text = (sel) => document.querySelector(sel)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
@@ -128,18 +109,20 @@ async function openRun(width, height, ideaText, tag) {
   await page.evaluate(() => window.localStorage.removeItem('vortex.v2.state'));
   await page.reload({ waitUntil: 'networkidle' });
   await page.locator('#v2-idea').fill(ideaText);
-  await page.getByRole('button', { name: 'Read idea' }).click();
-  await page.locator('[data-testid="prompt"]').waitFor({ timeout: 15000 });
-  await page.waitForFunction(() => document.querySelectorAll('.v4-rule').length === 11 && [...document.querySelectorAll('.v4-rule')].every((el) => el.classList.contains('is-pass')), null, { timeout: 15000 });
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  await page.locator('#simple-to-summary').click();
+  await page.locator('.simple-summary').waitFor({ timeout: 10000 });
+  await page.waitForFunction(() => Boolean(document.querySelector('.simple-check__ok')), null, { timeout: 15000 });
   await page.waitForFunction(() => {
-    const button = document.querySelector('#v5-start-run');
+    const button = document.querySelector('#simple-build');
     return Boolean(button) && !button.disabled;
   }, null, { timeout: 8000 });
   return { context, page };
 }
 
 async function startRun(page) {
-  await page.locator('#v5-start-run').click();
+  await page.locator('#simple-build').click();
   await page.locator('[data-testid="run-panel"]').waitFor({ timeout: 8000 });
   await page.waitForFunction(() => document.querySelector('[data-testid="run-source"]')?.textContent?.includes('Local demo run'), null, { timeout: 8000 });
 }
@@ -250,16 +233,9 @@ async function openDefinition(page) {
 
   await page.locator('#v5-accept-still').click();
   await page.waitForFunction(() => Boolean(document.querySelector('[data-testid="run-done"]')), null, { timeout: 10000 });
-  const showAll = page.locator('#v2-show-all');
-  if ((await showAll.count()) > 0) {
-    await showAll.click();
-    await page.waitForFunction(() => document.querySelectorAll('.v2-card').length === 71, null, { timeout: 10000 });
-  }
-  await loadAllImages(page);
   const done = await runStats(page);
-  log('375-done', { percent: done.percent, fraction: done.fraction, doneAgents: done.doneAgents, cards: done.cards, brokenImages: done.brokenImages, waitingChanges: done.waitingChanges, scroll: `${done.scrollWidth}/${done.clientWidth}`, fullHeight: done.fullHeight });
+  log('375-done', { percent: done.percent, fraction: done.fraction, doneAgents: done.doneAgents, waitingChanges: done.waitingChanges, scroll: `${done.scrollWidth}/${done.clientWidth}`, fullHeight: done.fullHeight });
   if (done.percent !== '100%' || done.doneCount !== 10 || done.doneAgents !== 5) throw new Error('375 run did not finish at 100%');
-  if (done.cards !== 71) throw new Error(`expected 71 library cards, got ${done.cards}`);
   if (done.brokenImages !== 0) throw new Error(`broken images: ${done.brokenImages}`);
   if (done.scrollWidth > done.clientWidth) throw new Error('sideways scroll at 375 done');
   await shotPanel(page, '375-done');

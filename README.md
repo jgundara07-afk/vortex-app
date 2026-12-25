@@ -2,15 +2,15 @@
 
 ## Vortex V5 (current, 2026-12-25)
 
-One calm screen, top to bottom: messy idea -> editable assumptions -> look -> stack -> compiled prompt -> stream edit with line-level diffs -> 11 acceptance checks -> **Start run**, a watched final screen with agents, a live changes stream, percent against a visible done list, plain narration and screenshot checkpoints you accept or send back. The look comes first: the ranked 71-card reference library shows the top 6 cards large, and the rest sit behind category tabs or **Show all**. The full loop works with local rules and no key.
+Four calm screens, one job each. **Fill out easy:** one big plain-English idea input, two small dials (skill level and time available), and a collapsed Pro options block for stack, context and constraints. **Recommendations:** real reference cards ranked for the idea, six large with the rest behind category tabs, simple base pick and accent mix, one stack line with a reason, and assumptions editable one line each. **Bring it together:** one clear summary of product, users, scope, design direction, stack and acceptance checks, editable assumptions, a quiet prompt check with details on click, the CLI line shown small once, and one primary **Build** button. **Live run:** the watched final screen with agents, a live changes stream, percent against the real done list, narration and screenshot checkpoints you accept or send back. References, tokens, curated stack, anti-slop rules and the 11-check linter still run underneath. The full loop works with local rules and no key.
 
 ### Reference library
 
 - 71 real public product pages: landing 7, dashboard 7, booking 7, commerce 7, social 7, music 8, game 7, portfolio 7, tool 7, mobile 7.
 - Each card has a local screenshot (`public/library/<id>.jpg`, every file under 400 KB), measured colour tokens, type scale, spacing, layout pattern, components, stack and a one-line why.
 - Typing an idea ranks the whole library for that idea (category hints, functions, tags, light/dark tone). Booking shows Square Appointments, Booksy, Fresha first; music shows Apple Music, Deezer, Audius first.
-- Pick any card as the base; mix one accent colour from another card. The selected card's tokens, layout, components, stack and source link show in the detail panel.
-- Category tabs filter with counts. `Find more online` (and auto when the top match is weak) asks `/api/supplement` for public GitHub repos: no key, no login, real GitHub images. If offline or nothing fits, the local library stays as the floor.
+- Pick any card as the base; mix one accent colour from another card. Tokens, layout, components and stack stay underneath and feed the prompt.
+- Category tabs reveal the rest of the library behind the top six. The optional `/api/supplement` endpoint for public GitHub repos stays on the server; if offline, the local library stays as the floor.
 - Rebuild the library with `node scripts/harvest-refs.mjs` (Playwright Chromium, writes `public/library/`, `src/v2/library.generated.ts`, `scripts/library-harvest-report.json`). Source candidates and curated copy are in `scripts/library-seed.mjs`.
 
 ### Optional live supplement
@@ -42,27 +42,27 @@ The key stays on the server and is never returned to the browser. If the model i
 
 ### V5 run view (final screen)
 
-- **Start run** sits under the compiled prompt line once all 11 acceptance checks pass and no edit is pending. It opens the run view in the same page.
+- **Build** sits on the summary screen once the quiet prompt check passes. It compiles the prompt, copies it for the chosen coding CLI and opens the run view in the same page.
 - **Changes side:** live stream of file and block changes (newest first): file path, diff summary or still size, real clock time, agent, ACCEPTED or WAITING badge, detail, snippet lines, and a still preview on checkpoint rows.
 - **Percentage against done list:** 10 done items from the session and prompt. The big percent is done items / full list; click **Definition of done** to see every item as DONE or OPEN. There is no progress bar and the percent moves only when an item finishes.
 - **Agents:** lead swirl (dark disc, five petals that read as a violette flower) with Plan, Design, Build and QA around it. States idle / working / waiting / done / failed; active edges carry moving packet dots and a pulse ring.
 - **Narration:** HAPPENED, NEXT and NEEDS FROM YOU in short plain sentences, one ask at a time, with the last step lines under it.
 - **Checkpoints:** at 1440 then 375 the run pauses and puts a still in the stream and stage. The still is drawn as inline SVG from the real session tokens, product, scope and CTA, and is captioned as a local demo still, not a screenshot of a built app. **Accept still** continues; **Send back** takes a one-line note, adds a rework note change, marks QA failed for a tick, then returns the same checkpoint at round + 1 with the note.
 - **No model needed:** the run is a scripted local demo from your compiled prompt and says so on screen. The optional model path is one adapter (`runAdapter.ts`, `POST /api/run`) that may rewrite narration lines; local stays the floor on any error.
-- **Kept from V2–V4:** idea, assumptions, max 3 questions, stack pick, input dial, 71-card ranked library, compiled prompt, stream edit with accept/revert, linter with one-click fix and copy/download lock.
-- **Simplification pass:** the page runs idea, assumptions, look, stack, prompt out, changes, acceptance. Acceptance shows the pass count first and keeps rule rows closed until a rule fails or is clicked. The look uses the full width, with top 6 cards large and full subtext. One primary button per state. Thin ideas get a real name, scope and done line read from the idea; if a field is still missing, the question is asked and the prompt is held until it is answered. The stream edit example follows the current product name.
+- **Kept underneath:** idea, assumptions, max 3 questions (defaults fill the floor), curated stack, skill and time dials, 71-card ranked library, tokens, prompt compile, anti-slop law, 11-check linter with one-click fix, and the live run engine. Thin ideas get a real name, scope, users and done line read from the idea.
+- **One calm surface:** one primary button per screen, no dense panels or gilded decoration. The quiet prompt check line opens its 11 rule details on click and still blocks Build and copy until every check passes.
 
-### V4 loop
+### Under the hood
 
-- **Prompt compile:** the idea, assumptions, picked and mixed card tokens, ranked references and stack compile into one prompt block. It names hex tokens, layout rules, anti-slop law, the picked reference card, stack and the screenshot loop. Copy prompt or download `prompt.md`.
-- **Paste for a CLI:** the Copy prompt line targets Claude Code, Codex or OpenCode, and a real repo CLI line is shown beside it: `node bin/vortex.mjs "<idea>" --tool <tool> --out .vortex`.
-- **Stream edit:** type an edit in plain English (for example `rename to Comb Studio`, `add SMS reminder 24 hours before each booking`, `remove loyalty points`). The prompt updates at once and the Changes side shows a line-level diff with Accept or Revert. Local rules are the floor; `POST /api/edit` is the single optional model adapter.
-- **Acceptance linter:** 11 deterministic blocking checks run over the prompt. Each shows PASS or FAIL, the matched text and a Fix button on failure (one click, corrected text shown). Copy and download stay locked until all checks pass and no change is pending.
-- **Kept from earlier slices:** assumptions line, max 3 questions, stack pick, input dial, ranked library, accent mixing and anti-slop law.
+- **Prompt compile:** the idea, assumptions, picked and mixed card tokens, ranked references and stack compile into one prompt block. It names hex tokens, layout rules, anti-slop law, the picked reference card, stack and the screenshot loop. **Copy prompt** copies it for the chosen CLI.
+- **Paste for a CLI:** the CLI line is shown small once: `node bin/vortex.mjs "<idea>" --tool <tool> --out .vortex`.
+- **Acceptance linter:** 11 deterministic blocking checks run over the prompt. The quiet line reads `Prompt check passed`; open it for PASS or FAIL, matched text and a Fix button on failure (one click, corrected text shown). Build and copy stay locked until all checks pass.
+- **Stream edit engine:** the local rules and line-diff engine stay in `streamEdit.ts` and `editAdapter.ts`; the four-screen surface keeps them off the main path.
 
 ### v2/v4 files
 
 - `src/v2/` — screen (`App.tsx`), prompt compiler wrapper (`compileV2.ts`), local inference (`infer.ts`), free lane adapter (`freeLane.ts`), library access and accents (`library.ts`), generated card data (`library.generated.ts`), ranking (`rank.ts`), cards and legacy look mapping (`refcards.ts`), live supplement (`supplement.ts`), acceptance linter and one-click fixes (`lint.ts`), local stream edit rules and line diff (`streamEdit.ts`), single edit adapter (`editAdapter.ts`), local run engine (`run.ts`), single run adapter (`runAdapter.ts`), scope edit (`scope.ts`), storage, tokens (`v2.css`).
+- `docs/screenshots/simple/` — fresh 1440 and 375 captures of all four screens from `BASE=http://127.0.0.1:3001 npm run shots:simplify`: idea, designs, summary and live run.
 - `docs/screenshots/v5/` — fresh 1440 and 375 captures of the run view from `BASE=http://127.0.0.1:3001 npm run shots:v5`: working run, 1440 checkpoint waiting, send-back round 2, done with definition of done open. Older V4 captures stay in `docs/screenshots/v4/`.
 - `public/library/*.jpg` — 71 real homepage screenshots (local, < 400 KB each). Old 6 style-board renders stay in `public/refs/` for legacy tests only.
 - `docs/screenshots/v4/` — fresh 1440 and 375 browser captures from `BASE=http://127.0.0.1:3001 npm run shots:v2`: accepted stream edit (`1440.png`, `1440-fold.png`, `375.png`, `375-fold.png`), lint fail and one-click fix (`1440-fixed-fold.png`, `375-fixed-fold.png`) and the music ranking proof (`1440-music.png`, `1440-music-fold.png`). Older V2 captures stay in `docs/screenshots/v2/`.

@@ -93,6 +93,14 @@ export function fillBriefFallbacks(raw: string, brief: Brief): Brief {
     const goal = deriveGoalFromIdea(raw, next.name);
     if (goal) next.goal = goal;
   }
+  if (!next.users.trim()) {
+    const forMatch = stripLead(raw).match(/\bfor\s+((?:my|our|a|an|the)?\s*[A-Za-z][A-Za-z0-9&'’-]*(?:\s+[A-Za-z0-9&'’-]+){0,4})/i);
+    let phrase = forMatch ? forMatch[1].replace(/\s+/g, ' ').replace(/^(?:my|our|a|an|the)\s+/i, '').trim() : '';
+    const words = phrase.split(/\s+/).filter(Boolean);
+    if (words.length > 5 || /\bshop\b|\bstore\b|\bstudio\b/i.test(phrase)) phrase = '';
+    if (phrase) next.users = `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}`;
+    else next.users = next.name ? `People who need ${next.name}` : 'People who need this build';
+  }
   return next;
 }
 

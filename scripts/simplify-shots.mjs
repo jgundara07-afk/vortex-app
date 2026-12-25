@@ -1,6 +1,7 @@
-// Simplification pass browser proof and screenshots.
-// Checks order, collapsed acceptance, top 6 large look cards + show all 71, one primary action per state,
-// no dot punctuation, no placeholder text, idea-derived stream edit example, full assumptions text.
+// Simple UI four-screen browser proof and screenshots.
+// Flow: idea -> designs -> summary -> live run, at 1440 and 375.
+// Checks calm layout, real images, one primary action per state, editable one-line assumptions,
+// quiet prompt check with details, blocking lint, clipboard copy, live loop and no console errors.
 // Usage: node scripts/simplify-shots.mjs  (BASE=http://... default http://127.0.0.1:3001)
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -8,16 +9,16 @@ import { chromium } from '@playwright/test';
 import { EXAMPLES } from '../src/v3/extract.ts';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:3001';
-const OUT = resolve('docs/screenshots/simplify');
+const OUT = resolve('docs/screenshots/simple');
 await mkdir(OUT, { recursive: true });
 
 const BARBER = EXAMPLES[0].text;
 const MUSIC = 'A music app with playlists, albums and streaming for independent artists.';
-const FORBIDDEN = ['Product name', 'What done looks like', 'Untitled build', 'Main capture', 'Who uses it', 'What it does'];
+const FORBIDDEN = ['Product name', 'What done looks like', 'Untitled build', 'Main capture', 'Who uses it', 'What it does', 'Coming soon', 'TODO'];
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
 const errors = [];
-const report = {};
+const doneChecks = [];
 
 async function loadAllImages(page) {
   await page.evaluate(async () => {
@@ -38,120 +39,36 @@ async function loadAllImages(page) {
   await page.waitForFunction(() => [...document.querySelectorAll('img')].every((img) => img.complete), null, { timeout: 30000 });
 }
 
-async function stats(page) {
-  return page.evaluate((forbidden) => {
-    const text = (sel) => document.querySelector(sel)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
-    const rect = (sel) => {
-      const el = document.querySelector(sel);
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      return { top: Math.round(r.top + window.scrollY), left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), height: Math.round(r.height) };
-    };
-    const visible = (el) => {
-      const r = el.getBoundingClientRect();
-      const style = window.getComputedStyle(el);
-      return r.width > 0 && r.height > 0 && style.visibility !== 'hidden' && style.display !== 'none';
-    };
-    const sectionIds = ['#v2-idea-label', '#v2-assume-label', '#v2-design-label', '#v2-stack-label', '#v2-prompt-label', '#v4-changes-label', '#v4-lint-label'];
-    const order = sectionIds.map((id) => ({ label: text(id), top: Math.round(document.querySelector(id)?.getBoundingClientRect().top + window.scrollY) }));
-    const bodyText = document.body.innerText;
-    const cards = [...document.querySelectorAll('.v2-card')];
-    const nameBad = cards.filter((card) => {
-      const el = card.querySelector('.v2-card__line');
-      const style = window.getComputedStyle(el);
-      return el.scrollHeight > el.clientHeight + 1 || style.webkitLineClamp !== 'none' || style.textOverflow === 'ellipsis';
-    }).length;
-    const nameEllipsis = cards.filter((card) => {
-      const el = card.querySelector('.v2-card__name');
-      const style = window.getComputedStyle(el);
-      return style.textOverflow === 'ellipsis' || style.whiteSpace === 'nowrap';
-    }).length;
-    const textareas = [...document.querySelectorAll('.v2-assume textarea')].map((el) => ({
-      id: el.id,
-      value: el.value,
-      clipped: el.scrollHeight > el.clientHeight + 1,
-      ellipsis: window.getComputedStyle(el).textOverflow === 'ellipsis',
-      rows: Math.round(el.getBoundingClientRect().height),
-    }));
-    const ruleDetails = [...document.querySelectorAll('.v4-rule__details')];
-    const openMatched = [...document.querySelectorAll('.v4-rule')].filter((el) => el.querySelector('details')?.open && el.querySelector('.v4-rule__matched')).length;
-    const primary = [...document.querySelectorAll('.v2-btn--primary')].filter(visible).map((el) => el.textContent.replace(/\s+/g, ' ').trim());
-    const cardsRect = rect('.v2-design .v2-cards');
-    const mainRect = rect('main');
-    const startRun = document.querySelector('#v5-start-run');
-    return {
-      order,
-      orderOk: order.every((item, index) => item.top > 0 && (index === 0 || item.top > order[index - 1].top)),
-      labels: order.map((item) => item.label),
-      forbiddenVisible: forbidden.filter((word) => bodyText.includes(word)),
-      dots: (bodyText.match(/·/g) ?? []).length,
-      primary,
-      primaryCount: primary.length,
-      cards: cards.length,
-      cardLinesTruncated: nameBad,
-      cardNamesEllipsis: nameEllipsis,
-      subtextSample: cards[0]?.querySelector('.v2-card__line')?.textContent ?? '',
-      textareas,
-      textareasClipped: textareas.filter((item) => item.clipped || item.ellipsis || !item.value).length,
-      showAll: text('#v2-show-all'),
-      editPlaceholder: document.querySelector('#v4-edit-input')?.getAttribute('placeholder') ?? '',
-      lintMeta: text('[data-testid="lint-meta"]'),
-      lintSummary: text('[data-testid="lint-summary"]'),
-      rules: document.querySelectorAll('.v4-rule').length,
-      failedRules: document.querySelectorAll('.v4-rule.is-fail').length,
-      ruleDetailsOpen: ruleDetails.filter((el) => el.open).length,
-      openMatched,
-      startRunPresent: Boolean(startRun),
-      startRunDisabled: startRun ? startRun.disabled : null,
-      cardsRect,
-      mainRect,
-      usesFullWidth: Boolean(cardsRect && mainRect && Math.abs(cardsRect.right - mainRect.right) < 40 && cardsRect.width > 900),
-      brokenImages: [...document.querySelectorAll('img')].filter((img) => img.complete && img.naturalWidth === 0).length,
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-      fullHeight: document.documentElement.scrollHeight,
-    };
-  }, FORBIDDEN);
-}
-
-function log(label, info, checks = {}) {
-  report[label] = { ...info, checks };
-  console.log(label, JSON.stringify({ orderOk: info.orderOk, primary: info.primary, cards: info.cards, forbiddenVisible: info.forbiddenVisible, dots: info.dots, textareasClipped: info.textareasClipped, ruleDetailsOpen: info.ruleDetailsOpen, fullHeight: info.fullHeight }));
+function assert(label, checks) {
+  doneChecks.push(label);
   const bad = Object.entries(checks).filter(([, value]) => value !== true);
   if (bad.length > 0) throw new Error(`${label} failed: ${JSON.stringify(bad)}`);
 }
 
 async function openPage(width, height, tag) {
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2 });
+  const context = await browser.newContext({
+    viewport: { width, height },
+    deviceScaleFactor: 2,
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
   const page = await context.newPage();
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(`${tag}: ${msg.text()}`);
   });
   page.on('pageerror', (err) => errors.push(`${tag}: ${err.message}`));
-  await page.goto(`${BASE}/?simplify=${Date.now()}`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/?simple=${Date.now()}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => window.localStorage.removeItem('vortex.v2.state'));
   await page.reload({ waitUntil: 'networkidle' });
   return { context, page };
 }
 
-async function readIdea(page, ideaText) {
-  await page.locator('#v2-idea').fill(ideaText);
-  await page.getByRole('button', { name: 'Read idea' }).click();
-  await page.locator('[data-testid="prompt"]').waitFor({ timeout: 15000 });
-  await page.waitForFunction(() => document.querySelectorAll('.v4-rule').length === 11, null, { timeout: 15000 });
-}
-
-async function foldShot(page, name) {
+async function shot(page, name) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(200);
   await page.screenshot({ path: resolve(OUT, `${name}.png`), fullPage: false });
 }
 
-async function elementShot(page, selector, name) {
-  await page.locator(selector).screenshot({ path: resolve(OUT, `${name}.png`) });
-}
-
-async function scrollShot(page, selector, name) {
+async function shotAt(page, selector, name) {
   await page.evaluate((sel) => {
     const el = document.querySelector(sel);
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 12);
@@ -160,183 +77,316 @@ async function scrollShot(page, selector, name) {
   await page.screenshot({ path: resolve(OUT, `${name}.png`), fullPage: false });
 }
 
-// 1) Music idea on 1440: thin idea must produce real name, scope, done line, derived edit example.
-{
-  const { context, page } = await openPage(1440, 900, '1440-music');
-  await foldShot(page, '1440-before-read');
-  const before = await stats(page);
-  log('1440-music-before', before, {
-    onePrimary: before.primaryCount === 1 && before.primary[0] === 'Read idea',
-    noDots: before.dots === 0,
-    noSideways: before.scrollWidth <= before.clientWidth,
-  });
-  await readIdea(page, MUSIC);
-  await loadAllImages(page);
-  const music = await stats(page);
-  log('1440-music', music, {
-    order: music.orderOk,
-    noForbidden: music.forbiddenVisible.length === 0,
-    noDots: music.dots === 0,
-    onePrimary: music.primaryCount === 1 && music.primary[0] === 'Start run',
-    topSix: music.cards === 6,
-    fullSubtext: music.cardLinesTruncated === 0 && music.cardNamesEllipsis === 0,
-    fullAssumptions: music.textareasClipped === 0,
-    usesWidth: music.usesFullWidth,
-    acceptanceCollapsed: music.rules === 11 && music.ruleDetailsOpen === 0 && music.openMatched === 0 && music.lintSummary.startsWith('11 of 11 checks pass'),
-    editExampleFromIdea: /^For example: rename to /.test(music.editPlaceholder) && !/Comb|barber|loyalty/i.test(music.editPlaceholder) && music.editPlaceholder.includes('Music'),
-    noBrokenImages: music.brokenImages === 0,
-    noSideways: music.scrollWidth <= music.clientWidth,
-  });
-  await foldShot(page, '1440-music-fold');
-  await elementShot(page, '.v2-design', '1440-music-look');
-  await scrollShot(page, '.v4-promptpanel', '1440-music-prompt');
-  await scrollShot(page, '.v4-lint', '1440-music-acceptance');
-
-  // Acceptance row opens on click; matched text stays closed until then.
-  await page.locator('.v4-rule details summary').first().click();
-  const opened = await stats(page);
-  log('1440-acceptance-open', opened, { openedOne: opened.ruleDetailsOpen === 1 });
-  await page.locator('.v4-rule details summary').first().click();
-  const closed = await stats(page);
-  log('1440-acceptance-closed', closed, { closedAgain: closed.ruleDetailsOpen === 0 });
-
-  // Show all reveals the full 71-card library; category tab filters; show top 6 returns.
-  await page.locator('#v2-show-all').click();
-  await page.waitForFunction(() => document.querySelectorAll('.v2-card').length === 71, null, { timeout: 8000 });
-  await loadAllImages(page);
-  const all = await stats(page);
-  log('1440-show-all', all, {
-    allCards: all.cards === 71,
-    noBrokenImages: all.brokenImages === 0,
-    fullSubtext: all.cardLinesTruncated === 0 && all.cardNamesEllipsis === 0,
-  });
-  await page.getByRole('button', { name: /^Music \d+$/ }).click();
-  await page.waitForFunction(() => document.querySelectorAll('.v2-card').length > 0 && document.querySelectorAll('.v2-card').length <= 8, null, { timeout: 5000 });
-  const musicTab = await stats(page);
-  log('1440-music-tab', { cards: musicTab.cards, showAll: musicTab.showAll }, { categoryFilter: musicTab.cards === 6, showAllForRest: /^Show all \d+ cards$/.test(musicTab.showAll) });
-  await page.getByRole('button', { name: /^All \d+$/ }).click();
-  await page.waitForFunction(() => document.querySelectorAll('.v2-card').length === 6, null, { timeout: 5000 });
-  const reset = await stats(page);
-  log('1440-reset', { cards: reset.cards, primary: reset.primary }, { topSixAgain: reset.cards === 6, onePrimary: reset.primaryCount === 1 });
-  await context.close();
+async function baseStats(page) {
+  return page.evaluate((forbidden) => {
+    const visible = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      const style = window.getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && style.visibility !== 'hidden' && style.display !== 'none';
+    };
+    const bodyText = document.body.innerText;
+    const primary = [...document.querySelectorAll('.v2-btn--primary')].filter(visible).map((el) => el.textContent.replace(/\s+/g, ' ').trim());
+    const imgs = [...document.querySelectorAll('img')];
+    return {
+      screen: document.querySelector('.simple-main')?.getAttribute('class') ?? '',
+      logo: Boolean(document.querySelector('.v2-mark') && document.querySelector('.v2-wordmark')),
+      primary,
+      primaryCount: primary.length,
+      forbiddenVisible: forbidden.filter((word) => bodyText.includes(word)),
+      dots: (bodyText.match(/·/g) ?? []).length,
+      placeholders: document.querySelectorAll('[placeholder]').length,
+      brokenImages: imgs.filter((img) => img.complete && img.naturalWidth === 0).length,
+      images: imgs.length,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      fullHeight: document.documentElement.scrollHeight,
+    };
+  }, FORBIDDEN);
 }
 
-// 2) Barber idea on 1440: full flow, pending edit primary, lint failure opens only the failed rule with matched text,
-// one-click fix keeps corrected text visible.
-{
-  const { context, page } = await openPage(1440, 900, '1440-barber');
-  await readIdea(page, BARBER);
+async function designStats(page) {
+  const base = await baseStats(page);
+  return page.evaluate((common) => {
+    const text = (sel) => document.querySelector(sel)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    const cards = [...document.querySelectorAll('.simple-cards .v2-card')];
+    const nameBad = cards.filter((card) => {
+      const el = card.querySelector('.v2-card__line');
+      const style = window.getComputedStyle(el);
+      return el.scrollHeight > el.clientHeight + 1 || style.webkitLineClamp !== 'none' || style.textOverflow === 'ellipsis';
+    }).length;
+    const assumptions = [...document.querySelectorAll('.simple-assumptions input')].map((el) => ({
+      id: el.id,
+      value: el.value,
+      tag: el.tagName,
+      type: el.getAttribute('type'),
+    }));
+    return {
+      ...common,
+      title: text('.simple-title'),
+      cards: cards.length,
+      cardLinesTruncated: nameBad,
+      cardImagesLoaded: cards.filter((card) => {
+        const img = card.querySelector('img');
+        return Boolean(img && img.complete && img.naturalWidth > 0);
+      }).length,
+      choice: text('[data-testid="look-choice"]'),
+      stackLine: text('.simple-stackline'),
+      stackSelectVisible: Boolean(document.querySelector('#v2-stack')),
+      category: document.querySelector('.simple-cat.is-on')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      assumptions,
+      assumptionsFill: assumptions.filter((entry) => entry.value.trim().length > 0).length,
+      assumptionTags: assumptions.every((entry) => entry.tag === 'INPUT' && entry.type === 'text'),
+    };
+  }, base);
+}
+
+async function summaryStats(page) {
+  const base = await baseStats(page);
+  return page.evaluate((common) => {
+    const text = (sel) => document.querySelector(sel)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    const details = document.querySelector('[data-testid="lint-details"]');
+    return {
+      ...common,
+      title: text('.simple-title'),
+      rows: [...document.querySelectorAll('.simple-summary__row dt')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
+      checks: document.querySelectorAll('.simple-checks li').length,
+      checkLine: text('.simple-check__summary'),
+      checkOpen: Boolean(details?.open),
+      rules: document.querySelectorAll('.simple-rule').length,
+      cli: text('#v4-cli-line'),
+      assumptionsFill: [...document.querySelectorAll('.simple-assumptions input')].filter((el) => el.value.trim().length > 0).length,
+      buildDisabled: Boolean(document.querySelector('#simple-build')?.disabled),
+      buildLabel: text('#simple-build'),
+    };
+  }, base);
+}
+
+async function runStats(page) {
+  const base = await baseStats(page);
+  return page.evaluate((common) => {
+    const text = (sel) => document.querySelector(sel)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    const items = [...document.querySelectorAll('.v5-donelist li')];
+    const changes = [...document.querySelectorAll('[data-testid="run-change"]')];
+    const agents = [...document.querySelectorAll('.v5-node, .v5-lead')].map((el) => {
+      const state = ['idle', 'working', 'waiting', 'done', 'failed'].find((name) => el.classList.contains(`is-${name}`)) ?? 'none';
+      return { name: el.querySelector('.v5-node__name')?.textContent?.trim() ?? '', state };
+    });
+    return {
+      ...common,
+      percent: text('[data-testid="run-percent"]'),
+      fraction: text('[data-testid="run-fraction"]'),
+      source: text('[data-testid="run-source"]'),
+      doneItems: items.length,
+      doneCount: items.filter((el) => el.classList.contains('is-done')).length,
+      changes: changes.length,
+      waitingChanges: changes.filter((el) => el.getAttribute('data-status') === 'waiting').length,
+      acceptedChanges: changes.filter((el) => el.getAttribute('data-status') === 'accepted').length,
+      workingAgents: agents.filter((agent) => agent.state === 'working').length,
+      waitingAgents: agents.filter((agent) => agent.state === 'waiting').length,
+      doneAgents: agents.filter((agent) => agent.state === 'done').length,
+      narration: text('[data-testid="run-narration"]'),
+      approvalVisible: Boolean(document.querySelector('[data-testid="run-approval"]')),
+      approvalHead: text('.v5-approve__head'),
+      stillVisible: Boolean(document.querySelector('.v5-stage .v5-still-svg')),
+      doneVisible: Boolean(document.querySelector('[data-testid="run-done"]')),
+      progressBars: document.querySelectorAll('progress, [role="progressbar"]').length,
+    };
+  }, base);
+}
+
+async function runFlow(width, height, tag) {
+  const { context, page } = await openPage(width, height, tag);
+  const p = `${tag}-`;
+
+  // Screen 1: one big idea input, two small dials, collapsed pro options, one primary action.
+  await page.locator('#v2-idea').waitFor({ timeout: 10000 });
+  const s1 = await baseStats(page);
+  const s1Extra = await page.evaluate(() => ({
+    ideaTag: document.querySelector('#v2-idea')?.tagName ?? '',
+    ideaHeight: Math.round(document.querySelector('#v2-idea')?.getBoundingClientRect().height ?? 0),
+    dialGroups: document.querySelectorAll('.simple-dial').length,
+    dialOptions: [...document.querySelectorAll('.simple-dial')].map((el) => el.querySelectorAll('.simple-seg button').length),
+    proOpen: Boolean(document.querySelector('.simple-pro')?.open),
+    proSummary: document.querySelector('.simple-pro summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+  }));
+  assert(`${p}screen1`, {
+    onePrimary: s1.primaryCount === 1 && s1.primary[0] === 'Show designs',
+    hasLogo: s1.logo,
+    bigInput: s1Extra.ideaTag === 'TEXTAREA' && s1Extra.ideaHeight >= 160,
+    twoDials: s1Extra.dialGroups === 2 && s1Extra.dialOptions.join(',') === '3,4',
+    proCollapsed: s1Extra.proOpen === false && /stack, context, constraints/i.test(s1Extra.proSummary),
+    noForbidden: s1.forbiddenVisible.length === 0,
+    noDots: s1.dots === 0,
+    noPlaceholders: s1.placeholders === 0,
+    noSideways: s1.scrollWidth <= s1.clientWidth,
+  });
+  await shot(page, `${p}01-idea`);
+  console.log(`${p}01-idea`, JSON.stringify({ primary: s1.primary, dials: s1Extra.dialGroups, proOpen: s1Extra.proOpen, height: s1.fullHeight }));
+
+  // Go to screen 2.
+  await page.locator('#v2-idea').fill(BARBER);
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
   await loadAllImages(page);
-  const barber = await stats(page);
-  log('1440-barber', barber, {
-    order: barber.orderOk,
-    noForbidden: barber.forbiddenVisible.length === 0,
-    noDots: barber.dots === 0,
-    onePrimary: barber.primaryCount === 1 && barber.primary[0] === 'Start run',
-    topSix: barber.cards === 6,
-    fullAssumptions: barber.textareasClipped === 0,
-    editExampleFromIdea: /^For example: rename to /.test(barber.editPlaceholder) && !/Comb|loyalty/i.test(barber.editPlaceholder) && barber.editPlaceholder.includes('Chair'),
-    noSideways: barber.scrollWidth <= barber.clientWidth,
+  const s2 = await designStats(page);
+  assert(`${p}screen2`, {
+    onePrimary: s2.primaryCount === 1 && s2.primary[0] === 'Bring it together',
+    hasLogo: s2.logo,
+    topSix: s2.cards === 6,
+    imagesLoaded: s2.cardImagesLoaded === 6 && s2.brokenImages === 0,
+    fullSubtext: s2.cardLinesTruncated === 0,
+    stackLineVisible: /Stack/.test(s2.stackLine) && !s2.stackSelectVisible,
+    assumptions: s2.assumptions.length === 4 && s2.assumptionsFill === 4 && s2.assumptionTags,
+    noForbidden: s2.forbiddenVisible.length === 0,
+    noDots: s2.dots === 0,
+    noPlaceholders: s2.placeholders === 0,
+    noSideways: s2.scrollWidth <= s2.clientWidth,
   });
-  await foldShot(page, '1440-barber-fold');
-  await elementShot(page, '.v2-design', '1440-barber-look');
+  await shot(page, `${p}02-designs`);
+  console.log(`${p}02-designs`, JSON.stringify({ primary: s2.primary, cards: s2.cards, images: s2.cardImagesLoaded, choice: s2.choice }));
 
-  await page.locator('#v4-edit-input').fill('add SMS reminder 24 hours before each booking');
-  await page.locator('#v4-apply-edit').click();
-  await page.locator('.v4-delta.is-pending').waitFor({ timeout: 15000 });
-  const pending = await stats(page);
-  log('1440-barber-pending', { primary: pending.primary, startRunDisabled: pending.startRunDisabled }, {
-    onePrimaryAccept: pending.primaryCount === 1 && pending.primary[0] === 'Accept change',
-    startRunLocked: pending.startRunDisabled === true,
-    noDots: pending.dots === 0,
+  // Stack stays one line until tapped. Mixing stays simple: pick base, mix accent, clear accent.
+  await page.locator('#simple-stack-toggle').click();
+  const stackSelect = await page.locator('#v2-stack').count();
+  await page.locator('#simple-stack-toggle').click();
+  const stackClosed = (await page.locator('#v2-stack').count()) === 0;
+  await page.getByRole('tab', { name: /^Music \d+$/ }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.simple-cards .v2-card').length > 0, null, { timeout: 5000 });
+  const musicTabCards = await page.locator('.simple-cards .v2-card').count();
+  await page.getByRole('tab', { name: /^All \d+$/ }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.simple-cards .v2-card').length === 6, null, { timeout: 5000 });
+  await page.locator('.simple-cards .v2-card:nth-child(2) .v2-card__pick').click();
+  await page.locator('.simple-cards .v2-card:nth-child(3) .v2-card__mix').click();
+  const mixed = await page.evaluate(() => document.querySelector('[data-testid="look-choice"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+  await page.locator('.simple-cards .v2-card:nth-child(3) .v2-card__mix').click();
+  await page.locator('.simple-cards .v2-card:nth-child(1) .v2-card__pick').click();
+  const cleared = await page.evaluate(() => document.querySelector('[data-testid="look-choice"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+  assert(`${p}screen2-interactions`, {
+    stackAdjustsOnTap: stackSelect === 1 && stackClosed,
+    categoryRevealsRest: musicTabCards > 0 && musicTabCards !== 6,
+    accentMixClear: /Accent from/.test(mixed) && !/Accent from/.test(cleared),
   });
-  await page.locator('#v4-accept-edit').click();
-  await page.locator('.v4-delta.is-pending').waitFor({ state: 'detached', timeout: 5000 });
 
-  await page.locator('#v4-edit-input').fill('make it feel modern and sleek');
-  await page.locator('#v4-apply-edit').click();
-  await page.locator('.v4-delta.is-pending').waitFor({ timeout: 15000 });
-  await page.locator('#v4-accept-edit').click();
-  await page.waitForFunction(() => document.querySelectorAll('.v4-rule.is-fail').length === 1, null, { timeout: 8000 });
-  const fail = await stats(page);
-  log('1440-barber-lint-fail', { failedRules: fail.failedRules, ruleDetailsOpen: fail.ruleDetailsOpen, primary: fail.primary, lintSummary: fail.lintSummary }, {
-    onlyFailedOpen: fail.failedRules === 1 && fail.ruleDetailsOpen === 1 && fail.openMatched === 1,
-    passCountFirst: fail.lintSummary.startsWith('10 of 11 checks pass'),
-    noDots: fail.dots === 0,
+  // Screen 3: full summary, one primary Build, quiet prompt check with click details, CLI line, copy.
+  await page.locator('#simple-to-summary').click();
+  await page.locator('.simple-summary').waitFor({ timeout: 10000 });
+  const s3 = await summaryStats(page);
+  assert(`${p}screen3`, {
+    onePrimary: s3.primaryCount === 1 && s3.primary[0] === 'Build',
+    hasLogo: s3.logo,
+    comprehensive: ['Product', 'Users', 'Scope', 'Design direction', 'Stack', 'Acceptance checks'].every((row) => s3.rows.includes(row)) && s3.checks === 10,
+    quietCheck: s3.checkLine.startsWith('Prompt check passed') && s3.checkOpen === false,
+    cliOnce: s3.cli === `node bin/vortex.mjs "${BARBER}" --tool opencode --out .vortex`,
+    assumptions: s3.assumptionsFill === 4,
+    noDots: s3.dots === 0,
+    noPlaceholders: s3.placeholders === 0,
+    noSideways: s3.scrollWidth <= s3.clientWidth,
   });
-  await scrollShot(page, '.v4-lint', '1440-barber-lint-fail');
+  await shot(page, `${p}03-summary`);
+  console.log(`${p}03-summary`, JSON.stringify({ primary: s3.primary, checks: s3.checks, checkLine: s3.checkLine, cliOnce: s3.cli.length > 0 }));
+
+  await page.locator('.simple-check__summary').click();
+  await page.waitForFunction(() => document.querySelectorAll('.simple-rule').length === 11, null, { timeout: 5000 });
+  const opened = await summaryStats(page);
+  assert(`${p}prompt-check-details`, { detailsOnClick: opened.checkOpen && opened.rules === 11 });
+  await page.locator('.simple-check__summary').click();
+
+  await page.locator('#simple-copy-prompt').click();
+  await page.waitForFunction(() => document.querySelector('#simple-copy-prompt')?.textContent?.includes('Copied'), null, { timeout: 5000 });
+  const copied = await page.locator('#simple-copy-prompt').textContent();
+
+  // Linter still blocks a bad prompt and still offers the one-click fix.
+  const usersId = '#summary-users';
+  const originalUsers = await page.locator(usersId).inputValue();
+  await page.locator(usersId).fill(`${originalUsers} modern and sleek`);
+  await page.waitForFunction(() => Boolean(document.querySelector('.simple-check__bad')), null, { timeout: 8000 });
+  const blocked = await summaryStats(page);
+  await page.locator('.simple-check__summary').click();
   await page.locator('[data-fix="no-vague-adjective"]').click();
-  await page.waitForFunction(() => document.querySelector('[data-testid="lint-meta"]')?.textContent?.includes('ALL 11 PASS'), null, { timeout: 8000 });
-  const fixed = await stats(page);
-  const correctedVisible = await page.locator('[data-corrected="no-vague-adjective"]').isVisible();
-  log('1440-barber-fixed', { ruleDetailsOpen: fixed.ruleDetailsOpen, lintSummary: fixed.lintSummary, correctedVisible }, {
-    fixedOnePrimary: fixed.primaryCount === 1 && fixed.primary[0] === 'Start run',
-    correctedShown: correctedVisible,
-    allClosedAgain: fixed.ruleDetailsOpen === 1,
+  await page.waitForFunction(() => Boolean(document.querySelector('.simple-check__ok')), null, { timeout: 8000 });
+  const fixed = await summaryStats(page);
+  assert(`${p}linter`, {
+    copyWorked: copied?.includes('Copied') === true,
+    badPromptBlocked: blocked.buildDisabled && /need|needs/.test(blocked.checkLine) && !blocked.checkLine.startsWith('Prompt check passed'),
+    badPromptFixed: !fixed.buildDisabled && fixed.checkLine.startsWith('Prompt check passed'),
   });
-  await scrollShot(page, '.v4-lint', '1440-barber-acceptance');
+
+  // Screen 4: Build starts the live run; watch working, checkpoint, accept, done.
+  await page.locator('#simple-build').click();
+  await page.locator('[data-testid="run-panel"]').waitFor({ timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector('[data-testid="run-source"]')?.textContent?.includes('Local demo run'), null, { timeout: 8000 });
+  await page.waitForFunction(() => {
+    const pct = document.querySelector('[data-testid="run-percent"]')?.textContent;
+    return pct === '50%' && document.querySelectorAll('[data-testid="run-change"]').length >= 3;
+  }, null, { timeout: 15000 });
+  const working = await runStats(page);
+  assert(`${p}screen4-working`, {
+    hasLogo: working.logo,
+    liveLoop: working.workingAgents >= 1 && working.changes >= 3 && working.doneItems === 10,
+    honestDemo: working.source.includes('Local demo run'),
+    noFakeBar: working.progressBars === 0,
+    maxOnePrimary: working.primaryCount <= 1,
+    noSideways: working.scrollWidth <= working.clientWidth,
+  });
+  await shotAt(page, '[data-testid="run-panel"]', `${p}04-run`);
+  console.log(`${p}04-run`, JSON.stringify({ percent: working.percent, workingAgents: working.workingAgents, changes: working.changes, source: working.source }));
+
+  await page.waitForFunction(() => Boolean(document.querySelector('[data-testid="run-approval"]')), null, { timeout: 15000 });
+  const checkpoint = await runStats(page);
+  assert(`${p}screen4-checkpoint`, {
+    atSeventy: checkpoint.percent === '70%' && checkpoint.doneCount === 7 && checkpoint.waitingChanges === 1,
+    stillShown: checkpoint.stillVisible && checkpoint.approvalVisible,
+    onePrimary: checkpoint.primaryCount === 1 && checkpoint.primary[0] === 'Accept still',
+    noSideways: checkpoint.scrollWidth <= checkpoint.clientWidth,
+  });
+  await page.locator('#v5-accept-still').click();
+  await page.waitForFunction(() => document.querySelector('.v5-approve__head')?.textContent?.includes('375 checkpoint'), null, { timeout: 10000 });
+  await page.locator('#v5-accept-still').click();
+  await page.waitForFunction(() => Boolean(document.querySelector('[data-testid="run-done"]')), null, { timeout: 10000 });
+  const done = await runStats(page);
+  assert(`${p}screen4-done`, {
+    finished: done.percent === '100%' && done.doneCount === 10 && done.doneAgents === 5,
+    clean: done.waitingChanges === 0 && done.acceptedChanges > 0 && !done.approvalVisible,
+    onePrimary: done.primaryCount === 1 && done.primary[0] === 'Run again',
+    noSideways: done.scrollWidth <= done.clientWidth,
+  });
+  await shotAt(page, '[data-testid="run-panel"]', `${p}04-run-done`);
   await context.close();
 }
 
-// 3) Music idea on 375: same checks, no sideways scroll, full assumptions text.
-{
-  const { context, page } = await openPage(375, 812, '375-music');
-  await readIdea(page, MUSIC);
-  await loadAllImages(page);
-  const music = await stats(page);
-  log('375-music', music, {
-    order: music.orderOk,
-    noForbidden: music.forbiddenVisible.length === 0,
-    noDots: music.dots === 0,
-    onePrimary: music.primaryCount === 1 && music.primary[0] === 'Start run',
-    topSix: music.cards === 6,
-    fullSubtext: music.cardLinesTruncated === 0 && music.cardNamesEllipsis === 0,
-    fullAssumptions: music.textareasClipped === 0,
-    acceptanceCollapsed: music.ruleDetailsOpen === 0 && music.openMatched === 0,
-    editExampleFromIdea: /^For example: rename to /.test(music.editPlaceholder) && !/Comb|barber|loyalty/i.test(music.editPlaceholder),
-    noBrokenImages: music.brokenImages === 0,
-    noSideways: music.scrollWidth <= music.clientWidth,
+async function thinIdeaCheck() {
+  const { context, page } = await openPage(1440, 900, '1440-music');
+  await page.locator('#v2-idea').fill(MUSIC);
+  await page.locator('#simple-continue').click();
+  await page.locator('.simple-cards .v2-card').first().waitFor({ timeout: 15000 });
+  const stats = await designStats(page);
+  const values = Object.fromEntries(stats.assumptions.map((entry) => [entry.id, entry.value]));
+  assert('1440-thin-idea', {
+    noQuestionsLeft: stats.assumptionsFill === 4,
+    realName: /Music/i.test(values['design-name'] ?? ''),
+    realScope: (values['design-scope'] ?? '').length > 5,
+    realDone: /Done when/i.test(values['design-goal'] ?? ''),
+    realUsers: (values['design-users'] ?? '').length > 3,
+    topSixMusic: stats.cards === 6 && stats.cardImagesLoaded === 6,
+    noSideways: stats.scrollWidth <= stats.clientWidth,
   });
-  await foldShot(page, '375-music-fold');
-  await elementShot(page, '.v2-design', '375-music-look');
-  await scrollShot(page, '.v4-promptpanel', '375-music-prompt');
-  await scrollShot(page, '.v4-lint', '375-music-acceptance');
+  console.log('1440-thin-idea', JSON.stringify(values));
+  await shot(page, '1440-02-designs-music');
   await context.close();
 }
 
-// 4) Barber idea on 375: thin tolerance, full assumptions, no sideways scroll, show all 71.
-{
-  const { context, page } = await openPage(375, 812, '375-barber');
-  await readIdea(page, BARBER);
-  await loadAllImages(page);
-  const barber = await stats(page);
-  log('375-barber', barber, {
-    order: barber.orderOk,
-    noForbidden: barber.forbiddenVisible.length === 0,
-    noDots: barber.dots === 0,
-    onePrimary: barber.primaryCount === 1 && barber.primary[0] === 'Start run',
-    topSix: barber.cards === 6,
-    fullAssumptions: barber.textareasClipped === 0,
-    acceptanceCollapsed: barber.ruleDetailsOpen === 0,
-    noBrokenImages: barber.brokenImages === 0,
-    noSideways: barber.scrollWidth <= barber.clientWidth,
-  });
-  await foldShot(page, '375-barber-fold');
-  await page.locator('#v2-show-all').click();
-  await page.waitForFunction(() => document.querySelectorAll('.v2-card').length === 71, null, { timeout: 8000 });
-  await loadAllImages(page);
-  const all = await stats(page);
-  log('375-show-all', { cards: all.cards, brokenImages: all.brokenImages, scrollWidth: all.scrollWidth, clientWidth: all.clientWidth, fullHeight: all.fullHeight }, {
-    allCards: all.cards === 71,
-    noBrokenImages: all.brokenImages === 0,
-    noSideways: all.scrollWidth <= all.clientWidth,
-  });
-  await context.close();
-}
+await runFlow(1440, 900, '1440');
+await runFlow(375, 812, '375');
+await thinIdeaCheck();
 
 await browser.close();
 if (errors.length > 0) {
   console.error('Console errors:', errors);
   process.exit(1);
 }
-console.log('SIMPLIFY_SHOTS_OK', JSON.stringify({ shots: ['1440-before-read', '1440-music-fold', '1440-music-look', '1440-music-prompt', '1440-music-acceptance', '1440-barber-fold', '1440-barber-look', '1440-barber-lint-fail', '1440-barber-acceptance', '375-music-fold', '375-music-look', '375-music-prompt', '375-music-acceptance', '375-barber-fold'], consoleErrors: errors.length }));
+console.log('SIMPLE_SHOTS_OK', JSON.stringify({
+  shots: ['1440-01-idea', '1440-02-designs', '1440-03-summary', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-02-designs', '375-03-summary', '375-04-run', '375-04-run-done'],
+  checks: doneChecks,
+  consoleErrors: errors.length,
+}));
