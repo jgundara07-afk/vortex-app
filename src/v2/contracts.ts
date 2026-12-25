@@ -20,6 +20,7 @@ export interface V2ModelPayload {
 export interface V2InferResult {
   brief: Brief;
   functions: string[];
+  ownAdds?: string[];
   nonGoals: string[];
   look: string;
   stackId: string;

@@ -45,7 +45,7 @@ describe('v2 slice: local inference and assumptions', () => {
     expect(session.functions).toContain('capture');
     expect(session.functions).toContain('payments');
     expect(session.ownAdds).toContain('Loyalty points for regulars');
-    expect(scopeFromFunctions(['capture', 'payments'], ['Own thing'])).toBe('Main capture, Payments, Own thing');
+    expect(scopeFromFunctions(['capture', 'payments'], ['Own thing'])).toBe('Payments, Own thing');
   });
 
   it('merges checked model fields and rejects bad ids', () => {

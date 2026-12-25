@@ -5,7 +5,7 @@
   "bin": {
     "vortex": "./bin/vortex.mjs"
   },
-  "description": "Vortex — adaptive interviewer, spec compiler and prompt linter. Half-formed idea to PRD, 12-part developer prompt and CLI handover with local rules only.",
+  "description": "Vortex \u2014 adaptive interviewer, spec compiler and prompt linter. Half-formed idea to PRD, 12-part developer prompt and CLI handover with local rules only.",
   "type": "module",
   "scripts": {
     "start": "node bin/start.mjs",
@@ -26,7 +26,8 @@
     "shots:v2": "node scripts/v2-shots.mjs",
     "vortex": "node bin/vortex.mjs",
     "eval": "node scripts/eval.mjs",
-    "shots:v5": "node scripts/v5-shots.mjs"
+    "shots:v5": "node scripts/v5-shots.mjs",
+    "shots:simplify": "node scripts/simplify-shots.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.4",

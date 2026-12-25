@@ -3,6 +3,7 @@ import { compileSession } from '../v3/compile.ts';
 import { TOOL_LABELS, type Session } from '../v3/schema.ts';
 import { stackById } from '../v3/stacks.ts';
 import type { V2Compiled } from './contracts.ts';
+import { deriveNameFromIdea } from './infer.ts';
 import { cardById, cardFences, engineIdFor, resolveCardTokens } from './refcards.ts';
 
 export function dialLine(dial: number): string {
@@ -32,8 +33,9 @@ export function cliCommand(raw: string, tool: string): string {
 }
 
 export function scopeLabels(session: Session): string[] {
-  const labels = session.functions.map((id) => CATALOG.find((item) => item.id === id)?.label ?? id);
-  return [...labels, ...session.ownAdds];
+  const labels = session.functions.filter((id) => id !== 'capture').map((id) => CATALOG.find((item) => item.id === id)?.label ?? id);
+  const all = [...labels, ...session.ownAdds].filter((item) => item.trim().length > 0);
+  return all.length > 0 ? all : ['Capture the main thing'];
 }
 
 function part5Body(session: Session, cardId: string, accentId: string | null): string {
@@ -144,7 +146,7 @@ export function compileV2(session: Session, dial: number): V2Compiled {
   const card = cardById(cardId);
   const accent = accentId ? cardById(accentId) : null;
   const stack = stackById(session.stackId);
-  const name = session.brief.name.trim() || 'Untitled build';
+  const name = session.brief.name.trim() || deriveNameFromIdea(session.raw) || 'The build';
   const tool = session.build.tool;
 
   const parts = compiled.promptParts.map((part) => {

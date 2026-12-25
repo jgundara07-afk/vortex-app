@@ -180,7 +180,7 @@ describe('v5 checkpoints: send back with one note and continue', () => {
     expect(run.agents.qa).toBe('waiting');
     expect(run.checkpoint).toMatchObject({ kind: 'desktop', round: 2 });
     const stillChange = run.changes.find((change) => change.id === run.checkpoint?.fileId);
-    expect(stillChange).toMatchObject({ status: 'waiting', summary: 'still · reworked', round: 2 });
+    expect(stillChange).toMatchObject({ status: 'waiting', summary: 'still, reworked', round: 2 });
     expect(stillChange?.still?.note).toBe(note);
     expect(stillChange?.still?.round).toBe(2);
     expect(stillChange?.detail).toContain('round 2');

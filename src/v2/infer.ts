@@ -17,6 +17,85 @@ export function questionsFor(brief: Brief): V2Question[] {
   return out.slice(0, 3);
 }
 
+const NAME_SMALL = new Set(['and', 'or', 'for', 'of', 'the', 'a', 'an', 'to', 'with', 'in', 'on', 'my', 'our', '&']);
+
+function titleWords(phrase: string): string {
+  const words = phrase.split(/\s+/).filter(Boolean);
+  return words
+    .map((word, index) => {
+      if (index > 0 && NAME_SMALL.has(word.toLowerCase())) return word.toLowerCase();
+      return `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
+    })
+    .join(' ');
+}
+
+function stripLead(raw: string): string {
+  return raw
+    .replace(/\s+/g, ' ')
+    .replace(/^(?:i\s+(?:want|need|would like|'d like)\s+to\s+(?:build|make|create|have)\s+|(?:please\s+)?(?:build|make|create|design|help me build)\s+(?:me\s+)?)/i, '')
+    .replace(/^[\s"'“]+|[\s"'”]+$/g, '')
+    .trim();
+}
+
+const GENERIC_NAME = /^(?:app|site|website|page|tool|thing|project|build|product|platform|service)$/i;
+
+/** Real product name read from the idea when the idea did not state one. */
+export function deriveNameFromIdea(raw: string): string {
+  const text = stripLead(raw);
+  if (!text) return '';
+  const match = text.match(
+    /^(?:(?:a|an|the|my|our)\s+)?([A-Za-z][A-Za-z0-9&'’-]*(?:\s+[A-Za-z0-9&'’-]+){0,3}?)(?=\s+(?:with|for|that|which|where|so|to|using|called|named|is|are|and|or|in|on)\b|[,.;:!?]|$)/i,
+  );
+  let phrase = match ? match[1].trim() : '';
+  if (phrase.split(/\s+/).length === 1 && GENERIC_NAME.test(phrase)) phrase = '';
+  if (!phrase) {
+    const afterFor = text.match(/\bfor\s+(?:my|our|a|an|the)?\s*([A-Za-z][A-Za-z0-9&'’-]*(?:\s+[A-Za-z0-9&'’-]+){0,2})/i);
+    if (afterFor) phrase = afterFor[1].trim();
+  }
+  phrase = phrase.replace(/[,.;:!?]+$/, '').trim();
+  if (phrase.length < 2 || GENERIC_NAME.test(phrase)) return '';
+  return titleWords(phrase).slice(0, 60);
+}
+
+/** Real scope line read from the idea when no catalog function matched. */
+export function deriveScopeFromIdea(raw: string): string {
+  const text = stripLead(raw).replace(/[.!?].*$/, '');
+  if (!text) return '';
+  const match = text.match(/\b(?:with|that|where|which)\s+(.{8,110})$/i) ?? text.match(/\bfor\s+(.{8,110})$/i);
+  if (!match) return '';
+  const phrase = match[1]
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/,?\s+(?:so\s+that|so|done when|done looks like|done is)\b.*$/i, '')
+    .replace(/[,;:.!?]+$/, '');
+  if (phrase.length < 6) return '';
+  return `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}`.slice(0, 120);
+}
+
+/** Real done line read from the idea when the idea did not state one. */
+export function deriveGoalFromIdea(raw: string, name: string): string {
+  const scope = deriveScopeFromIdea(raw);
+  const subject = name.trim() || 'The build';
+  if (scope) return `Done when ${subject} does its main job: ${scope.charAt(0).toLowerCase()}${scope.slice(1)}.`.slice(0, 400);
+  const first = stripLead(raw).split(/(?<=[.!?])\s+/)[0]?.replace(/[,;:.!?]+$/, '') ?? '';
+  if (first && first.length <= 160) return `Done when ${subject} works end to end: ${first}.`.slice(0, 400);
+  return `Done when ${subject} works end to end in one pass.`.slice(0, 400);
+}
+
+/** Fills name and done line from the idea so no placeholder text ever shows. */
+export function fillBriefFallbacks(raw: string, brief: Brief): Brief {
+  const next = { ...brief };
+  if (!next.name.trim()) {
+    const name = deriveNameFromIdea(raw);
+    if (name) next.name = name;
+  }
+  if (!next.goal.trim()) {
+    const goal = deriveGoalFromIdea(raw, next.name);
+    if (goal) next.goal = goal;
+  }
+  return next;
+}
+
 function validLook(id: unknown, fallback = DEFAULT_CARD_ID): string {
   return typeof id === 'string' && hasCard(id) ? id : fallback;
 }
@@ -30,11 +109,14 @@ export function inferLocal(raw: string): V2InferResult {
   const extracted = extractIdea(raw);
   const functions = [...new Set(['capture', ...extracted.functions])];
   const stackId = recommendStack(functions, raw);
-  const brief = { ...extracted.brief };
+  const brief = fillBriefFallbacks(raw, extracted.brief);
+  const derivedScope = functions.some((id) => id !== 'capture') ? '' : deriveScopeFromIdea(raw);
+  const ownAdds = derivedScope ? [derivedScope] : [];
   const topCard = rankLibrary(raw, functions)[0]?.card.id ?? defaultLibraryOrder()[0]?.card.id ?? DEFAULT_CARD_ID;
   return {
     brief,
     functions,
+    ownAdds,
     nonGoals: extracted.nonGoals,
     look: validLook(topCard),
     stackId,
@@ -66,8 +148,9 @@ export function mergeModelResult(local: V2InferResult, payload: V2ModelPayload, 
         .slice(0, 16)
     : [];
   return {
-    brief,
+    brief: fillBriefFallbacks('', brief),
     functions,
+    ownAdds: local.ownAdds ?? [],
     nonGoals: modelNonGoals.length > 0 ? modelNonGoals : local.nonGoals,
     look: validLook(payload.look, local.look),
     stackId: validStack(payload.stackId, recommendStack(functions, '')),
@@ -125,7 +208,7 @@ export function sessionFromInfer(raw: string, result: V2InferResult, base?: Sess
     extracted: true,
     functions: result.functions,
     nonGoals: result.nonGoals,
-    ownAdds: [],
+    ownAdds: result.ownAdds ?? [],
     look: { reference: result.look, accentFrom: null },
     stackId: result.stackId,
     build: { ...start.build, tool: start.build.tool || 'opencode' },

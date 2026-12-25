@@ -7,7 +7,8 @@ import type { Session } from '../v3/schema.ts';
 const SHORT_LABELS: Record<string, string> = { capture: 'Main capture' };
 
 export function scopeFromFunctions(functionIds: string[], ownAdds: string[] = []): string {
-  const labels = functionIds.map((id) => SHORT_LABELS[id] ?? catalogItem(id)?.label ?? id).filter(Boolean);
+  // Capture is always on, so it is not listed as its own scope item.
+  const labels = functionIds.filter((id) => id !== 'capture').map((id) => SHORT_LABELS[id] ?? catalogItem(id)?.label ?? id).filter(Boolean);
   return [...labels, ...ownAdds].join(', ');
 }
 

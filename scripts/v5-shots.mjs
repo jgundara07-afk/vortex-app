@@ -250,6 +250,11 @@ async function openDefinition(page) {
 
   await page.locator('#v5-accept-still').click();
   await page.waitForFunction(() => Boolean(document.querySelector('[data-testid="run-done"]')), null, { timeout: 10000 });
+  const showAll = page.locator('#v2-show-all');
+  if ((await showAll.count()) > 0) {
+    await showAll.click();
+    await page.waitForFunction(() => document.querySelectorAll('.v2-card').length === 71, null, { timeout: 10000 });
+  }
   await loadAllImages(page);
   const done = await runStats(page);
   log('375-done', { percent: done.percent, fraction: done.fraction, doneAgents: done.doneAgents, cards: done.cards, brokenImages: done.brokenImages, waitingChanges: done.waitingChanges, scroll: `${done.scrollWidth}/${done.clientWidth}`, fullHeight: done.fullHeight });

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// One command from a clone: install packages if missing, start the app, open the browser.
-// Usage: npm start  (PowerShell, macOS, Linux)
+// Starts the app and opens the browser. Installs packages first if they are missing.
+// Usage: npm install, then npm start  (PowerShell, macOS, Linux)
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -9,10 +9,10 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const isWindows = process.platform === 'win32';
 const npm = isWindows ? 'npm.cmd' : 'npm';
-const major = Number(process.versions.node.split('.')[0]);
+const [major, minor] = process.versions.node.split('.').map(Number);
 
-if (!Number.isFinite(major) || major < 20) {
-  console.error(`Vortex needs Node 20 or newer. This machine has ${process.version}.`);
+if (!Number.isFinite(major) || major < 22 || (major === 22 && minor < 18)) {
+  console.error(`Vortex needs Node 22.18 or newer. This machine has ${process.version}.`);
   process.exit(1);
 }
 

@@ -2,7 +2,7 @@
 
 ## Vortex V5 (current, 2026-12-25)
 
-One screen: messy idea -> editable assumptions -> compiled prompt -> stream edit with line-level diffs -> 11-rule acceptance linter -> copy or download `prompt.md` -> **Start run**, a watched final screen with agents, a live changes stream, percent against a visible done list, plain narration and screenshot checkpoints you accept or send back. Plus the ranked 71-card reference library, stack pick and input dial. The full loop works with local rules and no key.
+One calm screen, top to bottom: messy idea -> editable assumptions -> look -> stack -> compiled prompt -> stream edit with line-level diffs -> 11 acceptance checks -> **Start run**, a watched final screen with agents, a live changes stream, percent against a visible done list, plain narration and screenshot checkpoints you accept or send back. The look comes first: the ranked 71-card reference library shows the top 6 cards large, and the rest sit behind category tabs or **Show all**. The full loop works with local rules and no key.
 
 ### Reference library
 
@@ -17,15 +17,18 @@ One screen: messy idea -> editable assumptions -> compiled prompt -> stream edit
 
 The supplement uses the public GitHub search API on the server (`POST /api/supplement`), needs no key, and caches results for 10 minutes. Set `VORTEX_SUPPLEMENT=off` to disable it. The app works with zero network: the 71-card local library and local ranking are always available.
 
-### Install and run (one command after clone)
+### Install and run (clone, install, start)
 
-Needs Node 20 or newer. In PowerShell, macOS or Linux:
+Needs Node 22.18 or newer. The `engines` field in `package.json` and both flows use this same version. In PowerShell, macOS or Linux:
 
 ```bash
+git clone https://github.com/jgundara07-afk/vortex-app.git
+cd vortex-app
+npm install
 npm start
 ```
 
-`npm start` installs packages on the first run, starts the app and opens http://localhost:3000. No build step and no separate server. The old v3.1 flow stays at http://localhost:3000/legacy.html.
+Run the commands in that order. `npm install` installs packages once. `npm start` starts the app and opens http://localhost:3000. No build step and no separate server. If packages are missing, `npm start` also installs them, but clone, install, start is the normal path. The old v3.1 flow stays at http://localhost:3000/legacy.html.
 
 ### Optional free model lane
 
@@ -47,6 +50,7 @@ The key stays on the server and is never returned to the browser. If the model i
 - **Checkpoints:** at 1440 then 375 the run pauses and puts a still in the stream and stage. The still is drawn as inline SVG from the real session tokens, product, scope and CTA, and is captioned as a local demo still, not a screenshot of a built app. **Accept still** continues; **Send back** takes a one-line note, adds a rework note change, marks QA failed for a tick, then returns the same checkpoint at round + 1 with the note.
 - **No model needed:** the run is a scripted local demo from your compiled prompt and says so on screen. The optional model path is one adapter (`runAdapter.ts`, `POST /api/run`) that may rewrite narration lines; local stays the floor on any error.
 - **Kept from V2–V4:** idea, assumptions, max 3 questions, stack pick, input dial, 71-card ranked library, compiled prompt, stream edit with accept/revert, linter with one-click fix and copy/download lock.
+- **Simplification pass:** the page runs idea, assumptions, look, stack, prompt out, changes, acceptance. Acceptance shows the pass count first and keeps rule rows closed until a rule fails or is clicked. The look uses the full width, with top 6 cards large and full subtext. One primary button per state. Thin ideas get a real name, scope and done line read from the idea; if a field is still missing, the question is asked and the prompt is held until it is answered. The stream edit example follows the current product name.
 
 ### V4 loop
 

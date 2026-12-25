@@ -2,6 +2,7 @@ import { CATALOG } from '../v3/catalog.ts';
 import type { Session } from '../v3/schema.ts';
 import { stackById } from '../v3/stacks.ts';
 import type { V2Compiled } from './contracts.ts';
+import { deriveNameFromIdea, deriveScopeFromIdea } from './infer.ts';
 import { cardById, resolveCardTokens } from './refcards.ts';
 
 export type AgentId = 'lead' | 'plan' | 'design' | 'build' | 'qa';
@@ -104,9 +105,15 @@ function slugOf(text: string): string {
 }
 
 function scopeList(session: Session): string[] {
-  const labels = session.functions.map((id) => CATALOG.find((item) => item.id === id)?.label ?? id);
+  const labels = session.functions.filter((id) => id !== 'capture').map((id) => CATALOG.find((item) => item.id === id)?.label ?? id);
   const all = [...labels, ...session.ownAdds].filter((item) => item.trim().length > 0);
-  return all.length > 0 ? all : ['Main capture'];
+  if (all.length > 0) return all;
+  const derived = deriveScopeFromIdea(session.raw) || deriveNameFromIdea(session.raw);
+  return derived ? [derived] : ['The main task'];
+}
+
+function productName(session: Session): string {
+  return session.brief.name.trim() || deriveNameFromIdea(session.raw) || 'The build';
 }
 
 function pad(n: number): string {
@@ -123,14 +130,14 @@ function stillFor(session: Session, kind: 'desktop' | 'mobile', note: string, ro
   const scope = scopeList(session).slice(0, 4);
   const hasPayments = session.functions.includes('payments');
   const hasBookings = session.functions.includes('bookings');
-  const product = session.brief.name.trim() || 'Untitled build';
+  const product = productName(session);
   const goal = session.brief.goal.trim();
   const cta = hasPayments ? 'Book and pay deposit' : hasBookings ? 'Book a time' : 'Start now';
   return {
     kind,
     brand: product.toUpperCase(),
     title: product,
-    subtitle: goal ? goal.replace(/\.$/, '') : scope.join(' · '),
+    subtitle: goal ? goal.replace(/\.$/, '') : scope.join(', '),
     items: scope,
     cta,
     cardName: card.name,
@@ -157,11 +164,11 @@ export function buildRun(session: Session, compiled: V2Compiled, source: RunSour
   const card = cardById(session.look.reference);
   const tokens = resolveCardTokens(card.id, session.look.accentFrom);
   const stack = stackById(session.stackId);
-  const product = session.brief.name.trim() || 'Untitled build';
+  const product = productName(session);
   const scope = scopeList(session);
   const done: DoneItem[] = [
     { id: 'scope', label: 'Scope mapped to a done list', detail: scope.slice(0, 3).join(', '), done: false },
-    { id: 'card', label: `Reference card linked: ${card.name}`, detail: `${card.closeTo} · ${card.category}`, done: false },
+    { id: 'card', label: `Reference card linked: ${card.name}`, detail: `${card.closeTo}, ${card.category}`, done: false },
     { id: 'tokens', label: 'Token file written', detail: `ground ${tokens.ground}, surface ${tokens.surface}, ink ${tokens.ink}, accent ${tokens.accent}, radius ${tokens.radius}px`, done: false },
     { id: 'stack', label: `Stack scaffold ready: ${stack.name}`, detail: `${stack.libs.length} libraries at pinned versions`, done: false },
     { id: 'screen', label: `Main screen built: ${product}`, detail: `Layout works at 1440px and 375px with no sideways scroll.`, done: false },
@@ -309,7 +316,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
   const card = cardById(session.look.reference);
   const tokens = resolveCardTokens(card.id, session.look.accentFrom);
   const stack = stackById(session.stackId);
-  const product = session.brief.name.trim() || 'Untitled build';
+  const product = productName(session);
   const slug = slugOf(product);
   const scope = scopeList(session);
   const dir = stack.id === 'cli-node' ? 'src' : stack.id === 'local-web' ? 'src' : 'app';
@@ -364,7 +371,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
       addChange(next, now, 'build', mainFile, `Main screen for ${product}`, [
         `+ <main class="${slug}">`,
         `+   <h1>${product}</h1>`,
-        `+   <p>${scope[0] ?? 'Main capture'}</p>`,
+        `+   <p>${scope[0] ?? product}</p>`,
         `+ </main>`,
       ]);
       next.stage = 4;
@@ -410,7 +417,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
         status: 'waiting',
         still,
         round: 1,
-        summary: 'still · 1440 x 900',
+        summary: 'still, 1440 x 900',
       });
       next.checkpoint = { kind: 'desktop', round: 1, fileId: change.id };
       next.stage = 7;
@@ -427,7 +434,7 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
         status: 'waiting',
         still,
         round: 1,
-        summary: 'still · 375 x 812',
+        summary: 'still, 375 x 812',
       });
       next.checkpoint = { kind: 'mobile', round: 1, fileId: change.id };
       next.stage = 9;
@@ -468,8 +475,8 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
           change.still = still;
           change.round = round;
           change.status = 'waiting';
-          change.detail = `1440 x 900 checkpoint still · round ${round} with your note`;
-          change.summary = 'still · reworked';
+          change.detail = `1440 x 900 checkpoint still, round ${round} with your note`;
+          change.summary = 'still, reworked';
         }
         next.checkpoint = { ...cp, round };
         next.stage = 7;
@@ -497,8 +504,8 @@ export function advanceRun(run: RunState, event: RunEvent, session: Session, _co
           change.still = still;
           change.round = round;
           change.status = 'waiting';
-          change.detail = `375 x 812 checkpoint still · round ${round} with your note`;
-          change.summary = 'still · reworked';
+          change.detail = `375 x 812 checkpoint still, round ${round} with your note`;
+          change.summary = 'still, reworked';
         }
         next.checkpoint = { ...cp, round };
         next.stage = 9;

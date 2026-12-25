@@ -141,7 +141,7 @@ export function applyLocalEdit(session: Session, instruction: string): EditOutco
   }
 
   if (/^(?:rename|call\s+it|change\s+(?:the\s+)?name\s+to|add|also|include|remove|drop|cut|delete|stop|without)\b/i.test(text) && text.split(/\s+/).length <= 2) {
-    return { ok: false, session, summary: '', error: 'Add what you want after the first word. For example: rename to Comb Studio.', source: 'local' };
+    return { ok: false, session, summary: '', error: 'Add what you want after the first word. For example: rename to a new name.', source: 'local' };
   }
 
   // Any other plain-English edit becomes a concrete requirement in Scope.

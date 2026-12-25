@@ -111,7 +111,7 @@ function LibraryCard({
           <span className="v2-card__tag">Base</span>
         ) : (
           <button type="button" className="v2-card__mix" onClick={onAccent}>
-            {isAccent ? 'Accent · clear' : 'Use accent'}
+            {isAccent ? 'Accent, clear' : 'Use accent'}
           </button>
         )}
       </div>
@@ -182,7 +182,7 @@ function StillSvg({ still }: { still: RunStill }) {
         </g>
       )}
       <text x={pad} y={H - 16} fill={still.soft} fontFamily={mono} fontSize={phone ? 10 : 12} letterSpacing="0.04em">
-        {`TOKENS: ${still.cardName} · ROUND ${still.round}`}
+        {`TOKENS: ${still.cardName}, ROUND ${still.round}`}
       </text>
     </svg>
   );
@@ -283,12 +283,12 @@ function RunPanel({
   const done = doneCount(run);
   const still = runStill(run, session);
   const waiting = run.changes.filter((change) => change.status === 'waiting').length;
-  const sourceLabel = run.source === 'model' ? `Free lane narration · ${run.model ?? 'model'} · scripted steps` : 'Local demo run · scripted from your prompt · no model configured';
+  const sourceLabel = run.source === 'model' ? `Free lane narration by ${run.model ?? 'model'}, scripted steps` : 'Local demo run, scripted from your prompt, no model configured';
   return (
     <section className="v4-panel v5-run" aria-labelledby="v5-run-label" data-testid="run-panel" ref={panelRef as RefObject<HTMLElement>}>
       <div className="v5-runhead">
         <div className="v5-runhead__left">
-          <span className="v2-label" id="v5-run-label">RUN · FINAL SCREEN</span>
+          <span className="v2-label" id="v5-run-label">RUN, FINAL SCREEN</span>
           <p className="v5-source" data-testid="run-source">{sourceLabel}</p>
         </div>
         <div className="v5-score">
@@ -298,7 +298,7 @@ function RunPanel({
       </div>
       <div className="v5-runbar">
         <details className="v5-definition" data-testid="done-definition">
-          <summary>Definition of done · {done} of {run.done.length}</summary>
+          <summary>Definition of done, {done} of {run.done.length}</summary>
           <ul className="v5-donelist">
             {run.done.map((item, index) => (
               <li key={item.id} className={item.done ? 'is-done' : ''} data-done={item.done ? 'true' : 'false'}>
@@ -308,7 +308,7 @@ function RunPanel({
             ))}
           </ul>
         </details>
-        <button type="button" id="v5-run-again" className="v2-btn v2-btn--ghost v2-btn--sm" onClick={onRestart}>
+        <button type="button" id="v5-run-again" className={`v2-btn v2-btn--sm${run.status === 'done' ? ' v2-btn--primary' : ' v2-btn--ghost'}`} onClick={onRestart}>
           <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" /> Run again
         </button>
       </div>
@@ -331,7 +331,7 @@ function RunPanel({
             <figure className="v5-still" data-testid="run-still">
               <StillSvg still={still} />
               <figcaption>
-                Checkpoint still · {still.kind === 'mobile' ? '375 x 812' : '1440 x 900'} · round {still.round}. Drawn from the compiled prompt tokens. Local demo still, not a screenshot of a built app.
+                Checkpoint still, {still.kind === 'mobile' ? '375 x 812' : '1440 x 900'}, round {still.round}. Drawn from the compiled prompt tokens. Local demo still, not a screenshot of a built app.
               </figcaption>
             </figure>
           )}
@@ -339,7 +339,7 @@ function RunPanel({
             <div className="v5-approve" data-testid="run-approval" role="group" aria-label="Checkpoint approval">
               <div className="v5-approve__head">
                 <span className="v5-approve__tag">WAITING ON YOU</span>
-                <span>{still?.kind === 'mobile' ? '375' : '1440'} checkpoint · round {run.checkpoint.round}</span>
+                <span>{still?.kind === 'mobile' ? '375' : '1440'} checkpoint, round {run.checkpoint.round}</span>
               </div>
               <p className="v5-approve__line">The run is paused. Accept the still to go on, or send it back with one line.</p>
               <div className="v5-approve__actions">
@@ -371,15 +371,15 @@ function RunPanel({
           )}
           {run.status === 'done' && (
             <div className="v5-done" data-testid="run-done">
-              <strong>Run done · {run.done.length} of {run.done.length} done items complete.</strong>
+              <strong>Run done. {run.done.length} of {run.done.length} done items complete.</strong>
               <p>Copy prompt.md into your coding CLI, or start another run.</p>
             </div>
           )}
         </div>
         <aside className="v5-changes" aria-labelledby="v5-changes-side-label">
           <div className="v2-labelrow">
-            <span className="v2-label" id="v5-changes-side-label">CHANGES · LIVE STREAM</span>
-            <span className="v2-meta">{run.changes.length} items · {waiting} waiting</span>
+            <span className="v2-label" id="v5-changes-side-label">CHANGES, LIVE STREAM</span>
+            <span className="v2-meta">{run.changes.length} items, {waiting} waiting</span>
           </div>
           {run.changes.length === 0 ? (
             <p className="v4-empty">No changes yet. The first file appears when Plan finishes.</p>
@@ -391,7 +391,7 @@ function RunPanel({
                     <code className="v5-change__file">{change.file}</code>
                     <span className="v5-change__status">{change.status === 'accepted' ? 'ACCEPTED' : 'WAITING'}</span>
                   </div>
-                  <div className="v5-change__meta"><span>{change.summary}</span><span>{change.time} · {change.agent}</span></div>
+                  <div className="v5-change__meta"><span>{change.summary}</span><span>{change.time}, {change.agent}</span></div>
                   <p className="v5-change__detail">{change.detail}</p>
                   {change.snippet.length > 0 && (
                     <pre className="v5-change__diff">
@@ -404,7 +404,7 @@ function RunPanel({
                     <div className="v5-change__still">
                       <StillSvg still={change.still} />
                       <span className="v5-change__stillcap">
-                        {change.still.kind === 'mobile' ? '375 x 812' : '1440 x 900'} still · {change.status === 'waiting' ? 'waiting for you' : 'accepted'}
+                        {change.still.kind === 'mobile' ? '375 x 812' : '1440 x 900'} still, {change.status === 'waiting' ? 'waiting for you' : 'accepted'}
                       </span>
                     </div>
                   )}
@@ -416,6 +416,50 @@ function RunPanel({
       </div>
     </section>
   );
+}
+
+function AutoText({
+  id,
+  label,
+  value,
+  maxLength,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  maxLength: number;
+  onChange: (value: string) => void;
+}) {
+  const ref = useRef<HTMLTextAreaElement | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  }, [value]);
+  return (
+    <label className="v2-assume__item" htmlFor={id}>
+      <span>{label}</span>
+      <textarea
+        id={id}
+        ref={ref}
+        rows={1}
+        maxLength={maxLength}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </label>
+  );
+}
+
+function editExample(name: string): string {
+  const clean = name.replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const first = clean.split(/\s+/)[0].replace(/[^A-Za-z0-9&'’-]/g, '');
+  if (!first) return '';
+  const alt = `${first} Studio`;
+  return alt.toLowerCase() === clean.toLowerCase() ? `rename to ${clean} Collective` : `rename to ${alt}`;
 }
 
 function DiffView({ diff }: { diff: DiffLine[] }) {
@@ -444,8 +488,8 @@ export default function V2App() {
   const [ready, setReady] = useState(initial?.ready ?? false);
   const [scopeText, setScopeText] = useState(initial?.scopeText ?? '');
   const [source, setSource] = useState<{ kind: SourceKind; model?: string }>(initial?.source ?? { kind: 'local' });
-  const [questions, setQuestions] = useState<V2Question[]>(initial?.questions ?? []);
   const [category, setCategory] = useState<'all' | Category>('all');
+  const [showAll, setShowAll] = useState(false);
   const [extras, setExtras] = useState<DesignCard[]>(() => extraCards());
   const [liveState, setLiveState] = useState<'idle' | 'loading' | 'empty' | 'done'>('idle');
   const [liveNote, setLiveNote] = useState('');
@@ -466,6 +510,8 @@ export default function V2App() {
   const runRef = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | null>(null);
 
+  const questions: V2Question[] = useMemo(() => (ready ? questionsFor(session.brief) : []), [ready, session.brief]);
+
   useEffect(() => {
     saveV2({ raw, session, dial, ready, scopeText, source, questions });
   }, [raw, session, dial, ready, scopeText, source, questions]);
@@ -477,7 +523,7 @@ export default function V2App() {
     [],
   );
 
-  const compiled = useMemo(() => (ready ? compileV2(session, dial) : null), [session, dial, ready]);
+  const compiled = useMemo(() => (ready && questions.length === 0 ? compileV2(session, dial) : null), [session, dial, ready, questions.length]);
   const card = cardById(session.look.reference);
   const accent = session.look.accentFrom && session.look.accentFrom !== card.id ? cardById(session.look.accentFrom) : null;
   const stack = stackById(session.stackId);
@@ -488,6 +534,7 @@ export default function V2App() {
     ...entry,
     card: cardById(entry.card.id),
   }));
+  const visibleCards = showAll ? shown : shown.slice(0, 6);
   const liveShown = category === 'all' ? extras : extras.filter((entry) => entry.category === category);
   const topScore = ready ? (ranked[0]?.score ?? 0) : 0;
   const lint = useMemo(() => {
@@ -496,14 +543,18 @@ export default function V2App() {
   }, [compiled, card.name, stack.name]);
   const cli = ready ? cliCommand(raw, session.build.tool) : '';
   const targetName = TOOL_LABELS[session.build.tool] ?? session.build.tool;
-  const lockReason = !compiled
-    ? 'Read an idea first.'
-    : pending
+  const held = ready && questions.length > 0;
+  const lockReason = held
+    ? 'Answer the open questions first.'
+    : !compiled
+      ? 'Read an idea first.'
+      : pending
       ? 'Accept or revert the pending change first.'
       : lint && !lint.pass
         ? `Fix ${lint.failed.length} blocking check${lint.failed.length === 1 ? '' : 's'} before copying.`
         : '';
-  const lintSummary = lint ? (lint.pass ? `acceptance ${lint.checks}/${lint.checks}` : `acceptance ${lint.checks - lint.failed.length}/${lint.checks}`) : 'waits for the idea';
+  const editHint = editExample(session.brief.name);
+  const editPlaceholder = editHint ? `For example: ${editHint}` : 'Type an edit in plain English';
 
   const resetHistory = () => {
     setChanges([]);
@@ -610,7 +661,6 @@ export default function V2App() {
     const next = sessionFromInfer(raw, result, session);
     setSession(next);
     setScopeText(scopeFromFunctions(next.functions, next.ownAdds));
-    setQuestions(result.questions);
     setSource({ kind: result.source, model: result.model });
     setReady(true);
     setBusy(false);
@@ -623,7 +673,6 @@ export default function V2App() {
 
   const patchBrief = (key: 'name' | 'users' | 'goal', value: string) => {
     setSession((prev) => ({ ...prev, brief: { ...prev.brief, [key]: value }, updatedAt: new Date().toISOString() }));
-    setQuestions((prev) => questionsFor({ ...session.brief, [key]: value }).filter((question) => prev.some((old) => old.id === question.id)));
     resetHistory();
   };
 
@@ -780,7 +829,7 @@ export default function V2App() {
     flash('Saved prompt.md.');
   };
 
-  const sourceText = ready ? (source.kind === 'model' ? `Free lane · ${source.model ?? 'model'}` : 'Local rules · no key') : 'One line · edit any field';
+  const sourceText = ready ? (source.kind === 'model' ? `Free lane: ${source.model ?? 'model'}` : 'Local rules, no key') : 'One line, edit any field';
   const tokenRows: Array<[string, string]> = [
     ['Ground', card.palette.ground],
     ['Surface', card.palette.surface],
@@ -801,21 +850,19 @@ export default function V2App() {
           <span className="v2-tag">Messy idea to a watched local run.</span>
         </div>
         <div className="v2-headmeta">
-          <span>PROMPT · STREAM EDIT · ACCEPTANCE · RUN</span>
-          <span>LOCAL FLOOR · FREE LANE OPTIONAL</span>
+          <span>PROMPT, STREAM EDIT, ACCEPTANCE, RUN</span>
         </div>
       </header>
 
       <main className="v2-main">
         <section className="v2-block v2-idea-block" aria-labelledby="v2-idea-label">
           <div className="v2-labelrow">
-            <span className="v2-label" id="v2-idea-label">01 · IDEA</span>
-            <span className="v2-meta">Messy is fine · Ctrl+Enter reads it</span>
+            <span className="v2-label" id="v2-idea-label">01 IDEA</span>
           </div>
           <textarea
             id="v2-idea"
             className="v2-idea"
-            rows={3}
+            rows={2}
             maxLength={20000}
             placeholder="What do you want to build? Write it like a text to a friend."
             value={raw}
@@ -828,7 +875,7 @@ export default function V2App() {
             }}
           />
           <div className="v2-ideafoot">
-            <button type="button" className="v2-btn v2-btn--primary" onClick={() => void readIdea()} disabled={busy}>
+            <button type="button" className={`v2-btn${ready ? ' v2-btn--ghost' : ' v2-btn--primary'}`} onClick={() => void readIdea()} disabled={busy}>
               {busy ? 'Reading…' : ready ? 'Read again' : 'Read idea'}
             </button>
             <div className="v2-examples" role="group" aria-label="Example ideas">
@@ -856,38 +903,26 @@ export default function V2App() {
 
         <section className="v2-block v2-assume-block" aria-labelledby="v2-assume-label">
           <div className="v2-labelrow">
-            <span className="v2-label" id="v2-assume-label">02 · ASSUMPTIONS</span>
+            <span className="v2-label" id="v2-assume-label">02 ASSUMPTIONS</span>
             <span className="v2-meta">{sourceText}</span>
           </div>
           {ready ? (
             <>
               <div className="v2-assume" role="group" aria-label="Editable assumptions">
-                <label className="v2-assume__item">
-                  <span>Product</span>
-                  <input type="text" maxLength={80} value={session.brief.name} onChange={(event) => patchBrief('name', event.target.value)} placeholder="Product name" />
-                </label>
-                <label className="v2-assume__item">
-                  <span>Users</span>
-                  <input type="text" maxLength={400} value={session.brief.users} onChange={(event) => patchBrief('users', event.target.value)} placeholder="Who uses it" />
-                </label>
-                <label className="v2-assume__item">
-                  <span>Scope</span>
-                  <input
-                    type="text"
-                    maxLength={600}
-                    value={scopeText}
-                    onChange={(event) => {
-                      setScopeText(event.target.value);
-                      setSession((prev) => applyScope(prev, event.target.value));
-                      resetHistory();
-                    }}
-                    placeholder="What it does"
-                  />
-                </label>
-                <label className="v2-assume__item">
-                  <span>Done</span>
-                  <input type="text" maxLength={400} value={session.brief.goal} onChange={(event) => patchBrief('goal', event.target.value)} placeholder="What done looks like" />
-                </label>
+                <AutoText id="v2-assume-name" label="Product" value={session.brief.name} maxLength={80} onChange={(value) => patchBrief('name', value)} />
+                <AutoText id="v2-assume-users" label="Users" value={session.brief.users} maxLength={400} onChange={(value) => patchBrief('users', value)} />
+                <AutoText
+                  id="v2-assume-scope"
+                  label="Scope"
+                  value={scopeText}
+                  maxLength={600}
+                  onChange={(value) => {
+                    setScopeText(value);
+                    setSession((prev) => applyScope(prev, value));
+                    resetHistory();
+                  }}
+                />
+                <AutoText id="v2-assume-goal" label="Done" value={session.brief.goal} maxLength={400} onChange={(value) => patchBrief('goal', value)} />
               </div>
               {questions.length > 0 && (
                 <div className="v2-questions" role="group" aria-label="Questions">
@@ -910,271 +945,16 @@ export default function V2App() {
           )}
         </section>
 
-        <div className="v4-console" aria-label="Prompt, stream edit and acceptance checks">
-          <section className="v4-panel v4-promptpanel" aria-labelledby="v2-prompt-label">
-            <div className="v2-labelrow">
-              <span className="v2-label" id="v2-prompt-label">03 · PROMPT OUT</span>
-              <span className="v2-meta" data-testid="prompt-meta">
-                {compiled ? `${compiled.wordCount} words · ${compiled.parts} parts · ${lintSummary}` : 'Waits for the idea'}
-              </span>
-            </div>
-            <div className="v2-promptbar">
-              <label className="v2-sr" htmlFor="v2-tool">Target CLI</label>
-              <select
-                id="v2-tool"
-                className="v2-select v2-select--sm"
-                value={session.build.tool}
-                onChange={(event) => {
-                  setSession((prev) => ({ ...prev, build: { ...prev.build, tool: event.target.value as ToolId }, updatedAt: new Date().toISOString() }));
-                  resetHistory();
-                }}
-              >
-                {TOOL_ORDER.filter((id) => TOOL_IDS.includes(id)).map((id) => (
-                  <option key={id} value={id}>
-                    {id === 'opencode' ? 'OpenCode (first)' : TOOL_LABELS[id]}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                id="v4-copy-prompt"
-                className="v2-btn v2-btn--primary v2-btn--sm"
-                disabled={!compiled || Boolean(lockReason)}
-                title={lockReason || `Copy the compiled prompt for ${targetName}`}
-                onClick={() => void handleCopy('prompt')}
-              >
-                {copied === 'prompt' ? <Check size={14} strokeWidth={1.5} aria-hidden="true" /> : <Copy size={14} strokeWidth={1.5} aria-hidden="true" />}
-                {copied === 'prompt' ? 'Copied' : 'Copy prompt'}
-              </button>
-              <button
-                type="button"
-                id="v4-download-prompt"
-                className="v2-btn v2-btn--ghost v2-btn--sm"
-                disabled={!compiled || Boolean(lockReason)}
-                title={lockReason || 'Download prompt.md'}
-                onClick={handleDownload}
-              >
-                <Download size={14} strokeWidth={1.5} aria-hidden="true" />
-                prompt.md
-              </button>
-            </div>
-            {compiled ? (
-              <pre className="v2-prompt v4-prompt" tabIndex={0} aria-label="Compiled prompt" data-testid="prompt">
-                {compiled.prompt}
-              </pre>
-            ) : (
-              <div className="v2-prompt v4-prompt v2-prompt--empty">
-                Read an idea. One final prompt appears here with named hex tokens, layout rules, picks, stack, anti-slop law, acceptance checks and the screenshot loop.
-              </div>
-            )}
-            <div className="v4-cliline">
-              <div className="v2-labelrow">
-                <span className="v2-label">Paste line</span>
-                <span className="v2-meta">{ready ? `Copy the prompt, paste in ${targetName}, or run the repo CLI` : 'Target CLI line appears here'}</span>
-              </div>
-              {compiled ? (
-                <>
-                  <div className="v4-clicode-wrap">
-                    <code className="v4-clicode" id="v4-cli-line">{cli}</code>
-                    <button
-                      type="button"
-                      id="v4-copy-cli"
-                      className="v2-btn v2-btn--ghost v2-btn--sm"
-                      disabled={Boolean(lockReason)}
-                      title={lockReason || 'Copy the repo CLI line'}
-                      onClick={() => void handleCopy('cli')}
-                    >
-                      {copied === 'cli' ? <Check size={14} strokeWidth={1.5} aria-hidden="true" /> : <Copy size={14} strokeWidth={1.5} aria-hidden="true" />}
-                      {copied === 'cli' ? 'CLI copied' : 'Copy CLI line'}
-                    </button>
-                  </div>
-                  <p className="v2-note">
-                    Paste: Copy prompt, then paste the block into {targetName}. CLI: run the line in the project folder; it writes <code>.vortex/</code>.
-                  </p>
-                </>
-              ) : (
-                <p className="v2-empty">Read an idea to build a real <code>node bin/vortex.mjs</code> line for the selected tool.</p>
-              )}
-            </div>
-            {compiled && (
-              <div className="v5-startbar">
-                <span className="v2-meta">
-                  {lockReason ? `Run locked: ${lockReason}` : 'Next step · watch the run: agents, changes, percent and checkpoints.'}
-                </span>
-                <button
-                  type="button"
-                  id="v5-start-run"
-                  className="v2-btn v2-btn--primary v2-btn--sm"
-                  disabled={Boolean(lockReason) || startingRun}
-                  title={lockReason || 'Start the run view'}
-                  onClick={() => void startRun()}
-                >
-                  <Play size={14} strokeWidth={1.5} aria-hidden="true" /> {startingRun ? 'Starting…' : 'Start run'}
-                </button>
-              </div>
-            )}
-            {compiled && lockReason && (
-              <p className="v4-lock" role="status" data-testid="copy-lock">
-                Copy locked: {lockReason}
-              </p>
-            )}
-          </section>
+        <section className="v2-block v2-design" aria-labelledby="v2-design-label">
+          <div className="v2-labelrow v2-labelrow--design">
+            <span className="v2-label" id="v2-design-label">03 LOOK</span>
+            <span className="v2-meta">
+              {ready ? `${shown.length} cards ranked for your idea, top match ${topScore.toFixed(1)}` : `${ranked.length} cards in ${CATEGORIES.length} categories, read an idea to rank`}
+            </span>
+          </div>
 
-          <section className="v4-panel v4-changes" aria-labelledby="v4-changes-label">
-            <div className="v2-labelrow">
-              <span className="v2-label" id="v4-changes-label">04 · CHANGES · STREAM EDIT</span>
-              <span className="v2-meta">{acceptedCount} accepted{pending ? ' · 1 pending' : ''}</span>
-            </div>
-            <form
-              className="v4-editform"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void submitEdit();
-              }}
-            >
-              <label className="v2-sr" htmlFor="v4-edit-input">Plain-English edit</label>
-              <textarea
-                id="v4-edit-input"
-                className="v4-editinput"
-                rows={2}
-                maxLength={800}
-                placeholder="rename to Comb Studio · add SMS reminder 24 hours before · remove loyalty points"
-                value={editInput}
-                onChange={(event) => setEditInput(event.target.value)}
-                onKeyDown={(event) => {
-                  if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
-                    event.preventDefault();
-                    void submitEdit();
-                  }
-                }}
-              />
-              <div className="v4-editform__foot">
-                <span className="v2-meta">Local rules floor · free lane optional</span>
-                <button type="submit" id="v4-apply-edit" className="v2-btn v2-btn--primary v2-btn--sm" disabled={editing || !ready || Boolean(pending)}>
-                  {editing ? 'Applying…' : 'Apply edit'}
-                </button>
-              </div>
-            </form>
-            {editError && <p className="v4-error" role="alert">{editError}</p>}
-            {pending && (
-              <article className="v4-delta is-pending" aria-label="Pending change">
-                <header className="v4-delta__head">
-                  <span className="v4-tag">Pending</span>
-                  <span className="v4-delta__inst">{pending.instruction}</span>
-                  <span className="v4-src">{pending.source}</span>
-                </header>
-                <p className="v4-delta__summary">{pending.summary}</p>
-                <DiffView diff={pending.diff} />
-                <div className="v4-delta__actions">
-                  <button type="button" id="v4-accept-edit" className="v2-btn v2-btn--primary v2-btn--sm" onClick={acceptPending}>
-                    Accept change
-                  </button>
-                  <button type="button" id="v4-revert-edit" className="v2-btn v2-btn--ghost v2-btn--sm" onClick={revertPending}>
-                    Revert
-                  </button>
-                </div>
-              </article>
-            )}
-            {!pending && changes.length === 0 && (
-              <p className="v4-empty">
-                No changes yet. Type one in plain English. The prompt block updates at once and shows the line-level delta; you accept or revert it.
-              </p>
-            )}
-            {[...changes].reverse().map((entry) => (
-              <article key={entry.id} className="v4-delta" aria-label={`Accepted change: ${entry.instruction}`}>
-                <header className="v4-delta__head">
-                  <span className="v4-tag">{entry.kind === 'lint' ? 'Lint fix' : 'Accepted'}</span>
-                  <span className="v4-delta__inst">{entry.instruction}</span>
-                  <button type="button" className="v4-revert-link" onClick={() => revertAccepted(entry.id)}>
-                    Revert
-                  </button>
-                </header>
-                <p className="v4-delta__summary">{entry.summary}</p>
-                <DiffView diff={entry.diff} />
-              </article>
-            ))}
-          </section>
-
-          <section className="v4-panel v4-lint" aria-labelledby="v4-lint-label">
-            <div className="v2-labelrow">
-              <span className="v2-label" id="v4-lint-label">05 · ACCEPTANCE · LINTER</span>
-              <span className="v2-meta" data-testid="lint-meta">
-                {lint ? (lint.pass ? `ALL ${lint.checks} PASS · COPY UNLOCKED` : `${lint.failed.length} BLOCKING · COPY LOCKED`) : 'Waits for the idea'}
-              </span>
-            </div>
-            {lint ? (
-              <ul className="v4-rules" aria-label="Acceptance checks">
-                {lint.rules.map((rule) => (
-                  <li key={rule.id} className={`v4-rule ${rule.pass ? 'is-pass' : 'is-fail'}`} data-rule={rule.id}>
-                    <div className="v4-rule__head">
-                      <span className="v4-rule__name">{rule.name}</span>
-                      <span className="v4-rule__state">{rule.pass ? 'PASS' : 'FAIL'}</span>
-                    </div>
-                    <p className="v4-rule__detail">{rule.detail}</p>
-                    {rule.matched.length > 0 && (
-                      <div className="v4-rule__matched">
-                        <span className="v4-rule__matched-label">matched</span>
-                        {rule.matched.slice(0, rule.pass ? 2 : 4).map((line, index) => (
-                          <code key={`${rule.id}-${index}`}>{line}</code>
-                        ))}
-                        {rule.matched.length > (rule.pass ? 2 : 4) && (
-                          <span className="v4-more">+{rule.matched.length - (rule.pass ? 2 : 4)} more</span>
-                        )}
-                      </div>
-                    )}
-                    {!rule.pass && (
-                      <button
-                        type="button"
-                        className="v2-btn v2-btn--ghost v2-btn--sm v4-fixbtn"
-                        data-fix={rule.id}
-                        onClick={() => applyFix(rule.id)}
-                      >
-                        Fix this rule
-                      </button>
-                    )}
-                    {lintFixes[rule.id] && lintFixes[rule.id].length > 0 && (
-                      <div className="v4-corrected" data-corrected={rule.id}>
-                        <span className="v4-rule__matched-label">corrected text</span>
-                        {lintFixes[rule.id].map((line, index) => (
-                          <code key={`fix-${rule.id}-${index}`}>{line}</code>
-                        ))}
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="v4-empty">Read an idea. Eleven deterministic checks run over the compiled prompt. Every blocking check must pass before copy unlocks.</p>
-            )}
-          </section>
-        </div>
-
-        {run && (
-          <RunPanel
-            run={run}
-            session={session}
-            note={runNote}
-            error={runError}
-            onNote={(value) => {
-              setRunNote(value);
-              if (runError) setRunError('');
-            }}
-            onAccept={acceptCheckpoint}
-            onSendBack={sendBackCheckpoint}
-            onRestart={() => void startRun()}
-            panelRef={runRef}
-          />
-        )}
-
-        <div className="v2-cols v4-lower">
-          <section className="v2-block v2-design" aria-labelledby="v2-design-label">
-            <div className="v2-labelrow v2-labelrow--design">
-              <span className="v2-label" id="v2-design-label">06 · REFERENCE LIBRARY</span>
-              <span className="v2-meta">
-                {ready ? `${shown.length} cards · ranked for your idea · top match ${topScore.toFixed(1)}` : `${ranked.length} cards · ${CATEGORIES.length} categories · read an idea to rank`}
-              </span>
-            </div>
-
+          {ready ? (
+            <>
             <div className="v2-refdetail" aria-label={`Selected base: ${card.name}`}>
               <div className="v2-refdetail__top">
                 <div className="v2-refdetail__title">
@@ -1200,40 +980,48 @@ export default function V2App() {
                   ))}
                 </ul>
               </div>
-              <dl className="v2-refdetail__grid">
-                <div>
-                  <dt>Why</dt>
-                  <dd>{card.why}</dd>
-                </div>
-                <div>
-                  <dt>Layout</dt>
-                  <dd>{card.layout}</dd>
-                </div>
-                <div>
-                  <dt>Components</dt>
-                  <dd>{card.components}</dd>
-                </div>
-                <div>
-                  <dt>Type</dt>
-                  <dd>
-                    {card.type.display} at {card.tokens.displayPx}px. {card.type.text} at {card.tokens.bodyPx}px. {card.type.label} at 12px.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Spacing</dt>
-                  <dd>
-                    {card.tokens.spacing}px base, {card.tokens.buttonHeight}px buttons, {card.tokens.radius}px corners.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Stack</dt>
-                  <dd>{card.stack}</dd>
-                </div>
-              </dl>
+              <p className="v2-refdetail__why">{card.why}</p>
+              <details className="v2-details v2-refdetail__more">
+                <summary>Layout, components, type, spacing and stack</summary>
+                <dl className="v2-refdetail__grid">
+                  <div>
+                    <dt>Layout</dt>
+                    <dd>{card.layout}</dd>
+                  </div>
+                  <div>
+                    <dt>Components</dt>
+                    <dd>{card.components}</dd>
+                  </div>
+                  <div>
+                    <dt>Type</dt>
+                    <dd>
+                      {card.type.display} at {card.tokens.displayPx}px. {card.type.text} at {card.tokens.bodyPx}px. {card.type.label} at 12px.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Spacing</dt>
+                    <dd>
+                      {card.tokens.spacing}px base, {card.tokens.buttonHeight}px buttons, {card.tokens.radius}px corners.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>{card.stack}</dd>
+                  </div>
+                </dl>
+              </details>
             </div>
 
             <div className="v2-catbar" role="group" aria-label="Filter reference library by category">
-              <button type="button" className={`v2-cat${category === 'all' ? ' is-on' : ''}`} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
+              <button
+                type="button"
+                className={`v2-cat${category === 'all' ? ' is-on' : ''}`}
+                aria-pressed={category === 'all'}
+                onClick={() => {
+                  setCategory('all');
+                  setShowAll(false);
+                }}
+              >
                 All <span>{ranked.length}</span>
               </button>
               {CATEGORIES.map((entry) => (
@@ -1242,7 +1030,10 @@ export default function V2App() {
                   type="button"
                   className={`v2-cat${category === entry ? ' is-on' : ''}`}
                   aria-pressed={category === entry}
-                  onClick={() => setCategory(entry)}
+                  onClick={() => {
+                    setCategory(entry);
+                    setShowAll(false);
+                  }}
                 >
                   {CATEGORY_LABELS[entry]} <span>{counts[entry]}</span>
                 </button>
@@ -1267,7 +1058,7 @@ export default function V2App() {
               <div className="v2-live">
                 <div className="v2-labelrow">
                   <span className="v2-label">Live from GitHub</span>
-                  <span className="v2-meta">Free lane · public repos · real images from GitHub</span>
+                  <span className="v2-meta">Free lane, public repos, real images from GitHub</span>
                 </div>
                 <div className="v2-cards" role="radiogroup" aria-label="Live GitHub references">
                   {liveShown.map((entry) => (
@@ -1288,7 +1079,7 @@ export default function V2App() {
             )}
 
             <div className="v2-cards" role="radiogroup" aria-label="Design reference library">
-              {shown.map((entry, index) => (
+              {visibleCards.map((entry, index) => (
                 <LibraryCard
                   key={entry.card.id}
                   card={entry.card}
@@ -1296,23 +1087,41 @@ export default function V2App() {
                   isAccent={session.look.accentFrom === entry.card.id}
                   ready={ready}
                   score={entry.score}
-                  featured={index < 3}
+                  featured={index < 6}
                   onPick={() => pickBase(entry.card.id)}
                   onAccent={() => toggleAccent(entry.card.id)}
                 />
               ))}
             </div>
-            <p className="v2-note">
-              Every card is a real public product page: measured colour, type and spacing tokens, layout, components, stack and a reason. Pick a base; mix one accent colour from another card. Source screenshots live in this repo, all under 400 KB.
-            </p>
-          </section>
-
-          <aside className="v2-side">
-            <section className="v2-block" aria-labelledby="v2-stack-label">
-              <div className="v2-labelrow">
-                <span className="v2-label" id="v2-stack-label">07 · STACK</span>
-                <span className="v2-meta">Curated · adjustable</span>
+            {shown.length > 6 && (
+              <div className="v2-showallrow">
+                <button
+                  type="button"
+                  id="v2-show-all"
+                  className="v2-btn v2-btn--ghost v2-btn--sm"
+                  aria-expanded={showAll}
+                  onClick={() => setShowAll((value) => !value)}
+                >
+                  {showAll ? 'Show top 6' : `Show all ${shown.length} cards`}
+                </button>
               </div>
+            )}
+            <p className="v2-note">
+              Every card is a real public product page with measured colour, type and spacing tokens. Pick a base; mix one accent colour from another card.
+            </p>
+
+            </>
+          ) : (
+            <p className="v2-empty">Read an idea to rank all 71 cards by fit. The top 6 appear here, large, and the rest sit behind the category tabs.</p>
+          )}
+        </section>
+
+        <div className="v2-setuprow">
+          <section className="v2-block" aria-labelledby="v2-stack-label">
+            <div className="v2-labelrow">
+              <span className="v2-label" id="v2-stack-label">04 STACK</span>
+            </div>
+            <div className="v2-stackrow">
               <label className="v2-sr" htmlFor="v2-stack">Stack recipe</label>
               <select
                 id="v2-stack"
@@ -1326,55 +1135,323 @@ export default function V2App() {
                 {STACKS.map((entry) => (
                   <option key={entry.id} value={entry.id}>
                     {entry.name}
-                    {entry.id === recommended ? ' · recommended' : ''}
+                    {entry.id === recommended ? ' (recommended)' : ''}
                   </option>
                 ))}
               </select>
               <p className="v2-stackline">{stack.line}</p>
-              <details className="v2-details">
-                <summary>
-                  {stack.libs.length} libraries, versions and why
-                </summary>
-                <p className="v2-details__why">{stack.why} {stack.cost}</p>
-                <ul>
-                  {stack.libs.map((lib) => (
-                    <li key={lib.name}>
-                      <code>{lib.name}@{lib.version}</code> {lib.why}
-                    </li>
-                  ))}
-                </ul>
-                <p className="v2-note">{stack.seedNote}</p>
-              </details>
-            </section>
+            </div>
+            <details className="v2-details">
+              <summary>
+                {stack.libs.length} libraries, versions and why
+              </summary>
+              <p className="v2-details__why">{stack.why} {stack.cost}</p>
+              <ul>
+                {stack.libs.map((lib) => (
+                  <li key={lib.name}>
+                    <code>{lib.name}@{lib.version}</code> {lib.why}
+                  </li>
+                ))}
+              </ul>
+              <p className="v2-note">{stack.seedNote}</p>
+            </details>
+          </section>
 
-            <section className="v2-block" aria-labelledby="v2-dial-label">
-              <div className="v2-labelrow">
-                <span className="v2-label" id="v2-dial-label">08 · INPUT DIAL</span>
-                <span className="v2-meta">{dialLabel(dial)} · {dial}/10</span>
-              </div>
-              <input
-                className="v2-dial"
-                type="range"
-                min={0}
-                max={10}
-                step={1}
-                value={dial}
-                aria-label="Skill and time dial"
-                aria-valuetext={`${dial} of 10, ${dialLabel(dial)}`}
-                style={{ '--fill': `${dial * 10}%` } as CSSProperties}
-                onChange={(event) => {
-                  setDial(Number(event.target.value));
-                  resetHistory();
-                }}
-              />
-              <div className="v2-dial__ends" aria-hidden="true">
-                <span>LAYMAN · NEAR ZERO SKILL, NO TIME</span>
-                <span>PRO · GO DEEP</span>
-              </div>
-              <p className="v2-dial__line">{dialLine(dial)}</p>
-            </section>
-          </aside>
+          <section className="v2-block" aria-labelledby="v2-dial-label">
+            <div className="v2-labelrow">
+              <span className="v2-label" id="v2-dial-label">INPUT DIAL</span>
+              <span className="v2-meta">{dialLabel(dial)}, {dial}/10</span>
+            </div>
+            <input
+              className="v2-dial"
+              type="range"
+              min={0}
+              max={10}
+              step={1}
+              value={dial}
+              aria-label="Skill and time dial"
+              aria-valuetext={`${dial} of 10, ${dialLabel(dial)}`}
+              style={{ '--fill': `${dial * 10}%` } as CSSProperties}
+              onChange={(event) => {
+                setDial(Number(event.target.value));
+                resetHistory();
+              }}
+            />
+            <div className="v2-dial__ends" aria-hidden="true">
+              <span>Layman</span>
+              <span>Pro</span>
+            </div>
+            <p className="v2-dial__line">{dialLine(dial)}</p>
+          </section>
         </div>
+
+        <section className="v2-block v4-panel v4-promptpanel" aria-labelledby="v2-prompt-label">
+          <div className="v2-labelrow">
+            <span className="v2-label" id="v2-prompt-label">05 PROMPT OUT</span>
+            <span className="v2-meta" data-testid="prompt-meta">
+              {compiled ? `${compiled.wordCount} words in ${compiled.parts} parts` : held ? 'Held until the open questions are answered' : 'Waits for the idea'}
+            </span>
+          </div>
+          <div className="v2-promptbar">
+            <label className="v2-sr" htmlFor="v2-tool">Target CLI</label>
+            <select
+              id="v2-tool"
+              className="v2-select v2-select--sm"
+              value={session.build.tool}
+              onChange={(event) => {
+                setSession((prev) => ({ ...prev, build: { ...prev.build, tool: event.target.value as ToolId }, updatedAt: new Date().toISOString() }));
+                resetHistory();
+              }}
+            >
+              {TOOL_ORDER.filter((id) => TOOL_IDS.includes(id)).map((id) => (
+                <option key={id} value={id}>
+                  {id === 'opencode' ? 'OpenCode (first)' : TOOL_LABELS[id]}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              id="v4-copy-prompt"
+              className="v2-btn v2-btn--ghost v2-btn--sm"
+              disabled={!compiled || Boolean(lockReason)}
+              title={lockReason || `Copy the compiled prompt for ${targetName}`}
+              onClick={() => void handleCopy('prompt')}
+            >
+              {copied === 'prompt' ? <Check size={14} strokeWidth={1.5} aria-hidden="true" /> : <Copy size={14} strokeWidth={1.5} aria-hidden="true" />}
+              {copied === 'prompt' ? 'Copied' : 'Copy prompt'}
+            </button>
+            <button
+              type="button"
+              id="v4-download-prompt"
+              className="v2-btn v2-btn--ghost v2-btn--sm"
+              disabled={!compiled || Boolean(lockReason)}
+              title={lockReason || 'Download prompt.md'}
+              onClick={handleDownload}
+            >
+              <Download size={14} strokeWidth={1.5} aria-hidden="true" />
+              prompt.md
+            </button>
+          </div>
+          {compiled ? (
+            <pre className="v2-prompt v4-prompt" tabIndex={0} aria-label="Compiled prompt" data-testid="prompt">
+              {compiled.prompt}
+            </pre>
+          ) : held ? (
+            <div className="v2-prompt v4-prompt v2-prompt--empty">
+              Answer the open questions in Assumptions. The prompt compiles as soon as they are answered.
+            </div>
+          ) : (
+            <div className="v2-prompt v4-prompt v2-prompt--empty">
+              Read an idea. One final prompt appears here with named hex tokens, layout rules, picks, stack, anti-slop law, acceptance checks and the screenshot loop.
+            </div>
+          )}
+          <div className="v4-cliline">
+            <div className="v2-labelrow">
+              <span className="v2-label">Paste line</span>
+            </div>
+            {compiled ? (
+              <>
+                <div className="v4-clicode-wrap">
+                  <code className="v4-clicode" id="v4-cli-line">{cli}</code>
+                  <button
+                    type="button"
+                    id="v4-copy-cli"
+                    className="v2-btn v2-btn--ghost v2-btn--sm"
+                    disabled={Boolean(lockReason)}
+                    title={lockReason || 'Copy the repo CLI line'}
+                    onClick={() => void handleCopy('cli')}
+                  >
+                    {copied === 'cli' ? <Check size={14} strokeWidth={1.5} aria-hidden="true" /> : <Copy size={14} strokeWidth={1.5} aria-hidden="true" />}
+                    {copied === 'cli' ? 'CLI copied' : 'Copy CLI line'}
+                  </button>
+                </div>
+                <p className="v2-note">Paste the prompt into {targetName}, or run the CLI line in the project folder. It writes <code>.vortex/</code>.</p>
+              </>
+            ) : (
+              <p className="v2-empty">Read an idea to build a real <code>node bin/vortex.mjs</code> line for the selected tool.</p>
+            )}
+          </div>
+          {compiled && (
+            <div className="v5-startbar">
+              <span className="v2-meta">
+                {lockReason ? `Run locked: ${lockReason}` : 'Next step: start the run and watch it work.'}
+              </span>
+              <button
+                type="button"
+                id="v5-start-run"
+                className={`v2-btn v2-btn--sm${!lockReason && !run ? ' v2-btn--primary' : ' v2-btn--ghost'}`}
+                disabled={Boolean(lockReason) || startingRun}
+                title={lockReason || 'Start the run view'}
+                onClick={() => void startRun()}
+              >
+                <Play size={14} strokeWidth={1.5} aria-hidden="true" /> {startingRun ? 'Starting…' : 'Start run'}
+              </button>
+            </div>
+          )}
+          {compiled && lockReason && (
+            <p className="v4-lock" role="status" data-testid="copy-lock">
+              Copy locked: {lockReason}
+            </p>
+          )}
+        </section>
+
+        <section className="v2-block v4-panel v4-changes" aria-labelledby="v4-changes-label">
+          <div className="v2-labelrow">
+            <span className="v2-label" id="v4-changes-label">06 CHANGES AND STREAM EDIT</span>
+            <span className="v2-meta">{acceptedCount} accepted{pending ? ', 1 pending' : ''}</span>
+          </div>
+          <form
+            className="v4-editform"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void submitEdit();
+            }}
+          >
+            <label className="v2-sr" htmlFor="v4-edit-input">Plain-English edit</label>
+            <textarea
+              id="v4-edit-input"
+              className="v4-editinput"
+              rows={2}
+              maxLength={800}
+              placeholder={editPlaceholder}
+              value={editInput}
+              onChange={(event) => setEditInput(event.target.value)}
+              onKeyDown={(event) => {
+                if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+                  event.preventDefault();
+                  void submitEdit();
+                }
+              }}
+            />
+            <div className="v4-editform__foot">
+              <button type="submit" id="v4-apply-edit" className="v2-btn v2-btn--ghost v2-btn--sm" disabled={editing || !ready || Boolean(pending)}>
+                {editing ? 'Applying…' : 'Apply edit'}
+              </button>
+            </div>
+          </form>
+          {editError && <p className="v4-error" role="alert">{editError}</p>}
+          {pending && (
+            <article className="v4-delta is-pending" aria-label="Pending change">
+              <header className="v4-delta__head">
+                <span className="v4-tag">Pending</span>
+                <span className="v4-delta__inst">{pending.instruction}</span>
+                <span className="v4-src">{pending.source}</span>
+              </header>
+              <p className="v4-delta__summary">{pending.summary}</p>
+              <DiffView diff={pending.diff} />
+              <div className="v4-delta__actions">
+                <button type="button" id="v4-accept-edit" className="v2-btn v2-btn--primary v2-btn--sm" onClick={acceptPending}>
+                  Accept change
+                </button>
+                <button type="button" id="v4-revert-edit" className="v2-btn v2-btn--ghost v2-btn--sm" onClick={revertPending}>
+                  Revert
+                </button>
+              </div>
+            </article>
+          )}
+          {!pending && changes.length === 0 && (
+            <p className="v4-empty">
+              No changes yet. Type one in plain English. The prompt updates at once and shows the line-level change; you accept or revert it.
+            </p>
+          )}
+          {[...changes].reverse().map((entry) => (
+            <article key={entry.id} className="v4-delta" aria-label={`Accepted change: ${entry.instruction}`}>
+              <header className="v4-delta__head">
+                <span className="v4-tag">{entry.kind === 'lint' ? 'Lint fix' : 'Accepted'}</span>
+                <span className="v4-delta__inst">{entry.instruction}</span>
+                <button type="button" className="v4-revert-link" onClick={() => revertAccepted(entry.id)}>
+                  Revert
+                </button>
+              </header>
+              <p className="v4-delta__summary">{entry.summary}</p>
+              <DiffView diff={entry.diff} />
+            </article>
+          ))}
+        </section>
+
+        <section className="v2-block v4-panel v4-lint" aria-labelledby="v4-lint-label">
+          <div className="v2-labelrow">
+            <span className="v2-label" id="v4-lint-label">07 ACCEPTANCE CHECKS</span>
+            <span className="v2-meta" data-testid="lint-meta">
+              {lint ? (lint.pass ? `ALL ${lint.checks} PASS, COPY UNLOCKED` : `${lint.failed.length} BLOCKING, COPY LOCKED`) : 'Waits for the idea'}
+            </span>
+          </div>
+          {lint ? (
+            <>
+              <p className="v4-lintsummary" data-testid="lint-summary">
+                <strong>{lint.checks - lint.failed.length} of {lint.checks} checks pass.</strong>{' '}
+                {lint.pass
+                  ? 'Open any check to see the text it matched.'
+                  : `${lint.failed.length} blocking check${lint.failed.length === 1 ? ' needs' : 's need'} a fix. Open checks below and fix each one.`}
+              </p>
+              <ul className="v4-rules" aria-label="Acceptance checks">
+                {lint.rules.map((rule) => (
+                  <li key={rule.id} className={`v4-rule ${rule.pass ? 'is-pass' : 'is-fail'}`} data-rule={rule.id}>
+                    <details className="v4-rule__details" open={!rule.pass || Boolean(lintFixes[rule.id]) || undefined}>
+                      <summary className="v4-rule__head">
+                        <span className="v4-rule__name">{rule.name}</span>
+                        <span className="v4-rule__state">{rule.pass ? 'PASS' : 'FAIL'}</span>
+                      </summary>
+                      <div className="v4-rule__body">
+                        <p className="v4-rule__detail">{rule.detail}</p>
+                        {rule.matched.length > 0 && (
+                          <div className="v4-rule__matched">
+                            <span className="v4-rule__matched-label">matched</span>
+                            {rule.matched.slice(0, 4).map((line, index) => (
+                              <code key={`${rule.id}-${index}`}>{line}</code>
+                            ))}
+                            {rule.matched.length > 4 && <span className="v4-more">+{rule.matched.length - 4} more</span>}
+                          </div>
+                        )}
+                        {!rule.pass && (
+                          <button
+                            type="button"
+                            className="v2-btn v2-btn--ghost v2-btn--sm v4-fixbtn"
+                            data-fix={rule.id}
+                            onClick={() => applyFix(rule.id)}
+                          >
+                            Fix this rule
+                          </button>
+                        )}
+                        {lintFixes[rule.id] && lintFixes[rule.id].length > 0 && (
+                          <div className="v4-corrected" data-corrected={rule.id}>
+                            <span className="v4-rule__matched-label">corrected text</span>
+                            {lintFixes[rule.id].map((line, index) => (
+                              <code key={`fix-${rule.id}-${index}`}>{line}</code>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="v4-empty">
+              {held
+                ? 'Answer the open questions in Assumptions. The checks run when the prompt compiles.'
+                : 'Read an idea. Eleven deterministic checks run over the compiled prompt. Every blocking check must pass before copy unlocks.'}
+            </p>
+          )}
+        </section>
+
+        {run && (
+          <RunPanel
+            run={run}
+            session={session}
+            note={runNote}
+            error={runError}
+            onNote={(value) => {
+              setRunNote(value);
+              if (runError) setRunError('');
+            }}
+            onAccept={acceptCheckpoint}
+            onSendBack={sendBackCheckpoint}
+            onRestart={() => void startRun()}
+            panelRef={runRef}
+          />
+        )}
       </main>
     </div>
   );
