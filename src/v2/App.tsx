@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Check, Copy, Download } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { Check, Copy, Download, Play, RotateCcw } from 'lucide-react';
 import { copyText, downloadText } from '../engine/download.ts';
 import { emptySession, TOOL_IDS, TOOL_LABELS, type Session, type ToolId } from '../v3/schema.ts';
 import { recommendStack, stackById, STACKS } from '../v3/stacks.ts';
@@ -13,6 +13,8 @@ import { defaultLibraryOrder, rankLibrary } from './rank.ts';
 import { cardById, extraCards, registerExtraCards, resolveCardTokens, type DesignCard } from './refcards.ts';
 import { applyScope, scopeFromFunctions } from './scope.ts';
 import { loadV2, saveV2 } from './storage.ts';
+import { advanceRun, doneCount, percentDone, runAgents, runStill, type RunState, type RunStill } from './run.ts';
+import { startRunThroughAdapter } from './runAdapter.ts';
 import { diffLines, type ChangeEntry, type DiffLine } from './streamEdit.ts';
 import './v2.css';
 
@@ -117,6 +119,305 @@ function LibraryCard({
   );
 }
 
+function StillSvg({ still }: { still: RunStill }) {
+  const phone = still.kind === 'mobile';
+  const W = phone ? 375 : 1440;
+  const H = phone ? 812 : 900;
+  const pad = phone ? 20 : 56;
+  const rowStart = phone ? 290 : 386;
+  const rowH = phone ? 64 : 74;
+  const sans = 'Archivo, system-ui, sans-serif';
+  const mono = 'IBM Plex Mono, monospace';
+  const title = still.title.length > (phone ? 20 : 34) ? `${still.title.slice(0, phone ? 19 : 33)}…` : still.title;
+  const subtitle = still.subtitle.length > (phone ? 38 : 84) ? `${still.subtitle.slice(0, phone ? 37 : 83)}…` : still.subtitle;
+  return (
+    <svg
+      className={`v5-still-svg${phone ? ' is-phone' : ''}`}
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`${still.kind} checkpoint still for ${still.title}, drawn from the compiled prompt tokens`}
+    >
+      <rect width={W} height={H} fill={still.ground} />
+      <rect x={0} y={0} width={W} height={phone ? 64 : 72} fill={still.surface} />
+      <text x={pad} y={phone ? 40 : 44} fill={still.ink} fontFamily={sans} fontSize={phone ? 13 : 15} fontWeight={700} letterSpacing="0.12em">
+        {still.brand.slice(0, phone ? 22 : 44)}
+      </text>
+      <rect x={W - pad - (phone ? 68 : 88)} y={phone ? 18 : 21} width={phone ? 68 : 88} height={phone ? 28 : 30} rx={still.radius} fill={still.accent} />
+      <text x={W - pad - (phone ? 34 : 44)} y={phone ? 37 : 41} fill={still.ground} textAnchor="middle" fontFamily={sans} fontSize={phone ? 11 : 12} fontWeight={600}>
+        Start
+      </text>
+      <text x={pad} y={phone ? 138 : 214} fill={still.ink} fontFamily={sans} fontSize={phone ? 34 : 64} fontWeight={700} letterSpacing="-0.02em">
+        {title}
+      </text>
+      <text x={pad} y={phone ? 176 : 258} fill={still.soft} fontFamily={sans} fontSize={phone ? 15 : 22}>
+        {subtitle}
+      </text>
+      <rect x={pad} y={phone ? 204 : 288} width={phone ? 196 : 236} height={phone ? 46 : 54} rx={still.radius} fill={still.accent} />
+      <text x={pad + (phone ? 98 : 118)} y={phone ? 233 : 321} fill={still.ground} textAnchor="middle" fontFamily={sans} fontSize={phone ? 14 : 16} fontWeight={600}>
+        {still.cta.slice(0, 24)}
+      </text>
+      {still.items.map((item, index) => {
+        const y = rowStart + index * rowH;
+        const cy = y + (rowH - 12) / 2;
+        const label = item.length > (phone ? 25 : 46) ? `${item.slice(0, phone ? 24 : 45)}…` : item;
+        return (
+          <g key={`${item}-${index}`}>
+            <rect x={pad} y={y} width={W - pad * 2} height={rowH - 12} rx={still.radius} fill={still.surface} stroke={still.line} />
+            <circle cx={pad + 22} cy={cy} r={5} fill={still.accent} />
+            <text x={pad + 40} y={cy + 5} fill={still.ink} fontFamily={sans} fontSize={phone ? 14 : 18}>
+              {label}
+            </text>
+            <text x={W - pad - 18} y={cy + 4} fill={still.soft} textAnchor="end" fontFamily={mono} fontSize={phone ? 10 : 12}>
+              READY
+            </text>
+          </g>
+        );
+      })}
+      {still.note && (
+        <g>
+          <rect x={pad} y={H - (phone ? 102 : 94)} width={W - pad * 2} height={phone ? 44 : 46} rx={still.radius} fill={still.surface} stroke={still.accent} />
+          <text x={pad + 12} y={H - (phone ? 75 : 66)} fill={still.ink} fontFamily={sans} fontSize={phone ? 12 : 15}>
+            {`Note: ${still.note.slice(0, phone ? 38 : 96)}${still.note.length > (phone ? 38 : 96) ? '…' : ''}`}
+          </text>
+        </g>
+      )}
+      <text x={pad} y={H - 16} fill={still.soft} fontFamily={mono} fontSize={phone ? 10 : 12} letterSpacing="0.04em">
+        {`TOKENS: ${still.cardName} · ROUND ${still.round}`}
+      </text>
+    </svg>
+  );
+}
+
+const MAP_POS: Record<Exclude<keyof RunState['agents'], 'lead'>, [number, number]> = {
+  plan: [64, 58],
+  design: [316, 58],
+  build: [318, 244],
+  qa: [62, 244],
+};
+
+function AgentMap({ run }: { run: RunState }) {
+  const all = runAgents(run);
+  const lead = all.find((agent) => agent.id === 'lead') ?? all[0];
+  const agents = all.filter((agent) => agent.id !== 'lead');
+  const leadX = 190;
+  const leadY = 152;
+  return (
+    <svg className="v5-map" viewBox="0 0 380 320" role="img" aria-label="Orchestrator and subagent states">
+      {agents.map((agent) => {
+        const [x, y] = MAP_POS[agent.id as keyof typeof MAP_POS];
+        const d = `M ${leadX} ${leadY} L ${x} ${y}`;
+        return (
+          <g key={`edge-${agent.id}`}>
+            <path d={d} className={`v5-edge is-${agent.state}`} />
+            {agent.state === 'working' && (
+              <>
+                <path d={d} className="v5-edge-flow" />
+                <circle r="3.4" className="v5-packet">
+                  <animateMotion dur="1.1s" repeatCount="indefinite" path={d} />
+                </circle>
+              </>
+            )}
+          </g>
+        );
+      })}
+      {agents.map((agent) => {
+        const [x, y] = MAP_POS[agent.id as keyof typeof MAP_POS];
+        return (
+          <g key={`node-${agent.id}`} className={`v5-node is-${agent.state}`} transform={`translate(${x} ${y})`}>
+            {agent.state === 'working' && <circle r="30" className="v5-pulse" />}
+            <circle r="23" className="v5-node__disc" />
+            <text y="4" textAnchor="middle" className="v5-node__glyph" aria-hidden="true">
+              {agent.name.slice(0, 1)}
+            </text>
+            <text y="42" textAnchor="middle" className="v5-node__name">
+              {agent.name}
+            </text>
+            <text y="56" textAnchor="middle" className="v5-node__state">
+              {agent.state.toUpperCase()}
+            </text>
+          </g>
+        );
+      })}
+      <g className={`v5-lead is-${lead.state}`} transform={`translate(${leadX} ${leadY})`}>
+        {lead.state === 'working' && <circle r="42" className="v5-pulse" />}
+        <circle r="34" className="v5-lead__disc" />
+        <g transform="translate(-16 -16)" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" className="v5-lead__swirl">
+          {[0, 72, 144, 216, 288].map((angle) => (
+            <path key={angle} transform={`rotate(${angle} 16 16)`} d="M16 16 C 12.6 12.4, 12.8 6.6, 17.4 4.2 C 21.4 7.4, 20.2 13, 16 16 Z" />
+          ))}
+        </g>
+        <circle r="2.6" fill="#A855F7" />
+        <text y="52" textAnchor="middle" className="v5-node__name">
+          Lead
+        </text>
+        <text y="66" textAnchor="middle" className="v5-node__state">
+          {lead.state.toUpperCase()}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function RunPanel({
+  run,
+  session,
+  note,
+  error,
+  onNote,
+  onAccept,
+  onSendBack,
+  onRestart,
+  panelRef,
+}: {
+  run: RunState;
+  session: Session;
+  note: string;
+  error: string;
+  onNote: (value: string) => void;
+  onAccept: () => void;
+  onSendBack: () => void;
+  onRestart: () => void;
+  panelRef: RefObject<HTMLElement | null>;
+}) {
+  const pct = percentDone(run.done);
+  const done = doneCount(run);
+  const still = runStill(run, session);
+  const waiting = run.changes.filter((change) => change.status === 'waiting').length;
+  const sourceLabel = run.source === 'model' ? `Free lane narration · ${run.model ?? 'model'} · scripted steps` : 'Local demo run · scripted from your prompt · no model configured';
+  return (
+    <section className="v4-panel v5-run" aria-labelledby="v5-run-label" data-testid="run-panel" ref={panelRef as RefObject<HTMLElement>}>
+      <div className="v5-runhead">
+        <div className="v5-runhead__left">
+          <span className="v2-label" id="v5-run-label">RUN · FINAL SCREEN</span>
+          <p className="v5-source" data-testid="run-source">{sourceLabel}</p>
+        </div>
+        <div className="v5-score">
+          <span className="v5-percent" data-testid="run-percent">{pct}%</span>
+          <span className="v5-fraction" data-testid="run-fraction">{done} / {run.done.length} done items</span>
+        </div>
+      </div>
+      <div className="v5-runbar">
+        <details className="v5-definition" data-testid="done-definition">
+          <summary>Definition of done · {done} of {run.done.length}</summary>
+          <ul className="v5-donelist">
+            {run.done.map((item, index) => (
+              <li key={item.id} className={item.done ? 'is-done' : ''} data-done={item.done ? 'true' : 'false'}>
+                <span className="v5-donestate">{item.done ? 'DONE' : 'OPEN'}</span>
+                <span className="v5-donebody"><strong>{index + 1}. {item.label}</strong><em>{item.detail}</em></span>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <button type="button" id="v5-run-again" className="v2-btn v2-btn--ghost v2-btn--sm" onClick={onRestart}>
+          <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" /> Run again
+        </button>
+      </div>
+      <div className="v5-rungrid">
+        <div className="v5-stage">
+          <AgentMap run={run} />
+          <div className="v5-narr" data-testid="run-narration" aria-live="polite">
+            <div className="v5-narr__row"><span className="v5-narr__key">Happened</span><p>{run.current.happened}</p></div>
+            <div className="v5-narr__row"><span className="v5-narr__key">Next</span><p>{run.current.next}</p></div>
+            <div className="v5-narr__row v5-narr__row--ask"><span className="v5-narr__key">Needs from you</span><p>{run.current.ask}</p></div>
+          </div>
+          {run.narration.length > 1 && (
+            <ol className="v5-narrlog" aria-label="Step narration">
+              {run.narration.slice(0, -1).slice(-4).map((item) => (
+                <li key={item.step}><span>{String(item.step).padStart(2, '0')}</span><p>{item.line}</p></li>
+              ))}
+            </ol>
+          )}
+          {still && (
+            <figure className="v5-still" data-testid="run-still">
+              <StillSvg still={still} />
+              <figcaption>
+                Checkpoint still · {still.kind === 'mobile' ? '375 x 812' : '1440 x 900'} · round {still.round}. Drawn from the compiled prompt tokens. Local demo still, not a screenshot of a built app.
+              </figcaption>
+            </figure>
+          )}
+          {run.checkpoint && run.status === 'waiting' && (
+            <div className="v5-approve" data-testid="run-approval" role="group" aria-label="Checkpoint approval">
+              <div className="v5-approve__head">
+                <span className="v5-approve__tag">WAITING ON YOU</span>
+                <span>{still?.kind === 'mobile' ? '375' : '1440'} checkpoint · round {run.checkpoint.round}</span>
+              </div>
+              <p className="v5-approve__line">The run is paused. Accept the still to go on, or send it back with one line.</p>
+              <div className="v5-approve__actions">
+                <button type="button" id="v5-accept-still" className="v2-btn v2-btn--primary v2-btn--sm" onClick={onAccept}>
+                  Accept still
+                </button>
+                <label className="v2-sr" htmlFor="v5-note">One-line note to send the still back</label>
+                <input
+                  id="v5-note"
+                  className="v5-noteinput"
+                  type="text"
+                  maxLength={180}
+                  placeholder="One line: what should change?"
+                  value={note}
+                  onChange={(event) => onNote(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      event.preventDefault();
+                      onSendBack();
+                    }
+                  }}
+                />
+                <button type="button" id="v5-send-back" className="v2-btn v2-btn--ghost v2-btn--sm" onClick={onSendBack}>
+                  Send back
+                </button>
+              </div>
+              {error && <p className="v4-error" role="alert">{error}</p>}
+            </div>
+          )}
+          {run.status === 'done' && (
+            <div className="v5-done" data-testid="run-done">
+              <strong>Run done · {run.done.length} of {run.done.length} done items complete.</strong>
+              <p>Copy prompt.md into your coding CLI, or start another run.</p>
+            </div>
+          )}
+        </div>
+        <aside className="v5-changes" aria-labelledby="v5-changes-side-label">
+          <div className="v2-labelrow">
+            <span className="v2-label" id="v5-changes-side-label">CHANGES · LIVE STREAM</span>
+            <span className="v2-meta">{run.changes.length} items · {waiting} waiting</span>
+          </div>
+          {run.changes.length === 0 ? (
+            <p className="v4-empty">No changes yet. The first file appears when Plan finishes.</p>
+          ) : (
+            <ol className="v5-changelist" aria-label="Changes stream">
+              {[...run.changes].reverse().map((change) => (
+                <li key={change.id} className={`v5-change is-${change.status}${change.kind === 'checkpoint' ? ' is-checkpoint' : ''}`} data-testid="run-change" data-status={change.status}>
+                  <div className="v5-change__head">
+                    <code className="v5-change__file">{change.file}</code>
+                    <span className="v5-change__status">{change.status === 'accepted' ? 'ACCEPTED' : 'WAITING'}</span>
+                  </div>
+                  <div className="v5-change__meta"><span>{change.summary}</span><span>{change.time} · {change.agent}</span></div>
+                  <p className="v5-change__detail">{change.detail}</p>
+                  {change.snippet.length > 0 && (
+                    <pre className="v5-change__diff">
+                      {change.snippet.map((line, index) => (
+                        <span key={`${change.id}-${index}`} className={line.startsWith('+') ? 'is-add' : line.startsWith('-') ? 'is-del' : ''}>{line}</span>
+                      ))}
+                    </pre>
+                  )}
+                  {change.still && (
+                    <div className="v5-change__still">
+                      <StillSvg still={change.still} />
+                      <span className="v5-change__stillcap">
+                        {change.still.kind === 'mobile' ? '375 x 812' : '1440 x 900'} still · {change.status === 'waiting' ? 'waiting for you' : 'accepted'}
+                      </span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}
+
 function DiffView({ diff }: { diff: DiffLine[] }) {
   return (
     <div className="v4-difflist" aria-label="Line-level prompt changes">
@@ -158,6 +459,11 @@ export default function V2App() {
   const [editError, setEditError] = useState('');
   const [editing, setEditing] = useState(false);
   const [lintFixes, setLintFixes] = useState<Record<string, string[]>>({});
+  const [run, setRun] = useState<RunState | null>(null);
+  const [runNote, setRunNote] = useState('');
+  const [runError, setRunError] = useState('');
+  const [startingRun, setStartingRun] = useState(false);
+  const runRef = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -204,6 +510,49 @@ export default function V2App() {
     setPending(null);
     setEditError('');
     setLintFixes({});
+    setRun(null);
+    setRunNote('');
+    setRunError('');
+  };
+
+  useEffect(() => {
+    if (!run || run.status !== 'running' || !compiled) return;
+    const timer = window.setTimeout(() => {
+      setRun((prev) => (prev ? advanceRun(prev, { type: 'tick' }, session, compiled, new Date()) : prev));
+    }, 850);
+    return () => window.clearTimeout(timer);
+  }, [run, session, compiled]);
+
+  const startRun = async () => {
+    if (!compiled || lockReason || startingRun) return;
+    setStartingRun(true);
+    setRunError('');
+    setRunNote('');
+    const built = await startRunThroughAdapter(session, compiled);
+    setRun(built);
+    setStartingRun(false);
+    window.setTimeout(() => {
+      runRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 90);
+  };
+
+  const acceptCheckpoint = () => {
+    if (!run || !compiled) return;
+    setRunError('');
+    setRunNote('');
+    setRun(advanceRun(run, { type: 'accept' }, session, compiled, new Date()));
+  };
+
+  const sendBackCheckpoint = () => {
+    if (!run || !compiled) return;
+    const note = runNote.trim();
+    if (note.length < 3) {
+      setRunError('Add one short line so QA knows what to change.');
+      return;
+    }
+    setRunError('');
+    setRunNote('');
+    setRun(advanceRun(run, { type: 'send-back', note }, session, compiled, new Date()));
   };
 
   const flash = (message: string) => {
@@ -448,11 +797,11 @@ export default function V2App() {
         <div className="v2-brand">
           <SwirlMark />
           <h1 className="v2-wordmark">VORTEX</h1>
-          <span className="v2-version">V4</span>
-          <span className="v2-tag">Messy idea to a linted CLI prompt.</span>
+          <span className="v2-version">V5</span>
+          <span className="v2-tag">Messy idea to a watched local run.</span>
         </div>
         <div className="v2-headmeta">
-          <span>PROMPT · STREAM EDIT · ACCEPTANCE</span>
+          <span>PROMPT · STREAM EDIT · ACCEPTANCE · RUN</span>
           <span>LOCAL FLOOR · FREE LANE OPTIONAL</span>
         </div>
       </header>
@@ -647,6 +996,23 @@ export default function V2App() {
                 <p className="v2-empty">Read an idea to build a real <code>node bin/vortex.mjs</code> line for the selected tool.</p>
               )}
             </div>
+            {compiled && (
+              <div className="v5-startbar">
+                <span className="v2-meta">
+                  {lockReason ? `Run locked: ${lockReason}` : 'Next step · watch the run: agents, changes, percent and checkpoints.'}
+                </span>
+                <button
+                  type="button"
+                  id="v5-start-run"
+                  className="v2-btn v2-btn--primary v2-btn--sm"
+                  disabled={Boolean(lockReason) || startingRun}
+                  title={lockReason || 'Start the run view'}
+                  onClick={() => void startRun()}
+                >
+                  <Play size={14} strokeWidth={1.5} aria-hidden="true" /> {startingRun ? 'Starting…' : 'Start run'}
+                </button>
+              </div>
+            )}
             {compiled && lockReason && (
               <p className="v4-lock" role="status" data-testid="copy-lock">
                 Copy locked: {lockReason}
@@ -782,6 +1148,23 @@ export default function V2App() {
             )}
           </section>
         </div>
+
+        {run && (
+          <RunPanel
+            run={run}
+            session={session}
+            note={runNote}
+            error={runError}
+            onNote={(value) => {
+              setRunNote(value);
+              if (runError) setRunError('');
+            }}
+            onAccept={acceptCheckpoint}
+            onSendBack={sendBackCheckpoint}
+            onRestart={() => void startRun()}
+            panelRef={runRef}
+          />
+        )}
 
         <div className="v2-cols v4-lower">
           <section className="v2-block v2-design" aria-labelledby="v2-design-label">

@@ -231,3 +231,29 @@ Source of truth for numbers: `src/v2/v2.css` (`.v4-*`) and `src/v2/App.tsx`. Sam
 - Pending edit: delta has bright border and Pending tag; copy, CLI copy and download locked until Accept or Revert. Fix commits the pending edit and appends a Lint fix delta in one click.
 - Fixed rule: rule flips to PASS and shows a corrected text block with the exact new line.
 - All new UI text is 11px minimum. Motion: CSS colour/border transitions only; reduced motion disables them.
+
+---
+
+## 15. V5 run view — 2026-12-25
+
+Source of truth for numbers: `src/v2/v2.css` (`.v5-*`) and `src/v2/App.tsx`. Same tokens as §11 and §14: ground `#0B0B10`, surface `#14141C`, raise `#191922`, ink `#F2F0EA`, soft `#A7A5AE`, tyrian `#7B2D8E`, bright `#A855F7` (sparing, only packet dots, active edges, one waiting tag, one focus ring), line `#262633`, line-strong `#3A3A4A`, radius 4. Archivo + IBM Plex Mono. Dark only.
+
+### Placement and entry
+
+- **Start run bar** sits inside panel 03 Prompt out, under the paste/CLI block: top 1px line divider, 10px padding-top, meta text left and primary 32px `Start run` button right (full width under it at 760px and below). Disabled while a check fails or an edit is pending, with the lock reason in the meta line.
+- **Run panel** is a full-width `.v4-panel.v5-run` between the V4 console and the lower library row, rendered only after Start run. Same surface, line and 12/14px padding (11/12 on phones).
+
+### Run header
+
+- Header row wraps: label `RUN · FINAL SCREEN` plus mono 11px uppercase source line on the left; score on the right. Percent is Archivo 44px / 700 / 0.9 line-height / -0.03em tracking, ink. Fraction is mono 11px uppercase soft. No progress bar anywhere.
+- Definition of done is a native `<details>` with a mono 11px uppercase summary. Open list is a 2-column grid (1 column at 760px and below), gap 4/10px; each item ground fill, 1px line, 3px corners, 5/7px padding, mono 11px DONE/OPEN state (pulse when done, soft when open), Archivo 12px title and 11px soft detail. Done items get a tyrian border. `Run again` ghost button sits to the right of the summary.
+
+### Stage (left column, 1.28fr) and changes side (right column, 1fr)
+
+- Grid gap 14px, top margin 12px, `align-items: start`; single column at 1080px and below.
+- **Agent map SVG** viewBox 0 0 380 320, max-width 430px, centered, ground fill, 1px line, 4px corners. Lead at (190,152) r34; Plan (64,58), Design (316,58), Build (318,244), QA (62,244), r23. Edges are 1.2px dashed line-strong; working edges bright at 0.55 opacity with a 5/23 dash flow at 1.1s and an animated packet dot; done edges tyrian solid; waiting edges pulse dashed; failed edges soft at 0.5. Working nodes have a 1.6s pulse ring. Lead disc `#0E0B14` with 1.6px tyrian stroke and a five-petal swirl stroke (bright when working, pulse when done). Names Archivo 12px / 600; state words mono 10px uppercase. Reduced motion turns off dash flow and pulse and hides packets.
+- **Narration box**: ground fill, 1px line, 4px corners, 9/10px padding. Three rows with a 100px key column (1 column at 760px and below): HAPPENED, NEXT, NEEDS FROM YOU (bright key). Left column width 100px, text Archivo 13px / 1.4 ink. Step log under it: last four lines, mono 10.5px step number in pulse, text 11.5px soft.
+- **Stage still**: ground fill, 1px line, 4px corners, 8px padding; SVG is 1440 x 900 landscape at full column width, phone still capped at 200px wide. Caption mono 10.5px soft, names dimensions, round and that it is a local demo still from prompt tokens.
+- **Approval box** (only while waiting): raise fill, tyrian border, 10px padding. `WAITING ON YOU` chip mono 11px bright with bright border, checkpoint size/round on the right. One line of Archivo 13px ink. Actions wrap: primary `Accept still`, ground note input (flex 160px, 13px Archivo, bright focus outline) and ghost `Send back`. Phone: buttons grow, input takes a full row.
+- **Done box**: raise fill, tyrian border, 10px padding, strong 13px and 12px soft line.
+- **Changes stream**: label row then list gap 8px, newest first, no inner scroll on desktop. Each card: ground fill, 1px line (tyrian when waiting), 4px corners, 8/9px padding, 5px gaps. File path mono 11px ink, wraps anywhere; status chip mono 10px, 2/5px padding, 1px border, bright when waiting, pulse/tyrian when accepted. Meta row mono 10.5px soft: summary left, time + agent right. Detail 12px soft. Snippet pre: surface fill, 1px line, 3px corners, 6/7px padding, mono 10.5px / 1.45, wraps, max-height 110px with own scroll; `+` lines ink, `-` lines soft. Checkpoint rows add a still strip: surface fill, 1px line, 3px corners, 5px padding, 132px landscape thumb (62px phone) and 10.5px mono caption.

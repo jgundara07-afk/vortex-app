@@ -1,8 +1,8 @@
 # Vortex
 
-## Vortex V4 (current, 2026-12-25)
+## Vortex V5 (current, 2026-12-25)
 
-One screen: messy idea -> editable assumptions -> compiled prompt -> stream edit with line-level diffs -> 11-rule acceptance linter -> copy or download `prompt.md`, plus the ranked 71-card reference library, stack pick and input dial. The full loop works with local rules and no key.
+One screen: messy idea -> editable assumptions -> compiled prompt -> stream edit with line-level diffs -> 11-rule acceptance linter -> copy or download `prompt.md` -> **Start run**, a watched final screen with agents, a live changes stream, percent against a visible done list, plain narration and screenshot checkpoints you accept or send back. Plus the ranked 71-card reference library, stack pick and input dial. The full loop works with local rules and no key.
 
 ### Reference library
 
@@ -37,6 +37,17 @@ The app works with no model and no key. Local rules are the always-on floor. To 
 
 The key stays on the server and is never returned to the browser. If the model is missing, slow or returns bad JSON, the screen uses the local result. Never put a key in a committed file.
 
+### V5 run view (final screen)
+
+- **Start run** sits under the compiled prompt line once all 11 acceptance checks pass and no edit is pending. It opens the run view in the same page.
+- **Changes side:** live stream of file and block changes (newest first): file path, diff summary or still size, real clock time, agent, ACCEPTED or WAITING badge, detail, snippet lines, and a still preview on checkpoint rows.
+- **Percentage against done list:** 10 done items from the session and prompt. The big percent is done items / full list; click **Definition of done** to see every item as DONE or OPEN. There is no progress bar and the percent moves only when an item finishes.
+- **Agents:** lead swirl (dark disc, five petals that read as a violette flower) with Plan, Design, Build and QA around it. States idle / working / waiting / done / failed; active edges carry moving packet dots and a pulse ring.
+- **Narration:** HAPPENED, NEXT and NEEDS FROM YOU in short plain sentences, one ask at a time, with the last step lines under it.
+- **Checkpoints:** at 1440 then 375 the run pauses and puts a still in the stream and stage. The still is drawn as inline SVG from the real session tokens, product, scope and CTA, and is captioned as a local demo still, not a screenshot of a built app. **Accept still** continues; **Send back** takes a one-line note, adds a rework note change, marks QA failed for a tick, then returns the same checkpoint at round + 1 with the note.
+- **No model needed:** the run is a scripted local demo from your compiled prompt and says so on screen. The optional model path is one adapter (`runAdapter.ts`, `POST /api/run`) that may rewrite narration lines; local stays the floor on any error.
+- **Kept from V2–V4:** idea, assumptions, max 3 questions, stack pick, input dial, 71-card ranked library, compiled prompt, stream edit with accept/revert, linter with one-click fix and copy/download lock.
+
 ### V4 loop
 
 - **Prompt compile:** the idea, assumptions, picked and mixed card tokens, ranked references and stack compile into one prompt block. It names hex tokens, layout rules, anti-slop law, the picked reference card, stack and the screenshot loop. Copy prompt or download `prompt.md`.
@@ -47,7 +58,8 @@ The key stays on the server and is never returned to the browser. If the model i
 
 ### v2/v4 files
 
-- `src/v2/` — screen (`App.tsx`), prompt compiler wrapper (`compileV2.ts`), local inference (`infer.ts`), free lane adapter (`freeLane.ts`), library access and accents (`library.ts`), generated card data (`library.generated.ts`), ranking (`rank.ts`), cards and legacy look mapping (`refcards.ts`), live supplement (`supplement.ts`), acceptance linter and one-click fixes (`lint.ts`), local stream edit rules and line diff (`streamEdit.ts`), single edit adapter (`editAdapter.ts`), scope edit (`scope.ts`), storage, tokens (`v2.css`).
+- `src/v2/` — screen (`App.tsx`), prompt compiler wrapper (`compileV2.ts`), local inference (`infer.ts`), free lane adapter (`freeLane.ts`), library access and accents (`library.ts`), generated card data (`library.generated.ts`), ranking (`rank.ts`), cards and legacy look mapping (`refcards.ts`), live supplement (`supplement.ts`), acceptance linter and one-click fixes (`lint.ts`), local stream edit rules and line diff (`streamEdit.ts`), single edit adapter (`editAdapter.ts`), local run engine (`run.ts`), single run adapter (`runAdapter.ts`), scope edit (`scope.ts`), storage, tokens (`v2.css`).
+- `docs/screenshots/v5/` — fresh 1440 and 375 captures of the run view from `BASE=http://127.0.0.1:3001 npm run shots:v5`: working run, 1440 checkpoint waiting, send-back round 2, done with definition of done open. Older V4 captures stay in `docs/screenshots/v4/`.
 - `public/library/*.jpg` — 71 real homepage screenshots (local, < 400 KB each). Old 6 style-board renders stay in `public/refs/` for legacy tests only.
 - `docs/screenshots/v4/` — fresh 1440 and 375 browser captures from `BASE=http://127.0.0.1:3001 npm run shots:v2`: accepted stream edit (`1440.png`, `1440-fold.png`, `375.png`, `375-fold.png`), lint fail and one-click fix (`1440-fixed-fold.png`, `375-fixed-fold.png`) and the music ranking proof (`1440-music.png`, `1440-music-fold.png`). Older V2 captures stay in `docs/screenshots/v2/`.
 - Reused engines: `src/v3/compile.ts` (12-part prompt), `src/v3/linter.ts`, `src/v3/schema.ts`, `src/v3/stacks.ts`, `src/v3/extract.ts`, `bin/vortex.mjs`, existing tests.

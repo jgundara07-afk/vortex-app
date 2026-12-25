@@ -33,6 +33,6 @@ if (!existsSync(viteBin)) {
 const port = process.env.PORT || '3000';
 const args = [viteBin, '--host', '127.0.0.1', '--port', port];
 if (!process.env.VORTEX_NO_OPEN) args.push('--open', '/');
-console.log(`Vortex V4: http://localhost:${port}  (old app: http://localhost:${port}/legacy.html)`);
+console.log(`Vortex V5: http://localhost:${port}  (old app: http://localhost:${port}/legacy.html)`);
 const child = spawn(process.execPath, args, { cwd: root, stdio: 'inherit' });
 child.on('exit', (code) => process.exit(code ?? 0));

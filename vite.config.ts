@@ -4,6 +4,7 @@ import { inferLocal } from './src/v2/infer.ts';
 import { callFreeLane, readFreeLaneConfig } from './src/v2/freeLane.ts';
 import { searchGithubReferences } from './src/v2/supplement.ts';
 import { callEditModel } from './src/v2/editAdapter.ts';
+import { callRunModel } from './src/v2/runAdapter.ts';
 
 interface ReqLike {
   method?: string;
@@ -33,7 +34,7 @@ const supplementCache = new Map<string, { at: number; cards: unknown[] }>();
 function freeLanePlugin(): Plugin {
   const handle = (req: ReqLike, res: ResLike, next: NextLike) => {
     const path = (req.url ?? '').split('?')[0];
-    if (path !== '/api/infer' && path !== '/api/supplement' && path !== '/api/edit') {
+    if (path !== '/api/infer' && path !== '/api/supplement' && path !== '/api/edit' && path !== '/api/run') {
       next();
       return;
     }
@@ -58,9 +59,9 @@ function freeLanePlugin(): Plugin {
           return;
         }
         let raw = '';
-        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown } = {};
+        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown } = {};
         try {
-          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown };
+          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown };
           if (typeof parsedBody.raw === 'string') raw = parsedBody.raw.slice(0, 20000);
         } catch {
           res.statusCode = 400;
@@ -80,6 +81,17 @@ function freeLanePlugin(): Plugin {
             return;
           }
           const reply = await callEditModel(instruction, snapshot, config);
+          res.end(JSON.stringify(reply));
+          return;
+        }
+        if (path === '/api/run') {
+          const config = readFreeLaneConfig(process.env);
+          if (!config) {
+            res.end(JSON.stringify({ ok: false, source: 'local', reason: 'no model configured' }));
+            return;
+          }
+          const brief = parsedBody.brief && typeof parsedBody.brief === 'object' ? (parsedBody.brief as Record<string, unknown>) : {};
+          const reply = await callRunModel(raw, brief, config);
           res.end(JSON.stringify(reply));
           return;
         }

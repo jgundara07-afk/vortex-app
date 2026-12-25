@@ -25,7 +25,8 @@
     "refs:render": "node scripts/ref-renders.mjs",
     "shots:v2": "node scripts/v2-shots.mjs",
     "vortex": "node bin/vortex.mjs",
-    "eval": "node scripts/eval.mjs"
+    "eval": "node scripts/eval.mjs",
+    "shots:v5": "node scripts/v5-shots.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.4",
