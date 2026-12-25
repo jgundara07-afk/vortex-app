@@ -1,0 +1,8 @@
+node_modules/
+dist/
+qa-shots/
+qa-quality/
+test-results/
+playwright-report/
+.vortex/
+.DS_Store

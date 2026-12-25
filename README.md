@@ -1,69 +1,141 @@
-# Vortex reference pack
+# Vortex V13
 
-Checked: 2026-12-23. Written before any redesign code.
-Scope: the three questions below. Notes only — no vendor screenshots, logos or brand assets were copied. Every example is linked to its source so a reader can check it.
+Vortex turns a rough idea into a full PRD, a developer prompt, a visual reference pack and a watched build loop. It runs as a full-screen terminal app, as `/vortex` slash adapters in your coding tool, and as a non-interactive `vortex run` command. All three use one shared core engine. No key is needed, and nothing is sent to a model unless you set up the optional model lane.
 
-## What this pack answers
+## Install and slash (start here)
 
-1. **Guided spec builders and onboarding wizards for non-technical people** — how they ask one clear question at a time, show progress, and style buttons and type. See [01-spec-builders-and-wizards.md](01-spec-builders-and-wizards.md).
-2. **Clear agent-loop and trace viewers** — how they show an orchestrator dispatching to subagents, work moving back and forth, and what happened each turn. See [02-agent-loop-viewers.md](02-agent-loop-viewers.md).
-3. **Interoperability** — where a plain markdown instruction file goes for real coding tools, checked against official docs. See [03-interop-and-sources.md](03-interop-and-sources.md).
+Needs Node 22.18 or newer. Run these in Windows PowerShell (macOS and Linux use the same commands):
 
-The exact colours, type, spacing, component recipes and per-screen numbers live in [`../DESIGN.md`](../DESIGN.md).
+```powershell
+git clone https://github.com/jgundara07-afk/vortex-app.git
+cd vortex-app
+npm install
+npm link
+vortex doctor
+vortex install --all
+```
 
-## How the findings become design decisions
+Then open the folder you want to build in, and use any of these:
 
-- **One question per screen.** The question is the largest text on the screen. The helper line appears only when it helps. Every wizard screen has one primary button and a Back link. The step count sits in the top bar ("Step 03 / 10"), and no time promise is shown on a question. The only time figure is on the review ticket ("32 turns · about 50 seconds in Auto"), computed from the turn list.
-- **Choices are buttons.** Design references, must-haves, must-nots and house rules are clickable rows or cards. Typing is kept to three short answers: name, what it is for, who it is for, and the done line.
-- **A clarify pass before build.** A Checks helper tests the plan against the must-haves, the never list and the done line, and routes any gap back to the helper who owns it.
-- **Graph and log side by side.** The loop screen shows the orchestrator in the centre with seven helpers around it. The log on the side is one plain-English entry per turn with a completion percent and a word band ("About a third done").
-- **Work visibly moves.** A small packet travels along the edge between the orchestrator and the active helper: out on the ask, held at the helper while it works, back on the hand-back. The active edge is brighter than the rest.
-- **Working now is explicit.** The active helper gets a pulse ring and a tyrian disc; finished helpers get a pulse badge with a tick and their turn ticks fill in. The next action is written in present tense under the map.
-- **No debug vocabulary on the main screen.** No token counts, run IDs, timings, tool-call lists or raw transcripts. The log is readable by the person who wrote the answers.
+```powershell
+vortex
+vortex "private galaxy music library"
+vortex run "barber booking app" --tool opencode --stdout
+```
 
-## What we did not copy
+Inside your coding tool after `vortex install --all`:
 
-- Playful illustration tone and mascots.
-- Dark near-black developer consoles as the base look.
-- Lettered A/B/C quiz styling, unlabelled progress dots and adaptive progress that changes mid-flow.
-- Invented time estimates on questions ("1 min").
-- Corporate memo formats and internal jargon.
-- Token totals, cost traces, latency, millisecond timestamps, raw event streams, Gantt charts and LLM prompts.
-- Multi-tab debug panels and pan/zoom graph controls.
-- Vendor screenshots, logos, icons or any other brand asset.
-- Claims that an unlisted coding tool reads a file automatically. See [03-interop-and-sources.md](03-interop-and-sources.md).
+- **OpenCode:** type `/vortex`. The launcher opens the Vortex terminal app in a full-screen terminal window.
+- **Claude Code:** type `/vortex`.
+- **Codex:** type `$vortex` or pick `vortex` from the skills picker. Codex has no custom `/vortex` slash command; the skill file is the adapter.
+- **Freebuff:** type `/vortex` (installed skill) or pick it from the `/skills` picker. Desktop reads `.agents/skills`. Docs: https://docs.freebuff.page/composer and https://freebuff.com/docs/skills.
 
-## Our screens (what the findings became)
+The slash command never opens a browser or localhost page. It starts `vortex launch --tool <tool> --idea "..." --return-file .vortex/VORTEX-PROMPT.md`, which opens the full-screen terminal app. When you press Build, the launcher arms a same-turn return: `.vortex/DONE` is written and the host reads `.vortex/VORTEX-PROMPT.md` in full. If the host cannot return in the same turn, Vortex logs a session push with the exact resume command in `.vortex/SENT.md`, or falls back to the clipboard and says so. Cancel writes `.vortex/CANCELLED` and sends nothing. Every send is logged in `.vortex/SENT.md`.
 
-Screenshots of the built redesign, captured 2026-12-24 from the dev server with Playwright (Chromium 1.66.1, dark theme). The full set (7 states × 2 themes × 1440 and 375, plus 4 contact sheets composed in the browser by the same script) is written to `qa-shots/final-2026-12-24/` by `node scripts/qa-shots.mjs` and is ignored by git; the frames below are the ones kept in the repo for the reference pack.
+`vortex install` writes small launcher shims only:
 
-| File | What it shows |
-|---|---|
-| [`ours/desktop-01-name.png`](ours/desktop-01-name.png) | Step 01 at 1440×900: one question, one field, quick-start panel, step rail, sticky footer. |
-| [`ours/desktop-02-look.png`](ours/desktop-02-look.png) | Step 02: the four design-reference cards; the suggested card is tagged. |
-| [`ours/desktop-03-clarify.png`](ours/desktop-03-clarify.png) | Step 08: quick yes/no rows, conflict tags, pace cards with real turn counts, extra animations toggle. |
-| [`ours/desktop-04-review.png`](ours/desktop-04-review.png) | Step 10: the build ticket with Edit actions, 16-section contents and the Local stub notice. |
-| [`ours/desktop-05-loop-mid.png`](ours/desktop-05-loop-mid.png) | Loop mid-run in Manual: working and verified helpers, ticks, packet, log with active row. |
-| [`ours/desktop-06-loop-done.png`](ours/desktop-06-loop-done.png) | Loop at 100%: all badges, Copy and Download on, "Open the spec file". |
-| [`ours/desktop-07-interop.png`](ours/desktop-07-interop.png) | Interop: file name picker, Copy/Download, tools table with official docs, contents, tested/not-tested cards, side card. |
-| [`ours/phone-01-name.png`](ours/phone-01-name.png) | Step 01 at 375×812. |
-| [`ours/phone-05-loop-mid.png`](ours/phone-05-loop-mid.png) | Loop at 375: mode slider, compact map, log under the map. |
-| [`ours/phone-07-interop.png`](ours/phone-07-interop.png) | Interop at 375: stacked tool rows and controls; top bar reads “Back” and “Start over” inside the 20px gutter. |
+| Tool | Global path | Project path (with `--project`) |
+| --- | --- | --- |
+| OpenCode | `~/.config/opencode/commands/vortex.md` | `.opencode/commands/vortex.md` |
+| Claude Code | `~/.claude/skills/vortex/SKILL.md` | `.claude/skills/vortex/SKILL.md` |
+| Codex | `~/.agents/skills/vortex/SKILL.md` | `.agents/skills/vortex/SKILL.md` |
+| Freebuff | `~/.agents/skills/vortex/SKILL.md` (shared with Codex) | `.agents/skills/vortex/SKILL.md` |
 
-## Files
+Flags: `--opencode`, `--claude`, `--codex`, `--freebuff`, `--all`, `--project`, `--yes`. Vortex never overwrites a differing file without a diff summary and a confirm; on confirm it keeps a timestamped `.bak-*` backup first.
 
-| File | Covers |
-|---|---|
-| [01-spec-builders-and-wizards.md](01-spec-builders-and-wizards.md) | Six guides: Spec Kit, Typeform, Linear, Government of Alberta Design System, Screenrove onboarding research, Working Backwards PR/FAQ. |
-| [02-agent-loop-viewers.md](02-agent-loop-viewers.md) | Eight viewers: Anthropic's research system, OpenBox, Solace Agent Mesh, LangSmith, OASM AI Studio, AgentView, Patchwork, Antigravity swarms. |
-| [03-interop-and-sources.md](03-interop-and-sources.md) | Instruction-file table for Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot, plus what the app claims and does not claim. |
+## What the app does
 
----
+1. **Nine plain questions:** idea, who it is for, features, look and feel, success in one line, what it must not be, skill level, time budget, plus optional specifics. Missing answers are labeled defaults or labeled assumptions.
+2. **Readback:** at most three clarifying questions for thin answers, then an editable readback of the product.
+3. **Clarity recommendation board:** overall recommendations across the whole product. Decisions that are clear stay collapsed with a check, why and change. Unclear or taste-defining groups open with at most three choices: font specimens, colour shown on a real surface, material recipe, base reference rows. Beginner sees at most 6 groups, with defaults preselected. Keys: `Up/Down` move, `Enter` expand or collapse, `1-3` change or pick, `a` accept all, `s` skip all, `v` see all groups, `o` open reference, `Esc` back.
+4. **Plan and linter:** the compiled prompt is checked by the prompt linter. The linter count is honest; a failing check blocks the build.
+5. **Build loop:** writes `.vortex/VORTEX-SPEC.md`, `.vortex/VORTEX-PROMPT.md`, `.vortex/REFERENCES.md`, `.vortex/vortex-session.json` and the visual reference pack in `.vortex/references/`. Build writes `.vortex/DONE` and pushes the prompt back to your tool.
 
-## Addendum — 2026-12-24, v3 (current app; the sections above describe the legacy wizard)
+The prompt is never compressed. It includes the full PRD, the full developer prompt, the anti-slop block verbatim, backend inference, the visual rubric, the reference-pack instruction and acceptance checks. It also writes `.vortex/AGENTS.md` for the coding agent.
 
-- **Study set for v3:** Raycast, Linear, Vercel, Teenage Engineering and Nous. What was taken: dense ruled layouts, mono micro-labels, a near-black field with one violet accent pair, flat surfaces with a 1px line, no decoration without a job. Identity stays original; no logos, screenshots or brand assets are copied.
-- **Design law:** dark only; ground `#0B0B10`, surface `#14141C`, ink `#F2F0EA`, soft `#A7A5AE`, tyrian `#7B2D8E`, bright `#A855F7` used sparingly, line `#262633`, radius 4; Archivo + IBM Plex Mono; mono labels 11–12px uppercase, headlines 28–38px, body 15–17px; no gradients, glow, blur, emoji icons or placeholder text.
-- **Product references kept:** Quiet paper, Swiss grid, Warm ledger, Night instrument (`src/v3/refs.ts`), each with tokens that feed the live preview. The preview is a token mock and says so; it is not a screenshot of a built app.
-- **v3 screenshots (gitignored):** `qa-shots/v3-2026-12-24/1440/01-dump.png` through `07-loop-done.png`, the 375 set, and contact sheets `sheet-1440.png` / `sheet-375.png`, written by `node scripts/qa-shots.mjs`. Legacy frames in `ours/` are kept as history.
-- **v3.1 (2026-12-24):** fresh QA set is `qa-shots/v3-2026-12-24-final/` — 15 states × 1440/375 (`01-dump-empty` … `15-keyboard-focus`) plus `sheet-1440.png` / `sheet-375.png`; the earlier `v3-2026-12-24/` set stays as history. Closing the win condition: `scripts/quality-gate.mjs` (20 briefs, blind rounds in gitignored `qa-quality/`) and `scripts/speed-pro.mjs` (keyboard Pro timing, 4.72s).
+## `vortex run` (non-interactive)
+
+```powershell
+vortex run "<idea>" --tool opencode --stdout
+vortex run --file brief.md --out .vortex
+Get-Content brief.md -Raw | vortex run
+```
+
+Options: `--tool chat|claude|opencode|codex|freebuff`, `--who`, `--features`, `--look-stream`, `--success`, `--not`, `--skill beginner|builder|pro`, `--time`, `--file`, `--out`, `--stdout`, `--json`, `--no-paste`, `--attach <file>`, `--edit "<sentence>"`. Clarifying questions go to stderr and never block. Exit code is 0 only when the prompt linter passes; otherwise 3 with the failing checks printed. `--attach` adds `user-attach-N.png` to `.vortex/references/` and lists it in `references.json` and `REFERENCES.md`.
+
+## Reference pack
+
+Every first build writes real PNG files:
+
+- `.vortex/references/base.png` (chosen base reference)
+- `.vortex/references/accent.png` (accent stamp or mixed card)
+- `.vortex/references/font-specimen.png`
+- `.vortex/references/palette.png` (palette on a real UI surface)
+- `.vortex/references/material.png` (material recipe)
+- `.vortex/references/user-attach-N.png` (your screenshots or briefs)
+- `.vortex/references.json` and `.vortex/REFERENCES.md`
+
+The prompt's first instruction is: before coding, view every image in `.vortex/references/`, then state in the report what you see in each image. If the host cannot view images, the agent must stop and report vision unavailable, and must not guess design from names.
+
+## Iteration mode (same project)
+
+Run `vortex` (or `/vortex`) again in a project that already has `.vortex/vortex-session.json`. Vortex reads the current prompt, references, session, last report and screenshots, then opens Iteration mode with three rows:
+
+1. What do you not like?
+2. What do you want to change?
+3. What do you want to add or improve?
+
+Plus a collapsed **More specific** dropdown (`Tab`), **Attach** (`Ctrl+A`), **Talk to agent** (`Ctrl+T`) and one **Send delta** (`Ctrl+S`). Vortex translates the simple ask into one specific delta with exact files, numbers, a **Keep exactly** list, a **Do not touch** list, remove and add lines, and acceptance checks. Sends are pushed into the same host session, logged in `.vortex/SENT.md`, and saved under `.vortex/iterations/NN-ask.md`, `NN-delta.md` and a `NN-before/` snapshot. Before and after percentages show on the result screen. `Ctrl+U` (or `vortex iterate --undo`) restores the last before snapshot and writes a revert delta. If an ask would break the anti-slop rules or scope, Vortex shows a pushback once; press `Ctrl+S` again to override.
+
+Non-interactive iteration:
+
+```powershell
+vortex iterate --not-like "the galaxy view is distracting" --change "make the list calmer" --add "sort by most played"
+vortex iterate --undo
+```
+
+## Design tokens and quality gate
+
+Muted dark purple theme, dark only, no emoji, original marks only:
+
+| Token | Hex |
+| --- | --- |
+| ground | `#171126` (music builds use `#120E1E`) |
+| surface | `#211839` (music `#1B1530`) |
+| raised | `#2B2147` (music `#241B42`) |
+| ink | `#F4F0FF` |
+| soft | `#A99BC7` |
+| accent | `#7B2D8E` |
+| bright active only | `#A855F7` |
+| line | `#382E57` (music `#332A52`) |
+
+Font pairing: Space Grotesk + IBM Plex Mono for music and space builds, Archivo + IBM Plex Mono for booking, Instrument Sans + JetBrains Mono otherwise. Generic Inter is banned unless you pick it on purpose after seeing the alternatives; the clarity board does not offer it by default.
+
+The prompt includes a 10-item visual rubric and a rule that a functional pass with a visual fail is not done. The agent must compare 1440 and 375 screenshots against the chosen reference and has a maximum of 3 visual delta passes. A working Galaxy Music Library proof fixture, before and after screenshots and rubric scores are in `proof/`.
+
+## `vortex doctor`
+
+Checks Node 22.18+ (with the exact upgrade line and fresh-clone recovery when older), `vortex` on PATH, reference library, taste path, model lane (local mode by default), and installed adapters, each with an exact fix. It also prints the auto-push mechanism per host and how to test it.
+
+## Local only and model lane
+
+- Works with no key and no network: all screens, local inference, ranking, the 71-card reference library, prompt compiler, linter, reference pack PNG generation, iteration translator, adapters, doctor and `.vortex` storage.
+- Model lane: optional. Without a model configured, `vortex run` uses local rules and says so. `/api/infer`, `/api/edit` and `/api/run` in the legacy web app return `no model configured` when no model environment is set.
+- No accounts, no payments, no remote marketplace, no invented authors. Keys never go in committed files.
+
+## Verification and proof
+
+From the repo root:
+
+```powershell
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+Proof artifacts from the V13 build are in `proof/`: terminal transcripts, clarity board counts, reference pack files, Galaxy before/after screenshots with rubric scores, adapter files, fresh-clone transcript and iteration deltas. `proof/STATUS.json` records slice status and percentages. The full V13 report is in the vault at `Freebuff messages/Vortex/REPORT-V13.md`.
+
+## Legacy web UI (not the product path)
+
+The earlier V2-V10 web UI is untouched for history only. It is not how Vortex is used now and it is not required for install or slash. To open it for reference: `npm run dev` and `http://localhost:3000/legacy.html`. The terminal app, slash adapters and `vortex run` are the V13 product path.
