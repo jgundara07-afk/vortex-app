@@ -129,15 +129,15 @@ describe('v6 folded-in fixes', () => {
     expect(still?.codeFiles.some((file) => file.file === 'styles/tokens.css')).toBe(true);
   });
 
-  it('uses one linter count everywhere: 11 checks in compile, done item and run narration', () => {
+  it('uses one linter count everywhere: 13 checks in compile, done item and run narration', () => {
     const { session, compiled } = barber();
-    expect(compiled.lintChecks).toBe(11);
-    expect(compiled.lintPassed).toBe(11);
+    expect(compiled.lintChecks).toBe(13);
+    expect(compiled.lintPassed).toBe(13);
     expect(compiled.lintFailed).toEqual([]);
     const run = buildRun(session, compiled);
-    expect(run.done.find((item) => item.id === 'accept')?.detail).toBe('Compiled prompt passed 11/11 checks.');
+    expect(run.done.find((item) => item.id === 'accept')?.detail).toBe('Compiled prompt passed 13/13 checks.');
     const started = step(run, { type: 'tick' }, session, compiled, 1);
-    expect(started.current.happened).toBe('Run started. The prompt passed 11 of 11 checks.');
+    expect(started.current.happened).toBe('Run started. The prompt passed 13 of 13 checks.');
   });
 
   it('scope names the real first action; generic scope is asked, not written into a run', () => {

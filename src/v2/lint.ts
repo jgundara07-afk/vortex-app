@@ -33,6 +33,10 @@ const VAGUE_WORDS =
   /\b(nice|beautiful|modern|clean|sleek|elegant|stunning|gorgeous|awesome|cool|professional|polished|minimal|minimalist|seamless|intuitive|user-friendly|engaging|vibrant|bold|warm|friendly|slick|fancy|pretty|lovely)\b/gi;
 const TOKEN_EVIDENCE = /#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|ms|s)\b|\b(?:ground|surface|ink|soft|accent|line|radius|spacing)\b|\b(?:Archivo|IBM Plex Mono)\b/i;
 const PLACEHOLDER = /\b(?:TODO|TBD|FIXME|XXX|NEEDS OWNER|undefined|NaN)\b|lorem ipsum|\{\{|\}\}|\[insert[^\]]*\]|coming soon/gi;
+const EMOJI_HAS = /\p{Extended_Pictographic}/u;
+const EMOJI_ALL = /\p{Extended_Pictographic}\u{FE0F}?/gu;
+const FAKE_METRIC =
+  /\b(?:trusted|used|loved|joined)\s+by\s+\d[\d,.]*\s*(?:k|m|million|\+)?\s*(?:users?|customers?|teams?|companies|artists?|creators?|businesses|people)?|\b\d[\d,.]*\s*(?:k|m|million)?\+?\s+(?:happy\s+|active\s+)?(?:users?|customers?|teams?|companies|artists?|creators?|businesses|downloads?|installs?|reviews?|ratings?)\b|\b\d(?:\.\d+)?\s*%\s*(?:uptime|faster|more|less|increase|growth|conversion|retention|satisfaction|accuracy)\b|\b\d(?:\.\d+)?\s*\/\s*5\b|\b\d(?:\.\d+)?\s*stars?\b|\b(?:4|5)[- ]star\b|\b10x\b|\b24\/7\b/gi;
 const HEX_TOKEN = /#[0-9A-Za-z]+/g;
 const VALID_HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
@@ -232,6 +236,30 @@ export function lintPrompt(prompt: string, ctx: LintContext = {}): LintReport {
     detail: layoutOk ? 'token line and 1440/375 layout rule present' : 'token line or 1440/375 layout rule missing',
   });
 
+  // 12. No emoji in UI copy (hard taste rule).
+  const emojiLines = unique(all.filter((line) => EMOJI_HAS.test(line)));
+  const emojiCount = (prompt.match(EMOJI_ALL) ?? []).length;
+  rules.push({
+    id: 'no-emoji',
+    name: 'No emoji in UI copy',
+    blocking: true,
+    pass: emojiCount === 0,
+    matched: emojiLines,
+    detail: emojiCount === 0 ? '0 emoji found' : `${emojiCount} emoji found`,
+  });
+
+  // 13. No fake metrics (hard taste rule).
+  const fakeMetricLines = unique(all.filter((line) => (line.match(FAKE_METRIC) ?? []).length > 0));
+  const fakeMetricCount = (prompt.match(FAKE_METRIC) ?? []).length;
+  rules.push({
+    id: 'no-fake-metrics',
+    name: 'No fake metrics',
+    blocking: true,
+    pass: fakeMetricCount === 0,
+    matched: fakeMetricLines,
+    detail: fakeMetricCount === 0 ? '0 fake metrics found' : `${fakeMetricCount} fake metric claims found`,
+  });
+
   const failed = rules.filter((rule) => rule.blocking && !rule.pass).map((rule) => rule.id);
   return { rules, pass: failed.length === 0, failed, checks: rules.length };
 }
@@ -336,6 +364,25 @@ export function fixSessionForRule(session: Session, ruleId: string, tokens: NonN
     touch('goal', stripPlaceholders);
     touchList('ownAdds', stripPlaceholders);
     touchList('nonGoals', stripPlaceholders);
+  } else if (ruleId === 'no-emoji') {
+    const stripEmoji = (value: string) => value.replace(/\p{Extended_Pictographic}\u{FE0F}?/gu, '').replace(/\s{2,}/g, ' ').trim();
+    touch('problem', stripEmoji);
+    touch('users', stripEmoji);
+    touch('goal', stripEmoji);
+    touchList('ownAdds', stripEmoji);
+    touchList('nonGoals', stripEmoji);
+  } else if (ruleId === 'no-fake-metrics') {
+    const stripMetrics = (value: string) =>
+      value
+        .replace(FAKE_METRIC, '')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/\s+([.,])/g, '$1')
+        .trim();
+    touch('problem', stripMetrics);
+    touch('users', stripMetrics);
+    touch('goal', stripMetrics);
+    touchList('ownAdds', stripMetrics);
+    touchList('nonGoals', stripMetrics);
   } else if (ruleId === 'hex-valid') {
     const fixHex = () => tokenClause(tokens).trim();
     ['problem', 'users', 'goal'].forEach((key) => {

@@ -132,6 +132,9 @@ async function designStats(page) {
         return Boolean(img && img.complete && img.naturalWidth > 0);
       }).length,
       choice: text('[data-testid="look-choice"]'),
+      topCard: cards[0]?.getAttribute('data-card') ?? '',
+      topReason: cards[0]?.querySelector('.v2-card__reason')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      tasteReasonCount: cards.filter((card) => /fits your taste|named in your taste/.test(card.querySelector('.v2-card__reason')?.textContent ?? '')).length,
       stackLine: text('.simple-stackline'),
       stackSelectVisible: Boolean(document.querySelector('#v2-stack')),
       category: document.querySelector('.simple-cat.is-on')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
@@ -152,6 +155,7 @@ async function summaryStats(page) {
       title: text('.simple-title'),
       rows: [...document.querySelectorAll('.simple-summary__row dt')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
       checks: document.querySelectorAll('.simple-checks li').length,
+      tasteNotes: [...document.querySelectorAll('.simple-taste-note')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
       checkLine: text('.simple-check__summary'),
       checkMeta: text('.simple-check__meta'),
       checkOpen: Boolean(details?.open),
@@ -253,7 +257,86 @@ async function runFlow(width, height, tag) {
     asksFirst: /Clear all learned scores\?/.test(clearAsk) && /Yes, clear/.test(clearAsk),
     clearedFile: clearedBody === 0,
   });
+
+  // Taste editor lives only inside Pro options: readable seed lines, add a line, remove a line.
+  await page.waitForFunction(() => document.querySelectorAll('.simple-taste__list li').length >= 10, null, { timeout: 8000 });
+  const tasteBefore = await page.evaluate(() => ({
+    heading: document.querySelector('.simple-taste .simple-micro')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    count: document.querySelectorAll('.simple-taste__list li').length,
+    seedLines: [...document.querySelectorAll('.simple-taste__list li')].filter((li) => li.querySelector('.simple-taste__source')?.textContent === 'seed').length,
+    removeButtons: document.querySelectorAll('.simple-taste__remove').length,
+    input: document.querySelector('#simple-taste-input')?.getAttribute('placeholder') ?? null,
+    outsidePro: Boolean(document.querySelector('.simple-taste')) && !document.querySelector('.simple-pro')?.contains(document.querySelector('.simple-taste')),
+  }));
+  const TEST_TASTE = 'Use square corners on cards in this test.';
+  await page.locator('#simple-taste-input').fill(TEST_TASTE);
+  await page.locator('#simple-taste-add').click();
+  await page.waitForFunction((text) => [...document.querySelectorAll('.simple-taste__list li')].some((li) => li.querySelector('.simple-taste__text')?.textContent === text), TEST_TASTE, { timeout: 8000 });
+  const tasteAdded = await page.evaluate(async (text) => {
+    const reply = await fetch('/api/taste', { cache: 'no-store' });
+    const data = await reply.json();
+    const line = (data?.taste?.lines ?? []).find((entry) => entry.text === text);
+    return { fileHas: Boolean(line && /^you told me on \d{4}-\d{2}-\d{2}$/.test(line.source)), source: line?.source ?? '' };
+  }, TEST_TASTE);
+  await page.locator(`.simple-taste__remove[aria-label="Remove taste line: ${TEST_TASTE}"]`).click();
+  await page.waitForFunction((text) => ![...document.querySelectorAll('.simple-taste__list li')].some((li) => li.querySelector('.simple-taste__text')?.textContent === text), TEST_TASTE, { timeout: 8000 });
+  const tasteRemoved = await page.evaluate(async (text) => {
+    const reply = await fetch('/api/taste', { cache: 'no-store' });
+    const data = await reply.json();
+    return { fileGone: !(data?.taste?.lines ?? []).some((entry) => entry.text === text), count: (data?.taste?.lines ?? []).length };
+  }, TEST_TASTE);
+  assert(`${p}taste-editor`, {
+    inPro: tasteBefore.heading === 'What I know about your taste' && !tasteBefore.outsidePro,
+    readableSeed: tasteBefore.count === 10 && tasteBefore.seedLines === 10 && tasteBefore.removeButtons === 10,
+    addLine: tasteAdded.fileHas && /^you told me on \d{4}-\d{2}-\d{2}$/.test(tasteAdded.source),
+    removeLine: tasteRemoved.fileGone && tasteRemoved.count === 10,
+    noPlaceholder: tasteBefore.input === null,
+  });
+  await shotAt(page, '.simple-taste', `${p}01-pro-taste`);
+  console.log(`${p}01-pro-taste`, JSON.stringify({ lines: tasteBefore.count, added: tasteAdded.source, removed: tasteRemoved.fileGone }));
+
+  // Fill the local file to the 40 line cap, reload, and prove the full message shows and blocks adds.
+  const capFill = await page.evaluate(async () => {
+    let count = 0;
+    for (let i = 1; i <= 30; i += 1) {
+      const reply = await fetch('/api/taste', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add', text: `Cap test line ${i}.` }),
+      });
+      const data = await reply.json();
+      if (data.added) count += 1;
+    }
+    const reply = await fetch('/api/taste', { cache: 'no-store' });
+    const data = await reply.json();
+    const extra = await fetch('/api/taste', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'add', text: 'One line past the cap.' }),
+    });
+    const extraData = await extra.json();
+    return { count, lines: (data?.taste?.lines ?? []).length, refused: extraData.added === false && extraData.full === true, reason: extraData.reason ?? '' };
+  });
+  await page.reload({ waitUntil: 'networkidle' });
   await page.locator('.simple-pro summary').click();
+  await page.locator('.simple-taste__full').waitFor({ timeout: 5000 });
+  const capUi = await page.evaluate(() => ({
+    text: document.querySelector('.simple-taste__full')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    inputDisabled: Boolean(document.querySelector('#simple-taste-input')?.disabled),
+    addDisabled: Boolean(document.querySelector('#simple-taste-add')?.disabled),
+  }));
+  assert(`${p}taste-cap`, {
+    cappedAtForty: capFill.lines === 40 && capFill.refused && capFill.reason === 'full',
+    saysFull: capUi.text.includes('Taste file is full at 40 lines. Remove a line first.'),
+    blocksAdd: capUi.inputDisabled && capUi.addDisabled,
+  });
+  console.log(`${p}taste-cap`, JSON.stringify({ lines: capFill.lines, refused: capFill.refused, message: capUi.text }));
+  await page.evaluate(async () => {
+    for (let i = 39; i >= 10; i -= 1) {
+      await fetch('/api/taste', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', index: i }) });
+    }
+  });
+  await page.reload({ waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.querySelector('.simple-pro')?.open === false, null, { timeout: 3000 });
 
   // Go to screen 2.
@@ -269,6 +352,7 @@ async function runFlow(width, height, tag) {
     imagesLoaded: s2.cardImagesLoaded === 6 && s2.brokenImages === 0,
     fullSubtext: s2.cardLinesTruncated === 0,
     reasonLines: s2.cardReasons === 6,
+    tasteReason: /fits your taste|named in your taste/.test(s2.topReason) && s2.tasteReasonCount >= 1,
     stackLineVisible: /Stack/.test(s2.stackLine) && !s2.stackSelectVisible,
     assumptions: s2.assumptions.length === 4 && s2.assumptionsFill === 4 && s2.assumptionTags,
     noForbidden: s2.forbiddenVisible.length === 0,
@@ -277,7 +361,28 @@ async function runFlow(width, height, tag) {
     noSideways: s2.scrollWidth <= s2.clientWidth,
   });
   await shot(page, `${p}02-designs`);
-  console.log(`${p}02-designs`, JSON.stringify({ primary: s2.primary, cards: s2.cards, images: s2.cardImagesLoaded, choice: s2.choice }));
+  console.log(`${p}02-designs`, JSON.stringify({ primary: s2.primary, cards: s2.cards, images: s2.cardImagesLoaded, top: s2.topCard, reason: s2.topReason, choice: s2.choice }));
+
+  // Learn on edit: a tone edit in the summary offers a taste line and waits for a click.
+  const originalGoal = await page.locator('#design-goal').inputValue();
+  await page.locator('#design-goal').fill(`${originalGoal} Use a calm tone and no gradients`);
+  await page.locator('#design-goal').press('Tab');
+  await page.locator('.simple-taste-offer').waitFor({ timeout: 8000 });
+  const offerText = await page.locator('.simple-taste-offer').textContent();
+  await shotAt(page, '.simple-taste-offer', `${p}02-designs-taste`);
+  await page.locator('#design-taste-add').click();
+  await page.waitForFunction(() => !document.querySelector('.simple-taste-offer'), null, { timeout: 8000 });
+  const offeredTaste = await page.evaluate(async () => {
+    const reply = await fetch('/api/taste', { cache: 'no-store' });
+    const data = await reply.json();
+    const line = (data?.taste?.lines ?? []).find((entry) => /calm tone and no gradients/.test(entry.text));
+    return { saved: Boolean(line), source: line?.source ?? '', count: (data?.taste?.lines ?? []).length };
+  });
+  assert(`${p}taste-offer`, {
+    asksFirst: /Add this to your taste\?/.test(offerText ?? '') && /calm tone and no gradients/.test(offerText ?? ''),
+    notSilent: offeredTaste.saved && /^you told me on \d{4}-\d{2}-\d{2}$/.test(offeredTaste.source) && offeredTaste.count === 11,
+  });
+  console.log(`${p}02-designs-taste`, JSON.stringify({ offer: (offerText ?? '').replace(/\s+/g, ' ').trim().slice(0, 120), source: offeredTaste.source }));
 
   // Stack stays one line until tapped. Mixing stays simple: pick base, mix accent, clear accent.
   await page.locator('#simple-stack-toggle').click();
@@ -310,7 +415,8 @@ async function runFlow(width, height, tag) {
     hasLogo: s3.logo,
     comprehensive: ['Product', 'Users', 'Scope', 'Design direction', 'Stack', 'Acceptance checks'].every((row) => s3.rows.includes(row)) && s3.checks === 10,
     quietCheck: s3.checkLine.startsWith('Prompt check passed') && s3.checkOpen === false,
-    oneCount: s3.checkMeta.includes('11 of 11 checks'),
+    tasteDefaults: s3.tasteNotes.some((note) => note.includes('From your taste:') && note.includes('React, Vite or Next')) && s3.tasteNotes.some((note) => note.includes('No emoji in UI copy') && note.includes('No fake metrics or invented numbers')),
+    oneCount: s3.checkMeta.includes('13 of 13 checks'),
     cliOnce: s3.cli === `node bin/vortex.mjs "${BARBER}" --tool opencode --out .vortex`,
     assumptions: s3.assumptionsFill === 4,
     noDots: s3.dots === 0,
@@ -321,9 +427,9 @@ async function runFlow(width, height, tag) {
   console.log(`${p}03-summary`, JSON.stringify({ primary: s3.primary, checks: s3.checks, checkLine: s3.checkLine, cliOnce: s3.cli.length > 0 }));
 
   await page.locator('.simple-check__summary').click();
-  await page.waitForFunction(() => document.querySelectorAll('.simple-rule').length === 11, null, { timeout: 5000 });
+  await page.waitForFunction(() => document.querySelectorAll('.simple-rule').length === 13, null, { timeout: 5000 });
   const opened = await summaryStats(page);
-  assert(`${p}prompt-check-details`, { detailsOnClick: opened.checkOpen && opened.rules === 11 });
+  assert(`${p}prompt-check-details`, { detailsOnClick: opened.checkOpen && opened.rules === 13 });
   await page.locator('.simple-check__summary').click();
 
   await page.locator('#simple-copy-prompt').click();
@@ -359,7 +465,7 @@ async function runFlow(width, height, tag) {
     hasLogo: working.logo,
     liveLoop: working.workingAgents >= 1 && working.changes >= 3 && working.doneItems === 10,
     honestDemo: working.source.includes('Local demo run') && working.source.includes('no model configured'),
-    oneCount: working.acceptDetail === 'Compiled prompt passed 11/11 checks.',
+    oneCount: working.acceptDetail === 'Compiled prompt passed 13/13 checks.',
     noFakeBar: working.progressBars === 0,
     maxOnePrimary: working.primaryCount <= 1,
     noSideways: working.scrollWidth <= working.clientWidth,
@@ -385,11 +491,19 @@ async function runFlow(width, height, tag) {
   assert(`${p}screen4-done`, {
     finished: done.percent === '100%' && done.doneCount === 10 && done.doneAgents === 5,
     clean: done.waitingChanges === 0 && done.acceptedChanges > 0 && !done.approvalVisible,
-    oneCount: done.acceptDetail === 'Compiled prompt passed 11/11 checks.',
+    oneCount: done.acceptDetail === 'Compiled prompt passed 13/13 checks.',
     onePrimary: done.primaryCount === 1 && done.primary[0] === 'Run again',
     noSideways: done.scrollWidth <= done.clientWidth,
   });
   await shotAt(page, '[data-testid="run-panel"]', `${p}04-run-done`);
+  await page.evaluate(async () => {
+    const reply = await fetch('/api/taste', { cache: 'no-store' });
+    const data = await reply.json();
+    const index = (data?.taste?.lines ?? []).findIndex((entry) => /calm tone and no gradients/.test(entry.text));
+    if (index >= 0) {
+      await fetch('/api/taste', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', index }) });
+    }
+  });
   await context.close();
 }
 
@@ -488,7 +602,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log('SIMPLE_SHOTS_OK', JSON.stringify({
-  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-02-designs', '1440-02-designs-learned', '1440-03-summary', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-02-designs', '375-02-designs-learned', '375-03-summary', '375-04-run', '375-04-run-done'],
+  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-03-summary', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-03-summary', '375-04-run', '375-04-run-done'],
   checks: doneChecks,
   consoleErrors: errors.length,
 }));

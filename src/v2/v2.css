@@ -2773,6 +2773,136 @@ body {
   align-items: center;
 }
 
+.simple-taste {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--v2-line);
+}
+
+.simple-taste p {
+  margin: 0;
+}
+
+.simple-taste__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simple-taste__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--v2-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.simple-taste__text {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.simple-taste__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.simple-taste__source {
+  color: var(--v2-soft);
+  font-family: var(--v2-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.simple-taste__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--v2-soft);
+  cursor: pointer;
+}
+
+.simple-taste__remove:hover {
+  color: var(--v2-ink);
+}
+
+.simple-taste__remove:focus-visible,
+.simple-taste__add input:focus-visible {
+  outline: 2px solid var(--v2-tyrian-bright);
+  outline-offset: 2px;
+}
+
+.simple-taste__add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  width: 100%;
+}
+
+.simple-taste__add input {
+  flex: 1 1 220px;
+  width: auto;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--v2-line);
+  border-radius: 4px;
+  background: var(--v2-surface);
+  color: var(--v2-ink);
+  font-family: var(--v2-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.simple-taste__full {
+  color: var(--v2-tyrian-bright);
+}
+
+.simple-taste-note {
+  margin: 6px 0 0;
+  color: var(--v2-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.simple-taste-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--v2-line);
+}
+
+.simple-taste-offer p {
+  margin: 0;
+}
+
+.simple-taste-offer__text {
+  color: var(--v2-ink);
+}
+
 .simple-stack-adjust {
   display: flex;
   flex-wrap: wrap;

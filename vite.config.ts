@@ -7,6 +7,8 @@ import { callEditModel } from './src/v2/editAdapter.ts';
 import { callRunModel } from './src/v2/runAdapter.ts';
 import { isSkillOptEvent } from './src/v2/skillopt.ts';
 import { loadSkillOpt, recordSkillOptEvent, resetSkillOpt } from './src/v2/skilloptStore.ts';
+import { TASTE_LIMIT, tasteToday } from './src/v2/taste.ts';
+import { addTaste, loadTaste, removeTaste } from './src/v2/tasteStore.ts';
 
 interface ReqLike {
   method?: string;
@@ -41,7 +43,8 @@ function freeLanePlugin(): Plugin {
       path !== '/api/supplement' &&
       path !== '/api/edit' &&
       path !== '/api/run' &&
-      path !== '/api/skillopt'
+      path !== '/api/skillopt' &&
+      path !== '/api/taste'
     ) {
       next();
       return;
@@ -50,6 +53,11 @@ function freeLanePlugin(): Plugin {
     res.setHeader('Cache-Control', 'no-store');
     if (path === '/api/skillopt' && req.method === 'GET') {
       res.end(JSON.stringify({ ok: true, state: loadSkillOpt() }));
+      return;
+    }
+    if (path === '/api/taste' && req.method === 'GET') {
+      const taste = loadTaste();
+      res.end(JSON.stringify({ ok: true, taste, full: taste.lines.length >= TASTE_LIMIT, limit: TASTE_LIMIT }));
       return;
     }
     if (req.method !== 'POST') {
@@ -71,13 +79,35 @@ function freeLanePlugin(): Plugin {
           return;
         }
         let raw = '';
-        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown } = {};
+        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown; text?: unknown; index?: unknown } = {};
         try {
-          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown };
+          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown; brief?: unknown; action?: unknown; event?: unknown; text?: unknown; index?: unknown };
           if (typeof parsedBody.raw === 'string') raw = parsedBody.raw.slice(0, 20000);
         } catch {
           res.statusCode = 400;
           res.end(JSON.stringify({ ok: false, reason: 'bad json' }));
+          return;
+        }
+        if (path === '/api/taste') {
+          if (parsedBody.action === 'add') {
+            const text = typeof parsedBody.text === 'string' ? parsedBody.text.slice(0, 220) : '';
+            const result = addTaste(text, `you told me on ${tasteToday()}`);
+            if (result.reason === 'empty') {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, reason: 'empty taste line', added: false, taste: result.profile, full: result.full, limit: TASTE_LIMIT }));
+              return;
+            }
+            res.end(JSON.stringify({ ok: true, added: result.added, reason: result.reason, taste: result.profile, full: result.full, limit: TASTE_LIMIT }));
+            return;
+          }
+          if (parsedBody.action === 'remove') {
+            const index = typeof parsedBody.index === 'number' ? parsedBody.index : -1;
+            const result = removeTaste(index);
+            res.end(JSON.stringify({ ok: true, removed: result.removed, taste: result.profile, full: result.profile.lines.length >= TASTE_LIMIT, limit: TASTE_LIMIT }));
+            return;
+          }
+          res.statusCode = 400;
+          res.end(JSON.stringify({ ok: false, reason: 'bad taste action' }));
           return;
         }
         if (path === '/api/skillopt') {

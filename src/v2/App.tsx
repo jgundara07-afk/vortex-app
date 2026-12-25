@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Check, Copy, Play, RotateCcw } from 'lucide-react';
+import { Check, Copy, Play, RotateCcw, X } from 'lucide-react';
 import { copyText } from '../engine/download.ts';
 import { emptySession, TOOL_IDS, TOOL_LABELS, type Session, type ToolId } from '../v3/schema.ts';
 import { recommendStack, stackById, STACKS } from '../v3/stacks.ts';
@@ -20,6 +20,18 @@ import {
   type SkillOptState,
 } from './skillopt.ts';
 import { applyScope, scopeFromFunctions } from './scope.ts';
+import {
+  addTasteLine,
+  normalizeTasteProfile,
+  removeTasteLine,
+  seedTasteProfile,
+  tasteAcceptanceLines,
+  tasteOfferLine,
+  tasteStackLine,
+  tasteToday,
+  TASTE_LIMIT,
+  type TasteProfile,
+} from './taste.ts';
 import { loadV2, saveV2 } from './storage.ts';
 import { advanceRun, buildRun, doneCount, percentDone, runAgents, runStill, type RunState, type RunStill } from './run.ts';
 import { startRunThroughAdapter } from './runAdapter.ts';
@@ -157,7 +169,7 @@ function AssumptionLines({
   idPrefix: string;
   onBrief: (key: 'name' | 'users' | 'goal', value: string) => void;
   onScope: (value: string) => void;
-  onEdit?: (field: string) => void;
+  onEdit?: (field: string, before: string, after: string) => void;
 }) {
   return (
     <div className="simple-assumptions">
@@ -172,7 +184,9 @@ function AssumptionLines({
             event.currentTarget.dataset.before = event.currentTarget.value;
           }}
           onBlur={(event) => {
-            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('name');
+            const before = event.currentTarget.dataset.before;
+            const after = event.currentTarget.value;
+            if (before !== undefined && before !== after) onEdit?.('name', before, after);
             delete event.currentTarget.dataset.before;
           }}
           onChange={(event) => onBrief('name', event.target.value)}
@@ -189,7 +203,9 @@ function AssumptionLines({
             event.currentTarget.dataset.before = event.currentTarget.value;
           }}
           onBlur={(event) => {
-            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('users');
+            const before = event.currentTarget.dataset.before;
+            const after = event.currentTarget.value;
+            if (before !== undefined && before !== after) onEdit?.('users', before, after);
             delete event.currentTarget.dataset.before;
           }}
           onChange={(event) => onBrief('users', event.target.value)}
@@ -206,7 +222,9 @@ function AssumptionLines({
             event.currentTarget.dataset.before = event.currentTarget.value;
           }}
           onBlur={(event) => {
-            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('scope');
+            const before = event.currentTarget.dataset.before;
+            const after = event.currentTarget.value;
+            if (before !== undefined && before !== after) onEdit?.('scope', before, after);
             delete event.currentTarget.dataset.before;
           }}
           onChange={(event) => onScope(event.target.value)}
@@ -223,7 +241,9 @@ function AssumptionLines({
             event.currentTarget.dataset.before = event.currentTarget.value;
           }}
           onBlur={(event) => {
-            if (event.currentTarget.dataset.before !== undefined && event.currentTarget.dataset.before !== event.currentTarget.value) onEdit?.('goal');
+            const before = event.currentTarget.dataset.before;
+            const after = event.currentTarget.value;
+            if (before !== undefined && before !== after) onEdit?.('goal', before, after);
             delete event.currentTarget.dataset.before;
           }}
           onChange={(event) => onBrief('goal', event.target.value)}
@@ -532,6 +552,11 @@ export default function V2App() {
   const [learning, setLearning] = useState<SkillOptState>(() => emptySkillOpt());
   const [confirmClear, setConfirmClear] = useState(false);
   const [learnNotice, setLearnNotice] = useState('');
+  const [taste, setTaste] = useState<TasteProfile>(() => seedTasteProfile());
+  const [tasteInput, setTasteInput] = useState('');
+  const [tasteNotice, setTasteNotice] = useState('');
+  const [tasteOffer, setTasteOffer] = useState<{ field: string; text: string } | null>(null);
+  const tasteFull = taste.lines.length >= TASTE_LIMIT;
   const runRef = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | null>(null);
   const skillQueue = useRef<Promise<void>>(Promise.resolve());
@@ -566,6 +591,23 @@ export default function V2App() {
     };
   }, []);
 
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      try {
+        const response = await fetch('/api/taste', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = (await response.json()) as { ok?: boolean; taste?: unknown };
+        if (alive && data.ok && data.taste) setTaste(normalizeTasteProfile(data.taste));
+      } catch {
+        // No local endpoint: keep the seed taste in memory for this session.
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   useEffect(
     () => () => {
       if (copyTimer.current) window.clearTimeout(copyTimer.current);
@@ -573,23 +615,34 @@ export default function V2App() {
     [],
   );
 
-  const compiled = useMemo(() => (ready && questions.length === 0 ? compileV2(session, dial) : null), [session, dial, ready, questions.length]);
+  const compiled = useMemo(
+    () => (ready && questions.length === 0 ? compileV2(session, dial, taste) : null),
+    [session, dial, ready, questions.length, taste],
+  );
   const card = cardById(session.look.reference);
   const accent = session.look.accentFrom && session.look.accentFrom !== card.id ? cardById(session.look.accentFrom) : null;
   const stack = stackById(session.stackId);
   const ruleRecommended = recommendStack(session.functions, raw);
   const recommended = learnedStack ? learnedStack.id : ruleRecommended;
   const stackLearn = stackLearnedReason(learning, session.stackId, ideaCategory);
-  const ranked = useMemo(() => (ready ? rankLibrary(raw, session.functions, undefined, learning) : []), [ready, raw, session.functions, learning]);
+  const ranked = useMemo(
+    () => (ready ? rankLibrary(raw, session.functions, undefined, learning, taste) : []),
+    [ready, raw, session.functions, learning, taste],
+  );
   const counts = useMemo(() => categoryCounts(), []);
+  const tasteStack = tasteStackLine(taste);
+  const tasteChecks = tasteAcceptanceLines(taste);
   const shown = useMemo(() => {
     if (!ready) return [];
     const list = category === 'all' ? ranked.slice(0, 6) : ranked.filter((entry) => entry.card.category === category);
-    return list.map((entry) => ({
-      ...entry,
-      card: cardById(entry.card.id),
-      reason: entry.learnedReason || entry.reasons[0] || `${entry.card.category} fit`,
-    }));
+    return list.map((entry) => {
+      const signals = [entry.tasteReason, entry.learnedReason].filter(Boolean);
+      return {
+        ...entry,
+        card: cardById(entry.card.id),
+        reason: signals.length > 0 ? signals.join(', ') : entry.reasons[0] || `${entry.card.category} fit`,
+      };
+    });
   }, [ready, category, ranked]);
   const lint = useMemo(() => {
     if (!compiled) return null;
@@ -667,8 +720,91 @@ export default function V2App() {
     });
   };
 
-  const recordSummaryEdit = () => {
+  const updateTasteFromReply = (data: { ok?: boolean; taste?: unknown; added?: boolean; removed?: boolean; reason?: string; full?: boolean }) => {
+    if (data.taste) setTaste(normalizeTasteProfile(data.taste));
+    if (data.added) {
+      setTasteInput('');
+      setTasteNotice('Added to your taste.');
+      return true;
+    }
+    if (data.removed) {
+      setTasteNotice('Removed from your taste.');
+      return true;
+    }
+    if (data.reason === 'full' || data.full) setTasteNotice(`Taste file is full at ${TASTE_LIMIT} lines. Remove a line first.`);
+    else if (data.reason === 'duplicate') setTasteNotice('That line is already in your taste.');
+    else if (data.reason === 'empty') setTasteNotice('Write a taste line first.');
+    return false;
+  };
+
+  const postTasteAdd = async (rawText: string) => {
+    const text = rawText.trim();
+    if (!text) {
+      setTasteNotice('Write a taste line first.');
+      return false;
+    }
+    if (tasteFull) {
+      setTasteNotice(`Taste file is full at ${TASTE_LIMIT} lines. Remove a line first.`);
+      return false;
+    }
+    try {
+      const response = await fetch('/api/taste', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add', text }),
+      });
+      const data = (await response.json()) as { ok?: boolean; taste?: unknown; added?: boolean; reason?: string; full?: boolean };
+      return updateTasteFromReply({ ...data, ok: response.ok && data.ok !== false });
+    } catch {
+      const result = addTasteLine(taste, text, `you told me on ${tasteToday()}`);
+      setTaste(result.profile);
+      if (result.added) {
+        setTasteInput('');
+        setTasteNotice('Added to your taste.');
+        return true;
+      }
+      if (result.reason === 'full') setTasteNotice(`Taste file is full at ${TASTE_LIMIT} lines. Remove a line first.`);
+      else if (result.reason === 'duplicate') setTasteNotice('That line is already in your taste.');
+      else setTasteNotice('Write a taste line first.');
+      return false;
+    }
+  };
+
+  const addTasteFromInput = async () => {
+    await postTasteAdd(tasteInput);
+  };
+
+  const removeTasteAt = async (index: number) => {
+    try {
+      const response = await fetch('/api/taste', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'remove', index }),
+      });
+      const data = (await response.json()) as { ok?: boolean; taste?: unknown; removed?: boolean; full?: boolean };
+      updateTasteFromReply(data);
+    } catch {
+      const result = removeTasteLine(taste, index);
+      setTaste(result.profile);
+      if (result.removed) setTasteNotice('Removed from your taste.');
+    }
+  };
+
+  const acceptTasteOffer = async () => {
+    if (!tasteOffer) return;
+    const added = await postTasteAdd(tasteOffer.text);
+    if (added) setTasteOffer(null);
+    else if (tasteFull) setTasteOffer(null);
+  };
+
+  const handleSummaryEdit = (field: string, before: string, after: string) => {
     recordSkill({ type: 'summary-edit', cardId: session.look.reference, stackId: session.stackId });
+    const candidate = tasteOfferLine(field, before, after);
+    if (candidate && !taste.lines.some((line) => line.text.toLowerCase() === candidate.toLowerCase())) {
+      setTasteOffer({ field, text: candidate });
+    } else {
+      setTasteOffer(null);
+    }
   };
 
   const showDesigns = async () => {
@@ -686,7 +822,7 @@ export default function V2App() {
       result = local;
     }
     let next = sessionFromInfer(raw, result, session);
-    const learnedTopCard = rankLibrary(raw, next.functions, undefined, learning)[0]?.card.id;
+    const learnedTopCard = rankLibrary(raw, next.functions, undefined, learning, taste)[0]?.card.id;
     if (learnedTopCard) next = { ...next, look: { ...next.look, reference: learnedTopCard } };
     if (proStack) next = { ...next, stackId: proStack };
     else if (learnedStack) next = { ...next, stackId: learnedStack.id };
@@ -771,7 +907,7 @@ export default function V2App() {
       line: tokens.line,
       radius: tokens.radius,
     });
-    const after = compileV2(fix.session, dial);
+    const after = compileV2(fix.session, dial, taste);
     if (!fix.changed || after.prompt === compiled.prompt) {
       flash('This check cannot be fixed from the current fields. Edit an assumption and try again.');
       return;
@@ -966,6 +1102,58 @@ export default function V2App() {
                 )}
                 {learnNotice && <p className="simple-hint" role="status">{learnNotice}</p>}
               </div>
+              <div className="simple-taste" data-testid="taste-editor">
+                <span className="simple-micro">What I know about your taste</span>
+                <p className="simple-hint">One line per preference. Stored only in .vortex/taste.md on this device.</p>
+                {tasteFull && (
+                  <p className="simple-hint simple-taste__full" role="status">
+                    Taste file is full at {TASTE_LIMIT} lines. Remove a line first.
+                  </p>
+                )}
+                <ul className="simple-taste__list" aria-label="Taste profile lines">
+                  {taste.lines.map((line, index) => (
+                    <li key={`${line.source}-${line.text}`}>
+                      <span className="simple-taste__text">{line.text}</span>
+                      <span className="simple-taste__meta">
+                        <span className="simple-taste__source">{line.source}</span>
+                        <button
+                          type="button"
+                          className="simple-taste__remove"
+                          aria-label={`Remove taste line: ${line.text}`}
+                          title="Remove this line"
+                          onClick={() => void removeTasteAt(index)}
+                        >
+                          <X size={12} strokeWidth={1.6} aria-hidden="true" />
+                        </button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <form
+                  className="simple-taste__add"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void addTasteFromInput();
+                  }}
+                >
+                  <label className="v2-sr" htmlFor="simple-taste-input">Add a taste line</label>
+                  <input
+                    id="simple-taste-input"
+                    type="text"
+                    maxLength={180}
+                    value={tasteInput}
+                    disabled={tasteFull}
+                    onChange={(event) => {
+                      setTasteInput(event.target.value);
+                      setTasteNotice('');
+                    }}
+                  />
+                  <button type="submit" id="simple-taste-add" className="simple-link" disabled={tasteFull || tasteInput.trim().length === 0}>
+                    Add line
+                  </button>
+                </form>
+                {tasteNotice && <p className="simple-hint" role="status">{tasteNotice}</p>}
+              </div>
             </div>
           </details>
           <div className="simple-actions">
@@ -1070,8 +1258,23 @@ export default function V2App() {
               idPrefix="design"
               onBrief={patchBrief}
               onScope={patchScope}
-              onEdit={recordSummaryEdit}
+              onEdit={handleSummaryEdit}
             />
+            {tasteOffer && (
+              <div className="simple-taste-offer" role="group" aria-label="Add taste line">
+                <p className="simple-hint">
+                  Add this to your taste? <span className="simple-taste-offer__text">{tasteOffer.text}</span>
+                </p>
+                <div className="simple-confirm__actions">
+                  <button type="button" id="design-taste-add" className="simple-link" onClick={() => void acceptTasteOffer()}>
+                    Yes, add
+                  </button>
+                  <button type="button" id="design-taste-skip" className="simple-link" onClick={() => setTasteOffer(null)}>
+                    Not now
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
           <div className="simple-actions simple-actions--end">
             <button
@@ -1119,7 +1322,10 @@ export default function V2App() {
             </div>
             <div className="simple-summary__row">
               <dt>Stack</dt>
-              <dd><strong>{stack.name}</strong>. {stack.line} {stack.cost}</dd>
+              <dd>
+                <strong>{stack.name}</strong>. {stack.line} {stack.cost}
+                {tasteStack && <p className="simple-taste-note">From your taste: {tasteStack}</p>}
+              </dd>
             </div>
             <div className="simple-summary__row">
               <dt>Acceptance checks</dt>
@@ -1133,6 +1339,7 @@ export default function V2App() {
                 ) : (
                   <span>Checks compile when every assumption has a value.</span>
                 )}
+                {tasteChecks.length > 0 && <p className="simple-taste-note">From your taste: {tasteChecks.join(' ')}</p>}
               </dd>
             </div>
           </dl>
@@ -1147,8 +1354,23 @@ export default function V2App() {
               idPrefix="summary"
               onBrief={patchBrief}
               onScope={patchScope}
-              onEdit={recordSummaryEdit}
+              onEdit={handleSummaryEdit}
             />
+            {tasteOffer && (
+              <div className="simple-taste-offer" role="group" aria-label="Add taste line">
+                <p className="simple-hint">
+                  Add this to your taste? <span className="simple-taste-offer__text">{tasteOffer.text}</span>
+                </p>
+                <div className="simple-confirm__actions">
+                  <button type="button" id="summary-taste-add" className="simple-link" onClick={() => void acceptTasteOffer()}>
+                    Yes, add
+                  </button>
+                  <button type="button" id="summary-taste-skip" className="simple-link" onClick={() => setTasteOffer(null)}>
+                    Not now
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
           <div className="simple-check" data-testid="prompt-check">
             {lint && compiled ? (

@@ -71,10 +71,10 @@ describe('v4 prompt compile', () => {
 });
 
 describe('v4 acceptance linter', () => {
-  it('runs 11 blocking checks and passes the fresh barber prompt', () => {
+  it('runs 13 blocking checks and passes the fresh barber prompt', () => {
     const session = barberSession();
     const report = lintPrompt(promptFor(session), contextFor(session));
-    expect(report.checks).toBe(11);
+    expect(report.checks).toBe(13);
     expect(report.rules.every((rule) => rule.blocking)).toBe(true);
     expect(report.pass).toBe(true);
     expect(report.failed).toEqual([]);
@@ -90,6 +90,8 @@ describe('v4 acceptance linter', () => {
       'card-named',
       'stack-named',
       'layout-rules-named',
+      'no-emoji',
+      'no-fake-metrics',
     ]);
   });
 

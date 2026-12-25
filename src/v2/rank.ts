@@ -1,5 +1,6 @@
 import { CATEGORIES, LIBRARY, type Category, type HarvestedCard } from './library.ts';
 import { cardLearnedReason, cardLearnedScore, type SkillOptState } from './skillopt.ts';
+import { tasteCardMatch, type TasteProfile } from './taste.ts';
 
 export interface RankedCard {
   card: HarvestedCard;
@@ -8,7 +9,12 @@ export interface RankedCard {
   rank: number;
   learned?: number;
   learnedReason?: string;
+  taste?: number;
+  tasteReason?: string;
 }
+
+/** Taste fit adds to the rank score. Bigger than learned weights so the profile sets the default order. */
+const TASTE_WEIGHT = 4;
 
 const STOP = new Set(
   'a,an,the,and,or,for,to,of,in,on,with,my,me,i,we,it,is,are,be,that,this,so,they,their,them,from,at,by,as,into,about,have,has,need,want,build,make,create,app,application,website,site,page,small,simple,using,use,can,should,would,like,just,one,some,new,people,user,users,someone,thing,things,get,also,very,more,most,all,any,not,no,without'.split(','),
@@ -83,6 +89,7 @@ export function rankLibrary(
   functions: string[] = [],
   cards: HarvestedCard[] = LIBRARY,
   learning?: SkillOptState | null,
+  taste?: TasteProfile | null,
 ): RankedCard[] {
   const text = raw.toLowerCase();
   const ideaCategory = guessCategory(raw);
@@ -151,9 +158,20 @@ export function rankLibrary(
 
     const learned = learning ? cardLearnedScore(learning, card.id, ideaCategory) : 0;
     const learnedReason = learning ? cardLearnedReason(learning, card.id, ideaCategory) : '';
+    const tasteMatch = taste ? tasteCardMatch(card, taste, ideaCategory) : { score: 0, reason: '' };
+    const tasteReason = tasteMatch.reason;
     const baseReasons = reasons.slice(0, 2);
-    const allReasons = learnedReason ? [learnedReason, ...baseReasons].slice(0, 2) : baseReasons;
-    return { card, score: Math.round((score + learned) * 10) / 10, reasons: allReasons, rank: index, learned, learnedReason };
+    const allReasons = [tasteReason, learnedReason, ...baseReasons].filter(Boolean).slice(0, 2);
+    return {
+      card,
+      score: Math.round((score + learned + tasteMatch.score * TASTE_WEIGHT) * 10) / 10,
+      reasons: allReasons,
+      rank: index,
+      learned,
+      learnedReason,
+      taste: tasteMatch.score * TASTE_WEIGHT,
+      tasteReason,
+    };
   });
 
   scored.sort((a, b) => b.score - a.score || a.rank - b.rank);

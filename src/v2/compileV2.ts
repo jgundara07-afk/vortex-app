@@ -6,6 +6,13 @@ import type { V2Compiled } from './contracts.ts';
 import { deriveFirstActionFromIdea, deriveNameFromIdea, deriveScopeFromIdea } from './infer.ts';
 import { lintPrompt } from './lint.ts';
 import { cardById, cardFences, engineIdFor, resolveCardTokens } from './refcards.ts';
+import {
+  seedTasteProfile,
+  tasteAcceptanceLines,
+  tasteStackLine,
+  tasteToneLine,
+  type TasteProfile,
+} from './taste.ts';
 
 export function dialLine(dial: number): string {
   if (dial <= 3) return 'Short prompt. One working version. Hard safeguards stay on.';
@@ -140,7 +147,7 @@ function designAcceptanceFix(body: string, cardId: string, accentId: string | nu
 }
 
 /** Compiles the v2 screen into one prompt. Reuses the 12-part compiler and adds v2 header, law and loop. */
-export function compileV2(session: Session, dial: number): V2Compiled {
+export function compileV2(session: Session, dial: number, taste: TasteProfile = seedTasteProfile()): V2Compiled {
   const cardId = cardById(session.look.reference).id;
   const accentId = session.look.accentFrom && session.look.accentFrom !== cardId ? cardById(session.look.accentFrom).id : null;
   const engineLook = { reference: engineIdFor(cardId), accentFrom: null };
@@ -153,10 +160,17 @@ export function compileV2(session: Session, dial: number): V2Compiled {
   const tool = session.build.tool;
   const scope = scopeLabels(session);
   const firstAction = deriveFirstActionFromIdea(session.raw) || deriveScopeFromIdea(session.raw) || scope[0] || name;
+  const tone = tasteToneLine(taste);
+  const stackTaste = tasteStackLine(taste);
+  const tasteChecks = tasteAcceptanceLines(taste);
 
   const parts = compiled.promptParts.map((part) => {
     if (part.n === 5) return { ...part, body: part5Body(session, cardId, accentId) };
-    if (part.n === 11) return { ...part, body: designAcceptanceFix(part.body, cardId, accentId) };
+    if (part.n === 11) {
+      const base = designAcceptanceFix(part.body, cardId, accentId);
+      const extra = tasteChecks.map((line) => `- [ ] Taste: ${line}`).join('\n');
+      return { ...part, body: extra ? `${base}\n${extra}` : base };
+    }
     return part;
   });
   const targetLabel = TOOL_LABELS[tool] ?? tool;
@@ -173,6 +187,8 @@ export function compileV2(session: Session, dial: number): V2Compiled {
     `- Scope: ${scope.join(', ') || firstAction}`,
     `- Done: ${session.brief.goal || 'The core task works and the acceptance checks pass.'}`,
     `- Defaults: ${stack.name}; design reference ${card.name}${accent ? ` with accent from ${accent.name}` : ''}; input dial ${dial}/10 (${dialLabel(dial)}).`,
+    ...(stackTaste ? [`- Stack taste: ${stackTaste}`] : []),
+    ...(tone ? [`- Tone: ${tone}`] : []),
     '',
   ].join('\n');
 
