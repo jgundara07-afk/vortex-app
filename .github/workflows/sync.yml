@@ -14,6 +14,7 @@ jobs:
           URL: https://pomf2.lain.la/f/zx178vcv.tar.gz
           SHA: 92d19ce673f3c986bcc0a3388b56860c803b772b77ee8e7659d9576511aab54a
         run: |
+          set -euo pipefail
           CODE=$(curl -sSL -A 'Mozilla/5.0' -w '%{http_code}' "$URL" -o /tmp/vortex.tar.gz || true)
           echo "http=$CODE"
           file /tmp/vortex.tar.gz
@@ -35,7 +36,8 @@ jobs:
           shopt -s dotglob
           for f in *; do rm -rf -- "$f"; done
           cp -a /tmp/vortex/. .
-          rm -f .github/workflows/sync.yml sync-error.txt
+          git checkout -- .github/workflows/sync.yml
+          rm -f sync-error.txt
           git config user.name 'Freebuff'
           git config user.email 'noreply@freebuff.com'
           git add -A
