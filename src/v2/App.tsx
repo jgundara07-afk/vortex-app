@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Check, Copy, Lock, Play, RotateCcw, X } from 'lucide-react';
+import { Check, Copy, Lock, Mic, Play, RotateCcw, X } from 'lucide-react';
 import { copyText } from '../engine/download.ts';
 import { emptySession, TOOL_IDS, TOOL_LABELS, type Session, type ToolId } from '../v3/schema.ts';
 import { recommendStack } from '../v3/stacks.ts';
@@ -45,6 +45,15 @@ import {
   type TasteProfile,
 } from './taste.ts';
 import { loadV2, saveV2 } from './storage.ts';
+import {
+  cleanupTranscript,
+  getSpeechRecognitionCtor,
+  readVoiceHidden,
+  readVoiceUsed,
+  saveVoiceHidden,
+  saveVoiceUsed,
+  type VoiceRecognitionLike,
+} from './voice.ts';
 import { advanceRun, buildRun, doneCount, percentDone, runAgents, runStill, type RunState, type RunStill } from './run.ts';
 import { startRunThroughAdapter } from './runAdapter.ts';
 import './v2.css';
@@ -584,9 +593,25 @@ export default function V2App() {
   const [shareCards, setShareCards] = useState<Record<string, boolean>>({});
   const [shareRules, setShareRules] = useState<Record<string, boolean>>({});
   const teamFileRef = useRef<HTMLInputElement | null>(null);
+  const ideaRef = useRef<HTMLTextAreaElement | null>(null);
+  const voiceRecRef = useRef<VoiceRecognitionLike | null>(null);
+  const voiceFinalRef = useRef('');
+  const voiceInterimRef = useRef('');
+  const voiceErrorRef = useRef('');
+  const voiceSuppressRef = useRef(false);
   const runRef = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | null>(null);
   const skillQueue = useRef<Promise<void>>(Promise.resolve());
+  const [voiceSupported] = useState(() => Boolean(getSpeechRecognitionCtor()));
+  const [voiceHidden, setVoiceHiddenState] = useState(() => readVoiceHidden());
+  const [voiceUsed, setVoiceUsed] = useState(() => readVoiceUsed());
+  const [voiceState, setVoiceState] = useState<'idle' | 'listening'>('idle');
+  const [liveVoice, setLiveVoice] = useState('');
+  const [voiceError, setVoiceError] = useState<'' | 'denied' | 'unavailable' | 'other'>('');
+  const [voiceNotice, setVoiceNotice] = useState('');
+  const [voiceUndo, setVoiceUndo] = useState<{ raw: string; cleaned: string } | null>(null);
+  const [voicePasteOpen, setVoicePasteOpen] = useState(false);
+  const [voicePasteText, setVoicePasteText] = useState('');
 
   const dial = effectiveDial(skill, time);
   const questions = useMemo(
@@ -656,6 +681,33 @@ export default function V2App() {
   useEffect(
     () => () => {
       if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (screen === 1 || !voiceRecRef.current) return;
+    voiceSuppressRef.current = true;
+    try {
+      if (voiceRecRef.current.abort) voiceRecRef.current.abort();
+      else voiceRecRef.current.stop();
+    } catch {
+      // Recognition can already be closed. Nothing to do.
+    }
+    voiceRecRef.current = null;
+    setVoiceState('idle');
+    setLiveVoice('');
+  }, [screen]);
+
+  useEffect(
+    () => () => {
+      voiceSuppressRef.current = true;
+      try {
+        if (voiceRecRef.current?.abort) voiceRecRef.current.abort();
+        else voiceRecRef.current?.stop();
+      } catch {
+        // Recognition can already be closed. Nothing to do.
+      }
     },
     [],
   );
@@ -1103,6 +1155,175 @@ export default function V2App() {
     }
   };
 
+  const applyIdeaTranscript = (rawInput: string) => {
+    const rawText = rawInput.replace(/\s+/g, ' ').trim();
+    if (!rawText) {
+      setVoiceNotice('No speech heard. Typing still works.');
+      setVoiceState('idle');
+      setLiveVoice('');
+      return;
+    }
+    const cleaned = cleanupTranscript(rawText);
+    const next = cleaned || rawText;
+    setVoiceUndo({ raw: rawText, cleaned: next });
+    setRaw(next);
+    setError('');
+    setVoiceNotice('');
+    setVoiceState('idle');
+    setLiveVoice('');
+    window.setTimeout(() => ideaRef.current?.focus(), 0);
+  };
+
+  const startVoice = () => {
+    if (!voiceSupported || voiceHidden || voiceState === 'listening') return;
+    const Ctor = getSpeechRecognitionCtor();
+    if (!Ctor) {
+      setVoiceError('unavailable');
+      return;
+    }
+    try {
+      const rec = new Ctor();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = 'en-US';
+      voiceFinalRef.current = '';
+      voiceInterimRef.current = '';
+      voiceErrorRef.current = '';
+      voiceSuppressRef.current = false;
+      setLiveVoice('');
+      setVoiceError('');
+      setVoiceNotice('');
+      setVoiceUndo(null);
+      setVoiceState('listening');
+      setVoiceUsed(true);
+      saveVoiceUsed();
+      rec.onstart = () => {
+        setVoiceState('listening');
+      };
+      rec.onresult = (event) => {
+        let finals = voiceFinalRef.current;
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i += 1) {
+          const result = event.results[i];
+          const piece = result?.[0]?.transcript ?? '';
+          if (result.isFinal) finals += piece;
+          else interim += piece;
+        }
+        voiceFinalRef.current = finals;
+        voiceInterimRef.current = interim;
+        setLiveVoice(`${finals}${interim}`.replace(/\s+/g, ' ').trim());
+      };
+      rec.onerror = (event) => {
+        const code = event?.error ?? '';
+        if (code === 'aborted') return;
+        setVoiceState('idle');
+        setLiveVoice('');
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
+          voiceErrorRef.current = 'denied';
+          setVoiceError('denied');
+        } else if (code === 'audio-capture' || code === 'language-not-supported') {
+          voiceErrorRef.current = 'unavailable';
+          setVoiceError('unavailable');
+        } else if (code === 'no-speech') {
+          voiceErrorRef.current = 'none';
+          setVoiceNotice('No speech heard. Typing still works.');
+        } else {
+          voiceErrorRef.current = 'other';
+          setVoiceError('other');
+        }
+      };
+      rec.onend = () => {
+        voiceRecRef.current = null;
+        setVoiceState('idle');
+        setLiveVoice('');
+        const rawText = `${voiceFinalRef.current}${voiceInterimRef.current}`.replace(/\s+/g, ' ').trim();
+        voiceFinalRef.current = '';
+        voiceInterimRef.current = '';
+        if (voiceSuppressRef.current) {
+          voiceSuppressRef.current = false;
+          return;
+        }
+        const error = voiceErrorRef.current;
+        voiceErrorRef.current = '';
+        if (error === 'denied' || error === 'unavailable' || error === 'other' || error === 'none') return;
+        if (rawText) applyIdeaTranscript(rawText);
+        else setVoiceNotice('No speech heard. Typing still works.');
+      };
+      voiceRecRef.current = rec;
+      rec.start();
+    } catch {
+      voiceRecRef.current = null;
+      setVoiceState('idle');
+      setLiveVoice('');
+      setVoiceError('other');
+    }
+  };
+
+  const stopVoice = () => {
+    const rec = voiceRecRef.current;
+    if (!rec) {
+      setVoiceState('idle');
+      setLiveVoice('');
+      return;
+    }
+    try {
+      rec.stop();
+    } catch {
+      try {
+        rec.abort?.();
+      } catch {
+        // Recognition can already be closed. Nothing to do.
+      }
+      setVoiceState('idle');
+      setLiveVoice('');
+    }
+  };
+
+  const hideVoiceForever = () => {
+    voiceSuppressRef.current = true;
+    const rec = voiceRecRef.current;
+    voiceRecRef.current = null;
+    if (rec) {
+      try {
+        if (rec.abort) rec.abort();
+        else rec.stop();
+      } catch {
+        // Recognition can already be closed. Nothing to do.
+      }
+    }
+    setVoiceState('idle');
+    setLiveVoice('');
+    setVoiceError('');
+    setVoiceNotice('');
+    saveVoiceHidden();
+    setVoiceHiddenState(true);
+  };
+
+  const undoVoiceCleanup = () => {
+    if (!voiceUndo) return;
+    setRaw(voiceUndo.raw);
+    setVoiceUndo(null);
+    setVoiceNotice('Undo restored the transcript.');
+    ideaRef.current?.focus();
+  };
+
+  const toggleVoicePaste = () => {
+    setVoicePasteOpen((value) => !value);
+    setVoicePasteText('');
+    setVoiceNotice('');
+  };
+
+  const usePastedTranscript = () => {
+    const pasted = voicePasteText.trim();
+    if (!pasted) {
+      setVoiceNotice('Add a transcript first.');
+      return;
+    }
+    applyIdeaTranscript(pasted);
+    setVoicePasteOpen(false);
+    setVoicePasteText('');
+  };
+
   const startRun = async (goToRun = true) => {
     if (!compiled || lockReason || startingRun) return;
     setStartingRun(true);
@@ -1165,24 +1386,137 @@ export default function V2App() {
         <main className="simple-main simple-main--idea">
           <label className="simple-title" htmlFor="v2-idea">What do you want to build?</label>
           <p className="simple-lede">Write it in plain English. One or two sentences is enough.</p>
-          <textarea
-            id="v2-idea"
-            className="simple-idea"
-            rows={5}
-            maxLength={20000}
-            value={raw}
-            autoFocus
-            onChange={(event) => {
-              setRaw(event.target.value);
-              setError('');
-            }}
-            onKeyDown={(event) => {
-              if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
-                event.preventDefault();
-                void showDesigns();
-              }
-            }}
-          />
+          <div className="simple-idea-row">
+            <textarea
+              ref={ideaRef}
+              id="v2-idea"
+              className="simple-idea"
+              rows={5}
+              maxLength={20000}
+              value={raw}
+              autoFocus
+              onChange={(event) => {
+                setRaw(event.target.value);
+                setError('');
+                setVoiceUndo(null);
+                setVoiceNotice('');
+              }}
+              onKeyDown={(event) => {
+                if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+                  event.preventDefault();
+                  void showDesigns();
+                }
+              }}
+            />
+            {voiceSupported && !voiceHidden && voiceError !== 'denied' && voiceError !== 'unavailable' && (
+              <button
+                type="button"
+                id="simple-voice-mic"
+                className={`simple-voice-mic${voiceState === 'listening' ? ' is-listening' : ''}`}
+                aria-label={voiceState === 'listening' ? 'Listening. Stop voice input' : 'Speak your idea'}
+                aria-pressed={voiceState === 'listening'}
+                title={voiceState === 'listening' ? 'Listening' : 'Speak your idea'}
+                onClick={() => {
+                  if (voiceState === 'listening') stopVoice();
+                  else startVoice();
+                }}
+              >
+                <Mic size={18} strokeWidth={1.6} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <div className="simple-voice" data-testid="voice-area">
+            {voiceState === 'listening' && (
+              <div className="simple-voice__live" data-testid="voice-live" aria-live="polite">
+                <span className="simple-micro">Listening</span>
+                <p>{liveVoice || 'Speak now.'}</p>
+                <button type="button" id="simple-voice-stop" className="simple-link" onClick={stopVoice}>
+                  Stop
+                </button>
+              </div>
+            )}
+            {!voiceSupported && !voiceHidden && (
+              <p className="simple-voice__note" data-testid="voice-unsupported">
+                Typing works. The mic is off because this browser has no speech recognition.
+              </p>
+            )}
+            {voiceSupported && !voiceHidden && voiceError === 'denied' && (
+              <p className="simple-voice__note" data-testid="voice-denied">
+                Typing works. The mic is off because microphone access was denied.
+              </p>
+            )}
+            {voiceSupported && !voiceHidden && voiceError === 'unavailable' && (
+              <p className="simple-voice__note" data-testid="voice-unavailable">
+                Typing works. The mic is off because no microphone is available.
+              </p>
+            )}
+            {voiceSupported && !voiceHidden && voiceError === 'other' && (
+              <p className="simple-voice__note" data-testid="voice-error">
+                Typing works. Voice stopped because the mic could not start.
+              </p>
+            )}
+            {voiceNotice && (
+              <p className="simple-voice__note" role="status">{voiceNotice}</p>
+            )}
+            {voiceUndo && (
+              <p className="simple-voice__cleaned" data-testid="voice-cleaned">
+                <span className="simple-micro">Cleaned</span>
+                <button type="button" id="simple-voice-undo" className="simple-link" onClick={undoVoiceCleanup}>
+                  Undo
+                </button>
+              </p>
+            )}
+            {voiceUsed && !voiceHidden && voiceSupported && voiceError !== 'denied' && voiceError !== 'unavailable' && (
+              <div className="simple-voice__disclosure" data-testid="voice-disclosure">
+                <p>Your browser's speech service may send audio to the browser maker's servers. Typing stays on this device.</p>
+                <button type="button" id="simple-voice-hide" className="simple-link" onClick={hideVoiceForever}>
+                  Do not use voice again
+                </button>
+              </div>
+            )}
+            {voicePasteOpen && (
+              <div className="simple-voice__paste" data-testid="voice-paste">
+                <label className="simple-micro" htmlFor="simple-voice-paste-input">Paste or type a transcript</label>
+                <textarea
+                  id="simple-voice-paste-input"
+                  rows={3}
+                  maxLength={20000}
+                  value={voicePasteText}
+                  onChange={(event) => {
+                    setVoicePasteText(event.target.value);
+                    setVoiceNotice('');
+                  }}
+                />
+                <div className="simple-voice__row">
+                  <button
+                    type="button"
+                    id="simple-voice-paste-use"
+                    className="simple-link"
+                    disabled={voicePasteText.trim().length === 0}
+                    onClick={usePastedTranscript}
+                  >
+                    Use transcript
+                  </button>
+                  <button
+                    type="button"
+                    id="simple-voice-paste-close"
+                    className="simple-link"
+                    onClick={() => {
+                      setVoicePasteOpen(false);
+                      setVoicePasteText('');
+                    }}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
+            <div className="simple-voice__row">
+              <button type="button" id="simple-voice-paste" className="simple-link" onClick={toggleVoicePaste}>
+                {voicePasteOpen ? 'Close transcript box' : 'Paste a transcript'}
+              </button>
+            </div>
+          </div>
           {error && <p className="simple-error" role="alert">{error}</p>}
           <div className="simple-dials">
             <div className="simple-dial" role="group" aria-labelledby="skill-label">

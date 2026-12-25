@@ -15,6 +15,56 @@ await mkdir(OUT, { recursive: true });
 
 const BARBER = EXAMPLES[0].text;
 const MUSIC = 'A music app with playlists, albums and streaming for independent artists.';
+const VOICE_RAW = 'um, uh, so i want to book cuts for my barber shop, you know, from a phone';
+const VOICE_CLEANED = 'So I want to book cuts for my barber shop, from a phone';
+
+function fakeVoiceScript() {
+  window.__voiceFake = { instances: [] };
+  class FakeSpeechRecognition {
+    constructor() {
+      this.continuous = false;
+      this.interimResults = false;
+      this.lang = '';
+      this.onstart = null;
+      this.onresult = null;
+      this.onerror = null;
+      this.onend = null;
+      window.__voiceFake.instances.push(this);
+    }
+    start() {
+      if (this.onstart) this.onstart();
+    }
+    stop() {
+      if (this.onend) this.onend();
+    }
+    abort() {
+      if (this.onend) this.onend();
+    }
+    emit(text, isFinal) {
+      const result = { isFinal: Boolean(isFinal), 0: { transcript: text }, length: 1 };
+      if (this.onresult) this.onresult({ resultIndex: 0, results: [result] });
+    }
+    fail(error) {
+      if (this.onerror) this.onerror({ error });
+      if (this.onend) this.onend();
+    }
+  }
+  window.SpeechRecognition = FakeSpeechRecognition;
+  window.webkitSpeechRecognition = FakeSpeechRecognition;
+}
+
+function noVoiceScript() {
+  try {
+    Object.defineProperty(window, 'SpeechRecognition', { value: undefined, configurable: true, writable: true });
+  } catch {
+    window.SpeechRecognition = undefined;
+  }
+  try {
+    Object.defineProperty(window, 'webkitSpeechRecognition', { value: undefined, configurable: true, writable: true });
+  } catch {
+    window.webkitSpeechRecognition = undefined;
+  }
+}
 const FORBIDDEN = ['Product name', 'What done looks like', 'Untitled build', 'Main capture', 'Who uses it', 'What it does', 'Coming soon', 'TODO'];
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
@@ -46,7 +96,7 @@ function assert(label, checks) {
   if (bad.length > 0) throw new Error(`${label} failed: ${JSON.stringify(bad)}`);
 }
 
-async function openPage(width, height, tag) {
+async function openPage(width, height, tag, voiceMode = 'fake') {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
@@ -57,6 +107,7 @@ async function openPage(width, height, tag) {
     if (msg.type() === 'error') errors.push(`${tag}: ${msg.text()}`);
   });
   page.on('pageerror', (err) => errors.push(`${tag}: ${err.message}`));
+  await page.addInitScript(voiceMode === 'fake' ? fakeVoiceScript : noVoiceScript);
   await page.goto(`${BASE}/?simple=${Date.now()}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => window.localStorage.removeItem('vortex.v2.state'));
   await page.reload({ waitUntil: 'networkidle' });
@@ -540,6 +591,96 @@ async function resetTeam() {
   rmSync(TEAM_EXPORT, { force: true });
 }
 
+async function voiceFlow(width, height, tag) {
+  const p = `${tag}-`;
+  // Listening and cleaned transcript states, with fake browser speech recognition.
+  const { context, page } = await openPage(width, height, tag, 'fake');
+  await page.locator('#v2-idea').waitFor({ timeout: 10000 });
+  const voiceInitial = await page.evaluate(() => ({
+    focused: document.activeElement?.id ?? '',
+    mic: Boolean(document.querySelector('#simple-voice-mic')),
+    paste: Boolean(document.querySelector('#simple-voice-paste')),
+    disclosure: Boolean(document.querySelector('[data-testid="voice-disclosure"]')),
+  }));
+  assert(`${p}voice-idle`, {
+    inputFocused: voiceInitial.focused === 'v2-idea',
+    micBesideInput: voiceInitial.mic && voiceInitial.paste,
+    noDisclosureYet: !voiceInitial.disclosure,
+  });
+  await page.locator('#simple-voice-mic').click();
+  await page.locator('[data-testid="voice-live"]').waitFor({ timeout: 5000 });
+  await page.evaluate((text) => window.__voiceFake.instances.at(-1).emit(text, false), VOICE_RAW);
+  await page.waitForFunction(() => document.querySelector('[data-testid="voice-live"] p')?.textContent?.includes('book cuts'), null, { timeout: 5000 });
+  const voiceLive = await page.evaluate(() => ({
+    text: document.querySelector('[data-testid="voice-live"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    stop: Boolean(document.querySelector('#simple-voice-stop')),
+    disclosure: document.querySelector('[data-testid="voice-disclosure"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    hide: Boolean(document.querySelector('#simple-voice-hide')),
+    value: document.querySelector('#v2-idea')?.value ?? '',
+  }));
+  assert(`${p}voice-listening`, {
+    listeningState: /Listening/.test(voiceLive.text) && /book cuts for my barber shop/.test(voiceLive.text) && voiceLive.stop,
+    emptyBeforeStop: voiceLive.value === '',
+    audioLineAndHide: voiceLive.hide && /browser's speech service may send audio to the browser maker's servers/.test(voiceLive.disclosure) && /Do not use voice again/.test(voiceLive.disclosure),
+  });
+  await shot(page, `${p}01-voice-listening`);
+  console.log(`${p}01-voice-listening`, JSON.stringify({ live: voiceLive.text, disclosure: voiceLive.disclosure }));
+  await page.locator('#simple-voice-stop').click();
+  await page.locator('[data-testid="voice-cleaned"]').waitFor({ timeout: 5000 });
+  const voiceDone = await page.evaluate(() => ({
+    value: document.querySelector('#v2-idea')?.value ?? '',
+    cleaned: document.querySelector('[data-testid="voice-cleaned"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    undo: Boolean(document.querySelector('#simple-voice-undo')),
+    screen: Boolean(document.querySelector('.simple-cards')),
+  }));
+  assert(`${p}voice-transcript`, {
+    cleanedInBox: voiceDone.value === VOICE_CLEANED && !/\b(?:um|uh|you know)\b/i.test(voiceDone.value) && /^[A-Z]/.test(voiceDone.value),
+    cleanedNoteWithUndo: voiceDone.cleaned.includes('Cleaned') && voiceDone.undo && voiceDone.cleaned.includes('Undo'),
+    notAutoSent: !voiceDone.screen,
+  });
+  await shot(page, `${p}01-voice-transcript`);
+  console.log(`${p}01-voice-transcript`, JSON.stringify({ value: voiceDone.value, note: voiceDone.cleaned }));
+  await context.close();
+
+  // Unsupported browser state: no mic button, one plain line, paste link still works.
+  const noVoice = await openPage(width, height, `${tag}-voice-off`, 'off');
+  await noVoice.page.locator('#v2-idea').waitFor({ timeout: 10000 });
+  const unsupported = await noVoice.page.evaluate(() => ({
+    mic: Boolean(document.querySelector('#simple-voice-mic')),
+    line: document.querySelector('[data-testid="voice-unsupported"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    paste: Boolean(document.querySelector('#simple-voice-paste')),
+    focused: document.activeElement?.id ?? '',
+  }));
+  assert(`${p}voice-unsupported`, {
+    noBrokenMic: !unsupported.mic && unsupported.paste && unsupported.focused === 'v2-idea',
+    plainReason: /^Typing works\. The mic is off because this browser has no speech recognition\.$/.test(unsupported.line),
+  });
+  await shot(noVoice.page, `${p}01-voice-unsupported`);
+  console.log(`${p}01-voice-unsupported`, JSON.stringify({ line: unsupported.line }));
+  await noVoice.context.close();
+
+  // Denied microphone state: mic hides and the reason stays plain.
+  const deniedCtx = await openPage(width, height, `${tag}-voice-denied`, 'fake');
+  await deniedCtx.page.locator('#v2-idea').waitFor({ timeout: 10000 });
+  await deniedCtx.page.locator('#simple-voice-mic').click();
+  await deniedCtx.page.locator('[data-testid="voice-live"]').waitFor({ timeout: 5000 });
+  await deniedCtx.page.evaluate(() => window.__voiceFake.instances.at(-1).fail('not-allowed'));
+  await deniedCtx.page.locator('[data-testid="voice-denied"]').waitFor({ timeout: 5000 });
+  const denied = await deniedCtx.page.evaluate(() => ({
+    mic: Boolean(document.querySelector('#simple-voice-mic')),
+    line: document.querySelector('[data-testid="voice-denied"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    paste: Boolean(document.querySelector('#simple-voice-paste')),
+    live: Boolean(document.querySelector('[data-testid="voice-live"]')),
+  }));
+  assert(`${p}voice-denied`, {
+    micOff: !denied.mic && !denied.live && denied.paste,
+    plainReason: /^Typing works\. The mic is off because microphone access was denied\.$/.test(denied.line),
+  });
+  await shot(deniedCtx.page, `${p}01-voice-denied`);
+  console.log(`${p}01-voice-denied`, JSON.stringify({ line: denied.line }));
+  await deniedCtx.context.close();
+}
+
 async function teamFlow(width, height, tag) {
   await resetTeam();
   await fetch(`${BASE}/api/skillopt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset' }) });
@@ -855,6 +996,8 @@ await runFlow(375, 812, '375');
 await teamFlow(1440, 900, '1440');
 await teamFlow(375, 812, '375');
 await resetTeam();
+await voiceFlow(1440, 900, '1440');
+await voiceFlow(375, 812, '375');
 await thinIdeaCheck();
 await skilloptFlow(1440, 900, '1440');
 await skilloptFlow(375, 812, '375');
@@ -866,7 +1009,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log('SIMPLE_SHOTS_OK', JSON.stringify({
-  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-01-pro-team-share', '1440-01-pro-team-preview', '1440-01-pro-team', '1440-01-pro-team-rules', '1440-01-pro-team-remove', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-02-designs-team', '1440-02-designs-team-cards', '1440-03-summary', '1440-03-summary-team', '1440-03-summary-team-rules', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-01-pro-team-share', '375-01-pro-team-preview', '375-01-pro-team', '375-01-pro-team-rules', '375-01-pro-team-remove', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-02-designs-team', '375-02-designs-team-cards', '375-03-summary', '375-03-summary-team', '375-03-summary-team-rules', '375-04-run', '375-04-run-done'],
+  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-01-pro-team-share', '1440-01-pro-team-preview', '1440-01-pro-team', '1440-01-pro-team-rules', '1440-01-pro-team-remove', '1440-01-voice-listening', '1440-01-voice-transcript', '1440-01-voice-unsupported', '1440-01-voice-denied', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-02-designs-team', '1440-02-designs-team-cards', '1440-03-summary', '1440-03-summary-team', '1440-03-summary-team-rules', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-01-pro-team-share', '375-01-pro-team-preview', '375-01-pro-team', '375-01-pro-team-rules', '375-01-pro-team-remove', '375-01-voice-listening', '375-01-voice-transcript', '375-01-voice-unsupported', '375-01-voice-denied', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-02-designs-team', '375-02-designs-team-cards', '375-03-summary', '375-03-summary-team', '375-03-summary-team-rules', '375-04-run', '375-04-run-done'],
   checks: doneChecks,
   consoleErrors: errors.length,
 }));
