@@ -12,7 +12,7 @@ import { libraryCardById } from '../src/v2/library.ts';
 import { rankLibrary } from '../src/v2/rank.ts';
 import { emptySkillOpt } from '../src/v2/skillopt.ts';
 import { seedTasteProfile } from '../src/v2/taste.ts';
-import { authorLabel, resolveTeamStack, teamCardMatch, teamStackOptions } from '../src/v2/team.ts';
+import { authorLabel, resolveTeamStack, teamCardMatch, teamStackOptions, teamStackReason } from '../src/v2/team.ts';
 import { importTeamFromFile, loadTeam, previewTeamFromFile, teamFilePath } from '../src/v2/teamStore.ts';
 import {
   marketplaceAddsLine,
@@ -51,7 +51,7 @@ function stackLine(team) {
   const resolved = resolveTeamStack(selectedStackId, team);
   const base = `${resolved.name}. ${resolved.base.why} ${resolved.base.cost}`;
   if (!resolved.team) return `${base} No team stack default.`;
-  return `${base} Team default from ${authorLabel(resolved.team.author)}${resolved.replacedPersonal ? '. Team wins over your personal default.' : '.'}`;
+  return `${base} ${teamStackReason(resolved.team.author, resolved.replacedPersonal)}`;
 }
 
 function printEvents(events) {
@@ -164,9 +164,10 @@ const stripeMatch = stripeCard ? teamCardMatch(stripeCard, current) : { score: 0
 check('shared card mark reports shared from vortex seed', stripeMatch.sharedBy === 'vortex seed' && stripeMatch.reason === 'shared from vortex seed' && stripeMatch.score === 1.5);
 check('installed pack stack default shows author vortex seed in options', teamStackOptions(current).some((option) => option.name === 'Hosted Next.js app' && option.team?.author === 'vortex seed'));
 check('stack line before had no team default', /No team stack default\.$/.test(stackBefore), stackBefore);
-check('stack line after shows installed pack default and author', /Hosted Next\.js app\./.test(stackAfter) && /Team default from vortex seed\. Team wins over your personal default\./.test(stackAfter), stackAfter);
+check('stack line after shows pack source and winner in one line', /Hosted Next\.js app\./.test(stackAfter) && /Pack wins over your default\./.test(stackAfter) && !/vortex seed|Team default from|Team wins|Builds with/.test(stackAfter), stackAfter);
 const ruleClash = nextImport.events.find((event) => event.area === 'rule' && event.kind === 'clash');
-check('clash between two packs is reported with a winner', Boolean(ruleClash) && ruleClash?.winner === 'vortex seed', ruleClash?.text ?? 'no clash event');
+check('clash between two packs names pack sources and winner', Boolean(ruleClash) && ruleClash?.winner === 'pack' && /New pack wins over earlier pack\./.test(ruleClash?.text ?? '') && !/vortex seed/.test(ruleClash?.text ?? ''), ruleClash?.text ?? 'no clash event');
+check('all clash events avoid vortex seed and old long copy', nextImport.events.filter((event) => event.kind === 'clash').every((event) => !/vortex seed|Team wins|Team default from|Builds with|replaced/.test(event.text)) && staticImport.events.filter((event) => event.kind === 'clash').every((event) => /Pack wins over your default\./.test(event.text) || /New pack wins over earlier pack\./.test(event.text)));
 check('clash winner replaced the earlier pack rule', current.hardRules.length === 2 && current.hardRules.find((rule) => rule.id === 'no-gradient')?.text === 'No decorative gradients behind copy.' && current.hardRules.every((rule) => rule.author === 'vortex seed'));
 const ranked = rankLibrary(BARBER, inferLocal(BARBER).functions, undefined, emptySkillOpt(), seedTasteProfile(), current);
 const topShared = ranked.filter((entry) => entry.sharedBy === 'vortex seed');
@@ -195,7 +196,7 @@ if (uninstalledStatic.ok) {
   check('uninstall removes only the first pack rule and keeps the clash winner', afterStatic.hardRules.length === 1 && afterStatic.hardRules[0].id === 'no-gradient' && afterStatic.hardRules[0].text === 'No decorative gradients behind copy.' && !afterStatic.hardRules.some((rule) => rule.id === 'no-placeholder'));
   check('uninstall leaves the other pack intact', afterStatic.stackDefaults.every((entry, index) => entry.name === nextBeforeUninstall.stacks[index]?.name && entry.author === 'vortex seed') && afterStatic.referenceCards.every((entry, index) => entry.id === nextBeforeUninstall.cards[index]?.id && entry.author === 'vortex seed') && afterStatic.hardRules[0].text === nextBeforeUninstall.rules[0]?.text);
   check('uninstall state keeps only the other pack', uninstalledStatic.installed.length === 1 && uninstalledStatic.installed[0].id === nextPack.id);
-  check('stack line stays from the other pack after uninstall', /Team default from vortex seed\./.test(stackLine(current)) && /Hosted Next\.js app\./.test(stackLine(current)));
+  check('stack line stays from the other pack after uninstall', /Pack wins over your default\./.test(stackLine(current)) && /Hosted Next\.js app\./.test(stackLine(current)) && !/vortex seed/.test(stackLine(current)));
   check('removed first pack is no longer installed in state', !loadMarketplaceState(marketplaceStatePath(tempDir)).installed.some((pack) => pack.id === staticPack.id));
   check('uninstall leaves no taste or token fields in team file', !/taste|token|api[_-]?key|sk-|\/tmp\/|\/workspace\//i.test(afterStaticRaw));
 

@@ -23,6 +23,8 @@ import { applyScope, scopeFromFunctions } from './scope.ts';
 import {
   authorLabel,
   emptyTeamStandards,
+  sourceLabel,
+  teamStackReason,
   hasTeamStandards,
   normalizeTeamStandards,
   resolveTeamStack,
@@ -2251,10 +2253,7 @@ export default function V2App() {
             <p>
               {stack.name}. {stack.why} {stack.cost}
               {resolvedStack.team ? (
-                <span className="simple-team-line">
-                  {' '}Team default from {authorLabel(resolvedStack.team.author)}. Builds with {resolvedStack.base.name}.
-                  {resolvedStack.replacedPersonal ? ' Team wins over your personal default.' : ''}
-                </span>
+                <span className="simple-team-line"> {teamStackReason(resolvedStack.team.author, resolvedStack.replacedPersonal)}</span>
               ) : null}
               {stackLearn ? <span className="simple-learned"> {stackLearn}.</span> : null}
             </p>
@@ -2411,13 +2410,12 @@ export default function V2App() {
                   <strong>{stack.name}</strong>. {stack.line} {stack.cost}
                   {resolvedStack.team ? (
                     <p className="simple-taste-note simple-team-note">
-                      Team default from {authorLabel(resolvedStack.team.author)}. Builds with {resolvedStack.base.name}.
-                      {resolvedStack.replacedPersonal ? ' Team wins over your personal default.' : ''}
+                      {teamStackReason(resolvedStack.team.author, resolvedStack.replacedPersonal)}
                     </p>
                   ) : null}
                   {team.stackDefaults.length > 0 ? (
                     <p className="simple-taste-note simple-team-note">
-                      Team stack defaults: {team.stackDefaults.map((entry) => `${entry.name} from ${authorLabel(entry.author)}`).join('; ')}
+                      Team stack defaults: {team.stackDefaults.map((entry) => `${entry.name} from ${sourceLabel(entry.author)}`).join('; ')}
                     </p>
                   ) : null}
                   {tasteStack && <p className="simple-taste-note">From your taste: {tasteStack}</p>}

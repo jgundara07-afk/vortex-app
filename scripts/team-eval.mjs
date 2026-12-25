@@ -17,6 +17,7 @@ import {
   formatTeamJson,
   resolveTeamStack,
   teamStackOptions,
+  teamStackReason,
 } from '../src/v2/team.ts';
 import { importTeamFromFile, loadTeam, previewTeamFromFile, teamFilePath } from '../src/v2/teamStore.ts';
 
@@ -41,7 +42,7 @@ function stackLine(team) {
   const resolved = resolveTeamStack(selectedStackId, team);
   const base = `${resolved.name}. ${resolved.base.why} ${resolved.base.cost}`;
   if (!resolved.team) return `${base} No team stack default.`;
-  return `${base} Team default from ${authorLabel(resolved.team.author)}${resolved.replacedPersonal ? '. Team wins over your personal default.' : '.'}`;
+  return `${base} ${teamStackReason(resolved.team.author, resolved.replacedPersonal)}`;
 }
 
 function printEvents(events) {
@@ -199,8 +200,8 @@ check('New stack name added from Maya, then Dev clash won by Dev', mayaImport.ev
 check('Shared card duplicate skipped for Dev, kept Maya author', finalTeam.referenceCards[0]?.author === 'Maya' && devImport.events.some((event) => event.area === 'card' && event.kind === 'duplicate'));
 check('Team rule duplicate kept Maya, rule clash won by Dev', finalTeam.hardRules.find((rule) => rule.id === 'no-emoji')?.author === 'Maya' && finalTeam.hardRules.find((rule) => rule.id === 'no-fake-metrics')?.author === 'Dev' && devImport.events.some((event) => event.area === 'rule' && event.kind === 'clash' && event.winner === 'Dev'));
 check('No taste, path or token leaked into team file', !/taste|token|api[_-]?key|sk-|\/tmp\/|\/workspace\//i.test(finalRaw));
-check('Maya stack line names team default author and team win', /Team default from Maya\. Team wins over your personal default\./.test(mayaStackLine));
-check('Dev stack line names team default author and team win', /Team default from Dev\. Team wins over your personal default\./.test(devStackLine));
+check('Maya stack line names source and winner in one sentence', /Stack from Maya wins over your default\./.test(mayaStackLine) && !/Team default from|Builds with|Team wins/.test(mayaStackLine));
+check('Dev stack line names source and winner in one sentence', /Stack from Dev wins over your default\./.test(devStackLine) && !/Team default from|Builds with|Team wins/.test(devStackLine));
 check('Dev stack line uses Dev stack choice', resolveTeamStack(selectedStackId, current).stackId === 'hosted-web' && /Hosted Next\.js app\./.test(devStackLine));
 
 console.log('');

@@ -129,7 +129,8 @@ describe('v8 team standards: preview, merge order and author labels', () => {
       expect(preview.preview.incoming.stackDefaults[0].author).toBe('');
       expect(preview.preview.incoming.referenceCards[0].author).toBe('');
       expect(preview.preview.incoming.hardRules[0].author).toBe('');
-      expect(preview.preview.events.find((event) => event.area === 'stack')?.text).toContain('from no author');
+      expect(preview.preview.events.find((event) => event.area === 'stack')?.text).toBe('Clash on stack "Local web app". Pack wins over your default.');
+      expect(preview.preview.events.find((event) => event.area === 'stack')?.winner).toBe('pack');
       expect(readFileSync(file, 'utf8')).toBe(before);
       expect(loadTeam(file).stackDefaults).toEqual([]);
 
@@ -192,7 +193,7 @@ describe('v8 team standards: preview, merge order and author labels', () => {
     expect(teamMaya.date).toBe('2026-12-25');
     const stackClash = first.events.find((event) => event.area === 'stack' && event.name === 'Local web app');
     expect(stackClash).toMatchObject({ kind: 'clash', winner: 'Maya' });
-    expect(stackClash?.text).toContain('Team wins');
+    expect(stackClash?.text).toBe('Clash on stack "Local web app". Stack from Maya wins over your default.');
     expect(first.events.find((event) => event.area === 'stack' && event.name === 'Aurora web')).toMatchObject({ kind: 'added' });
     expect(first.events.find((event) => event.area === 'stack' && event.name === 'Aurora web')?.winner).toBeUndefined();
     expect(first.events.find((event) => event.area === 'card')).toMatchObject({ kind: 'added', author: 'Maya' });
@@ -243,18 +244,19 @@ describe('v8 team standards: preview, merge order and author labels', () => {
       kind: 'clash',
       winner: 'Dev',
     });
-    expect(second.events.find((event) => event.area === 'stack' && event.name === 'Local web app')?.text).toContain('Dev replaced Maya');
+    expect(second.events.find((event) => event.area === 'stack' && event.name === 'Local web app')?.text).toBe('Clash on stack "Local web app". Dev wins over Maya.');
     expect(second.events.find((event) => event.area === 'stack' && event.name === 'Aurora web')).toMatchObject({
       kind: 'clash',
       winner: 'Dev',
     });
+    expect(second.events.find((event) => event.area === 'stack' && event.name === 'Aurora web')?.text).toBe('Clash on stack "Aurora web". Dev wins over Maya.');
     const duplicateCard = second.events.find((event) => event.area === 'card' && event.kind === 'duplicate');
     expect(duplicateCard?.text).toContain('already shared from Maya');
     expect(duplicateCard?.text).toContain('Dev copy skipped');
     expect(second.events.find((event) => event.area === 'rule' && event.kind === 'duplicate')?.text).toContain('already from Maya');
     const ruleClash = second.events.find((event) => event.area === 'rule' && event.kind === 'clash');
     expect(ruleClash).toMatchObject({ kind: 'clash', winner: 'Dev' });
-    expect(ruleClash?.text).toContain('Dev replaced');
+    expect(ruleClash?.text).toBe('Clash on rule "no-fake-metrics". Dev wins over Maya.');
     expect(team.referenceCards.length).toBe(2);
     expect(team.referenceCards[0].author).toBe('Maya');
     expect(team.referenceCards[1].author).toBe('Dev');
@@ -359,6 +361,45 @@ describe('v8 team standards: compiler, linter, team rules and remove path', () =
     const customRule = customLint.rules.find((rule) => rule.name === 'team rule from Dev');
     expect(customRule?.pass).toBe(true);
     expect(customRule?.detail).toContain('No local match pattern for this rule: Use tabs for indentation.');
+  });
+
+  it('names real sources in clash copy and says pack when a pack author is unknown', () => {
+    const seedPack = (author: string, ruleText: string): TeamStandards =>
+      normalizeTeamStandards({
+        author,
+        date: '2026-12-25',
+        stackDefaults: [{ name: 'Local web app', stackId: 'hosted-web', author, date: '2026-12-25' }],
+        referenceCards: [],
+        hardRules: [{ id: 'no-gradient', text: ruleText, author, date: '2026-12-25' }],
+      });
+    const first = mergeTeamStandards(emptyTeamStandards(), seedPack('vortex seed', 'No gradients in any UI.'));
+    expect(first.events.find((event) => event.area === 'stack' && event.kind === 'clash')).toMatchObject({
+      winner: 'pack',
+      text: 'Clash on stack "Local web app". Pack wins over your default.',
+    });
+    const second = mergeTeamStandards(first.team, seedPack('vortex seed', 'No decorative gradients behind copy.'));
+    expect(second.events.find((event) => event.area === 'rule' && event.kind === 'clash')).toMatchObject({
+      winner: 'pack',
+      text: 'Clash on rule "no-gradient". New pack wins over earlier pack.',
+    });
+    expect(second.events.filter((event) => event.kind === 'clash').every((event) => !/vortex seed|replaced|Team wins/.test(event.text))).toBe(true);
+
+    const missing = mergeTeamStandards(emptyTeamStandards(), seedPack('', 'No gradients in any UI.'));
+    expect(missing.events.find((event) => event.area === 'stack' && event.kind === 'clash')).toMatchObject({
+      winner: 'pack',
+      text: 'Clash on stack "Local web app". Pack wins over your default.',
+    });
+    expect(missing.events.find((event) => event.area === 'stack' && event.kind === 'clash')?.text).not.toContain('no author');
+
+    const known = mergeTeamStandards(first.team, seedPack('local bundle', 'No decorative gradients behind copy.'));
+    expect(known.events.find((event) => event.area === 'stack' && event.kind === 'clash')).toMatchObject({
+      winner: 'local bundle',
+      text: 'Clash on stack "Local web app". Local bundle wins over earlier pack.',
+    });
+    expect(known.events.find((event) => event.area === 'rule' && event.kind === 'clash')).toMatchObject({
+      winner: 'local bundle',
+      text: 'Clash on rule "no-gradient". Local bundle wins over earlier pack.',
+    });
   });
 
   it('removes only the team file and leaves personal taste and SkillOpt data untouched', () => {

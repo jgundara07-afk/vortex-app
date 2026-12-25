@@ -13,7 +13,7 @@ import {
   tasteToneLine,
   type TasteProfile,
 } from './taste.ts';
-import { authorLabel, resolveTeamStack, teamRuleLabel, type TeamStandards } from './team.ts';
+import { resolveTeamStack, sourceLabel, teamRuleLabel, type TeamStandards } from './team.ts';
 
 export function dialLine(dial: number): string {
   if (dial <= 3) return 'Short prompt. One working version. Hard safeguards stay on.';
@@ -172,7 +172,7 @@ export function compileV2(session: Session, dial: number, taste: TasteProfile = 
     if (part.n === 6) {
       let nextBody = part.body.replace(`Recipe box: ${stack.name}`, `Recipe box: ${resolvedStack.name}`);
       if (resolvedStack.team) {
-        const teamAuthor = authorLabel(resolvedStack.team.author);
+        const teamAuthor = sourceLabel(resolvedStack.team.author);
         nextBody += `\nTeam default from ${teamAuthor}: ${resolvedStack.name}${resolvedStack.replacedPersonal ? ' replaces the personal default recipe' : ''}. Builds with ${resolvedStack.base.name}. Team wins on any clash.`;
       }
       return { ...part, body: nextBody };

@@ -3811,6 +3811,7 @@ body {
 }
 
 .simple-team-line {
+  display: inline-block;
   font-family: var(--v2-mono);
   font-size: 11px;
   letter-spacing: 0.01em;

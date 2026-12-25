@@ -75,6 +75,44 @@ export function authorLabel(author: string | null | undefined): string {
   return text.length > 0 ? text : NO_AUTHOR;
 }
 
+/** Real source name for clash copy. Generic or missing pack authors read as "pack". */
+export function sourceLabel(author: string | null | undefined): string {
+  const text = (author ?? '').trim();
+  const generic = text.toLowerCase();
+  if (!text || generic === 'vortex seed' || generic === NO_AUTHOR.toLowerCase()) return 'pack';
+  return text;
+}
+
+/** One short sentence for a stack default that beats the person's own default. */
+export function stackClashLine(author: string | null | undefined): string {
+  const source = sourceLabel(author);
+  return source === 'pack' ? 'Pack wins over your default.' : `Stack from ${source} wins over your default.`;
+}
+
+/** One-line stack reason for screen 2 and the screen 3 stack row. */
+export function teamStackReason(author: string | null | undefined, replacedPersonal: boolean): string {
+  if (replacedPersonal) return stackClashLine(author);
+  return `Stack from ${sourceLabel(author)}.`;
+}
+
+function capitalSource(value: string): string {
+  return value.length > 0 ? `${value[0].toUpperCase()}${value.slice(1)}` : value;
+}
+
+/** One short sentence for a source-versus-source stack or rule clash. */
+export function sourceClashLine(
+  winnerAuthor: string | null | undefined,
+  priorAuthor: string | null | undefined,
+  noun: 'stack' | 'rule' = 'stack',
+): string {
+  const winner = sourceLabel(winnerAuthor);
+  const prior = sourceLabel(priorAuthor);
+  if (winner === 'pack' && prior === 'pack') return 'New pack wins over earlier pack.';
+  if (winner === 'pack') return `Pack wins over ${prior}'s ${noun}.`;
+  if (prior === 'pack') return `${capitalSource(winner)} wins over earlier pack.`;
+  return `${capitalSource(winner)} wins over ${prior}.`;
+}
+
 function cleanText(value: unknown, max = 160): string {
   if (typeof value !== 'string') return '';
   return value
@@ -321,8 +359,8 @@ export function mergeTeamStandards(existing: TeamStandards, incomingRaw: TeamSta
         area: 'stack',
         name: entry.name,
         author: entry.author,
-        winner: entry.author,
-        text: `Clash on team stack "${entry.name}": ${author} replaced ${authorLabel(prior.author)}. ${author} wins.`,
+        winner: sourceLabel(entry.author),
+        text: `Clash on stack "${entry.name}". ${sourceClashLine(entry.author, prior.author, 'stack')}`,
       });
       return;
     }
@@ -333,8 +371,8 @@ export function mergeTeamStandards(existing: TeamStandards, incomingRaw: TeamSta
         area: 'stack',
         name: entry.name,
         author: entry.author,
-        winner: entry.author,
-        text: `Clash on stack "${entry.name}": team default from ${author} replaced the personal default. Team wins.`,
+        winner: sourceLabel(entry.author),
+        text: `Clash on stack "${entry.name}". ${stackClashLine(entry.author)}`,
       });
     } else {
       events.push({
@@ -398,8 +436,8 @@ export function mergeTeamStandards(existing: TeamStandards, incomingRaw: TeamSta
           area: 'rule',
           name: entry.text,
           author: entry.author,
-          winner: entry.author,
-          text: `Clash on team rule "${entry.id}": ${author} replaced "${prior.text}" from ${authorLabel(prior.author)}. ${author} wins.`,
+          winner: sourceLabel(entry.author),
+          text: `Clash on rule "${entry.id}". ${sourceClashLine(entry.author, prior.author, 'rule')}`,
         });
         return;
       }

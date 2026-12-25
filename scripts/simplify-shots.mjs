@@ -867,8 +867,17 @@ async function teamFlow(width, height, tag) {
   const s2team = await page.evaluate(() => {
     const cards = [...document.querySelectorAll('.simple-cards .v2-card')];
     const raycast = cards.find((card) => card.getAttribute('data-card') === 'raycast');
+    const teamLineEl = document.querySelector('.simple-stackline .simple-team-line');
+    let teamLineRects = 0;
+    if (teamLineEl) {
+      const range = document.createRange();
+      range.selectNodeContents(teamLineEl);
+      teamLineRects = [...range.getClientRects()].filter((rect) => rect.width > 0).length;
+    }
     return {
       stackLine: document.querySelector('.simple-stackline')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      teamLine: teamLineEl?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      teamLineRects,
       order: cards.map((card) => card.getAttribute('data-card')),
       raycastIndex: cards.findIndex((card) => card.getAttribute('data-card') === 'raycast'),
       sharedBadge: raycast?.querySelector('.v2-card__badge--shared')?.textContent?.trim() ?? '',
@@ -883,7 +892,8 @@ async function teamFlow(width, height, tag) {
   await shot(page, `${p}02-designs-team`);
   await shotAt(page, '.simple-cards .v2-card[data-card="raycast"]', `${p}02-designs-team-cards`);
   assert(`${p}team-screen2`, {
-    stackLineTeam: /Hosted Next\.js app\./.test(s2team.stackLine) && /Team default from Priya\. Builds with Local web app\. Team wins over your personal default\./.test(s2team.stackLine),
+    stackLineTeam: /Hosted Next\.js app\./.test(s2team.stackLine) && /Stack from Priya wins over your default\./.test(s2team.stackLine) && !/Team default from|Builds with|Team wins/.test(s2team.stackLine),
+    stackReasonOneLine: s2team.teamLine === 'Stack from Priya wins over your default.' && s2team.teamLineRects === 1,
     stackOptionTeam: stackOptions.some((line) => line.includes('Hosted Next.js app (from Priya)')),
     sharedCardVisible: s2team.raycastIndex >= 0 && s2team.sharedBadge === 'Shared from Priya' && s2team.sharedReason.includes('shared from Priya'),
     sharedCardInTopSix: s2team.raycastIndex >= 0 && s2team.raycastIndex < 6 && s2team.order.includes('raycast'),
@@ -904,7 +914,7 @@ async function teamFlow(width, height, tag) {
   await page.locator('.simple-summary').waitFor({ timeout: 10000 });
   const s3team = await summaryStats(page);
   assert(`${p}team-screen3`, {
-    teamStackNote: s3team.tasteNotes.some((note) => note.includes('Team default from Priya. Builds with Local web app. Team wins over your personal default.')) && s3team.tasteNotes.some((note) => note.includes('Team stack defaults: Hosted Next.js app from Priya')),
+    teamStackNote: s3team.tasteNotes.some((note) => note === 'Stack from Priya wins over your default.') && s3team.tasteNotes.some((note) => note.includes('Team stack defaults: Hosted Next.js app from Priya')) && !s3team.tasteNotes.some((note) => /Team default from|Team wins/.test(note)) && !s3team.tasteNotes.some((note) => /^Stack from|^Team stack defaults/.test(note) && /Builds with/.test(note)),
     teamRulesNote: s3team.tasteNotes.some((note) => note.includes('Team rules:') && note.includes('from Priya') && note.includes('No emoji in any UI.')),
     checksCount: s3team.checkMeta.includes('15 of 15 checks'),
     quietPass: s3team.checkLine.startsWith('Prompt check passed') && s3team.checkOpen === false,
@@ -1101,14 +1111,17 @@ async function marketFlow(width, height, tag) {
     return {
       text: box?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
       from: [...(box?.querySelectorAll('.simple-team__from') ?? [])].map((el) => el.textContent?.trim() ?? ''),
+      events: [...(box?.querySelectorAll('.simple-team__events li') ?? [])].map((li) => ({ kind: li.getAttribute('data-kind'), text: li.textContent?.replace(/\s+/g, ' ').trim() ?? '' })),
       apply: document.querySelector('#simple-team-apply')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
       cancel: Boolean(document.querySelector('#simple-team-cancel')),
       items: ['stackDefaults', 'referenceCards', 'hardRules'].reduce((sum, key) => sum + (teamData?.team?.[key]?.length ?? 0), 0),
       installed: (marketData?.installed ?? []).length,
     };
   });
+  const previewOneClashes = previewOne.events.filter((event) => event.kind === 'clash');
   assert(`${tag}-market-preview`, {
     showsPack: /Pack preview/.test(previewOne.text) && /Static portfolio/.test(previewOne.text) && /From vortex seed/.test(previewOne.text) && /Nothing changes until you install/.test(previewOne.text),
+    clashCopyShort: previewOneClashes.some((event) => event.text.includes('Clash on stack "Local web app". Pack wins over your default.')) && previewOneClashes.every((event) => !/vortex seed|Team wins|Team default from|Builds with|replaced|no author/.test(event.text)),
     itemsAndAuthor: previewOne.from.length === 5 && previewOne.from.every((line) => line === 'from vortex seed') && previewOne.text.includes('Stack default: Local web app') && previewOne.text.includes('Reference card: Savee') && previewOne.text.includes('Hard rule: Use real screenshots, not placeholders.'),
     staysUninstalled: previewOne.apply === 'Install pack' && previewOne.cancel && previewOne.items === 0 && previewOne.installed === 0,
   });
@@ -1158,7 +1171,8 @@ async function marketFlow(width, height, tag) {
   });
   const clashEvent = previewTwo.events.find((event) => event.kind === 'clash' && /no-gradient/.test(event.text));
   assert(`${tag}-market-clash-preview`, {
-    clashShownWithWinner: Boolean(clashEvent) && /vortex seed wins/.test(clashEvent?.text ?? '') && /Next marketing site/.test(previewTwo.text),
+    clashShownWithWinner: Boolean(clashEvent) && /Clash on rule "no-gradient"\. New pack wins over earlier pack\./.test(clashEvent?.text ?? '') && /Next marketing site/.test(previewTwo.text),
+    clashCopyShort: previewTwo.events.filter((event) => event.kind === 'clash').every((event) => !/vortex seed|Team wins|Team default from|Builds with|replaced|no author/.test(event.text)) && previewTwo.events.some((event) => event.kind === 'clash' && /Clash on stack "Hosted Next\.js app"\. Pack wins over your default\./.test(event.text)),
     stillUninstalled: previewTwo.stacks === 1 && previewTwo.installed === 1,
   });
   await shotAt(page, '.simple-market .simple-team-preview', `${tag}-01-pro-market-clash`);
@@ -1175,8 +1189,17 @@ async function marketFlow(width, height, tag) {
     const cards = [...document.querySelectorAll('.simple-cards .v2-card')];
     const framer = cards.find((card) => card.getAttribute('data-card') === 'framer');
     const stripe = cards.find((card) => card.getAttribute('data-card') === 'stripe');
+    const teamLineEl = document.querySelector('.simple-stackline .simple-team-line');
+    let teamLineRects = 0;
+    if (teamLineEl) {
+      const range = document.createRange();
+      range.selectNodeContents(teamLineEl);
+      teamLineRects = [...range.getClientRects()].filter((rect) => rect.width > 0).length;
+    }
     return {
       stackLine: document.querySelector('.simple-stackline')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      teamLine: teamLineEl?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      teamLineRects,
       order: cards.map((card) => card.getAttribute('data-card')),
       framerIndex: cards.findIndex((card) => card.getAttribute('data-card') === 'framer'),
       framerBadge: framer?.querySelector('.v2-card__badge--shared')?.textContent?.trim() ?? '',
@@ -1189,7 +1212,8 @@ async function marketFlow(width, height, tag) {
   await shot(page, `${tag}-02-designs-market`);
   await shotAt(page, '.simple-cards .v2-card[data-card="framer"]', `${tag}-02-designs-market-card`);
   assert(`${tag}-market-screen2`, {
-    stackLineInstalled: /Hosted Next\.js app\./.test(marketScreen.stackLine) && /Team default from vortex seed\. Builds with Hosted Next\.js app\. Team wins over your personal default\./.test(marketScreen.stackLine),
+    stackLineInstalled: /Hosted Next\.js app\./.test(marketScreen.stackLine) && /Pack wins over your default\./.test(marketScreen.stackLine) && !/vortex seed|Team default from|Builds with|Team wins/.test(marketScreen.stackLine),
+    stackReasonOneLine: marketScreen.teamLine === 'Pack wins over your default.' && marketScreen.teamLineRects === 1,
     sharedMarkAndAuthor: marketScreen.framerIndex >= 0 && marketScreen.framerBadge === 'Shared from vortex seed' && marketScreen.framerReason.includes('shared from vortex seed'),
     sharedCardInTopSix: marketScreen.framerIndex >= 0 && marketScreen.framerIndex < 6 && marketScreen.order.includes('framer'),
     noSideways: marketScreen.scrollWidth <= marketScreen.clientWidth,
