@@ -217,3 +217,59 @@ Gaps unchanged: real model adapter; real OpenCode CLI paste; SkillOpt; real scre
 - Copy pass across Flow on all six steps, palette hints and dialog notes; no layout or token change.
 - Checks: typecheck 0 · lint 0 · build 0 (CSS 38.26 kB / gzip 6.64; JS 454.20 kB / gzip 134.84) · 98/98 unit in 9 files · eval 10/10 + GPUer PASS · Playwright 5/5 in Chromium, Firefox, WebKit · contrast PASS (4,393 text nodes, min 4.63:1) · qa-shots 30 images PASS · speed recorded 4.72s (repeats 7.29s, 7.61s; all < 180s).
 - Gaps unchanged: real model adapter, SkillOpt, live search, real OpenCode CLI run, real screen reader, Safari on macOS, other viewports.
+
+## 11. V2 simple slice (2026-12-25)
+
+Source of truth: the v2 simple spec. This supersedes the wizard/pages surface for the default route. The v3.1 app stays at `/legacy.html` and its engines stay in place.
+
+### 11.1 Route map and state
+
+- `/` -> `index.html` -> `src/v2/main.tsx` -> `src/v2/App.tsx`. One screen, no steps, no pages.
+- `/legacy.html` -> old `src/main.tsx` -> `src/App.tsx` (unchanged v3.1 flow).
+- `POST /api/infer` -> Vite middleware plugin in `vite.config.ts`. Reads an optional free/local model from env, recomputes local inference on the server, returns a checked payload. Returns `{ok:false, source:'local'}` when no model is configured.
+- State: one `Session` from `src/v3/schema.ts` plus `raw`, `dial` (0-10), `ready`, `scopeText`, `source`, `questions`. Saved in `localStorage['vortex.v2.state']`. No router, no backend store.
+
+### 11.2 Module leases (v2)
+
+| File | Owns |
+|---|---|
+| `src/v2/contracts.ts` | Frozen v2 types: `V2InferResult`, `V2ModelPayload`, `V2Question`, `V2Compiled`. |
+| `src/v2/infer.ts` | `inferLocal` (wraps `extractIdea`), `mergeModelResult` (validates ids), `questionsFor` (max 3, missing fields only), `inferWithFreeLane` (browser fetch, falls back to local), `sessionFromInfer`. |
+| `src/v2/freeLane.ts` | `readFreeLaneConfig`, `buildModelMessages`, `parseModelContent`, `callFreeLane`. ADAPTER LINE: `callFreeLane` in `src/v2/freeLane.ts`, called from `vite.config.ts` plugin `freeLanePlugin`. |
+| `src/v2/refcards.ts` | Six design reference cards: four engine refs + `field-console` + `gallery-press`; real images `public/refs/<id>.png`; `resolveCardTokens`, `cardFences`. |
+| `src/v2/scope.ts` | Scope line <-> functions + own adds (`scopeFromFunctions`, `applyScope`). |
+| `src/v2/compileV2.ts` | Reuses `compileSession`; replaces Part 5 with card tokens, fixes the design acceptance line, adds v2 header/assumptions, hard-coded floor+ceiling anti-slop law, dial extras, and ends with the screenshot delta loop. |
+| `src/v2/storage.ts` | `vortex.v2.state` load/save with schema check. |
+| `src/v2/App.tsx`, `main.tsx`, `v2.css` | The one screen, swirl-flower mark, tyrian tokens, instrument labels, 1440/375 layout. |
+| `bin/start.mjs` | One-command launcher for `npm start`: Node check, install if `node_modules` missing, Vite on 127.0.0.1:3000, opens the browser. |
+| `scripts/ref-renders.mjs` | Renders the six style-board PNGs with Chromium. |
+| `scripts/v2-shots.mjs` | Real flow in Chromium, captures 1440/375 fold + full page, checks broken images, overflow, console errors. |
+
+### 11.3 Invariants and fences (v2)
+
+- Local rules are always the floor. No key request, no hard-coded key, no key in the browser. Missing model -> clean local result.
+- Prompt always names tokens, components, states, bans, acceptance checks, OpenCode first, and ends with the screenshot delta loop.
+- Dial 0-3 adds layman pace; 8-10 adds pro depth. Floor and ceiling blocks are always present.
+- Design cards show real renders (not text cards, not fake previews). No preview mock in v2.
+- Visual: ground `#0B0B10`, surface `#14141C`, ink `#F2F0EA`, soft `#A7A5AE`, line `#262633`, tyrian `#7B2D8E`, bright `#A855F7` sparingly. Mono 9-11px uppercase labels, radius 4, hairlines, no line under every heading, no emoji, no purple-blue gradient.
+
+### 11.4 Dead ends
+
+- Do not add the v2 extra cards to `src/content/references.ts`: the engine test fixes that list at 4. Extra cards live in `src/v2/refcards.ts` and map to the closest engine id for the reused compiler.
+- Do not ask for a model key in the UI. The free lane is env-only.
+
+### 11.5 V2 slice verification (2026-12-25)
+
+- `npm run typecheck` exit 0; `npm run lint` exit 0; `npm run build` exit 0 (index + legacy pages); `npm test` passes existing + v2 tests.
+- `node scripts/ref-renders.mjs` writes 6 PNGs to `public/refs/`.
+- `node scripts/v2-shots.mjs` runs the real idea -> prompt flow at 1440 and 375: 0 broken images, no sideways scroll, 0 console errors; writes `docs/screenshots/v2/`.
+- `POST /api/infer` with no env returns `{ok:false, source:'local'}`; free lane covered by unit tests with fake fetch.
+- Gaps: model lane not tested against a live provider; OpenCode paste not run (no binary in sandbox).
+
+## V4 — prompt console, stream edit, acceptance (2026-12-25)
+
+- **Surface:** same one-screen V2 surface and same tokens. Section order: 01 Idea, 02 Assumptions, 03 Prompt out, 04 Changes · Stream edit, 05 Acceptance · Linter, 06 Reference library (71 cards), 07 Stack, 08 Input dial.
+- **Prompt compile:** `compileV2.ts` still wraps the 12-part v3 compiler. It replaces Part 5 with the picked library card tokens, Part 11 design acceptance, a hard-coded anti-slop law, dial extras and the screenshot delta loop. V4 strips em dashes from the final prompt, names the target tool in the paste line, and downloads as `prompt.md`. `cliCommand(raw, tool)` builds the real `node bin/vortex.mjs "<idea>" --tool <tool> --out .vortex` line.
+- **Stream edit:** `streamEdit.ts` holds local plain-English edit rules (rename, add requirement, remove to non-goals, generic requirement) and an LCS line diff (`diffLines`). `editAdapter.ts` is the single adapter: local rules run first; the optional model leg is one `POST /api/edit` call (`callEditModel` in `vite.config.ts`) and any failure returns the local result. UI keeps pending deltas with Accept/Revert, accepted deltas with Revert, and stores nothing outside the session.
+- **Acceptance linter:** `lint.ts` runs 11 deterministic blocking rules over the compiled prompt: no em dashes, no negated-then-asserted phrasing, no vague adjectives without a token, every section present, every hex valid, no placeholder left, one clear end goal, one screenshot checkpoint, picked card named, stack named, layout rules named. Every rule returns pass state, detail and exact matched text. `fixSessionForRule` applies a one-click fix to the session, recompiles and returns corrected lines. Copy, CLI copy and `prompt.md` download stay locked while any rule fails or a change is pending.
+- **Tests:** `tests/v2/v4.test.ts` covers compile, all rule failures, one-click fixes, local edits and diffs, adapter fallback and model parse, CLI line and a real CLI run. Browser proof: `scripts/v2-shots.mjs` writes `docs/screenshots/v4/`.

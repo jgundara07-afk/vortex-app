@@ -205,3 +205,29 @@ Source of truth for numbers: `src/styles/v3.css` and `src/v3/refs.ts`. The app n
 - Palette hints say what a person gets ("short labels, less help text", "change the plan in one sentence", "step by step, with approval cards"). Change dialog note: "One sentence changes the plan. You get a short update prompt with a delete list, a fresh check, before and after previews, and a version you can go back to." Session import note: "A bad file is rejected and your saved session stays."
 - Loop approval note: "The critic is read-only and never approves its own work. Only you can approve a step." Worker note: "Practice only. No real helpers."
 - Measured again after the edits: contrast PASS (22 screens, 4,393 text nodes, min 4.63:1; 508 UI samples, lowest 3.36:1); `qa-shots` 30 images AUDIT PASS; Playwright 5/5 in Chromium, Firefox and WebKit. App tokens and layout are unchanged.
+
+---
+
+## 14. V4 console — 2026-12-25
+
+Source of truth for numbers: `src/v2/v2.css` (`.v4-*`) and `src/v2/App.tsx`. Same tokens as §11: ground `#0B0B10`, surface `#14141C`, raise `#191922`, ink `#F2F0EA`, soft `#A7A5AE`, tyrian `#7B2D8E`, bright `#A855F7` (sparing), line `#262633`, line-strong `#3A3A4A`, radius 4. Archivo + IBM Plex Mono. Dark only.
+
+### Layout (1440 × 900)
+
+- Shell max width 1280px, side padding 32px (16px at 760px and below). Header 18px top / 14px bottom padding. Main stacks: idea block, assumptions block, console, lower library row, all 18px gaps.
+- **Console `.v4-console`**: grid `minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.05fr)`, gap 14px, `align-items: start`. At 1080px: 2 columns, prompt panel spans both. At 760px and below: 1 column. Each panel: surface fill, 1px line, 4px corners, padding 12px 14px 14px (11px 12px 12px on phones). No shadow.
+- **Panel 03 Prompt out**: header row (label left, word/part/acceptance meta right); toolbar with tool select (32px), primary Copy prompt (32px), ghost `prompt.md` (32px); prompt pre 344px tall, ground fill, 1px line, mono 11px / 1.55, own scroll (300px on phones). CLI block below: ground code box mono 11px, 7px 9px padding, word-break break-all; Copy CLI line button beside it at 1440, under it at 375. Lock note under the block when copy is blocked: raise fill, tyrian border, pulse text, mono 11px.
+- **Panel 04 Changes**: max-height 604px, own scroll (none at 760px and below). Edit form: textarea min-height 58px, mono? no, Archivo 13px, ground fill, 1px line-strong; footer meta left, Apply edit button right (wraps at 375). Delta card: ground fill, 1px line (bright border when pending), 10px padding, 10px top gap. Diff list: 1px line frame, 3px corners, each line grid `12px 26px minmax(0,1fr)`, mono 11px / 1.45, 4px 6px padding; add rows use raise fill and bright plus, del rows use soft ink, strike and dim minus.
+- **Panel 05 Acceptance**: max-height 604px, own scroll (none on phones). Rule rows: 9px vertical padding, 1px line top divider. Name Archivo 13px 600; state chip mono 11px, 1px border; PASS uses tyrian border + pulse text + raise fill; FAIL uses pulse border + tyrian fill + ink text. Detail 12px soft. Matched block and corrected block have a 2px left border (line for matched, bright for corrected), mono 11px lines. Fail row has a ground fill, negative 8px side margins and 8px inner padding. Fix button 32px ghost.
+- **Lower row `.v4-lower`**: grid `minmax(0, 1.9fr) minmax(0, 1fr)` gap 24px, same library grid as V3: 6 columns in the left column, top three cards span 2 columns, image aspect 16 / 10, `object-position: top center`. Side column holds 07 Stack and 08 Input dial, sticky at 14px on widths above 1080px. At 1080px single column; at 760px library grid 2 columns, top cards span both.
+- Fold at 1440: header, 01 Idea, 02 Assumptions, then the three console panel headers and the top of the prompt, changes and checks. Library starts below the fold and fills the full lower page.
+- 375: single column, 16px gutters, prompt select full width on its own row, Copy prompt and prompt.md share the next row, no sideways scroll.
+
+### States
+
+- Idea unread: prompt panel shows empty copy (240px), changes shows empty copy, acceptance shows "Waits for the idea"; copy and download disabled.
+- Lint pass: meta reads `ALL 11 PASS · COPY UNLOCKED`; no lock note; copy/download enabled.
+- Lint fail: meta reads `N BLOCKING · COPY LOCKED`; lock note visible; copy, CLI copy and download disabled; fail rule shows matched text and Fix this rule.
+- Pending edit: delta has bright border and Pending tag; copy, CLI copy and download locked until Accept or Revert. Fix commits the pending edit and appends a Lint fix delta in one click.
+- Fixed rule: rule flips to PASS and shows a corrected text block with the exact new line.
+- All new UI text is 11px minimum. Motion: CSS colour/border transitions only; reduced motion disables them.

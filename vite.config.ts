@@ -1,5 +1,148 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { inferLocal } from './src/v2/infer.ts';
+import { callFreeLane, readFreeLaneConfig } from './src/v2/freeLane.ts';
+import { searchGithubReferences } from './src/v2/supplement.ts';
+import { callEditModel } from './src/v2/editAdapter.ts';
+
+interface ReqLike {
+  method?: string;
+  url?: string;
+  on: (event: string, listener: (chunk: { toString: () => string }) => void) => void;
+}
+
+interface ResLike {
+  statusCode: number;
+  setHeader: (name: string, value: string) => void;
+  end: (body?: string) => void;
+}
+
+interface NextLike {
+  (): void;
+}
+
+const supplementCache = new Map<string, { at: number; cards: unknown[] }>();
+
+/**
+ * Free lane endpoints:
+ * POST /api/infer reads an optional free or local model from env.
+ * POST /api/supplement searches public GitHub repos when the local library has no strong fit.
+ * With no env / no network the browser keeps the local library and local rules result.
+ * Keys stay on the server and are never returned to the browser.
+ */
+function freeLanePlugin(): Plugin {
+  const handle = (req: ReqLike, res: ResLike, next: NextLike) => {
+    const path = (req.url ?? '').split('?')[0];
+    if (path !== '/api/infer' && path !== '/api/supplement' && path !== '/api/edit') {
+      next();
+      return;
+    }
+    res.setHeader('Content-Type', 'application/json');
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.method !== 'POST') {
+      res.statusCode = 405;
+      res.end(JSON.stringify({ ok: false, reason: 'POST only' }));
+      return;
+    }
+    let body = '';
+    let tooBig = false;
+    req.on('data', (chunk) => {
+      body += chunk.toString();
+      if (body.length > 120000) tooBig = true;
+    });
+    req.on('end', () => {
+      void (async () => {
+        if (tooBig) {
+          res.statusCode = 413;
+          res.end(JSON.stringify({ ok: false, reason: 'too big' }));
+          return;
+        }
+        let raw = '';
+        let parsedBody: { raw?: unknown; instruction?: unknown; session?: unknown } = {};
+        try {
+          parsedBody = JSON.parse(body || '{}') as { raw?: unknown; instruction?: unknown; session?: unknown };
+          if (typeof parsedBody.raw === 'string') raw = parsedBody.raw.slice(0, 20000);
+        } catch {
+          res.statusCode = 400;
+          res.end(JSON.stringify({ ok: false, reason: 'bad json' }));
+          return;
+        }
+        if (path === '/api/edit') {
+          const instruction = typeof parsedBody.instruction === 'string' ? parsedBody.instruction.slice(0, 800) : '';
+          const snapshot = parsedBody.session && typeof parsedBody.session === 'object' ? (parsedBody.session as Record<string, unknown>) : {};
+          const config = readFreeLaneConfig(process.env);
+          if (!config) {
+            res.end(JSON.stringify({ ok: false, source: 'local', reason: 'no model configured' }));
+            return;
+          }
+          if (instruction.trim().length < 2) {
+            res.end(JSON.stringify({ ok: false, source: 'local', reason: 'empty edit' }));
+            return;
+          }
+          const reply = await callEditModel(instruction, snapshot, config);
+          res.end(JSON.stringify(reply));
+          return;
+        }
+        if (path === '/api/supplement') {
+          if (process.env.VORTEX_SUPPLEMENT === 'off') {
+            res.end(JSON.stringify({ ok: false, reason: 'supplement off' }));
+            return;
+          }
+          const key = raw.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 200);
+          const hit = supplementCache.get(key);
+          if (hit && Date.now() - hit.at < 10 * 60 * 1000) {
+            res.end(JSON.stringify({ ok: true, cards: hit.cards, cached: true }));
+            return;
+          }
+          try {
+            const cards = await searchGithubReferences(raw);
+            if (cards.length > 0) supplementCache.set(key, { at: Date.now(), cards });
+            res.end(JSON.stringify({ ok: cards.length > 0, cards, reason: cards.length ? undefined : 'no repo found' }));
+          } catch (error) {
+            const reason = error instanceof Error ? error.message.slice(0, 80) : 'supplement offline';
+            res.end(JSON.stringify({ ok: false, cards: [], reason }));
+          }
+          return;
+        }
+        const local = inferLocal(raw);
+        const config = readFreeLaneConfig(process.env);
+        if (!config) {
+          res.end(JSON.stringify({ ok: false, source: 'local', reason: 'no model configured' }));
+          return;
+        }
+        const call = await callFreeLane(raw, local, config);
+        if (!call.ok) {
+          res.end(JSON.stringify({ ok: false, source: 'local', model: config.label, reason: call.reason }));
+          return;
+        }
+        const result = call.result;
+        res.end(
+          JSON.stringify({
+            ok: true,
+            source: 'model',
+            model: call.model ?? config.label,
+            payload: {
+              brief: result.brief,
+              functions: result.functions,
+              nonGoals: result.nonGoals,
+              look: result.look,
+              stackId: result.stackId,
+            },
+          }),
+        );
+      })();
+    });
+  };
+  return {
+    name: 'vortex-free-lane',
+    configureServer(server) {
+      server.middlewares.use(handle);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(handle);
+    },
+  };
+}
 
 // Extra hostnames for the preview proxy come from the process env (never committed).
 const extraHosts = (process.env.VORTEX_ALLOWED_HOSTS ?? '')
@@ -9,7 +152,15 @@ const extraHosts = (process.env.VORTEX_ALLOWED_HOSTS ?? '')
 const allowedHosts = extraHosts.length > 0 ? extraHosts : undefined;
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), freeLanePlugin()],
   server: { host: '0.0.0.0', port: 3000, allowedHosts },
   preview: { host: '0.0.0.0', port: 4173, allowedHosts },
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        legacy: 'legacy.html',
+      },
+    },
+  },
 });

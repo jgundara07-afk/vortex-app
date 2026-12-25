@@ -1,10 +1,64 @@
 # Vortex
 
-Vortex turns a messy idea into a 12-section PRD and a 12-part prompt for a coding tool. It runs in the browser and from a terminal. Everything uses local rules: no account, no server, no model key, nothing sent.
+## Vortex V4 (current, 2026-12-25)
+
+One screen: messy idea -> editable assumptions -> compiled prompt -> stream edit with line-level diffs -> 11-rule acceptance linter -> copy or download `prompt.md`, plus the ranked 71-card reference library, stack pick and input dial. The full loop works with local rules and no key.
+
+### Reference library
+
+- 71 real public product pages: landing 7, dashboard 7, booking 7, commerce 7, social 7, music 8, game 7, portfolio 7, tool 7, mobile 7.
+- Each card has a local screenshot (`public/library/<id>.jpg`, every file under 400 KB), measured colour tokens, type scale, spacing, layout pattern, components, stack and a one-line why.
+- Typing an idea ranks the whole library for that idea (category hints, functions, tags, light/dark tone). Booking shows Square Appointments, Booksy, Fresha first; music shows Apple Music, Deezer, Audius first.
+- Pick any card as the base; mix one accent colour from another card. The selected card's tokens, layout, components, stack and source link show in the detail panel.
+- Category tabs filter with counts. `Find more online` (and auto when the top match is weak) asks `/api/supplement` for public GitHub repos: no key, no login, real GitHub images. If offline or nothing fits, the local library stays as the floor.
+- Rebuild the library with `node scripts/harvest-refs.mjs` (Playwright Chromium, writes `public/library/`, `src/v2/library.generated.ts`, `scripts/library-harvest-report.json`). Source candidates and curated copy are in `scripts/library-seed.mjs`.
+
+### Optional live supplement
+
+The supplement uses the public GitHub search API on the server (`POST /api/supplement`), needs no key, and caches results for 10 minutes. Set `VORTEX_SUPPLEMENT=off` to disable it. The app works with zero network: the 71-card local library and local ranking are always available.
+
+### Install and run (one command after clone)
+
+Needs Node 20 or newer. In PowerShell, macOS or Linux:
+
+```bash
+npm start
+```
+
+`npm start` installs packages on the first run, starts the app and opens http://localhost:3000. No build step and no separate server. The old v3.1 flow stays at http://localhost:3000/legacy.html.
+
+### Optional free model lane
+
+The app works with no model and no key. Local rules are the always-on floor. To add a free or local OpenAI-compatible model, set env before `npm start` (one of these):
+
+- Local Ollama: `OLLAMA_HOST=127.0.0.1:11434` (optional `VORTEX_FREE_MODEL`, default `llama3.2`)
+- Any OpenAI-compatible endpoint: `VORTEX_FREE_MODEL_URL`, `VORTEX_FREE_MODEL`, optional `VORTEX_FREE_MODEL_KEY`
+- OpenRouter: `OPENROUTER_API_KEY`, optional `VORTEX_FREE_MODEL` (default `meta-llama/llama-3.3-70b-instruct:free`)
+
+The key stays on the server and is never returned to the browser. If the model is missing, slow or returns bad JSON, the screen uses the local result. Never put a key in a committed file.
+
+### V4 loop
+
+- **Prompt compile:** the idea, assumptions, picked and mixed card tokens, ranked references and stack compile into one prompt block. It names hex tokens, layout rules, anti-slop law, the picked reference card, stack and the screenshot loop. Copy prompt or download `prompt.md`.
+- **Paste for a CLI:** the Copy prompt line targets Claude Code, Codex or OpenCode, and a real repo CLI line is shown beside it: `node bin/vortex.mjs "<idea>" --tool <tool> --out .vortex`.
+- **Stream edit:** type an edit in plain English (for example `rename to Comb Studio`, `add SMS reminder 24 hours before each booking`, `remove loyalty points`). The prompt updates at once and the Changes side shows a line-level diff with Accept or Revert. Local rules are the floor; `POST /api/edit` is the single optional model adapter.
+- **Acceptance linter:** 11 deterministic blocking checks run over the prompt. Each shows PASS or FAIL, the matched text and a Fix button on failure (one click, corrected text shown). Copy and download stay locked until all checks pass and no change is pending.
+- **Kept from earlier slices:** assumptions line, max 3 questions, stack pick, input dial, ranked library, accent mixing and anti-slop law.
+
+### v2/v4 files
+
+- `src/v2/` — screen (`App.tsx`), prompt compiler wrapper (`compileV2.ts`), local inference (`infer.ts`), free lane adapter (`freeLane.ts`), library access and accents (`library.ts`), generated card data (`library.generated.ts`), ranking (`rank.ts`), cards and legacy look mapping (`refcards.ts`), live supplement (`supplement.ts`), acceptance linter and one-click fixes (`lint.ts`), local stream edit rules and line diff (`streamEdit.ts`), single edit adapter (`editAdapter.ts`), scope edit (`scope.ts`), storage, tokens (`v2.css`).
+- `public/library/*.jpg` — 71 real homepage screenshots (local, < 400 KB each). Old 6 style-board renders stay in `public/refs/` for legacy tests only.
+- `docs/screenshots/v4/` — fresh 1440 and 375 browser captures from `BASE=http://127.0.0.1:3001 npm run shots:v2`: accepted stream edit (`1440.png`, `1440-fold.png`, `375.png`, `375-fold.png`), lint fail and one-click fix (`1440-fixed-fold.png`, `375-fixed-fold.png`) and the music ranking proof (`1440-music.png`, `1440-music-fold.png`). Older V2 captures stay in `docs/screenshots/v2/`.
+- Reused engines: `src/v3/compile.ts` (12-part prompt), `src/v3/linter.ts`, `src/v3/schema.ts`, `src/v3/stacks.ts`, `src/v3/extract.ts`, `bin/vortex.mjs`, existing tests.
+
+## Old flow (v3.1, kept at /legacy.html)
+
+Vortex v3.1 turns a messy idea into a 12-section PRD and a 12-part prompt for a coding tool. It runs in the browser and from a terminal. Everything uses local rules: no account, no server, no model key, nothing sent.
 
 The full specification is in [docs/SPEC.md](docs/SPEC.md). Design rules are in [DESIGN.md](DESIGN.md). Repo rules and history are in [AGENTS.md](AGENTS.md).
 
-## Run it
+### Run it
 
 Needs Node 22.18 or newer.
 
@@ -13,9 +67,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
-
-Open the page and the idea box already has focus.
+Open http://localhost:3000/legacy.html.
 
 ## Fast keyboard path
 
