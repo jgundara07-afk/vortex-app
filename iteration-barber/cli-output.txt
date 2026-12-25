@@ -1,0 +1,91 @@
+$ vortex run "<barber fixture>" --tool opencode --out .vortex --no-paste --json  -> exit 0
+$ vortex iterate --tool opencode --out .vortex --json --not-like "the booking form is too long" --change "make it fewer steps" --add "add a text reminder"  -> exit 0
+
+--- iterate JSON ---
+{
+  "iteration": 1,
+  "title": "Barber Booking App",
+  "summary": "Booking form: reduce to 2 steps Add an opt-in text reminder for bookings Rewrite visible copy to plain labels only",
+  "classifications": [
+    "dislike: remove",
+    "change: replace",
+    "add: improve"
+  ],
+  "keep": [
+    "Service list with name, duration and price",
+    "Pricing and deposit display",
+    "Booking records, reference and slot rule",
+    "Manage Booking reschedule and cancel",
+    "Accepted palette and design tokens",
+    "Owner day view"
+  ],
+  "doNotTouch": [
+    "Anti-slop block and every ban in it",
+    "Colour tokens not named in this delta",
+    "Data schema and migrations unless named above",
+    "Accepted recommendations listed in Keep exactly",
+    "Stack choice and build commands",
+    "Slot uniqueness rule and booking reference format"
+  ],
+  "remove": [
+    "Separate service step and separate time step.",
+    "Duplicate confirmation summary block.",
+    "No existing booking field removed.",
+    "Filler paragraphs in the app chrome.",
+    "Repeated counts."
+  ],
+  "add": [
+    "Inline field errors on the Confirm step.",
+    "Two-step progress label.",
+    "Opt-in text reminder checkbox with consent copy.",
+    "Reminder record with send_at and sent_at.",
+    "Action-named buttons and recovery error copy."
+  ],
+  "files": [
+    "src/features/booking/BookingForm.tsx",
+    "src/features/booking/ConfirmStep.tsx",
+    "src/lib/validation.ts",
+    "src/features/booking/reminder.ts",
+    "src/features/booking/ManageBooking.tsx",
+    "prisma/schema.prisma",
+    "src/components/EmptyState.tsx",
+    "src/features/library/LibraryList.tsx"
+  ],
+  "tokens": [
+    "header 64px",
+    "content max 1120px",
+    "slot control 44px height",
+    "radius 8px controls",
+    "spacing 16px/24px",
+    "control radius 8px",
+    "accent #7B2D8E primary action",
+    "body 15px",
+    "spacing 16px",
+    "meta 12px",
+    "body 14px",
+    "ink #F4F0FF",
+    "soft #A99BC7"
+  ],
+  "acceptance": [
+    "A client can pick a service and slot on one screen and confirm in step 2.",
+    "Empty name or phone shows an inline error naming the field and keeps typed input.",
+    "Confirm without the opt-in box creates no reminder.",
+    "With opt-in, one reminder row is created at starts_at minus 24h and Manage Booking shows reminder status.",
+    "Consent copy names STOP and the cost line is visible before confirm.",
+    "No filler paragraph remains in app chrome; every button label names its action.",
+    "Run npm run typecheck, npm test and npm run build. Each exits 0.",
+    "Take new screenshots at 1440 x 900 and 375 x 812 and score the visual rubric again. Fix deltas with a maximum of 3 visual passes.",
+    "Include Keep exactly items in the regression check and prove each one still works."
+  ],
+  "lint": {
+    "passed": 11,
+    "total": 11
+  },
+  "deltaPath": ".vortex/iterations/01-delta.md",
+  "sentMessage": "Send delta: apply .vortex/iterations/01-delta.md (Booking form: reduce to 2 steps Add an opt-in text reminder for bookings Rewrite visible copy to plain labels only). Read it in full, plus .vortex/VORTEX-PROMPT.md. Keep exactly and do not touch lists are in the delta. Do not compress or summarize. Run the acceptance checks, screenshot checkpoint, visual rubric, report percentage before and after, blocked, decision, then stop and wait.",
+  "mechanism": "fallback",
+  "sent": false,
+  "note": "No session ID. Manual command after confirming the right session in this folder: opencode run --continue \"Send delta: apply .vortex/iterations/01-delta.md (Booking form: reduce to 2 steps Add an opt-in text reminder for bookings Rewrite visible copy to plain labels only). Read it in full, plus .vortex/VORTEX-PROMPT.md. Keep exactly and do not touch lists are in the delta. Do not compress or summarize. Run the acceptance checks, screenshot checkpoint, visual rubric, report percentage before and after, blocked, decision, then stop and wait.\"",
+  "percentageBefore": 70,
+  "percentageAfter": 78
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy Music Library - first pass (before)</title>
+<style>
+@font-face{font-family:'Inter';src:url('fonts/Inter.ttf') format('truetype');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ffffff;color:#111827;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;overflow:hidden}
+.banner{height:38px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.app{display:flex;height:calc(100vh - 38px - 96px);position:relative}
+.lines{position:absolute;inset:0;z-index:3;pointer-events:none}
+.side{width:210px;background:#f8fafc;border-right:1px solid #e5e7eb;padding:18px 14px}
+.logo{font-weight:900;font-size:20px;background:linear-gradient(90deg,#7c3aed,#ec4899);-webkit-background-clip:text;color:transparent;margin-bottom:16px}
+.side a{display:block;color:#4b5563;text-decoration:none;padding:9px 8px;border-radius:6px;font-size:13px}
+.side a.on{background:#ede9fe;color:#5b21b6;font-weight:700}
+.main{flex:1;padding:22px 28px;overflow:hidden;position:relative;z-index:1}
+.topline{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+h1{font-size:22px;font-weight:800}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search input{height:36px;width:230px;border:1px solid #d1d5db;border-radius:18px;padding:0 12px;font-size:12px}
+.cta{height:36px;padding:0 16px;border:0;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:700;box-shadow:0 0 24px rgba(236,72,153,.75)}
+.filler{color:#6b7280;font-size:12px;line-height:1.6;margin-bottom:14px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:8px}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
+.card b{display:block;font-size:11px;margin-top:6px}
+.card span{font-size:10px;color:#6b7280}
+.tbl{width:100%;border-collapse:collapse;position:relative;z-index:1}
+.tbl th{font-size:10px;text-transform:uppercase;color:#9ca3af;text-align:left;padding:6px 4px;border-bottom:1px solid #e5e7eb}
+.tbl td{padding:10px 4px;border-bottom:1px solid #f1f5f9;font-size:12px}
+.tbl td.art{color:#6b7280}
+.tbl td.time,.tbl td.plays{color:#9ca3af;font-size:11px}
+.player{position:fixed;left:0;right:0;bottom:0;height:96px;background:#111827;color:#fff;display:flex;align-items:center;gap:18px;padding:0 24px;box-shadow:0 -8px 40px rgba(124,58,237,.8)}
+.player img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.player .t{font-size:13px;font-weight:700}
+.player .a{font-size:11px;color:#9ca3af}
+.player .bar{flex:1;height:5px;border-radius:3px;background:#374151;position:relative}
+.player .bar i{position:absolute;left:0;top:0;bottom:0;width:36%;border-radius:3px;background:linear-gradient(90deg,#7c3aed,#ec4899)}
+.player button{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:16px}
+@media(max-width:800px){.side{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl th:nth-child(4),.tbl td:nth-child(4),.tbl th:nth-child(5),.tbl td:nth-child(5){display:none}.main{padding:16px}.search input{width:130px}.player .bar{display:none}}
+</style>
+</head>
+<body>
+<div class="banner">Welcome to your ultimate music experience - the best way to enjoy your local library!</div>
+<div class="app">
+  <aside class="side">
+    <div class="logo">Galaxy</div>
+    <a class="on" href="#">Home</a>
+    <a href="#">Library</a>
+    <a href="#">Galaxy</a>
+    <a href="#">Playlists</a>
+    <a href="#">Import</a>
+    <a href="#">Stats</a>
+    <a href="#">Settings</a>
+  </aside>
+  <svg class="lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#a78bfa" stroke-width="1" opacity=".8">
+      <path d="M360 310 L520 170 L760 250 L920 130 L1100 290 L1300 160"/>
+      <path d="M520 170 L700 470 L920 130 L1050 520 L1300 420"/>
+      <path d="M360 560 L700 470 L1050 520 L1300 640"/>
+      <circle cx="360" cy="310" r="4" fill="#c4b5fd"/><circle cx="520" cy="170" r="4" fill="#c4b5fd"/><circle cx="760" cy="250" r="4" fill="#c4b5fd"/><circle cx="920" cy="130" r="4" fill="#c4b5fd"/><circle cx="1100" cy="290" r="4" fill="#c4b5fd"/><circle cx="1300" cy="160" r="4" fill="#c4b5fd"/><circle cx="700" cy="470" r="4" fill="#c4b5fd"/><circle cx="1050" cy="520" r="4" fill="#c4b5fd"/><circle cx="1300" cy="640" r="4" fill="#c4b5fd"/>
+    </g>
+  </svg>
+  <main class="main">
+    <div class="topline">
+      <h1>Your Music</h1>
+      <div class="search"><input placeholder="Search everything..."><button class="cta">Add Music Now</button></div>
+    </div>
+    <p class="filler">Your music, your way. Browse your entire collection in one beautiful place, build playlists for every mood, and enjoy a stunning galaxy theme designed to make listening magical. Everything is saved locally so your library is always with you.</p>
+    <div class="grid">
+      <div class="card"><img src="covers/apple-music.jpg" alt=""><b>Blue Hour</b><span>Mira Vance</span></div>
+      <div class="card"><img src="covers/apple-music.jpg" alt=""><b>Blue Hour</b><span>Mira Vance</span></div>
+      <div class="card"><img src="covers/apple-music.jpg" alt=""><b>Blue Hour</b><span>Mira Vance</span></div>
+      <div class="card"><img src="covers/deezer.jpg" alt=""><b>Night Drive</b><span>Low Orbit</span></div>
+      <div class="card"><img src="covers/deezer.jpg" alt=""><b>Night Drive</b><span>Low Orbit</span></div>
+      <div class="card"><img src="covers/deezer.jpg" alt=""><b>Night Drive</b><span>Low Orbit</span></div>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Title</th><th>Artist</th><th>Album</th><th>Time</th><th>Plays</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Blue Hour</td><td class="art">Mira Vance</td><td class="art">Blue Hour</td><td class="time">3:42</td><td class="plays">214</td></tr>
+        <tr><td>2</td><td>Blue Hour</td><td class="art">Mira Vance</td><td class="art">Blue Hour</td><td class="time">3:42</td><td class="plays">214</td></tr>
+        <tr><td>3</td><td>Night Drive</td><td class="art">Low Orbit</td><td class="art">Night Drive</td><td class="time">4:08</td><td class="plays">187</td></tr>
+        <tr><td>4</td><td>Night Drive</td><td class="art">Low Orbit</td><td class="art">Night Drive</td><td class="time">4:08</td><td class="plays">187</td></tr>
+        <tr><td>5</td><td>Blue Hour</td><td class="art">Mira Vance</td><td class="art">Blue Hour</td><td class="time">3:42</td><td class="plays">214</td></tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+<footer class="player">
+  <img src="covers/apple-music.jpg" alt="">
+  <div><div class="t">Blue Hour</div><div class="a">Mira Vance</div></div>
+  <div class="bar"><i></i></div>
+  <button aria-label="Play">&#9654;</button>
+</footer>
+</body>
+</html>

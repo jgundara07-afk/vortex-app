@@ -1,0 +1,4 @@
+Galaxy narrow 60: transcript-galaxy-narrow-60.txt (5 frames)
+Galaxy wide 120: transcript-galaxy-wide-120.txt (5 frames)
+Barber narrow 60: transcript-barber-narrow-60.txt (5 frames)
+Barber wide 120: transcript-barber-wide-120.txt (5 frames)

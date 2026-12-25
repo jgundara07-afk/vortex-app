@@ -1,0 +1,46 @@
+# Slice 2 beginner defaults path (automated)
+
+Path: start with the idea prefilled, press Enter through the labeled defaults and readback, press a (Accept all) on the clarity board, reach Plan.
+Key presses to Plan: 18
+Stage reached: plan
+Automated run time to Plan: 17 ms (this is a key-path measurement, not a human trial; by inspection the path is 6 groups with defaults preselected and one Accept all key, estimated well under 3 minutes for a human).
+
+--- Plan screen at 100 columns ---
+V O R T E X  v13.0.0                                                                        Plan 92%
+=====================================---
+
+Galaxy Music Library
+Category: music  Skill: Beginner  Time: one day
+
+Product: build a private music app to own music, import local audio files and YouTube links,
+playlists, album covers, look like space, dark calm galaxy cluster of stars holding music that
+glows, private only, Windows, not piracy, metadata fixing yes. For just me, private use.
+Success: the core task works and acceptance checks pass.
+Design: Galaxy night. Ground #120E1E, surface #1B1530, accent #7B2D8E, ink #F4F0FF. Base
+reference Deezer (https://www.deezer.com).
+Stack: Tauri, React, TypeScript, Tailwind, Zustand, TanStack Query, Radix, Motion, Canvas,
+SQLite.
+Screens: Add Music, List Library, Galaxy Theme, Album, Playlist, Search, Now Playing, Stats,
+Settings, Metadata Editor.
+
+Assumptions
+1. Name: Galaxy Music Library
+2. Build: build a private music app to own music, import local audio files and YouTube links, playli
+3. Who it is for: just me, private use
+4. Main things it should do: import local audio files and allowed YouTube links into owned files, in
+5. Look and feel: dark music with recommended reference
+6. What success means: a beginner can add, play, find and sort loved music in one day, with a budget
+7. What it must not be: piracy, public sharing, social feed, recommendation algorithm, fake data  [d
+8. Skill level: Beginner
+9. Time budget: one day  [default]
+10. Platform: Windows desktop for now
+11. Stack: Tauri, React, TypeScript, Tailwind, Zustand, TanStack Query, SQLite  [default]
+
+Taste: dark, simple, tyrian  (press t to reset the line)
+Prompt check: 24/24 pass  3657 words
+
+Build with Chat   Copy prompt   Write files
+b build  c copy prompt  w write files  d write spec .md  e stream edit  Enter next  Esc back
+CLI: vortex run "build a private music app to own music, import l..." --tool chat
+
+Prompt check: 24/24 pass.

@@ -1,0 +1,332 @@
+{
+  "title": "Galaxy Music Library",
+  "category": "music",
+  "skill": "Beginner",
+  "counts": {
+    "shown": 6,
+    "expanded": 3,
+    "collapsed": 3,
+    "choices": 18,
+    "maxChoices": 3
+  },
+  "maxChoicesPerGroup": 3,
+  "beginnerGroupLimit": 6,
+  "fontsOffered": [
+    {
+      "id": "space-grotesk",
+      "name": "Space Grotesk + IBM Plex Mono",
+      "display": "Space Grotesk",
+      "bannedDefault": false
+    },
+    {
+      "id": "archivo",
+      "name": "Archivo + IBM Plex Mono",
+      "display": "Archivo",
+      "bannedDefault": false
+    },
+    {
+      "id": "instrument",
+      "name": "Instrument Sans + JetBrains Mono",
+      "display": "Instrument Sans",
+      "bannedDefault": false
+    }
+  ],
+  "materialsOffered": [
+    {
+      "id": "star-depth",
+      "name": "Tactile star depth"
+    },
+    {
+      "id": "muted-panel",
+      "name": "Solid muted panels"
+    },
+    {
+      "id": "paper-ledger",
+      "name": "Paper ledger"
+    }
+  ],
+  "selectedFont": [
+    "space-grotesk"
+  ],
+  "selectedMaterial": [
+    "star-depth"
+  ],
+  "groups": [
+    {
+      "id": "look",
+      "label": "Look references",
+      "clarity": "clear",
+      "clarityReason": "Your look answer and category pick a clear base reference.",
+      "state": "collapsed with check",
+      "why": "Base reference Deezer: Near-black music UI with album art as the colour.",
+      "change": "See all 71",
+      "source": "https://www.deezer.com",
+      "selected": [
+        "deezer"
+      ],
+      "choices": [
+        {
+          "id": "deezer",
+          "label": "Deezer (music)",
+          "why": "dark ground fits your taste; music words in idea",
+          "source": "https://www.deezer.com",
+          "cost": "Free",
+          "time": "adapt at build"
+        },
+        {
+          "id": "soundcloud",
+          "label": "SoundCloud (music)",
+          "why": "dark ground fits your taste; music words in idea",
+          "source": "https://soundcloud.com",
+          "cost": "Free",
+          "time": "adapt at build"
+        },
+        {
+          "id": "splice",
+          "label": "Splice (music)",
+          "why": "dark ground fits your taste; music words in idea",
+          "source": "https://splice.com",
+          "cost": "Free",
+          "time": "adapt at build"
+        }
+      ]
+    },
+    {
+      "id": "font",
+      "label": "Font",
+      "clarity": "unclear",
+      "clarityReason": "Font character is taste-defining and no font was named. Inter is not the default.",
+      "state": "expanded",
+      "why": "Space Grotesk + IBM Plex Mono: Geometric display with personality. Mono metadata labels stay small and calm. F...",
+      "change": "Change",
+      "source": "Google Fonts, open licence",
+      "selected": [
+        "space-grotesk"
+      ],
+      "choices": [
+        {
+          "id": "space-grotesk",
+          "label": "Space Grotesk + IBM Plex Mono",
+          "why": "Geometric display with personality. Mono metadata labels stay small and calm. Fits a dark space mood without the generic default.",
+          "source": "Google Fonts, open licence",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "archivo",
+          "label": "Archivo + IBM Plex Mono",
+          "why": "Tight grotesque built for dense lists and clear headings. Calm for booking and utility screens.",
+          "source": "Google Fonts, open licence",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "instrument",
+          "label": "Instrument Sans + JetBrains Mono",
+          "why": "Warmer editorial text with a precise mono label. Good for gallery and portfolio screens.",
+          "source": "Google Fonts, open licence",
+          "cost": "Free",
+          "time": "included"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "clarity": "unclear",
+      "clarityReason": "Palette is taste-defining and no colour was named.",
+      "state": "expanded",
+      "why": "Galaxy night: Muted dark purple ground with a soft lilac glow. Fits the space and galaxy look...",
+      "change": "Change",
+      "source": "Vortex local palette rules",
+      "selected": [
+        "galaxy"
+      ],
+      "choices": [
+        {
+          "id": "galaxy",
+          "label": "Galaxy night",
+          "why": "Muted dark purple ground with a soft lilac glow. Fits the space and galaxy look words in the answers.",
+          "source": "Vortex local palette rules",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "tyrian",
+          "label": "Muted tyrian dark",
+          "why": "Dark calm ground with one tyrian accent. Reads well in low light and keeps long sessions easy on the eyes.",
+          "source": "Vortex local palette rules",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "slate",
+          "label": "Night slate",
+          "why": "Cool dark slate with a clear blue accent. Fits calm utility tools and dense data screens.",
+          "source": "Vortex local palette rules",
+          "cost": "Free",
+          "time": "included"
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "clarity": "unclear",
+      "clarityReason": "Your look words describe a mood but not the material, light and depth recipe.",
+      "state": "expanded",
+      "why": "Tactile star depth: Star canvas sits behind solid panels. Varied star size and brightness, slow twi...",
+      "change": "Change",
+      "source": "Vortex material recipe",
+      "selected": [
+        "star-depth"
+      ],
+      "choices": [
+        {
+          "id": "star-depth",
+          "label": "Tactile star depth",
+          "why": "Star canvas sits behind solid panels. Varied star size and brightness, slow twinkle, muted nebula only as depth. No constellation lines across text.",
+          "source": "Vortex material recipe",
+          "cost": "Free",
+          "time": "30 min"
+        },
+        {
+          "id": "muted-panel",
+          "label": "Solid muted panels",
+          "why": "Flat dark surfaces with hairline borders. Fast to read, no texture.",
+          "source": "Vortex material recipe",
+          "cost": "Free",
+          "time": "30 min"
+        },
+        {
+          "id": "paper-ledger",
+          "label": "Paper ledger",
+          "why": "Warm paper surface with ruled rows and crisp ink. Fits booking and list tools.",
+          "source": "Vortex material recipe",
+          "cost": "Free",
+          "time": "30 min"
+        }
+      ]
+    },
+    {
+      "id": "screens",
+      "label": "Screens and flow",
+      "clarity": "clear",
+      "clarityReason": "The music screen map is clear from the idea and category.",
+      "state": "collapsed with check",
+      "why": "Add Music, List Library, Galaxy Theme, Album, Playlist, Search, Now Playing, Stats, Settings, Metadata Editor",
+      "change": "Change",
+      "source": "Inferred from answers and category",
+      "selected": [
+        "Add Music",
+        "List Library",
+        "Galaxy Theme",
+        "Album",
+        "Playlist",
+        "Search",
+        "Now Playing",
+        "Stats",
+        "Settings",
+        "Metadata Editor"
+      ],
+      "choices": [
+        {
+          "id": "Add Music",
+          "label": "Add Music",
+          "why": "Add files or an allowed link to the library. Music need.",
+          "source": "Inferred from answers and category",
+          "cost": "Free",
+          "time": "core build"
+        },
+        {
+          "id": "List Library",
+          "label": "List Library",
+          "why": "Open a track or album. Music need.",
+          "source": "Inferred from answers and category",
+          "cost": "Free",
+          "time": "core build"
+        },
+        {
+          "id": "Galaxy Theme",
+          "label": "Galaxy Theme",
+          "why": "Return to list view. Music need.",
+          "source": "Inferred from answers and category",
+          "cost": "Free",
+          "time": "core build"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Build pieces",
+      "clarity": "clear",
+      "clarityReason": "Proven pieces are selected from the category. Safe default, details available on change.",
+      "state": "collapsed with check",
+      "why": "Tauri desktop shell, React and TypeScript, SQLite local database and 3 more",
+      "change": "Change",
+      "source": "Vortex stack library",
+      "selected": [
+        "tauri",
+        "react",
+        "sqlite",
+        "ffmpeg",
+        "musicbrainz",
+        "zustand"
+      ],
+      "choices": [
+        {
+          "id": "tauri",
+          "label": "Tauri desktop shell",
+          "why": "Small Windows desktop app with a native file dialog.",
+          "source": "tauri.app",
+          "cost": "Free",
+          "time": "1 h"
+        },
+        {
+          "id": "react",
+          "label": "React and TypeScript",
+          "why": "Screens as components with typed data.",
+          "source": "react.dev",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "sqlite",
+          "label": "SQLite local database",
+          "why": "Track and playlist data stays on this machine and survives restart.",
+          "source": "sqlite.org",
+          "cost": "Free",
+          "time": "1 h"
+        }
+      ]
+    }
+  ],
+  "allGroupIds": [
+    "look",
+    "font",
+    "color",
+    "material",
+    "screens",
+    "features",
+    "build",
+    "stack",
+    "success"
+  ],
+  "seeAllExtra": [
+    {
+      "id": "features",
+      "label": "Features",
+      "clarity": "clear"
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "clarity": "clear"
+    },
+    {
+      "id": "success",
+      "label": "Success checks",
+      "clarity": "clear"
+    }
+  ]
+}

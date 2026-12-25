@@ -1,0 +1,131 @@
++ export HOME=/tmp/fresh-home USERPROFILE=/tmp/fresh-home npm_config_prefix=/tmp/npm-global PATH=/tmp/npm-global/bin:/workspace/homes/ffe2ce23bb11a6b68cff33df/.bun/bin:/workspace/homes/ffe2ce23bb11a6b68cff33df/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/opt/freebuff/toolchains/bun/1.3.14/bin:/opt/freebuff/ffmpeg/b6.1.1:/opt/freebuff/ffmpeg/bin
++ HOME=/tmp/fresh-home
++ USERPROFILE=/tmp/fresh-home
++ npm_config_prefix=/tmp/npm-global
++ PATH=/tmp/npm-global/bin:/workspace/homes/ffe2ce23bb11a6b68cff33df/.bun/bin:/workspace/homes/ffe2ce23bb11a6b68cff33df/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/opt/freebuff/toolchains/bun/1.3.14/bin:/opt/freebuff/ffmpeg/b6.1.1:/opt/freebuff/ffmpeg/bin
++ git clone -q file:///workspace/chats/ffe2ce23bb11a6b68cff33df/vortex-app /tmp/fresh-v13
++ cd /tmp/fresh-v13
++ npm install
++ tail -3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
++ npm link
++ tail -2
+
+found 0 vulnerabilities
++ which vortex
+/tmp/npm-global/bin/vortex
++ vortex --version
+13.0.0
++ echo '--- vortex doctor ---'
+--- vortex doctor ---
++ vortex doctor
+Vortex 13.0.0 doctor
+PASS  Node 22.18 or newer
+      Node v24.22.1
+PASS  vortex on PATH
+      vortex 13.0.0 found on PATH
+PASS  Library data present
+      71 cards loaded with local screenshots in public/library/
+PASS  Taste file path
+      /tmp/fresh-v13/.vortex/taste.md (not created yet; seed taste is used)
+      Info: No fix needed. Taste lines are written after you accept a taste line in Vortex.
+PASS  Model lane or local mode
+      Local mode: local rules and library, no key needed.
+      Info: No fix needed. Optional: set OPENROUTER_API_KEY in the server or shell to enable the model lane.
+FAIL  OpenCode adapter (/vortex)
+      not installed. Auto-push: same-turn return via .vortex/DONE, then session push with opencode run --session ID if the host cannot wait, then clipboard fallback
+      Fix: Run: vortex install --opencode (add --project for the project copy). Auto-push: same-turn return via .vortex/DONE, then session push with opencode run --session ID if the host cannot wait, then clipboard fallback. Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool opencode --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+FAIL  Claude Code adapter (/vortex)
+      not installed. Auto-push: same-turn return via .vortex/DONE, then session push with claude -p --resume SESSION_ID if the host cannot wait, then clipboard fallback
+      Fix: Run: vortex install --claude (add --project for the project copy). Auto-push: same-turn return via .vortex/DONE, then session push with claude -p --resume SESSION_ID if the host cannot wait, then clipboard fallback. Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool claude --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+FAIL  Codex adapter ($vortex or the skills picker)
+      not installed. Auto-push: same-turn return via .vortex/DONE, then session push with codex exec resume SESSION_ID if the host cannot wait, then clipboard fallback
+      Fix: Run: vortex install --codex (add --project for the project copy). Auto-push: same-turn return via .vortex/DONE, then session push with codex exec resume SESSION_ID if the host cannot wait, then clipboard fallback. Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool codex --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+FAIL  Freebuff adapter (/vortex skill or /skills picker)
+      not installed. Auto-push: same-turn return via .vortex/DONE when Freebuff waits for the skill shell command, then clipboard fallback
+      Fix: Run: vortex install --freebuff (add --project for the project copy). Auto-push: same-turn return via .vortex/DONE when Freebuff waits for the skill shell command, then clipboard fallback. Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool freebuff --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+
+OpenCode auto-push: same-turn return via .vortex/DONE, then session push with opencode run --session ID if the host cannot wait, then clipboard fallback
+  Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool opencode --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+  Note: Same-turn needs OpenCode to keep the slash command shell process open until Vortex closes. Not verified against a live OpenCode install in this build.
+Claude Code auto-push: same-turn return via .vortex/DONE, then session push with claude -p --resume SESSION_ID if the host cannot wait, then clipboard fallback
+  Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool claude --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+  Note: Same-turn needs Claude Code to keep the skill shell process open until Vortex closes. Not verified against a live Claude Code install in this build.
+Codex auto-push: same-turn return via .vortex/DONE, then session push with codex exec resume SESSION_ID if the host cannot wait, then clipboard fallback
+  Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool codex --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+  Note: Codex uses $vortex or the skills picker, not a slash command. Same-turn not verified against a live Codex install in this build.
+Freebuff auto-push: same-turn return via .vortex/DONE when Freebuff waits for the skill shell command, then clipboard fallback
+  Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool freebuff --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+  Note: Freebuff runs installed skills as /vortex or via /skills. Same-turn not verified in a live Freebuff desktop session in this build.
+
+4 check(s) failed. Run the fix lines above.
++ echo '--- vortex install --all --yes ---'
+--- vortex install --all --yes ---
++ vortex install --all --yes
+Vortex 13.0.0 install (global)
+wrote     /tmp/fresh-home/.config/opencode/commands/vortex.md
+wrote     /tmp/fresh-home/.claude/skills/vortex/SKILL.md
+wrote     /tmp/fresh-home/.agents/skills/vortex/SKILL.md
+
+OpenCode: use /vortex in OpenCode. Auto-push: same-turn.
+Claude Code: use /vortex in Claude Code. Auto-push: same-turn.
+Codex: use $vortex or the skills picker (Codex has no custom /vortex slash command). Auto-push: same-turn.
+Freebuff: use /vortex (installed skill) or the /skills picker. Auto-push: same-turn.
+
+Adapters are launcher shims only. They open the Vortex app and read the finished prompt.
++ cd /tmp/fresh-first-project
++ echo '--- sample: vortex run barber booking app --tool opencode --stdout ---'
+--- sample: vortex run barber booking app --tool opencode --stdout ---
++ vortex run 'barber booking app' --tool opencode --stdout
++ echo 'exit: 0'
+exit: 0
++ cat /tmp/fresh-run-err.txt
++ tail -3
+vortex: clarifying (default used): You did not describe the look. Use a dark screen with the recommended reference? Chosen: dark booking with recommended reference
+vortex: clarifying (default used): Who opens this first? We will build for the main person you name. Chosen: just me, private use
+vortex: Barber Booking App - 2966 words - lint 24/24 - tool opencode - files in .vortex
+++ wc -w
++ echo 'prompt words: 2966'
+prompt words: 2966
++ ls .vortex .vortex/references
+.vortex:
+AGENTS.md
+REFERENCES.md
+VORTEX-PROMPT.md
+VORTEX-SPEC.md
+references
+references.json
+vortex-session.json
+
+.vortex/references:
+accent.png
+base.png
+font-specimen.png
+material.png
+palette.png
+
+--- vortex doctor (after vortex install --all --yes) ---
+Vortex 13.0.0 doctor
+PASS  Node 22.18 or newer
+      Node v24.22.1
+PASS  vortex on PATH
+      vortex 13.0.0 found on PATH
+PASS  Library data present
+      71 cards loaded with local screenshots in public/library/
+PASS  Taste file path
+      /workspace/chats/ffe2ce23bb11a6b68cff33df/vortex-app/.vortex/taste.md (not created yet; seed taste is used)
+      Info: No fix needed. Taste lines are written after you accept a taste line in Vortex.
+PASS  Model lane or local mode
+      Local mode: local rules and library, no key needed.
+      Info: No fix needed. Optional: set OPENROUTER_API_KEY in the server or shell to enable the model lane.
+PASS  OpenCode adapter (/vortex)
+      present: /tmp/fresh-home/.config/opencode/commands/vortex.md
+      Info: Auto-push: same-turn return via .vortex/DONE, then session push with opencode run --session ID if the host cannot wait, then clipboard fallback. Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool opencode --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+PASS  Claude Code adapter (/vortex)
+      present: /tmp/fresh-home/.claude/skills/vortex/SKILL.md
+      Info: Auto-push: same-turn return via .vortex/DONE, then session push with claude -p --resume SESSION_ID if the host cannot wait, then clipboard fallback. Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool claude --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md
+PASS  Codex adapter ($vortex or the skills picker)
+      present: /tmp/fresh-home/.agents/skills/vortex/SKILL.md
+      Info: Auto-push: same-turn return via .vortex/DONE, then session push with codex exec resume SESSION_ID if the host cannot wait, then clipboard fallback. Test: cd /tmp && mkdir -p vortex-test && cd vortex-test && vortex launch --tool codex --idea "test" --headless --auto-build && cat .vortex/DONE && cat .vortex/SENT.md

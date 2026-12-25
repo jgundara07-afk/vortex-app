@@ -1,0 +1,194 @@
+# Galaxy Music Library terminal transcript (120 columns, plain text, ANSI stripped)
+# Idea: build a private music app to own music, import local audio files and YouTube links, playlists, album covers, look like s...
+
+===== Idea prefilled (labeled defaults below) =====
+V O R T E X  v13.0.0                                                                                            Idea 11%
+====------------------------------------
+
+Question 1 of 9
+
+What do you want to build?
+
+Your slash idea: build a private music app to own music, import local audio files and YouTube links, playlists, album co
+Enter to keep the slash idea. Enter on an empty line to skip.
+> |
+
+arrows pick  Enter next  Esc back  Ctrl+C cancel
+
+===== Readback and assumptions =====
+V O R T E X  v13.0.0                                                                                        Readback 32%
+=============---------------------------
+
+Here is what I heard
+
+You want Galaxy Music Library: build a private music app to own music, import local audio files and YouTube links,
+playlists, album covers, look like space, dark calm galaxy cluster of stars holding music that glows, private only,
+Windows, not piracy, metadata fixing yes. It is for the main user described above. The main things it should do: run
+the core music task end to end. You did not state the look, so Vortex assumes a dark music screen. Success: the core
+task works and the acceptance checks pass. It must not be: ads, tracking, fake data or public sharing. Skill:
+Beginner. Time: one day.
+
+Assumptions (editable one line each)
+1. Name: Galaxy Music Library
+2. Build: build a private music app to own music, import local audio files and YouTube links, playlists, album covers, l
+3. Who it is for: music lovers who want to own their music  [default]
+4. Main things it should do: import local audio files and allowed YouTube links into owned files, instant stream, playli
+5. Look and feel: Dark music screen using the recommended music reference  [default]
+6. What success means: a beginner can add, play, find and sort loved music in one day, with a budget of 1000 tracks and 
+7. What it must not be: piracy, public sharing, social feed, recommendation algorithm, fake data  [default]
+8. Skill level: Beginner
+9. Time budget: one day  [default]
+10. Platform: Windows desktop for now
+11. Stack: Tauri, React, TypeScript, Tailwind, Zustand, TanStack Query, SQLite  [default]
+
+Read the assumptions. Type a number to edit one line, or press Enter to accept.
+Clarifying questions: 2 (maximum 3). Type a number to edit a line, Enter to accept. Esc back.
+
+===== Clarity recommendation board (selected collapsed, unclear expanded) =====
+V O R T E X  v13.0.0                                                                                 Recommendations 35%
+==============--------------------------
+
+Recommendations: 6 groups, 3 unclear expanded, 3 selected shown collapsed, max 3 choices first
+Overall plan for Galaxy Music Library. Selected decisions stay visible. Unclear taste rows open with choices. Nothing im
+
+> 1. [x] Look references: Base reference Deezer: Near-black music UI with album art as the colour.
+Selected - clarity clear: Your look answer and category pick a clear base reference. Source: https://www.deezer.com
+Change: press 1
+  2. [x] Font: Space Grotesk + IBM Plex Mono: Geometric display with personality. Mono metadata labels stay small and ca
+Expanded - clarity unclear: Font character is taste-defining and no font was named. Inter is not the default.
+Source: Google Fonts, open licence Change: press 2
+     [x] 1. Space Grotesk + IBM Plex Mono
+Why: Geometric display with personality. Mono metadata labels stay small and calm. Fits a dark space mood without
+the generic default. Source: Google Fonts, open licence Cost: Free Time: included
+Specimen: Specimen: Space Grotesk 32/700 Stellar Library 14/400 Track title IBM Plex Mono 12/500 TAGS
+     [ ] 2. Archivo + IBM Plex Mono
+Why: Tight grotesque built for dense lists and clear headings. Calm for booking and utility screens. Source: Google
+Fonts, open licence Cost: Free Time: included
+Specimen: Specimen: Archivo 32/700 Chair and Comb 14/400 Book a cut IBM Plex Mono 12/500 SERVICES
+     [ ] 3. Instrument Sans + JetBrains Mono
+Why: Warmer editorial text with a precise mono label. Good for gallery and portfolio screens. Source: Google Fonts,
+open licence Cost: Free Time: included
+Specimen: Specimen: Instrument Sans 32/700 Field Notes 14/400 Open the collection JetBrains Mono 12/500 INDEX
+  3. [x] Color: Galaxy night: Muted dark purple ground with a soft lilac glow. Fits the space and galaxy look...
+Expanded - clarity unclear: Palette is taste-defining and no colour was named. Source: Vortex local palette rules
+Change: press 3
+     [x] 1. Galaxy night
+Why: Muted dark purple ground with a soft lilac glow. Fits the space and galaxy look words in the answers. Source:
+Vortex local palette rules Cost: Free Time: included
+         [ground][surface][raised][soft][accent][bright]  ground #120E1E surface #1B1530 raised #241B42 ink #F4F0FF soft
+     [ ] 2. Muted tyrian dark
+Why: Dark calm ground with one tyrian accent. Reads well in low light and keeps long sessions easy on the eyes.
+Source: Vortex local palette rules Cost: Free Time: included
+         [ground][surface][raised][soft][accent][bright]  ground #171126 surface #211839 raised #2B2147 ink #F4F0FF soft
+     [ ] 3. Night slate
+Why: Cool dark slate with a clear blue accent. Fits calm utility tools and dense data screens. Source: Vortex local
+palette rules Cost: Free Time: included
+         [ground][surface][raised][soft][accent][bright]  ground #0F1420 surface #172033 raised #1F2B44 ink #F2F5FF soft
+  4. [x] Material: Tactile star depth: Star canvas sits behind solid panels. Varied star size and brightness, slow twi..
+Expanded - clarity unclear: Your look words describe a mood but not the material, light and depth recipe. Source:
+Vortex material recipe Change: press 4
+     [x] 1. Tactile star depth
+Why: Star canvas sits behind solid panels. Varied star size and brightness, slow twinkle, muted nebula only as
+depth. No constellation lines across text. Source: Vortex material recipe Cost: Free Time: 30 min
+Recipe: Layers from back to front: ground #120E1E, star canvas (120 stars, radius .6px to 1.8px, alpha .25 to .9,
+twinkle 3s to 6s), muted nebula glow at 8 percent opacity in one corner, content panels 96 percent solid surface.
+Panels stay solid enough for reading: surface #1B1530 at 96 percent over the star layer, 1px line #332A52. No
+constellation lines across text. Constellation lines stay out of the content area or are removed. Album covers sit
+as tactile objects: 8px shadow, 1px rim light, hover lift 2px in 150ms. Star canvas pauses when the window is hidden
+and stops under reduced motion.
+     [ ] 2. Solid muted panels
+Why: Flat dark surfaces with hairline borders. Fast to read, no texture. Source: Vortex material recipe Cost: Free
+Time: 30 min
+Recipe: Flat ground, surface one step lighter, 1px line borders, 8px shadow only on overlays. No gradients, no blur,
+no canvas layer.
+     [ ] 3. Paper ledger
+Why: Warm paper surface with ruled rows and crisp ink. Fits booking and list tools. Source: Vortex material recipe
+Cost: Free Time: 30 min
+Recipe: Ground #171126 dark ledger with raised row rules #382E57, 12px radius, no texture image. Row hover raises to
+surface in 120ms.
+  5. [x] Screens and flow: Add Music, List Library, Galaxy Theme, Album, Playlist, Search, Now Playing, Stats, Settings,
+Selected - clarity clear: The music screen map is clear from the idea and category. Source: Inferred from answers
+and category Change: press 5
+  6. [x] Build pieces: Tauri desktop shell, React and TypeScript, SQLite local database and 3 more
+Selected - clarity clear: Proven pieces are selected from the category. Safe default, details available on change.
+Source: Vortex stack library Change: press 6
+
+Up/down move  Enter expand or collapse  1-3 change or pick  a accept all  s skip all  v see all  o open  Esc back
+
+===== Plan and linter =====
+V O R T E X  v13.0.0                                                                                            Plan 92%
+=====================================---
+
+Galaxy Music Library
+Category: music  Skill: Beginner  Time: one day
+
+Product: build a private music app to own music, import local audio files and YouTube links, playlists, album
+covers, look like space, dark calm galaxy cluster of stars holding music that glows, private only, Windows, not
+piracy, metadata fixing yes. For just me, private use. Success: the core task works and acceptance checks pass.
+Design: Galaxy night. Ground #120E1E, surface #1B1530, accent #7B2D8E, ink #F4F0FF. Base reference Deezer
+(https://www.deezer.com).
+Stack: Tauri, React, TypeScript, Tailwind, Zustand, TanStack Query, Radix, Motion, Canvas, SQLite.
+Screens: Add Music, List Library, Galaxy Theme, Album, Playlist, Search, Now Playing, Stats, Settings, Metadata
+Editor.
+
+Assumptions
+1. Name: Galaxy Music Library
+2. Build: build a private music app to own music, import local audio files and YouTube links, playlists, album covers, l
+3. Who it is for: just me, private use
+4. Main things it should do: import local audio files and allowed YouTube links into owned files, instant stream, playli
+5. Look and feel: dark music with recommended reference
+6. What success means: a beginner can add, play, find and sort loved music in one day, with a budget of 1000 tracks and 
+7. What it must not be: piracy, public sharing, social feed, recommendation algorithm, fake data  [default]
+8. Skill level: Beginner
+9. Time budget: one day  [default]
+10. Platform: Windows desktop for now
+11. Stack: Tauri, React, TypeScript, Tailwind, Zustand, TanStack Query, SQLite  [default]
+
+Taste: dark, simple, tyrian  (press t to reset the line)
+Prompt check: 24/24 pass  3657 words
+
+Build with Chat   Copy prompt   Write files
+b build  c copy prompt  w write files  d write spec .md  e stream edit  Enter next  Esc back
+CLI: vortex run "build a private music app to own music, import l..." --tool chat
+
+Prompt check: 24/24 pass.
+
+===== Build loop =====
+V O R T E X  v13.0.0                                                                                            Plan 92%
+=====================================---
+
+Galaxy Music Library
+Category: music  Skill: Beginner  Time: one day
+
+Product: build a private music app to own music, import local audio files and YouTube links, playlists, album
+covers, look like space, dark calm galaxy cluster of stars holding music that glows, private only, Windows, not
+piracy, metadata fixing yes. For just me, private use. Success: the core task works and acceptance checks pass.
+Design: Galaxy night. Ground #120E1E, surface #1B1530, accent #7B2D8E, ink #F4F0FF. Base reference Deezer
+(https://www.deezer.com).
+Stack: Tauri, React, TypeScript, Tailwind, Zustand, TanStack Query, Radix, Motion, Canvas, SQLite.
+Screens: Add Music, List Library, Galaxy Theme, Album, Playlist, Search, Now Playing, Stats, Settings, Metadata
+Editor.
+
+Assumptions
+1. Name: Galaxy Music Library
+2. Build: build a private music app to own music, import local audio files and YouTube links, playlists, album covers, l
+3. Who it is for: just me, private use
+4. Main things it should do: import local audio files and allowed YouTube links into owned files, instant stream, playli
+5. Look and feel: dark music with recommended reference
+6. What success means: a beginner can add, play, find and sort loved music in one day, with a budget of 1000 tracks and 
+7. What it must not be: piracy, public sharing, social feed, recommendation algorithm, fake data  [default]
+8. Skill level: Beginner
+9. Time budget: one day  [default]
+10. Platform: Windows desktop for now
+11. Stack: Tauri, React, TypeScript, Tailwind, Zustand, TanStack Query, SQLite  [default]
+
+Taste: dark, simple, tyrian  (press t to reset the line)
+Prompt check: 24/24 pass  3657 words
+
+Build with Chat   Copy prompt   Write files
+b build  c copy prompt  w write files  d write spec .md  e stream edit  Enter next  Esc back
+CLI: vortex run "build a private music app to own music, import l..." --tool chat
+
+Wrote 11 files: VORTEX-SPEC.md, REFERENCES.md, references.json, VORTEX-PROMPT.md, vortex-session.json,
+references/base.png, references/accent.png, references/font-specimen.png, references/palette.png,
+references/material.png, references.json.

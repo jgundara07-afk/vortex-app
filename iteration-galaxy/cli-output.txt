@@ -1,0 +1,89 @@
+$ vortex run "<galaxy fixture>" --tool opencode --out .vortex --no-paste --json  -> exit 0
+$ vortex iterate --tool opencode --out .vortex --json --not-like "the galaxy view is distracting" --change "make the list calmer" --add "sort by most played"  -> exit 0
+
+--- iterate JSON ---
+{
+  "iteration": 1,
+  "title": "Galaxy Music Library",
+  "summary": "Galaxy Theme: lower the visual noise List Library: calm the rhythm Add a Most played sort option to List Library",
+  "classifications": [
+    "dislike: remove",
+    "change: replace",
+    "add: improve"
+  ],
+  "keep": [
+    "Bottom player bar, queue, shuffle and seek",
+    "Playlists and playlist order",
+    "Import flow with legal confirm, dedupe and rollback",
+    "Library data: tracks, albums, plays and stats totals",
+    "Metadata editor with the 90 confidence rule",
+    "Accepted palette, font pairing and material tokens"
+  ],
+  "doNotTouch": [
+    "Anti-slop block and every ban in it",
+    "Colour tokens not named in this delta",
+    "Data schema and migrations unless named above",
+    "Accepted recommendations listed in Keep exactly",
+    "Stack choice and build commands",
+    "Player bar height and playback engine"
+  ],
+  "remove": [
+    "Constellation lines across the list content.",
+    "Galaxy overlay on the primary list view.",
+    "Repeated track counts in the list header.",
+    "Filter pill row when fewer than 20 items.",
+    "Nothing removed."
+  ],
+  "add": [
+    "Optional Galaxy Theme toggle with calmer motion timing.",
+    "Calmer row rhythm at 375 and 1440.",
+    "Most played sort using the existing plays data."
+  ],
+  "files": [
+    "src/features/galaxy/GalaxyCanvas.tsx",
+    "src/features/galaxy/galaxy.css",
+    "src/features/library/LibraryList.tsx",
+    "src/features/library/LibraryRow.tsx",
+    "src/styles/tokens.css",
+    "src/features/library/SortControl.tsx",
+    "src/features/library/libraryQueries.ts",
+    "src/features/stats/queries.ts"
+  ],
+  "tokens": [
+    "star alpha .18 to .65",
+    "twinkle 5s to 8s",
+    "parallax max 4px",
+    "nebula opacity 6 percent",
+    "panel surface #1B1530 at 96 percent",
+    "row height 60px",
+    "body 14px/1.5",
+    "meta 12px mono",
+    "soft #A99BC7",
+    "uppercase labels max 1 per section",
+    "spacing 16px/24px",
+    "control radius 8px",
+    "focus ring 2px #C9A7EB"
+  ],
+  "acceptance": [
+    "List Library renders with no lines crossing text at 1440 and 375.",
+    "Galaxy Theme twinkle and parallax use the new values and stop under prefers-reduced-motion.",
+    "List rows measure 60px and text uses the new sizes.",
+    "Screenshot at 1440 and 375 shows one header action and no repeated counts.",
+    "Sort by Most played orders tracks by play count descending and title as tie-breaker.",
+    "Stats totals stay unchanged after sorting; existing playlists and import flows still pass their tests.",
+    "Run npm run typecheck, npm test and npm run build. Each exits 0.",
+    "Take new screenshots at 1440 x 900 and 375 x 812 and score the visual rubric again. Fix deltas with a maximum of 3 visual passes.",
+    "Include Keep exactly items in the regression check and prove each one still works."
+  ],
+  "lint": {
+    "passed": 11,
+    "total": 11
+  },
+  "deltaPath": ".vortex/iterations/01-delta.md",
+  "sentMessage": "Send delta: apply .vortex/iterations/01-delta.md (Galaxy Theme: lower the visual noise List Library: calm the rhythm Add a Most played sort option to List Library). Read it in full, plus .vortex/VORTEX-PROMPT.md. Keep exactly and do not touch lists are in the delta. Do not compress or summarize. Run the acceptance checks, screenshot checkpoint, visual rubric, report percentage before and after, blocked, decision, then stop and wait.",
+  "mechanism": "fallback",
+  "sent": false,
+  "note": "No session ID. Manual command after confirming the right session in this folder: opencode run --continue \"Send delta: apply .vortex/iterations/01-delta.md (Galaxy Theme: lower the visual noise List Library: calm the rhythm Add a Most played sort option to List Library). Read it in full, plus .vortex/VORTEX-PROMPT.md. Keep exactly and do not touch lists are in the delta. Do not compress or summarize. Run the acceptance checks, screenshot checkpoint, visual rubric, report percentage before and after, blocked, decision, then stop and wait.\"",
+  "percentageBefore": 70,
+  "percentageAfter": 78
+}

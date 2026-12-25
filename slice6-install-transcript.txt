@@ -1,0 +1,27 @@
+# Slice 6 install transcript (temporary HOME and project folder)
+
+$ HOME=<temp> vortex install --all --yes --project  (cwd: <temp project>)
+exit code: 0
+Vortex 13.0.0 install (global and project)
+wrote     /tmp/v13-proof-home-2d9u3F/.config/opencode/commands/vortex.md
+wrote     /tmp/v13-proof-project-q5JxS7/.opencode/commands/vortex.md
+wrote     /tmp/v13-proof-home-2d9u3F/.claude/skills/vortex/SKILL.md
+wrote     /tmp/v13-proof-project-q5JxS7/.claude/skills/vortex/SKILL.md
+wrote     /tmp/v13-proof-home-2d9u3F/.agents/skills/vortex/SKILL.md
+wrote     /tmp/v13-proof-project-q5JxS7/.agents/skills/vortex/SKILL.md
+
+OpenCode: use /vortex in OpenCode. Auto-push: same-turn.
+Claude Code: use /vortex in Claude Code. Auto-push: same-turn.
+Codex: use $vortex or the skills picker (Codex has no custom /vortex slash command). Auto-push: same-turn.
+Freebuff: use /vortex (installed skill) or the /skills picker. Auto-push: same-turn.
+
+Adapters are launcher shims only. They open the Vortex app and read the finished prompt.
+
+
+--- written adapter paths ---
+/tmp/v13-proof-home-2d9u3F/.config/opencode/commands/vortex.md
+/tmp/v13-proof-project-q5JxS7/.opencode/commands/vortex.md
+/tmp/v13-proof-home-2d9u3F/.claude/skills/vortex/SKILL.md
+/tmp/v13-proof-project-q5JxS7/.claude/skills/vortex/SKILL.md
+/tmp/v13-proof-home-2d9u3F/.agents/skills/vortex/SKILL.md
+/tmp/v13-proof-project-q5JxS7/.agents/skills/vortex/SKILL.md

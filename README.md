@@ -1,235 +1,69 @@
-# Vortex
+# Vortex reference pack
 
-## Current app: V10 (2026-12-25)
+Checked: 2026-12-23. Written before any redesign code.
+Scope: the three questions below. Notes only — no vendor screenshots, logos or brand assets were copied. Every example is linked to its source so a reader can check it.
 
-Vortex turns a messy idea into a ranked design direction, a checked prompt and a watched local run. It runs four calm screens on one dark surface. The normal path uses local rules and local files. No key is needed, and nothing is sent to a model unless you set up the optional model lane.
+## What this pack answers
 
-The current app is V2 through V10:
+1. **Guided spec builders and onboarding wizards for non-technical people** — how they ask one clear question at a time, show progress, and style buttons and type. See [01-spec-builders-and-wizards.md](01-spec-builders-and-wizards.md).
+2. **Clear agent-loop and trace viewers** — how they show an orchestrator dispatching to subagents, work moving back and forth, and what happened each turn. See [02-agent-loop-viewers.md](02-agent-loop-viewers.md).
+3. **Interoperability** — where a plain markdown instruction file goes for real coding tools, checked against official docs. See [03-interop-and-sources.md](03-interop-and-sources.md).
 
-- V2 to V5: the four-screen flow, local engine, reference library, prompt compiler, linter and run view.
-- V6: local SkillOpt learned ranking with visible reason lines.
-- V7: taste memory in `.vortex/taste.md`, with add, remove and click-to-add offers.
-- V8: team standards in `.vortex/team.json`, with share, preview, confirm load, locked team hard rules and remove.
-- V9: optional voice input on screen 1, with paste transcript fallback and fake-microphone eval.
-- V10: local Marketplace in Pro options, with five seed packs, preview, confirm install, safe uninstall and local bundle file import.
+The exact colours, type, spacing, component recipes and per-screen numbers live in [`../DESIGN.md`](../DESIGN.md).
 
-## Four screens
+## How the findings become design decisions
 
-1. **Idea (screen 1).** One large plain-English idea input, focused on load. Two small dials set skill level and time. Optional voice input sits beside the idea box: browser speech, live transcript, Stop, editable fill and paste transcript path. Pro options holds stack, context, constraints, Learning, and collapsed lines for Team standards, Taste and Marketplace. Typing stays the default path.
-2. **Designs (screen 2).** Top 6 reference cards ranked for the idea, with reason lines for taste, shared team cards and learned picks. Pick a base card and mix one accent. The top 6 are shown first, with one collapsed `See all 71` line for the rest of the library. One stack line names the recipe and any team default, with `Change` to adjust it. Editable assumptions sit below.
-3. **Summary (screen 3).** The editable assumptions are the summary: Product, Users, Scope and Done. Design direction and Stack sit as summary rows. The CLI line sits above Build. One quiet prompt-check line holds the acceptance checks and linter details on click, including taste and team notes. One primary **Build** button and one secondary **Copy prompt** button. Nothing repeats.
-4. **Run (screen 4).** The watched final screen with agents, live changes stream, percent against the real done list, narration and two screenshot checkpoints. `Accept still` continues and `Send back` adds a one-line rework note. The run is a local demo scripted from the prompt unless a model is configured.
+- **One question per screen.** The question is the largest text on the screen. The helper line appears only when it helps. Every wizard screen has one primary button and a Back link. The step count sits in the top bar ("Step 03 / 10"), and no time promise is shown on a question. The only time figure is on the review ticket ("32 turns · about 50 seconds in Auto"), computed from the turn list.
+- **Choices are buttons.** Design references, must-haves, must-nots and house rules are clickable rows or cards. Typing is kept to three short answers: name, what it is for, who it is for, and the done line.
+- **A clarify pass before build.** A Checks helper tests the plan against the must-haves, the never list and the done line, and routes any gap back to the helper who owns it.
+- **Graph and log side by side.** The loop screen shows the orchestrator in the centre with seven helpers around it. The log on the side is one plain-English entry per turn with a completion percent and a word band ("About a third done").
+- **Work visibly moves.** A small packet travels along the edge between the orchestrator and the active helper: out on the ask, held at the helper while it works, back on the hand-back. The active edge is brighter than the rest.
+- **Working now is explicit.** The active helper gets a pulse ring and a tyrian disc; finished helpers get a pulse badge with a tick and their turn ticks fill in. The next action is written in present tense under the map.
+- **No debug vocabulary on the main screen.** No token counts, run IDs, timings, tool-call lists or raw transcripts. The log is readable by the person who wrote the answers.
 
-## What is local only and what needs a model key
+## What we did not copy
 
-### Works with no key and no network
+- Playful illustration tone and mascots.
+- Dark near-black developer consoles as the base look.
+- Lettered A/B/C quiz styling, unlabelled progress dots and adaptive progress that changes mid-flow.
+- Invented time estimates on questions ("1 min").
+- Corporate memo formats and internal jargon.
+- Token totals, cost traces, latency, millisecond timestamps, raw event streams, Gantt charts and LLM prompts.
+- Multi-tab debug panels and pan/zoom graph controls.
+- Vendor screenshots, logos, icons or any other brand asset.
+- Claims that an unlisted coding tool reads a file automatically. See [03-interop-and-sources.md](03-interop-and-sources.md).
 
-- All four screens, local inference, ranking, prompt compile, linter, scope, run demo and storage.
-- The 71-card reference library and local screenshots in `public/library/`.
-- Taste lines in `.vortex/taste.md` and local SkillOpt scoring.
-- Team standards in `.vortex/team.json`.
-- Marketplace seed packs in `marketplace/`, preview, confirm install, uninstall and local bundle files.
-- Voice input uses the browser's own speech recognition in the browser. Typing and paste transcript need no microphone and no key.
+## Our screens (what the findings became)
 
-### Needs a model key or endpoint
+Screenshots of the built redesign, captured 2026-12-24 from the dev server with Playwright (Chromium 1.66.1, dark theme). The full set (7 states × 2 themes × 1440 and 375, plus 4 contact sheets composed in the browser by the same script) is written to `qa-shots/final-2026-12-24/` by `node scripts/qa-shots.mjs` and is ignored by git; the frames below are the ones kept in the repo for the reference pack.
 
-- `/api/infer`, `/api/edit` and `/api/run` return `no model configured` when no model environment is set.
-- Without a model, screen 1 uses local rules and screen 4 says `Local demo run, scripted from your prompt, no model configured`.
-- Optional model lane environment variables are listed below. No real model key was configured or tested in the cloud run, so real model inference, model edits and model narration are not verified.
-- Real microphone input was not tested in the cloud run. Voice proof uses a fake recognition object. Test voice on Windows Chrome or Edge with the steps below.
-
-### Not in this app
-
-- No remote Marketplace, no pack fetch from the internet, no accounts, no ratings, no user counts, no payments and no paid service.
-- No invented authors. Every Marketplace seed pack is authored `vortex seed`.
-
-## Install and run (clone, install, start)
-
-Needs Node 22.18 or newer. The `engines` field in `package.json` uses this version.
-
-```bash
-git clone https://github.com/jgundara07-afk/vortex-app.git
-cd vortex-app
-npm install
-npm start
-```
-
-Run the commands in that order. `npm install` installs packages once. `npm start` starts the app and opens http://localhost:3000. No build step and no separate server are needed. If packages are missing, `npm start` also installs them, but clone, install, start is the normal path. The old v3.1 flow stays at http://localhost:3000/legacy.html.
-
-## Reference library
-
-- 71 real public product pages: landing 7, dashboard 7, booking 7, commerce 7, social 7, music 8, game 7, portfolio 7, tool 7, mobile 7.
-- Each card has a local screenshot in `public/library/<id>.jpg` (each file under 400 KB), measured colour tokens, type scale, spacing, layout pattern, components, stack and a one-line why.
-- Typing an idea ranks the whole library for that idea. Screen 2 shows the top 6 and one collapsed `See all 71` line. It has no category tabs.
-- Pick any card as the base and mix one accent colour from another card. Tokens, layout, components and stack stay underneath and feed the prompt.
-- Rebuild or recapture the library with `node scripts/harvest-refs.mjs` (Playwright Chromium, writes `public/library/`, `src/v2/library.generated.ts`, `scripts/library-harvest.json`, `scripts/library-harvest-report.json`). Contact sheets for visual QA: `node scripts/library-sheet.mjs` (writes `/tmp/library-sheet-N.png`). Source metadata and curated copy are in `scripts/library-seed.mjs`.
-
-## Pro options
-
-Pro options is one collapsed block on screen 1. Inside it:
-
-- Stack, Context and Constraints fields.
-- **Learning** stays a small block with `Clear what I have learned`.
-- **Team standards** is one line with an item count. Open it for loaded shared stacks, cards and hard rules, share builder, load file, preview and remove. Team hard rules appear once here, not in the taste list.
-- **What I know about your taste** is one line with a line count. Open it for taste lines, add and remove, and the 40-line cap.
-- **Marketplace** is one line with a pack count. Open it for the local pack list with author and adds counts, Preview, confirm `Install pack`, Uninstall, and `Open a bundle file`.
-
-Every existing action stays reachable in one or two clicks from its collapsed line. No new tabs or panels are added.
-
-## Voice input
-
-- Mic button beside the idea box on screen 1. Browser `SpeechRecognition` or `webkitSpeechRecognition` is used when present.
-- Live transcript shows a `Listening` state and a `Stop` button. Stop fills the idea box with editable text and never auto-sends.
-- First use shows one plain line: the browser speech service may send audio to the browser maker's servers. `Do not use voice again` hides the mic for good and is stored locally under `vortex.voice.hidden`.
-- Unsupported browser and denied microphone show one plain line saying typing works and why the mic is off. No broken button and no console error.
-- `Paste a transcript` opens a transcript box. It runs the same cleanup, editable fill and `Cleaned` with `Undo`, with no microphone needed.
-- Cleanup removes clear filler words, tidies spaces and punctuation, and fixes the first letter and standalone `i` casing. It keeps the speaker's words and does not rewrite meaning.
-- Voice records no taste or SkillOpt events. Only the final idea text is used for ranking.
-- Eval: `node scripts/voice-eval.mjs` uses a fake recognition object. A real microphone is not tested by this command or by the cloud run.
-
-## Taste and learning
-
-- **Taste:** `.vortex/taste.md` on this device. Seed lines can be removed. Adding a line is explicit, with a click offer when an edit suggests a preference. Cap is 40 lines. Taste lines feed design ranking, stack reason and summary notes.
-- **Learning:** local SkillOpt scoring from picks, mixes, edits, send-backs, swaps and tool changes. Cards and stack lines show learned reasons in mono text, such as `picked twice for music ideas`. It is local scoring, not model training. `Clear what I have learned` resets it without touching taste or team files.
-
-## Team standards
-
-- Local file `.vortex/team.json`. Readable JSON with `author`, `date`, `stackDefaults`, `referenceCards` and `hardRules`.
-- Share builder writes `vortex-team.json` in the project root with only chosen items. Author name is required.
-- Load file previews first, shows merge events, warnings, author labels and any missing author ask. Nothing changes until `Apply team standards`.
-- Team stack defaults beat personal defaults on a name clash. Shared cards keep a `Shared from <author>` badge and reason. Team hard rules appear once as locked rules in team standards and as linter checks.
-- Remove team standards clears only the team file and installed marketplace notes. Taste and learning stay.
-
-## Marketplace
-
-- Local folder `marketplace/` with five seed bundles: `static-portfolio.json`, `next-marketing.json`, `supabase-app.json`, `music-tool.json`, `agent-console.json`. Every author is `vortex seed`.
-- Bundles use the same shape as `vortex-team.json` plus `name` and `description`. One parser handles seeds, team files and local bundles.
-- Pro options only. The list shows pack name, one-line description, author and what it adds by stack, card and rule counts.
-- Preview shows every item, the author and merge events. Install requires `Install pack` and uses the existing team import path. Shared marks and authors come from the same merged team file.
-- Uninstall removes only that pack's items. It leaves other installed packs, personal items and later clash winners intact.
-- `Open a bundle file` accepts a local JSON bundle in the same format and uses the same preview and import path. Custom packs show under `Installed from a file`.
-- Malformed or empty bundles show one plain line with the pack name and apply nothing.
-- Eval: `node scripts/marketplace-eval.mjs`. No network and no keys.
-
-## Run view (screen 4)
-
-- **Build** sits on the summary screen once the quiet prompt check passes. It compiles the prompt, copies it for the chosen coding CLI and opens the run view in the same page.
-- **Changes side:** live stream of file and block changes, newest first, with file path, summary, time, agent, ACCEPTED or WAITING badge, detail, snippet and still preview on checkpoint rows.
-- **Percentage against done list:** done items out of the full list. Open **Definition of done** to see each item as DONE or OPEN. No progress bar.
-- **Agents:** lead swirl with Plan, Design, Build and QA around it. States are idle, working, waiting, done, failed. Active edges carry moving dots and a pulse ring.
-- **Narration:** HAPPENED, NEXT and NEEDS FROM YOU in short plain sentences, with recent step lines.
-- **Checkpoints:** at 1440 then 375 the run pauses with a local SVG still drawn from the session. Accept continues. Send back takes a one-line note, adds a rework note, marks QA failed for a tick and returns the checkpoint at round + 1.
-- **No model needed:** the run is a local demo scripted from the compiled prompt and says so on screen. The optional model adapter (`runAdapter.ts`, `POST /api/run`) may rewrite narration lines; local stays the floor on any error.
-
-## Optional live supplement and model lane
-
-### Live supplement
-
-`POST /api/supplement` uses the public GitHub search API on the server, needs no key, and caches results for 10 minutes. Set `VORTEX_SUPPLEMENT=off` to disable it. The app works with zero network: the 71-card local library and local ranking are always available.
-
-### Optional free model lane
-
-The app works with no model and no key. To add a free or local OpenAI-compatible model, set env before `npm start` (one of these):
-
-- Local Ollama: `OLLAMA_HOST=127.0.0.1:11434` (optional `VORTEX_FREE_MODEL`, default `llama3.2`)
-- Any OpenAI-compatible endpoint: `VORTEX_FREE_MODEL_URL`, `VORTEX_FREE_MODEL`, optional `VORTEX_FREE_MODEL_KEY`
-- OpenRouter: `OPENROUTER_API_KEY`, optional `VORTEX_FREE_MODEL` (default `meta-llama/llama-3.3-70b-instruct:free`)
-
-Keys stay on the server and are never returned to the browser. If the model is missing, slow or returns bad JSON, the screen uses the local result. Never put a key in a committed file. With no env set, `/api/infer`, `/api/edit` and `/api/run` return `no model configured`.
-
-## Checks and evals
-
-Run from the project root:
-
-```bash
-npm run typecheck
-npm run lint
-npm run build
-npm test
-node scripts/team-eval.mjs
-node scripts/taste-eval.mjs
-node scripts/marketplace-eval.mjs
-node scripts/voice-eval.mjs
-```
-
-Browser screenshot and UI checks need a running dev server and Playwright Chromium. With the dev server on port 3035:
-
-```bash
-BASE=http://127.0.0.1:3035 npm run shots:simplify
-BASE=http://127.0.0.1:3035 npm run shots:v5
-```
-
-- `scripts/voice-eval.mjs` uses a fake recognition object. A real microphone is not tested.
-- `scripts/simplify-shots.mjs` checks all four screens at 1440 and 375, including Pro folds, Marketplace, team standards, voice states, screen 2 top 6 plus `See all 71`, screen 3 prompt check details and zero console errors. It writes `docs/screenshots/simple/`.
-- `scripts/v5-shots.mjs` checks the run view at 1440 and 375 and writes `docs/screenshots/v5/`.
-- The old v3.1 flow keeps its own specs and tests in `docs/SPEC.md`, `src/engine/` and `src/v3/`. Legacy checks include `npm run eval` and `scripts/quality-gate.mjs`.
-
-## Main files
-
-- `src/v2/App.tsx`: four-screen interface and Pro folds.
-- `src/v2/compileV2.ts`, `infer.ts`, `rank.ts`, `lint.ts`, `scope.ts`, `run.ts`: local engine.
-- `src/v2/taste.ts`, `tasteStore.ts`: taste memory.
-- `src/v2/team.ts`, `teamStore.ts`: team standards and share files.
-- `src/v2/marketplace.ts`, `marketplaceStore.ts`: local packs and install notes.
-- `src/v2/voice.ts`: transcript cleanup, recognition helper and local voice choice.
-- `src/v2/library.ts`, `library.generated.ts`, `refcards.ts`: 71-card local library and legacy look mapping.
-- `src/v2/freeLane.ts`, `editAdapter.ts`, `runAdapter.ts`, `supplement.ts`: optional model and supplement adapters.
-- `src/v2/v2.css`: dark tokens, radius 4, mono labels and screen styles.
-- `marketplace/`: five local seed bundles.
-- `public/library/`: 71 local reference screenshots.
-- `.vortex/`: local runtime files (`team.json`, `taste.md`, `skillopt.json`, `marketplace.json`), gitignored.
-- `docs/screenshots/simple/`, `docs/screenshots/v5/`: fresh 1440 and 375 captures.
-- `scripts/`: evals, screenshot scripts, library harvest and legacy checks.
-
-## Old flow (v3.1, kept at /legacy.html)
-
-Vortex v3.1 turns a messy idea into a 12-section PRD and a 12-part prompt for a coding tool. It runs in the browser and from a terminal with local rules: no account, no server, no model key, nothing sent. It is kept for history and is not the current four-screen app.
-
-### Run the old flow
-
-Needs Node 22.18 or newer.
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000/legacy.html.
-
-The full old specification is in [docs/SPEC.md](docs/SPEC.md). Design rules are in [DESIGN.md](DESIGN.md). Repo rules and history are in [AGENTS.md](AGENTS.md).
-
-### Call `/vortex` from the terminal
-
-Direct command:
-
-```bash
-node bin/vortex.mjs "booking page for my one-chair barber shop, clients pay a deposit" --tool opencode --out .vortex
-```
-
-Or use the command template inside your coding tool. Copy one file once, then call `/vortex` with an idea or an edit:
-
-```bash
-# OpenCode
-mkdir -p .opencode/command && cp commands/opencode/vortex.md .opencode/command/vortex.md
-
-# Claude Code
-mkdir -p .claude/commands && cp commands/claude/vortex.md .claude/commands/vortex.md
-```
-
-Then run `/vortex booking page for my barber shop` from the repo root. The template runs `node bin/vortex.mjs "$ARGUMENTS" --tool opencode --stdout` (or `--tool claude`) and prints the prompt into the tool.
-
-More options: `node bin/vortex.mjs --help`. Exit codes: `0` ready, `2` bad input, `3` written but needs review (incomplete brief, failed check, or a clash).
-
-### Where the old CLI files land
-
-The CLI writes five files into the output folder (default `.vortex/`):
-
-| File | What it is |
+| File | What it shows |
 |---|---|
-| `VORTEX-SPEC.md` | The PRD for people. |
-| `VORTEX-PROMPT.md` | The 12-part developer prompt. |
-| `AGENTS.md`, `CLAUDE.md`, `FREEBUFF-PROMPT.md` | The prompt wrapped for the chosen tool. Only the matching file is written (`AGENTS.md` for OpenCode and Codex, `CLAUDE.md` for Claude Code, `FREEBUFF-PROMPT.md` for Freebuff; Chat uses `VORTEX-PROMPT.md`). |
-| `REFERENCES.md` | Design sources and stack libraries. |
-| `vortex-session.json` | The whole session. Import it in the legacy Session dialog to keep editing. |
+| [`ours/desktop-01-name.png`](ours/desktop-01-name.png) | Step 01 at 1440×900: one question, one field, quick-start panel, step rail, sticky footer. |
+| [`ours/desktop-02-look.png`](ours/desktop-02-look.png) | Step 02: the four design-reference cards; the suggested card is tagged. |
+| [`ours/desktop-03-clarify.png`](ours/desktop-03-clarify.png) | Step 08: quick yes/no rows, conflict tags, pace cards with real turn counts, extra animations toggle. |
+| [`ours/desktop-04-review.png`](ours/desktop-04-review.png) | Step 10: the build ticket with Edit actions, 16-section contents and the Local stub notice. |
+| [`ours/desktop-05-loop-mid.png`](ours/desktop-05-loop-mid.png) | Loop mid-run in Manual: working and verified helpers, ticks, packet, log with active row. |
+| [`ours/desktop-06-loop-done.png`](ours/desktop-06-loop-done.png) | Loop at 100%: all badges, Copy and Download on, "Open the spec file". |
+| [`ours/desktop-07-interop.png`](ours/desktop-07-interop.png) | Interop: file name picker, Copy/Download, tools table with official docs, contents, tested/not-tested cards, side card. |
+| [`ours/phone-01-name.png`](ours/phone-01-name.png) | Step 01 at 375×812. |
+| [`ours/phone-05-loop-mid.png`](ours/phone-05-loop-mid.png) | Loop at 375: mode slider, compact map, log under the map. |
+| [`ours/phone-07-interop.png`](ours/phone-07-interop.png) | Interop at 375: stacked tool rows and controls; top bar reads “Back” and “Start over” inside the 20px gutter. |
 
-The old Loop screen is a practice run. It calls no model and writes no code.
+## Files
+
+| File | Covers |
+|---|---|
+| [01-spec-builders-and-wizards.md](01-spec-builders-and-wizards.md) | Six guides: Spec Kit, Typeform, Linear, Government of Alberta Design System, Screenrove onboarding research, Working Backwards PR/FAQ. |
+| [02-agent-loop-viewers.md](02-agent-loop-viewers.md) | Eight viewers: Anthropic's research system, OpenBox, Solace Agent Mesh, LangSmith, OASM AI Studio, AgentView, Patchwork, Antigravity swarms. |
+| [03-interop-and-sources.md](03-interop-and-sources.md) | Instruction-file table for Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot, plus what the app claims and does not claim. |
+
+---
+
+## Addendum — 2026-12-24, v3 (current app; the sections above describe the legacy wizard)
+
+- **Study set for v3:** Raycast, Linear, Vercel, Teenage Engineering and Nous. What was taken: dense ruled layouts, mono micro-labels, a near-black field with one violet accent pair, flat surfaces with a 1px line, no decoration without a job. Identity stays original; no logos, screenshots or brand assets are copied.
+- **Design law:** dark only; ground `#0B0B10`, surface `#14141C`, ink `#F2F0EA`, soft `#A7A5AE`, tyrian `#7B2D8E`, bright `#A855F7` used sparingly, line `#262633`, radius 4; Archivo + IBM Plex Mono; mono labels 11–12px uppercase, headlines 28–38px, body 15–17px; no gradients, glow, blur, emoji icons or placeholder text.
+- **Product references kept:** Quiet paper, Swiss grid, Warm ledger, Night instrument (`src/v3/refs.ts`), each with tokens that feed the live preview. The preview is a token mock and says so; it is not a screenshot of a built app.
+- **v3 screenshots (gitignored):** `qa-shots/v3-2026-12-24/1440/01-dump.png` through `07-loop-done.png`, the 375 set, and contact sheets `sheet-1440.png` / `sheet-375.png`, written by `node scripts/qa-shots.mjs`. Legacy frames in `ours/` are kept as history.
+- **v3.1 (2026-12-24):** fresh QA set is `qa-shots/v3-2026-12-24-final/` — 15 states × 1440/375 (`01-dump-empty` … `15-keyboard-focus`) plus `sheet-1440.png` / `sheet-375.png`; the earlier `v3-2026-12-24/` set stays as history. Closing the win condition: `scripts/quality-gate.mjs` (20 briefs, blind rounds in gitignored `qa-quality/`) and `scripts/speed-pro.mjs` (keyboard Pro timing, 4.72s).

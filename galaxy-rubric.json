@@ -1,0 +1,34 @@
+{
+  "title": "Galaxy Music Library - design quality gate",
+  "referencePack": [".vortex/references/base.png", ".vortex/references/accent.png", ".vortex/references/font-specimen.png", ".vortex/references/palette.png", ".vortex/references/material.png"],
+  "chosenReference": "Deezer base reference for music category; dark calm galaxy material recipe",
+  "screenshots": {
+    "before": ["proof/screenshots/before-1440.png", "proof/screenshots/before-375.png"],
+    "after": ["proof/screenshots/after-1440.png", "proof/screenshots/after-375.png"],
+    "visualDeltaPasses": [
+      { "pass": 1, "files": ["proof/screenshots/pass1-after-1440.png", "proof/screenshots/pass1-after-375.png"], "deltas": ["Ten screenshot cards pushed the track list under the player bar.", "Covers were website screenshots, not album art.", "Stars read as a flat purple background.", "Mobile search placeholder wrapped to three lines."] },
+      { "pass": 2, "files": ["proof/screenshots/pass2-after-1440.png", "proof/screenshots/pass2-after-375.png"], "deltas": ["Six varied original covers in one row; full track list visible.", "Bokeh star depth and brighter varied stars behind solid panels.", "Mobile topbar stacks search on its own row."] },
+      { "pass": 3, "files": ["proof/screenshots/after-1440.png", "proof/screenshots/after-375.png"], "deltas": ["Star overlapped the track count at 375; added a solid scrim behind page head and tabs and lowered max star alpha.", "Final screenshots: no overlap, no clipping, no horizontal scroll."] }
+    ]
+  },
+  "passesUsed": 3,
+  "maxPasses": 3,
+  "screenshotsCompared": { "widths": [1440, 375], "scrollWidthEqualsInnerWidth": true, "pageErrors": [] },
+  "fontsLoaded": { "after": ["Space Grotesk 400", "Space Grotesk 500", "Space Grotesk 700", "IBM Plex Mono 400"], "before": ["Inter 100 900"] },
+  "afterSourceChecks": { "usesInter": false, "constellationLines": false, "variedCovers": 6, "noHorizontalScrollAt375": true, "noHorizontalScrollAt1440": true },
+  "rubric": [
+    { "id": 1, "item": "Focal point", "before": 2, "after": 5, "evidence": "After: List Library heading, search, Most played and Add music form one clear header focal point; covers support it. Before: gradient banner, glow button and filler paragraph compete." },
+    { "id": 2, "item": "Type character", "before": 1, "after": 5, "evidence": "After loads Space Grotesk 400/500/700 and IBM Plex Mono 400; no Inter; one uppercase micro-label per section. Before uses Inter everywhere." },
+    { "id": 3, "item": "Spacing rhythm", "before": 2, "after": 5, "evidence": "After uses 4/8/12/16/24 scale; cards 180px with 16px gaps; rows 56px. Before mixes 10px, 12px, 18px, 22px and 28px padding." },
+    { "id": 4, "item": "Alignment", "before": 2, "after": 5, "evidence": "After: track meta sits beside cover and title in a 36/1.4fr/1fr/64/72 grid; sidebar and content align on 240px and 1280px. Before: album column stranded across empty space." },
+    { "id": 5, "item": "Clipping and overlap", "before": 1, "after": 5, "evidence": "After: no clipped button, no icon over placeholder, no text under 12px, no horizontal scroll at 375 or 1440. Before: 10px labels and constellation lines cross table text." },
+    { "id": 6, "item": "Empty space", "before": 1, "after": 4, "evidence": "After: right side below the cards is intentional breathing room with stars visible; track list spans full width. Before: large dead area under a short list." },
+    { "id": 7, "item": "Copy clutter", "before": 1, "after": 5, "evidence": "After: no filler paragraph, one track count, labels only (Add music, Most played, Search tracks, albums, artists). Before: two filler sentences plus banner." },
+    { "id": 8, "item": "Material depth", "before": 1, "after": 5, "evidence": "After: surface #1B1530 at 96 percent over star canvas; no line crosses text; cards have solid 1px #332A52 border. Before: constellation SVG lines cross text and covers." },
+    { "id": 9, "item": "Background layer", "before": 1, "after": 4, "evidence": "After: 64 to 120 stars, radius 0.5 to 2.9px, alpha 0.22 to 0.68, warm and cool mix, slow twinkle, 8 percent nebula in one corner; visible in margins and canvas gap. Stronger star visibility is still a taste choice for the real build." },
+    { "id": 10, "item": "Chrome craft", "before": 2, "after": 5, "evidence": "After: sidebar 240px, player 88px (64px at 375), focus ring 2px #C9A7EB, accent #7B2D8E primary only, bright #A855F7 only on active indicator and progress fill. Before: glowing dark player with gradient button." }
+  ],
+  "rubricTotals": { "before": 14, "after": 48, "max": 50 },
+  "verdict": "After passes every rubric item at 4 or above (functional plus visual). The demo is a proof fixture, not the shipped product app; the actual built product is produced by a coding agent from .vortex/VORTEX-PROMPT.md.",
+  "dataNote": "Album titles, artists and play counts in proof/galaxy-demo are labeled fixture data for the visual proof. They are not real library records or claims about a user's library."
+}

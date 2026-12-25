@@ -1,0 +1,8 @@
+PASS  delta contains: Not like: the galaxy view is distracting
+PASS  delta contains: Keep exactly
+PASS  delta contains: Do not touch
+PASS  delta contains: Twinkle period 5s to 8s
+PASS  delta contains: star alpha range .18 to .65
+PASS  delta contains: ORDER BY COUNT(plays.id) DESC
+PASS  delta contains: src/features/library/SortControl.tsx
+PASS  delta contains: Then stop and wait

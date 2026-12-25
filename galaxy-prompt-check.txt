@@ -1,0 +1,25 @@
+Galaxy full prompt check
+{
+  "title": "Galaxy Music Library",
+  "words": 3753,
+  "lintPassed": 24,
+  "lintTotal": 24,
+  "lintFailed": []
+}
+
+Before coding, view every image in .vortex/references/  1
+vision unavailable                                      2
+### Anti-slop block (hardcoded, obey every line)        1
+Space Grotesk                                           2
+Tactile star depth                                      1
+1440                                                    10
+375                                                     10
+delta review maximum 3 passes                           1
+### Data model and state                                1
+SQLite                                                  3
+confidence above 90                                     1
+List Library                                            10
+### Visual acceptance rubric                            1
+
+Prompt file: proof/galaxy-full-prompt.md (3753 words)
+Spec file: proof/galaxy-spec.md

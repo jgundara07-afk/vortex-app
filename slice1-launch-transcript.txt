@@ -1,0 +1,70 @@
+# Slice 1 launch transcript (headless same-turn auto-build, OpenCode adapter path)
+
+$ vortex launch --tool opencode --idea "<GALAXY fixture>" --out .vortex --headless --auto-build
+exit code: 0
+
+--- stdout ---
+[1;38;2;123;45;142mV O R T E X[0m  [38;2;169;155;199mv13.0.0[0m                                                                       [38;2;169;155;199mLoop 100%[0m
+[38;2;168;85;247m========================================[0m[38;2;56;46;87m[0m
+
+[38;2;244;240;255mDefinition of done: 100%  6/6 agents verified[0m
+[38;2;169;155;199mLabel: local demo scripted from your prompt. No model configured. Nothing here claims a real[0m
+[38;2;169;155;199mmodel run.[0m
+
+[ Orchestrator auto ]                                   [38;2;56;46;87m|[0m Turn log (newest first)
+Interviewer 100% --- Reference hunter 100% ---          [38;2;56;46;87m|[0m T6 Critic: Linter 24/24 pass. Nothing
+|                                                       [38;2;56;46;87m|[0m Next: Hand the prompt to the coding
+Design 100% --- Spec writer 100% --- Critic 100%        [38;2;56;46;87m|[0m T5 Spec writer: Prompt written: 3657
+Interviewer 100% verified Nine questions answered.      [38;2;56;46;87m|[0m Next: Run the prompt linter. Needs:
+Reference hunter 100% verified 71 library cards         [38;2;56;46;87m|[0m T4 Design: Tokens set: ground #120E1E,
+Architect 100% verified Stack chosen: Tauri, React,     [38;2;56;46;87m|[0m Next: Write PRD and developer prompt.
+Design 100% verified Tokens set: ground #120E1E,        [38;2;56;46;87m|[0m T3 Architect: Stack set: Tauri, React,
+Spec writer 100% verified PRD and developer prompt      [38;2;56;46;87m|[0m Next: Set tokens and layout numbers.
+Critic 100% verified Linter 24/24 pass.                 [38;2;56;46;87m|[0m T2 Reference hunter: Ranked 71 library
+                                                        [38;2;56;46;87m|[0m Next: Choose stack and file plan.
+                                                        [38;2;56;46;87m|[0m T1 Interviewer: Nine questions
+                                                        [38;2;56;46;87m|[0m Next: Rank references for this idea.
+                                                        [38;2;56;46;87m|[0m Spec: 3657 words, 29/30 sections
+                                                        [38;2;56;46;87m|[0m Blocked: nothing
+                                                        [38;2;56;46;87m|[0m Decision needed: none at this
+
+[38;2;169;155;199mLast push: same-turn - Same-turn return: launcher waits for the host agent to rea[0m
+[38;2;169;155;199mSame-turn return armed. Same-turn return: launcher waits for the host agent to read[0m
+[38;2;169;155;199m.vortex/VORTEX-PROMPT.md.[0m
+[38;2;169;155;199mm auto/manual  Space checkpoint  d send delta  r rework  c copy  w write  Enter finish  Esc plan[0m
+Vortex finished. Read .vortex/VORTEX-PROMPT.md in full, plus .vortex/REFERENCES.md and .vortex/VORTEX-SPEC.md. Do not compress or summarize the prompt. Obey anti-slop, acceptance commands, screenshot or terminal checkpoint, report percentage blocked decision, then stop and wait.
+Linter 24/24. DONE flag written. SENT.md written.
+
+
+--- files written in .vortex ---
+AGENTS.md, DONE, REFERENCES.md, SENT.md, VORTEX-PROMPT.md, VORTEX-SPEC.md, references, references.json, vortex-session.json
+
+--- .vortex/references ---
+accent.png, base.png, font-specimen.png, material.png, palette.png
+
+--- .vortex/DONE ---
+{
+  "timestamp": "2026-12-25T10:25:44.981Z",
+  "tool": "opencode",
+  "promptPath": ".vortex/VORTEX-PROMPT.md",
+  "linter": {
+    "pass": true,
+    "passed": 24,
+    "total": 24
+  }
+}
+
+--- .vortex/SENT.md (first 900 chars) ---
+# Sent commands
+
+Every build or loop command pushed back to a host CLI. Newest last.
+
+## 2026-12-25T10:25:44.981Z
+- tool: opencode
+- folder: /tmp/v13-proof-launch-PyQwgD
+- mechanism: same-turn
+- session: same-turn launcher
+- text: Build from .vortex/VORTEX-PROMPT.md. Read it in full, plus .vortex/REFERENCES.md and .vortex/VORTEX-SPEC.md. Do not compress or summarize the prompt. Obey anti-slop, acceptance commands, screenshot or terminal checkpoint, report percentage blocked decision, then stop and wait.
+Reference pack: @.vortex/references/base.png @.vortex/references/accent.png @.vortex/references/font-specimen.png @.vortex/references/palette.png @.vortex/references/material.png. View every image in .vortex/references before coding and state what you see, or report vision unavailable and do not guess.
+
+--- prompt size: 3657 words, placeholder tokens: none ---

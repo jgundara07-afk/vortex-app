@@ -1,0 +1,326 @@
+{
+  "title": "Barber Booking App",
+  "category": "booking",
+  "skill": "Beginner",
+  "counts": {
+    "shown": 6,
+    "expanded": 3,
+    "collapsed": 3,
+    "choices": 18,
+    "maxChoices": 3
+  },
+  "maxChoicesPerGroup": 3,
+  "beginnerGroupLimit": 6,
+  "fontsOffered": [
+    {
+      "id": "archivo",
+      "name": "Archivo + IBM Plex Mono",
+      "display": "Archivo",
+      "bannedDefault": false
+    },
+    {
+      "id": "space-grotesk",
+      "name": "Space Grotesk + IBM Plex Mono",
+      "display": "Space Grotesk",
+      "bannedDefault": false
+    },
+    {
+      "id": "instrument",
+      "name": "Instrument Sans + JetBrains Mono",
+      "display": "Instrument Sans",
+      "bannedDefault": false
+    }
+  ],
+  "materialsOffered": [
+    {
+      "id": "star-depth",
+      "name": "Tactile star depth"
+    },
+    {
+      "id": "muted-panel",
+      "name": "Solid muted panels"
+    },
+    {
+      "id": "paper-ledger",
+      "name": "Paper ledger"
+    }
+  ],
+  "selectedFont": [
+    "archivo"
+  ],
+  "selectedMaterial": [
+    "paper-ledger"
+  ],
+  "groups": [
+    {
+      "id": "look",
+      "label": "Look references",
+      "clarity": "unclear",
+      "clarityReason": "Your look answer is thin, so the visual direction needs a base reference.",
+      "state": "expanded",
+      "why": "Base reference Booksy: Barber and salon flow with clear service prices.",
+      "change": "See all 71",
+      "source": "https://booksy.com",
+      "selected": [
+        "booksy"
+      ],
+      "choices": [
+        {
+          "id": "booksy",
+          "label": "Booksy (booking)",
+          "why": "purple accent fits your taste; booking words in idea",
+          "source": "https://booksy.com",
+          "cost": "Free",
+          "time": "adapt at build"
+        },
+        {
+          "id": "fresha",
+          "label": "Fresha (booking)",
+          "why": "purple accent fits your taste; booking words in idea",
+          "source": "https://www.fresha.com",
+          "cost": "Free",
+          "time": "adapt at build"
+        },
+        {
+          "id": "square-appointments",
+          "label": "Square Appointments (booking)",
+          "why": "mono labels fit your taste; booking words in idea",
+          "source": "https://squareup.com/us/en/appointments",
+          "cost": "Free",
+          "time": "adapt at build"
+        }
+      ]
+    },
+    {
+      "id": "font",
+      "label": "Font",
+      "clarity": "unclear",
+      "clarityReason": "Font character is taste-defining and no font was named. Inter is not the default.",
+      "state": "expanded",
+      "why": "Archivo + IBM Plex Mono: Tight grotesque built for dense lists and clear headings. Calm for booking and...",
+      "change": "Change",
+      "source": "Google Fonts, open licence",
+      "selected": [
+        "archivo"
+      ],
+      "choices": [
+        {
+          "id": "archivo",
+          "label": "Archivo + IBM Plex Mono",
+          "why": "Tight grotesque built for dense lists and clear headings. Calm for booking and utility screens.",
+          "source": "Google Fonts, open licence",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "space-grotesk",
+          "label": "Space Grotesk + IBM Plex Mono",
+          "why": "Geometric display with personality. Mono metadata labels stay small and calm. Fits a dark space mood without the generic default.",
+          "source": "Google Fonts, open licence",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "instrument",
+          "label": "Instrument Sans + JetBrains Mono",
+          "why": "Warmer editorial text with a precise mono label. Good for gallery and portfolio screens.",
+          "source": "Google Fonts, open licence",
+          "cost": "Free",
+          "time": "included"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "clarity": "unclear",
+      "clarityReason": "Palette is taste-defining and no colour was named.",
+      "state": "expanded",
+      "why": "Booksy measured: Measured from Booksy. Fits the Booking category and the booking shape.",
+      "change": "Change",
+      "source": "Vortex local palette rules",
+      "selected": [
+        "card"
+      ],
+      "choices": [
+        {
+          "id": "card",
+          "label": "Booksy measured",
+          "why": "Measured from Booksy. Fits the Booking category and the booking shape.",
+          "source": "Vortex local palette rules",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "tyrian",
+          "label": "Muted tyrian dark",
+          "why": "Dark calm ground with one tyrian accent. Reads well in low light and keeps long sessions easy on the eyes.",
+          "source": "Vortex local palette rules",
+          "cost": "Free",
+          "time": "included"
+        },
+        {
+          "id": "slate",
+          "label": "Night slate",
+          "why": "Cool dark slate with a clear blue accent. Fits calm utility tools and dense data screens.",
+          "source": "Vortex local palette rules",
+          "cost": "Free",
+          "time": "included"
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "clarity": "clear",
+      "clarityReason": "Safe flat panel default fits this idea.",
+      "state": "collapsed with check",
+      "why": "Paper ledger: Warm paper surface with ruled rows and crisp ink. Fits booking and list tools.",
+      "change": "Change",
+      "source": "Vortex material recipe",
+      "selected": [
+        "paper-ledger"
+      ],
+      "choices": [
+        {
+          "id": "star-depth",
+          "label": "Tactile star depth",
+          "why": "Star canvas sits behind solid panels. Varied star size and brightness, slow twinkle, muted nebula only as depth. No constellation lines across text.",
+          "source": "Vortex material recipe",
+          "cost": "Free",
+          "time": "30 min"
+        },
+        {
+          "id": "muted-panel",
+          "label": "Solid muted panels",
+          "why": "Flat dark surfaces with hairline borders. Fast to read, no texture.",
+          "source": "Vortex material recipe",
+          "cost": "Free",
+          "time": "30 min"
+        },
+        {
+          "id": "paper-ledger",
+          "label": "Paper ledger",
+          "why": "Warm paper surface with ruled rows and crisp ink. Fits booking and list tools.",
+          "source": "Vortex material recipe",
+          "cost": "Free",
+          "time": "30 min"
+        }
+      ]
+    },
+    {
+      "id": "screens",
+      "label": "Screens and flow",
+      "clarity": "clear",
+      "clarityReason": "The booking screen map is clear from the idea and category.",
+      "state": "collapsed with check",
+      "why": "Home, Services, Book, Confirm, Manage Booking",
+      "change": "Change",
+      "source": "Inferred from answers and category",
+      "selected": [
+        "Home",
+        "Services",
+        "Book",
+        "Confirm",
+        "Manage Booking"
+      ],
+      "choices": [
+        {
+          "id": "Home",
+          "label": "Home",
+          "why": "Start a booking. Booking need.",
+          "source": "Inferred from answers and category",
+          "cost": "Free",
+          "time": "core build"
+        },
+        {
+          "id": "Services",
+          "label": "Services",
+          "why": "Pick a service. Booking need.",
+          "source": "Inferred from answers and category",
+          "cost": "Free",
+          "time": "core build"
+        },
+        {
+          "id": "Book",
+          "label": "Book",
+          "why": "Pick a date and time. Booking need.",
+          "source": "Inferred from answers and category",
+          "cost": "Free",
+          "time": "core build"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Build pieces",
+      "clarity": "clear",
+      "clarityReason": "Proven pieces are selected from the category. Safe default, details available on change.",
+      "state": "collapsed with check",
+      "why": "Next.js and TypeScript, Prisma with SQLite, Stripe Checkout and 2 more",
+      "change": "Change",
+      "source": "Vortex stack library",
+      "selected": [
+        "next",
+        "prisma",
+        "stripe",
+        "zod",
+        "tailwind"
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Next.js and TypeScript",
+          "why": "Pages and booking routes in one typed project.",
+          "source": "nextjs.org",
+          "cost": "Free tier",
+          "time": "1 h"
+        },
+        {
+          "id": "prisma",
+          "label": "Prisma with SQLite",
+          "why": "Bookings and services stored with a typed schema.",
+          "source": "prisma.io",
+          "cost": "Free",
+          "time": "1 h"
+        },
+        {
+          "id": "stripe",
+          "label": "Stripe Checkout",
+          "why": "Optional deposits with a real receipt page.",
+          "source": "stripe.com",
+          "cost": "Fee per payment",
+          "time": "1 h"
+        }
+      ]
+    }
+  ],
+  "allGroupIds": [
+    "look",
+    "font",
+    "color",
+    "material",
+    "screens",
+    "features",
+    "build",
+    "stack",
+    "success"
+  ],
+  "seeAllExtra": [
+    {
+      "id": "features",
+      "label": "Features",
+      "clarity": "unclear"
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "clarity": "clear"
+    },
+    {
+      "id": "success",
+      "label": "Success checks",
+      "clarity": "clear"
+    }
+  ]
+}

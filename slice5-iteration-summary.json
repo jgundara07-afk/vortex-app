@@ -1,0 +1,142 @@
+{
+  "galaxy": {
+    "summary": "Galaxy Theme: lower the visual noise List Library: calm the rhythm Add a Most played sort option to List Library",
+    "classifications": [
+      "dislike: remove",
+      "change: replace",
+      "add: improve"
+    ],
+    "keep": [
+      "Bottom player bar, queue, shuffle and seek",
+      "Playlists and playlist order",
+      "Import flow with legal confirm, dedupe and rollback",
+      "Library data: tracks, albums, plays and stats totals",
+      "Metadata editor with the 90 confidence rule",
+      "Accepted palette, font pairing and material tokens"
+    ],
+    "doNotTouch": [
+      "Anti-slop block and every ban in it",
+      "Colour tokens not named in this delta",
+      "Data schema and migrations unless named above",
+      "Accepted recommendations listed in Keep exactly",
+      "Stack choice and build commands",
+      "Player bar height and playback engine"
+    ],
+    "files": [
+      "src/features/galaxy/GalaxyCanvas.tsx",
+      "src/features/galaxy/galaxy.css",
+      "src/features/library/LibraryList.tsx",
+      "src/features/library/LibraryRow.tsx",
+      "src/styles/tokens.css",
+      "src/features/library/SortControl.tsx",
+      "src/features/library/libraryQueries.ts",
+      "src/features/stats/queries.ts"
+    ],
+    "tokens": [
+      "star alpha .18 to .65",
+      "twinkle 5s to 8s",
+      "parallax max 4px",
+      "nebula opacity 6 percent",
+      "panel surface #1B1530 at 96 percent",
+      "row height 60px",
+      "body 14px/1.5",
+      "meta 12px mono",
+      "soft #A99BC7",
+      "uppercase labels max 1 per section",
+      "spacing 16px/24px",
+      "control radius 8px",
+      "focus ring 2px #C9A7EB"
+    ],
+    "lint": {
+      "passed": 11,
+      "total": 11
+    },
+    "deltaPath": ".vortex/iterations/01-delta.md",
+    "sentMessage": "Send delta: apply .vortex/iterations/01-delta.md (Galaxy Theme: lower the visual noise List Library: calm the rhythm Add a Most played sort option to List Library). Read it in full, plus .vortex/VORTEX-PROMPT.md. Keep exactly and do not touch lists are in the delta. Do not compress or summarize. Run the acceptance checks, screenshot checkpoint, visual rubric, report percentage before and after, blocked, decision, then stop and wait.",
+    "mechanism": "fallback",
+    "sent": false,
+    "percentageBefore": 70,
+    "percentageAfter": 78,
+    "checks": [
+      "PASS  delta contains: Not like: the galaxy view is distracting",
+      "PASS  delta contains: Keep exactly",
+      "PASS  delta contains: Do not touch",
+      "PASS  delta contains: Twinkle period 5s to 8s",
+      "PASS  delta contains: star alpha range .18 to .65",
+      "PASS  delta contains: ORDER BY COUNT(plays.id) DESC",
+      "PASS  delta contains: src/features/library/SortControl.tsx",
+      "PASS  delta contains: Then stop and wait"
+    ],
+    "proofFolder": "proof/iteration-galaxy"
+  },
+  "barber": {
+    "summary": "Booking form: reduce to 2 steps Add an opt-in text reminder for bookings Rewrite visible copy to plain labels only",
+    "classifications": [
+      "dislike: remove",
+      "change: replace",
+      "add: improve"
+    ],
+    "keep": [
+      "Service list with name, duration and price",
+      "Pricing and deposit display",
+      "Booking records, reference and slot rule",
+      "Manage Booking reschedule and cancel",
+      "Accepted palette and design tokens",
+      "Owner day view"
+    ],
+    "doNotTouch": [
+      "Anti-slop block and every ban in it",
+      "Colour tokens not named in this delta",
+      "Data schema and migrations unless named above",
+      "Accepted recommendations listed in Keep exactly",
+      "Stack choice and build commands",
+      "Slot uniqueness rule and booking reference format"
+    ],
+    "files": [
+      "src/features/booking/BookingForm.tsx",
+      "src/features/booking/ConfirmStep.tsx",
+      "src/lib/validation.ts",
+      "src/features/booking/reminder.ts",
+      "src/features/booking/ManageBooking.tsx",
+      "prisma/schema.prisma",
+      "src/components/EmptyState.tsx",
+      "src/features/library/LibraryList.tsx"
+    ],
+    "tokens": [
+      "header 64px",
+      "content max 1120px",
+      "slot control 44px height",
+      "radius 8px controls",
+      "spacing 16px/24px",
+      "control radius 8px",
+      "accent #7B2D8E primary action",
+      "body 15px",
+      "spacing 16px",
+      "meta 12px",
+      "body 14px",
+      "ink #F4F0FF",
+      "soft #A99BC7"
+    ],
+    "lint": {
+      "passed": 11,
+      "total": 11
+    },
+    "deltaPath": ".vortex/iterations/01-delta.md",
+    "sentMessage": "Send delta: apply .vortex/iterations/01-delta.md (Booking form: reduce to 2 steps Add an opt-in text reminder for bookings Rewrite visible copy to plain labels only). Read it in full, plus .vortex/VORTEX-PROMPT.md. Keep exactly and do not touch lists are in the delta. Do not compress or summarize. Run the acceptance checks, screenshot checkpoint, visual rubric, report percentage before and after, blocked, decision, then stop and wait.",
+    "mechanism": "fallback",
+    "sent": false,
+    "percentageBefore": 70,
+    "percentageAfter": 78,
+    "checks": [
+      "PASS  delta contains: reduce to 2 steps",
+      "PASS  delta contains: BookingForm.tsx",
+      "PASS  delta contains: opt-in text reminder",
+      "PASS  delta contains: STOP",
+      "PASS  delta contains: cost",
+      "PASS  delta contains: Keep exactly",
+      "PASS  delta contains: Do not touch",
+      "PASS  delta contains: Then stop and wait"
+    ],
+    "proofFolder": "proof/iteration-barber"
+  }
+}

@@ -1,0 +1,23 @@
+# Slice 1 cancel proof
+
+First Ctrl+C:
+{
+  "confirm": true,
+  "message": "Cancel Vortex? Press Ctrl+C again to cancel and write .vortex/CANCELLED. Press Esc to stay.",
+  "stage": "idea"
+}
+
+Second Ctrl+C:
+stage: done, cancelled: true, message: Cancelled. .vortex/CANCELLED written. Nothing was sent to the host.
+
+--- files in .vortex after cancel ---
+CANCELLED
+
+--- .vortex/CANCELLED ---
+{
+  "timestamp": "2026-12-25T10:25:44.994Z",
+  "tool": "chat"
+}
+
+--- .vortex/SENT.md ---
+(not written: nothing was sent)

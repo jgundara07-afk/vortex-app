@@ -1,0 +1,8 @@
+PASS  delta contains: reduce to 2 steps
+PASS  delta contains: BookingForm.tsx
+PASS  delta contains: opt-in text reminder
+PASS  delta contains: STOP
+PASS  delta contains: cost
+PASS  delta contains: Keep exactly
+PASS  delta contains: Do not touch
+PASS  delta contains: Then stop and wait

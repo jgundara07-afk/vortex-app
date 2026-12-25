@@ -1,0 +1,6 @@
+$ vortex iterate --undo --out .vortex --tool opencode  -> exit 0
+Reverted iteration 1 from .vortex/iterations/01-before.
+Revert push: fallback - Clipboard fallback: copy .vortex/VORTEX-PROMPT.md by hand.
+
+Snapshot files restored from 01-before: REFERENCES.md, VORTEX-PROMPT.md, VORTEX-SPEC.md, vortex-session.json
+01-undo.md written: true

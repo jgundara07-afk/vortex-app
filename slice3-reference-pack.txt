@@ -1,0 +1,57 @@
+# Slice 3 reference pack proof
+
+Command: vortex run "<GALAXY fixture>" --tool opencode --out .vortex --no-paste --json --attach proof/screenshots/after-375.png
+Exit code: 0
+Prompt: 3707 words, linter 24/24 pass, failed: []
+
+--- files in .vortex/references ---
+accent.png: PNG 800x400, 2753 bytes, signature 89 50 4e 47
+base.png: PNG 1200x800, 10922 bytes, signature 89 50 4e 47
+font-specimen.png: PNG 1200x700, 8298 bytes, signature 89 50 4e 47
+material.png: PNG 1200x760, 20960 bytes, signature 89 50 4e 47
+palette.png: PNG 1200x760, 14283 bytes, signature 89 50 4e 47
+user-attach-1.png: PNG 375x812, 81573 bytes, signature 89 50 4e 47
+
+--- .vortex/references.json images ---
+- .vortex/references/base.png | role: base reference screen | source: Deezer
+- .vortex/references/accent.png | role: accent stamp from the chosen palette | source: Galaxy night
+- .vortex/references/font-specimen.png | role: font specimen | source: Space Grotesk + IBM Plex Mono
+- .vortex/references/palette.png | role: palette on a real surface | source: Galaxy night
+- .vortex/references/material.png | role: material and light reference | source: Tactile star depth
+- .vortex/references/user-attach-1.png | role: user attached screenshot or inspiration | source: /workspace/chats/ffe2ce23bb11a6b68cff33df/vortex-app/proof/screenshots/after-375.png
+userAttachments: ["user-attach-1"]
+
+--- REFERENCES.md (head) ---
+# References for Galaxy Music Library
+
+## Reference pack (view every image before coding)
+- base.png: chosen base reference screenshot. Source: Deezer (https://www.deezer.com). Local source: public/library/deezer.jpg. Why: Near-black music UI with album art as the colour.
+- font-specimen.png: font pairing Space Grotesk + IBM Plex Mono. Geometric display with personality. Mono metadata labels stay small and calm. Fits a dark space mood without the generic default.
+- palette.png: palette Galaxy night on a real UI surface. Muted dark purple ground with a soft lilac glow. Fits the space and galaxy look words in the answers.
+- material.png: material Tactile star depth. Layers from back to front: ground #120E1E, star canvas (120 stars, radius .6px to 1.8px, alpha .25 to .9, twinkle 3s to 6s), muted nebula glow at 8 percent opacity in one corner, content panels 96 percent solid surface. Panels stay solid enough for reading: surface #1B1530 at 96 percent over the star layer, 1px line #332A52. No constellation lines across text. Constellation lines stay out of the content area or are removed. Album covers sit as tactile objects: 8px shadow, 1px rim light, hover lift 2px in 150ms. Star canvas pauses when the window is hidden and stops under reduced motion.
+- user-attach-N.png: any screenshot or inspiration the user attached, numbered in order.
+
+Vision rule: View every image in .vortex/references/ before coding and state what you see in the report. If you cannot view images, stop and report vision unavailable and do not guess design from names.
+
+## Extracted tokens
+ground #120E1E, surface #1B1530, raised #241B42, ink #F4F0FF, soft #A99BC7, accent #7B2D8E, bright #A855F7, glow #C9A7EB, line #332A52. Radius 12px. Spacing 4, 8, 12, 16, 24, 32. Type: Space Grotesk 32/20px, IBM Plex Mono 12px. Shadow 8px. Easing cubic-bezier(.2,.8,.2,1).
+Layout: sidebar 240px, header 56px, player 88px, content max 1280px, cards 180px gap 16px, row 56px, breakpoints 375, 768, 1440.
+
+## Do and do not
+- Do: Use the tokens as law.
+- Do: Keep panels solid over the material layer.
+- Do: Use the chosen font pairing at the stated sizes.
+- Do: Generate one distinct cover per item.
+- Do: Keep the chosen focal point clear.
+- Do not: Do not clone a logo or identity.
+- Do not: Do not use generic Inter unless explicitly chosen.
+- Do not: Do not add filler copy, repeated counts or banners without an action.
+- Do not: Do not draw constellation lines across text.
+- Do not: Do not repeat one generic icon as every cover.
+- Adapt: Adapt layout density, spacing rhythm and material depth from the base reference. Keep your own product name and original marks.
+- Never clone: Never copy the reference logo, brand name, wording or exact page identity.
+
+## Host delivery (configured, verify in your host version)
+
+--- prompt first instruction ---
+Before coding, view every image in .vortex/references/ (base.png, accent.png when present, font-specimen.png, palette.png, material.png, and any user-attach-N.png). In the report, first state what you see in each image: focal point, type character, density, material, color, spacing. If you cannot view images, stop and report vision unavailable, and do not guess design from names.
