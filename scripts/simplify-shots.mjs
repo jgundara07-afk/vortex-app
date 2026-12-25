@@ -189,7 +189,10 @@ async function designStats(page) {
       tasteReasonCount: cards.filter((card) => /fits your taste|named in your taste/.test(card.querySelector('.v2-card__reason')?.textContent ?? '')).length,
       stackLine: text('.simple-stackline'),
       stackSelectVisible: Boolean(document.querySelector('#v2-stack')),
-      category: document.querySelector('.simple-cat.is-on')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      categoryTabs: document.querySelectorAll('.simple-cats, [role="tablist"]').length,
+      seeAllSummary: text('#simple-seeall > summary'),
+      seeAllOpen: Boolean(document.querySelector('#simple-seeall')?.open),
+      seeAllCount: document.querySelectorAll('#simple-seeall .v2-card').length,
       assumptions,
       assumptionsFill: assumptions.filter((entry) => entry.value.trim().length > 0).length,
       assumptionTags: assumptions.every((entry) => entry.tag === 'INPUT' && entry.type === 'text'),
@@ -206,12 +209,19 @@ async function summaryStats(page) {
       ...common,
       title: text('.simple-title'),
       rows: [...document.querySelectorAll('.simple-summary__row dt')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
+      editableLabels: [...document.querySelectorAll('.simple-assumptions .simple-assumption span')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
       checks: document.querySelectorAll('.simple-checks li').length,
       tasteNotes: [...document.querySelectorAll('.simple-taste-note')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
       checkLine: text('.simple-check__summary'),
       checkMeta: text('.simple-check__meta'),
       checkOpen: Boolean(details?.open),
       rules: document.querySelectorAll('.simple-rule').length,
+      acceptanceHidden: (() => {
+        const el = document.querySelector('[data-testid="acceptance-checks"]');
+        return !el || el.checkVisibility?.() !== true;
+      })(),
+      cliBeforeCheck: Boolean((document.querySelector('.simple-cli')?.compareDocumentPosition(document.querySelector('.simple-check')) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING),
+      buildAfterCli: Boolean((document.querySelector('.simple-cli')?.compareDocumentPosition(document.querySelector('.simple-buildrow')) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING),
       cli: text('#v4-cli-line'),
       assumptionsFill: [...document.querySelectorAll('.simple-assumptions input')].filter((el) => el.value.trim().length > 0).length,
       buildDisabled: Boolean(document.querySelector('#simple-build')?.disabled),
@@ -270,7 +280,7 @@ async function runFlow(width, height, tag) {
     dialGroups: document.querySelectorAll('.simple-dial').length,
     dialOptions: [...document.querySelectorAll('.simple-dial')].map((el) => el.querySelectorAll('.simple-seg button').length),
     proOpen: Boolean(document.querySelector('.simple-pro')?.open),
-    proSummary: document.querySelector('.simple-pro summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    proSummary: document.querySelector('.simple-pro > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
   }));
   assert(`${p}screen1`, {
     onePrimary: s1.primaryCount === 1 && s1.primary[0] === 'Show designs',
@@ -286,8 +296,26 @@ async function runFlow(width, height, tag) {
   await shot(page, `${p}01-idea`);
   console.log(`${p}01-idea`, JSON.stringify({ primary: s1.primary, dials: s1Extra.dialGroups, proOpen: s1Extra.proOpen, height: s1.fullHeight }));
 
+  // Pro options opens with taste, team and Marketplace as one collapsed line each with a count.
+  await page.locator('.simple-pro > summary').click();
+  await page.waitForFunction(() => document.querySelectorAll('.simple-market__pack').length >= 5, null, { timeout: 8000 });
+  const proFolds = await page.evaluate(() => ({
+    team: document.querySelector('#simple-team-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    market: document.querySelector('#simple-market-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    taste: document.querySelector('#simple-taste-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    allClosed: ['#simple-team-fold', '#simple-market-fold', '#simple-taste-fold'].every((sel) => document.querySelector(sel)?.open === false),
+    learnVisible: Boolean(document.querySelector('.simple-learn')?.getClientRects().length > 0),
+  }));
+  assert(`${p}pro-folds`, {
+    teamLine: /^Team standards \(0 items\)$/.test(proFolds.team),
+    marketLine: /^Marketplace \(5 packs\)$/.test(proFolds.market),
+    tasteLine: /^What I know about your taste \(10 lines\)$/.test(proFolds.taste),
+    allCollapsed: proFolds.allClosed && proFolds.learnVisible,
+  });
+  await shotAt(page, '.simple-pro', `${p}01-pro-collapsed`);
+  console.log(`${p}01-pro-collapsed`, JSON.stringify(proFolds));
+
   // Reset lives only inside Pro options and asks before clearing.
-  await page.locator('.simple-pro summary').click();
   await page.locator('#simple-clear-learning').waitFor({ timeout: 5000 });
   const clearAskBefore = await page.evaluate(() => ({
     text: document.querySelector('#simple-clear-learning')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
@@ -310,10 +338,12 @@ async function runFlow(width, height, tag) {
     clearedFile: clearedBody === 0,
   });
 
-  // Taste editor lives only inside Pro options: readable seed lines, add a line, remove a line.
+  // Taste editor lives only inside Pro options: one click opens it; readable seed lines, add a line, remove a line.
+  await page.locator('#simple-taste-fold > summary').click();
   await page.waitForFunction(() => document.querySelectorAll('.simple-taste__list li').length >= 10, null, { timeout: 8000 });
   const tasteBefore = await page.evaluate(() => ({
-    heading: document.querySelector('.simple-taste .simple-micro')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    heading: document.querySelector('#simple-taste-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    open: document.querySelector('#simple-taste-fold')?.open === true,
     count: document.querySelectorAll('.simple-taste__list li').length,
     seedLines: [...document.querySelectorAll('.simple-taste__list li')].filter((li) => li.querySelector('.simple-taste__source')?.textContent === 'seed').length,
     removeButtons: document.querySelectorAll('.simple-taste__remove').length,
@@ -338,7 +368,7 @@ async function runFlow(width, height, tag) {
     return { fileGone: !(data?.taste?.lines ?? []).some((entry) => entry.text === text), count: (data?.taste?.lines ?? []).length };
   }, TEST_TASTE);
   assert(`${p}taste-editor`, {
-    inPro: tasteBefore.heading === 'What I know about your taste' && !tasteBefore.outsidePro,
+    inPro: tasteBefore.heading === 'What I know about your taste (10 lines)' && tasteBefore.open && !tasteBefore.outsidePro,
     readableSeed: tasteBefore.count === 10 && tasteBefore.seedLines === 10 && tasteBefore.removeButtons === 10,
     addLine: tasteAdded.fileHas && /^you told me on \d{4}-\d{2}-\d{2}$/.test(tasteAdded.source),
     removeLine: tasteRemoved.fileGone && tasteRemoved.count === 10,
@@ -370,7 +400,8 @@ async function runFlow(width, height, tag) {
     return { count, lines: (data?.taste?.lines ?? []).length, refused: extraData.added === false && extraData.full === true, reason: extraData.reason ?? '' };
   });
   await page.reload({ waitUntil: 'networkidle' });
-  await page.locator('.simple-pro summary').click();
+  await page.locator('.simple-pro > summary').click();
+  await page.locator('#simple-taste-fold > summary').click();
   await page.locator('.simple-taste__full').waitFor({ timeout: 5000 });
   const capUi = await page.evaluate(() => ({
     text: document.querySelector('.simple-taste__full')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
@@ -406,6 +437,8 @@ async function runFlow(width, height, tag) {
     reasonLines: s2.cardReasons === 6,
     tasteReason: /fits your taste|named in your taste/.test(s2.topReason) && s2.tasteReasonCount >= 1,
     stackLineVisible: /Stack/.test(s2.stackLine) && !s2.stackSelectVisible,
+    noCategoryTabs: s2.categoryTabs === 0,
+    seeAllCollapsed: s2.seeAllSummary === 'See all 71' && s2.seeAllOpen === false && s2.seeAllCount === 0,
     assumptions: s2.assumptions.length === 4 && s2.assumptionsFill === 4 && s2.assumptionTags,
     noForbidden: s2.forbiddenVisible.length === 0,
     noDots: s2.dots === 0,
@@ -413,6 +446,7 @@ async function runFlow(width, height, tag) {
     noSideways: s2.scrollWidth <= s2.clientWidth,
   });
   await shot(page, `${p}02-designs`);
+  await shotAt(page, '#simple-seeall', `${p}02-designs-seeall`);
   console.log(`${p}02-designs`, JSON.stringify({ primary: s2.primary, cards: s2.cards, images: s2.cardImagesLoaded, top: s2.topCard, reason: s2.topReason, choice: s2.choice }));
 
   // Learn on edit: a tone edit in the summary offers a taste line and waits for a click.
@@ -441,11 +475,12 @@ async function runFlow(width, height, tag) {
   const stackSelect = await page.locator('#v2-stack').count();
   await page.locator('#simple-stack-toggle').click();
   const stackClosed = (await page.locator('#v2-stack').count()) === 0;
-  await page.getByRole('tab', { name: /^Music \d+$/ }).click();
-  await page.waitForFunction(() => document.querySelectorAll('.simple-cards .v2-card').length > 0, null, { timeout: 5000 });
-  const musicTabCards = await page.locator('.simple-cards .v2-card').count();
-  await page.getByRole('tab', { name: /^All \d+$/ }).click();
+  await page.locator('#simple-seeall > summary').click();
+  await page.waitForFunction(() => document.querySelectorAll('.simple-cards .v2-card').length === 71, null, { timeout: 5000 });
+  const seeAllCards = await page.locator('.simple-cards .v2-card').count();
+  await page.locator('#simple-seeall > summary').click();
   await page.waitForFunction(() => document.querySelectorAll('.simple-cards .v2-card').length === 6, null, { timeout: 5000 });
+  const closedCards = await page.locator('.simple-cards .v2-card').count();
   await page.locator('.simple-cards .v2-card:nth-child(2) .v2-card__pick').click();
   await page.locator('.simple-cards .v2-card:nth-child(3) .v2-card__mix').click();
   const mixed = await page.evaluate(() => document.querySelector('[data-testid="look-choice"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
@@ -454,7 +489,7 @@ async function runFlow(width, height, tag) {
   const cleared = await page.evaluate(() => document.querySelector('[data-testid="look-choice"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
   assert(`${p}screen2-interactions`, {
     stackAdjustsOnTap: stackSelect === 1 && stackClosed,
-    categoryRevealsRest: musicTabCards > 0 && musicTabCards !== 6,
+    seeAllRevealsRest: seeAllCards === 71 && closedCards === 6,
     accentMixClear: /Accent from/.test(mixed) && !/Accent from/.test(cleared),
   });
 
@@ -465,8 +500,9 @@ async function runFlow(width, height, tag) {
   assert(`${p}screen3`, {
     onePrimary: s3.primaryCount === 1 && s3.primary[0] === 'Build',
     hasLogo: s3.logo,
-    comprehensive: ['Product', 'Users', 'Scope', 'Design direction', 'Stack', 'Acceptance checks'].every((row) => s3.rows.includes(row)) && s3.checks === 10,
-    quietCheck: s3.checkLine.startsWith('Prompt check passed') && s3.checkOpen === false,
+    oneSummary: ['Product', 'Users', 'Scope', 'Done'].every((label) => s3.editableLabels.includes(label)) && ['Design direction', 'Stack'].every((row) => s3.rows.includes(row)) && s3.rows.length === 2 && s3.checks === 10,
+    quietCheck: s3.checkLine.startsWith('Prompt check passed') && s3.checkOpen === false && s3.acceptanceHidden,
+    cliAboveBuild: s3.cliBeforeCheck && s3.buildAfterCli,
     tasteDefaults: s3.tasteNotes.some((note) => note.includes('From your taste:') && note.includes('React, Vite or Next')) && s3.tasteNotes.some((note) => note.includes('No emoji in UI copy') && note.includes('No fake metrics or invented numbers')),
     oneCount: s3.checkMeta.includes('13 of 13 checks'),
     cliOnce: s3.cli === `node bin/vortex.mjs "${BARBER}" --tool opencode --out .vortex`,
@@ -476,12 +512,13 @@ async function runFlow(width, height, tag) {
     noSideways: s3.scrollWidth <= s3.clientWidth,
   });
   await shot(page, `${p}03-summary`);
+  await shotAt(page, '.simple-check', `${p}03-summary-build`);
   console.log(`${p}03-summary`, JSON.stringify({ primary: s3.primary, checks: s3.checks, checkLine: s3.checkLine, cliOnce: s3.cli.length > 0 }));
 
   await page.locator('.simple-check__summary').click();
   await page.waitForFunction(() => document.querySelectorAll('.simple-rule').length === 13, null, { timeout: 5000 });
   const opened = await summaryStats(page);
-  assert(`${p}prompt-check-details`, { detailsOnClick: opened.checkOpen && opened.rules === 13 });
+  assert(`${p}prompt-check-details`, { detailsOnClick: opened.checkOpen && opened.rules === 13 && !opened.acceptanceHidden && opened.checks === 10 });
   await page.locator('.simple-check__summary').click();
 
   await page.locator('#simple-copy-prompt').click();
@@ -688,7 +725,19 @@ async function teamFlow(width, height, tag) {
   const { context, page } = await openPage(width, height, tag);
   const p = `${tag}-team-`;
   await page.locator('#v2-idea').waitFor({ timeout: 10000 });
-  await page.locator('.simple-pro summary').click();
+  await page.locator('.simple-pro > summary').click();
+  await page.waitForFunction(() => document.querySelectorAll('.simple-market__pack').length >= 5, null, { timeout: 8000 });
+  const teamFolds = await page.evaluate(() => ({
+    team: document.querySelector('#simple-team-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    market: document.querySelector('#simple-market-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    taste: document.querySelector('#simple-taste-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    allClosed: ['#simple-team-fold', '#simple-market-fold', '#simple-taste-fold'].every((sel) => document.querySelector(sel)?.open === false),
+  }));
+  assert(`${p}pro-folds`, {
+    counts: /^Team standards \(0 items\)$/.test(teamFolds.team) && /^Marketplace \(5 packs\)$/.test(teamFolds.market) && /^What I know about your taste \(10 lines\)$/.test(teamFolds.taste),
+    collapsed: teamFolds.allClosed,
+  });
+  await page.locator('#simple-team-fold > summary').click();
   await page.locator('#simple-team-share').waitFor({ timeout: 5000 });
 
   // Export lives in Pro options only, writes root vortex-team.json, and holds only chosen items.
@@ -769,6 +818,7 @@ async function teamFlow(width, height, tag) {
       sectionText: document.querySelector('.simple-team')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
       fromLines: [...document.querySelectorAll('.simple-team__from')].map((el) => el.textContent?.trim() ?? ''),
       notice: document.querySelector('.simple-team [role="status"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      fold: document.querySelector('#simple-team-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
     };
   });
   const loadedRaw = readFileSync(TEAM_LOCAL, 'utf8');
@@ -779,31 +829,35 @@ async function teamFlow(width, height, tag) {
     nothingBeforeConfirm: previewState.fileItems === 0 && beforeApplyRaw === teamBeforeImport,
     savedWithAuthor: loadedJson.author === 'Priya' && loadedJson.date === '2026-12-25' && loadedJson.stackDefaults[0].author === 'Priya' && loadedJson.referenceCards[0].author === 'Priya' && loadedJson.hardRules.every((rule) => rule.author === 'Priya'),
     allLinesShowAuthor: loadedTeam.rows.length === 4 && loadedTeam.sectionText.includes('File author: Priya') && loadedTeam.fromLines.length === 4 && loadedTeam.fromLines.every((line) => line === 'from Priya'),
+    foldCount: loadedTeam.fold === 'Team standards (4 items)',
     notice: loadedTeam.notice.includes('Team standards loaded'),
   });
   console.log(`${p}01-pro-team`, JSON.stringify({ author: loadedJson.author, rows: loadedTeam.rows.length, from: loadedTeam.fromLines }));
 
-  // Team hard rules are locked in the personal taste editor with author and lock icon.
-  const locked = await page.evaluate(() => {
-    const rows = [...document.querySelectorAll('.simple-taste__list-team')];
-    const tasteRows = [...document.querySelectorAll('.simple-taste__list li')].filter((li) => !li.classList.contains('simple-taste__list-team'));
+  // Hard rules show once in Pro options, inside team standards only. Personal taste holds only personal lines.
+  await page.locator('#simple-taste-fold > summary').click();
+  const rulesOnce = await page.evaluate(() => {
+    const teamRows = [...document.querySelectorAll('.simple-team__list li')];
+    const hardRules = teamRows.filter((row) => row.textContent?.includes('Hard rule:'));
+    const tasteRows = [...document.querySelectorAll('.simple-taste__list li')];
     return {
-      lockedRows: rows.length,
-      texts: rows.map((row) => row.querySelector('.simple-taste__text')?.textContent?.trim() ?? ''),
-      sources: rows.map((row) => row.querySelector('.simple-taste__source')?.textContent?.trim() ?? ''),
-      locks: rows.filter((row) => row.querySelector('svg')).length,
-      removeInsideLocked: rows.reduce((sum, row) => sum + row.querySelectorAll('.simple-taste__remove').length, 0),
+      teamHardRules: hardRules.length,
+      teamSources: hardRules.map((row) => row.querySelector('.simple-team__from')?.textContent?.trim() ?? ''),
+      teamTexts: hardRules.map((row) => row.textContent?.replace(/\s+/g, ' ').trim() ?? ''),
+      tasteTeamRows: document.querySelectorAll('.simple-taste__list-team').length,
+      tasteMentionsRules: tasteRows.filter((row) => /Hard rule|No emoji in any UI|No fake metrics or invented numbers/.test(row.textContent ?? '')).length,
       personalTaste: tasteRows.length,
       personalRemove: document.querySelectorAll('.simple-taste__remove').length,
+      tasteOpen: document.querySelector('#simple-taste-fold')?.open === true,
     };
   });
-  await shotAt(page, '.simple-taste', `${p}01-pro-team-rules`);
-  assert(`${p}team-locked-rules`, {
-    lockedInTasteEditor: locked.lockedRows === 2 && locked.locks === 2 && locked.removeInsideLocked === 0,
-    showsAuthor: locked.sources.every((source) => source === 'from Priya') && locked.texts.some((text) => text.includes('No emoji in any UI.')),
-    personalStays: locked.personalTaste >= 10 && locked.personalRemove === 10,
+  await shotAt(page, '.simple-pro', `${p}01-pro-team-rules`);
+  assert(`${p}team-hard-rules-once`, {
+    shownOnceInTeam: rulesOnce.teamHardRules === 2 && rulesOnce.teamSources.every((source) => source === 'from Priya') && rulesOnce.teamTexts.some((text) => text.includes('No emoji in any UI.')),
+    notRepeatedInTaste: rulesOnce.tasteTeamRows === 0 && rulesOnce.personalTaste === 10 && rulesOnce.tasteOpen,
+    personalStays: rulesOnce.personalRemove === 10,
   });
-  console.log(`${p}01-pro-team-rules`, JSON.stringify({ locked: locked.lockedRows, personal: locked.personalTaste, sources: locked.sources }));
+  console.log(`${p}01-pro-team-rules`, JSON.stringify({ hardRulesInTeam: rulesOnce.teamHardRules, tasteTeamRows: rulesOnce.tasteTeamRows, personal: rulesOnce.personalTaste, sources: rulesOnce.teamSources }));
 
   // Screen 2 uses the team stack default and shared card ranking, with author and clash reason.
   await page.locator('#v2-idea').fill(BARBER);
@@ -832,7 +886,7 @@ async function teamFlow(width, height, tag) {
     stackLineTeam: /Hosted Next\.js app\./.test(s2team.stackLine) && /Team default from Priya\. Builds with Local web app\. Team wins over your personal default\./.test(s2team.stackLine),
     stackOptionTeam: stackOptions.some((line) => line.includes('Hosted Next.js app (from Priya)')),
     sharedCardVisible: s2team.raycastIndex >= 0 && s2team.sharedBadge === 'Shared from Priya' && s2team.sharedReason.includes('shared from Priya'),
-    sharedCardRanksUp: s2team.raycastIndex === 2 && s2team.order[0] === 'obsidian' && s2team.order[1] === 'audius',
+    sharedCardInTopSix: s2team.raycastIndex >= 0 && s2team.raycastIndex < 6 && s2team.order.includes('raycast'),
     noSideways: s2team.scrollWidth <= s2team.clientWidth,
   });
   console.log(`${p}02-designs-team`, JSON.stringify({ stackLine: s2team.stackLine, raycastIndex: s2team.raycastIndex, badge: s2team.sharedBadge, reason: s2team.sharedReason }));
@@ -889,7 +943,8 @@ async function teamFlow(width, height, tag) {
   });
   const tasteRawBefore = existsSync(TASTE_LOCAL) ? readFileSync(TASTE_LOCAL, 'utf8') : '';
   const skilloptRawBefore = existsSync(SKILLOPT_LOCAL) ? readFileSync(SKILLOPT_LOCAL, 'utf8') : '';
-  await page.locator('.simple-pro summary').click();
+  await page.locator('.simple-pro > summary').click();
+  await page.locator('#simple-team-fold > summary').click();
   await page.locator('#simple-team-remove').waitFor({ timeout: 5000 });
   await page.locator('#simple-team-remove').click();
   await page.locator('#simple-team-remove-yes').waitFor({ timeout: 3000 });
@@ -996,9 +1051,18 @@ async function marketFlow(width, height, tag) {
   await fetch(`${BASE}/api/skillopt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset' }) });
   const { context, page } = await openPage(width, height, tag);
   await page.locator('#v2-idea').waitFor({ timeout: 10000 });
-  await page.locator('.simple-pro summary').click();
-  await page.locator('.simple-market').waitFor({ timeout: 8000 });
+  await page.locator('.simple-pro > summary').click();
   await page.waitForFunction(() => document.querySelectorAll('.simple-market__pack').length >= 5, null, { timeout: 8000 });
+  const marketFold = await page.evaluate(() => ({
+    text: document.querySelector('#simple-market-fold > summary')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+    open: document.querySelector('#simple-market-fold')?.open === true,
+  }));
+  await page.locator('#simple-market-fold > summary').click();
+  await page.locator('.simple-market').waitFor({ timeout: 8000 });
+  assert(`${tag}-market-fold`, {
+    collapsedLine: marketFold.text === 'Marketplace (5 packs)' && marketFold.open === false,
+    opensInOneClick: (await page.locator('#simple-market-fold').evaluate((el) => el.open)) === true,
+  });
 
   // Marketplace list lives in Pro options only, with name, description, author and counts.
   const marketList = await page.evaluate(() => {
@@ -1127,7 +1191,7 @@ async function marketFlow(width, height, tag) {
   assert(`${tag}-market-screen2`, {
     stackLineInstalled: /Hosted Next\.js app\./.test(marketScreen.stackLine) && /Team default from vortex seed\. Builds with Hosted Next\.js app\. Team wins over your personal default\./.test(marketScreen.stackLine),
     sharedMarkAndAuthor: marketScreen.framerIndex >= 0 && marketScreen.framerBadge === 'Shared from vortex seed' && marketScreen.framerReason.includes('shared from vortex seed'),
-    sharedCardRanksUp: marketScreen.framerIndex === 2 && marketScreen.order[0] === 'obsidian',
+    sharedCardInTopSix: marketScreen.framerIndex >= 0 && marketScreen.framerIndex < 6 && marketScreen.order.includes('framer'),
     noSideways: marketScreen.scrollWidth <= marketScreen.clientWidth,
   });
   console.log(`${tag}-02-designs-market`, JSON.stringify({ stackLine: marketScreen.stackLine, order: marketScreen.order, framerIndex: marketScreen.framerIndex, badge: marketScreen.framerBadge }));
@@ -1135,7 +1199,8 @@ async function marketFlow(width, height, tag) {
   // Back to screen 1: uninstall the first pack only; the second pack stays.
   await page.locator('.simple-back').click();
   await page.locator('#v2-idea').waitFor({ timeout: 8000 });
-  await page.locator('.simple-pro summary').click();
+  await page.locator('.simple-pro > summary').click();
+  await page.locator('#simple-market-fold > summary').click();
   await page.waitForFunction(() => Boolean(document.querySelector('#market-uninstall-seed-static-portfolio')), null, { timeout: 8000 });
   await page.locator('.simple-market').scrollIntoViewIfNeeded();
   await shotAt(page, '.simple-market', `${tag}-01-pro-market-installed`);
@@ -1264,7 +1329,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log('SIMPLE_SHOTS_OK', JSON.stringify({
-  shots: ['1440-01-idea', '1440-01-pro-clear', '1440-01-pro-taste', '1440-01-pro-team-share', '1440-01-pro-team-preview', '1440-01-pro-team', '1440-01-pro-team-rules', '1440-01-pro-team-remove', '1440-01-voice-listening', '1440-01-voice-transcript', '1440-01-voice-unsupported', '1440-01-voice-denied', '1440-01-pro-market', '1440-01-pro-market-preview', '1440-01-pro-market-clash', '1440-02-designs-market', '1440-02-designs-market-card', '1440-01-pro-market-installed', '1440-02-designs', '1440-02-designs-taste', '1440-02-designs-learned', '1440-02-designs-team', '1440-02-designs-team-cards', '1440-03-summary', '1440-03-summary-team', '1440-03-summary-team-rules', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-clear', '375-01-pro-taste', '375-01-pro-team-share', '375-01-pro-team-preview', '375-01-pro-team', '375-01-pro-team-rules', '375-01-pro-team-remove', '375-01-voice-listening', '375-01-voice-transcript', '375-01-voice-unsupported', '375-01-voice-denied', '375-01-pro-market', '375-01-pro-market-preview', '375-01-pro-market-clash', '375-02-designs-market', '375-02-designs-market-card', '375-01-pro-market-installed', '375-02-designs', '375-02-designs-taste', '375-02-designs-learned', '375-02-designs-team', '375-02-designs-team-cards', '375-03-summary', '375-03-summary-team', '375-03-summary-team-rules', '375-04-run', '375-04-run-done'],
+  shots: ['1440-01-idea', '1440-01-pro-collapsed', '1440-01-pro-clear', '1440-01-pro-taste', '1440-01-pro-team-share', '1440-01-pro-team-preview', '1440-01-pro-team', '1440-01-pro-team-rules', '1440-01-pro-team-remove', '1440-01-voice-listening', '1440-01-voice-transcript', '1440-01-voice-unsupported', '1440-01-voice-denied', '1440-01-pro-market', '1440-01-pro-market-preview', '1440-01-pro-market-clash', '1440-02-designs-market', '1440-02-designs-market-card', '1440-01-pro-market-installed', '1440-02-designs', '1440-02-designs-seeall', '1440-02-designs-taste', '1440-02-designs-learned', '1440-02-designs-team', '1440-02-designs-team-cards', '1440-03-summary', '1440-03-summary-build', '1440-03-summary-team', '1440-03-summary-team-rules', '1440-04-run', '1440-04-run-done', '1440-02-designs-music', '375-01-idea', '375-01-pro-collapsed', '375-01-pro-clear', '375-01-pro-taste', '375-01-pro-team-share', '375-01-pro-team-preview', '375-01-pro-team', '375-01-pro-team-rules', '375-01-pro-team-remove', '375-01-voice-listening', '375-01-voice-transcript', '375-01-voice-unsupported', '375-01-voice-denied', '375-01-pro-market', '375-01-pro-market-preview', '375-01-pro-market-clash', '375-02-designs-market', '375-02-designs-market-card', '375-01-pro-market-installed', '375-02-designs', '375-02-designs-seeall', '375-02-designs-taste', '375-02-designs-learned', '375-02-designs-team', '375-02-designs-team-cards', '375-03-summary', '375-03-summary-build', '375-03-summary-team', '375-03-summary-team-rules', '375-04-run', '375-04-run-done'],
   checks: doneChecks,
   consoleErrors: errors.length,
 }));

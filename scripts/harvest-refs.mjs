@@ -31,20 +31,215 @@ if (existsSync('/tmp/pwlibs/usr/lib/x86_64-linux-gnu')) {
   if (existsSync('/tmp/pwlibs/fonts.conf')) process.env.FONTCONFIG_FILE = '/tmp/pwlibs/fonts.conf';
 }
 
-async function acceptCookies(page) {
-  const labels = [/^accept all$/i, /^accept all cookies$/i, /^allow all$/i, /^i accept$/i, /^accept$/i, /^agree$/i, /^got it$/i];
-  for (const name of labels) {
+async function dismissOverlays(page) {
+  const selectors = [
+    '#onetrust-accept-btn-handler',
+    '.onetrust-close-btn-handler',
+    '#CybotCookiebotDialogBodyButtonAccept',
+    '#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll',
+    '#truste-consent-button',
+    '.truste-consent-button',
+    'button[class*="SmartBanner_close" i]',
+  ];
+  for (const selector of selectors) {
     try {
-      const button = page.getByRole('button', { name }).first();
-      if ((await button.count()) > 0) {
-        await button.click({ timeout: 1200 });
-        await page.waitForTimeout(400);
-        return;
+      const locator = page.locator(selector).first();
+      if ((await locator.count()) > 0 && (await locator.isVisible({ timeout: 150 }))) {
+        await locator.click({ timeout: 900 });
+        await page.waitForTimeout(220);
       }
     } catch {
-      // Button absent or not clickable: keep going.
+      // Button absent or covered: the hide pass below handles the banner.
     }
   }
+  const clicked = await page.evaluate(() => {
+    const labels = /^(accept( all)?( cookies)?|allow( all)?( cookies)?|i accept|agree|got it|ok|okay|close|dismiss|no thanks|not now|maybe later|skip|continue|use app|open in app)$/i;
+    const all = [];
+    const walk = (root) => {
+      for (const el of root.querySelectorAll('*')) {
+        all.push(el);
+        if (el.shadowRoot) walk(el.shadowRoot);
+      }
+    };
+    walk(document);
+    let count = 0;
+    for (const el of all) {
+      if (!(el instanceof HTMLElement)) continue;
+      const tag = el.tagName.toLowerCase();
+      if (tag !== 'button' && tag !== 'a' && el.getAttribute('role') !== 'button') continue;
+      const rawLabel = el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '';
+      const label = rawLabel.replace(/\s+/g, ' ').trim();
+      if (!labels.test(label) && !/close|dismiss/i.test(el.getAttribute('aria-label') || '')) continue;
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) continue;
+      let node = el;
+      let overlay = false;
+      for (let depth = 0; depth < 9 && node; depth += 1) {
+        const ns = getComputedStyle(node);
+        const idc = `${node.id || ''} ${typeof node.className === 'string' ? node.className : ''} ${node.getAttribute('aria-label') || ''}`;
+        if (
+          (ns.position === 'fixed' || ns.position === 'sticky') &&
+            /cookie|consent|gdpr|banner|promo|popup|modal|overlay|smartbanner|drawer|takeover/i.test(idc) ||
+          node.getAttribute('role') === 'dialog' ||
+          node.getAttribute('aria-modal') === 'true' ||
+          tag === 'dialog' ||
+          /cookie|consent|gdpr|onetrust|truste|cookiebot|smartbanner|promo|popup|modal|takeover/i.test(idc)
+        ) {
+          overlay = true;
+        }
+        node = node.parentElement || (node.getRootNode() instanceof ShadowRoot ? node.getRootNode().host : null);
+      }
+      if (!overlay) continue;
+      try {
+        el.click();
+        count += 1;
+      } catch {
+        // Ignore detached or blocked button.
+      }
+    }
+    return count;
+  });
+  if (clicked > 0) await page.waitForTimeout(550);
+}
+
+/** Removes cookie walls, promo bars, app-download bars, popups and seasonal sale bars from a capture. */
+async function cleanPage(page) {
+  await dismissOverlays(page);
+  const hidden = await page.evaluate(() => {
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const all = [];
+    const walk = (root) => {
+      for (const el of root.querySelectorAll('*')) {
+        all.push(el);
+        if (el.shadowRoot) walk(el.shadowRoot);
+      }
+    };
+    walk(document);
+    const COOKIE_KW = /cookie|consent|gdpr|ccpa|privacy preference|manage consent|we use cookies|uses cookies|similar tools/i;
+    const PROMO_KW = /get the app|download the app|download on the app|open the .{0,24}app|use app|fastest, easiest way to airbnb|free app for iphone|app store|google play|send .{0,35} as a gift|gift card|% off|\boff\b|winter sale|cyber sale|countdown sale|holiday sale|end-of-year|end of season|limited time|shop now|passport|refer a friend|smart ?banner|qr code|scan to (download|get)|book with the .{0,30}app|subscribe|view channel|now on youtube|up to \d+% off/i;
+    const HINT_KW = /cookie|consent|gdpr|onetrust|truste|cookiebot|promo|banner|smartbanner|revolving|usp|announcement|takeover|popup|modal|interstitial|newsletter|offer|sale|passport|qr|youtube|subscribe/i;
+    const HERO_KW = /winter sale|cyber sale|countdown sale|end-of-year|end of season|holiday sale|up to \d+% off|black friday|year.?end sale/i;
+    const desc = (el) => `${el.id || ''} ${typeof el.className === 'string' ? el.className : ''} ${el.getAttribute('aria-label') || ''}`.slice(0, 180);
+    let count = 0;
+    for (const el of all) {
+      if (!(el instanceof HTMLElement)) continue;
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'iframe') {
+        const src = `${el.getAttribute('src') || ''} ${el.id || ''} ${el.className || ''}`;
+        if (/attn\.tv|attentive|klaviyo|optin|newsletter|popup|creatives|list-manager|hubspot|mailchimp|drift|intercom|zendesk|google_ads|googlesyndication|doubleclick|adservice|adsystem|advert|sponsor|taboola|outbrain/i.test(src)) {
+          el.style.setProperty('display', 'none', 'important');
+          const container = el.parentElement;
+          if (container && container !== document.body && /google_ads|advert|ad-slot|banner|container/i.test(`${container.id || ''} ${typeof container.className === 'string' ? container.className : ''}`)) {
+            container.style.setProperty('display', 'none', 'important');
+          }
+          count += 1;
+        }
+        continue;
+      }
+      if (tag === 'html' || tag === 'body' || tag === 'script' || tag === 'style' || tag === 'main' || tag === 'header' || tag === 'nav') continue;
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) === 0) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 24 || rect.height < 8) continue;
+      if (rect.bottom < 0 || rect.top > vh) continue;
+      if (el.querySelector('main, header, nav, footer')) continue;
+      if (rect.height > vh * 1.1) continue;
+      const text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+      const hint = desc(el);
+      const fixed = style.position === 'fixed' || style.position === 'sticky';
+      const nearTop = rect.top < 190;
+      const nearBottom = rect.bottom > vh - 190;
+      const smallBar = rect.height <= 170 && rect.width >= Math.min(150, vw * 0.4);
+      const cookieOverlay =
+        (COOKIE_KW.test(text) || /cookie|consent|gdpr|onetrust|truste|cookiebot/i.test(hint)) &&
+        (fixed || el.getAttribute('role') === 'dialog' || el.getAttribute('aria-modal') === 'true' || tag === 'dialog');
+      const promoBar =
+        (PROMO_KW.test(text) || /promo|banner|smartbanner|revolving|usp|announcement|passport|qr/i.test(hint)) &&
+        ((smallBar && (nearTop || nearBottom)) || (fixed && rect.height <= 230 && rect.width <= vw * 0.99));
+      const dialog = el.getAttribute('role') === 'dialog' || el.getAttribute('aria-modal') === 'true' || tag === 'dialog';
+      const popup =
+        (fixed || dialog) &&
+        (HINT_KW.test(hint) || dialog || /get the app|download the app|book with/i.test(hint)) &&
+        PROMO_KW.test(text) &&
+        rect.top < vh &&
+        rect.bottom > 0 &&
+        rect.height <= vh * 0.95 &&
+        rect.width <= vw * 0.99;
+      const appCard =
+        /get the app|download the app|scan to|qr code/i.test(text) &&
+        rect.width <= 380 &&
+        rect.height <= 380 &&
+        (nearTop || nearBottom || fixed);
+      const appBlock =
+        /get more with the .{0,30}app|scan to download the app/i.test(text) &&
+        rect.height >= 180 &&
+        rect.height <= 560 &&
+        rect.width >= vw * 0.7;
+      const staticPromoBar =
+        rect.height <= 110 &&
+        rect.width >= vw * 0.45 &&
+        text.length < 420 &&
+        (PROMO_KW.test(text) || /promo|banner|announcement|subscribe|newsletter|youtube/i.test(hint));
+      const promoHero =
+        nearTop &&
+        rect.height >= 90 &&
+        rect.height <= 560 &&
+        rect.width >= vw * 0.6 &&
+        HERO_KW.test(text) &&
+        !el.querySelector('main, header, nav, footer');
+      const chatWidget =
+        fixed &&
+        rect.width <= 380 &&
+        rect.height <= 170 &&
+        nearBottom &&
+        /need help|let's chat|chat now|chat with us|shop best sellers/i.test(`${text} ${hint}`);
+      const adSlot =
+        /google_ads|googlesyndication|doubleclick|ad-slot|advert|billboard|leaderboard|sponsored/i.test(hint) &&
+        rect.height <= 650 &&
+        text.length < 80;
+      const accessWidget =
+        fixed &&
+        nearBottom &&
+        rect.width <= 120 &&
+        rect.height <= 120 &&
+        /recite|userway|accessibility|enableRecite/i.test(hint);
+      const feeNote =
+        /prices include all fees/i.test(text) &&
+        rect.height <= 80 &&
+        rect.width <= 360 &&
+        (nearBottom || fixed || style.position === 'absolute');
+      if (!cookieOverlay && !promoBar && !popup && !appCard && !appBlock && !staticPromoBar && !promoHero && !chatWidget && !adSlot && !accessWidget && !feeNote) continue;
+      el.style.setProperty('display', 'none', 'important');
+      count += 1;
+    }
+    return count;
+  });
+  if (hidden > 0) await page.waitForTimeout(250);
+  // One more pass catches late banners that appear after the first dismiss.
+  const late = await page.evaluate(() => {
+    const vh = innerHeight;
+    const KW = /cookie|consent|gdpr|we use cookies|uses cookies|get the app|download the app|open the .{0,24}app|% off|\boff\b|winter sale|cyber sale|countdown sale|holiday sale|end-of-year|end of season|limited time|shop now|passport|as a gift|refer a friend|smart ?banner|qr code|scan to (download|get)/i;
+    let count = 0;
+    for (const el of document.querySelectorAll('body *')) {
+      if (!(el instanceof HTMLElement)) continue;
+      const style = getComputedStyle(el);
+      if (style.position !== 'fixed' && style.position !== 'sticky') continue;
+      if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) === 0) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 24 || rect.height < 8 || rect.height > 430 || rect.bottom < 0 || rect.top > vh) continue;
+      if (el.querySelector('main, header, nav')) continue;
+      if (!KW.test((el.innerText || '').replace(/\s+/g, ' '))) continue;
+      if (rect.top < 190 || rect.bottom > vh - 190) {
+        el.style.setProperty('display', 'none', 'important');
+        count += 1;
+      }
+    }
+    return count;
+  });
+  if (late > 0) await page.waitForTimeout(200);
 }
 
 async function measure(page) {
@@ -169,7 +364,7 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '
 const results = [];
 const failed = [];
 const prior = new Map();
-if (only && existsSync(STORE)) {
+if (existsSync(STORE)) {
   try {
     const old = JSON.parse(readFileSync(STORE, 'utf8'));
     for (const card of old.cards || []) prior.set(card.id, card);
@@ -193,18 +388,24 @@ async function capture(entry) {
   const page = await context.newPage();
   try {
     await page.goto(entry.url, { waitUntil: 'domcontentloaded', timeout: 22000 });
-    await page.waitForTimeout(3200);
-    await acceptCookies(page);
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(3600);
+    await cleanPage(page);
+    await page.waitForTimeout(700);
+    await cleanPage(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.mouse.move(0, 0);
     const tokens = await measure(page);
+    await cleanPage(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(150);
     const file = resolve(OUT, `${entry.id}.jpg`);
     await page.screenshot({ path: file, type: 'jpeg', quality: 70, animations: 'disabled' });
-    const size = (await import('node:fs/promises')).stat(file).then((s) => s.size);
-    let bytes = await size;
+    const { stat } = await import('node:fs/promises');
+    let bytes = (await stat(file)).size;
     if (bytes > 380000) {
       await page.screenshot({ path: file, type: 'jpeg', quality: 48, animations: 'disabled' });
-      bytes = (await import('node:fs/promises')).stat(file).then((s) => s.size);
-      bytes = await bytes;
+      bytes = (await stat(file)).size;
     }
     const card = {
       ...entry,
@@ -235,10 +436,8 @@ await Promise.all(Array.from({ length: workers }, () => worker()));
 await browser.close();
 
 const merged = new Map();
-if (only) {
-  for (const [id, card] of prior) merged.set(id, card);
-  for (const id of drop) merged.delete(id);
-}
+for (const [id, card] of prior) merged.set(id, card);
+for (const id of drop) merged.delete(id);
 for (const card of results) merged.set(card.id, card);
 const finalCards = [...merged.values()];
 results.length = 0;

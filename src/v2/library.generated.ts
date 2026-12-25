@@ -24,7 +24,7 @@ export const HARVESTED: HarvestedCard[] = [
       "landing"
     ],
     "image": "/library/stripe.jpg",
-    "bytes": 87488,
+    "bytes": 84457,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -63,13 +63,13 @@ export const HARVESTED: HarvestedCard[] = [
       "landing"
     ],
     "image": "/library/vercel.jpg",
-    "bytes": 37422,
+    "bytes": 34037,
     "tokens": {
       "ground": "#FAFAFA",
       "surface": "#FAFAFA",
       "ink": "#171717",
       "soft": "#696969",
-      "accent": "#0068D6",
+      "accent": "#0072F5",
       "line": "#373737",
       "fontDisplay": "GeistSans",
       "fontText": "GeistSans",
@@ -80,7 +80,7 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 14,
       "radius": 0,
       "spacing": 4,
-      "buttonHeight": 36
+      "buttonHeight": 37
     },
     "harvestedAt": "2026-12-25"
   },
@@ -102,7 +102,7 @@ export const HARVESTED: HarvestedCard[] = [
       "landing"
     ],
     "image": "/library/framer.jpg",
-    "bytes": 48556,
+    "bytes": 86004,
     "tokens": {
       "ground": "#000000",
       "surface": "#FFFFFF",
@@ -142,7 +142,7 @@ export const HARVESTED: HarvestedCard[] = [
       "landing"
     ],
     "image": "/library/raycast.jpg",
-    "bytes": 43044,
+    "bytes": 38699,
     "tokens": {
       "ground": "#07080A",
       "surface": "#E6E6E6",
@@ -159,7 +159,7 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 17,
       "radius": 6,
       "spacing": 4,
-      "buttonHeight": 47
+      "buttonHeight": 36
     },
     "harvestedAt": "2026-12-25"
   },
@@ -219,7 +219,7 @@ export const HARVESTED: HarvestedCard[] = [
       "landing"
     ],
     "image": "/library/figma.jpg",
-    "bytes": 42301,
+    "bytes": 75575,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -258,7 +258,7 @@ export const HARVESTED: HarvestedCard[] = [
       "landing"
     ],
     "image": "/library/ramp.jpg",
-    "bytes": 62559,
+    "bytes": 56268,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -336,7 +336,7 @@ export const HARVESTED: HarvestedCard[] = [
       "dashboard"
     ],
     "image": "/library/posthog.jpg",
-    "bytes": 99944,
+    "bytes": 91728,
     "tokens": {
       "ground": "#EEEFE9",
       "surface": "#EFF0EA",
@@ -375,7 +375,7 @@ export const HARVESTED: HarvestedCard[] = [
       "dashboard"
     ],
     "image": "/library/metabase.jpg",
-    "bytes": 70091,
+    "bytes": 67741,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -414,7 +414,7 @@ export const HARVESTED: HarvestedCard[] = [
       "dashboard"
     ],
     "image": "/library/supabase.jpg",
-    "bytes": 65411,
+    "bytes": 65213,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -453,7 +453,7 @@ export const HARVESTED: HarvestedCard[] = [
       "dashboard"
     ],
     "image": "/library/retool.jpg",
-    "bytes": 59696,
+    "bytes": 56077,
     "tokens": {
       "ground": "#151515",
       "surface": "#E9EBDF",
@@ -492,7 +492,7 @@ export const HARVESTED: HarvestedCard[] = [
       "dashboard"
     ],
     "image": "/library/mixpanel.jpg",
-    "bytes": 62250,
+    "bytes": 68093,
     "tokens": {
       "ground": "#FAFAFA",
       "surface": "#FAFAFA",
@@ -531,13 +531,13 @@ export const HARVESTED: HarvestedCard[] = [
       "dashboard"
     ],
     "image": "/library/airtable.jpg",
-    "bytes": 42083,
+    "bytes": 41028,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#333840",
       "soft": "#7C8085",
-      "accent": "#254FAD",
+      "accent": "#0076A8",
       "line": "#181D26",
       "fontDisplay": "Archivo",
       "fontText": "Archivo Display",
@@ -570,7 +570,7 @@ export const HARVESTED: HarvestedCard[] = [
       "saas"
     ],
     "image": "/library/cal.jpg",
-    "bytes": 55057,
+    "bytes": 55033,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -609,7 +609,7 @@ export const HARVESTED: HarvestedCard[] = [
       "saas"
     ],
     "image": "/library/calendly.jpg",
-    "bytes": 79238,
+    "bytes": 65515,
     "tokens": {
       "ground": "#FCFBF8",
       "surface": "#FCFBF8",
@@ -648,14 +648,14 @@ export const HARVESTED: HarvestedCard[] = [
       "marketplace"
     ],
     "image": "/library/fresha.jpg",
-    "bytes": 58627,
+    "bytes": 54728,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#0D0D0D",
       "soft": "#646464",
       "accent": "#7B2D8E",
-      "line": "#D3D3D3",
+      "line": "#0D0D0D",
       "fontDisplay": "Roobert",
       "fontText": "Roobert",
       "fontLabel": "IBM Plex Mono",
@@ -687,14 +687,14 @@ export const HARVESTED: HarvestedCard[] = [
       "local"
     ],
     "image": "/library/booksy.jpg",
-    "bytes": 105230,
+    "bytes": 75139,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#111114",
       "soft": "#676769",
-      "accent": "#DFF304",
-      "line": "#151618",
+      "accent": "#7B2D8E",
+      "line": "#323235",
       "fontDisplay": "ProximaNova",
       "fontText": "ProximaNova",
       "fontLabel": "IBM Plex Mono",
@@ -726,7 +726,7 @@ export const HARVESTED: HarvestedCard[] = [
       "wellness"
     ],
     "image": "/library/mindbody.jpg",
-    "bytes": 92213,
+    "bytes": 97199,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -843,14 +843,14 @@ export const HARVESTED: HarvestedCard[] = [
       "saas"
     ],
     "image": "/library/shopify.jpg",
-    "bytes": 61388,
+    "bytes": 55874,
     "tokens": {
       "ground": "#000000",
-      "surface": "#02090A",
+      "surface": "#FFFFFF",
       "ink": "#FFFFFF",
       "soft": "#A3A3A3",
-      "accent": "#36F4A4",
-      "line": "#FFFFFF",
+      "accent": "#A855F7",
+      "line": "#DBDBDB",
       "fontDisplay": "Shopify-Inter",
       "fontText": "Shopify-Inter",
       "fontLabel": "IBM Plex Mono",
@@ -858,7 +858,7 @@ export const HARVESTED: HarvestedCard[] = [
       "bodyPx": 16,
       "phoneDisplayPx": 56,
       "phoneBodyPx": 15,
-      "radius": 0,
+      "radius": 24,
       "spacing": 4,
       "buttonHeight": 50
     },
@@ -906,7 +906,7 @@ export const HARVESTED: HarvestedCard[] = [
   {
     "id": "patagonia",
     "name": "Patagonia",
-    "url": "https://www.patagonia.com",
+    "url": "https://www.patagonia.com.au/",
     "category": "commerce",
     "layout": "Outdoor photo hero with product grid and repair promise",
     "components": "Hero, product cards, category rail, cart drawer",
@@ -922,24 +922,24 @@ export const HARVESTED: HarvestedCard[] = [
       "store"
     ],
     "image": "/library/patagonia.jpg",
-    "bytes": 40982,
+    "bytes": 76619,
     "tokens": {
-      "ground": "#F1F1F1",
-      "surface": "#F5F4F1",
+      "ground": "#FFFFFF",
+      "surface": "#FFFFFF",
       "ink": "#000000",
-      "soft": "#575757",
+      "soft": "#5C5C5C",
       "accent": "#7B2D8E",
-      "line": "#222222",
-      "fontDisplay": "Avenir Next LT W02 Bold",
-      "fontText": "AvenirNextLTW02-Regular",
+      "line": "#000000",
+      "fontDisplay": "RidgewaySans",
+      "fontText": "RidgewaySans",
       "fontLabel": "IBM Plex Mono",
-      "displayPx": 48,
-      "bodyPx": 16,
-      "phoneDisplayPx": 37,
-      "phoneBodyPx": 15,
-      "radius": 4,
+      "displayPx": 36,
+      "bodyPx": 14,
+      "phoneDisplayPx": 28,
+      "phoneBodyPx": 14,
+      "radius": 0,
       "spacing": 4,
-      "buttonHeight": 44
+      "buttonHeight": 45
     },
     "harvestedAt": "2026-12-25"
   },
@@ -961,7 +961,7 @@ export const HARVESTED: HarvestedCard[] = [
       "store"
     ],
     "image": "/library/allbirds.jpg",
-    "bytes": 97908,
+    "bytes": 98435,
     "tokens": {
       "ground": "#ECE9E2",
       "surface": "#212121",
@@ -1000,13 +1000,13 @@ export const HARVESTED: HarvestedCard[] = [
       "store"
     ],
     "image": "/library/gymshark.jpg",
-    "bytes": 63299,
+    "bytes": 81083,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#0D1012",
       "soft": "#646667",
-      "accent": "#C0F4FD",
+      "accent": "#7B2D8E",
       "line": "#2F3133",
       "fontDisplay": "Plaak Gymshark",
       "fontText": "SN Skandia",
@@ -1039,13 +1039,13 @@ export const HARVESTED: HarvestedCard[] = [
       "store"
     ],
     "image": "/library/glossier.jpg",
-    "bytes": 87731,
+    "bytes": 68445,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#000000",
       "soft": "#5C5C5C",
-      "accent": "#0600FF",
+      "accent": "#7B2D8E",
       "line": "#F7F7F7",
       "fontDisplay": "Apercu",
       "fontText": "Apercu",
@@ -1054,9 +1054,9 @@ export const HARVESTED: HarvestedCard[] = [
       "bodyPx": 14,
       "phoneDisplayPx": 24,
       "phoneBodyPx": 14,
-      "radius": 0,
+      "radius": 4,
       "spacing": 4,
-      "buttonHeight": 40
+      "buttonHeight": 44
     },
     "harvestedAt": "2026-12-25"
   },
@@ -1078,24 +1078,24 @@ export const HARVESTED: HarvestedCard[] = [
       "store"
     ],
     "image": "/library/bigcommerce.jpg",
-    "bytes": 70333,
+    "bytes": 70293,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#000000",
       "soft": "#5C5C5C",
-      "accent": "#7B2D8E",
-      "line": "#000000",
+      "accent": "#CFDCFF",
+      "line": "#D0D5DD",
       "fontDisplay": "Host Grotesk",
       "fontText": "Host Grotesk",
       "fontLabel": "IBM Plex Mono",
       "displayPx": 34,
-      "bodyPx": 17,
+      "bodyPx": 15,
       "phoneDisplayPx": 27,
-      "phoneBodyPx": 16,
-      "radius": 0,
+      "phoneBodyPx": 14,
+      "radius": 2,
       "spacing": 4,
-      "buttonHeight": 48
+      "buttonHeight": 39
     },
     "harvestedAt": "2026-12-25"
   },
@@ -1117,13 +1117,13 @@ export const HARVESTED: HarvestedCard[] = [
       "app"
     ],
     "image": "/library/bluesky.jpg",
-    "bytes": 32369,
+    "bytes": 109595,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#000000",
       "soft": "#5C5C5C",
-      "accent": "#006AFF",
+      "accent": "#7B2D8E",
       "line": "#DCE2EA",
       "fontDisplay": "system-ui",
       "fontText": "InterVariable",
@@ -1156,7 +1156,7 @@ export const HARVESTED: HarvestedCard[] = [
       "community"
     ],
     "image": "/library/substack.jpg",
-    "bytes": 104483,
+    "bytes": 96571,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -1312,7 +1312,7 @@ export const HARVESTED: HarvestedCard[] = [
       "reblog"
     ],
     "image": "/library/tumblr.jpg",
-    "bytes": 90195,
+    "bytes": 91013,
     "tokens": {
       "ground": "#001935",
       "surface": "#7C5CFF",
@@ -1351,24 +1351,24 @@ export const HARVESTED: HarvestedCard[] = [
       "community"
     ],
     "image": "/library/linkedin.jpg",
-    "bytes": 78604,
+    "bytes": 81284,
     "tokens": {
-      "ground": "#FFFFFF",
+      "ground": "#F4F2EE",
       "surface": "#FFFFFF",
       "ink": "#000000",
-      "soft": "#5C5C5C",
+      "soft": "#585756",
       "accent": "#0A66C2",
-      "line": "#242424",
-      "fontDisplay": "-apple-system",
-      "fontText": "-apple-system",
+      "line": "#000000",
+      "fontDisplay": "system-ui",
+      "fontText": "system-ui",
       "fontLabel": "IBM Plex Mono",
-      "displayPx": 48,
-      "bodyPx": 16,
-      "phoneDisplayPx": 37,
-      "phoneBodyPx": 15,
-      "radius": 24,
+      "displayPx": 30,
+      "bodyPx": 14,
+      "phoneDisplayPx": 24,
+      "phoneBodyPx": 14,
+      "radius": 0,
       "spacing": 4,
-      "buttonHeight": 48
+      "buttonHeight": 44
     },
     "harvestedAt": "2026-12-25"
   },
@@ -1429,7 +1429,7 @@ export const HARVESTED: HarvestedCard[] = [
       "player"
     ],
     "image": "/library/apple-music.jpg",
-    "bytes": 79149,
+    "bytes": 74351,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -1468,13 +1468,13 @@ export const HARVESTED: HarvestedCard[] = [
       "indie"
     ],
     "image": "/library/soundcloud.jpg",
-    "bytes": 100766,
+    "bytes": 69896,
     "tokens": {
       "ground": "#121212",
-      "surface": "#F3F3F3",
+      "surface": "#303030",
       "ink": "#FFFFFF",
       "soft": "#AAAAAA",
-      "accent": "#699FFF",
+      "accent": "#A855F7",
       "line": "#FFFFFF",
       "fontDisplay": "Söhne",
       "fontText": "Söhne",
@@ -1507,7 +1507,7 @@ export const HARVESTED: HarvestedCard[] = [
       "studio"
     ],
     "image": "/library/bandlab.jpg",
-    "bytes": 93783,
+    "bytes": 78074,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -1585,13 +1585,13 @@ export const HARVESTED: HarvestedCard[] = [
       "tool"
     ],
     "image": "/library/splice.jpg",
-    "bytes": 86604,
+    "bytes": 78907,
     "tokens": {
       "ground": "#121214",
-      "surface": "#1253FF",
+      "surface": "#FFFFFF",
       "ink": "#FFFFFF",
       "soft": "#AAAAAA",
-      "accent": "#1253FF",
+      "accent": "#528FFF",
       "line": "#DEDEDE",
       "fontDisplay": "SoehneBreit",
       "fontText": "InterVariable",
@@ -1602,7 +1602,7 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 15,
       "radius": 0,
       "spacing": 4,
-      "buttonHeight": 39
+      "buttonHeight": 40
     },
     "harvestedAt": "2026-12-25"
   },
@@ -1648,7 +1648,7 @@ export const HARVESTED: HarvestedCard[] = [
   {
     "id": "native-instruments",
     "name": "Native Instruments",
-    "url": "https://www.native-instruments.com",
+    "url": "https://www.native-instruments.com/en/catalog/",
     "category": "music",
     "layout": "Hardware and software catalogue with dark product panels",
     "components": "Product hero, instrument cards, spec tabs, shop CTA",
@@ -1663,7 +1663,7 @@ export const HARVESTED: HarvestedCard[] = [
       "tool"
     ],
     "image": "/library/native-instruments.jpg",
-    "bytes": 48555,
+    "bytes": 91059,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -1671,7 +1671,7 @@ export const HARVESTED: HarvestedCard[] = [
       "soft": "#6A6B6C",
       "accent": "#7B2D8E",
       "line": "#373839",
-      "fontDisplay": "Graphik",
+      "fontDisplay": "NATIVEPro",
       "fontText": "Graphik",
       "fontLabel": "IBM Plex Mono",
       "displayPx": 40,
@@ -1687,7 +1687,7 @@ export const HARVESTED: HarvestedCard[] = [
   {
     "id": "steam",
     "name": "Steam",
-    "url": "https://store.steampowered.com",
+    "url": "https://store.steampowered.com/search/?filter=topsellers",
     "category": "game",
     "layout": "Dark store grid with price blocks and wishlist action",
     "components": "Game tiles, price, wishlist, tag filters",
@@ -1702,16 +1702,16 @@ export const HARVESTED: HarvestedCard[] = [
       "library"
     ],
     "image": "/library/steam.jpg",
-    "bytes": 145720,
+    "bytes": 79567,
     "tokens": {
-      "ground": "#1F2A35",
-      "surface": "#171D25",
+      "ground": "#1B2838",
+      "surface": "#000000",
       "ink": "#C6D4DF",
-      "soft": "#8A97A2",
-      "accent": "#1A9FFF",
-      "line": "#AFBCC7",
+      "soft": "#8896A3",
+      "accent": "#67C1F5",
+      "line": "#000000",
       "fontDisplay": "Motiva Sans",
-      "fontText": "Motiva Sans",
+      "fontText": "Arial",
       "fontLabel": "IBM Plex Mono",
       "displayPx": 28,
       "bodyPx": 14,
@@ -1719,14 +1719,14 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 14,
       "radius": 0,
       "spacing": 4,
-      "buttonHeight": 36
+      "buttonHeight": 56
     },
     "harvestedAt": "2026-12-25"
   },
   {
     "id": "itch",
     "name": "itch.io",
-    "url": "https://itch.io",
+    "url": "https://itch.io/games",
     "category": "game",
     "layout": "Indie game grid with cover art and name-your-price",
     "components": "Game cover grid, tags, price, buy button",
@@ -1741,24 +1741,24 @@ export const HARVESTED: HarvestedCard[] = [
       "community"
     ],
     "image": "/library/itch.jpg",
-    "bytes": 164743,
+    "bytes": 152018,
     "tokens": {
       "ground": "#F4F4F4",
       "surface": "#F5F5F5",
       "ink": "#222222",
       "soft": "#6E6E6E",
-      "accent": "#125452",
-      "line": "#FFFFFF",
+      "accent": "#DA2C49",
+      "line": "#DADADA",
       "fontDisplay": "Lato",
       "fontText": "Lato",
       "fontLabel": "IBM Plex Mono",
       "displayPx": 32,
-      "bodyPx": 14,
+      "bodyPx": 16,
       "phoneDisplayPx": 25,
-      "phoneBodyPx": 14,
+      "phoneBodyPx": 15,
       "radius": 0,
       "spacing": 4,
-      "buttonHeight": 41
+      "buttonHeight": 36
     },
     "harvestedAt": "2026-12-25"
   },
@@ -1819,7 +1819,7 @@ export const HARVESTED: HarvestedCard[] = [
       "platform"
     ],
     "image": "/library/roblox.jpg",
-    "bytes": 94265,
+    "bytes": 86828,
     "tokens": {
       "ground": "#121215",
       "surface": "#335FFF",
@@ -1858,14 +1858,14 @@ export const HARVESTED: HarvestedCard[] = [
       "studio"
     ],
     "image": "/library/riot.jpg",
-    "bytes": 73614,
+    "bytes": 69999,
     "tokens": {
       "ground": "#252423",
-      "surface": "#141212",
+      "surface": "#D13639",
       "ink": "#F9F9F9",
       "soft": "#ADACAC",
       "accent": "#D1363A",
-      "line": "#141212",
+      "line": "#DBDBDB",
       "fontDisplay": "Inter V Latin",
       "fontText": "Inter V Latin",
       "fontLabel": "IBM Plex Mono",
@@ -1882,7 +1882,7 @@ export const HARVESTED: HarvestedCard[] = [
   {
     "id": "gog",
     "name": "GOG",
-    "url": "https://www.gog.com",
+    "url": "https://www.gog.com/en/games",
     "category": "game",
     "layout": "Dark store grid with discount badges and no-DRM note",
     "components": "Game tiles, price, discount badge, wishlist",
@@ -1897,22 +1897,22 @@ export const HARVESTED: HarvestedCard[] = [
       "drm-free"
     ],
     "image": "/library/gog.jpg",
-    "bytes": 155233,
+    "bytes": 118099,
     "tokens": {
       "ground": "#D9D9D9",
-      "surface": "#EDEDED",
-      "ink": "#191919",
-      "soft": "#5E5E5E",
-      "accent": "#6E1D72",
-      "line": "#343434",
+      "surface": "#F5F4F1",
+      "ink": "#212121",
+      "soft": "#636363",
+      "accent": "#7B2D8E",
+      "line": "#3B3B3B",
       "fontDisplay": "Lato GOG Latin",
       "fontText": "Lato GOG Latin",
       "fontLabel": "IBM Plex Mono",
-      "displayPx": 28,
+      "displayPx": 32,
       "bodyPx": 15,
-      "phoneDisplayPx": 24,
+      "phoneDisplayPx": 25,
       "phoneBodyPx": 14,
-      "radius": 0,
+      "radius": 4,
       "spacing": 4,
       "buttonHeight": 44
     },
@@ -1921,7 +1921,7 @@ export const HARVESTED: HarvestedCard[] = [
   {
     "id": "xbox",
     "name": "Xbox",
-    "url": "https://www.xbox.com",
+    "url": "https://www.xbox.com/en-US/games",
     "category": "game",
     "layout": "Console hero with Game Pass tiles and controller art",
     "components": "Hero, game tiles, Game Pass, console cards",
@@ -1936,24 +1936,24 @@ export const HARVESTED: HarvestedCard[] = [
       "subscription"
     ],
     "image": "/library/xbox.jpg",
-    "bytes": 128535,
+    "bytes": 111628,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#000000",
       "soft": "#5C5C5C",
-      "accent": "#107C10",
-      "line": "#F9FBFA",
+      "accent": "#054B16",
+      "line": "#242424",
       "fontDisplay": "Segoe UI",
       "fontText": "Segoe UI",
       "fontLabel": "IBM Plex Mono",
-      "displayPx": 28,
+      "displayPx": 46,
       "bodyPx": 20,
-      "phoneDisplayPx": 24,
+      "phoneDisplayPx": 36,
       "phoneBodyPx": 19,
       "radius": 0,
       "spacing": 4,
-      "buttonHeight": 46
+      "buttonHeight": 36
     },
     "harvestedAt": "2026-12-25"
   },
@@ -1975,7 +1975,7 @@ export const HARVESTED: HarvestedCard[] = [
       "library"
     ],
     "image": "/library/savee.jpg",
-    "bytes": 78180,
+    "bytes": 85538,
     "tokens": {
       "ground": "#F3F3F3",
       "surface": "#F4F4F4",
@@ -2014,7 +2014,7 @@ export const HARVESTED: HarvestedCard[] = [
       "shots"
     ],
     "image": "/library/dribbble.jpg",
-    "bytes": 85730,
+    "bytes": 68382,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2031,7 +2031,7 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 14,
       "radius": 24,
       "spacing": 4,
-      "buttonHeight": 40
+      "buttonHeight": 38
     },
     "harvestedAt": "2026-12-25"
   },
@@ -2131,7 +2131,7 @@ export const HARVESTED: HarvestedCard[] = [
       "design"
     ],
     "image": "/library/cosmos.jpg",
-    "bytes": 45899,
+    "bytes": 57106,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2170,7 +2170,7 @@ export const HARVESTED: HarvestedCard[] = [
       "landing"
     ],
     "image": "/library/godly.jpg",
-    "bytes": 91327,
+    "bytes": 93449,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2209,7 +2209,7 @@ export const HARVESTED: HarvestedCard[] = [
       "magazine"
     ],
     "image": "/library/its-nice-that.jpg",
-    "bytes": 85020,
+    "bytes": 91605,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2248,7 +2248,7 @@ export const HARVESTED: HarvestedCard[] = [
       "cli"
     ],
     "image": "/library/github.jpg",
-    "bytes": 38705,
+    "bytes": 37741,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2326,13 +2326,13 @@ export const HARVESTED: HarvestedCard[] = [
       "cli"
     ],
     "image": "/library/vscode.jpg",
-    "bytes": 68447,
+    "bytes": 62370,
     "tokens": {
       "ground": "#F0F0F0",
       "surface": "#F1F1F1",
       "ink": "#1B1B1D",
       "soft": "#686869",
-      "accent": "#005FB8",
+      "accent": "#0069CC",
       "line": "#333536",
       "fontDisplay": "-apple-system",
       "fontText": "-apple-system",
@@ -2444,7 +2444,7 @@ export const HARVESTED: HarvestedCard[] = [
       "cli"
     ],
     "image": "/library/freebuff.jpg",
-    "bytes": 61440,
+    "bytes": 60823,
     "tokens": {
       "ground": "#000000",
       "surface": "#EAECEA",
@@ -2461,7 +2461,7 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 14,
       "radius": 14,
       "spacing": 4,
-      "buttonHeight": 52
+      "buttonHeight": 56
     },
     "harvestedAt": "2026-12-25"
   },
@@ -2483,7 +2483,7 @@ export const HARVESTED: HarvestedCard[] = [
       "productivity"
     ],
     "image": "/library/linear.jpg",
-    "bytes": 53186,
+    "bytes": 48858,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2522,14 +2522,14 @@ export const HARVESTED: HarvestedCard[] = [
       "cards"
     ],
     "image": "/library/cash-app.jpg",
-    "bytes": 118634,
+    "bytes": 107945,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#000000",
       "soft": "#5C5C5C",
       "accent": "#7B2D8E",
-      "line": "#C7C7C7",
+      "line": "#242424",
       "fontDisplay": "Cash Sans",
       "fontText": "Cash Sans",
       "fontLabel": "IBM Plex Mono",
@@ -2561,7 +2561,7 @@ export const HARVESTED: HarvestedCard[] = [
       "map"
     ],
     "image": "/library/flighty.jpg",
-    "bytes": 119864,
+    "bytes": 115096,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2576,7 +2576,7 @@ export const HARVESTED: HarvestedCard[] = [
       "bodyPx": 14,
       "phoneDisplayPx": 51,
       "phoneBodyPx": 14,
-      "radius": 0,
+      "radius": 4,
       "spacing": 4,
       "buttonHeight": 44
     },
@@ -2600,7 +2600,7 @@ export const HARVESTED: HarvestedCard[] = [
       "budget"
     ],
     "image": "/library/wise.jpg",
-    "bytes": 126379,
+    "bytes": 126352,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2639,7 +2639,7 @@ export const HARVESTED: HarvestedCard[] = [
       "booking"
     ],
     "image": "/library/uber.jpg",
-    "bytes": 102638,
+    "bytes": 67907,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2654,9 +2654,9 @@ export const HARVESTED: HarvestedCard[] = [
       "bodyPx": 16,
       "phoneDisplayPx": 24,
       "phoneBodyPx": 15,
-      "radius": 8,
+      "radius": 24,
       "spacing": 4,
-      "buttonHeight": 44
+      "buttonHeight": 40
     },
     "harvestedAt": "2026-12-25"
   },
@@ -2678,13 +2678,13 @@ export const HARVESTED: HarvestedCard[] = [
       "app"
     ],
     "image": "/library/airbnb.jpg",
-    "bytes": 219890,
+    "bytes": 226533,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
       "ink": "#222222",
       "soft": "#727272",
-      "accent": "#FF385C",
+      "accent": "#7B2D8E",
       "line": "#DDDDDD",
       "fontDisplay": "Airbnb Cereal VF",
       "fontText": "Airbnb Cereal VF",
@@ -2717,7 +2717,7 @@ export const HARVESTED: HarvestedCard[] = [
       "app"
     ],
     "image": "/library/strava.jpg",
-    "bytes": 128355,
+    "bytes": 122682,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2734,7 +2734,7 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 14,
       "radius": 4,
       "spacing": 4,
-      "buttonHeight": 48
+      "buttonHeight": 47
     },
     "harvestedAt": "2026-12-25"
   },
@@ -2756,7 +2756,7 @@ export const HARVESTED: HarvestedCard[] = [
       "health"
     ],
     "image": "/library/headspace.jpg",
-    "bytes": 129511,
+    "bytes": 98415,
     "tokens": {
       "ground": "#FFFFFF",
       "surface": "#FFFFFF",
@@ -2773,7 +2773,7 @@ export const HARVESTED: HarvestedCard[] = [
       "phoneBodyPx": 17,
       "radius": 24,
       "spacing": 4,
-      "buttonHeight": 40
+      "buttonHeight": 43
     },
     "harvestedAt": "2026-12-25"
   }

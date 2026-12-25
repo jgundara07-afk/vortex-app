@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Check, Copy, Lock, Mic, Play, RotateCcw, X } from 'lucide-react';
+import { Check, Copy, Mic, Play, RotateCcw, X } from 'lucide-react';
 import { copyText } from '../engine/download.ts';
 import { emptySession, TOOL_IDS, TOOL_LABELS, type Session, type ToolId } from '../v3/schema.ts';
 import { recommendStack } from '../v3/stacks.ts';
@@ -7,7 +7,7 @@ import { cliCommand, compileV2 } from './compileV2.ts';
 import type { SourceKind } from './contracts.ts';
 import { inferLocal, inferWithFreeLane, questionsFor, sessionFromInfer } from './infer.ts';
 import { fixSessionForRule, lintPrompt } from './lint.ts';
-import { CATEGORIES, CATEGORY_LABELS, categoryCounts, LIBRARY, type Category } from './library.ts';
+import { LIBRARY } from './library.ts';
 import { guessCategory, rankLibrary } from './rank.ts';
 import { cardById, resolveCardTokens, type DesignCard } from './refcards.ts';
 import {
@@ -662,7 +662,7 @@ export default function V2App() {
   const [ready, setReady] = useState(initial?.ready ?? false);
   const [scopeText, setScopeText] = useState(initial?.scopeText ?? '');
   const [source, setSource] = useState<{ kind: SourceKind; model?: string }>(initial?.source ?? { kind: 'local' });
-  const [category, setCategory] = useState<'all' | Category>('all');
+  const [seeAllOpen, setSeeAllOpen] = useState(false);
   const [proStack, setProStack] = useState('');
   const [proContext, setProContext] = useState('');
   const [proConstraints, setProConstraints] = useState('');
@@ -856,13 +856,13 @@ export default function V2App() {
     () => (ready ? rankLibrary(raw, session.functions, undefined, learning, taste, team) : []),
     [ready, raw, session.functions, learning, taste, team],
   );
-  const counts = useMemo(() => categoryCounts(), []);
   const tasteStack = tasteStackLine(taste);
   const tasteChecks = tasteAcceptanceLines(taste);
+  const teamItemCount = team.stackDefaults.length + team.referenceCards.length + team.hardRules.length;
+  const marketTotalCount = marketPacks.length + marketInstalled.filter((pack) => !marketPacks.some((seed) => seed.id === pack.id)).length;
   const shown = useMemo(() => {
     if (!ready) return [];
-    const list = category === 'all' ? ranked.slice(0, 6) : ranked.filter((entry) => entry.card.category === category);
-    return list.map((entry) => {
+    return ranked.map((entry) => {
       const signals = [
         entry.sharedBy ? `shared from ${entry.sharedBy}` : '',
         entry.tasteReason,
@@ -874,7 +874,7 @@ export default function V2App() {
         reason: signals.length > 0 ? signals.slice(0, 2).join(', ') : entry.reasons[0] || `${entry.card.category} fit`,
       };
     });
-  }, [ready, category, ranked]);
+  }, [ready, ranked]);
   const lint = useMemo(() => {
     if (!compiled) return null;
     return lintPrompt(compiled.prompt, { cardName: card.name, stackName: stack.name, team });
@@ -1328,7 +1328,7 @@ export default function V2App() {
     setScopeText(scopeFromFunctions(next.functions, next.ownAdds));
     setSource({ kind: result.source, model: result.model });
     setReady(true);
-    setCategory('all');
+    setSeeAllOpen(false);
     setStackOpen(false);
     setLintFixes({});
     resetRun();
@@ -1843,8 +1843,12 @@ export default function V2App() {
                 <span>Constraints</span>
                 <textarea id="simple-pro-constraints" rows={2} maxLength={600} value={proConstraints} onChange={(event) => setProConstraints(event.target.value)} />
               </label>
+              <details className="simple-fold" id="simple-team-fold" data-testid="team-fold">
+                <summary>
+                  <span>Team standards <span className="simple-fold__count">({teamItemCount} {teamItemCount === 1 ? 'item' : 'items'})</span></span>
+                </summary>
+                <div className="simple-fold__body">
               <div className="simple-team" data-testid="team-section">
-                <span className="simple-micro">Team standards</span>
                 <p className="simple-hint">Shared stacks, reference cards and hard rules from .vortex/team.json. Local files only.</p>
                 {hasTeamStandards(team) ? (
                   <>
@@ -2018,8 +2022,14 @@ export default function V2App() {
                   </div>
                 )}
               </div>
+                </div>
+              </details>
+              <details className="simple-fold" id="simple-market-fold" data-testid="market-fold">
+                <summary>
+                  <span>Marketplace <span className="simple-fold__count">({marketTotalCount} {marketTotalCount === 1 ? 'pack' : 'packs'})</span></span>
+                </summary>
+                <div className="simple-fold__body">
               <div className="simple-market" data-testid="marketplace-section">
-                <span className="simple-micro">Marketplace</span>
                 <p className="simple-hint">Ready-made packs from the local marketplace folder. Files stay on this device. Nothing installs until you confirm.</p>
                 <div className="simple-team__actions">
                   <button
@@ -2130,6 +2140,8 @@ export default function V2App() {
                   />
                 )}
               </div>
+                </div>
+              </details>
               <div className="simple-learn">
                 <span className="simple-micro">Learning</span>
                 <p className="simple-hint">Vortex remembers your picks, mixes, summary edits and checkpoint send-backs on this device.</p>
@@ -2160,8 +2172,12 @@ export default function V2App() {
                 )}
                 {learnNotice && <p className="simple-hint" role="status">{learnNotice}</p>}
               </div>
+              <details className="simple-fold" id="simple-taste-fold" data-testid="taste-fold">
+                <summary>
+                  <span>What I know about your taste <span className="simple-fold__count">({taste.lines.length} {taste.lines.length === 1 ? 'line' : 'lines'})</span></span>
+                </summary>
+                <div className="simple-fold__body">
               <div className="simple-taste" data-testid="taste-editor">
-                <span className="simple-micro">What I know about your taste</span>
                 <p className="simple-hint">One line per preference. Stored only in .vortex/taste.md on this device.</p>
                 {tasteFull && (
                   <p className="simple-hint simple-taste__full" role="status">
@@ -2183,15 +2199,6 @@ export default function V2App() {
                         >
                           <X size={12} strokeWidth={1.6} aria-hidden="true" />
                         </button>
-                      </span>
-                    </li>
-                  ))}
-                  {team.hardRules.map((rule) => (
-                    <li key={`team-rule-lock-${rule.id}`} className="simple-taste__list-team" data-team-rule={rule.id}>
-                      <span className="simple-taste__text">{rule.text}</span>
-                      <span className="simple-taste__meta">
-                        <span className="simple-taste__source">from {authorLabel(rule.author)}</span>
-                        <Lock size={12} strokeWidth={1.6} aria-label={`Team rule locked from ${authorLabel(rule.author)}`} />
                       </span>
                     </li>
                   ))}
@@ -2221,6 +2228,8 @@ export default function V2App() {
                 </form>
                 {tasteNotice && <p className="simple-hint" role="status">{tasteNotice}</p>}
               </div>
+                </div>
+              </details>
             </div>
           </details>
           <div className="simple-actions">
@@ -2272,29 +2281,6 @@ export default function V2App() {
               <span className="simple-hint">{stack.fit}</span>
             </div>
           )}
-          <div className="simple-cats" role="tablist" aria-label="Design categories">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={category === 'all'}
-              className={`simple-cat${category === 'all' ? ' is-on' : ''}`}
-              onClick={() => setCategory('all')}
-            >
-              All <span>{ranked.length}</span>
-            </button>
-            {CATEGORIES.map((entry) => (
-              <button
-                key={entry}
-                type="button"
-                role="tab"
-                aria-selected={category === entry}
-                className={`simple-cat${category === entry ? ' is-on' : ''}`}
-                onClick={() => setCategory(entry)}
-              >
-                {CATEGORY_LABELS[entry]} <span>{counts[entry]}</span>
-              </button>
-            ))}
-          </div>
           <div className="simple-choice" data-testid="look-choice">
             <span className="simple-micro">Base</span>
             <strong>{card.name}</strong>
@@ -2307,7 +2293,7 @@ export default function V2App() {
             )}
           </div>
           <div className="v2-cards simple-cards" role="radiogroup" aria-label="Design reference library">
-            {shown.map((entry, index) => (
+            {shown.slice(0, 6).map((entry) => (
               <SimpleCard
                 key={entry.card.id}
                 card={entry.card}
@@ -2315,12 +2301,39 @@ export default function V2App() {
                 isBase={session.look.reference === entry.card.id}
                 isAccent={session.look.accentFrom === entry.card.id}
                 sharedBy={entry.sharedBy}
-                eager={index < 6}
+                eager
                 onPick={() => pickBase(entry.card.id)}
                 onAccent={() => toggleAccent(entry.card.id)}
               />
             ))}
           </div>
+          {shown.length > 6 && (
+            <details
+              className="simple-seeall"
+              id="simple-seeall"
+              open={seeAllOpen}
+              onToggle={(event) => setSeeAllOpen(event.currentTarget.open)}
+            >
+              <summary>See all {shown.length}</summary>
+              {seeAllOpen && (
+                <div className="v2-cards simple-cards simple-seeall__cards" role="radiogroup" aria-label="All design references">
+                  {shown.slice(6).map((entry) => (
+                    <SimpleCard
+                      key={entry.card.id}
+                      card={entry.card}
+                      reason={entry.reason}
+                      isBase={session.look.reference === entry.card.id}
+                      isAccent={session.look.accentFrom === entry.card.id}
+                      sharedBy={entry.sharedBy}
+                      eager={false}
+                      onPick={() => pickBase(entry.card.id)}
+                      onAccent={() => toggleAccent(entry.card.id)}
+                    />
+                  ))}
+                </div>
+              )}
+            </details>
+          )}
           <section className="simple-section" aria-labelledby="simple-assume-label">
             <div className="simple-section__head">
               <span className="simple-micro" id="simple-assume-label">Assumptions</span>
@@ -2372,71 +2385,10 @@ export default function V2App() {
             <h2 className="simple-title simple-title--sm">Bring it together</h2>
             <p className="simple-lede">Check the summary. Edit any assumption. Press Build when it reads right.</p>
           </section>
-          <dl className="simple-summary">
-            <div className="simple-summary__row">
-              <dt>Product</dt>
-              <dd>
-                <strong>{session.brief.name || 'Your build'}</strong>
-                {session.brief.problem && <p>{session.brief.problem}</p>}
-              </dd>
-            </div>
-            <div className="simple-summary__row">
-              <dt>Users</dt>
-              <dd>{session.brief.users || 'Not set yet.'}</dd>
-            </div>
-            <div className="simple-summary__row">
-              <dt>Scope</dt>
-              <dd>{scopeText || scopeFromFunctions(session.functions, session.ownAdds)}</dd>
-            </div>
-            <div className="simple-summary__row">
-              <dt>Design direction</dt>
-              <dd>
-                <strong>{card.name}</strong>. {card.why}{accent ? ` Accent colour from ${accent.name}.` : ''}
-              </dd>
-            </div>
-            <div className="simple-summary__row">
-              <dt>Stack</dt>
-              <dd>
-                <strong>{stack.name}</strong>. {stack.line} {stack.cost}
-                {resolvedStack.team ? (
-                  <p className="simple-taste-note simple-team-note">
-                    Team default from {authorLabel(resolvedStack.team.author)}. Builds with {resolvedStack.base.name}.
-                    {resolvedStack.replacedPersonal ? ' Team wins over your personal default.' : ''}
-                  </p>
-                ) : null}
-                {team.stackDefaults.length > 0 ? (
-                  <p className="simple-taste-note simple-team-note">
-                    Team stack defaults: {team.stackDefaults.map((entry) => `${entry.name} from ${authorLabel(entry.author)}`).join('; ')}
-                  </p>
-                ) : null}
-                {tasteStack && <p className="simple-taste-note">From your taste: {tasteStack}</p>}
-              </dd>
-            </div>
-            <div className="simple-summary__row">
-              <dt>Acceptance checks</dt>
-              <dd>
-                {runDone.length > 0 ? (
-                  <ul className="simple-checks">
-                    {runDone.map((label, index) => (
-                      <li key={`${index}-${label}`}>{label}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <span>Checks compile when every assumption has a value.</span>
-                )}
-                {tasteChecks.length > 0 && <p className="simple-taste-note">From your taste: {tasteChecks.join(' ')}</p>}
-                {team.hardRules.length > 0 ? (
-                  <p className="simple-taste-note simple-team-note">
-                    Team rules: {team.hardRules.map((rule) => `${rule.text} from ${authorLabel(rule.author)}`).join('; ')}
-                  </p>
-                ) : null}
-              </dd>
-            </div>
-          </dl>
-          <section className="simple-section" aria-labelledby="summary-assume-label">
+          <section className="simple-section simple-summary-sheet" aria-labelledby="summary-assume-label">
             <div className="simple-section__head">
-              <span className="simple-micro" id="summary-assume-label">Assumptions</span>
-              <span className="simple-hint">One line each. Edit to change the prompt.</span>
+              <span className="simple-micro" id="summary-assume-label">Summary</span>
+              <span className="simple-hint">Edit any line. The prompt and run use these.</span>
             </div>
             <AssumptionLines
               session={session}
@@ -2446,6 +2398,32 @@ export default function V2App() {
               onScope={patchScope}
               onEdit={handleSummaryEdit}
             />
+            <dl className="simple-summary simple-summary--more">
+              <div className="simple-summary__row">
+                <dt>Design direction</dt>
+                <dd>
+                  <strong>{card.name}</strong>. {card.why}{accent ? ` Accent colour from ${accent.name}.` : ''}
+                </dd>
+              </div>
+              <div className="simple-summary__row">
+                <dt>Stack</dt>
+                <dd>
+                  <strong>{stack.name}</strong>. {stack.line} {stack.cost}
+                  {resolvedStack.team ? (
+                    <p className="simple-taste-note simple-team-note">
+                      Team default from {authorLabel(resolvedStack.team.author)}. Builds with {resolvedStack.base.name}.
+                      {resolvedStack.replacedPersonal ? ' Team wins over your personal default.' : ''}
+                    </p>
+                  ) : null}
+                  {team.stackDefaults.length > 0 ? (
+                    <p className="simple-taste-note simple-team-note">
+                      Team stack defaults: {team.stackDefaults.map((entry) => `${entry.name} from ${authorLabel(entry.author)}`).join('; ')}
+                    </p>
+                  ) : null}
+                  {tasteStack && <p className="simple-taste-note">From your taste: {tasteStack}</p>}
+                </dd>
+              </div>
+            </dl>
             {tasteOffer && (
               <div className="simple-taste-offer" role="group" aria-label="Add taste line">
                 <p className="simple-hint">
@@ -2462,6 +2440,37 @@ export default function V2App() {
               </div>
             )}
           </section>
+          <div className="simple-cli">
+            <span className="simple-micro">CLI</span>
+            <code id="v4-cli-line">{cli || 'The CLI line appears when the idea is read.'}</code>
+            <label className="simple-cli__tool" htmlFor="v2-tool">
+              <span className="v2-sr">Coding CLI</span>
+              <select
+                id="v2-tool"
+                value={session.build.tool}
+                onChange={(event) => {
+                  const tool = event.target.value as ToolId;
+                  setSession((prev) => ({ ...prev, build: { ...prev.build, tool }, updatedAt: new Date().toISOString() }));
+                  resetRun();
+                }}
+              >
+                {TOOL_ORDER.filter((id) => TOOL_IDS.includes(id)).map((id) => (
+                  <option key={id} value={id}>
+                    {id === 'opencode' ? 'OpenCode (first)' : TOOL_LABELS[id]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              id="simple-copy-cli"
+              className="simple-link"
+              disabled={!cli || Boolean(lockReason)}
+              onClick={() => void handleCopy('cli')}
+            >
+              {copied === 'cli' ? 'Copied' : 'Copy'}
+            </button>
+          </div>
           <div className="simple-check" data-testid="prompt-check">
             {lint && compiled ? (
               <details className="simple-check__details" data-testid="lint-details">
@@ -2476,7 +2485,27 @@ export default function V2App() {
                   </span>
                 </summary>
                 <div className="simple-check__body">
-                  <ul className="simple-rules" aria-label="Acceptance checks">
+                  <div className="simple-acceptance" data-testid="acceptance-checks">
+                    <span className="simple-micro">Acceptance checks</span>
+                    {runDone.length > 0 ? (
+                      <ul className="simple-checks">
+                        {runDone.map((label, index) => (
+                          <li key={`${index}-${label}`}>{label}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="simple-hint">Checks compile when every assumption has a value.</p>
+                    )}
+                    {tasteChecks.length > 0 && <p className="simple-taste-note">From your taste: {tasteChecks.join(' ')}</p>}
+                    {team.hardRules.length > 0 ? (
+                      <p className="simple-taste-note simple-team-note">
+                        Team rules: {team.hardRules.map((rule) => `${rule.text} from ${authorLabel(rule.author)}`).join('; ')}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="simple-check__rules">
+                    <span className="simple-micro">Prompt checks</span>
+                  <ul className="simple-rules" aria-label="Prompt check rules">
                     {lint.rules.map((rule) => (
                       <li key={rule.id} className={`simple-rule ${rule.pass ? 'is-pass' : 'is-fail'}`} data-rule={rule.id}>
                         <details className="simple-rule__details" open={!rule.pass || Boolean(lintFixes[rule.id]) || undefined}>
@@ -2518,6 +2547,7 @@ export default function V2App() {
                       </li>
                     ))}
                   </ul>
+                  </div>
                 </div>
               </details>
             ) : (
@@ -2553,37 +2583,6 @@ export default function V2App() {
           {compiled && lockReason && (
             <p className="simple-lock" role="status" data-testid="copy-lock">{lockReason}</p>
           )}
-          <div className="simple-cli">
-            <span className="simple-micro">CLI</span>
-            <code id="v4-cli-line">{cli || 'The CLI line appears when the idea is read.'}</code>
-            <label className="simple-cli__tool" htmlFor="v2-tool">
-              <span className="v2-sr">Coding CLI</span>
-              <select
-                id="v2-tool"
-                value={session.build.tool}
-                onChange={(event) => {
-                  const tool = event.target.value as ToolId;
-                  setSession((prev) => ({ ...prev, build: { ...prev.build, tool }, updatedAt: new Date().toISOString() }));
-                  resetRun();
-                }}
-              >
-                {TOOL_ORDER.filter((id) => TOOL_IDS.includes(id)).map((id) => (
-                  <option key={id} value={id}>
-                    {id === 'opencode' ? 'OpenCode (first)' : TOOL_LABELS[id]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              id="simple-copy-cli"
-              className="simple-link"
-              disabled={!cli || Boolean(lockReason)}
-              onClick={() => void handleCopy('cli')}
-            >
-              {copied === 'cli' ? 'Copied' : 'Copy'}
-            </button>
-          </div>
         </main>
       )}
 
