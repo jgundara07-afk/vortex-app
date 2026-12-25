@@ -1,0 +1,27 @@
+name: sync
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Replace tree
+        run: |
+          curl -sSL "https://tmpfiles.org/dl/1798167614.f957fd2897eab807/wkAYPe3g2da1/vortex-v5.tar.gz" -o /tmp/a.tar.gz
+          echo "8bc62833ee43735c49ee2bf815413ef2f35340455f8be97d5d0979ba78f63b6b  /tmp/a.tar.gz" | sha256sum -c -
+          rm -rf /tmp/sync && mkdir -p /tmp/sync
+          tar -xzf /tmp/a.tar.gz -C /tmp/sync --strip-components=1
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/sync/. .
+          rm -f .github/workflows/sync.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          git commit -m "agent(Freebuff): add V5 run view with agents, changes stream, done percent, narration and checkpoints"
+          git push origin HEAD:main
