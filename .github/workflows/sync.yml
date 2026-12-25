@@ -14,9 +14,21 @@ jobs:
           URL: https://tmpfiles.org/dl/1798169729.fba9fb8167588214/wMAjPE1t7H4V/vortex-simplify.tar.gz
           SHA: 92d19ce673f3c986bcc0a3388b56860c803b772b77ee8e7659d9576511aab54a
         run: |
-          curl -fsSL -A 'Mozilla/5.0' "$URL" -o /tmp/vortex.tar.gz -L --referer https://tmpfiles.org/
+          CODE=$(curl -sS -L -A 'Mozilla/5.0' -w '%{http_code}' "$URL" -o /tmp/vortex.tar.gz || true)
+          echo "http=$CODE"
           file /tmp/vortex.tar.gz
-          echo "$SHA  /tmp/vortex.tar.gz" | sha256sum -c -
+          if ! echo "$SHA  /tmp/vortex.tar.gz" | sha256sum -c -; then
+            {
+              echo "http=$CODE"
+              cat /tmp/vortex.tar.gz | head -c 800
+            } > sync-error.txt
+            git config user.name 'Freebuff'
+            git config user.email 'noreply@freebuff.com'
+            git add sync-error.txt
+            git commit -m 'agent(Freebuff): sync diagnostic'
+            git push origin HEAD:main
+            exit 1
+          fi
           rm -rf /tmp/vortex && mkdir -p /tmp/vortex
           tar -xzf /tmp/vortex.tar.gz -C /tmp/vortex --strip-components=1
           shopt -s dotglob
