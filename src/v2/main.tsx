@@ -7,6 +7,7 @@ import './v2.css';
 import './desktop.css';
 import './slice2.css';
 import './slice3.css';
+import './slice4.css';
 
 const desktop = prepareDesktopLaunch(readDesktopContext());
 

@@ -26,8 +26,30 @@ export interface BuildEvent {
 export interface BuildHistoryEntry {
   number?: number; turn: string; snapshotId: string; lane: string; labeled: boolean; status: string;
   startedAt: string; filesChanged: number; note: string; added?: string[]; changed?: string[]; removed?: string[];
-  diffLines?: number; finishedAt?: string;
+  diffLines?: number; finishedAt?: string; exitCode?: number;
+  editTurn?: boolean; dump?: string; delta?: string[]; sentPath?: string; screenshots?: string;
 }
+export type AgentState = 'waiting' | 'working' | 'done' | 'failed' | 'skipped';
+export interface AgentRow { id: string; name: string; state: AgentState; line: string; evidence: string }
+export interface AgentBoard {
+  ok: boolean; folder: string; files: string[]; fileCount: number; agents: AgentRow[]; lastWrite: string;
+  counts: Record<string, number>; error?: string;
+}
+export interface NextMove { rank: number; id: string; gap: string; title: string; why: string; promptLine: string }
+export interface EditPart { id: string; index: number; text: string; title: string }
+export type EditReaction = 'keep' | 'bigger' | 'calmer' | 'different' | 'drop';
+export interface DeltaCard {
+  partId: string; part: string; reaction: EditReaction; change: string; targetFile: string; targetValues: string[];
+  targetValue: string; targetLabel: string; unchanged: string;
+}
+export interface LinterCheck { claim: string; target: string; values: string[]; ok: boolean; reason: string }
+export interface LinterResult { ok: boolean; total: number; passed: number; failures: LinterCheck[]; checks: LinterCheck[]; summary: string }
+export interface SentComposeResult {
+  ok: boolean; error?: string; parts: EditPart[]; selected: EditPart[]; deltas: DeltaCard[]; prompt: string;
+  content?: string; linter: LinterResult | null; path: string;
+}
+export interface AgentsResponse { ok: boolean; board?: AgentBoard; error?: string }
+export interface NextMovesResponse { ok: boolean; moves: NextMove[]; error?: string }
 export interface RestoreResult {
   ok: boolean; turn: string; snapshotId?: string; restored: number; removed: number; verified: number;
   mismatches: string[]; files?: number; error?: string;
@@ -44,6 +66,11 @@ export interface BuildBridge {
   exportAgent: (request: Record<string, unknown>) => Promise<{ ok: boolean; tool?: string; file?: string; path?: string; command?: string; purpose?: string; content?: string; error?: string }>;
   finished: (projectDir: string, lane: string) => Promise<{ ok: boolean; projectDir: string; files: string[]; history: BuildHistoryEntry[]; lane: string; nextCommand: string; nextCommandLabel: string }>;
   readDesign: (projectDir: string) => Promise<{ ok: boolean; content: string; path: string }>;
+  agents: (request: { projectDir: string; ctx?: Record<string, unknown>; active?: string }) => Promise<AgentsResponse>;
+  nextMoves: (request: { projectDir: string; ctx?: Record<string, unknown> }) => Promise<NextMovesResponse>;
+  queueMove: (request: { projectDir: string; move: NextMove | string }) => Promise<{ ok: boolean; path?: string; line?: string; error?: string }>;
+  composeEdit: (request: { projectDir: string; dump: string; selectedIds: string[]; reactions: Record<string, EditReaction> }) => Promise<SentComposeResult>;
+  readSent: (projectDir: string) => Promise<{ ok: boolean; path: string; content: string; linter: LinterResult | null }>;
   onEvent: (handler: (event: BuildEvent) => void) => () => void;
 }
 

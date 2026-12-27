@@ -30,6 +30,11 @@ contextBridge.exposeInMainWorld('vortexDesktop', {
     exportAgent: (request) => ipcRenderer.invoke('vortex:export', request),
     finished: (projectDir, lane) => ipcRenderer.invoke('vortex:finished', { projectDir, lane }),
     readDesign: (projectDir) => ipcRenderer.invoke('vortex:read-design', projectDir),
+    agents: (request) => ipcRenderer.invoke('vortex:agents', request),
+    nextMoves: (request) => ipcRenderer.invoke('vortex:next-moves', request),
+    queueMove: (request) => ipcRenderer.invoke('vortex:queue-move', request),
+    composeEdit: (request) => ipcRenderer.invoke('vortex:edit-compose', request),
+    readSent: (projectDir) => ipcRenderer.invoke('vortex:read-sent', projectDir),
     onEvent: (handler) => {
       const listener = (_event, payload) => handler(payload);
       ipcRenderer.on('vortex:build-event', listener);
