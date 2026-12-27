@@ -121,8 +121,17 @@ export function nextMoves({ projectDir, ctx = {} }) {
   if (designGaps.length) add(4, { id: 'set-design-values', gap: 'unset design value', title: 'Set the missing design values', why: `.vortex/DESIGN.md is missing ${designGaps.join(', ')}.`, promptLine: `Fill the missing design values in .vortex/DESIGN.md: ${designGaps.join(', ')}.` });
   const features = String(ctx.answers?.features || ctx.features || '').trim();
   if (features) {
-    const allText = Object.values(contents).join('\n').toLowerCase();
-    const stop = new Set(['the', 'and', 'for', 'with', 'all', 'a', 'an', 'to', 'of', 'in', 'on', 'it', 'my']);
+    // A plan item is a real gap when no code file mentions it. Strip the echoed answers that the
+    // stub lane copies into the page copy, so an echo of the plan is not counted as code for it.
+    const echoes = [ctx.readback, ctx.idea, ctx.plan, ctx.answers?.features]
+      .map((value) => String(value || '').trim())
+      .filter(Boolean)
+      .map((echo) => echo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const allText = Object.values(contents)
+      .map((text) => echoes.reduce((acc, echo) => acc.replace(new RegExp(echo, 'gi'), ' '), text))
+      .join('\n')
+      .toLowerCase();
+    const stop = new Set(['the', 'and', 'for', 'with', 'all', 'a', 'an', 'to', 'of', 'in', 'on', 'it', 'my', 'me', 'which', 'show', 'tell']);
     for (const item of features.split(/[,\n;]+/).map((part) => part.trim().replace(/[.!?]+$/, '')).filter((part) => part.length > 3)) {
       const words = item.toLowerCase().split(/\s+/).filter((word) => word && !stop.has(word));
       if (!words.length) continue;
@@ -130,7 +139,6 @@ export function nextMoves({ projectDir, ctx = {} }) {
       const found = words.length === 1 ? hits === 1 : hits >= Math.min(2, words.length);
       if (!found) {
         add(5, { id: 'add-plan-item', gap: 'plan item with no code', title: `Build the plan item: ${item}`, why: `"${item}" is in the plan, but no file in the folder mentions it yet.`, promptLine: `Add this plan item to the app: ${item}. Keep the current files and design values.` });
-        break;
       }
     }
   }
