@@ -133,7 +133,7 @@ Motion is 200 to 300 ms, cubic-bezier(.2,.8,.2,1).
 - Copy clutter: target 4/5. Short labels only; no filler paragraphs.
 - Material depth: target 5/5. Material values are explicit in DESIGN.md.
 - Background layer: target 5/5. Background is flat or star depth, never a blob.
-- Chrome craft: target 5/5. Focus rings and chrome match palette tokens.
+- Chrome craft: target 4/5. Focus rings and chrome match palette tokens.
 Current score: 47/50.
 
 ## Rules for this turn
