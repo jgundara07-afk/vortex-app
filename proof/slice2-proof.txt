@@ -1,0 +1,77 @@
+V14 SLICE 2 PROOF
+date: 2026-12-27T09:11:19.583Z
+platform: linux x64
+node: v24.22.1
+
+lane: OpenCode not installed on this machine -> labeled stub
+lane: Claude Code, Codex, Freebuff -> labeled stub on this machine
+
+DESIGN ENGINE EVAL (10 briefs, headless)
+| # | brief | top pick | relevance | wrong category in top 3 |
+|---|-------|----------|-----------|--------------------------|
+| 1 | a bookings app for a barber shop | Fresha (booking) | yes | no |
+| 2 | a private galaxy music library | Splice (music) | yes | no |
+| 3 | a dashboard for tracking sales metrics | Plausible (dashboard) | yes | no |
+| 4 | an online store for handmade ceramics | Shopify (commerce) | yes | no |
+| 5 | a landing page for a coffee roaster | Stripe (landing) | yes | no |
+| 6 | a social app for book clubs | Bluesky (social) | yes | no |
+| 7 | a portfolio for a photographer | Savee (portfolio) | yes | no |
+| 8 | a puzzle game for two players | Steam (game) | yes | no |
+| 9 | a CLI tool for managing notes | Obsidian (tool) | yes | no |
+| 10 | a flight tracker for phones | Flighty (mobile) | yes | no |
+eval result: PASS (10/10 top pick relevant, 0 wrong-category top 3)
+
+RUBRIC OF 50 (current screen set)
+score: 47/50 (normal bar 42, hero bar 45, lowest category 4/5, motion 200-300 ms cubic-bezier(.2,.8,.2,1))
+- Focal point: 5/5 — One primary action on each screen.
+- Type character: 5/5 — Chosen pairing is rendered in its real typeface.
+- Spacing rhythm: 4/5 — Spacing uses a 4px scale and one rhythm.
+- Alignment: 5/5 — Edges share one column grid.
+- Clipping and overlap: 5/5 — No text under 12px and no clipped buttons.
+- Empty space: 5/5 — Side space is used by a real second column or removed.
+- Copy clutter: 4/5 — Short labels only; no filler paragraphs.
+- Material depth: 5/5 — Material values are explicit in DESIGN.md.
+- Background layer: 5/5 — Background is flat or star depth, never a blob.
+- Chrome craft: 4/5 — Focus rings and chrome match palette tokens.
+rubric result: PASS normal and hero
+
+palettes: 5 named, text contrast Galaxy Night 17.2:1; Warm Ledger 16.2:1; Paper and Ink 16.6:1; Signal Blue 16.8:1; Moss Studio 16.4:1
+fonts: Space Grotesk + IBM Plex Mono; Archivo + IBM Plex Mono; Instrument Sans + JetBrains Mono; Fraunces + IBM Plex Mono; Inter default banned
+questions: 9; clarity prompts: Clear, Vague, Missing
+taste cards on: unslop (CC BY 4.0), Impeccable (Apache-2.0), Dimensional Drawing (MIT)
+taste cards skipped: MapToPoster, Pixelcore, Cloud Lab
+core cards: unslop [CC BY 4.0], Impeccable [Apache-2.0], Dimensional Drawing [MIT], shadcn/ui [MIT], GSAP [No-charge licence], Spectral.js [MIT], css-doodle [MPL-2.0]
+optional cards: Canvas UI, Liquid Glass, Looseleaf, Tegaki, Hairline, ascii.rest, GLSL Studies, Three.js, Anatomy
+
+SCREENSHOTS (real Electron fallback window, content size)
+- first line: docs/screenshots/v14-slice2/idea-1440.png (1440x900, 84558 bytes)
+- first line: docs/screenshots/v14-slice2/idea-375.png (375x812, 47864 bytes)
+- a question: docs/screenshots/v14-slice2/question-1440.png (1440x900, 84051 bytes)
+- a question: docs/screenshots/v14-slice2/question-375.png (375x812, 51110 bytes)
+- readback: docs/screenshots/v14-slice2/readback-1440.png (1440x900, 103382 bytes)
+- readback: docs/screenshots/v14-slice2/readback-375.png (375x812, 65055 bytes)
+- clarity board: docs/screenshots/v14-slice2/clarity-1440.png (1440x900, 114293 bytes)
+- clarity board: docs/screenshots/v14-slice2/clarity-375.png (375x812, 63925 bytes)
+- look library: docs/screenshots/v14-slice2/look-1440.png (1440x900, 192697 bytes)
+- look library: docs/screenshots/v14-slice2/look-375.png (375x812, 83529 bytes)
+- font specimens: docs/screenshots/v14-slice2/font-1440.png (1440x900, 126840 bytes)
+- font specimens: docs/screenshots/v14-slice2/font-375.png (375x812, 62421 bytes)
+- colour palettes: docs/screenshots/v14-slice2/colour-1440.png (1440x900, 142580 bytes)
+- colour palettes: docs/screenshots/v14-slice2/colour-375.png (375x812, 62381 bytes)
+- material composition motion: docs/screenshots/v14-slice2/material-1440.png (1440x900, 131749 bytes)
+- material composition motion: docs/screenshots/v14-slice2/material-375.png (375x812, 59476 bytes)
+- taste cards: docs/screenshots/v14-slice2/taste-1440.png (1440x900, 151219 bytes)
+- taste cards: docs/screenshots/v14-slice2/taste-375.png (375x812, 60897 bytes)
+- plan: docs/screenshots/v14-slice2/plan-1440.png (1440x900, 197092 bytes)
+- plan: docs/screenshots/v14-slice2/plan-375.png (375x812, 61332 bytes)
+- build progress: docs/screenshots/v14-slice2/build-1440.png (1440x900, 87652 bytes)
+- build progress: docs/screenshots/v14-slice2/build-375.png (375x812, 54324 bytes)
+- screenshot checkpoint: docs/screenshots/v14-slice2/checkpoint-1440.png (1440x900, 94957 bytes)
+- screenshot checkpoint: docs/screenshots/v14-slice2/checkpoint-375.png (375x812, 61106 bytes)
+
+.vortex/DESIGN.md saved by the plan screen through Electron IPC: PASS
+DESIGN.md has hex: true; font: true; card name: true; taste: true
+DESIGN.md bytes: 2419
+matches buildDesignMd: true
+
+SLICE 2 PROOF PASS
