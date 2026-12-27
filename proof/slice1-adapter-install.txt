@@ -1,0 +1,29 @@
+Vortex 14.0.0 install (global and project)
+wrote     /tmp/vortex-home-pIrD/.config/opencode/commands/vortex.md
+wrote     /tmp/vortex-proj-dQrr/.opencode/commands/vortex.md
+wrote     /tmp/vortex-home-pIrD/.claude/skills/vortex/SKILL.md
+wrote     /tmp/vortex-proj-dQrr/.claude/skills/vortex/SKILL.md
+wrote     /tmp/vortex-home-pIrD/.agents/skills/vortex/SKILL.md
+wrote     /tmp/vortex-proj-dQrr/.agents/skills/vortex/SKILL.md
+
+OpenCode: use /vortex in OpenCode. Auto-push: same-turn.
+Claude Code: use /vortex in Claude Code. Auto-push: same-turn.
+Codex: use $vortex or the skills picker (Codex has no custom /vortex slash command). Auto-push: same-turn.
+Freebuff: use /vortex (installed skill) or the /skills picker. Auto-push: same-turn.
+
+Adapters are launcher shims only. They open the Vortex app and read the finished prompt.
+--- installed OpenCode adapter
+---
+description: Launch the Vortex app window for a rough idea, then read the finished prompt and build at the checkpoint.
+---
+
+# Vortex
+
+Vortex is a standalone desktop app window. Do not write a spec yourself and do not improvise the interview. The app asks the plain questions, shows recommendations, writes the prompt and runs the linter.
+1. In the project folder, run this shell command with the user arguments (keep the quotes):
+   `vortex launch --tool opencode --idea "$ARGUMENTS" --return-file .vortex/VORTEX-PROMPT.md`
+2. If `vortex` is not found, tell the user to run `vortex doctor` and stop.
+3. The launcher opens the standalone Vortex app window. Do not write a spec yourself and do not improvise the interview. When it exits, check `.vortex/DONE`. If `.vortex/CANCELLED` exists, report cancelled and do nothing.
+4. If `.vortex/DONE` exists, read `.vortex/VORTEX-PROMPT.md` in full, plus `.vortex/REFERENCES.md` and `.vortex/VORTEX-SPEC.md`. Do not compress, summarize or rewrite the prompt.
+5. Build from the prompt. Obey the anti-slop block, run the acceptance commands, take the screenshot or terminal checkpoint, report percentage, blocked and decision needed. Then stop and wait.
+6. If the launcher could not wait for the app, tell the user to finish the Vortex window, then check `.vortex/DONE` and read the prompt.

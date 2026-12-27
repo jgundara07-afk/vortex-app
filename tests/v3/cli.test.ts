@@ -23,11 +23,11 @@ function tempOut(): string {
   return mkdtempSync(join(tmpdir(), 'vortex-cli-'));
 }
 
-describe('V13 /vortex CLI (terminal app, no browser)', () => {
+describe('Vortex /vortex CLI (app window, run, doctor, launch)', () => {
   it('prints help and version without any localhost or browser instruction', () => {
     const help = run(['--help']);
     expect(help.status).toBe(0);
-    expect(help.stdout).toContain('vortex 13.0.0');
+    expect(help.stdout).toContain('vortex 14.0.0');
     expect(help.stdout).toContain('vortex run');
     expect(help.stdout).toContain('vortex doctor');
     expect(help.stdout).toContain('vortex install --all');
@@ -35,7 +35,7 @@ describe('V13 /vortex CLI (terminal app, no browser)', () => {
     expect(help.stdout).not.toContain('browser app');
     const version = run(['--version']);
     expect(version.status).toBe(0);
-    expect(version.stdout.trim()).toBe('13.0.0');
+    expect(version.stdout.trim()).toBe('14.0.0');
   });
 
   it('compiles the Galaxy idea for OpenCode and writes the V13 files', () => {

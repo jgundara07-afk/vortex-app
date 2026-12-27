@@ -1,0 +1,22 @@
+# V14 slice 1 window proof (manual proof command: node scripts/slice1-window-proof.mjs)
+Date: 2026-12-27T08:23:41.436Z
+Host: linux x64. Shell: Electron fallback, labeled in the window. Tauri Windows build: unproven on this host.
+
+PASS 1440-first-screen.png: Vortex window screenshot: /workspace/chats/72e7eb1bb40999083b33b36e/vortex-app/docs/screenshots/v14-slice1/1440-first-screen.png (1440x900, electron-fallback)
+PASS 375-first-screen.png: Vortex window screenshot: /workspace/chats/72e7eb1bb40999083b33b36e/vortex-app/docs/screenshots/v14-slice1/375-first-screen.png (375x812, electron-fallback)
+
+$ vortex "private galaxy music library"   (cwd: temp project folder)
+CLI exit: 0
+Vortex 14.0.0 - opening the Electron fallback window.
+Window text: {"title":"What do you want to build?","idea":"private galaxy music library","label":"Electron fallback","cancelLabel":"Cancel"}
+PASS first screen: logo, dark purple ground, question 1, idea prefilled, fallback label, Cancel button.
+Clicked the real Cancel button. .vortex files: CANCELLED
+PASS cancel: .vortex/CANCELLED written. No DONE, no SENT.md, no VORTEX-PROMPT.md, no build started.
+
+$ vortex   (cwd: temp project folder)
+CLI exit: 0
+Vortex 14.0.0 - opening the Electron fallback window.
+Window text: {"title":"What do you want to build?","idea":"","label":"Electron fallback","cancelLabel":"Cancel"}
+PASS plain vortex: empty first screen, fallback label, Cancel button. Cancel wrote only .vortex/CANCELLED.
+
+Not proven here: the Tauri Windows build and window (no rustc, Cargo, WebKit2GTK or root on this Linux host).
