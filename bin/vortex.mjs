@@ -1,22 +1,24 @@
 #!/usr/bin/env node
-// Vortex V13 CLI: terminal app, slash launcher, non-interactive run, doctor and install adapters.
+// Vortex V14 CLI: desktop app window launcher, slash launcher, non-interactive run, doctor and install adapters.
 // Needs Node 22.18+ (native TypeScript type stripping). No key needed for local rules.
-import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   TOOLS,
   TOOL_LABELS,
-  V13_VERSION,
   answersFromIdea,
   compileV13,
   sessionSummary,
 } from '../src/v13/core.ts';
+import { VORTEX_VERSION } from '../src/v13/version.ts';
 import {
   ADAPTER_TOOLS,
   adapterFiles,
   doctorChecks,
+  markCancelled,
   markDone,
   mechanismFor,
 } from '../src/v13/adapters.ts';
@@ -24,11 +26,11 @@ import { runTui, tryClipboard } from '../src/v13/tui.ts';
 import { writeReferencePack } from '../src/v13/pack.ts';
 import { iterationContext, saveIteration, translateAsk, undoLast } from '../src/v13/iterate.ts';
 
-const HELP = `vortex ${V13_VERSION} - turn a rough idea into a full PRD and developer prompt (terminal app, no browser)
+const HELP = `vortex ${VORTEX_VERSION} - turn a rough idea into a full PRD and developer prompt in a desktop app window
 
 Usage:
-  vortex                              open the interactive Vortex app in this folder
-  vortex "private galaxy music library"   open the app with the build answer prefilled
+  vortex                              open the Vortex app window in this folder
+  vortex "private galaxy music library"   open the app window with the idea prefilled
   vortex run "<idea>" [options]       non-interactive run for agents and scripts
   vortex run --file brief.md          read the idea from a file
   cat brief.md | vortex run           read the idea from stdin
@@ -64,7 +66,11 @@ Iteration options (same project as an earlier build):
   Re-running vortex in a folder that has .vortex/vortex-session.json opens Iteration mode.
 
 vortex run writes .vortex/VORTEX-SPEC.md, VORTEX-PROMPT.md, the tool file, REFERENCES.md and vortex-session.json.
-Exit code is 0 only when the prompt linter passes. Nonzero means a check failed and the failing checks are printed.`;
+Exit code is 0 only when the prompt linter passes. Nonzero means a check failed and the failing checks are printed.
+
+Desktop window:
+  Uses the Tauri window when built (npm run desktop:build). Otherwise opens the labeled Electron fallback window.
+  Neither shell uses a localhost page or a terminal questionnaire.`;
 
 function fail(message, code = 2) {
   console.error(`vortex: ${message}`);
@@ -128,6 +134,7 @@ function parse(argv) {
     category: '',
     detail: '',
     undo: false,
+    scripted: false,
   };
   const valueFlags = new Map([
     ['--tool', 'tool'],
@@ -202,8 +209,13 @@ function applyValue(opts, key, value) {
   else if (key === 'stack') opts.pro.stack = value;
   else if (key === 'context') opts.pro.context = value;
   else if (key === 'constraints') opts.pro.constraints = value;
-  else if (key === 'tool') opts.tool = value;
-  else opts[key] = value;
+  else if (key === 'tool') {
+    opts.tool = value;
+    opts.scripted = true;
+  } else if (key === 'out') {
+    opts.out = value;
+    opts.scripted = true;
+  } else opts[key] = value;
 }
 
 function validateTool(tool) {
@@ -226,6 +238,101 @@ function writeOutputFiles(outDir, compiled, tool, picks, cwd = process.cwd(), at
   const pack = writeReferencePack({ cwd, outDir, compiled, attaches });
   pack.files.forEach((path) => written.push(path));
   return { written, summary };
+}
+
+// ---------- desktop window shell ----------
+function projectRoot() {
+  return resolve(dirname(fileURLToPath(import.meta.url)), '..');
+}
+
+/** Picks the Tauri binary when present, then the labeled Electron fallback. VORTEX_APP_BIN is for tests and manual checks. */
+function findDesktopShell() {
+  const root = projectRoot();
+  const override = process.env.VORTEX_APP_BIN;
+  if (override) {
+    if (!existsSync(override)) return null;
+    return { kind: 'override', bin: override, prefix: [], label: 'Vortex window' };
+  }
+  const exeNames = process.platform === 'win32' ? ['vortex.exe', 'Vortex.exe'] : ['vortex', 'Vortex'];
+  const tauriCandidates = [];
+  if (process.env.VORTEX_TAURI_BIN) tauriCandidates.push(process.env.VORTEX_TAURI_BIN);
+  for (const profile of ['release', 'debug']) {
+    for (const name of exeNames) tauriCandidates.push(join(root, 'src-tauri', 'target', profile, name));
+  }
+  for (const candidate of tauriCandidates) {
+    if (existsSync(candidate)) return { kind: 'tauri', bin: candidate, prefix: [], label: 'Tauri window' };
+  }
+  const electronRoot = join(root, 'node_modules', 'electron', 'dist');
+  const electronBin = process.platform === 'win32'
+    ? join(electronRoot, 'electron.exe')
+    : process.platform === 'darwin'
+      ? join(electronRoot, 'Electron.app', 'Contents', 'MacOS', 'Electron')
+      : join(electronRoot, 'electron');
+  const electronMain = join(root, 'desktop', 'electron', 'main.cjs');
+  if (existsSync(electronBin) && existsSync(electronMain) && existsSync(join(root, 'dist', 'index.html'))) {
+    const prefix = [];
+    if (process.platform !== 'win32' && process.env.VORTEX_DESKTOP_NO_SANDBOX === '1') prefix.push('--no-sandbox');
+    prefix.push(electronMain);
+    return { kind: 'electron-fallback', bin: electronBin, prefix, label: 'Electron fallback window' };
+  }
+  return null;
+}
+
+/** Clears stale flags so a window that closes without a build always counts as a cancel. */
+function prepareLaunchOut(outAbs) {
+  mkdirSync(outAbs, { recursive: true });
+  for (const name of ['DONE', 'CANCELLED']) {
+    try {
+      rmSync(join(outAbs, name), { force: true });
+    } catch {
+      // Missing flags are fine.
+    }
+  }
+}
+
+/** Opens the standalone window. No localhost server, no terminal questionnaire. */
+async function openAppWindow(opts, idea, { launched = false, noWait = false } = {}) {
+  const shell = findDesktopShell();
+  if (!shell) {
+    fail('no desktop window shell is available. From the vortex-app folder run npm install for the Electron fallback, or npm run desktop:build for the Tauri window.', 1);
+  }
+  const cwd = process.cwd();
+  const outAbs = resolve(cwd, opts.out);
+  prepareLaunchOut(outAbs);
+  const launchArgs = [`--idea=${idea}`, `--cwd=${cwd}`, `--tool=${opts.tool}`, `--out=${outAbs}`];
+  const child = spawn(shell.bin, [...shell.prefix, ...launchArgs], {
+    cwd,
+    stdio: 'ignore',
+    detached: noWait,
+  });
+  const spawnError = await new Promise((resolveSpawn) => {
+    child.once('error', (error) => resolveSpawn(error));
+    child.once('spawn', () => resolveSpawn(null));
+  });
+  if (spawnError) fail(`could not open the Vortex window: ${spawnError.message}`, 1);
+  console.log(`Vortex ${VORTEX_VERSION} - opening the ${shell.label}.`);
+  if (noWait) {
+    child.unref();
+    return;
+  }
+  await new Promise((resolveClose) => child.once('close', resolveClose));
+  const donePath = join(outAbs, 'DONE');
+  const cancelPath = join(outAbs, 'CANCELLED');
+  if (existsSync(donePath)) {
+    if (!launched) return;
+    let flag = {};
+    try {
+      flag = JSON.parse(readFileSync(donePath, 'utf8'));
+    } catch {
+      flag = {};
+    }
+    console.log(`Vortex finished in ${flag.tool ?? opts.tool}. Read ${join(opts.out, 'VORTEX-PROMPT.md')} in full, plus ${join(opts.out, 'REFERENCES.md')} and ${join(opts.out, 'VORTEX-SPEC.md')}. Do not compress or summarize the prompt. Obey anti-slop, acceptance commands, screenshot or terminal checkpoint, report percentage blocked decision, then stop and wait.`);
+    console.log(`DONE flag: ${flag.timestamp ?? 'written'}. Linter ${flag.linter?.passed ?? '?'}/${flag.linter?.total ?? '?'}.`);
+    return;
+  }
+  if (!existsSync(cancelPath)) markCancelled(outAbs, opts.tool);
+  if (launched) console.log('Vortex cancelled. .vortex/CANCELLED written. Do nothing. Report cancelled to the user.');
+  else console.log('Vortex window closed without a build. Nothing was sent.');
 }
 
 // ---------- run ----------
@@ -276,7 +383,7 @@ function runNonInteractive(opts) {
   });
   const defaultsUsed = compiled.readback.assumptions.filter((item) => item.source === 'default').map((item) => item.label);
   const jsonSummary = {
-    version: V13_VERSION,
+    version: VORTEX_VERSION,
     title: compiled.title,
     category: compiled.category,
     tool: opts.tool,
@@ -305,7 +412,7 @@ function runNonInteractive(opts) {
   } else if (opts.json) {
     console.log(JSON.stringify(jsonSummary, null, 2));
   } else {
-    console.log(`Vortex ${V13_VERSION} - ${compiled.title}`);
+    console.log(`Vortex ${VORTEX_VERSION} - ${compiled.title}`);
     console.log(`Category: ${compiled.category} - reference: ${compiled.card.name} - palette: ${compiled.palette.name}`);
     console.log(`Prompt: ${compiled.wordCount} words, ${compiled.acceptance.length} acceptance checks`);
     console.log(`Linter: ${compiled.lint.passed}/${compiled.lint.total} pass${compiled.lint.pass ? '' : ` (failing: ${compiled.lint.failed.join(', ')})`}`);
@@ -324,7 +431,7 @@ function runNonInteractive(opts) {
 // ---------- doctor ----------
 function runDoctor() {
   const checks = doctorChecks({ cwd: process.cwd(), home: homedir() });
-  console.log(`Vortex ${V13_VERSION} doctor`);
+  console.log(`Vortex ${VORTEX_VERSION} doctor`);
   let failed = 0;
   checks.forEach((check) => {
     const tag = check.pass ? 'PASS' : 'FAIL';
@@ -334,6 +441,16 @@ function runDoctor() {
     if (!check.pass) console.log(`      Fix: ${check.fix}`);
     else if (check.fix && check.fix !== 'No fix needed.') console.log(`      Info: ${check.fix}`);
   });
+  const shell = findDesktopShell();
+  if (shell) {
+    console.log('PASS  Desktop window shell');
+    console.log(`      ${shell.label} at ${shell.bin}${shell.kind === 'electron-fallback' ? ' (fallback; Tauri binary not built)' : ''}`);
+  } else {
+    failed += 1;
+    console.log('FAIL  Desktop window shell');
+    console.log('      No Tauri binary or Electron fallback found, or dist/index.html is missing.');
+    console.log('      Fix: from the vortex-app folder run npm install for the Electron fallback, or npm run desktop:build for the Tauri window.');
+  }
   console.log('');
   ['opencode', 'claude', 'codex', 'freebuff'].forEach((tool) => {
     const mech = mechanismFor(tool);
@@ -356,7 +473,7 @@ async function runInstall(opts) {
   });
   if (tools.length === 0) fail('pick an adapter: --opencode, --claude, --codex, --freebuff or --all.');
   const result = installAdaptersInteractive({ tools, projectRoot: process.cwd(), project: opts.project, yes: opts.yes });
-  console.log(`Vortex ${V13_VERSION} install${opts.project ? ' (global and project)' : ' (global)'}`);
+  console.log(`Vortex ${VORTEX_VERSION} install${opts.project ? ' (global and project)' : ' (global)'}`);
   result.written.forEach((path) => console.log(`wrote     ${path}`));
   result.unchanged.forEach((path) => console.log(`unchanged ${path}`));
   result.backups.forEach((path) => console.log(`backup    ${path}`));
@@ -441,18 +558,18 @@ function installAdaptersInteractive(options) {
 function sharedSkill() {
   return `---
 name: vortex
-description: Launch the Vortex terminal app for a rough idea, then read the finished prompt and build at the checkpoint.
+description: Launch the Vortex app window for a rough idea, then read the finished prompt and build at the checkpoint.
 ---
 
 # Vortex
 
-Vortex is a terminal application. Codex runs this skill as \`$vortex\` or from the skills picker. Freebuff runs installed skills as \`/vortex\` or from \`/skills\`. Do not write a spec yourself and do not improvise the interview.
+Vortex is a standalone desktop app window. Codex runs this skill as \`$vortex\` or from the skills picker. Freebuff runs installed skills as \`/vortex\` or from \`/skills\`. Do not write a spec yourself and do not improvise the interview.
 
 1. In the project folder, run the launcher for your host with the user's arguments (keep the quotes):
    - Codex: \`vortex launch --tool codex --idea "$ARGUMENTS" --return-file .vortex/VORTEX-PROMPT.md\`
    - Freebuff: \`vortex launch --tool freebuff --idea "$ARGUMENTS" --return-file .vortex/VORTEX-PROMPT.md\`
 2. If \`vortex\` is not found, tell the user to run \`vortex doctor\` and stop.
-3. The launcher opens the full-screen Vortex app. When it exits, check \`.vortex/DONE\`. If \`.vortex/CANCELLED\` exists, report cancelled and do nothing.
+3. The launcher opens the standalone Vortex app window. When it exits, check \`.vortex/DONE\`. If \`.vortex/CANCELLED\` exists, report cancelled and do nothing.
 4. If \`.vortex/DONE\` exists, read \`.vortex/VORTEX-PROMPT.md\` in full, plus \`.vortex/REFERENCES.md\` and \`.vortex/VORTEX-SPEC.md\`. Do not compress, summarize or rewrite the prompt.
 5. Build from the prompt. Obey the anti-slop block, run the acceptance commands, take the screenshot or terminal checkpoint, report percentage, blocked and decision needed. Then stop and wait.
 6. If the launcher could not wait for the app, tell the user to finish the Vortex window, then check \`.vortex/DONE\` and read the prompt.
@@ -460,53 +577,15 @@ Vortex is a terminal application. Codex runs this skill as \`$vortex\` or from t
 }
 
 // ---------- launch ----------
-function openTerminalApp(args) {
-  const bin = resolve(process.argv[1]);
-  const quote = (text) => `"${String(text).replace(/"/g, '\\"')}"`;
-  const parts = [process.execPath, bin, 'app', ...args].map(quote).join(' ');
-  const platform = process.platform;
-  if (platform === 'win32') {
-    const wt = spawnSync('wt', ['-w', '0', 'new-tab', '--', 'cmd', '/k', parts], { stdio: 'ignore' });
-    if (!wt.error && wt.status === 0) return 'Windows Terminal new tab';
-    const ps = spawn('powershell', ['-NoExit', '-Command', parts], { detached: true, stdio: 'ignore' });
-    ps.unref();
-    return 'new PowerShell window';
-  }
-  if (platform === 'darwin') {
-    const script = `tell application "Terminal" to do script ${JSON.stringify(parts)}`;
-    const res = spawnSync('osascript', ['-e', script], { stdio: 'ignore' });
-    if (!res.error && res.status === 0) return 'macOS Terminal window';
-  }
-  if (process.env.TMUX) {
-    const res = spawnSync('tmux', ['new-window', parts], { stdio: 'ignore', shell: false });
-    if (!res.error && res.status === 0) return 'tmux window';
-  }
-  const candidates = [
-    ['x-terminal-emulator', ['-e', parts]],
-    ['gnome-terminal', ['--', 'bash', '-lc', parts]],
-    ['konsole', ['-e', 'bash', '-lc', parts]],
-    ['xterm', ['-e', 'bash', '-lc', parts]],
-  ];
-  for (const [cmd, cmdArgs] of candidates) {
-    if (!process.env.DISPLAY && !process.env.WAYLAND_DISPLAY) break;
-    const res = spawnSync(cmd, cmdArgs, { stdio: 'ignore' });
-    if (!res.error && res.status === 0) return `${cmd} window`;
-  }
-  return null;
-}
-
 async function runLaunch(opts) {
   validateTool(opts.tool);
   const cwd = process.cwd();
   const outDir = resolve(opts.out);
   const idea = opts.idea ?? opts.words.join(' ');
   const sessionId = opts.session || process.env.OPENCODE_SESSION_ID || process.env.CLAUDE_SESSION_ID || process.env.CODEX_SESSION_ID || null;
-  const appArgs = ['--tool', opts.tool, '--out', opts.out];
-  opts.attaches.forEach((file) => appArgs.push('--attach', file));
-  if (idea) appArgs.push('--idea', idea);
-  if (sessionId) appArgs.push('--session', sessionId);
 
   if (opts.headless) {
+    // Scripted headless fixture for tests and proof runs. A slash command never uses this path.
     mkdirSync(outDir, { recursive: true });
     const result = await runTui({
       tool: opts.tool,
@@ -541,41 +620,8 @@ async function runLaunch(opts) {
     return;
   }
 
-  if (process.stdin.isTTY && process.stdout.isTTY) {
-    // Host supports suspending or this is a direct terminal call: run full screen in this terminal.
-    await runTui({ tool: opts.tool, idea, out: opts.out, cwd, launched: true, waitSameTurn: true, sessionId });
-    return;
-  }
-
-  // Host shell is not a TTY: open a real terminal window and wait for DONE or CANCELLED.
-  const opened = openTerminalApp(appArgs);
-  if (!opened) {
-    console.log(`Vortex could not open a terminal window from this shell. Run this in your terminal: vortex app --tool ${opts.tool}${idea ? ` --idea "${idea.replace(/"/g, '\\"')}"` : ''} --out ${opts.out}`);
-    console.log(`Then finish the Vortex window and type continue. The host checks ${join(opts.out, 'DONE')} and reads ${join(opts.out, 'VORTEX-PROMPT.md')}. Cancel writes ${join(opts.out, 'CANCELLED')} and sends nothing.`);
-    return;
-  }
-  console.log(`Vortex opened in a ${opened}. Complete the app there.`);
-  if (opts.noWait) {
-    console.log(`When the Vortex window closes, type continue. The host checks ${join(opts.out, 'DONE')} and reads ${join(opts.out, 'VORTEX-PROMPT.md')}. Cancel writes ${join(opts.out, 'CANCELLED')} and sends nothing.`);
-    return;
-  }
-  const donePath = join(outDir, 'DONE');
-  const cancelPath = join(outDir, 'CANCELLED');
-  const deadline = Date.now() + opts.waitSeconds * 1000;
-  while (Date.now() < deadline) {
-    if (existsSync(cancelPath)) {
-      console.log('Vortex cancelled. .vortex/CANCELLED written. Do nothing. Report cancelled to the user.');
-      return;
-    }
-    if (existsSync(donePath)) {
-      const flag = JSON.parse(readFileSync(donePath, 'utf8'));
-      console.log(`Vortex finished in ${flag.tool}. Read ${join(opts.out, 'VORTEX-PROMPT.md')} in full, plus ${join(opts.out, 'REFERENCES.md')} and ${join(opts.out, 'VORTEX-SPEC.md')}. Do not compress or summarize the prompt. Obey anti-slop, acceptance commands, screenshot or terminal checkpoint, report percentage blocked decision, then stop and wait.`);
-      console.log(`DONE flag: ${flag.timestamp}. Linter ${flag.linter?.passed}/${flag.linter?.total}.`);
-      return;
-    }
-    await new Promise((res) => setTimeout(res, 500));
-  }
-  console.log(`Vortex window is still open. Complete it, then type continue. The host checks ${join(opts.out, 'DONE')} and reads ${join(opts.out, 'VORTEX-PROMPT.md')}. Cancel writes ${join(opts.out, 'CANCELLED')} and sends nothing.`);
+  // Slash and direct launch both open the same standalone window. A slash launch waits for DONE or cancel.
+  await openAppWindow({ ...opts, tool: opts.tool }, idea, { launched: true, noWait: opts.noWait });
 }
 
 // ---------- iterate ----------
@@ -624,7 +670,7 @@ if (opts.help) {
   process.exit(0);
 }
 if (opts.version) {
-  console.log(V13_VERSION);
+  console.log(VORTEX_VERSION);
   process.exit(0);
 }
 
@@ -648,23 +694,13 @@ if (opts.command === 'run') {
   }
 } else {
   validateTool(opts.tool);
-  const idea = opts.words.length > 0 ? opts.words.join(' ') : '';
-  if (!process.stdin.isTTY || !process.stdout.isTTY || opts.stdout || opts.json) {
-    // Piped or scripted call: same engine, labeled defaults, no blocking prompts.
-    if (rawAvailable(idea, opts)) {
-      runNonInteractive({ ...opts, words: idea ? [idea] : opts.words });
-      // runNonInteractive exits.
-    }
+  const idea = (opts.idea ?? (opts.words.length > 0 ? opts.words.join(' ') : '')).trim();
+  if (opts.file || opts.stdout || opts.json || (opts.scripted && !process.stdin.isTTY)) {
+    // Scripted run: same engine, labeled defaults, no blocking prompts. The old command shape
+    // `vortex "idea" --tool opencode --out <dir>` stays scripted when there is no terminal.
+    runNonInteractive({ ...opts, words: idea ? [idea] : opts.words });
+    // runNonInteractive exits.
   }
-  if (!process.stdin.isTTY || !process.stdout.isTTY) {
-    // No terminal for the full-screen app and no idea to run: still produce a JSON error, never hang.
-    fail('the interactive app needs a terminal. Use: vortex run "<idea>" for scripts, or vortex doctor to check setup.');
-  }
-  await runTui({ tool: opts.tool, idea: idea || undefined, out: opts.out, cwd: process.cwd(), launched: false, sessionId: opts.session || null });
-}
-
-function rawAvailable(idea, opts) {
-  if (idea.length >= 4) return true;
-  if (opts.file) return true;
-  return !process.stdin.isTTY;
+  // Plain `vortex` and `vortex "idea"` always open the app window. Scripts use `vortex run`.
+  await openAppWindow(opts, idea, { launched: false, noWait: true });
 }
