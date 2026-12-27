@@ -2,6 +2,8 @@
 
 This script matches the app code on this branch, version **14.0.0**. Text in quotes is the exact wording in the app or the exact command. If a step is not live here, the line says **not built yet**.
 
+The screenshots in the repo (`docs/screenshots/v14-slice1/`, `v14-slice2/`, `v14-slice3/`) are Linux fallback captures from the Electron fallback window under Xvfb. They are not Windows or Tauri captures.
+
 ## 1. Install and open on Windows (exact commands)
 
 Run these in Windows PowerShell:
@@ -114,7 +116,7 @@ Inter is banned as the default. **"Next: colour"**.
 
 ### Colour palettes (screen 7)
 
-Heading: **"Pick a palette with real hex values"**. Pick **Galaxy Night** with **"Use this palette"**. The card shows measured contrast: **17.2:1 text** on ground and 5.0:1 accent on ground, with hex values for ground, surface, ink, soft, accent and line. The other named palettes: **Warm Ledger**, **Paper and Ink**, **Signal Blue**, **Moss Studio**. **"Next: material and motion"**.
+Heading: **"Pick a palette with real hex values"**. Pick **Galaxy Night** with **"Use this palette"**. The card shows measured contrast: **17.2:1 text** on ground and **5.0:1 accent** on ground, with hex values for ground, surface, ink, soft, accent and line. The other named palettes: **Warm Ledger**, **Paper and Ink**, **Signal Blue**, **Moss Studio**. **"Next: material and motion"**.
 
 ### Material, composition and motion (extra design screen)
 
@@ -132,15 +134,65 @@ Heading: **"Choose what shapes the build"**. Each card shows what it does, perfo
 
 ### Plan (screen 9)
 
-Heading: **"Here is the plan you can trust"**. Rubric score shown in the box: **"47/50"**, **"Clears hero bar 45/50"**, **"No category below half · lowest 4/5"**. The plan lists base card, font, palette hex, material, composition, motion, taste cards, and the `.vortex/DESIGN.md` file status: **"Saved to <folder>/.vortex/DESIGN.md"**. For this demo: `Space Grotesk + IBM Plex Mono`, `Galaxy Night`, `Splice`, `Solid muted panels`. **"Build this"**.
+Heading: **"Here is the plan you can trust"**. Rubric score shown in the box: **"47/50"**, **"Clears hero bar 45/50"**, **"No category below half · lowest 4/5"**. The plan lists base card, font, palette hex, material, composition, motion, taste cards, and the `.vortex/DESIGN.md` file status: **"Saved to <folder>/.vortex/DESIGN.md"**. For this demo: `Space Grotesk + IBM Plex Mono`, `Galaxy Night`, `Splice`, `Solid muted panels`. Buttons: **"Change taste cards"**, **"Change design"**, **"Open .vortex/DESIGN.md"**, **"Build this"**.
 
-### Build (screen 10)
+The design file screen shows the path **`.vortex/DESIGN.md`**, the saved status, and the full Markdown: base card, font pairing, palette hex values with measured contrast, material/composition/motion, taste cards, the nine answers and the quality bar. It is readable by the person and by any agent.
 
-Heading: **"Build in your own folder"**. The project folder is shown before anything runs; the button **"Yes, build in this folder"** gets the one yes. Lane select: **"OpenCode (first)"**, **"Claude Code"**, **"Codex"**, **"Freebuff"**, **"Custom command"**. On this machine the lane note says: **"OpenCode: labeled stub"** — **"OpenCode is not installed here. The adapter is proven with a labeled stub, and no project files are written."** The real live OpenCode lane is **not built yet on this machine**. Click **"Start build"**: plain-English progress lines stream (no raw JSON). **"Stop"** stops the run. When done, **"Open screenshot checkpoint"**.
+### Build lane pick (screen 10)
 
-### Screenshot checkpoint (screen 11)
+Heading: **"Build in your own folder"**. Hint: **"Show the folder first. Nothing is written before you say yes. Vortex writes .vortex/VORTEX-PROMPT.md and a snapshot, then runs one lane."** The folder is shown under **"PROJECT FOLDER"**; the button **"Yes, build in this folder"** gets the one yes. Lane select options, in order: **"OpenCode (first)"**, **"Claude Code"**, **"Codex"**, **"Freebuff"**, **"Custom command"**, **"Labeled stub lane (proof only)"**.
 
-Heading: **"Look at what changed before you keep it"**. Buttons **"Keep"**, **"Send back"**, **"Undo"**. In the labeled stub lane these buttons set the checkpoint message only. The real file snapshot/restore is **not built yet** with a live agent on this machine (no live agent installed here). **"Undo"** message: **"Undone. The exact previous files are restored."**
+Each lane runs this exact command in the chosen folder. The prompt is one file, `.vortex/VORTEX-PROMPT.md`, and the command passes the instruction to read that file, so no shell quoting can lose content:
+
+| Lane | Exact command line | Install line when the CLI is missing |
+| --- | --- | --- |
+| OpenCode | `opencode run "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | `npm install -g opencode-ai` |
+| Claude Code | `claude -p "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | `npm install -g @anthropic-ai/claude-code` |
+| Codex | `codex exec "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | `npm install -g @openai/codex` |
+| Freebuff | `freebuff run "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | Install Freebuff from freebuff.com, then run `freebuff login` |
+| Custom command | `<your command> "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | Type the command in the Custom command box. |
+| Labeled stub lane (proof only) | built-in stub runner (no CLI) | Built in. Proof only. It writes real files into the chosen folder. |
+
+If a lane CLI is missing, the lane note says in plain English, for example: **"OpenCode is not installed. Vortex looked for the "opencode" command on your PATH. To install it: npm install -g opencode-ai"**. It never shows a stack trace. On this machine all four real CLIs are missing, so their live run is **not built yet here**; they are labeled refusal only. The labeled stub lane is the proven lane. Every lane's adapter exists in `desktop/electron/build-core.mjs`; the live OpenCode, Claude Code, Codex and Freebuff runs are **not built yet proven on this machine**.
+
+For the demo on this machine, pick **"Labeled stub lane (proof only)"**, then **"Start build"**.
+
+### Progress lines mid-run
+
+Heading: **"Build in progress"**. Three stats: **"ELAPSED"**, **"CURRENT STEP"**, **"FILES CHANGED"**. Plain-English lines from real events, one per line: **"reading the folder"**, **"writing the plan"**, **"building the first screen"**, **"running tests"**, **"fixing a failing test"**, **"running tests"**, **"done. ready for your review."** Never raw JSON. **"Stop"** kills the process tree.
+
+### Stop state
+
+Heading: **"Stopped. Your folder is known."** The last line reads **"Stopped by you. Nothing else was run or written."** Below it: **"Stopped by you. The process tree was killed. Files written so far stay in the folder, and the snapshot before this run is ready for Undo."** Button: **"Start again"**.
+
+### Screenshot checkpoint (before and after)
+
+Heading: **"Look at what changed before you keep it"**. Left panel badge **"BEFORE"** shows the snapshot before the agent ran; right panel badge **"AFTER"** shows the first screen. Below is the file list with **added**, **changed**, **removed** tags and the diff count. The snapshot lives in `.vortex/snapshots/<turn>/` with hashes in `manifest.json`.
+
+- **"Keep"** → **"Kept. The build stays in your folder."**
+- **"Send back"** opens the note box. Label **"ONE LINE TO SEND BACK"**. Demo note: `Make the heading shorter and keep the purple accent.` Button **"Send this back"**. Status: **"Sent back. One more pass starts with your note and the diff."** The note plus the diff becomes the next turn's prompt in the same folder.
+- **"Undo"** restores the snapshot by hash. Result heading: **"Undone. Every file hash matches the snapshot."** It prints **"2 files restored · 8 added files removed · 2 hashes verified · mismatches: 0"** for the proof run. This works for any lane, not only the stub.
+- **"History"** opens the numbered history. **"See what exists now"** opens the finished state.
+
+### History list
+
+Heading: **"Reopen any turn by its snapshot"**. Each row shows the number, turn, lane, snapshot id (for example `snap-cb75769cb9`), status, files changed and note. Button: **"Reopen this turn"** restores that snapshot by hash. `.vortex/history.json` keeps every step.
+
+### Export panel
+
+Heading: **"Hand it to the CLI you already use"**. Tabs: **Codex**, **Claude Code**, **OpenCode**. Exact file names:
+
+| Tool | Export file | Exact command to run next |
+| --- | --- | --- |
+| Codex | `AGENTS.md` | `cd "<folder>" && codex` |
+| Claude Code | `CLAUDE.md` | `cd "<folder>" && claude` |
+| OpenCode | `OPENCODE.md` | `cd "<folder>" && opencode` |
+
+Button: **"Export AGENTS.md"** (or `Export CLAUDE.md` / `Export OPENCODE.md`). The file contains the idea, the nine answers, the design values from `.vortex/DESIGN.md`, the plan and the next three steps. Then open the tool and say: **"Read AGENTS.md and do the next three steps."** In the app, the one next command is shown as `cd "<folder>" && codex`.
+
+### Finished state
+
+Heading: **"The idea is now a real folder"**. Lede: **"No confetti. Here is exactly what exists, where it is, and the one command to run next."** Sections: **"What exists now"** (file list), **"Where the folder is"** (folder path), **"The one next command"**: `cd "<folder>" && codex`. Buttons: **"Export again"**, **"Open history"**, **"Show DESIGN.md"**.
 
 ## 3. Demo path to click (short version)
 
@@ -149,17 +201,23 @@ Heading: **"Look at what changed before you keep it"**. Buttons **"Keep"**, **"S
 3. **Looks right, check clarity** → click **Use this answer** on each of the three cards → **Pick the look**.
 4. **Use this base** on Splice → **Next: font** → **Use this font** on Space Grotesk → **Next: colour** → **Use this palette** on Galaxy Night → **Next: material and motion** → **Next: taste cards**.
 5. **Bring it together** → show the **47/50** score and `.vortex/DESIGN.md` → **Build this**.
-6. Show the folder and click **Yes, build in this folder** → **Start build** → show plain-English progress and **Stop** → **Open screenshot checkpoint** → show **Keep / Send back / Undo**.
+6. Show the folder and click **Yes, build in this folder** → choose **Labeled stub lane (proof only)** → **Start build** → show plain-English progress and **Stop** → **Start again** → show the screenshot checkpoint before and after → **Keep**, **Send back**, **Undo**, **History**, **Export**, **See what exists now**.
 
 ## 4. What is real today and what is not
 
 | Item | State |
 | --- | --- |
-| Idea → nine questions → readback → clarity board → look/font/colour/material/motion → taste → plan → build screen | Built, runs in the Electron fallback window |
-| `.vortex/DESIGN.md` written by the plan screen | Proven through Electron IPC |
+| Idea → nine questions → readback → clarity board → look/font/colour/material/motion → taste → plan → build → checkpoint → history → export → finished | Built, runs in the Electron fallback window |
+| `.vortex/DESIGN.md` written by the plan screen and shown on the design screen | Proven through Electron IPC |
 | 10-brief design eval | Proven headless: 10/10 top pick relevant, 0 wrong-category top 3 |
 | Rubric of 50 | Printed in plan UI and proof log: 47/50, lowest category 4/5 |
-| Live OpenCode build lane | Not built yet on this machine (not installed); labeled stub proven |
-| Real file restore on Undo | Unproven with a live agent; labeled stub message only |
+| Labeled stub lane (real files, real events, Stop, snapshot, Undo) | Proven headless in `scripts/slice3-proof.mjs` and `tests/build-loop.test.ts` |
+| Undo restores every file hash from the snapshot | Proven: agent edit + extra file, undo, every hash matches; restored count printed |
+| Prompt file `.vortex/VORTEX-PROMPT.md` | Proven written by the build step; carries idea, nine answers, readback, clarity, DESIGN.md, taste cards, rubric |
+| Export to `AGENTS.md`, `CLAUDE.md`, `OPENCODE.md` | Proven headless in the proof script |
+| Live OpenCode / Claude Code / Codex / Freebuff lanes | Not built yet proven on this machine (none installed); clear refusal text proven; adapters exist |
+| Live screenshot capture of a built app after a real agent run | Not built yet; the AFTER panel is a live preview of the chosen design |
+| Real screenshot of the agent's screen inside checkpoint | Not built yet (stub shows the live preview panel) |
 | Voice dictation | Unproven on this machine; plain fallback line shown and typing works |
 | Tauri window and Windows run | Unproven on this machine; Electron fallback is runnable |
+| Screenshots on GitHub | Binary commit blocked on this VM; PNGs are local only (exact error in the report) |
