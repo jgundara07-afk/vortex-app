@@ -2,7 +2,7 @@
 
 This script matches the app code on this branch, version **14.0.0**. Text in quotes is the exact wording in the app or the exact command. If a step is not live here, the line says **not built yet**.
 
-The screenshots in the repo (`docs/screenshots/v14-slice1/`, `v14-slice2/`, `v14-slice3/`) are Linux fallback captures from the Electron fallback window under Xvfb. They are not Windows or Tauri captures.
+The screenshots in the repo (`docs/screenshots/v14-slice1/`, `v14-slice2/`, `v14-slice3/`, `v14-slice4/`) are Linux fallback captures from the Electron fallback window under Xvfb. They are local only, not on GitHub. They are not Windows or Tauri captures. The PNG push path is closed.
 
 ## 1. Install and open on Windows (exact commands)
 
@@ -194,6 +194,86 @@ Button: **"Export AGENTS.md"** (or `Export CLAUDE.md` / `Export OPENCODE.md`). T
 
 Heading: **"The idea is now a real folder"**. Lede: **"No confetti. Here is exactly what exists, where it is, and the one command to run next."** Sections: **"What exists now"** (file list), **"Where the folder is"** (folder path), **"The one next command"**: `cd "<folder>" && codex`. Buttons: **"Export again"**, **"Open history"**, **"Show DESIGN.md"**.
 
+### Ending screen (slice 4, hero screen)
+
+Heading: **"The idea is now a real folder"**. Top line, from the folder: **"5 files in <folder>. Last agent wrote: Ran check.mjs: check ok. 4 files changed."** (from the proof run after turn 1).
+
+Eight agent boxes, in this exact order. Each shows a state: **Waiting**, **Working**, **Done**, **Failed** or **Skipped**. Each shows one plain-English line from real data. No percentage, no tick, no agent that did not run.
+
+| Agent | Real line after proof turn 1 |
+| --- | --- |
+| **Interviewer** | `Answered nine questions. Idea: a private galaxy music library.` |
+| **Reference hunter** | `Picked Splice (Music) from the reference library.` |
+| **Architect** | `Wrote the plan: Build the first working screen for the private galaxy music library. Core actions: import …` |
+| **Design** | `Wrote .vortex/DESIGN.md with Space Grotesk + IBM Plex Mono and Galaxy Night.` |
+| **Spec writer** | `Wrote .vortex/VORTEX-PROMPT.md for the next turn.` |
+| **Critic** | `Scored the plan 47/50. Normal bar is 42, hero bar 45.` |
+| **Builder** | `Wrote 4 files: app.js, check.mjs, index.html, styles.css.` |
+| **Reviewer** | `Ran check.mjs: check ok. 4 files changed.` |
+
+A fresh folder shows real skips and the Builder waiting: `Skipped: no answers saved in the folder yet.`, `Skipped: no base card in .vortex/DESIGN.md yet.`, `Skipped: no plan in .vortex/VORTEX-PROMPT.md yet.`, `Skipped: no .vortex/DESIGN.md yet.`, `Skipped: no .vortex/VORTEX-PROMPT.md yet.`, `Skipped: no rubric score in the folder.`, `Waiting for a build turn. Nothing has been written yet.`, `Skipped: no build turn yet.`
+
+A failed custom-lane run shows: Builder **Failed** — `Custom command exited with code 1. The snapshot is ready for Undo.`; Reviewer **Skipped** — `Skipped: no check.mjs in the folder yet.` (or `Skipped: the build turn failed before the review could run.` when a check file exists). While a real process runs, Builder is **Working** — `Writing files into the folder now. N files changed so far.` — and Reviewer is **Waiting**.
+
+Motion: each box arrives with `240ms cubic-bezier(.2,.8,.2,1)` when its state lands. There is no stagger loop. A working box has one moving element: the purple pulse dot. Under `prefers-reduced-motion: reduce` all motion is removed and the states stay readable.
+
+Screenshot note: the mixed-state ending screenshot uses the demo fixture for the screenshot path (5 done, Critic skipped, Builder working, Reviewer failed). Live runs read the folder through `vortex:agents` in Electron.
+
+### Next moves, ranked and real
+
+Heading: **"Next moves, ranked and real"**. At most three moves, best first, each from a real gap in the folder or plan. One click on **"Put in next turn"** writes `.vortex/NEXT.md`; the next build turn reads it into the prompt under **"## Next move chosen by the person"** and then removes the queue file. Status line: **"Added to the next build turn's prompt: <prompt line>"**.
+
+Real proof examples:
+
+| Folder state | Move shown | Gap tag | Why this one |
+| --- | --- | --- | --- |
+| Fresh empty folder | `Build the first screen` | `missing screen` | `index.html is not in the folder yet.` |
+| Fresh empty folder | `Set the missing design values` | `unset design value` | `.vortex/DESIGN.md is missing the .vortex/DESIGN.md file.` |
+| Failed custom turn | `Fix the failing check from turn-001` | `failing test` | `Custom command exited with code 1 in turn-001. The snapshot is ready for Undo.` |
+| After the stub turn 1 | `Build the plan item: Import local audio` | `plan item with no code` | `"Import local audio" is in the plan, but no file in the folder mentions it yet.` |
+
+A fresh project with nothing built never shows "fix the failing test". Only a real failed turn makes that move appear.
+
+### Edit turn: one dump box, parts picker, chips, delta cards, SENT.md
+
+Heading: **"Dump everything you think at once"**. Lede: **"Write it messy. Vortex splits it into parts. You pick which parts matter, then pick one reaction per part: keep, bigger, calmer, different, drop. Nothing is sent."**
+
+**What Jatin types in the demo (exact wording from `EXAMPLE_DUMP` in the code):**
+
+> Keep the purple accent and the Space Grotesk font. Make the hero heading bigger. Make the spacing calmer. Add a search box on the first screen. Drop the sample panel paragraph.
+
+Click **"Split into parts"** (or **"Use the example dump"**). The parts picker heading is **"Pick the parts that matter"**. Five parts appear. Each has a **"Use this part"** checkbox and five chips: `keep`, `bigger`, `calmer`, `different`, `drop`. Demo choices:
+
+| Part | Text | Chosen chip |
+| --- | --- | --- |
+| 1 | `Keep the purple accent and the Space Grotesk font.` | `keep` |
+| 2 | `Make the hero heading bigger.` | `bigger` |
+| 3 | `Make the spacing calmer.` | `calmer` |
+| 4 | `Add a search box on the first screen.` | `different` |
+| 5 | `Drop the sample panel paragraph.` | `drop` |
+
+Click **"Build delta cards (5 parts)"**. Delta screen heading: **"What will change, and what will not"**. Each card has **What will change**, **Target file or design value**, and **What will not change**. The five cards from the code:
+
+| Part | Chip | What will change | Target file or design value | What will not change |
+| --- | --- | --- | --- | --- |
+| 1 | `keep` | `Keep accent #A855F7, font Space Grotesk in .vortex/DESIGN.md.` | `.vortex/DESIGN.md · accent #A855F7, font Space Grotesk` | `Every other file and design value stays the same.` |
+| 2 | `bigger` | `Make bigger in styles.css: Make the hero heading bigger.` | `styles.css` | `Palette hex values, font, copy and every other file stay the same.` |
+| 3 | `calmer` | `Make calmer in styles.css: Make the spacing calmer.` | `styles.css` | `Layout grid, palette hex values, font and every other file stay the same.` |
+| 4 | `different` | `Change in index.html: Add a search box on the first screen.` | `index.html` | `Palette hex values, font, material and every other file stay the same.` |
+| 5 | `drop` | `Remove from index.html: Drop the sample panel paragraph.` | `index.html` | `The heading, the primary action and every other file stay the same.` |
+
+Click **"Preview SENT.md prompt"**. Heading: **"Ground prompt with a linter check"**. Saved prompt path shown: **`.vortex/SENT.md`** (full path `<folder>/.vortex/SENT.md`). The linter result prints:
+
+> **Linter: 5 of 5 claims point at something that exists. PASS**
+
+Each claim is listed: `.vortex/DESIGN.md (accent #A855F7, font Space Grotesk)`, `styles.css`, `styles.css`, `index.html`, `index.html`. A claim to a file that is not in the folder fails. The linter negative check in the proof log prints: `src/not-in-folder.tsx does not exist in the folder`.
+
+Lane pick for the edit turn: **"Labeled stub lane (proof only)"** on this machine. Note: **"Labeled stub lane (proof only): writes real files and applies the edit delta. Labeled, not live."** Button: **"Run this edit turn"**. The prompt includes **"## Edit turn from .vortex/SENT.md"** and keeps the whole SENT.md text.
+
+After the turn: before and after panels, file list with **changed** tags for `index.html` and `styles.css`, **2 files changed · 38 diff lines** in the proof run, snapshot `turn-002`. **Keep** keeps the files. **Undo** restores the snapshot by hash. Proof result: **"Undone. Every file hash matches the snapshot."** with **5 files restored · 1 added files removed · 5 hashes verified · mismatches: 0**.
+
+History screen heading: **"Every turn, with its delta and Undo"**. Each row has the number, turn, lane, snapshot id, status, files changed, sent prompt path, the text **"Before/after: snapshot <id> before the turn + files after this turn."**, the delta lines, and buttons **"Undo turn-002"** and **"Reopen this turn"**. Reopen prints: **"Reopened turn-002. 5 files restored and 5 hashes verified."**
+
 ## 3. Demo path to click (short version)
 
 1. `vortex "a private galaxy music library"`
@@ -202,6 +282,7 @@ Heading: **"The idea is now a real folder"**. Lede: **"No confetti. Here is exac
 4. **Use this base** on Splice → **Next: font** → **Use this font** on Space Grotesk → **Next: colour** → **Use this palette** on Galaxy Night → **Next: material and motion** → **Next: taste cards**.
 5. **Bring it together** → show the **47/50** score and `.vortex/DESIGN.md` → **Build this**.
 6. Show the folder and click **Yes, build in this folder** → choose **Labeled stub lane (proof only)** → **Start build** → show plain-English progress and **Stop** → **Start again** → show the screenshot checkpoint before and after → **Keep**, **Send back**, **Undo**, **History**, **Export**, **See what exists now**.
+7. Open the ending screen: show the eight agent boxes, then **Open next moves** → **Put in next turn** on a real gap → **Edit this build** → paste the one-dump example → **Split into parts** → keep the five demo chips → **Build delta cards (5 parts)** → **Preview SENT.md prompt** → show **.vortex/SENT.md** and the linter **PASS** → **Run this edit turn** → before/after → **Undo** → **Open history** → **Reopen this turn**.
 
 ## 4. What is real today and what is not
 
@@ -218,6 +299,13 @@ Heading: **"The idea is now a real folder"**. Lede: **"No confetti. Here is exac
 | Live OpenCode / Claude Code / Codex / Freebuff lanes | Not built yet proven on this machine (none installed); clear refusal text proven; adapters exist |
 | Live screenshot capture of a built app after a real agent run | Not built yet; the AFTER panel is a live preview of the chosen design |
 | Real screenshot of the agent's screen inside checkpoint | Not built yet (stub shows the live preview panel) |
+| Ending screen with eight real agent boxes, motion 240 ms, reduced-motion support | Built; live board from folder through Electron bridge; mixed-state screenshot uses demo fixture |
+| Next moves ranked from real gaps (at most three), one click to next turn prompt | Proven in `tests/hero-edit.test.ts` and `scripts/slice4-proof.mjs`; fresh folder never shows failing test |
+| One dump box, parts picker, five reaction chips, delta cards | Proven headless: 5 parts, 5 delta cards, every target exists |
+| Grounded prompt linter and `.vortex/SENT.md` | Proven: 5 of 5 claims pass; missing file claim fails; SENT.md written |
+| Edit turn before/after and Undo by hash | Proven: turn-002 changed 2 files; undo restored 5 files, 5 hashes verified, 0 mismatches |
+| Numbered history with delta, screenshots note, files changed, Undo/Reopen | Proven headless and shown in UI |
+| Mixed-state ending screenshot (working/failed/skipped) | Uses the demo fixture; live working/failed/skipped states proven in tests on real runs |
 | Voice dictation | Unproven on this machine; plain fallback line shown and typing works |
 | Tauri window and Windows run | Unproven on this machine; Electron fallback is runnable |
-| Screenshots on GitHub | Binary commit blocked on this VM; PNGs are local only (exact error in the report) |
+| Screenshots on GitHub | Closed path; PNGs are local only. No further attempts |
