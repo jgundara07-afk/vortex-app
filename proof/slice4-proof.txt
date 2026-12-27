@@ -1,0 +1,112 @@
+V14 SLICE 4 PROOF
+date: 2026-12-27T10:09:28.652Z
+platform: linux x64
+node: v24.22.1
+demo folder: /tmp/vortex-slice4-a5lC1A
+
+END OF TURN 0 — FRESH FOLDER (real data, nothing invented)
+agents: Interviewer=skipped, Reference hunter=skipped, Architect=skipped, Design=skipped, Spec writer=skipped, Critic=skipped, Builder=waiting, Reviewer=skipped
+next moves: 1. Build the first screen (missing screen) | 2. Set the missing design values (unset design value)
+fresh folder shows a failing test move: NO (PASS)
+
+LABELED STUB LANE — TURN 1 (real files, real events)
+result: ok=true labeled=true turn=turn-001 snapshot=snap-d1c6932129 filesChanged=4
+
+ENDING SCREEN — EIGHT AGENT BOXES FROM REAL FOLDER DATA (after turn 1)
+top line: 5 files in /tmp/vortex-slice4-a5lC1A. Last agent wrote: Ran check.mjs: check ok. 4 files changed.
+- Interviewer [done] Answered nine questions. Idea: a private galaxy music library.
+- Reference hunter [done] Picked Splice (Music) from the reference library.
+- Architect [done] Wrote the plan: Build the first working screen for the private galaxy music library. Core actions: import …
+- Design [done] Wrote .vortex/DESIGN.md with Space Grotesk + IBM Plex Mono and Galaxy Night.
+- Spec writer [done] Wrote .vortex/VORTEX-PROMPT.md for the next turn.
+- Critic [done] Scored the plan 47/50. Normal bar is 42, hero bar 45.
+- Builder [done] Wrote 4 files: app.js, check.mjs, index.html, styles.css.
+- Reviewer [done] Ran check.mjs: check ok. 4 files changed.
+
+ENDING SCREEN — MIXED STATES FROM REAL RUNS
+failed run: ok=false exitCode=1
+failed folder: Builder=failed (Custom command exited with code 1. The snapshot is ready for Undo.) · Reviewer=skipped (Skipped: no check.mjs in the folder yet.)
+failed folder next move 1: Fix the failing check from turn-001 | Custom command exited with code 1 in turn-001. The snapshot is ready for Undo.
+working state proof: builder=working and reviewer=waiting are proven while a real process runs in tests/hero-edit.test.ts; the ending screenshot uses the mixed-state demo fixture (5 done, 1 skipped, 1 working, 1 failed).
+
+NEXT MOVES — REAL GAPS AFTER TURN 1
+count: 1 (max 3)
+1. Build the plan item: Import local audio [plan item with no code] — why: "Import local audio" is in the plan, but no file in the folder mentions it yet. | prompt: Add this plan item to the app: Import local audio. Keep the current files and design values.
+
+ONE-DUMP EDIT TURN — SPLIT, CHIPS, DELTA CARDS, LINTER, SENT.md
+dump: Keep the purple accent and the Space Grotesk font. Make the hero heading bigger. Make the spacing calmer. Add a search box on the first screen. Drop the sample panel paragraph.
+parts: 5
+- part-1: Keep the purple accent and the Space Grotesk font. -> reaction: keep
+- part-2: Make the hero heading bigger. -> reaction: bigger
+- part-3: Make the spacing calmer. -> reaction: calmer
+- part-4: Add a search box on the first screen. -> reaction: different
+- part-5: Drop the sample panel paragraph. -> reaction: drop
+delta [keep] Keep the purple accent and the Space Grotesk font.
+  will change: Keep accent #A855F7, font Space Grotesk in .vortex/DESIGN.md.
+  target: .vortex/DESIGN.md · accent #A855F7, font Space Grotesk
+  will not change: Every other file and design value stays the same.
+delta [bigger] Make the hero heading bigger.
+  will change: Make bigger in styles.css: Make the hero heading bigger.
+  target: styles.css
+  will not change: Palette hex values, font, copy and every other file stay the same.
+delta [calmer] Make the spacing calmer.
+  will change: Make calmer in styles.css: Make the spacing calmer.
+  target: styles.css
+  will not change: Layout grid, palette hex values, font and every other file stay the same.
+delta [different] Add a search box on the first screen.
+  will change: Change in index.html: Add a search box on the first screen.
+  target: index.html
+  will not change: Palette hex values, font, material and every other file stay the same.
+delta [drop] Drop the sample panel paragraph.
+  will change: Remove from index.html: Drop the sample panel paragraph.
+  target: index.html
+  will not change: The heading, the primary action and every other file stay the same.
+linter: 5 of 5 claims point at something that exists. PASS
+  PASS .vortex/DESIGN.md (accent #A855F7, font Space Grotesk)
+  PASS styles.css
+  PASS styles.css
+  PASS index.html
+  PASS index.html
+sent prompt path: .vortex/SENT.md (exists=true)
+linter negative check (claim to missing file): FAIL as expected — src/not-in-folder.tsx does not exist in the folder
+
+EDIT TURN — TURN 2 FROM .vortex/SENT.md
+result: ok=true turn=turn-002 snapshot=snap-ddd7f3ebfc
+diff: added=[] changed=[index.html, styles.css] removed=[] filesChanged=2 diffLines=38
+prompt carries edit turn from SENT.md: PASS
+history: turn-001 (snap-d1c6932129, done, 4 files)
+history: turn-002 (snap-ddd7f3ebfc, done, 2 files, edit turn, sent .vortex/SENT.md, delta 5 cards, screenshots: snapshot before + files after)
+turn 2 delta cards: 5
+- Keep accent #A855F7, font Space Grotesk in .vortex/DESIGN.md.
+- Make bigger in styles.css: Make the hero heading bigger.
+- Make calmer in styles.css: Make the spacing calmer.
+- Change in index.html: Add a search box on the first screen.
+- Remove from index.html: Drop the sample panel paragraph.
+
+UNDO BY HASH — AFTER A SIMULATED AGENT EDIT ON TURN 2
+agent edit: changed=[index.html, styles.css] added=[agent-extra.txt] filesChanged=3
+restore: ok=true restored=5 verified=5 removed=1 mismatches=0
+every file hash matches the turn 2 snapshot: PASS
+restore count: 5 files restored, 5 hashes verified, 1 added files removed
+
+SCREENSHOTS (real Electron fallback window, content size; screenshot path uses demo fixtures)
+- ending screen with mixed states (one working, one failed, one skipped): docs/screenshots/v14-slice4/ending-1440.png (1440x900, 146393 bytes)
+- ending screen with mixed states (one working, one failed, one skipped): docs/screenshots/v14-slice4/ending-375.png (375x812, 60841 bytes)
+- next moves ranked: docs/screenshots/v14-slice4/nextmoves-1440.png (1440x900, 112326 bytes)
+- next moves ranked: docs/screenshots/v14-slice4/nextmoves-375.png (375x812, 64567 bytes)
+- the one dump box: docs/screenshots/v14-slice4/dump-1440.png (1440x900, 87408 bytes)
+- the one dump box: docs/screenshots/v14-slice4/dump-375.png (375x812, 56427 bytes)
+- the parts picker: docs/screenshots/v14-slice4/parts-1440.png (1440x900, 114990 bytes)
+- the parts picker: docs/screenshots/v14-slice4/parts-375.png (375x812, 63896 bytes)
+- a delta card: docs/screenshots/v14-slice4/delta-1440.png (1440x900, 130140 bytes)
+- a delta card: docs/screenshots/v14-slice4/delta-375.png (375x812, 64631 bytes)
+- SENT.md path and linter result: docs/screenshots/v14-slice4/sent-1440.png (1440x900, 124078 bytes)
+- SENT.md path and linter result: docs/screenshots/v14-slice4/sent-375.png (375x812, 58819 bytes)
+- before and after the edit turn: docs/screenshots/v14-slice4/editcheckpoint-1440.png (1440x900, 107329 bytes)
+- before and after the edit turn: docs/screenshots/v14-slice4/editcheckpoint-375.png (375x812, 56987 bytes)
+- Undo result for the edit turn: docs/screenshots/v14-slice4/editundo-1440.png (1440x900, 74442 bytes)
+- Undo result for the edit turn: docs/screenshots/v14-slice4/editundo-375.png (375x812, 41221 bytes)
+- history with a reopened turn: docs/screenshots/v14-slice4/edithistory-1440.png (1440x900, 116685 bytes)
+- history with a reopened turn: docs/screenshots/v14-slice4/edithistory-375.png (375x812, 65522 bytes)
+
+SLICE 4 PROOF PASS
