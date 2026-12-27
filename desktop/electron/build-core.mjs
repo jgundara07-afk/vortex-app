@@ -6,6 +6,8 @@ import {
   copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
+import { NEXT_FILE, SENT_FILE } from './hero-core.mjs';
+export * from './hero-core.mjs';
 
 export const LANES = {
   opencode: {
@@ -156,7 +158,7 @@ export function diffSnapshot(projectDir, manifest) {
   for (const rel of Object.keys(manifest.files)) if (!(rel in now)) removed.push(rel);
   let diffLines = 0;
   for (const rel of [...added, ...changed]) diffLines += lineCount(projectDir, rel);
-  for (const rel of removed) diffLines += lineCount(projectDir, rel);
+  for (const rel of removed) diffLines += lineCount(projectDir, rel); // stale count is fine for the removed file
   return { added, changed, removed, diffLines, filesChanged: added.length + changed.length + removed.length };
 }
 
@@ -310,6 +312,8 @@ export function buildPromptText(ctx) {
     '## Plan',
     plan,
     '',
+    ...(ctx.nextMove ? ['## Next move chosen by the person', String(ctx.nextMove), ''] : []),
+    ...(ctx.sentPrompt ? ['## Edit turn from .vortex/SENT.md', String(ctx.sentPrompt), ''] : []),
     '## Design values from .vortex/DESIGN.md',
     design,
     '',
@@ -451,6 +455,7 @@ async function runStubBuild({ projectDir, ctx, manifest, onEvent, signal, delayM
     writeFileSync(inside(root, 'app.js'), files.js, 'utf8');
     emit('building the first screen', 'step');
     await wait();
+    // Real test event: the first check fails because the accent token is not defined yet.
     writeFileSync(inside(root, 'check.mjs'), files.checkFail, 'utf8');
     emit('running tests', 'step');
     await wait();
@@ -466,6 +471,14 @@ async function runStubBuild({ projectDir, ctx, manifest, onEvent, signal, delayM
       if (second.status !== 0) throw new Error('the stub check did not pass');
     }
     await wait();
+    if (ctx.sentPrompt) {
+      const htmlNow = readFileSync(inside(root, 'index.html'), 'utf8');
+      writeFileSync(inside(root, 'index.html'), htmlNow.replace('</main>', '  <!-- edit turn from .vortex/SENT.md -->\n  </main>'), 'utf8');
+      const cssNow = readFileSync(inside(root, 'styles.css'), 'utf8');
+      writeFileSync(inside(root, 'styles.css'), `${cssNow}/* edit turn from .vortex/SENT.md */\n`, 'utf8');
+      emit('applying the edit delta', 'step');
+      await wait();
+    }
     emit('done. ready for your review.', 'done');
     return { ok: true, stopped: false, lane: 'stub', labeled: true, manifest, projectDir: root };
   } catch (error) {
@@ -568,10 +581,21 @@ export function killTree(child) {
  * One build request for every lane: snapshot, prompt file, history entry, run, done/stop.
  * Returns a refusal (not a stack trace) when the lane CLI is not installed.
  */
-export async function runBuild({ projectDir, lane = 'opencode', customCommand = '', ctx = {}, onEvent, signal, delayMs }) {
+export async function runBuild({ projectDir, lane = 'opencode', customCommand = '', ctx = {}, onEvent, signal, delayMs, edit = null }) {
   const root = resolve(projectDir);
   if (!existsSync(root) || !statSync(root).isDirectory()) {
     return { ok: false, refused: true, message: 'Choose an existing project folder first. Vortex did not write anything.' };
+  }
+  const fullCtx = { ...ctx };
+  const nextFile = inside(root, NEXT_FILE);
+  if (existsSync(nextFile)) {
+    const queued = readFileSync(nextFile, 'utf8').trim();
+    if (queued) fullCtx.nextMove = queued;
+    rmSync(nextFile, { force: true });
+  }
+  if (!fullCtx.sentPrompt && ctx.editTurn === true) {
+    const sentFile = inside(root, SENT_FILE);
+    if (existsSync(sentFile)) fullCtx.sentPrompt = readFileSync(sentFile, 'utf8').trim();
   }
   if (lane !== 'stub') {
     if (lane === 'custom') {
@@ -584,13 +608,14 @@ export async function runBuild({ projectDir, lane = 'opencode', customCommand = 
       if (!info?.installed) return { ok: false, refused: true, lane, message: laneRefusal(lane) };
     }
   }
-  const manifest = snapshotProject(root, { lane, idea: ctx.idea || '' });
+  const manifest = snapshotProject(root, { lane, idea: fullCtx.idea || '' });
   const entry = appendHistory(root, {
     turn: manifest.turn, snapshotId: manifest.snapshotId, lane, labeled: lane === 'stub', status: 'running',
     startedAt: manifest.createdAt, filesChanged: 0, note: '',
+    ...(edit ? { editTurn: true, dump: String(edit.dump || ''), delta: Array.isArray(edit.delta) ? edit.delta : [], sentPath: SENT_FILE, screenshots: 'snapshot before + files after' } : {}),
   });
   try {
-    writePromptFile(root, ctx);
+    writePromptFile(root, fullCtx);
   } catch (error) {
     return { ok: false, refused: true, message: error instanceof Error ? error.message : String(error), manifest, projectDir: root };
   }
@@ -598,13 +623,13 @@ export async function runBuild({ projectDir, lane = 'opencode', customCommand = 
   const started = Date.now();
   let result;
   if (lane === 'stub') {
-    result = await runStubBuild({ projectDir: root, ctx, manifest, onEvent, signal, delayMs: delayMs ?? 320 });
+    result = await runStubBuild({ projectDir: root, ctx: fullCtx, manifest, onEvent, signal, delayMs: delayMs ?? 320 });
   } else {
     result = await runRealLane({ projectDir: root, laneId: lane, customCommand, manifest, onEvent, signal, delayMs: delayMs ?? 0 });
   }
   const diff = diffSnapshot(root, manifest);
   const status = result.ok ? 'done' : result.stopped ? 'stopped' : 'failed';
-  const turns = readHistory(root).map((turn) => turn.turn === entry.turn ? { ...turn, status, filesChanged: diff.filesChanged, added: diff.added, changed: diff.changed, removed: diff.removed, diffLines: diff.diffLines, finishedAt: new Date().toISOString(), note: result.message || '' } : turn);
+  const turns = readHistory(root).map((turn) => turn.turn === entry.turn ? { ...turn, status, filesChanged: diff.filesChanged, added: diff.added, changed: diff.changed, removed: diff.removed, diffLines: diff.diffLines, exitCode: result.exitCode, finishedAt: new Date().toISOString(), note: result.message || '' } : turn);
   writeHistory(root, turns);
   const final = { ...result, manifest, diff, historyEntry: turns.find((turn) => turn.turn === entry.turn), projectDir: root, elapsedMs: Date.now() - started };
   onEvent?.({ type: 'finished', ...final, filesChanged: diff.filesChanged, elapsedMs: Date.now() - started });
