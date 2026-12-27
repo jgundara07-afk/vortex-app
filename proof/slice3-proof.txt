@@ -1,0 +1,66 @@
+V14 SLICE 3 PROOF
+date: 2026-12-27T09:39:40.687Z
+platform: linux x64
+node: v24.22.1
+demo folder: /tmp/vortex-slice3-kc76hY
+
+ADAPTER TABLE (one build request, five adapters plus the labeled stub lane)
+| lane | command looked for | args preview | status on this machine | install line |
+|------|--------------------|--------------|------------------------|--------------|
+| OpenCode | opencode | opencode run Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it. | not installed -> clear refusal | npm install -g opencode-ai |
+| Claude Code | claude | claude -p Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it. | not installed -> clear refusal | npm install -g @anthropic-ai/claude-code |
+| Codex | codex | codex exec Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it. | not installed -> clear refusal | npm install -g @openai/codex |
+| Freebuff | freebuff | freebuff run Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it. | not installed -> clear refusal | Install Freebuff from freebuff.com, then run freebuff login |
+| Custom command | (typed by person) | Type the command in the Custom command box. | not installed -> clear refusal | Type the command in the Custom command box. |
+| Labeled stub lane | (typed by person) | built-in stub runner | LABELED stub (proof) | Built in. Proof only. It writes real files into the chosen folder. |
+
+LABELED STUB LANE RUN (real files, real events)
+before files: README.md, src/keep.txt
+result: ok=true labeled=true turn=turn-001 snapshot=snap-cb75769cb9
+  [    0 ms, 0 files] reading the folder
+  [    0 ms, 0 files] reading the folder
+  [   16 ms, 0 files] writing the plan
+  [   32 ms, 3 files] building the first screen
+  [   48 ms, 4 files] running tests
+  [   87 ms, 4 files] fixing a failing test
+  [  102 ms, 4 files] running tests
+  [  163 ms, 4 files] done. ready for your review.
+prompt file: PASS (.vortex/VORTEX-PROMPT.md)
+diff after stub: added=app.js, check.mjs, index.html, styles.css changed=none removed=none diffLines=46
+history after run: turn-001 (snap-cb75769cb9, done, 4 files)
+
+EXPORT (inside the chosen folder only)
+- codex: PASS file=AGENTS.md command="codex" bytes=3772
+- claude: PASS file=CLAUDE.md command="claude" bytes=3772
+- opencode: PASS file=OPENCODE.md command="opencode" bytes=3774
+export command printed: cd "/tmp/vortex-slice3-kc76hY" && codex
+
+SCREENSHOTS (real Electron fallback window, content size)
+- build lane pick: docs/screenshots/v14-slice3/build-1440.png (1440x900, 89542 bytes)
+- build lane pick: docs/screenshots/v14-slice3/build-375.png (375x812, 58824 bytes)
+- progress lines mid-run: docs/screenshots/v14-slice3/progress-1440.png (1440x900, 77520 bytes)
+- progress lines mid-run: docs/screenshots/v14-slice3/progress-375.png (375x812, 46220 bytes)
+- Stop state: docs/screenshots/v14-slice3/stopped-1440.png (1440x900, 82150 bytes)
+- Stop state: docs/screenshots/v14-slice3/stopped-375.png (375x812, 51320 bytes)
+- screenshot checkpoint before and after: docs/screenshots/v14-slice3/checkpoint-1440.png (1440x900, 110427 bytes)
+- screenshot checkpoint before and after: docs/screenshots/v14-slice3/checkpoint-375.png (375x812, 57133 bytes)
+- Send back note: docs/screenshots/v14-slice3/sendback-1440.png (1440x900, 124563 bytes)
+- Send back note: docs/screenshots/v14-slice3/sendback-375.png (375x812, 57165 bytes)
+- Undo result: docs/screenshots/v14-slice3/undo-1440.png (1440x900, 116296 bytes)
+- Undo result: docs/screenshots/v14-slice3/undo-375.png (375x812, 57183 bytes)
+- history list: docs/screenshots/v14-slice3/history-1440.png (1440x900, 103315 bytes)
+- history list: docs/screenshots/v14-slice3/history-375.png (375x812, 61989 bytes)
+- export panel: docs/screenshots/v14-slice3/export-1440.png (1440x900, 125814 bytes)
+- export panel: docs/screenshots/v14-slice3/export-375.png (375x812, 68081 bytes)
+- finished state: docs/screenshots/v14-slice3/finished-1440.png (1440x900, 97958 bytes)
+- finished state: docs/screenshots/v14-slice3/finished-375.png (375x812, 43892 bytes)
+
+UNDO / RESTORE TEST (required: agent edit, undo, every hash matches the snapshot)
+agent edit: changed=[README.md] added=[AGENTS.md, CLAUDE.md, OPENCODE.md, agent-extra.txt, app.js, check.mjs, index.html, styles.css] filesChanged=9
+restore: ok=true restored=2 verified=2 removed=8 mismatches=0
+every file hash matches the snapshot: PASS
+restored count printed by Undo: 2 files restored, 2 hashes verified, 8 added files removed
+
+GITHUB BINARY COMMIT: binary commit blocked, exact error: Invalid parameters for run_integration_tools: expected the tool arguments to be an object, but received a string. Parsing as JSON failed: JSON parse error: Unexpected EOF. The arguments may be malformed or incomplete.
+
+SLICE 3 PROOF PASS
