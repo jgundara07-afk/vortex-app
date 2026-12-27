@@ -1,6 +1,6 @@
 // V13 slash adapters, install, doctor and host push. No network, no keys.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { LIBRARY } from '../v2/library.ts';
@@ -151,11 +151,22 @@ export function installAdapters(options: InstallOptions): InstallResult {
   return result;
 }
 
+export type DoctorStatus = 'PASS' | 'MISSING' | 'BLOCKED';
+
 export interface DoctorCheck {
   name: string;
   pass: boolean;
+  status: DoctorStatus;
   detail: string;
   fix: string;
+}
+
+/** Probes one CLI lane for presence and version. Never throws. */
+function probeLane(command: string): { installed: boolean; version: string } {
+  const res = spawnSync(command, ['--version'], { encoding: 'utf8', shell: process.platform === 'win32', timeout: 8000 });
+  if (res.error || res.status !== 0) return { installed: false, version: '' };
+  const lines = `${res.stdout || ''}\n${res.stderr || ''}`.split('\n').map((line) => line.trim()).filter(Boolean);
+  return { installed: true, version: (lines[0] || 'version not printed').slice(0, 80) };
 }
 
 function parseNode(version: string): [number, number, number] {
@@ -215,6 +226,7 @@ export function doctorChecks(options: { cwd: string; home?: string; version?: st
   checks.push({
     name: 'Node 22.18 or newer',
     pass: nodeOk(version),
+    status: nodeOk(version) ? 'PASS' : 'BLOCKED',
     detail: nodeOk(version) ? `Node ${version}` : `Node ${version} is older than 22.18`,
     fix: nodeOk(version) ? 'No fix needed.' : nodeFix(version),
   });
@@ -223,6 +235,7 @@ export function doctorChecks(options: { cwd: string; home?: string; version?: st
   checks.push({
     name: 'vortex on PATH',
     pass: onPath,
+    status: onPath ? 'PASS' : 'MISSING',
     detail: onPath ? `vortex ${(pathCheck.stdout ?? '').trim()} found on PATH` : 'vortex command not found on PATH',
     fix: onPath ? 'No fix needed.' : 'From the vortex-app folder run: npm link. If npm link fails on Windows, run it in PowerShell as Administrator, or add the folder that holds vortex.cmd to PATH and open a new terminal.',
   });
@@ -230,6 +243,7 @@ export function doctorChecks(options: { cwd: string; home?: string; version?: st
   checks.push({
     name: 'Library data present',
     pass: libraryOk,
+    status: libraryOk ? 'PASS' : 'BLOCKED',
     detail: libraryOk ? `${LIBRARY.length} cards loaded with local screenshots in public/library/` : `Expected 71 library cards, found ${LIBRARY.length}`,
     fix: libraryOk ? 'No fix needed.' : 'Run npm install in the vortex-app folder. If data is still missing, clone again: git clone https://github.com/jgundara07-afk/vortex-app.git.',
   });
@@ -237,6 +251,7 @@ export function doctorChecks(options: { cwd: string; home?: string; version?: st
   checks.push({
     name: 'Taste file path',
     pass: true,
+    status: 'PASS',
     detail: `${tastePath}${existsSync(tastePath) ? ' (present)' : ' (not created yet; seed taste is used)'}`,
     fix: 'No fix needed. Taste lines are written after you accept a taste line in Vortex.',
   });
@@ -244,6 +259,7 @@ export function doctorChecks(options: { cwd: string; home?: string; version?: st
   checks.push({
     name: 'Model lane or local mode',
     pass: true,
+    status: 'PASS',
     detail: modelKey ? 'Model lane key is set in the environment; local rules still work if the call fails.' : 'Local mode: local rules and library, no key needed.',
     fix: 'No fix needed. Optional: set OPENROUTER_API_KEY in the server or shell to enable the model lane.',
   });
@@ -260,9 +276,81 @@ export function doctorChecks(options: { cwd: string; home?: string; version?: st
     checks.push({
       name: `${TOOL_LABELS[spec.tool]} adapter (${invocation})`,
       pass: present.length > 0,
+      status: present.length > 0 ? 'PASS' : 'MISSING',
       detail: present.length > 0 ? `present: ${present.join(', ')}` : `not installed. Auto-push: ${mech.label}`,
       fix: present.length > 0 ? `Auto-push: ${mech.label}. Test: ${mech.test}` : `Run: vortex install --${spec.tool} (add --project for the project copy). Auto-push: ${mech.label}. Test: ${mech.test}`,
     });
+  });
+  // Slice 5: build folder, CLI lanes with versions, design file, snapshot folder and last turn.
+  const cwdOk = existsSync(options.cwd) && statSync(options.cwd).isDirectory();
+  checks.push({
+    name: 'Build folder',
+    pass: cwdOk,
+    status: cwdOk ? 'PASS' : 'BLOCKED',
+    detail: cwdOk ? `Will build in ${options.cwd}` : `Folder does not exist: ${options.cwd}`,
+    fix: cwdOk ? 'No fix needed.' : 'Open a terminal in the folder you want to build in, then run vortex doctor again.',
+  });
+  const laneSpecs: Array<{ command: string; label: string; install: string }> = [
+    { command: 'opencode', label: 'OpenCode', install: 'npm install -g opencode-ai' },
+    { command: 'claude', label: 'Claude Code', install: 'npm install -g @anthropic-ai/claude-code' },
+    { command: 'codex', label: 'Codex', install: 'npm install -g @openai/codex' },
+    { command: 'freebuff', label: 'Freebuff', install: 'Install Freebuff from freebuff.com, then run freebuff login' },
+  ];
+  laneSpecs.forEach((lane) => {
+    const probe = probeLane(lane.command);
+    checks.push({
+      name: `CLI lane: ${lane.label} (${lane.command})`,
+      pass: probe.installed,
+      status: probe.installed ? 'PASS' : 'MISSING',
+      detail: probe.installed ? `${lane.label} is on PATH: ${probe.version}` : `${lane.label} is not on PATH. The lane refuses cleanly; the labeled stub lane still works.`,
+      fix: probe.installed ? 'No fix needed.' : `Install: ${lane.install}`,
+    });
+  });
+  const designPath = join(options.cwd, '.vortex', 'DESIGN.md');
+  const designOk = existsSync(designPath);
+  checks.push({
+    name: 'Design file (.vortex/DESIGN.md)',
+    pass: designOk,
+    status: designOk ? 'PASS' : 'MISSING',
+    detail: designOk ? `present at ${designPath}` : `not written yet at ${designPath}`,
+    fix: designOk ? 'No fix needed.' : 'Open Vortex, finish the plan screen, and it writes .vortex/DESIGN.md.',
+  });
+  const snapDir = join(options.cwd, '.vortex', 'snapshots');
+  let snaps: string[] = [];
+  try {
+    if (existsSync(snapDir)) snaps = readdirSync(snapDir).filter((name) => statSync(join(snapDir, name)).isDirectory()).sort();
+  } catch { snaps = []; }
+  checks.push({
+    name: 'Snapshot folder (.vortex/snapshots)',
+    pass: snaps.length > 0,
+    status: snaps.length > 0 ? 'PASS' : 'MISSING',
+    detail: snaps.length > 0 ? `${snaps.length} snapshot(s): ${snaps.join(', ')}` : `no snapshot yet at ${snapDir}`,
+    fix: snaps.length > 0 ? 'No fix needed.' : 'Run one build turn in Vortex; the snapshot is kept before the lane runs.',
+  });
+  const historyPath = join(options.cwd, '.vortex', 'history.json');
+  let historyBad = false;
+  let turns: Array<Record<string, unknown>> = [];
+  if (existsSync(historyPath)) {
+    try {
+      const parsed = JSON.parse(readFileSync(historyPath, 'utf8')) as { turns?: Array<Record<string, unknown>> };
+      turns = Array.isArray(parsed.turns) ? parsed.turns.filter((entry) => /^turn-\d+$/.test(String(entry.turn || ''))) : [];
+    } catch { historyBad = true; }
+  }
+  const lastTurn = turns[turns.length - 1];
+  checks.push({
+    name: 'Last turn',
+    pass: Boolean(lastTurn) && !historyBad,
+    status: historyBad ? 'BLOCKED' : lastTurn ? 'PASS' : 'MISSING',
+    detail: historyBad
+      ? `.vortex/history.json cannot be read as JSON`
+      : lastTurn
+        ? `${String(lastTurn.turn)} · ${String(lastTurn.lane)}${lastTurn.labeled ? ' (labeled stub)' : ''} · ${String(lastTurn.status)} · ${Number(lastTurn.filesChanged ?? 0)} files changed${lastTurn.editTurn ? ' · edit turn' : ''} · snapshot ${String(lastTurn.snapshotId)}`
+        : `no build turn recorded in ${historyPath}`,
+    fix: historyBad
+      ? 'Fix or remove .vortex/history.json, then run vortex doctor again.'
+      : lastTurn
+        ? 'No fix needed.'
+        : 'Run one build turn in Vortex, then run vortex doctor again.',
   });
   return checks;
 }
