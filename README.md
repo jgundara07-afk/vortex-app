@@ -1,6 +1,6 @@
-# Vortex V13
+# Vortex V14
 
-Vortex turns a rough idea into a full PRD, a developer prompt, a visual reference pack and a watched build loop. It runs as a full-screen terminal app, as `/vortex` slash adapters in your coding tool, and as a non-interactive `vortex run` command. All three use one shared core engine. No key is needed, and nothing is sent to a model unless you set up the optional model lane.
+Vortex turns a rough idea into a full PRD, a developer prompt, a visual reference pack and a watched build loop. It runs as a standalone desktop app window (Tauri primary, labeled Electron fallback), as `/vortex` slash adapters in your coding tool, and as a non-interactive `vortex run` command. All paths use one shared core engine. No key is needed, and nothing is sent to a model unless you set up the optional model lane.
 
 ## Install and slash (start here)
 
@@ -23,14 +23,16 @@ vortex "private galaxy music library"
 vortex run "barber booking app" --tool opencode --stdout
 ```
 
+`vortex` and `vortex "idea"` open a standalone Vortex window, with the idea filled in when one is given. They never open a terminal questionnaire or a localhost page as the product. `npm install` builds `dist/` and installs the Electron fallback window. To use the Tauri window instead, run `npm run desktop:build` once (needs Rust, the Tauri 2 prerequisites and WebView2 on Windows); the CLI picks the Tauri binary when it exists. The fallback window is labeled **Electron fallback** in the title bar area of the app.
+
 Inside your coding tool after `vortex install --all`:
 
-- **OpenCode:** type `/vortex`. The launcher opens the Vortex terminal app in a full-screen terminal window.
+- **OpenCode:** type `/vortex`. The launcher opens the same standalone Vortex app window with the idea filled in.
 - **Claude Code:** type `/vortex`.
 - **Codex:** type `$vortex` or pick `vortex` from the skills picker. Codex has no custom `/vortex` slash command; the skill file is the adapter.
 - **Freebuff:** type `/vortex` (installed skill) or pick it from the `/skills` picker. Desktop reads `.agents/skills`. Docs: https://docs.freebuff.page/composer and https://freebuff.com/docs/skills.
 
-The slash command never opens a browser or localhost page. It starts `vortex launch --tool <tool> --idea "..." --return-file .vortex/VORTEX-PROMPT.md`, which opens the full-screen terminal app. When you press Build, the launcher arms a same-turn return: `.vortex/DONE` is written and the host reads `.vortex/VORTEX-PROMPT.md` in full. If the host cannot return in the same turn, Vortex logs a session push with the exact resume command in `.vortex/SENT.md`, or falls back to the clipboard and says so. Cancel writes `.vortex/CANCELLED` and sends nothing. Every send is logged in `.vortex/SENT.md`.
+The slash command never opens a browser or localhost page. It starts `vortex launch --tool <tool> --idea "..." --return-file .vortex/VORTEX-PROMPT.md`, which opens the same standalone app window and waits for it to close. When you press Build, the launcher arms a same-turn return: `.vortex/DONE` is written and the host reads `.vortex/VORTEX-PROMPT.md` in full. If the host cannot return in the same turn, Vortex logs a session push with the exact resume command in `.vortex/SENT.md`, or falls back to the clipboard and says so. Cancel or closing the window before Build writes `.vortex/CANCELLED` and sends nothing. Every send is logged in `.vortex/SENT.md`.
 
 `vortex install` writes small launcher shims only:
 

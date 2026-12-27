@@ -17,6 +17,7 @@ const idea = argValue('idea', '');
 const cwd = path.resolve(argValue('cwd', process.cwd()));
 const out = path.resolve(cwd, argValue('out', '.vortex'));
 const tool = argValue('tool', 'chat');
+const shotScreen = argValue('screen', '');
 const screenshotPath = argValue('screenshot', '');
 const shotWidth = Math.max(360, parseInt(argValue('width', '1440'), 10) || 1440);
 const shotHeight = Math.max(560, parseInt(argValue('height', '900'), 10) || 900);
@@ -67,6 +68,18 @@ function contextArgument() {
   return `--vortex-context=${encodeURIComponent(JSON.stringify(context))}`;
 }
 
+ipcMain.handle('vortex:save-design', async (_event, markdown) => {
+  if (typeof markdown !== 'string' || markdown.length > 200000) return { ok: false, error: 'bad markdown' };
+  try {
+    fs.mkdirSync(out, { recursive: true });
+    const file = path.join(out, 'DESIGN.md');
+    fs.writeFileSync(file, markdown, 'utf8');
+    return { ok: true, path: file };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
 ipcMain.on('vortex:cancel', () => {
   markCancelled();
   for (const win of BrowserWindow.getAllWindows()) win.close();
@@ -105,7 +118,7 @@ app.whenReady().then(async () => {
   });
 
   try {
-    await win.loadFile(path.join(ROOT, 'dist', 'index.html'));
+    await win.loadFile(path.join(ROOT, 'dist', 'index.html'), shotScreen ? { query: { screen: shotScreen, demo: '1' } } : undefined);
   } catch (error) {
     console.error(`Vortex window could not load the built UI: ${error instanceof Error ? error.message : String(error)}`);
     app.exit(1);

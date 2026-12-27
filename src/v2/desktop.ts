@@ -20,6 +20,7 @@ interface DesktopBridge {
   shell?: string;
   canCancel?: boolean;
   cancel?: () => void;
+  saveDesign?: (markdown: string) => Promise<{ ok: boolean; path?: string; error?: string }>;
 }
 
 declare global {

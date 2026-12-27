@@ -1,15 +1,17 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import V2App from './App.tsx';
+import Slice2App from './Slice2App.tsx';
 import { DesktopChrome, prepareDesktopLaunch } from './DesktopShell.tsx';
 import { readDesktopContext } from './desktop.ts';
+import './v2.css';
 import './desktop.css';
+import './slice2.css';
 
 const desktop = prepareDesktopLaunch(readDesktopContext());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <V2App />
+    <Slice2App />
     <DesktopChrome context={desktop} />
   </StrictMode>,
 );

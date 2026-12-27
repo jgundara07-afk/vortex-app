@@ -1,4 +1,4 @@
-// Exposes only the launch context and one cancel action to the React UI.
+// Exposes the launch context, one cancel action and one design-file save to the React UI.
 const { contextBridge, ipcRenderer } = require('electron');
 
 let context = {};
@@ -20,4 +20,5 @@ contextBridge.exposeInMainWorld('vortexDesktop', {
   shell: 'electron-fallback',
   canCancel: true,
   cancel: () => ipcRenderer.send('vortex:cancel'),
+  saveDesign: (markdown) => ipcRenderer.invoke('vortex:save-design', markdown),
 });
