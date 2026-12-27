@@ -6,11 +6,11 @@ Scope: slices 1 and 2 of 5. No V15 work. No work on The-Valut.
 
 ## Status
 
-**Status: IN PROGRESS — slice 1 is accepted; slice 2 code is complete and proven in the Electron fallback on Linux, except the live OpenCode lane, voice, real file restore on Undo and Windows. The Tauri compile and Windows run are `unproven`.**
+**Status: IN PROGRESS — slice 1 is accepted; slice 2 code is complete and proven in the Electron fallback on Linux, except the live OpenCode lane, voice, real file restore on Undo, Windows and pushing the PNG files. The Tauri compile and Windows run are `unproven`.**
 
 - Slice 1 completion: **90%** (accepted). Missing 10%: Tauri compile proof and a Windows run. Live OpenCode invocation is not run on this host.
-- Slice 2 completion: **90%**. Built and proven: idea → nine questions → readback → clarity board → look/font/colour/material/motion → taste cards → plan → build screen, DESIGN.md save, eval and rubric. Missing 10%: live OpenCode lane (labeled stub here), voice, real file restore on Undo with a live agent, Windows run.
-- Overall overnight completion: **36%** (slice 1 90% and slice 2 90% of their 20% shares each).
+- Slice 2 completion: **88%**. Built and proven: idea → nine questions → readback → clarity board → look/font/colour/material/motion → taste cards → plan → build screen, DESIGN.md save, eval and rubric. Missing 12%: live OpenCode lane (labeled stub here), voice, real file restore on Undo with a live agent, Windows run, and the PNG screenshots are local only (not on `origin/main`).
+- Overall overnight completion: **36%** (slice 1 90% and slice 2 90% of their 20% shares each; count sliced 2 at 90% for code, see gaps above).
 
 ## Slice 2 — The easy flow and the design engine
 
@@ -57,10 +57,10 @@ Scope: slices 1 and 2 of 5. No V15 work. No work on The-Valut.
 
 ### What is proven on this machine
 
-- `proof/slice2-proof.txt`: eval row-by-row, rubric item-by-item, lane check, DESIGN.md save and all screenshot captures.
-- All 12 screen states captured at 1440x900 and 375x812 from the real Electron fallback window on Linux Xvfb (`docs/screenshots/v14-slice2/`): first line, a question, readback, clarity board, look library (real images loading), font specimens, colour palettes, material/composition/motion, taste cards, plan, build progress, screenshot checkpoint.
-- `.vortex/DESIGN.md` written by the plan screen through Electron IPC into a temp project folder; `proof/slice2-DESIGN.md` is a copy. It contains hex values, font names, card names and taste cards.
-- Slice 1 Cancel/housekeeping: README refresh is on `origin/main` in commit `25659f65c02f98439393ecefe8eb7395cddbaf81`; the two slice 1 screenshots are uploaded in the housekeeping commit on `origin/main`.
+- `proof/slice2-proof.txt` (on `origin/main`): eval row-by-row, rubric item-by-item, lane check, DESIGN.md save and all screenshot captures.
+- All 12 screen states were captured at 1440x900 and 375x812 from the real Electron fallback window on Linux Xvfb into the local folder `docs/screenshots/v14-slice2/`: first line, a question, readback, clarity board, look library (real images loading), font specimens, colour palettes, material/composition/motion, taste cards, plan, build progress, screenshot checkpoint.
+- `.vortex/DESIGN.md` was written by the plan screen through Electron IPC into a temp project folder; `proof/slice2-DESIGN.md` is a copy on `origin/main`. It contains hex values, font names, card names and taste cards.
+- README refresh is on `origin/main` in commit `25659f65c02f98439393ecefe8eb7395cddbaf81`. The two slice 1 PNGs and the 24 slice 2 PNGs exist locally but are **not on `origin/main`** — only text files were pushed through the GitHub app bridge used here.
 
 ### What is unproven on Windows (and elsewhere)
 
@@ -69,40 +69,45 @@ Scope: slices 1 and 2 of 5. No V15 work. No work on The-Valut.
 - **Live OpenCode lane:** unproven — `opencode` is not installed here. The adapter is proven as a **labeled stub**; no project files are written by the stub.
 - **Real file snapshot/restore on Undo:** not built yet for a live agent. The checkpoint buttons in the labeled stub set the status message only; no project files are changed.
 - **Voice dictation:** path is unproven in the headless Electron window; the plain fallback line is shown and typing works.
-- **Screenshots on remote:** all 24 slice 2 PNGs exist locally in `docs/screenshots/v14-slice2/`; they are not yet uploaded to `origin/main` (the GitHub app bridge used here is text-first). The proof log and this report are on `origin/main`.
-
-### Slice 2 commits
-
-- Code, tests, proof and docs commits are listed in the Build Receipt below. All are on `jgundara07-afk/vortex-app` `main`. Nothing was committed to The-Valut.
+- **Screenshots on remote:** all PNG screenshots are local-only in this workspace (both slice 1 and slice 2). This is a miss against the push requirement; see the Build Receipt note. `proof/slice2-proof.txt`, `proof/slice2-DESIGN.md`, the demo script and this report are on `origin/main`.
 
 ## Done
 
 - **Version 14.0.0** in `package.json`, `src/v13/version.ts` (`VORTEX_VERSION`), `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, CLI `--version` and help, and window title.
-- **Tauri 2 shell** in `src-tauri/`: wraps the existing React four-screen UI and logo from `dist/`, loads the window from the built files (no localhost server), accepts `--idea`, `--cwd`, `--tool` and `--out`, exposes the launch context to the UI, shows the `Cancel` action, and writes `.vortex/CANCELLED` from `cancel_launch` or a window close. It does not write `DONE` or a prompt on cancel.
+- **Tauri 2 shell** in `src-tauri/`: wraps the React UI and logo from `dist/`, loads the window from the built files (no localhost server), accepts `--idea`, `--cwd`, `--tool` and `--out`, exposes the launch context to the UI, shows `Cancel`, and writes `.vortex/CANCELLED` from `cancel_launch` or window close. It does not write `DONE` or a prompt on cancel.
 - **Labeled Electron fallback** in `desktop/electron/`: loads the same `dist/index.html` in a real app window when the Tauri binary is not built. The UI shows **ELECTRON FALLBACK** in the top bar. Cancel and closing the window write `.vortex/CANCELLED` and send nothing. This is labeled fallback, not Tauri.
-- **React UI port kept in place:** the existing four-screen UI and swirl logo files are unchanged in structure. First screen is still **What do you want to build?** on the muted dark purple ground with the tyrian accent. The desktop additions live in `src/v2/DesktopShell.tsx` and `src/v2/desktop.css`, loaded by `src/v2/main.tsx`: they seed the launch idea before the first render, add the quiet `Cancel` action only inside the desktop window, and add the fallback label only in the fallback window.
-- **`vortex` and `vortex "idea"`** now open the standalone app window. `vortex "private galaxy music library"` prefills the idea and opens on question 1, even when a previous session exists. Plain `vortex` opens the window on the empty first screen when the saved profile is empty.
+- **React UI port kept in place:** first screen is still **What do you want to build?** on the muted dark purple ground with the tyrian accent. The desktop additions live in `src/v2/DesktopShell.tsx` and `src/v2/desktop.css`: they seed the launch idea before the first render, add the quiet `Cancel` action only inside the desktop window, and add the fallback label only in the fallback window.
+- **`vortex` and `vortex "idea"`** open the standalone app window. `vortex "private galaxy music library"` prefills the idea; plain `vortex` opens on the empty first screen when the saved profile is empty.
 - **Old scripted shape kept:** `vortex "idea" --tool opencode --out <dir>` without a terminal still runs the non-interactive compiler, so existing tests and scripts do not break. Scripts should use `vortex run`.
-- **OpenCode slash adapter** now installs a shim that runs `vortex launch --tool opencode --idea "$ARGUMENTS" --return-file .vortex/VORTEX-PROMPT.md`. That calls the same window launcher and waits for the window to close. The repo command file `commands/opencode/vortex.md` is updated to the same launcher. The old terminal full-screen path is no longer used by `launch`.
-- **Cancel sends nothing:** clicking the real `Cancel` button in the running fallback window wrote only `.vortex/CANCELLED`. No `DONE`, no `SENT.md`, no `VORTEX-PROMPT.md`, and no build started. The same result is checked for plain `vortex` and `vortex "idea"`.
-- **Screenshots of the first screen exactly as it opens** (Electron fallback window, captured with `webContents.capturePage()` at exact content size):
-  - [1440x900 first screen](screenshots/v14-slice1/1440-first-screen.png) — logo, purple ground, question 1, idea prefilled, fallback label, Cancel. No clipped text.
-  - [375x812 first screen](screenshots/v14-slice1/375-first-screen.png) — logo, purple ground, question 1, idea prefilled, fallback label, Cancel on one quiet row. No clipped text and no scrollbar.
+- **OpenCode slash adapter** installs a shim that runs `vortex launch --tool opencode --idea "$ARGUMENTS" --return-file .vortex/VORTEX-PROMPT.md`. That calls the same window launcher and waits for the window to close.
+- **Cancel sends nothing:** clicking the real `Cancel` button in the running fallback window wrote only `.vortex/CANCELLED` (slice 1 proof, unchanged CLI path).
 - **README:** install/slash section and top description updated for V14 and the app window; pushed to `origin/main` in commit `25659f65c02f98439393ecefe8eb7395cddbaf81`.
 - **Icons** for the Tauri bundle are generated on demand by `scripts/make-icons.mjs` (run by `npm run desktop:build`) into `src-tauri/icons/`, which is ignored by git.
-- **Desktop build:** `npm run build` uses `vite build --base=./` so assets load from `file://`; `vite.config.ts` is unchanged. `package.json` adds Electron and the Tauri CLI as dev dependencies; a fresh `npm install` refreshes the lockfile.
+- **Desktop build:** `npm run build` uses `vite build --base=./` so assets load from `file://`; `vite.config.ts` is unchanged.
 
 ## Screenshots
 
-1440x900, Electron fallback window, `vortex "private galaxy music library"`:
+Slice 1 first screen (local, 1440x900 and 375x812):
 
-![V14 slice 1 first screen 1440x900](screenshots/v14-slice1/1440-first-screen.png)
+- `docs/screenshots/v14-slice1/1440-first-screen.png`
+- `docs/screenshots/v14-slice1/375-first-screen.png`
 
-375x812, Electron fallback window, same launch:
+Slice 2 screens (local, 1440x900 and 375x812 for each):
 
-![V14 slice 1 first screen 375x812](screenshots/v14-slice1/375-first-screen.png)
+- `docs/screenshots/v14-slice2/idea-1440.png`, `idea-375.png`
+- `docs/screenshots/v14-slice2/question-1440.png`, `question-375.png`
+- `docs/screenshots/v14-slice2/readback-1440.png`, `readback-375.png`
+- `docs/screenshots/v14-slice2/clarity-1440.png`, `clarity-375.png`
+- `docs/screenshots/v14-slice2/look-1440.png`, `look-375.png`
+- `docs/screenshots/v14-slice2/font-1440.png`, `font-375.png`
+- `docs/screenshots/v14-slice2/colour-1440.png`, `colour-375.png`
+- `docs/screenshots/v14-slice2/material-1440.png`, `material-375.png`
+- `docs/screenshots/v14-slice2/taste-1440.png`, `taste-375.png`
+- `docs/screenshots/v14-slice2/plan-1440.png`, `plan-375.png`
+- `docs/screenshots/v14-slice2/build-1440.png`, `build-375.png`
+- `docs/screenshots/v14-slice2/checkpoint-1440.png`, `checkpoint-375.png`
 
-These are **fallback window** screenshots, not Tauri screenshots. They were captured from the real Electron window on a virtual X display in this Linux VM.
+These are **fallback window** screenshots, not Tauri screenshots, captured from the real Electron window on a virtual X display in this Linux VM. They are not yet pushed to `origin/main`.
 
 ## In progress
 
@@ -110,6 +115,7 @@ These are **fallback window** screenshots, not Tauri screenshots. They were capt
 
 ## Blocked and unproven
 
+- **Pushing PNGs to `origin/main`: blocked from this VM.** Plain `git push` has no GitHub credentials here; the connected GitHub app bridge only accepts text content, and the 54KB+ base64 payloads did not fit the working upload path. README and all source/docs/proof text are pushed. Jatin can add the PNGs with a normal `git add docs/screenshots && git commit && git push` from Windows.
 - **Tauri compile on this Linux VM: blocked.** Tauri CLI 2.13.1 is installed, but `npx tauri info` reports:
   - `webkit2gtk-4.1: not installed`
   - `rsvg2: not installed`
@@ -117,19 +123,20 @@ These are **fallback window** screenshots, not Tauri screenshots. They were capt
   - `Cargo: not installed!`
   - `sudo` cannot install them: `sudo: The "no new privileges" flag is set, which prevents sudo from running as root.`
   - Exact output: `proof/slice1-tauri-blocker.txt`.
-- **Tauri Windows build and window: `unproven`.** This host is Linux and cannot compile or run the Windows Tauri build. The Tauri source is written but has not been compiled here. Jatin must run it on Windows to prove it.
-- **Live OpenCode `/vortex` invocation: `unproven`.** The adapter was installed into a temporary home and its content was checked. OpenCode itself is not installed in this VM, so the slash command was not run inside a live OpenCode session.
-- **Direct `vortex` on Windows: `unproven`.** The same CLI and fallback window were run on Linux only. Windows shell behavior, icon, and WebView2/Tauri behavior need Jatin's run.
+- **Tauri Windows build and window: `unproven`.** This host is Linux and cannot compile or run the Windows Tauri build.
+- **Live OpenCode `/vortex` invocation: `unproven`.** OpenCode itself is not installed in this VM, so the slash command was not run inside a live OpenCode session.
+- **Direct `vortex` on Windows: `unproven`.** The CLI and fallback window were run on Linux only.
 - **Electron fallback is the runtime default until a Tauri binary exists** at `src-tauri/target/release/vortex.exe` (or `VORTEX_TAURI_BIN` is set). This is deliberate so tomorrow's commands work with only Node installed.
 - The local GUI libraries used for this VM proof were staged under `/tmp/gui-root` (not in the repo). They are a sandbox proof aid, not product dependencies. `VORTEX_DESKTOP_NO_SANDBOX=1` was set only for the sandbox proof.
 
 ## Next
 
 1. Jatin runs the morning commands below on Windows. Expected: the fallback window opens prefilled and is labeled **ELECTRON FALLBACK**, unless the Tauri binary has been built first.
-2. Optional Tauri path on Windows (not proven here): install Rust, MSVC build tools and WebView2, then run `npm run desktop:build`. The CLI picks `src-tauri/target/release/vortex.exe` when it exists and the fallback label disappears.
-3. Slice 2 walkthrough: follow `docs/DEMO-SCRIPT.md`. Next slice waits for instruction. Do not add V15 or scope outside the five slices.
+2. Push the local screenshot PNGs from this workspace (or regenerate them with `node scripts/slice2-proof.mjs` under Xvfb) in a normal commit.
+3. Optional Tauri path on Windows (not proven here): install Rust, MSVC build tools and WebView2, then run `npm run desktop:build`. The CLI picks `src-tauri/target/release/vortex.exe` when it exists and the fallback label disappears.
+4. Slice 2 walkthrough: follow `docs/DEMO-SCRIPT.md`. Next slice waits for instruction. Do not add V15 or scope outside the five slices.
 
-## Exact morning commands (slice 1)
+## Exact morning commands
 
 ```powershell
 cd $HOME
@@ -139,23 +146,21 @@ npm install
 npm link
 vortex doctor
 vortex install --all
-vortex "private galaxy music library"
+vortex "a private galaxy music library"
 ```
 
-Expected in slice 1: a standalone Vortex window opens with **What do you want to build?** and the idea filled in. No terminal questionnaire and no localhost browser page. `vortex doctor` should show `PASS Desktop window shell` with the Electron fallback, or the Tauri window if it has been built.
+Expected: a standalone Vortex window opens with **What do you want to build?** and the idea filled in. No terminal questionnaire and no localhost browser page. `vortex doctor` should show `PASS Desktop window shell` with the Electron fallback, or the Tauri window if it has been built.
 
 `npm install` runs the `postinstall` build, which writes `dist/` and downloads the Electron fallback. If npm scripts are disabled on that machine, run `node node_modules/electron/install.js` and `npm run build` once.
 
-For OpenCode, `vortex install --all` writes `~/.config/opencode/commands/vortex.md`; `/vortex private galaxy music library` calls `vortex launch --tool opencode --idea "..." --return-file .vortex/VORTEX-PROMPT.md` and opens the same window.
+For OpenCode, `vortex install --all` writes `~/.config/opencode/commands/vortex.md`; `/vortex a bookings app for a barber shop` calls `vortex launch --tool opencode --idea "..." --return-file .vortex/VORTEX-PROMPT.md` and opens the same window.
 
 ## Proof and manual commands
 
-- `proof/slice1-window-proof.txt` — output of the **manual proof command** `node scripts/slice1-window-proof.mjs`. It captures both screenshots from the real Electron window, launches `vortex "private galaxy music library"` and plain `vortex` through the real CLI, reads the window text over the debug socket, clicks the real `Cancel` button, and checks the `.vortex` folder.
+- `proof/slice1-window-proof.txt` — output of the **manual proof command** `node scripts/slice1-window-proof.mjs` (slice 1, before slice 2 changed the first screen markup).
 - `proof/slice2-proof.txt` — output of the **manual proof command** `node scripts/slice2-proof.mjs`: 10-brief eval, rubric of 50, lane check, DESIGN.md save through Electron IPC, 24 screenshots at 1440x900 and 375x812.
 - `proof/slice2-DESIGN.md` — copy of the `.vortex/DESIGN.md` saved by the plan screen.
-- `proof/slice1-doctor.txt` — `vortex doctor` output in a temporary home after `vortex install --all`: all checks pass, desktop shell check shows the Electron fallback.
-- `proof/slice1-adapter-install.txt` — `vortex install --all` output and the installed OpenCode adapter content.
-- `proof/slice1-tauri-blocker.txt` — exact `npx tauri info` output showing the missing Tauri prerequisites.
+- `proof/slice1-doctor.txt`, `proof/slice1-adapter-install.txt`, `proof/slice1-tauri-blocker.txt` — slice 1 doctor, adapter and Tauri blocker logs.
 - `VORTEX_APP_BIN` is a **test/manual override** for the window binary. `VORTEX_DESKTOP_DEBUG_PORT` is a **proof-only** Electron debug hook. `--headless --auto-build` is a **scripted test fixture**, not a live slash path and not the app window.
 - The fallback window is labeled **Electron fallback**. A scripted fixture or demo is never counted as live proof.
 
@@ -170,13 +175,13 @@ For OpenCode, `vortex install --all` writes `~/.config/opencode/commands/vortex.
 
 - Engine: `src/v2/designEngine.ts`, `src/v2/rank.ts`, `tests/design-engine.test.ts`.
 - UI and shell: `src/v2/Slice2App.tsx`, `src/v2/slice2.css`, `src/v2/main.tsx`, `src/v2/desktop.ts`, `desktop/electron/main.cjs`, `desktop/electron/preload.cjs`, `index.html`.
-- Proof and docs: `scripts/slice2-proof.mjs`, `proof/slice2-proof.txt`, `proof/slice2-DESIGN.md`, `docs/DEMO-SCRIPT.md`, `docs/screenshots/v14-slice2/*` (local PNGs; see unproven note), this report.
+- Proof and docs: `scripts/slice2-proof.mjs`, `proof/slice2-proof.txt`, `proof/slice2-DESIGN.md`, `docs/DEMO-SCRIPT.md`, `docs/screenshots/v14-slice2/*` (local PNGs; not on remote), this report.
 
 ## Build Receipt — Slice 2
 
 - Branch: `main` (pushed to `origin/main`)
-- Code commits: `983aeeb7763c4f848c9f254822fe983e2ca208d6` (design engine), `367ce45b75c55fd27bbbfec4072fb8472b36ea01` (category hints, eval script, tests), `25659f65c02f98439393ecefe8eb7395cddbaf81` (Electron save-design bridge, fonts, README), `b2bc729482f68ecc63d4c45ea60651dcb1966966` (Slice2App flow), `1f3045ffc88e8b53b7706ce6d6f0b3329b106b00` (slice 2 CSS), `ecb8f4d7f337d86e5a6a98a22b42bd7315431dbc` (demo script and proof artifacts)
-- Docs/proof commit: this docs commit and the housekeeping commit are on `origin/main`; remote HEAD is reported in the final reply.
+- Code commits: `983aeeb7763c4f848c9f254822fe983e2ca208d6` (design engine), `367ce45b75c55fd27bbbfec4072fb8472b36ea01` (category hints, eval script, tests), `25659f65c02f98439393ecefe8eb7395cddbaf81` (Electron save-design bridge, fonts, README), `b2bc729482f68ecc63d4c45ea60651dcb1966966` (Slice2App flow), `1f3045ffc88e8b53b7706ce6d6f0b3329b106b00` (slice 2 CSS), `ecb8f4d7f337d86e5a6a98a22b42bd7315431dbc` (demo script and proof artifacts), `601df31eebb97c7f83316a4f23291da9717fa523` (overnight report)
+- Docs/report correction commit: this report update; remote HEAD is reported in the final reply.
 - Version: 14.0.0 (unchanged); no V15.
 - Typecheck: PASS (`npm run typecheck`, 0 errors)
 - Lint: PASS (`npm run lint`, 0 warnings)
@@ -188,18 +193,5 @@ For OpenCode, `vortex install --all` writes `~/.config/opencode/commands/vortex.
 - OpenCode live lane: NOT PROVEN (not installed); labeled stub proven
 - Voice: UNPROVEN on this machine; plain fallback line shown
 - Tauri compile: NOT RUN / BLOCKED on this host; Windows: UNPROVEN
-- The-Valut: untouched, nothing committed there
-
-## Build Receipt — Slice 1 (historical)
-
-- Commit: `ee19038fbdeeb537c976064819576c44158941ba` (slice 1 code on `main`; report and screenshot commits follow on `main`)
-- Branch: `main` (pushed to `origin/main`)
-- Typecheck: PASS (`npm run typecheck`, 0 errors)
-- Lint: PASS (`npm run lint`, 0 warnings)
-- Unit tests: PASS (`npm test`, **20 files, 199 tests**)
-- Build: PASS (`npm run build`, Vite production build, `dist/` written)
-- Window proof: PASS on Linux x64 with Electron 45.8.2 fallback under Xvfb; 1440x900 and 375x812 captured; both `vortex "idea"` and `vortex` opened; real `Cancel` click wrote only `.vortex/CANCELLED`
-- Doctor in temp home after `install --all`: PASS (`All checks pass`, desktop shell fallback)
-- Tauri compile: **NOT RUN / BLOCKED** on this host (`rustc`, `Cargo`, `webkit2gtk-4.1`, `rsvg2` missing; no root)
-- Windows proof: **UNPROVEN** (Linux host)
+- PNG screenshots on `origin/main`: NOT PUSHED (local only; see Blocked)
 - The-Valut: untouched, nothing committed there
