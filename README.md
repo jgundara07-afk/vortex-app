@@ -1,143 +1,119 @@
 # Vortex V14
 
-Vortex turns a rough idea into a full PRD, a developer prompt, a visual reference pack and a watched build loop. It runs as a standalone desktop app window (Tauri primary, labeled Electron fallback), as `/vortex` slash adapters in your coding tool, and as a non-interactive `vortex run` command. All paths use one shared core engine. No key is needed, and nothing is sent to a model unless you set up the optional model lane.
+Vortex turns a rough idea into a plan, a design file and a build loop inside a folder you choose. It runs as a standalone desktop app window (Tauri source is in place; the runnable shell on this repo is the labeled Electron fallback), and it also has `vortex run`, `vortex iterate`, `vortex launch`, `vortex doctor` and `vortex install`. Version **14.0.0**. No key is needed, and nothing is sent to a model unless you set an optional model key.
 
-## Install and slash (start here)
+## Install and open
 
-Needs Node 22.18 or newer. Run these in Windows PowerShell (macOS and Linux use the same commands):
+Needs Node 22.18 or newer. Run these in Windows PowerShell, in order. macOS and Linux use the same commands.
 
 ```powershell
 git clone https://github.com/jgundara07-afk/vortex-app.git
 cd vortex-app
 npm install
 npm link
+vortex --version
 vortex doctor
 vortex install --all
+vortex "a private galaxy music library"
 ```
 
-Then open the folder you want to build in, and use any of these:
+- `npm install` builds `dist/` and installs the Electron fallback window. The Electron binary downloads on the first window open.
+- `vortex --version` prints `14.0.0`.
+- `vortex doctor` prints one row per check with `PASS`, `MISSING` or `BLOCKED` and a one-line fix.
+- `vortex install --all` writes slash and skill adapters for OpenCode, Claude Code, Codex and Freebuff. Add `--project` to also write the project copies.
+- `vortex` opens the window empty. `vortex "idea"` opens it with the idea filled in.
+- The Tauri window is unproven here. To try it: `npm run desktop:build` (needs Rust, the Tauri 2 prerequisites and WebView2 on Windows). The CLI uses the Tauri binary when it exists.
+- The runnable window on this machine is the **Electron fallback**. It is labeled in the app.
 
-```powershell
-vortex
-vortex "private galaxy music library"
-vortex run "barber booking app" --tool opencode --stdout
-```
+Inside a coding tool after `vortex install --all`:
 
-`vortex` and `vortex "idea"` open a standalone Vortex window, with the idea filled in when one is given. They never open a terminal questionnaire or a localhost page as the product. `npm install` builds `dist/` and installs the Electron fallback window. To use the Tauri window instead, run `npm run desktop:build` once (needs Rust, the Tauri 2 prerequisites and WebView2 on Windows); the CLI picks the Tauri binary when it exists. The fallback window is labeled **Electron fallback** in the title bar area of the app.
-
-Inside your coding tool after `vortex install --all`:
-
-- **OpenCode:** type `/vortex`. The launcher opens the same standalone Vortex app window with the idea filled in.
-- **Claude Code:** type `/vortex`.
-- **Codex:** type `$vortex` or pick `vortex` from the skills picker. Codex has no custom `/vortex` slash command; the skill file is the adapter.
-- **Freebuff:** type `/vortex` (installed skill) or pick it from the `/skills` picker. Desktop reads `.agents/skills`. Docs: https://docs.freebuff.page/composer and https://freebuff.com/docs/skills.
-
-The slash command never opens a browser or localhost page. It starts `vortex launch --tool <tool> --idea "..." --return-file .vortex/VORTEX-PROMPT.md`, which opens the same standalone app window and waits for it to close. When you press Build, the launcher arms a same-turn return: `.vortex/DONE` is written and the host reads `.vortex/VORTEX-PROMPT.md` in full. If the host cannot return in the same turn, Vortex logs a session push with the exact resume command in `.vortex/SENT.md`, or falls back to the clipboard and says so. Cancel or closing the window before Build writes `.vortex/CANCELLED` and sends nothing. Every send is logged in `.vortex/SENT.md`.
-
-`vortex install` writes small launcher shims only:
-
-| Tool | Global path | Project path (with `--project`) |
+| Tool | How to call it | Adapter file |
 | --- | --- | --- |
-| OpenCode | `~/.config/opencode/commands/vortex.md` | `.opencode/commands/vortex.md` |
-| Claude Code | `~/.claude/skills/vortex/SKILL.md` | `.claude/skills/vortex/SKILL.md` |
-| Codex | `~/.agents/skills/vortex/SKILL.md` | `.agents/skills/vortex/SKILL.md` |
-| Freebuff | `~/.agents/skills/vortex/SKILL.md` (shared with Codex) | `.agents/skills/vortex/SKILL.md` |
-
-Flags: `--opencode`, `--claude`, `--codex`, `--freebuff`, `--all`, `--project`, `--yes`. Vortex never overwrites a differing file without a diff summary and a confirm; on confirm it keeps a timestamped `.bak-*` backup first.
+| OpenCode | `/vortex` | `~/.config/opencode/commands/vortex.md` |
+| Claude Code | `/vortex` | `~/.claude/skills/vortex/SKILL.md` |
+| Codex | `$vortex` or the skills picker | `~/.agents/skills/vortex/SKILL.md` |
+| Freebuff | `/vortex` or the `/skills` picker | `~/.agents/skills/vortex/SKILL.md` |
 
 ## What the app does
 
-1. **Nine plain questions:** idea, who it is for, features, look and feel, success in one line, what it must not be, skill level, time budget, plus optional specifics. Missing answers are labeled defaults or labeled assumptions.
-2. **Readback:** at most three clarifying questions for thin answers, then an editable readback of the product.
-3. **Clarity recommendation board:** overall recommendations across the whole product. Decisions that are clear stay collapsed with a check, why and change. Unclear or taste-defining groups open with at most three choices: font specimens, colour shown on a real surface, material recipe, base reference rows. Beginner sees at most 6 groups, with defaults preselected. Keys: `Up/Down` move, `Enter` expand or collapse, `1-3` change or pick, `a` accept all, `s` skip all, `v` see all groups, `o` open reference, `Esc` back.
-4. **Plan and linter:** the compiled prompt is checked by the prompt linter. The linter count is honest; a failing check blocks the build.
-5. **Build loop:** writes `.vortex/VORTEX-SPEC.md`, `.vortex/VORTEX-PROMPT.md`, `.vortex/REFERENCES.md`, `.vortex/vortex-session.json` and the visual reference pack in `.vortex/references/`. Build writes `.vortex/DONE` and pushes the prompt back to your tool.
+1. **Nine questions:** idea, who it is for, features, look and feel, success in one line, what it must not be, skill level, time budget, plus optional specifics. Missing answers use labeled defaults.
+2. **Readback:** shows what it heard and three editable assumptions.
+3. **Clarity board:** three cards (Clear, Vague, Missing), each with a one-click suggested answer.
+4. **Design picks:** look (base card from the 71-card library), font specimen, palette with measured contrast, material, composition and motion. Real hex values and font names, not adjectives.
+5. **Taste cards:** core and optional cards; turning one on changes the plan and the prompt. MapToPoster, Pixelcore and Cloud Lab are skipped and not offered.
+6. **Plan:** a rubric score out of 50 (normal bar 42, hero bar 45, no category below half) and `.vortex/DESIGN.md` written inside the chosen folder.
+7. **Build loop:** choose a lane, confirm the folder, then Vortex takes a before snapshot, writes `.vortex/VORTEX-PROMPT.md`, runs the lane, shows plain-English progress and a before/after checkpoint. Keep, Send back or Undo by hash. History is numbered and every turn can be reopened.
+8. **Ending screen (hero):** eight agent boxes (Interviewer, Reference hunter, Architect, Design, Spec writer, Critic, Builder, Reviewer) with real states and one plain line each; no fake percentage and no fake tick. Top line: file count, folder and the last agent write.
+9. **Next moves:** at most three moves, best first, from real gaps in the folder or plan. One click queues a move into the next turn's prompt (`.vortex/NEXT.md`).
+10. **Edit turn:** one dump box, split into parts, a parts picker, one reaction chip per part (keep, bigger, calmer, different, drop), a delta card per part, a grounded prompt with a linter, saved as `.vortex/SENT.md`, a before/after checkpoint and Undo by hash.
+11. **Export:** writes `AGENTS.md` (Codex), `CLAUDE.md` (Claude Code) and `OPENCODE.md` (OpenCode), then prints the exact next command (`cd "<folder>" && codex`, or `claude` / `opencode`).
 
-The prompt is never compressed. It includes the full PRD, the full developer prompt, the anti-slop block verbatim, backend inference, the visual rubric, the reference-pack instruction and acceptance checks. It also writes `.vortex/AGENTS.md` for the coding agent.
+## Build lanes
 
-## `vortex run` (non-interactive)
+Every lane gets the same prompt file `.vortex/VORTEX-PROMPT.md`, a before snapshot and a history entry. Every write stays inside the chosen folder.
 
-```powershell
-vortex run "<idea>" --tool opencode --stdout
-vortex run --file brief.md --out .vortex
-Get-Content brief.md -Raw | vortex run
-```
+| Lane | Command line | Status on this machine | Install line |
+| --- | --- | --- | --- |
+| OpenCode | `opencode run "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | Not installed here. Clear refusal only. Live run not proven here. | `npm install -g opencode-ai` |
+| Claude Code | `claude -p "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | Not installed here. Clear refusal only. Live run not proven here. | `npm install -g @anthropic-ai/claude-code` |
+| Codex | `codex exec "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | Not installed here. Clear refusal only. Live run not proven here. | `npm install -g @openai/codex` |
+| Freebuff | `freebuff run "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | Not installed here. Clear refusal only. Live run not proven here. | Install Freebuff from freebuff.com, then run `freebuff login` |
+| Custom command | `<your command> "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."` | Proven with a real long-running process for Stop. | Type the command in the Custom command box. |
+| Labeled stub lane | built-in stub runner, no CLI | **Labeled, proof only, live-proven:** writes real files (`index.html`, `styles.css`, `app.js`, `check.mjs`) into the chosen folder. | Built in. |
 
-Options: `--tool chat|claude|opencode|codex|freebuff`, `--who`, `--features`, `--look-stream`, `--success`, `--not`, `--skill beginner|builder|pro`, `--time`, `--file`, `--out`, `--stdout`, `--json`, `--no-paste`, `--attach <file>`, `--edit "<sentence>"`. Clarifying questions go to stderr and never block. Exit code is 0 only when the prompt linter passes; otherwise 3 with the failing checks printed. `--attach` adds `user-attach-N.png` to `.vortex/references/` and lists it in `references.json` and `REFERENCES.md`.
-
-## Reference pack
-
-Every first build writes real PNG files:
-
-- `.vortex/references/base.png` (chosen base reference)
-- `.vortex/references/accent.png` (accent stamp or mixed card)
-- `.vortex/references/font-specimen.png`
-- `.vortex/references/palette.png` (palette on a real UI surface)
-- `.vortex/references/material.png` (material recipe)
-- `.vortex/references/user-attach-N.png` (your screenshots or briefs)
-- `.vortex/references.json` and `.vortex/REFERENCES.md`
-
-The prompt's first instruction is: before coding, view every image in `.vortex/references/`, then state in the report what you see in each image. If the host cannot view images, the agent must stop and report vision unavailable, and must not guess design from names.
-
-## Iteration mode (same project)
-
-Run `vortex` (or `/vortex`) again in a project that already has `.vortex/vortex-session.json`. Vortex reads the current prompt, references, session, last report and screenshots, then opens Iteration mode with three rows:
-
-1. What do you not like?
-2. What do you want to change?
-3. What do you want to add or improve?
-
-Plus a collapsed **More specific** dropdown (`Tab`), **Attach** (`Ctrl+A`), **Talk to agent** (`Ctrl+T`) and one **Send delta** (`Ctrl+S`). Vortex translates the simple ask into one specific delta with exact files, numbers, a **Keep exactly** list, a **Do not touch** list, remove and add lines, and acceptance checks. Sends are pushed into the same host session, logged in `.vortex/SENT.md`, and saved under `.vortex/iterations/NN-ask.md`, `NN-delta.md` and a `NN-before/` snapshot. Before and after percentages show on the result screen. `Ctrl+U` (or `vortex iterate --undo`) restores the last before snapshot and writes a revert delta. If an ask would break the anti-slop rules or scope, Vortex shows a pushback once; press `Ctrl+S` again to override.
-
-Non-interactive iteration:
+## Commands
 
 ```powershell
-vortex iterate --not-like "the galaxy view is distracting" --change "make the list calmer" --add "sort by most played"
-vortex iterate --undo
+vortex                                      open the window in this folder
+vortex "a private galaxy music library"    open the window with the idea filled in
+vortex run "<idea>" --tool opencode --stdout   non-interactive prompt compile
+vortex run --file brief.md --out .vortex   read the idea from a file
+vortex launch --tool claude --idea "<idea>" --return-file .vortex/VORTEX-PROMPT.md
+vortex iterate --change "make the list calmer"  one delta in an existing project
+vortex iterate --undo                      restore the last iteration snapshot
+vortex doctor                              check Node, PATH, folder, lanes, design file, snapshots, last turn, adapters
+vortex install --all                       write the slash and skill adapters
 ```
 
-## Design tokens and quality gate
-
-Muted dark purple theme, dark only, no emoji, original marks only:
-
-| Token | Hex |
-| --- | --- |
-| ground | `#171126` (music builds use `#120E1E`) |
-| surface | `#211839` (music `#1B1530`) |
-| raised | `#2B2147` (music `#241B42`) |
-| ink | `#F4F0FF` |
-| soft | `#A99BC7` |
-| accent | `#7B2D8E` |
-| bright active only | `#A855F7` |
-| line | `#382E57` (music `#332A52`) |
-
-Font pairing: Space Grotesk + IBM Plex Mono for music and space builds, Archivo + IBM Plex Mono for booking, Instrument Sans + JetBrains Mono otherwise. Generic Inter is banned unless you pick it on purpose after seeing the alternatives; the clarity board does not offer it by default.
-
-The prompt includes a 10-item visual rubric and a rule that a functional pass with a visual fail is not done. The agent must compare 1440 and 375 screenshots against the chosen reference and has a maximum of 3 visual delta passes. A working Galaxy Music Library proof fixture, before and after screenshots and rubric scores are in `proof/`.
+`vortex run` options include `--tool chat|claude|opencode|codex|freebuff`, `--who`, `--features`, `--look-stream`, `--success`, `--not`, `--skill`, `--time`, `--file`, `--out`, `--stdout`, `--json`, `--no-paste`, `--attach <file>`, `--edit "<sentence>"`. Exit code is 0 only when the prompt linter passes.
 
 ## `vortex doctor`
 
-Checks Node 22.18+ (with the exact upgrade line and fresh-clone recovery when older), `vortex` on PATH, reference library, taste path, model lane (local mode by default), and installed adapters, each with an exact fix. It also prints the auto-push mechanism per host and how to test it.
+Prints one row per check, each marked `PASS`, `MISSING` or `BLOCKED`, with a one-line fix:
 
-## Local only and model lane
+- Node 22.18 or newer
+- `vortex` on PATH
+- Library data present (71 cards)
+- Taste file path
+- Model lane or local mode
+- Adapters: OpenCode, Claude Code, Codex, Freebuff
+- Build folder (the folder it will build in)
+- CLI lanes: OpenCode, Claude Code, Codex, Freebuff, with the version found on PATH
+- Design file (`.vortex/DESIGN.md`)
+- Snapshot folder (`.vortex/snapshots`)
+- Last turn (from `.vortex/history.json`)
+- Desktop window shell
 
-- Works with no key and no network: all screens, local inference, ranking, the 71-card reference library, prompt compiler, linter, reference pack PNG generation, iteration translator, adapters, doctor and `.vortex` storage.
-- Model lane: optional. Without a model configured, `vortex run` uses local rules and says so. `/api/infer`, `/api/edit` and `/api/run` in the legacy web app return `no model configured` when no model environment is set.
-- No accounts, no payments, no remote marketplace, no invented authors. Keys never go in committed files.
+Exit code is 0 when nothing is `BLOCKED`. `MISSING` rows are optional until you install a lane or run a build turn; each row prints its fix.
+
+## Honest labels
+
+- **Proven on this machine (Linux, Electron fallback):** window shell; full idea to export flow on the labeled stub lane; snapshot and Undo by hash; Stop on a custom-lane process; ending agent board; ranked next moves; one-dump edit turn; delta cards; prompt linter; `.vortex/SENT.md`; numbered history; export files; `vortex doctor`; clean install in a fresh temp home.
+- **Needs your Windows PC:** Windows run, Tauri compile, WebView2 window, the Windows install path.
+- **Not built or not proven here:** live OpenCode, Claude Code, Codex and Freebuff runs (none is installed on this machine, so they refuse clearly); a real screenshot of a live agent's running app; voice dictation; Tauri desktop binary.
+- **Screenshots:** the PNG files in `docs/screenshots/` are local Linux fallback captures. They are not on GitHub. The PNG push path is closed.
 
 ## Verification and proof
-
-From the repo root:
 
 ```powershell
 npm run typecheck
 npm run lint
-npm test
 npm run build
+npm test
 ```
 
-Proof artifacts from the V13 build are in `proof/`: terminal transcripts, clarity board counts, reference pack files, Galaxy before/after screenshots with rubric scores, adapter files, fresh-clone transcript and iteration deltas. `proof/STATUS.json` records slice status and percentages. The full V13 report is in the vault at `Freebuff messages/Vortex/REPORT-V13.md`.
+Proof artifacts are in `proof/`. Start with `proof/slice5-runs.txt` (two full runs), `proof/slice5-install.txt` (clean install), `proof/slice5-doctor.txt` (doctor rows), `proof/slice4-proof.txt` (ending, next moves, edit turn) and `proof/slice3-proof.txt` (build loop). The plain-English morning pack is `docs/MORNING.md`, the click-through script is `docs/DEMO-SCRIPT.md`, and the full report is `docs/REPORT-OVERNIGHT-USE-ASAP.md`.
 
 ## Legacy web UI (not the product path)
 
-The earlier V2-V10 web UI is untouched for history only. It is not how Vortex is used now and it is not required for install or slash. To open it for reference: `npm run dev` and `http://localhost:3000/legacy.html`. The terminal app, slash adapters and `vortex run` are the V13 product path.
+The earlier V2-V10 web UI is untouched for history only. It is not how Vortex is used now. To open it for reference: `npm run dev` and `http://localhost:3000/legacy.html`.
