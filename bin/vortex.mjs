@@ -432,24 +432,23 @@ function runNonInteractive(opts) {
 function runDoctor() {
   const checks = doctorChecks({ cwd: process.cwd(), home: homedir() });
   console.log(`Vortex ${VORTEX_VERSION} doctor`);
-  let failed = 0;
+  let blocked = 0;
+  let missing = 0;
+  const row = (status, name, detail, fix) => {
+    if (status === 'BLOCKED') blocked += 1;
+    if (status === 'MISSING') missing += 1;
+    console.log(`${status.padEnd(7)} ${name}`);
+    console.log(`        ${detail}`);
+    console.log(`        Fix: ${fix}`);
+  };
   checks.forEach((check) => {
-    const tag = check.pass ? 'PASS' : 'FAIL';
-    if (!check.pass) failed += 1;
-    console.log(`${tag}  ${check.name}`);
-    console.log(`      ${check.detail}`);
-    if (!check.pass) console.log(`      Fix: ${check.fix}`);
-    else if (check.fix && check.fix !== 'No fix needed.') console.log(`      Info: ${check.fix}`);
+    row(check.status ?? (check.pass ? 'PASS' : 'MISSING'), check.name, check.detail, check.fix || 'No fix needed.');
   });
   const shell = findDesktopShell();
   if (shell) {
-    console.log('PASS  Desktop window shell');
-    console.log(`      ${shell.label} at ${shell.bin}${shell.kind === 'electron-fallback' ? ' (fallback; Tauri binary not built)' : ''}`);
+    row('PASS', 'Desktop window shell', `${shell.label} at ${shell.bin}${shell.kind === 'electron-fallback' ? ' (fallback; Tauri binary not built)' : ''}`, 'No fix needed.');
   } else {
-    failed += 1;
-    console.log('FAIL  Desktop window shell');
-    console.log('      No Tauri binary or Electron fallback found, or dist/index.html is missing.');
-    console.log('      Fix: from the vortex-app folder run npm install for the Electron fallback, or npm run desktop:build for the Tauri window.');
+    row('BLOCKED', 'Desktop window shell', 'No Tauri binary or Electron fallback found, or dist/index.html is missing.', 'From the vortex-app folder run npm install for the Electron fallback, or npm run desktop:build for the Tauri window.');
   }
   console.log('');
   ['opencode', 'claude', 'codex', 'freebuff'].forEach((tool) => {
@@ -459,9 +458,12 @@ function runDoctor() {
     console.log(`  Note: ${mech.note}`);
   });
   console.log('');
-  if (failed === 0) console.log('All checks pass.');
-  else console.log(`${failed} check(s) failed. Run the fix lines above.`);
-  process.exit(failed === 0 ? 0 : 1);
+  if (blocked === 0) {
+    console.log(missing === 0 ? 'All checks PASS.' : `No BLOCKED checks. ${missing} MISSING item(s) are optional until you install or build; each row has a one-line fix.`);
+  } else {
+    console.log(`${blocked} BLOCKED check(s). Run the fix lines above.`);
+  }
+  process.exit(blocked === 0 ? 0 : 1);
 }
 
 // ---------- install ----------
