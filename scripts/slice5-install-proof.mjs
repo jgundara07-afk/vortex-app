@@ -58,6 +58,15 @@ const repo = join(base, 'vortex-app');
 run('git', ['clone', '--depth', '1', 'https://github.com/jgundara07-afk/vortex-app.git', repo], base);
 run('npm', ['install', '--no-audit', '--no-fund'], repo, { trim: 6 });
 run('npm', ['link'], repo, { trim: 4 });
+// npm 11 on this VM skips lifecycle scripts, so run the two postinstall steps the Windows install runs on its own.
+if (!existsSync(join(repo, 'dist', 'index.html'))) {
+  log('note: npm skipped the postinstall build on this machine, so run: npm run build');
+  run('npm', ['run', 'build'], repo, { trim: 4 });
+}
+if (!existsSync(join(repo, 'node_modules', 'electron', 'dist', 'electron'))) {
+  log('note: npm skipped the electron postinstall on this machine, so run: node node_modules/electron/install.js');
+  run('node', ['node_modules/electron/install.js'], repo, { trim: 4 });
+}
 
 const version = run('vortex', ['--version'], buildDir);
 const versionOk = (version.stdout || '').trim() === '14.0.0';
@@ -124,7 +133,8 @@ log(`wordmark: ${info.wordmark}`);
 log(`screen: ${info.screen}`);
 log(`idea prefilled: ${info.idea}`);
 log(`window opened through the CLI: ${info.wordmark === 'VORTEX' && info.idea === 'a private galaxy music library' ? 'PASS' : 'FAIL'}`);
-await send('Browser.close');
+// Browser.close closes the debug socket before it replies, so send it without waiting for an answer.
+ws.send(JSON.stringify({ id: ++seq, method: 'Browser.close', params: {} }));
 await new Promise((r) => setTimeout(r, 500));
 try { ws.close(); } catch { /* already closed */ }
 log('');
