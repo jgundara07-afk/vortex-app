@@ -121,6 +121,7 @@ ipcMain.handle('vortex:build-start', async (event, request) => {
     const result = await core.runBuild({
       projectDir, lane: String(request?.lane || 'opencode'), customCommand: String(request?.customCommand || ''),
       ctx: request?.ctx || {}, onEvent, signal: controller.signal, delayMs: request?.delayMs,
+      edit: request?.edit && typeof request.edit === 'object' ? request.edit : null,
     });
     return result;
   } catch (error) {
@@ -181,6 +182,67 @@ ipcMain.handle('vortex:read-design', async (_event, projectDir) => {
     return { ok: true, content: fs.readFileSync(file, 'utf8'), path: '.vortex/DESIGN.md' };
   } catch {
     return { ok: false, content: '', path: '.vortex/DESIGN.md' };
+  }
+});
+
+// ---- Slice 4 ending, next moves and edit turn bridge. Reads only inside the chosen folder. ----
+ipcMain.handle('vortex:agents', async (_event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, error: 'No project folder chosen.', board: null };
+  try {
+    const board = core.deriveAgentBoard({ projectDir, ctx: request?.ctx || {}, active: String(request?.active || '') });
+    return { ok: board.ok, board, error: board.error };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error), board: null };
+  }
+});
+
+ipcMain.handle('vortex:next-moves', async (_event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, moves: [], error: 'No project folder chosen.' };
+  try {
+    return core.nextMoves({ projectDir, ctx: request?.ctx || {} });
+  } catch (error) {
+    return { ok: false, moves: [], error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
+ipcMain.handle('vortex:queue-move', async (_event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, error: 'No project folder chosen.' };
+  try {
+    return core.queueNextMove(projectDir, request?.move);
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
+ipcMain.handle('vortex:edit-compose', async (_event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, error: 'No project folder chosen.', parts: [], selected: [], deltas: [], prompt: '', linter: null, path: '.vortex/SENT.md' };
+  try {
+    return core.composeSentPrompt({
+      projectDir, dump: String(request?.dump || ''),
+      selectedIds: Array.isArray(request?.selectedIds) ? request.selectedIds : [],
+      reactions: request?.reactions && typeof request.reactions === 'object' ? request.reactions : {},
+    });
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error), parts: [], selected: [], deltas: [], prompt: '', linter: null, path: '.vortex/SENT.md' };
+  }
+});
+
+ipcMain.handle('vortex:read-sent', async (_event, projectDir) => {
+  const core = await buildCore();
+  const dir = checkedProject(projectDir);
+  if (!dir) return { ok: false, path: '.vortex/SENT.md', content: '', linter: null };
+  try {
+    return core.readSentPrompt(dir);
+  } catch {
+    return { ok: false, path: '.vortex/SENT.md', content: '', linter: null };
   }
 });
 
