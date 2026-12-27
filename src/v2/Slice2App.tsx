@@ -26,13 +26,15 @@ import {
 } from './designEngine.ts';
 import { readDesktopContext } from './desktop.ts';
 import BuildFlow, { type BuildScreen } from './BuildFlow.tsx';
+import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
 import { cleanupTranscript, getSpeechRecognitionCtor, type VoiceRecognitionLike } from './voice.ts';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 
-type Screen = 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'font' | 'colour' | 'material' | 'taste' | 'plan' | 'build' | 'progress' | 'stopped' | 'checkpoint' | 'sendback' | 'undo' | 'history' | 'export' | 'finished' | 'design';
-const SCREENS: Screen[] = ['idea', 'question', 'readback', 'clarity', 'look', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design'];
+type Screen = 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'font' | 'colour' | 'material' | 'taste' | 'plan' | 'build' | 'progress' | 'stopped' | 'checkpoint' | 'sendback' | 'undo' | 'history' | 'export' | 'finished' | 'design' | 'ending' | 'nextmoves' | 'dump' | 'parts' | 'delta' | 'sent' | 'editcheckpoint' | 'editundo' | 'edithistory';
+const SCREENS: Screen[] = ['idea', 'question', 'readback', 'clarity', 'look', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 const BUILD_SCREENS: Screen[] = ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design'];
+const SLICE4_SCREENS: Screen[] = ['ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 const STEP_LABELS: Array<[Screen, string]> = [
   ['idea', 'Idea'], ['question', 'Questions'], ['readback', 'Readback'], ['clarity', 'Clarity'], ['look', 'Look'], ['font', 'Font'],
   ['colour', 'Colour'], ['material', 'Material'], ['taste', 'Taste'], ['plan', 'Plan'], ['build', 'Build'],
@@ -101,7 +103,7 @@ function StepRail({ screen, go }: { screen: Screen; go: (screen: Screen) => void
         <button
           key={id}
           type="button"
-          className={screen === id || (BUILD_SCREENS.includes(screen) && id === 'build') ? 'is-on' : ''}
+          className={screen === id || ((BUILD_SCREENS.includes(screen) || SLICE4_SCREENS.includes(screen)) && id === 'build') ? 'is-on' : ''}
           aria-current={screen === id ? 'step' : undefined}
           onClick={() => go(id)}
         >
@@ -677,6 +679,25 @@ export default function Slice2App() {
                 folder={folder}
                 demo={demo}
                 go={(next) => { if (next === 'design') go('design'); else go(next as Screen); }}
+                afterPreview={<PalettePreview picks={picks} />}
+              />
+            )}
+
+            {SLICE4_SCREENS.includes(screen) && (
+              <Slice4Flow
+                screen={screen as Slice4Screen}
+                idea={activeIdea}
+                answers={{ ...answers, idea: activeIdea }}
+                readback={readbackText}
+                clarity={clarity}
+                designMd={designMd}
+                plan={buildPlanText}
+                nextSteps={buildNextSteps}
+                selectedTaste={selectedTaste}
+                rubric={rubric}
+                folder={folder}
+                demo={demo}
+                go={(next) => go(next as Screen)}
                 afterPreview={<PalettePreview picks={picks} />}
               />
             )}
