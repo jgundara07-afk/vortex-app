@@ -42,14 +42,14 @@ function forms(word: string): string[] {
 const CATEGORY_HINTS: Record<Category, RegExp> = {
   landing: /\b(landing|homepage|marketing|launch|waitlist|promo|hero|brand site)\b/,
   dashboard: /\b(dashboard|analytics|admin|metrics|track|stats?|report|chart|monitor|crm|internal|back office|spreadsheet|table)\b/,
-  booking: /\b(book|books|booking|appointment|schedule|scheduling|calendar|salon|barber|reservation|reserve|table|slot|clinic|fitness|class|session|chair)\b/,
+  booking: /\b(book a|book an|booking|bookings|appointment|appointments|schedule|scheduling|calendar|salon|barber|reservation|reserve|slot|clinic|session|chair)\b/,
   commerce: /\b(shop|store|ecommerce|sell|selling|product|products|checkout|cart|pay|payment|payments|deposit|order|orders|inventory|marketplace|price|pricing|subscription|merch)\b/,
-  social: /\b(social|feed|post|posts|community|chat|message|messages|messaging|forum|friends|follow|followers|discussion|group|share|sharing|profile|dating)\b/,
+  social: /\b(social|feed|post|posts|community|chat|message|messages|messaging|forum|friends|follow|followers|discussion|group|share|sharing|profile|dating|book club|book clubs|bookclub)\b/,
   music: /\b(music|song|songs|track|tracks|album|albums|playlist|audio|band|artist|artists|beat|beats|sample|samples|podcast|dj|player|listen|listening|stream|streaming)\b/,
   game: /\b(game|games|gaming|play|player|level|levels|score|scores|quest|arcade|puzzle|tournament|leaderboard|rpg|multiplayer|esports)\b/,
   portfolio: /\b(portfolio|gallery|showcase|designer|creative|moodboard|inspiration|art|artwork|photography|photographer|case study|work|resume|freelance)\b/,
   tool: /\b(tool|tools|cli|terminal|command|developer|code|coding|editor|note|notes|project|projects|task|tasks|issue|issues|api|agent|ai|automation|productivity|docs|documentation|deploy|database|git)\b/,
-  mobile: /\b(mobile|ios|android|phone|fitness|running|workout|travel|trip|bank|banking|budget|wellness|habit|habits|learning|lessons|ride|delivery|camera|photo)\b/,
+  mobile: /\b(mobile|ios|android|phones?|flight|flights|fitness|running|workout|travel|trip|bank|banking|budget|wellness|habit|habits|learning|lessons|ride|delivery|camera|photo)\b/,
 };
 
 const FUNCTION_CATEGORIES: Record<string, Category[]> = {
