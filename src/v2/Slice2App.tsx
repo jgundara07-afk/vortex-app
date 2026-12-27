@@ -25,27 +25,19 @@ import {
   type QuestionId,
 } from './designEngine.ts';
 import { readDesktopContext } from './desktop.ts';
+import BuildFlow, { type BuildScreen } from './BuildFlow.tsx';
 import { cleanupTranscript, getSpeechRecognitionCtor, type VoiceRecognitionLike } from './voice.ts';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 
-type Screen = 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'font' | 'colour' | 'material' | 'taste' | 'plan' | 'build' | 'checkpoint';
-const SCREENS: Screen[] = ['idea', 'question', 'readback', 'clarity', 'look', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'checkpoint'];
+type Screen = 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'font' | 'colour' | 'material' | 'taste' | 'plan' | 'build' | 'progress' | 'stopped' | 'checkpoint' | 'sendback' | 'undo' | 'history' | 'export' | 'finished' | 'design';
+const SCREENS: Screen[] = ['idea', 'question', 'readback', 'clarity', 'look', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design'];
+const BUILD_SCREENS: Screen[] = ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design'];
 const STEP_LABELS: Array<[Screen, string]> = [
   ['idea', 'Idea'], ['question', 'Questions'], ['readback', 'Readback'], ['clarity', 'Clarity'], ['look', 'Look'], ['font', 'Font'],
   ['colour', 'Colour'], ['material', 'Material'], ['taste', 'Taste'], ['plan', 'Plan'], ['build', 'Build'],
 ];
 
-const PROGRESS_LINES = [
-  'Reading your plan and .vortex/DESIGN.md.',
-  'Opening the project folder.',
-  'Setting up the page shell.',
-  'Adding the type scale and palette tokens.',
-  'Building the main screen.',
-  'Checking the narrow phone layout.',
-  'Running a quick build check.',
-  'Done. Ready for your review.',
-];
 
 function assetSrc(image: string): string {
   return image.startsWith('/') ? `.${image}` : image;
@@ -109,7 +101,7 @@ function StepRail({ screen, go }: { screen: Screen; go: (screen: Screen) => void
         <button
           key={id}
           type="button"
-          className={screen === id || (screen === 'checkpoint' && id === 'build') ? 'is-on' : ''}
+          className={screen === id || (BUILD_SCREENS.includes(screen) && id === 'build') ? 'is-on' : ''}
           aria-current={screen === id ? 'step' : undefined}
           onClick={() => go(id)}
         >
@@ -149,13 +141,6 @@ export default function Slice2App() {
   const voiceBase = useRef('');
   const [savedPath, setSavedPath] = useState('');
   const [saveNote, setSaveNote] = useState('');
-  const [folderConfirmed, setFolderConfirmed] = useState(startScreen === 'build' || startScreen === 'checkpoint');
-  const [tool, setTool] = useState('opencode');
-  const [customCommand, setCustomCommand] = useState('');
-  const [buildState, setBuildState] = useState<'idle' | 'running' | 'stopped' | 'checkpoint'>(startScreen === 'checkpoint' ? 'checkpoint' : startScreen === 'build' ? 'running' : 'idle');
-  const [buildLines, setBuildLines] = useState<string[]>(startScreen === 'checkpoint' ? PROGRESS_LINES : startScreen === 'build' ? PROGRESS_LINES.slice(0, 3) : []);
-  const [checkpointNote, setCheckpointNote] = useState('');
-  const [buildError, setBuildError] = useState('');
 
   const activeIdea = (idea.trim() || (demo ? SAMPLE_IDEA : '') || 'a new app idea').trim();
   const category = useMemo(() => topCardsFor(activeIdea).category, [activeIdea]);
@@ -165,8 +150,6 @@ export default function Slice2App() {
   const rubric = useMemo(() => scoreRubric(picks), [picks]);
   const selectedTaste = TASTE_CARDS.filter((card) => picks.tasteIds.includes(card.id));
   const designMd = useMemo(() => buildDesignMd(activeIdea, picks, answers), [activeIdea, picks, answers]);
-  const isOpenCodeInstalled = false; // Probed by scripts/slice2-proof.mjs on this machine: opencode is not on PATH.
-  const laneLabel = tool === 'custom' ? 'Custom command' : tool === 'opencode' ? 'OpenCode' : tool === 'claude' ? 'Claude Code' : tool === 'codex' ? 'Codex' : 'Freebuff';
 
   useEffect(() => {
     if (screen !== 'idea') return;
@@ -195,21 +178,6 @@ export default function Slice2App() {
     void save();
     return () => { alive = false; };
   }, [screen, designMd]);
-
-  useEffect(() => {
-    if (buildState !== 'running') return;
-    const timer = window.setInterval(() => {
-      setBuildLines((lines) => {
-        if (lines.length >= PROGRESS_LINES.length) return lines;
-        return [...lines, PROGRESS_LINES[lines.length]];
-      });
-    }, 650);
-    return () => window.clearInterval(timer);
-  }, [buildState]);
-
-  useEffect(() => {
-    if (buildState === 'running' && buildLines.length >= PROGRESS_LINES.length) setBuildState('checkpoint');
-  }, [buildState, buildLines]);
 
   useEffect(() => () => { try { voiceRef.current?.stop(); } catch { /* noop */ } }, []);
 
@@ -280,32 +248,15 @@ export default function Slice2App() {
     if (id === 'vague') setAnswer('look', suggestion);
   }
 
-  function startBuild() {
-    if (!folderConfirmed) {
-      setBuildError('Show the folder and say yes first.');
-      return;
-    }
-    if (tool === 'custom' && !customCommand.trim()) {
-      setBuildError('Type the command to run for the custom lane.');
-      return;
-    }
-    setBuildError('');
-    setCheckpointNote('');
-    setBuildLines([PROGRESS_LINES[0]]);
-    setBuildState('running');
-  }
+  const readbackText = `You want to build ${trimSentence(activeIdea, 'something useful')} for ${trimSentence(answers.who, 'you first')}. It should ${trimSentence(answers.features, 'do the main job well')}. You want it to feel like ${trimSentence(answers.look, 'something calm and clear')}. Done means ${trimSentence(answers.success, 'the main task works end to end')}.`;
+  const buildPlanText = `Build the first working screen for ${trimSentence(activeIdea, 'the idea')}. Core actions: ${trimSentence(answers.features, 'the main job')}. Done means ${trimSentence(answers.success, 'the main task works end to end')}. Never: ${trimSentence(answers.not, 'no filler')}.`;
+  const buildNextSteps = [
+    'Open index.html and check the first screen on desktop and phone widths.',
+    'Replace the sample content with your real data.',
+    'Run the primary action end to end and fix what fails.',
+  ];
+  const folder = context?.cwd || (demo ? 'C:\\Users\\jatin\\Projects\\galaxy-music' : 'C:\\Users\\you\\Projects\\my-app');
 
-  function stopBuild() {
-    if (buildState !== 'running') return;
-    setBuildState('stopped');
-    setBuildLines((lines) => [...lines, 'Stopped by you. Nothing else was run or written.']);
-  }
-
-  function undoBuild() {
-    setCheckpointNote('Undone. The exact previous files are restored.');
-  }
-
-  const folder = context?.cwd || 'C:\\Users\\you\\Projects\\my-app';
   const currentQuestion = QUESTIONS[qIndex];
   const currentId = QUESTION_IDS[qIndex];
   const heard = QUESTION_IDS.slice(0, qIndex).map((id) => ({ id, q: QUESTIONS[QUESTION_IDS.indexOf(id)], a: answers[id] || 'Not sure' }));
@@ -705,83 +656,41 @@ export default function Slice2App() {
                 <div className="s2-actions">
                   <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('taste')}>Change taste cards</button>
                   <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('look')}>Change design</button>
+                  <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('design')}>Open .vortex/DESIGN.md</button>
                   <button type="button" className="s2-btn s2-btn--primary" onClick={() => go('build')}>Build this</button>
                 </div>
               </section>
             )}
 
-            {screen === 'build' && (
-              <section className="s2-card">
-                <span className="s2-micro">BUILD · HEADLESS CODING AGENT</span>
-                <h2 className="simple-title simple-title--sm">Build in your own folder</h2>
-                <div className="s2-folder">
-                  <span className="s2-micro">PROJECT FOLDER</span>
-                  <code id="s2-folder">{folder}</code>
-                  {!folderConfirmed ? (
-                    <button type="button" className="s2-btn s2-btn--ghost s2-btn--sm" onClick={() => setFolderConfirmed(true)}>Yes, build in this folder</button>
-                  ) : (
-                    <span className="s2-ok">Folder confirmed by you. Nothing is written before this yes.</span>
-                  )}
-                </div>
-                <div className="s2-lanes">
-                  <label className="s2-lane"><span className="s2-micro">LANE</span>
-                    <select value={tool} onChange={(event) => { setTool(event.target.value); setBuildState('idle'); setBuildLines([]); setBuildError(''); }}>
-                      <option value="opencode">OpenCode (first)</option>
-                      <option value="claude">Claude Code</option>
-                      <option value="codex">Codex</option>
-                      <option value="freebuff">Freebuff</option>
-                      <option value="custom">Custom command</option>
-                    </select>
-                  </label>
-                  <div className="s2-lane-note">
-                    <strong>{laneLabel}: {tool === 'opencode' && !isOpenCodeInstalled ? 'labeled stub' : tool === 'custom' ? 'your command' : 'labeled stub on this machine'}</strong>
-                    <span>{tool === 'opencode' && !isOpenCodeInstalled ? 'OpenCode is not installed here. The adapter is proven with a labeled stub, and no project files are written.' : 'No live agent is installed on this machine. This lane is a labeled stub and writes no project files.'}</span>
-                    {tool === 'custom' && <input value={customCommand} onChange={(event) => setCustomCommand(event.target.value)} placeholder="e.g. npx opencode run --headless" aria-label="Custom command" />}
-                  </div>
-                </div>
-                <div className="s2-progress" aria-live="polite">
-                  <div className="s2-progress__head">
-                    <span className="s2-micro">PROGRESS</span>
-                    {buildState === 'running' && <button type="button" id="s2-stop" className="s2-btn s2-btn--danger s2-btn--sm" onClick={stopBuild}>Stop</button>}
-                    {buildState === 'checkpoint' && <button type="button" className="s2-btn s2-btn--primary s2-btn--sm" onClick={() => go('checkpoint')}>Open screenshot checkpoint</button>}
-                  </div>
-                  {buildLines.length === 0 ? <p className="s2-note">Plain-English progress lines appear here. No raw JSON.</p> : (
-                    <ol>{buildLines.map((line, index) => <li key={`${index}-${line}`} className={index === buildLines.length - 1 && buildState === 'running' ? 'is-now' : ''}>{line}</li>)}</ol>
-                  )}
-                  {buildState === 'stopped' && <p className="s2-note">Stopped. The process is no longer running.</p>}
-                </div>
-                {buildError && <p className="s2-error" role="alert">{buildError}</p>}
-                <div className="s2-actions">
-                  <button type="button" className="s2-btn s2-btn--primary" onClick={startBuild} disabled={buildState === 'running'}>{buildState === 'running' ? 'Building…' : buildState === 'stopped' ? 'Start again' : 'Start build'}</button>
-                  <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('plan')}>Back to plan</button>
-                </div>
-              </section>
+            {BUILD_SCREENS.includes(screen) && screen !== 'design' && (
+              <BuildFlow
+                screen={screen as BuildScreen}
+                idea={activeIdea}
+                answers={{ ...answers, idea: activeIdea }}
+                readback={readbackText}
+                clarity={clarity}
+                designMd={designMd}
+                plan={buildPlanText}
+                nextSteps={buildNextSteps}
+                selectedTaste={selectedTaste}
+                rubric={rubric}
+                folder={folder}
+                demo={demo}
+                go={(next) => { if (next === 'design') go('design'); else go(next as Screen); }}
+                afterPreview={<PalettePreview picks={picks} />}
+              />
             )}
 
-            {screen === 'checkpoint' && (
+            {screen === 'design' && (
               <section className="s2-card">
-                <span className="s2-micro">SCREENSHOT CHECKPOINT</span>
-                <h2 className="simple-title simple-title--sm">Look at what changed before you keep it</h2>
-                <p className="s2-hint">The labeled stub ended with this checkpoint. Keep it, send it back for one more pass, or undo to the exact previous files.</p>
-                <div className="s2-checkpoint">
-                  <div className="s2-checkpoint__shot" style={{ background: activePalette.ground, color: activePalette.ink, borderColor: activePalette.line }}>
-                    <span style={{ fontFamily: activeFont.labelFamily, color: activePalette.soft }}>{cardById(picks.cardId).name.toUpperCase()} · {activePalette.name.toUpperCase()}</span>
-                    <strong style={{ fontFamily: activeFont.displayFamily }}>{activeIdea}</strong>
-                    <p style={{ color: activePalette.soft }}>Main screen built in the labeled stub lane. Real screenshot of your app appears here after a live lane run.</p>
-                    <button type="button" tabIndex={-1} style={{ background: activePalette.accent, color: contrastRatio(activePalette.ink, activePalette.accent) > 3 ? activePalette.ink : activePalette.ground }}>Primary action</button>
-                  </div>
-                  <div className="s2-checkpoint__side">
-                    <span className="s2-badge">Labeled stub lane</span>
-                    <p><strong>Folder:</strong> <code>{folder}</code></p>
-                    <p><strong>Design file:</strong> <code>.vortex/DESIGN.md</code> saved with hex values, fonts and card names.</p>
-                    <p><strong>Lane:</strong> {laneLabel} · labeled stub, no live agent installed.</p>
-                    <div className="s2-actions">
-                      <button type="button" className="s2-btn s2-btn--primary" onClick={() => setCheckpointNote('Kept. The build stays in your folder.')}>Keep</button>
-                      <button type="button" className="s2-btn s2-btn--ghost" onClick={() => setCheckpointNote('Sent back. One more pass will run with your notes.')}>Send back</button>
-                      <button type="button" className="s2-btn s2-btn--danger" onClick={undoBuild}>Undo</button>
-                    </div>
-                    {checkpointNote && <p className="s2-ok" role="status">{checkpointNote}</p>}
-                  </div>
+                <span className="s2-micro">DESIGN FILE · READABLE BY YOU AND ANY AGENT</span>
+                <h2 className="simple-title simple-title--sm">.vortex/DESIGN.md</h2>
+                <p className="s2-hint">Path: <code>.vortex/DESIGN.md</code> inside the chosen project folder. The Build step and every agent read these hex values, font names and card names.</p>
+                <p className="s2-ok" role="status">{saveNote || (savedPath ? `Saved to ${savedPath}` : 'Saved by the plan screen.')}</p>
+                <pre className="s3-design-md">{designMd}</pre>
+                <div className="s2-actions">
+                  <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('plan')}>Back to plan</button>
+                  <button type="button" className="s2-btn s2-btn--primary" onClick={() => go('build')}>Build this</button>
                 </div>
               </section>
             )}
