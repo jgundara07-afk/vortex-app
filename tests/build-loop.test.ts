@@ -33,7 +33,7 @@ describe('V14 slice 3 build loop', () => {
   it('defines five lanes plus a labeled stub, each with a command, install line and args', () => {
     expect(LANE_ORDER).toEqual(['opencode', 'claude', 'codex', 'freebuff', 'custom', 'stub']);
     expect(LANES.opencode.command).toBe('opencode');
-    expect(LANES.claude.command).toBe('codex' === 'codex' ? 'claude' : 'claude');
+    expect(LANES.claude.command).toBe('claude');
     expect(LANES.codex.command).toBe('codex');
     expect(LANES.freebuff.command).toBe('freebuff');
     expect(LANES.stub.install).toContain('Proof only');
@@ -110,6 +110,7 @@ describe('V14 slice 3 build loop', () => {
     expect(result.ok).toBe(true);
     const manifest = result.manifest!;
     expect(Object.keys(manifest.files).sort()).toEqual(Object.keys(before).sort());
+    // Simulate a live agent edit after the stub: change an existing file and add one more.
     writeFileSync(join(dir, 'README.md'), '# My project\n\nAgent edited this.\n', 'utf8');
     writeFileSync(join(dir, 'agent-extra.txt'), 'extra\n', 'utf8');
     expect(hashProject(dir)['README.md']).not.toBe(before['README.md']);
