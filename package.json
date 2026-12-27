@@ -1,16 +1,20 @@
 {
   "name": "vortex",
   "private": true,
-  "version": "13.0.0",
+  "version": "14.0.0",
   "bin": {
     "vortex": "./bin/vortex.mjs"
   },
-  "description": "Vortex V13 - terminal app, slash adapters and prompt compiler from idea to PRD, developer prompt, reference pack and iteration loop.",
+  "description": "Vortex V14 - standalone desktop app window, slash adapters and prompt compiler from idea to PRD, developer prompt, reference pack and iteration loop.",
   "type": "module",
   "scripts": {
     "start": "node bin/start.mjs",
+    "postinstall": "npm run build",
     "dev": "vite --host 0.0.0.0 --port 3000",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build --base=./",
+    "desktop:build": "node scripts/make-icons.mjs && npm run build && tauri build",
+    "desktop:window": "electron desktop/electron/main.cjs",
+    "tauri": "tauri",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
@@ -40,10 +44,12 @@
   "devDependencies": {
     "@eslint/js": "^9.39.2",
     "@playwright/test": "^1.66.1",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "electron": "^45.8.2",
     "eslint": "^9.39.2",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0",

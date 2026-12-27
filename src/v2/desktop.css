@@ -1,0 +1,44 @@
+/* Desktop shell additions only. The four-screen UI keeps its tokens and layout in v2.css. */
+.simple-shelllabel {
+  margin-left: auto;
+  padding: 3px 7px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 3px;
+  color: var(--v2-soft);
+  font-family: var(--v2-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.simple-actions .v2-btn--ghost {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .simple-main--idea {
+    padding-top: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .simple-main--idea:has(#simple-cancel) {
+    padding-bottom: 16px;
+  }
+  .simple-actions .v2-btn--ghost {
+    width: auto;
+    min-height: 0;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 1px solid var(--v2-line-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--v2-soft);
+    font-size: 14px;
+  }
+}

@@ -1,9 +1,14 @@
 ---
-description: Turn a rough idea or edit into a Vortex spec and developer prompt
+description: Open the Vortex app window for a rough idea, then build from the finished prompt
 ---
 
-!`node bin/vortex.mjs "$ARGUMENTS" --tool opencode --out .vortex --stdout`
+!`vortex launch --tool opencode --idea "$ARGUMENTS" --return-file .vortex/VORTEX-PROMPT.md`
 
-The command above ran the local Vortex compiler. No model key is used. Its standard output is the developer prompt in this message.
+The command above opens the standalone Vortex desktop app window with the idea filled in. No localhost page is used. If `vortex` is not found, run `vortex doctor` and stop.
 
-Follow that prompt exactly: build the first working version, do not add features outside Scope, run every command in Part 11, and reply with the four blocks from Part 12.
+When the window closes:
+
+- If the command printed `Vortex cancelled` or `.vortex/CANCELLED` exists, report cancelled and do nothing.
+- If `.vortex/DONE` exists, read `.vortex/VORTEX-PROMPT.md` in full, plus `.vortex/REFERENCES.md` and `.vortex/VORTEX-SPEC.md`. Do not compress or summarize the prompt.
+
+Follow that prompt exactly: build the first working version, do not add features outside Scope, run every acceptance command, take the screenshot or terminal checkpoint, report percentage, blocked and decision needed, then stop and wait.
