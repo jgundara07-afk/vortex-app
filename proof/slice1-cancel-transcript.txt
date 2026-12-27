@@ -1,4 +1,7 @@
-# Slice 1 cancel proof
+# V13 fixture: cancel proof (not V14 slice 1 proof)
+
+Captured 2026-12-25 on V13.0.0. Kept for history only. V14 slice 1 proof is in
+`proof/slice1-window-proof.txt` and `proof/slice1-doctor.txt`.
 
 First Ctrl+C:
 {
