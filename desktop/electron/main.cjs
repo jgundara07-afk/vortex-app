@@ -80,6 +80,110 @@ ipcMain.handle('vortex:save-design', async (_event, markdown) => {
   }
 });
 
+// ---- Slice 3 build loop bridge. All writes go through build-core.mjs and stay inside the chosen folder. ----
+let activeBuild = null; // { controller, sender }
+function buildCore() {
+  return import('./build-core.mjs');
+}
+function senderWindow(event) {
+  return BrowserWindow.fromWebContents(event.sender) || BrowserWindow.getAllWindows()[0] || null;
+}
+function checkedProject(projectDir) {
+  if (typeof projectDir !== 'string' || !projectDir.trim()) return '';
+  const abs = path.resolve(projectDir);
+  try {
+    if (!fs.statSync(abs).isDirectory()) return '';
+  } catch {
+    return '';
+  }
+  return abs;
+}
+
+ipcMain.handle('vortex:build-lanes', async (_event, customCommand) => {
+  const core = await buildCore();
+  return { ok: true, lanes: core.detectLanes(typeof customCommand === 'string' ? customCommand : '') };
+});
+
+ipcMain.handle('vortex:build-start', async (event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, refused: true, message: 'Choose an existing project folder first. Vortex did not write anything.' };
+  if (request?.folderConfirmed !== true) return { ok: false, refused: true, message: 'Show the folder and get one yes first. Vortex did not write anything.' };
+  if (activeBuild) return { ok: false, refused: true, message: 'A build is already running. Stop it first.' };
+  const controller = new AbortController();
+  activeBuild = { controller, sender: event.sender };
+  const win = senderWindow(event);
+  const onEvent = (payload) => {
+    if (!win || win.isDestroyed()) return;
+    try { win.webContents.send('vortex:build-event', payload); } catch { /* window closed */ }
+  };
+  try {
+    const result = await core.runBuild({
+      projectDir, lane: String(request?.lane || 'opencode'), customCommand: String(request?.customCommand || ''),
+      ctx: request?.ctx || {}, onEvent, signal: controller.signal, delayMs: request?.delayMs,
+    });
+    return result;
+  } catch (error) {
+    return { ok: false, message: error instanceof Error ? error.message : String(error) };
+  } finally {
+    if (activeBuild && activeBuild.controller === controller) activeBuild = null;
+  }
+});
+
+ipcMain.handle('vortex:build-stop', async () => {
+  if (!activeBuild) return { ok: true, stopped: false };
+  activeBuild.controller.abort();
+  return { ok: true, stopped: true };
+});
+
+ipcMain.handle('vortex:snapshot-restore', async (_event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, restored: 0, removed: 0, verified: 0, mismatches: [], error: 'No project folder chosen.' };
+  try {
+    return core.restoreSnapshot(projectDir, String(request?.turn || ''));
+  } catch (error) {
+    return { ok: false, restored: 0, removed: 0, verified: 0, mismatches: [], error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
+ipcMain.handle('vortex:history', async (_event, projectDir) => {
+  const core = await buildCore();
+  const dir = checkedProject(projectDir);
+  if (!dir) return { ok: false, turns: [] };
+  return { ok: true, turns: core.readHistory(dir), snapshots: core.listSnapshots(dir) };
+});
+
+ipcMain.handle('vortex:export', async (_event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, error: 'No project folder chosen.' };
+  try {
+    return core.exportForTool({ projectDir, tool: String(request?.tool || 'codex'), ctx: request?.ctx || {} });
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
+ipcMain.handle('vortex:finished', async (_event, request) => {
+  const core = await buildCore();
+  const projectDir = checkedProject(request?.projectDir);
+  if (!projectDir) return { ok: false, files: [], history: [], projectDir: '', lane: 'stub', nextCommand: '', nextCommandLabel: '' };
+  return core.finishedSummary({ projectDir, lane: String(request?.lane || 'stub') });
+});
+
+ipcMain.handle('vortex:read-design', async (_event, projectDir) => {
+  const core = await buildCore();
+  const dir = checkedProject(projectDir);
+  if (!dir) return { ok: false, content: '', path: '.vortex/DESIGN.md' };
+  const file = core.inside(dir, '.vortex/DESIGN.md');
+  try {
+    return { ok: true, content: fs.readFileSync(file, 'utf8'), path: '.vortex/DESIGN.md' };
+  } catch {
+    return { ok: false, content: '', path: '.vortex/DESIGN.md' };
+  }
+});
+
 ipcMain.on('vortex:cancel', () => {
   markCancelled();
   for (const win of BrowserWindow.getAllWindows()) win.close();

@@ -1,4 +1,4 @@
-// Exposes the launch context, one cancel action and one design-file save to the React UI.
+// Exposes the launch context, cancel, DESIGN.md save and the slice 3 build bridge to the React UI.
 const { contextBridge, ipcRenderer } = require('electron');
 
 let context = {};
@@ -21,4 +21,19 @@ contextBridge.exposeInMainWorld('vortexDesktop', {
   canCancel: true,
   cancel: () => ipcRenderer.send('vortex:cancel'),
   saveDesign: (markdown) => ipcRenderer.invoke('vortex:save-design', markdown),
+  build: {
+    lanes: (customCommand) => ipcRenderer.invoke('vortex:build-lanes', customCommand || ''),
+    start: (request) => ipcRenderer.invoke('vortex:build-start', request),
+    stop: () => ipcRenderer.invoke('vortex:build-stop'),
+    restore: (projectDir, turn) => ipcRenderer.invoke('vortex:snapshot-restore', { projectDir, turn }),
+    history: (projectDir) => ipcRenderer.invoke('vortex:history', projectDir),
+    exportAgent: (request) => ipcRenderer.invoke('vortex:export', request),
+    finished: (projectDir, lane) => ipcRenderer.invoke('vortex:finished', { projectDir, lane }),
+    readDesign: (projectDir) => ipcRenderer.invoke('vortex:read-design', projectDir),
+    onEvent: (handler) => {
+      const listener = (_event, payload) => handler(payload);
+      ipcRenderer.on('vortex:build-event', listener);
+      return () => ipcRenderer.removeListener('vortex:build-event', listener);
+    },
+  },
 });

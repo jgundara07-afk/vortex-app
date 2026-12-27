@@ -12,6 +12,41 @@ export interface DesktopContext {
   canCancel: boolean;
 }
 
+export interface LaneInfo {
+  id: string; name: string; command: string; installed: boolean; live: boolean; labeled: boolean;
+  version: string; path: string; install: string; argsPreview: string;
+}
+export interface BuildEvent {
+  type: string; line?: string; kind?: string; step?: string; elapsedMs?: number; filesChanged?: number;
+  turn?: string; snapshotId?: string; lane?: string; labeled?: boolean; ok?: boolean; message?: string;
+  diff?: { added: string[]; changed: string[]; removed: string[]; diffLines: number; filesChanged: number };
+  manifest?: { turn: string; snapshotId: string; createdAt: string; files: Record<string, string>; sizes?: Record<string, number> };
+  historyEntry?: BuildHistoryEntry;
+}
+export interface BuildHistoryEntry {
+  number?: number; turn: string; snapshotId: string; lane: string; labeled: boolean; status: string;
+  startedAt: string; filesChanged: number; note: string; added?: string[]; changed?: string[]; removed?: string[];
+  diffLines?: number; finishedAt?: string;
+}
+export interface RestoreResult {
+  ok: boolean; turn: string; snapshotId?: string; restored: number; removed: number; verified: number;
+  mismatches: string[]; files?: number; error?: string;
+}
+export interface BuildResult extends BuildEvent {
+  stopped?: boolean; refused?: boolean; failed?: boolean; projectDir?: string; elapsedMs?: number; exitCode?: number;
+}
+export interface BuildBridge {
+  lanes: (customCommand?: string) => Promise<{ ok: boolean; lanes: Record<string, LaneInfo> }>;
+  start: (request: Record<string, unknown>) => Promise<BuildResult>;
+  stop: () => Promise<{ ok: boolean; stopped: boolean }>;
+  restore: (projectDir: string, turn: string) => Promise<RestoreResult>;
+  history: (projectDir: string) => Promise<{ ok: boolean; turns: BuildHistoryEntry[]; snapshots?: unknown[] }>;
+  exportAgent: (request: Record<string, unknown>) => Promise<{ ok: boolean; tool?: string; file?: string; path?: string; command?: string; purpose?: string; content?: string; error?: string }>;
+  finished: (projectDir: string, lane: string) => Promise<{ ok: boolean; projectDir: string; files: string[]; history: BuildHistoryEntry[]; lane: string; nextCommand: string; nextCommandLabel: string }>;
+  readDesign: (projectDir: string) => Promise<{ ok: boolean; content: string; path: string }>;
+  onEvent: (handler: (event: BuildEvent) => void) => () => void;
+}
+
 interface DesktopBridge {
   idea?: string;
   cwd?: string;
@@ -21,6 +56,7 @@ interface DesktopBridge {
   canCancel?: boolean;
   cancel?: () => void;
   saveDesign?: (markdown: string) => Promise<{ ok: boolean; path?: string; error?: string }>;
+  build?: BuildBridge;
 }
 
 declare global {
