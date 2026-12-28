@@ -35,6 +35,16 @@ export { PACK_ID as BOOKING_SERVICE_PACK_ID, bookingScreensAndScope } from './pa
 export { buildPixel16Bit, pixelContrastPairs, contrastPrecise, ratioText } from './packs/style/pixel16bit.ts';
 export { buildDefaultStyle } from './packs/style/defaultStyle.ts';
 export { buildStylePack, SHIPPED_STYLE_PACK_IDS, STYLE_SPECS, styleSpecById, chooseStylePack } from './packs/style/index.ts';
+export { parseDump, mergeDumpIntoAnswers, dumpFillEvidence, DUMP_QUESTION_ORDER, dumpRawAnswers } from './dump.ts';
+export type { DumpParse, DumpFill, DumpCapture, DumpAnswerId } from './dump.ts';
+export { buildSignalReadback, readbackPlainLines } from './readback.ts';
+export type { SignalReadback, ReadbackLine, ReadbackKind } from './readback.ts';
+export { buildDirections, packObeysColourBans, directionIsCoherent } from './directions.ts';
+export type { DesignDirection } from './directions.ts';
+export { parseCustomHexes, describePalette, extractPaletteFromPixels, applyPaletteInput, contrastOf } from './palette.ts';
+export { proAxesFor } from './proAxes.ts';
+export type { ProAxis, ProAxesView } from './proAxes.ts';
+export { buildScalingPlan, applyScalingToArchitecture, applyScalingToNodes, scalingPromptLines, isMultiUserBrief } from './scaling.ts';
 
 export interface CompileResult {
   graph: VortexGraph;

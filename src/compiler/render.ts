@@ -9,10 +9,12 @@ import type {
   DecisionNode,
   PaletteToken,
   PromptGraph,
+  ScalingPlan,
   TypeRole,
   VortexGraph,
 } from './types.ts';
 import { BLANK_DEFAULTS, QUESTION_LABELS, normalizeAnswers } from './signals.ts';
+import { scalingPromptLines } from './scaling.ts';
 
 export const PROMPT_HEADINGS = [
   '# ROLE AND MISSION-CRITICAL DIRECTIVE',
@@ -25,6 +27,7 @@ export const PROMPT_HEADINGS = [
   '# 5. DATA, STATE, FILES, COMMANDS',
   '# 6. ANTI-SLOP AND QUALITY BAR',
   '# 7. CHECKPOINT SELF-VERIFICATION PIPELINE',
+  '# 8. SCALING AND CONCURRENCY',
   '# ACCEPTANCE TEST AND REPORT',
 ] as const;
 
@@ -211,6 +214,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     `Aesthetic: ${d.aestheticName}. ${d.aestheticSummary}`,
     `Style pack: ${d.fallbackLabel}.`,
     `Palette tokens, exact hex: ${d.tokens.map((t) => `--${t.name}: ${t.hex} (${t.role})`).join(', ')}.`,
+    ...(d.paletteProvenance?.length ? [`Palette provenance (explicit or style-pack): ${d.paletteProvenance.map((p) => `${p.name} ${p.hex} [${p.provenance}; ${p.source}]`).join('; ')}.`] : []),
     'Contrast pairs, verified:',
     ...d.contrastPairs.map((p) => `- ${p.pair} ${p.ratio}: ${p.use}`),
     'Typography, named fonts with licences:',
@@ -315,6 +319,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
       out,
     },
     stack: stackLines,
+    scaling: scalingPromptLines(graph.scaling),
     edgeCases,
     featureMatrix,
     designSystem,
@@ -405,6 +410,10 @@ export function renderPromptText(prompt: PromptGraph): string {
     '',
     ...prompt.checkpoints.map((c) => line(`- ${c}`)),
     '',
+    `# 8. SCALING AND CONCURRENCY`,
+    '',
+    ...prompt.scaling,
+    '',
     `# ACCEPTANCE TEST AND REPORT`,
     '',
     ...prompt.acceptance,
@@ -448,6 +457,7 @@ export function renderDesignMd(graph: VortexGraph): string {
     '## Palette tokens',
     tokensBlock(d.tokens),
     '',
+    ...(d.paletteProvenance?.length ? ['## Palette provenance', ...d.paletteProvenance.map((p) => `- ${p.name}: ${p.hex} — ${p.provenance} (${p.source})`), ''] : []),
     '## Contrast pairs',
     contrastBlock(d.contrastPairs),
     '',
@@ -597,6 +607,8 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     `Runtime: ${a.stack.runtime}`,
     ...a.stack.choices.map((c) => `- **${c.job}**: ${c.name}. Why: ${c.why} Licence: ${c.licence}. Rejected: ${c.rejected.join(', ')}. Revisit: ${c.revisit}.`),
     `Rejected as defaults: ${a.stack.rejected.join('; ')}`,
+    `Scaling label: ${graph.scaling.label} — ${graph.scaling.reason}`,
+    ...scalingPromptLines(graph.scaling),
     '',
     '## 13. File tree and module boundaries',
     '```text',
@@ -681,6 +693,7 @@ export interface InferenceJson {
   assumptions: Array<{ id: string; label: string; value: string; source: string; confidence: string; editable: boolean }>;
   bans: Array<{ value: string; evidence: Array<{ answerId: string; quote: string }> }>;
   honesty: { domainSpecificity: string; redirect: boolean };
+  scaling: ScalingPlan;
   conflicts: Array<{ id: string; topic: string; winner: string; loser: string; resolution: string; resolved: boolean; question?: string }>;
   precedenceOrder: string[];
   clarifyingQuestions: string[];
@@ -729,6 +742,7 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
         : `domain pack: ${graph.domainPackIds.join(', ')}`,
       redirect: Boolean(graph.architecture.redirect?.length),
     },
+    scaling: graph.scaling,
     conflicts: graph.conflicts,
     precedenceOrder: ['safety-legal', 'explicit-ban', 'explicit-want', 'timebox', 'domain-pack', 'style-pack', 'model', 'taste'],
     clarifyingQuestions: graph.clarifyingQuestions,

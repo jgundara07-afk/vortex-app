@@ -260,6 +260,13 @@ export interface TypeRole {
   fallback: string;
 }
 
+export interface PaletteProvenance {
+  name: string;
+  hex: string;
+  provenance: 'explicit' | 'style-pack';
+  source: string;
+}
+
 export interface ReferenceSpec {
   name: string;
   role: string;
@@ -291,6 +298,9 @@ export interface DesignGraph {
   references: ReferenceSpec[];
   traits: string[];
   screenshotChecks: string[];
+  /** Every palette value says whether it is explicit (user hex/words/image) or comes from the style pack. */
+  paletteProvenance?: Array<{ name: string; hex: string; provenance: 'explicit' | 'style-pack'; source: string }>;
+  paletteMode?: 'style-pack' | 'custom-hex' | 'describe' | 'extract';
   /** Known clashes with other packs or domains and which side yields. */
   compatConflicts?: string[];
   /** One reproducible eval brief for this style pack. */
@@ -305,7 +315,26 @@ export interface DesignGraph {
   };
 }
 
+export interface ScalingPlan {
+  label: 'single-user' | 'multi-user';
+  reason: string;
+  asks: Array<{ id: string; question: string; assumed: string }>;
+  cache: string[];
+  jobs: string[];
+  indexes: string[];
+  pagination: string[];
+  rateLimits: string[];
+  pooling: string;
+  statelessApi: string;
+  objectStorage: string;
+  observability: string[];
+  loadTests: string[];
+  costCaps: string[];
+  edgeCases: EdgeCaseSpec[];
+}
+
 export interface PromptGraph {
+  scaling: string[];
   title: string;
   role: string;
   roleDetail: string;
@@ -392,6 +421,7 @@ export interface VortexGraph {
   bans: Signal[];
   conflicts: ConflictRecord[];
   clarifyingQuestions: string[];
+  scaling: ScalingPlan;
   outputs: CompiledOutputs;
 }
 
@@ -417,6 +447,12 @@ export interface CompileInput {
   answers: Partial<Record<AnswerId | 'idea' | 'not' | 'specifics', string>> & { name?: string };
   name?: { value?: string; status?: 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped' };
   picks?: CompilePicks;
+  /** Dump-first free text, links and image notes. Parsed before the nine questions. */
+  dump?: string;
+  /** A direction the user picked from the three coherent directions. */
+  stylePackId?: string;
+  /** Palette given one of three ways: custom hex, described words, or pixels extracted from an image. */
+  paletteInput?: { mode: 'custom-hex' | 'describe' | 'extract'; value: string | number[]; imageName?: string };
 }
 
 export interface LintCheck {

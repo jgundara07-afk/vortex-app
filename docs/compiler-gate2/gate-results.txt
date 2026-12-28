@@ -1,0 +1,19 @@
+golden-learning-game: PASS 29/29 gates; scaling=single-user; style=pixel-16bit; domain=learning-game; shape=game
+heldout-music-vinyl: PASS 27/27 gates; scaling=single-user; style=default-clean; domain=music-library; shape=player
+non-software-cinema: PASS 18/18 gates; scaling=single-user; style=handmade; domain=generic-web-app; shape=non-software
+multi-user-team-board: PASS 28/28 gates; scaling=multi-user; style=minimal-utility; domain=generic-web-app; shape=tracker
+single-user-reading-tracker: PASS 28/28 gates; scaling=single-user; style=minimal-utility; domain=booking-service; shape=workflow
+dump: 8 fills, links=1, imageNotes=1, every quote exact=true
+readback: understood=13, assumed=9, unknown=4, dump line who=dump
+directions: 3; packs=pixel-16bit,bright-playful,editorial-paper; recommended=pixel-16bit (Matches the look you asked for ("simple, pixel art, Super Nintendo or Sega Genesis peak.") and keeps the one-day scope.)
+directions non-software: 0 (This is not a software idea. No design directions are shown; the redirect block stays unchanged.)
+palette custom-hex: PASS ground=#F4EFE6[explicit] surface=#F5F0E8[explicit] ink=#102A2E[explicit] soft=#55605B[style-pack] accent=#E4572E[explicit] line=#BBBEB8[explicit]
+palette describe: PASS ground=#FFF7E8[explicit] surface=#FFFFFF[style-pack] ink=#1E1C18[explicit] soft=#55605B[style-pack] accent=#D6336C[explicit] line=#DCE1DD[style-pack]
+palette extract: PASS ground=#103030[explicit] surface=#F0F0E0[explicit] ink=#F0F0E0[explicit] soft=#ADB6AB[explicit] accent=#E05030[explicit] line=#48605C[explicit]
+pro minimal-utility: axes=tokens,typography,layout,material,motion,effects,sound,bans,references; hidden=7
+pro pixel-16bit: axes=tokens,typography,layout,material,motion,effects,sound,bans,pixel-assets; hidden=7
+fixture golden-learning-game: scaling-label PASS — Single-user label in prompt and INFERENCE.json; SQLite stated; no shared Redis/PostgreSQL specs and no multi-user label.
+fixture heldout-music-vinyl: scaling-label PASS — Single-user label in prompt and INFERENCE.json; SQLite stated; no shared Redis/PostgreSQL specs and no multi-user label.
+fixture non-software-cinema: scaling-label N/A (redirect branch, label single-user: single-user)
+fixture multi-user-team-board: scaling-label PASS — Multi-user label in prompt and INFERENCE.json; PostgreSQL, Redis, queue, cache TTL and invalidation present; no single-user label and no SQLite.
+fixture single-user-reading-tracker: scaling-label PASS — Single-user label in prompt and INFERENCE.json; SQLite stated; no shared Redis/PostgreSQL specs and no multi-user label.

@@ -1,0 +1,1154 @@
+{
+  "version": 1,
+  "fidelity": {
+    "deterministic": true,
+    "modelLane": "off",
+    "label": "Built from Vortex rules. No model lane ran."
+  },
+  "classification": {
+    "domain": "productivity-tracker",
+    "shape": "tracker",
+    "confidence": "low",
+    "alternatives": [
+      {
+        "id": "productivity-tracker",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      },
+      {
+        "id": "social-community",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      }
+    ],
+    "domainPackIds": [
+      "generic-web-app"
+    ],
+    "stylePackIds": [
+      "minimal-utility"
+    ],
+    "genericFallback": true,
+    "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+  },
+  "name": {
+    "value": "Team Task Board Where",
+    "provenance": "working-title",
+    "slug": "team-task-board-where"
+  },
+  "domainPackIds": [
+    "generic-web-app"
+  ],
+  "stylePackIds": [
+    "minimal-utility"
+  ],
+  "stackRecipeId": "static-web-local",
+  "counts": {
+    "nodes": 46,
+    "nonEchoNodes": 44,
+    "assumptions": 3,
+    "bans": 2,
+    "signals": 9
+  },
+  "signals": [
+    {
+      "id": "sig.1",
+      "kind": "intent",
+      "value": "productivity tracker",
+      "normalized": "domain:productivity-tracker",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a team task board where 500 people sign in and upload files with realtime comments"
+        }
+      ]
+    },
+    {
+      "id": "sig.2",
+      "kind": "user",
+      "value": "our team of 500 people across three offices",
+      "normalized": "user:primary",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "our team of 500 people across three offices"
+        }
+      ]
+    },
+    {
+      "id": "sig.3",
+      "kind": "style",
+      "value": "minimal utility, calm and clear",
+      "normalized": "look-cue:minimal utility, calm an",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "minimal utility, calm and clear"
+        }
+      ]
+    },
+    {
+      "id": "sig.4",
+      "kind": "success",
+      "value": "Fifty people use it at the same time and every task change appears for everyone within two seconds",
+      "normalized": "success:line",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "Fifty people use it at the same time and every task change appears for everyone within two seconds"
+        }
+      ]
+    },
+    {
+      "id": "sig.5",
+      "kind": "ban",
+      "value": "ads",
+      "normalized": "ban:no ads",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads, no tracking"
+        }
+      ]
+    },
+    {
+      "id": "sig.6",
+      "kind": "ban",
+      "value": "tracking",
+      "normalized": "ban:no tracking",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads, no tracking"
+        }
+      ]
+    },
+    {
+      "id": "sig.7",
+      "kind": "skill",
+      "value": "Builder",
+      "normalized": "skill:builder",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Builder"
+        }
+      ]
+    },
+    {
+      "id": "sig.8",
+      "kind": "timebox",
+      "value": "one day",
+      "normalized": "timebox:one day",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ]
+    },
+    {
+      "id": "sig.9",
+      "kind": "constraint",
+      "value": "Every person has an account; data is shared per workspace.",
+      "normalized": "scope:later-cue",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "Every person has an account; data is shared per workspace"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent.primary",
+      "kind": "intent",
+      "label": "Primary intent",
+      "value": "a team task board where 500 people sign in and upload files with realtime comments",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a team task board where 500 people sign in and upload files with realtime comments"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "classification",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.filler",
+      "kind": "ban",
+      "label": "No filler ban",
+      "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads, no tracking."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "content",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.ads",
+      "kind": "ban",
+      "label": "User ban: ads",
+      "value": "Never include: ads.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads, no tracking"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.tracking",
+      "kind": "ban",
+      "label": "User ban: tracking",
+      "value": "Never include: tracking.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads, no tracking"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "timebox.primary",
+      "kind": "constraint",
+      "label": "Timebox",
+      "value": "one day",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "skill.level",
+      "kind": "constraint",
+      "label": "Builder skill level",
+      "value": "Builder",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Builder"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope",
+        "ux"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "answer.user",
+      "kind": "intent",
+      "label": "Who it is for",
+      "value": "our team of 500 people across three offices",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "our team of 500 people across three offices"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "answer.success",
+      "kind": "intent",
+      "label": "Success as stated",
+      "value": "Fifty people use it at the same time and every task change appears for everyone within two seconds.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "Fifty people use it at the same time and every task change appears for everyone within two seconds."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "name.working-title",
+      "kind": "assumption",
+      "label": "Working title (editable assumption)",
+      "value": "Team Task Board Where",
+      "source": "default",
+      "evidence": [],
+      "confidence": "low",
+      "affects": [
+        "title",
+        "screens.title",
+        "share",
+        "slug"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "look.minimal-utility",
+      "kind": "style",
+      "label": "Explicit look: Minimal utility",
+      "value": "Minimal utility: off-white canvas, white sheets with hairline borders, forest green action, Instrument Sans headings, airy list rows, sand highlight.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "minimal utility, calm and clear"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.pack",
+      "kind": "design",
+      "label": "Style pack",
+      "value": "Minimal utility: Soft Scandinavian calm: an off-white canvas, quiet grey-green ink, one forest accent and precise spacing. Every element earns its place, and nothing decorative competes with the task.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:aesthetic",
+      "confidence": "high",
+      "affects": [
+        "design",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.tokens",
+      "kind": "design",
+      "label": "Palette tokens",
+      "value": "ground #F5F6F3, surface #FFFFFF, ink #1C2320, soft #55605B, accent #2F6F5E, sand #EDE7DB, line #DCE1DD",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:tokens",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.contrast",
+      "kind": "design",
+      "label": "Contrast pairs",
+      "value": "ink on ground 14.77:1; ink on surface 16.02:1; soft on surface 6.54:1; accent on surface 5.91:1; ink on sand 13.01:1",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:contrast",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "accessibility"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.typography",
+      "kind": "design",
+      "label": "Typography roles",
+      "value": "Display: Instrument Sans (SIL Open Font License); Body: Inter (SIL Open Font License); Label: IBM Plex Mono (SIL Open Font License)",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:typography",
+      "confidence": "high",
+      "affects": [
+        "design.typography"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.layout",
+      "kind": "design",
+      "label": "Layout and targets",
+      "value": "Quiet single column or two-column utility layout: max-width 1120px, 24px gutter, 40px section spacing. Cards use radius 10px, 1px line border and no shadow; one primary action per screen, secondary actions are plain text. Lists are airy rows with 12px vertical padding and a right-aligned action or status. Phone stacks cleanly with 20px margins, 16px body text and 48px targets.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:layout",
+      "confidence": "high",
+      "affects": [
+        "design.layout",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.rendering",
+      "kind": "design",
+      "label": "Rendering and material",
+      "value": "Flat surfaces, hairline borders and crisp text; no gradients, no glass, no shadows beyond one 1px inset on inputs. Icons are one 24px line family with 1.5px stroke. Matte paper and soft-touch white panels; one warm sand highlight and one forest accent. Selected states use a sand fill plus an accent left bar, not glow.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:rendering",
+      "confidence": "high",
+      "affects": [
+        "design.material",
+        "design.effects"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.motion",
+      "kind": "design",
+      "label": "Motion",
+      "value": "150 to 220ms fades and 4px slides; no decorative loops. Reduced motion removes the slide and keeps an instant state change.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:motion",
+      "confidence": "high",
+      "affects": [
+        "design.motion"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.sound",
+      "kind": "design",
+      "label": "Sound",
+      "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:sound",
+      "confidence": "high",
+      "affects": [
+        "design.sound"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.bans",
+      "kind": "design",
+      "label": "Style bans",
+      "value": "No gradient buttons, no glassmorphism, no card shadow stacks and no purple. No decorative illustrations, no stock photos of people and no emoji as interface icons. No more than two font families visible on one screen.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:bans",
+      "confidence": "high",
+      "affects": [
+        "lint",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "scaling.label",
+      "kind": "constraint",
+      "label": "Scaling label",
+      "value": "multi-user: explicit multi-user cue: \"team\"",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:scaling",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "data-storage",
+        "edge-cases",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.data-store",
+      "kind": "system",
+      "label": "Local data store",
+      "value": "Load, validate, save and migrate the shared workspace record with schemaVersion; every write saves after the action.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:data-store",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "screens.home"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.search-filter",
+      "kind": "system",
+      "label": "Search, filter and sort",
+      "value": "Text and tag filter with sort by title or updatedAt and deterministic tie-break by id.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:search-sort",
+      "confidence": "high",
+      "affects": [
+        "screens.list"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.validation",
+      "kind": "system",
+      "label": "Validation and recovery",
+      "value": "Inline validation with plain messages; imported JSON validated before replace; corrupted data kept under a backup key.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:validation",
+      "confidence": "high",
+      "affects": [
+        "screens.form",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.export-import",
+      "kind": "system",
+      "label": "Export and import",
+      "value": "One JSON file with schema version and checksum; import validates and backs up before replacing.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:export-import",
+      "confidence": "high",
+      "affects": [
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.search-sort",
+      "kind": "algorithm",
+      "label": "Deterministic search and sort",
+      "value": "Case-insensitive filter on title, notes and tags; sort by chosen key with id tie-break.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:search-sort",
+      "confidence": "high",
+      "affects": [
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.validation",
+      "kind": "algorithm",
+      "label": "Item validation rule",
+      "value": "Title required, max 120 chars; status enum; tags trimmed and lowercase; invalid forms never save.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:validation",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.export-checksum",
+      "kind": "algorithm",
+      "label": "Export checksum rule",
+      "value": "Export includes schemaVersion and checksum; import verifies both and keeps a backup before replacement.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:export-import",
+      "confidence": "high",
+      "affects": [
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.app-data",
+      "kind": "entity",
+      "label": "AppData entity",
+      "value": "AppData { schemaVersion, items, collections, tags, views, settings } is the single stored document.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:entities",
+      "confidence": "high",
+      "affects": [
+        "data"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.item",
+      "kind": "entity",
+      "label": "Item entity",
+      "value": "Item { id, title, notes, status, tags, createdAt, updatedAt } with unique id and required title.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:entities",
+      "confidence": "high",
+      "affects": [
+        "screens.detail",
+        "screens.form"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.local-first",
+      "kind": "constraint",
+      "label": "Multi-user shared data",
+      "value": "Version one saves to PostgreSQL through the stateless API with tenant isolation; Redis caches reads and runs the queue. Accounts are required for shared records.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:local-first",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.no-placeholder-data",
+      "kind": "constraint",
+      "label": "No placeholder rows",
+      "value": "Empty state explains the first action; no sample rows, fake metrics or placeholder copy ship.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:no-placeholder",
+      "confidence": "high",
+      "affects": [
+        "screens.home",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.timebox-scope",
+      "kind": "constraint",
+      "label": "Timebox scope (one day)",
+      "value": "Five screens, four systems, one item type, shared server save. Later: accounts, sync, multiplayer, payments, native apps.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "packRule": "generic-web-app:scope",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.home",
+      "kind": "screen",
+      "label": "Screen: Home",
+      "value": "One screen that explains A Team Task in plain words and shows the single primary action. Primary action: Open the main list or create the first item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.list",
+      "kind": "screen",
+      "label": "Screen: Main list",
+      "value": "Browse, search, filter and sort the saved items. Primary action: Select an item or create a new one. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.detail",
+      "kind": "screen",
+      "label": "Screen: Detail",
+      "value": "Show one item with every field, edit and delete with confirmation. Primary action: Edit or delete the item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.form",
+      "kind": "screen",
+      "label": "Screen: Create or edit form",
+      "value": "Create or change an item with inline validation and a visible save state. Primary action: Save the item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.settings",
+      "kind": "screen",
+      "label": "Screen: Settings",
+      "value": "Export data as JSON, import with validation, and reset with confirmation. Primary action: Export, import or reset data. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.empty",
+      "kind": "requirement",
+      "label": "Edge case: Empty data",
+      "value": "First run shows a plain empty state with one create action and no fake sample rows. Test: Fresh storage shows empty state and create form.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-1",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.corrupt-storage",
+      "kind": "requirement",
+      "label": "Edge case: Corrupted storage",
+      "value": "Keep the corrupted copy under a backup key, explain plainly, offer import or fresh start, never silently wipe. Test: Invalid JSON keeps backup key and shows recovery copy.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-2",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.long-text",
+      "kind": "requirement",
+      "label": "Edge case: Very long text",
+      "value": "Long titles and notes wrap and truncate with a full view; no overlap at 375px. Test: 400-character title renders without overflow at 375px.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-3",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.bad-import",
+      "kind": "requirement",
+      "label": "Edge case: Invalid import file",
+      "value": "Import validates schema and checksum before replacing anything and keeps a backup of the prior data. Test: Bad file shows plain error and leaves prior data intact.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-4",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.rapid-clicks",
+      "kind": "requirement",
+      "label": "Edge case: Rapid clicks and double submit",
+      "value": "Save button disables while saving; repeated clicks create one item only. Test: Double click on Save creates one record.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-5",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.keyboard",
+      "kind": "requirement",
+      "label": "Edge case: Keyboard only",
+      "value": "Every action is reachable in logical focus order with a visible focus ring. Test: Keyboard-only script creates and deletes an item.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-6",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "checkpoint.sequence",
+      "kind": "requirement",
+      "label": "Four build checkpoints with verify commands",
+      "value": "Checkpoint 1, working shell: npm run build && npm run test:e2e | Checkpoint 2, rules and data safety: npm test | Checkpoint 3, look and phone layout: npm run test:e2e | Checkpoint 4, final audit: npm test && npm run build && npm run test:e2e",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:checkpoints",
+      "confidence": "high",
+      "affects": [
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "assumption.domain-fallback",
+      "kind": "assumption",
+      "label": "Generic domain fallback (no domain specificity claimed)",
+      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "generic-web-app:fallback",
+      "confidence": "low",
+      "affects": [
+        "scope",
+        "assumptions"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "assumption.shape",
+      "kind": "assumption",
+      "label": "Product shape inferred from answers",
+      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "generic-web-app:fallback",
+      "confidence": "low",
+      "affects": [
+        "scope"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "name.working-title",
+      "label": "Working title (editable assumption)",
+      "value": "Team Task Board Where",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.domain-fallback",
+      "label": "Generic domain fallback (no domain specificity claimed)",
+      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.shape",
+      "label": "Product shape inferred from answers",
+      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    }
+  ],
+  "bans": [
+    {
+      "value": "ads",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads, no tracking"
+        }
+      ]
+    },
+    {
+      "value": "tracking",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads, no tracking"
+        }
+      ]
+    }
+  ],
+  "honesty": {
+    "domainSpecificity": "no domain specificity claimed (generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed)",
+    "redirect": false
+  },
+  "scaling": {
+    "label": "multi-user",
+    "reason": "explicit multi-user cue: \"team\"",
+    "asks": [
+      {
+        "id": "concurrent",
+        "question": "How many concurrent users?",
+        "assumed": "Assume 100 concurrent users at peak for the shared workspace; 1 for the local tool."
+      },
+      {
+        "id": "ratio",
+        "question": "What is the read/write ratio?",
+        "assumed": "Assume 20 reads per write: users browse lists and open items far more than they save."
+      },
+      {
+        "id": "realtime",
+        "question": "What realtime needs exist?",
+        "assumed": "Live updates are optional; poll every 15s unless the brief asks for realtime collaboration."
+      },
+      {
+        "id": "uploads",
+        "question": "What uploads are needed?",
+        "assumed": "Assume uploads are on: images and PDF files up to 25 MB go to object storage."
+      },
+      {
+        "id": "auth",
+        "question": "What auth and tenancy model?",
+        "assumed": "Email magic-link sign-in with one personal workspace per user and team workspaces with role-checked membership; tenant isolation by workspaceId on every query."
+      },
+      {
+        "id": "data",
+        "question": "How much data per user?",
+        "assumed": "About 20 MB of metadata per user per year plus uploaded objects."
+      }
+    ],
+    "cache": [
+      "Cache: Redis cache key items:{workspaceId}:page:{cursor}, TTL 15 seconds, invalidated on item create, update or delete.",
+      "Cache invalidation: Delete workspace page keys and item keys after the write commits; never hold a stale list past TTL."
+    ],
+    "jobs": [
+      "Background queue: uploads queue for image resize, PDF text extraction and notification fan-out.",
+      "Job retries: 5 retries with exponential backoff 1s, 4s, 16s, 64s, 256s; dead-letter with a visible failed status.",
+      "Job idempotency: idempotencyKey upload:{uploadId} and job:{jobId} stored 24 hours so retries do not create duplicate items or files."
+    ],
+    "indexes": [
+      "Index: items(workspace_id, updated_at DESC, id)",
+      "Index: uploads(user_id, created_at DESC)",
+      "Index: workspace_member(workspace_id, user_id) unique"
+    ],
+    "pagination": [
+      "Pagination: Keyset pagination by (updated_at, id), limit 50; search results use the same cursor, never OFFSET beyond 100."
+    ],
+    "rateLimits": [
+      "Rate limit: Writes: 60 per minute per user; uploads: 20 per hour per user; reads: 300 per minute per user; login: 10 per minute per IP."
+    ],
+    "pooling": "Connection pooling: Connection pool: max 10 connections per API instance, 5s acquire timeout, transactions released in finally.",
+    "statelessApi": "Stateless API: every Node API instance keeps no session or upload state; sessions live in signed cookies or tokens, uploads go to object storage, and any instance can serve any request behind the load balancer.",
+    "objectStorage": "Object storage: Object storage: S3-compatible bucket for uploads with signed URLs, 25 MB limit per file, content-type allowlist and virus scan job before serving.",
+    "observability": [
+      "Observability: Structured logs with request id, workspaceId and route; no file content in logs.",
+      "Observability: Metrics: request p95, error rate, queue depth, upload failures, cache hit rate, DB pool saturation.",
+      "Observability: Alerts: error rate above 2 percent for 5 minutes, queue depth above 200, pool saturation above 80 percent."
+    ],
+    "loadTests": [
+      "Load test: Load test at 10, 100 and 1000 concurrent users: default reads p95 under 300ms, writes under 500ms, upload job start under 2s, error rate under 1 percent."
+    ],
+    "costCaps": [
+      "Cost cap: Cost cap: $50 per month at 1000 active users; alert at 80 percent, pause non-essential jobs at 100 percent."
+    ],
+    "edgeCases": [
+      {
+        "id": "scale-upload-retry",
+        "title": "Scaling: upload retried or double-clicked",
+        "detail": "The upload idempotency key returns the existing upload and one stored object; a second POST never duplicates the file.",
+        "test": "Double POST with one idempotency key creates one upload row and one object."
+      },
+      {
+        "id": "scale-list-slow",
+        "title": "Scaling: list query slow at 1000 users",
+        "detail": "Keyset pagination plus the (workspace_id, updated_at, id) index keeps list p95 under 300ms; the load test fails if it does not.",
+        "test": "1000-user load test records list p95 under 300ms."
+      },
+      {
+        "id": "scale-tenant-leak",
+        "title": "Scaling: cross-tenant read",
+        "detail": "Every query filters by workspaceId from the session, never from the request body; a missing membership returns 404 not 403 with data.",
+        "test": "User A cannot read a workspace or item id owned by workspace B."
+      }
+    ]
+  },
+  "conflicts": [],
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "clarifyingQuestions": [],
+  "architectureHash": "4517d5d8ab608df9",
+  "promptHash": "648104c2df7b09d2"
+}

@@ -19,8 +19,10 @@ import { musicScreensAndScope } from './packs/domain/musicLibrary.ts';
 import { bookingScreensAndScope } from './packs/domain/bookingService.ts';
 import { conflictNodes, detectConflicts, questionsFromConflicts } from './conflicts.ts';
 import { node, slugify, titleCase, type NodeDraft, type PackContext } from './packs/domain/common.ts';
-import { buildStylePack, chooseStylePack } from './packs/style/index.ts';
+import { buildStylePack, chooseStylePack, SHIPPED_STYLE_PACK_IDS } from './packs/style/index.ts';
 import { renderOutputs } from './render.ts';
+import { applyScalingToArchitecture, applyScalingToNodes, buildScalingPlan } from './scaling.ts';
+import { applyPaletteInput } from './palette.ts';
 
 function firstSignal(signals: Signal[], prefix: string, kind?: Signal['kind']): Signal | undefined {
   return signals.find((s) => s.normalized.startsWith(prefix) && (!kind || s.kind === kind));
@@ -266,12 +268,22 @@ export function buildGraph(input: CompileInput): VortexGraph {
   architecture.titleSlug = slugify(nameValue);
   architecture.titleProvenance = typedName ? 'explicit' : 'working-title';
 
-  const styleId = classification.stylePackIds[0] ?? 'default-clean';
+  // Scaling label comes from the domain pack plus explicit user words (Jatin's multi-user note).
+  const scaling = buildScalingPlan({ text: [ideaText, ...answers.map((a) => a.text)].join('. '), domainPack: classification.domainPackIds[0] ?? 'generic-web-app', shape: classification.shape });
+  architecture = applyScalingToArchitecture(architecture, scaling, classification.domainPackIds[0] ?? 'generic-web-app');
+  packNodes = applyScalingToNodes(packNodes, scaling);
+
+  // A picked direction overrides the detected style pack when it is a shipped pack.
+  const pickedStyle = input.stylePackId && SHIPPED_STYLE_PACK_IDS.includes(input.stylePackId) ? input.stylePackId : null;
+  const styleId = pickedStyle ?? classification.stylePackIds[0] ?? 'default-clean';
   let design: DesignGraph = buildStylePack(styleId, input.picks, input.picks?.cardName);
   const subjectCount = signals.filter((s) => s.kind === 'subject').length;
   const resolved = detectConflicts({ signals, answers, domainPackId: classification.domainPackIds[0], stylePackId: design.packId, shape: classification.shape, timebox, design, subjectCount });
   const conflicts = resolved.conflicts;
   design = resolved.design;
+  // Explicit palette input (custom hex, described words or image pixels) applies after style bans.
+  const paletteProvided = Boolean(input.paletteInput && classification.shape !== 'non-software');
+  if (paletteProvided && input.paletteInput) design = applyPaletteInput(design, input.paletteInput);
   const clarifyingQuestions = questionsFromConflicts(conflicts);
   if (pixel) {
     // References and mood traits are attached by the reference step, not invented by the style pack.
@@ -302,11 +314,19 @@ export function buildGraph(input: CompileInput): VortexGraph {
     else if (userRefs.length) design.references = userRefs;
   }
 
+  const paletteNodes: DecisionNode[] = paletteProvided
+    ? [node({ id: 'design.palette', kind: 'design', label: 'Palette input', value: `${design.paletteMode}: ${design.paletteName}. ${(design.paletteProvenance ?? []).map((p) => `${p.name} ${p.hex} [${p.provenance}: ${p.source}]`).join('; ')}`, source: 'user-edit', affects: ['design.tokens', 'palette-provenance'], echo: false })]
+    : [];
+  const scalingNodes: DecisionNode[] = [
+    node({ id: 'scaling.label', kind: 'constraint', label: 'Scaling label', value: `${scaling.label}: ${scaling.reason}`, source: 'domain-pack', packRule: `${classification.domainPackIds[0]}:scaling`, affects: ['stack', 'data-storage', 'edge-cases', 'tests'], echo: false }),
+  ];
   const allNodes: DecisionNode[] = [
     ...explicitNodes(answers, signals),
     nameNode(answers, nameValue, nameProvenance),
     ...styleExplicitNodes(signals, design, answers),
     ...styleNodes(design, design.packId !== 'default-clean'),
+    ...paletteNodes,
+    ...scalingNodes,
     ...packNodes,
     ...conflictNodes(conflicts),
   ];
@@ -363,7 +383,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
     signals,
     classification,
     domainPackIds: classification.domainPackIds,
-    stylePackIds: classification.stylePackIds,
+    stylePackIds: [design.packId],
     stackRecipeId: classification.domainPackIds[0] === 'learning-game' ? 'static-web-local-game' : 'static-web-local',
     name: { value: nameValue, provenance: nameProvenance, slug: slugify(nameValue) },
     architecture,
@@ -374,6 +394,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
     bans: signals.filter((s) => s.kind === 'ban'),
     conflicts,
     clarifyingQuestions,
+    scaling,
     outputs: null as never,
   };
   return graph;

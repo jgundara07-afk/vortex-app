@@ -118,6 +118,7 @@ export interface TextGateOptions {
   name?: string;
   /** Non-software redirect: no fake app, so app-specific gates are replaced by redirect gates. */
   redirect?: boolean;
+  paletteOverride?: boolean;
 }
 
 /** Text gates that work on any prompt string, including adversarial fixtures. */
@@ -173,12 +174,13 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
 
   const chosenSpec = stylePackIds.length ? styleSpecById(stylePackIds[0]) : undefined;
   if (pixel) {
-    const required = ['480 by 270', 'Press Start 2P', '16 by 16', 'hud', '#F2B544', 'pixelated', 'chiptune', 'nunito', 'contrast'];
+    const required = ['480 by 270', 'Press Start 2P', '16 by 16', 'hud', ...(options.paletteOverride ? [] : ['#F2B544']), 'pixelated', 'chiptune', 'nunito', 'contrast'];
     const missingStyle = hasAll(promptMd, required);
     const forbidden = hasAny(promptMd, ['Galaxy Night', 'PlayStation', 'Space Grotesk', 'tactile star depth', 'starfield', 'storefront']);
     add('style-obedience', 'Explicit pixel style is translated and banned defaults are absent', missingStyle.length === 0 && forbidden.length === 0, true, missingStyle.length || forbidden.length ? `Missing: ${missingStyle.join(', ') || 'none'}. Forbidden: ${forbidden.join(', ') || 'none'}.` : 'Pixel resolution, tokens, named fonts, tile grid, HUD and chiptune present; no Galaxy Night, PlayStation, Space Grotesk, star-depth or storefront terms.');
   } else if (chosenSpec) {
-    const missingStyle = hasAll(promptMd, chosenSpec.required);
+    const requiredStyle = options.paletteOverride ? chosenSpec.required.filter((r) => !/^#[0-9A-Fa-f]{6}$/.test(r)) : chosenSpec.required;
+    const missingStyle = hasAll(promptMd, requiredStyle);
     add('style-obedience', `${chosenSpec.name} style is translated: tokens, named type and look rules present`, missingStyle.length === 0, true, missingStyle.length ? `Missing: ${missingStyle.join(', ')}.` : `${chosenSpec.name} pack tokens, named fonts and style rules present in the prompt.`);
   } else {
     const hasTokens = hexes.size >= 4 && /Typography|font/i.test(promptMd);
@@ -242,6 +244,7 @@ export function lintCompiled(graph: VortexGraph): LintResult {
     stylePackIds: graph.stylePackIds,
     additive: graph.signals.some((s) => s.normalized === 'reward:additive-only'),
     redirect,
+    paletteOverride: Boolean(graph.design.paletteMode),
   });
   checks.push(...textLint.checks);
 
@@ -337,9 +340,42 @@ export function lintCompiled(graph: VortexGraph): LintResult {
 
   const chosenSpec = styleSpecById(d.packId);
   if (!pixel && chosenSpec) {
-    const missing = hasAll(combined, chosenSpec.required);
+    const requiredTerms = d.paletteMode ? chosenSpec.required.filter((r) => !/^#[0-9A-Fa-f]{6}$/.test(r)) : chosenSpec.required;
+    const missing = hasAll(combined, requiredTerms);
     const packOk = missing.length === 0 && d.bans.length >= 2 && d.references.length >= 3 && Boolean(d.compatConflicts?.length) && Boolean(d.evalBrief) && d.screenshotChecks.length > 0 && d.compatConflicts!.length >= 2;
     add('style-translation', `${chosenSpec.name} carries tokens, type, bans, compatibility conflicts, screenshot check and one eval brief`, packOk, true, `${chosenSpec.name}: required prompt terms missing: ${missing.join(', ') || 'none'}; bans ${d.bans.length}; references ${d.references.length}; compatibility conflicts ${d.compatConflicts?.length ?? 0}; screenshot checks ${d.screenshotChecks.length}; eval brief ${d.evalBrief?.id ?? 'missing'}.`);
+  }
+
+  // Scaling label gate: the label must match the generated scaling plan in both directions.
+  const scale = graph.scaling;
+  const inferenceJson = graph.outputs.inferenceJson;
+  const scaleLabel = `Scaling label: ${scale.label}.`;
+  const scaleRequired = ['Scaling label:', 'Cache', 'queue', 'Index', 'Pagination', 'Rate limit', 'Connection pooling', 'Stateless API', 'Object storage', 'Observability', 'Load test', 'Cost cap'];
+  const scaleMissing = hasAll(promptMd, scaleRequired);
+  let scaleOk = false;
+  let scaleDetail = '';
+  if (scale.label === 'multi-user') {
+    const forbiddenSingle = /Scaling label: single-user\.|single-user/i.test(promptMd);
+    const forbiddenLocalStore = /SQLite/.test(combined);
+    const serverSpecs = hasAll(combined, ['multi-user', 'PostgreSQL', 'Redis', 'idempotency', 'TTL', 'invalidation']);
+    scaleOk = promptMd.includes(scaleLabel) && !forbiddenSingle && !forbiddenLocalStore && serverSpecs.length === 0 && scaleMissing.length === 0 && /"label":\s*"multi-user"/.test(inferenceJson);
+    scaleDetail = scaleOk ? `Multi-user label in prompt and INFERENCE.json; PostgreSQL, Redis, queue, cache TTL and invalidation present; no single-user label and no SQLite.` : `Multi-user scaling failed: label ${promptMd.includes(scaleLabel)}, single-user leak ${forbiddenSingle}, SQLite leak ${forbiddenLocalStore}, missing server specs ${serverSpecs.join(', ') || 'none'}, missing section terms ${scaleMissing.join(', ') || 'none'}, inference label ${/"label":\s*"multi-user"/.test(inferenceJson)}.`;
+  } else {
+    const multiLabelLeak = /Scaling label: multi-user\./.test(combined) || /"label":\s*"multi-user"/.test(inferenceJson);
+    const singleSpecs = hasAll(promptMd, ['single-user', 'SQLite']);
+    const noServerSpecs = !/Cache: Redis|PostgreSQL 16 is the source|Stateless Node 22 API \+ PostgreSQL/.test(combined);
+    scaleOk = promptMd.includes(scaleLabel) && multiLabelLeak === false && singleSpecs.length === 0 && noServerSpecs && scaleMissing.length === 0 && /"label":\s*"single-user"/.test(inferenceJson);
+    scaleDetail = scaleOk ? `Single-user label in prompt and INFERENCE.json; SQLite stated; no shared Redis/PostgreSQL specs and no multi-user label.` : `Single-user scaling failed: label ${promptMd.includes(scaleLabel)}, multi-user label leak ${multiLabelLeak}, missing ${singleSpecs.join(', ') || 'none'}, server spec leak ${noServerSpecs ? 'none' : 'yes'}, missing section terms ${scaleMissing.join(', ') || 'none'}, inference label ${/"label":\s*"single-user"/.test(inferenceJson)}.`;
+  }
+  add('scaling-label', `Scaling section is generated and the ${scale.label} label never leaks to the other direction`, scaleOk, true, scaleDetail);
+
+  // Palette provenance gate: every palette value from custom hex, described words or image pixels is labelled.
+  const paletteMode = d.paletteMode;
+  if (paletteMode && (paletteMode === 'custom-hex' || paletteMode === 'describe' || paletteMode === 'extract')) {
+    const prov = d.paletteProvenance ?? [];
+    const complete = prov.length === d.tokens.length && prov.every((p) => (p.provenance === 'explicit' || p.provenance === 'style-pack') && p.source.trim().length > 0 && d.tokens.some((t) => t.name === p.name && t.hex === p.hex));
+    const rendered = /Palette provenance/.test(promptMd) && /\[explicit;|\[style-pack;/.test(promptMd);
+    add('palette-provenance', 'Every custom, described or extracted palette value is labelled explicit or style-pack with its source', complete && rendered && provenanceProblems(graph.nodes, graph.answers).length === 0, true, complete && rendered ? `${prov.length} token values labelled (${prov.filter((p) => p.provenance === 'explicit').length} explicit, ${prov.filter((p) => p.provenance === 'style-pack').length} style-pack); source strings rendered in prompt.` : `Incomplete palette provenance: ${prov.length}/${d.tokens.length} labelled; rendered=${rendered}.`);
   }
 
   const timebox = graph.answers.find((x) => x.id === 'time')?.text ?? '';

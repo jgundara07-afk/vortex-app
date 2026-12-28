@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Check } from 'lucide-react';
 import {
-  CLARITY_PROMPTS,
-  COMPOSITIONS,
   FONTS,
   MATERIALS,
-  MOTIONS,
   PALETTES,
   QUESTIONS,
   QUESTION_HINTS,
@@ -13,13 +10,11 @@ import {
   SAMPLE_ANSWERS,
   SAMPLE_IDEA,
   TASTE_CARDS,
-  TASTE_SKIPPED,
   cardById,
   clarityBoard,
   contrastRatio,
   defaultPicks,
   scoreRubric,
-  topCardsFor,
   type Answers,
   type DesignPicks,
   type QuestionId,
@@ -34,7 +29,8 @@ import { CATALOG } from '../v3/catalog.ts';
 import { readDesktopContext } from './desktop.ts';
 import BuildFlow, { type BuildScreen, type CompiledBundle } from './BuildFlow.tsx';
 import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
-import { compileFlow, compileInputFromLegacy } from '../compiler/index.ts';
+import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections, proAxesFor } from '../compiler/index.ts';
+import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
@@ -77,9 +73,6 @@ const EXAMPLE_IDEAS = [
   'a weekly meal planner for two',
 ];
 
-function assetSrc(image: string): string {
-  return image.startsWith('/') ? `.${image}` : image;
-}
 
 function trimSentence(text: string, fallback: string): string {
   const clean = text.trim().replace(/[.!?]+$/, '');
@@ -253,9 +246,7 @@ export default function Slice2App() {
   const [qIndex, setQIndex] = useState(startScreen === 'question' ? 2 : 0);
   const [assumptionEdits, setAssumptionEdits] = useState<Record<string, string>>({});
   const [clarity, setClarity] = useState(() => clarityBoard(demo ? { ...SAMPLE_ANSWERS, idea: urlIdea || SAMPLE_IDEA } : defaultsForIdea(urlIdea || initialIdeaFromLaunch())));
-  const [acceptedClarity, setAcceptedClarity] = useState<Record<string, boolean>>({ clear: false, vague: false, missing: false });
   const [picks, setPicks] = useState<DesignPicks>(() => defaultPicks(urlIdea || (demo ? SAMPLE_IDEA : initialIdeaFromLaunch() || SAMPLE_IDEA)));
-  const [seeAll, setSeeAll] = useState(false);
   const picksTouched = useRef(false);
   const [undoPick, setUndoPick] = useState<DesignPicks | null>(null);
   const ideaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -268,15 +259,19 @@ export default function Slice2App() {
   const [doctorPlace, setDoctorPlace] = useState<'desktop' | 'browser'>('browser');
   const [doctorTick, setDoctorTick] = useState(0);
   const [pendingDump, setPendingDump] = useState<string | null>(null);
+  const [dumpFills, setDumpFills] = useState<DumpFill[]>([]);
+  const [dumpCaptures, setDumpCaptures] = useState<DumpCapture[]>([]);
+  const [styleOverride, setStyleOverride] = useState<string | null>(null);
+  const [paletteMode, setPaletteMode] = useState<'none' | 'custom-hex' | 'describe' | 'extract'>('none');
+  const [paletteText, setPaletteText] = useState('');
+  const [palettePixels, setPalettePixels] = useState<number[] | null>(null);
+  const [paletteImageName, setPaletteImageName] = useState('');
   const [appShot, setAppShot] = useState<AppShot | null>(null);
   const [appShotLoading, setAppShotLoading] = useState(false);
 
   const activeIdea = (idea.trim() || (demo ? SAMPLE_IDEA : '') || 'a new app idea').trim();
-  const top = useMemo(() => topCardsFor(activeIdea), [activeIdea]);
   const activeFont = FONTS.find((item) => item.id === picks.fontId) ?? FONTS[0];
   const activeMaterial = MATERIALS.find((item) => item.id === picks.materialId) ?? MATERIALS[0];
-  const activeComposition = COMPOSITIONS.find((item) => item.id === picks.compositionId) ?? COMPOSITIONS[0];
-  const activeMotion = MOTIONS.find((item) => item.id === picks.motionId) ?? MOTIONS[0];
   const rubric = useMemo(() => scoreRubric(picks), [picks]);
   const lowest = useMemo(() => rubric.items.reduce((low, item) => (item.score < low.score ? item : low), rubric.items[0]), [rubric]);
   const selectedTaste = TASTE_CARDS.filter((card) => picks.tasteIds.includes(card.id));
@@ -292,7 +287,18 @@ export default function Slice2App() {
   // One compiler for plan, design file, build prompt and export. No parallel thin path.
   const [compilerEdits, setCompilerEdits] = useState<Record<string, string>>({});
   const compilerInput = useMemo(() => compileInputFromLegacy(activeIdea, effectiveAnswers, picks), [activeIdea, effectiveAnswers, picks]);
-  const compiled = useMemo(() => compileFlow({ ...compilerInput, edits: compilerEdits }), [compilerInput, compilerEdits]);
+  const paletteInput = useMemo(() => {
+    if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
+    if (paletteMode === 'describe' && paletteText.trim()) return { mode: 'describe' as const, value: paletteText };
+    if (paletteMode === 'extract' && palettePixels && palettePixels.length > 0) return { mode: 'extract' as const, value: palettePixels, imageName: paletteImageName || 'supplied image' };
+    return undefined;
+  }, [paletteMode, paletteText, palettePixels, paletteImageName]);
+  const compiled = useMemo(() => compileFlow({ ...compilerInput, edits: compilerEdits, stylePackId: styleOverride ?? undefined, paletteInput, dump: idea.trim() || undefined }), [compilerInput, compilerEdits, styleOverride, paletteInput, idea]);
+  const readbackBoard: SignalReadback = useMemo(() => buildSignalReadback(compiled.graph, parseDump(idea)), [compiled, idea]);
+  const directionResult = useMemo(() => buildDirections(compiled.graph), [compiled]);
+  const proView = useMemo(() => proAxesFor(compiled.graph.design), [compiled]);
+  const dumpPreview = useMemo(() => parseDump(idea), [idea]);
+  const dumpFullIds = useMemo(() => new Set(dumpFills.map((f) => f.answerId)), [dumpFills]);
   const compiledBundle = useMemo<CompiledBundle>(() => ({
     prompt: compiled.graph.outputs.promptMd,
     architectureMd: compiled.graph.outputs.architectureMd,
@@ -421,7 +427,6 @@ export default function Slice2App() {
     setIdeaError('');
     setAnswers(baseAnswers);
     setClarity(clarityBoard(baseAnswers));
-    setAcceptedClarity({ clear: false, vague: false, missing: false });
     picksTouched.current = true;
     setPicks({ ...defaultPicks(project.idea), ...project.picks });
     setAssumptionEdits({});
@@ -458,11 +463,6 @@ export default function Slice2App() {
     go(target);
   }
 
-  function pick(patch: Partial<DesignPicks>) {
-    setUndoPick(picks);
-    picksTouched.current = true;
-    setPicks((prev) => ({ ...prev, ...patch }));
-  }
 
 
   function startFromIdea(text?: string) {
@@ -477,18 +477,32 @@ export default function Slice2App() {
     // Fresh recommendations follow this ask, not the sample idea or a past look.
     picksTouched.current = false;
     setPicks(defaultPicks(value));
-    const nextAnswers: Answers = demo ? { ...SAMPLE_ANSWERS, idea: value } : defaultsForIdea(value);
+    const parsed = parseDump(value);
+    const seed: Answers = demo ? { ...SAMPLE_ANSWERS, idea: value } : defaultsForIdea(value);
+    const merged = mergeDumpIntoAnswers(seed, parsed);
+    const nextAnswers = { ...seed, ...merged.answers } as Answers;
     setAnswers(nextAnswers);
+    setDumpFills(merged.applied);
+    setDumpCaptures([...parsed.links, ...parsed.imageNotes]);
+    setStyleOverride(null);
+    setPaletteMode('none');
+    setPaletteText('');
+    setPalettePixels(null);
     setClarity(clarityBoard(nextAnswers));
     setAssumptionEdits({});
-    setQIndex(0);
-    remember('question', value, nextAnswers, picks);
-    go('question');
+    const order: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
+    const firstOpen = order.findIndex((id) => !merged.applied.some((f) => f.answerId === id));
+    setQIndex(firstOpen < 0 ? 0 : Math.min(firstOpen, 8));
+    remember(firstOpen < 0 ? 'readback' : 'question', value, nextAnswers, picks);
+    go(firstOpen < 0 ? 'readback' : 'question');
   }
 
   function finishQuestion() {
-    if (qIndex < 8) {
-      setQIndex((index) => index + 1);
+    const dumpOrder: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
+    let next = qIndex + 1;
+    while (next < 9 && dumpFullIds.has(dumpOrder[next])) next += 1;
+    if (next < 9) {
+      setQIndex(next);
       return;
     }
     setClarity(clarityBoard(answers));
@@ -506,11 +520,6 @@ export default function Slice2App() {
     setAnswers((prev) => ({ ...prev, [id]: value }));
   }
 
-  function acceptClarity(id: 'clear' | 'vague' | 'missing', suggestion: string) {
-    setAcceptedClarity((prev) => ({ ...prev, [id]: true }));
-    if (id === 'missing') setAnswer('success', suggestion);
-    if (id === 'vague') setAnswer('look', suggestion);
-  }
 
   const readbackParts = {
     build: trimSentence(activeIdea, 'something useful'),
@@ -538,6 +547,7 @@ export default function Slice2App() {
   const currentId = QUESTION_IDS[qIndex];
   const isTextQuestion = qIndex !== 6 && qIndex !== 7;
   const groupIndex = STEP_GROUPS.findIndex((group) => group.screens.includes(screen));
+  const isNonSoftware = Boolean(compiled.graph.architecture.redirect?.length);
 
   return (
     <div className="v2-app s2 s0" data-screen={screen}>
@@ -658,6 +668,23 @@ export default function Slice2App() {
             onEnter={() => startFromIdea()}
           />
           {ideaError && <p className="s0-error" role="alert">{ideaError}</p>}
+          {idea.trim().length > 8 && (
+            <div className="s2-dump-preview" data-testid="dump-preview">
+              <p className="s0-meta">Dump-first: answers already found in your paste ({dumpPreview.fills.length} of 9)</p>
+              {dumpPreview.fills.length === 0 ? (
+                <p className="s0-note">No question filled yet. Paste more detail, links or screenshot notes; the nine questions stay short.</p>
+              ) : (
+                <ul className="s2-dump-fills">
+                  {dumpPreview.fills.map((f) => (
+                    <li key={f.answerId}><strong>{f.answerId}</strong>: {f.value} <em className="s0-tag">evidence: “{f.quote}”</em></li>
+                  ))}
+                </ul>
+              )}
+              {dumpPreview.links.length + dumpPreview.imageNotes.length > 0 && (
+                <p className="s0-note">Captured as notes only, not fetched or decoded: {[...dumpPreview.links.map((l) => l.url), ...dumpPreview.imageNotes.map((i) => i.url)].join(', ')}</p>
+              )}
+            </div>
+          )}
           <div className="s0-idea-actions">
             <button type="button" id="s2-start" className="s0-btn s0-btn--primary" onClick={() => startFromIdea()}>Start</button>
           </div>
@@ -696,6 +723,16 @@ export default function Slice2App() {
                 </div>
                 <h2 className="s0-h2">{currentQuestion}</h2>
                 <p className="s0-hint">{QUESTION_HINTS[qIndex]}</p>
+                {dumpFills.some((f) => f.answerId === (['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'] as DumpAnswerId[])[qIndex]) && (
+                  <div className="s2-dump-evidence" data-testid="dump-evidence">
+                    <span className="s0-tag">From your paste</span>
+                    <p className="s0-note">Evidence quote: “{dumpFills.find((f) => f.answerId === (['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'] as DumpAnswerId[])[qIndex])?.quote}”</p>
+                    <p className="s0-note">Rule: {dumpFills.find((f) => f.answerId === (['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'] as DumpAnswerId[])[qIndex])?.rule}. Edit it if wrong.</p>
+                  </div>
+                )}
+                {dumpFills.length > 0 && (
+                  <p className="s0-meta" data-testid="dump-filled-summary">Filled by dump, not asked again: {dumpFills.map((f) => f.answerId).join(', ')}</p>
+                )}
                 {qIndex === 6 ? (
                   <div className="s0-choice-row" role="group" aria-label={currentQuestion}>
                     {['Beginner', 'Builder', 'Pro'].map((value) => (
@@ -740,91 +777,115 @@ export default function Slice2App() {
             )}
 
             {screen === 'readback' && (
-              <section className="s0-card">
-                <h2 className="s0-h2">Does this match your idea?</h2>
-                <p className="s0-hint">Change anything that is wrong. Nothing is built yet.</p>
-                <dl className="s0-readback">
-                  <div><dt>Build</dt><dd>{readbackParts.build}</dd></div>
-                  <div><dt>For</dt><dd>{readbackParts.who}</dd></div>
-                  <div><dt>Must do</dt><dd>{featuresLine}</dd></div>
-                  <div><dt>Look and feel</dt><dd>{readbackParts.look}</dd></div>
-                  <div><dt>Done when</dt><dd>{doneLine}</dd></div>
-                  {assumptions.map((item) => (
-                    <div key={item.id}><dt>{item.label}</dt><dd>{item.value}</dd></div>
-                  ))}
-                </dl>
-
-                <div className="s0-sharpen">
-                  <h3 className="s0-sub">Worth sharpening</h3>
-                  {CLARITY_PROMPTS.filter((prompt) => prompt.id !== 'clear').map((prompt) => {
-                    const item = clarity.find((row) => row.id === prompt.id);
-                    if (!item) return null;
-                    const accepted = acceptedClarity[prompt.id];
-                    return (
-                      <div key={prompt.id} className="s0-suggest">
-                        <div>
-                          <span className="s0-tag">{prompt.id === 'vague' ? 'Still vague' : 'Missing'}</span>
-                          <p>{item.suggestion}</p>
-                        </div>
-                        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => acceptClarity(prompt.id, item.suggestion)} disabled={accepted}>
-                          {accepted ? 'Added' : 'Use this'}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <details className="s0-fold">
-                  <summary>Assumptions we made</summary>
-                  <p className="s0-hint">Change any line if it is wrong.</p>
-                  <div className="s0-assumptions">
-                    {assumptions.map((item) => (
-                      <label key={item.id} className="s0-assumption">
-                        <span className="s0-meta">{item.label}</span>
-                        <input
-                          value={assumptionEdits[item.id] ?? item.value}
-                          onChange={(event) => setAssumptionEdits((prev) => ({ ...prev, [item.id]: event.target.value }))}
-                        />
-                      </label>
-                    ))}
+              <section className="s0-card" data-testid="signal-readback">
+                <h2 className="s0-h2">Signal readback</h2>
+                <p className="s0-hint">Plain-language readback before any design direction. Each line names its provenance. Correct any line and the plan and graphs recompile ({compiled.lint.checks.filter((c) => c.pass).length} of {compiled.lint.checks.length} gates pass now).</p>
+                {dumpCaptures.length > 0 && (
+                  <p className="s0-note" data-testid="readback-captures">Captured from your dump as notes only (not fetched): {dumpCaptures.map((c) => c.url).join(', ')}</p>
+                )}
+                {(
+                  [
+                    ['understood', 'Understood', readbackBoard.understood],
+                    ['assumed', 'Assumed', readbackBoard.assumed],
+                    ['unknown', 'Still unknown', readbackBoard.unknown],
+                  ] as Array<[string, string, ReadbackLine[]]>
+                ).map(([kind, title, lines]) => (
+                  <div key={kind} className="s2-readback-group" data-testid={`readback-${kind}`}>
+                    <h3 className="s0-sub">{title} ({lines.length})</h3>
+                    {lines.length === 0 && <p className="s0-note">None.</p>}
+                    <div className="s2-readback-lines">
+                      {lines.map((line) => {
+                        const answerKey = line.answerId === 'antiVision' ? 'not' : line.answerId === 'anythingElseSpecific' ? 'specifics' : line.answerId;
+                        const editableAnswer = kind === 'understood' && answerKey && answerKey in answers;
+                        const canonical = kind === 'understood' && /^answer\./.test(line.id);
+                        if (!editableAnswer && !canonical) return null;
+                        return (
+                          <div key={line.id} className={`s2-readback-line s2-readback-line--${kind}`}>
+                            <div className="s2-readback-line__top">
+                              <strong>{line.label}</strong>
+                              <span className={`s0-tag s2-prov s2-prov--${line.provenance}`} data-provenance={line.provenance}>{line.provenance}</span>
+                            </div>
+                            {editableAnswer ? (
+                              <input
+                                className="s0-input"
+                                aria-label={`Correct ${line.label}`}
+                                value={answers[answerKey as QuestionId] ?? ''}
+                                onChange={(event) => setAnswer(answerKey as QuestionId, event.target.value)}
+                              />
+                            ) : (
+                              <input
+                                className="s0-input"
+                                aria-label={`Correct ${line.label}`}
+                                value={compilerEdits[line.id] ?? line.value}
+                                onChange={(event) => setCompilerEdits((prev) => ({ ...prev, [line.id]: event.target.value }))}
+                              />
+                            )}
+                            <p className="s0-note">{line.detail}{line.quote ? ` Quote: “${line.quote}”.` : ''}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </details>
-
+                ))}
+                {readbackBoard.understood.filter((line) => !/^answer\./.test(line.id)).length > 0 && (
+                  <ul className="s2-pack-lines">
+                    {readbackBoard.understood.filter((line) => !/^answer\./.test(line.id)).map((line) => (
+                      <li key={line.id}><strong>{line.label}:</strong> {line.value} <span className={`s0-tag s2-prov s2-prov--${line.provenance}`}>{line.provenance}</span> <span className="s0-meta">{line.detail}</span></li>
+                    ))}
+                  </ul>
+                )}
                 <div className="s0-actions">
-                  <button type="button" className="s0-btn s0-btn--primary" onClick={() => { if (!picksTouched.current) setPicks(defaultPicks(activeIdea, answers.look)); go('look'); }}>Looks right</button>
-                  <button type="button" className="s0-btn s0-btn--text" onClick={() => { setQIndex(0); go('question'); }}>Change answers</button>
+                  <button type="button" id="s2-readback-next" className="s0-btn s0-btn--primary" onClick={() => { if (!picksTouched.current) setPicks(defaultPicks(activeIdea, answers.look)); go(isNonSoftware ? 'plan' : 'look'); }}>{isNonSoftware ? 'See the real-world plan' : 'See three directions'}</button>
+                  <button type="button" className="s0-btn s0-btn--text" onClick={() => { const order: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics']; const firstOpen = order.findIndex((id) => !dumpFullIds.has(id)); setQIndex(firstOpen < 0 ? 0 : Math.min(firstOpen, 8)); go('question'); }}>Change answers</button>
                 </div>
               </section>
             )}
 
             {screen === 'look' && (
-              <section className="s0-card">
+              <section className="s0-card" data-testid="directions-screen">
+                {isNonSoftware || directionResult.directions.length === 0 ? (
+                  <div data-testid="no-directions">
+                    <h2 className="s0-h2">No design direction screen</h2>
+                    <p className="s0-hint">{directionResult.hiddenReason ?? 'This idea is not software; the redirect block stays unchanged.'}</p>
+                    <div className="s0-actions">
+                      <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('plan')}>See the redirect plan</button>
+                    </div>
+                  </div>
+                ) : (
+                <>
                 <div className="s0-title-row">
                   <div>
-                    <h2 className="s0-h2">Pick a look</h2>
-                    <p className="s0-hint">Three styles that fit your idea. Colour and type are already chosen. Change any pick.</p>
+                    <h2 className="s0-h2">Three directions</h2>
+                    <p className="s0-hint">Three coherent directions that differ in concept, not only in colour. All three obey your explicit bans and the one-day scope. One is recommended.</p>
                   </div>
                   <div className="s0-look-side">
                     <PalettePreview picks={picks} />
-                    <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('plan')}>Use this look</button>
+                    <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('plan')}>Use this direction</button>
                   </div>
                 </div>
-
-                <h3 className="s0-sub">Style</h3>
-                <div className="s0-styles">
-                  {top.top3.map((entry) => {
-                    const card = entry.card;
-                    const on = picks.cardId === card.id;
+                <div className="s0-styles s2-directions" data-testid="direction-cards">
+                  {directionResult.directions.map((direction) => {
+                    const on = (styleOverride ?? compiled.graph.design.packId) === direction.stylePackId;
                     return (
-                      <article key={card.id} className={`s0-style${on ? ' is-on' : ''}`}>
-                        <div className="s0-style__img"><img src={assetSrc(card.image)} alt={`${card.name} reference screenshot`} loading="eager" /></div>
+                      <article key={direction.id} className={`s0-style s2-direction${on ? ' is-on' : ''}`} data-direction={direction.stylePackId}>
                         <div className="s0-style__body">
-                          <h3>{card.name}</h3>
-                          <p>{card.why || `A ${card.category} base with ${card.layout} layout.`}</p>
+                          <div className="s2-direction__head">
+                            <h3>{direction.name}</h3>
+                            {direction.recommended && <span className="s0-picked" data-testid="recommended-badge">Recommended</span>}
+                          </div>
+                          <p>{direction.summary}</p>
+                          <dl className="s2-direction__facts">
+                            <div><dt>Style pack</dt><dd>{direction.stylePackId}</dd></div>
+                            <div><dt>Screen archetype</dt><dd>{direction.screenArchetype}</dd></div>
+                            <div><dt>Type stance</dt><dd>{direction.typeStance}</dd></div>
+                            <div><dt>Layout stance</dt><dd>{direction.layoutStance}</dd></div>
+                            <div><dt>Trade-off</dt><dd>{direction.tradeoff}</dd></div>
+                          </dl>
+                          {direction.recommended && <p className="s0-note" data-testid="recommended-reason"><strong>Why recommended:</strong> {direction.reason}</p>}
                           {on ? (
                             <span className="s0-picked"><Check size={15} strokeWidth={2} aria-hidden="true" /> Picked</span>
                           ) : (
-                            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => pick({ cardId: card.id })}>Use this style</button>
+                            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => setStyleOverride(direction.stylePackId)}>Use this direction</button>
                           )}
                         </div>
                       </article>
@@ -832,55 +893,76 @@ export default function Slice2App() {
                   })}
                 </div>
 
-                <div className="s0-pick-grid">
-                  <div>
-                    <h3 className="s0-sub">Colour</h3>
-                    <div className="s0-palettes" role="radiogroup" aria-label="Colour">
-                      {PALETTES.map((palette) => {
-                        const on = picks.paletteId === palette.id;
-                        return (
-                          <button
-                            key={palette.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={on}
-                            className={`s0-palette${on ? ' is-on' : ''}`}
-                            onClick={() => pick({ paletteId: palette.id })}
-                          >
-                            <span className="s0-swatches" aria-hidden="true">
-                              {[palette.ground, palette.surface, palette.ink, palette.accent].map((hex, index) => (
-                                <span key={`${hex}-${index}`} style={{ background: hex }} />
-                              ))}
-                            </span>
-                            <span className="s0-palette__name">{palette.name}</span>
-                            {on && <em>Picked</em>}
-                          </button>
-                        );
-                      })}
-                    </div>
+                <div className="s2-palette" data-testid="palette-three-ways">
+                  <h3 className="s0-sub">Palette, three ways</h3>
+                  <p className="s0-hint">Every value is labelled explicit or style-pack with its source. Described words resolve to hex tokens, not vibes.</p>
+                  <div className="s0-choice-row" role="group" aria-label="Palette method">
+                    {([
+                      ['custom-hex', 'Custom hex'],
+                      ['describe', 'Describe in words'],
+                      ['extract', 'Extract from image'],
+                    ] as Array<[typeof paletteMode, string]>).map(([mode, label]) => (
+                      <button key={mode} type="button" data-palette-method={mode} className={`s0-choice${paletteMode === mode ? ' is-on' : ''}`} aria-pressed={paletteMode === mode} onClick={() => { setPaletteMode(mode); if (mode !== 'extract') setPalettePixels(null); }}>{label}</button>
+                    ))}
+                    {paletteMode !== 'none' && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => { setPaletteMode('none'); setPaletteText(''); setPalettePixels(null); }}>Reset to style pack</button>}
                   </div>
-                  <div>
-                    <h3 className="s0-sub">Type</h3>
-                    <div className="s0-fonts" role="radiogroup" aria-label="Type">
-                      {FONTS.map((font) => {
-                        const on = picks.fontId === font.id;
-                        return (
-                          <button
-                            key={font.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={on}
-                            className={`s0-font${on ? ' is-on' : ''}`}
-                            onClick={() => pick({ fontId: font.id })}
-                          >
-                            <strong style={{ fontFamily: font.displayFamily }}>{font.specimen}</strong>
-                            <span className="s0-font__name">{font.name}</span>
-                            {on && <em>Picked</em>}
-                          </button>
-                        );
-                      })}
+                  {paletteMode === 'custom-hex' && (
+                    <label className="s0-select"><span className="s0-meta">Custom hex values, for example #102A2E #F4EFE6 #E4572E</span>
+                      <input id="s2-palette-hex" className="s0-input" value={paletteText} placeholder="#102A2E #F4EFE6 #E4572E #FFC857" onChange={(event) => setPaletteText(event.target.value)} />
+                    </label>
+                  )}
+                  {paletteMode === 'describe' && (
+                    <label className="s0-select"><span className="s0-meta">Describe the palette in words</span>
+                      <input id="s2-palette-describe" className="s0-input" value={paletteText} placeholder="warm cream background, charcoal text, coral button" onChange={(event) => setPaletteText(event.target.value)} />
+                    </label>
+                  )}
+                  {paletteMode === 'extract' && (
+                    <label className="s0-select"><span className="s0-meta">Supply an image; colours are extracted locally in this browser, never uploaded</span>
+                      <input
+                        id="s2-palette-image"
+                        type="file"
+                        accept="image/*"
+                        className="s0-input"
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          if (!file) return;
+                          setPaletteImageName(file.name);
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            const img = new Image();
+                            img.onload = () => {
+                              const canvas = document.createElement('canvas');
+                              const w = Math.min(64, img.width || 64);
+                              const h = Math.min(64, img.height || 64);
+                              canvas.width = w; canvas.height = h;
+                              const ctx = canvas.getContext('2d');
+                              if (!ctx) return;
+                              ctx.drawImage(img, 0, 0, w, h);
+                              const data = ctx.getImageData(0, 0, w, h).data;
+                              setPalettePixels(Array.from(data));
+                            };
+                            img.src = String(reader.result);
+                          };
+                          reader.readAsDataURL(file);
+                        }}
+                      />
+                    </label>
+                  )}
+                  {(paletteMode !== 'none' || compiled.graph.design.paletteProvenance?.length) && (
+                    <div className="s2-palette-result" data-testid="palette-result">
+                      <p className="s0-note"><strong>{compiled.graph.design.paletteName}</strong> — method: {compiled.graph.design.paletteMode ?? 'style-pack'}.</p>
+                      <ul className="s2-swatches">
+                        {(compiled.graph.design.paletteProvenance ?? compiled.graph.design.tokens.map((t) => ({ name: t.name, hex: t.hex, provenance: 'style-pack' as const, source: `${compiled.graph.design.packId} token ${t.name}` }))).map((p) => (
+                          <li key={p.name}>
+                            <span className="s2-swatch" style={{ background: p.hex }} aria-hidden="true" />
+                            <strong>{p.name}</strong> <code>{p.hex}</code>
+                            <span className={`s0-tag s2-prov s2-prov--${p.provenance}`} data-provenance={p.provenance}>{p.provenance}</span>
+                            <span className="s0-meta">{p.source}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 {undoPick && (
@@ -890,74 +972,22 @@ export default function Slice2App() {
                 )}
 
                 {pro && (
-                  <div className="s0-pro-panel">
-                    <h3 className="s0-sub">Pro options</h3>
-                    <div className="s0-selects">
-                      <label className="s0-select"><span className="s0-meta">Material</span>
-                        <select value={picks.materialId} onChange={(event) => pick({ materialId: event.target.value })}>
-                          {MATERIALS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-                        </select>
-                      </label>
-                      <label className="s0-select"><span className="s0-meta">Composition</span>
-                        <select value={picks.compositionId} onChange={(event) => pick({ compositionId: event.target.value })}>
-                          {COMPOSITIONS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-                        </select>
-                      </label>
-                      <label className="s0-select"><span className="s0-meta">Motion</span>
-                        <select value={picks.motionId} onChange={(event) => pick({ motionId: event.target.value })}>
-                          {MOTIONS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-                        </select>
-                      </label>
+                  <div className="s0-pro-panel" data-testid="pro-axes">
+                    <h3 className="s0-sub">Pro axes for {compiled.graph.design.aestheticName}</h3>
+                    <p className="s0-note">Only axes this pack actually implements are exposed, read from its shipped values. No fake axes.</p>
+                    <div className="s2-pro-axes">
+                      {proView.axes.map((axis) => (
+                        <div key={axis.id} className="s2-pro-axis" data-axis={axis.id}>
+                          <strong>{axis.label}</strong>
+                          <ul>{axis.value.map((v, i) => <li key={i}>{v}</li>)}</ul>
+                        </div>
+                      ))}
                     </div>
-                    <p className="s0-note">{activeMaterial.values}</p>
-                    <p className="s0-note">{activeComposition.values} · {activeMotion.values}</p>
-                    <p className="s0-note">Removed from the card list: {TASTE_SKIPPED.join(', ')}.</p>
-                    <details className="s0-fold">
-                      <summary>Add-on cards, {selectedTaste.length} on</summary>
-                      <ul className="s0-addons">
-                        {TASTE_CARDS.map((card) => {
-                          const on = picks.tasteIds.includes(card.id);
-                          return (
-                            <li key={card.id} className={on ? 'is-on' : ''}>
-                              <div>
-                                <strong>{card.name}</strong> <span className="s0-meta">{card.source} · {card.licence}{card.core ? ' · core' : ''}</span>
-                                <p>{card.does} {card.cost}</p>
-                              </div>
-                              <button
-                                type="button"
-                                className="s0-btn s0-btn--ghost s0-btn--sm"
-                                aria-pressed={on}
-                                onClick={() => pick({ tasteIds: on ? picks.tasteIds.filter((id) => id !== card.id) : [...picks.tasteIds, card.id] })}
-                              >
-                                {on ? 'On' : 'Off'}
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </details>
-                    <div className="s0-actions">
-                      <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => setSeeAll((value) => !value)} aria-expanded={seeAll}>
-                        {seeAll ? 'Hide all 71 styles' : 'See all 71 styles'}
-                      </button>
-                    </div>
-                    {seeAll && (
-                      <div className="s0-all" aria-label="Full 71-card look library">
-                        {top.all.map((entry) => {
-                          const card = entry.card;
-                          return (
-                            <button key={card.id} type="button" className={`s0-all__card${picks.cardId === card.id ? ' is-on' : ''}`} onClick={() => pick({ cardId: card.id })} title={card.why}>
-                              <img src={assetSrc(card.image)} alt="" loading="lazy" />
-                              <span>{card.name}</span>
-                              <em>{CATEGORY_LABELS[card.category as Category]}</em>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
+                    <p className="s0-note" data-testid="pro-hidden"><strong>Hidden, not implemented by this pack:</strong> {proView.hidden.join(', ')}.</p>
                   </div>
                 )}
-
+                </>
+                )}
               </section>
             )}
 
