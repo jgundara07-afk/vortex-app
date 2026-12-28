@@ -14,7 +14,6 @@ import {
   SAMPLE_IDEA,
   TASTE_CARDS,
   TASTE_SKIPPED,
-  buildDesignMd,
   cardById,
   clarityBoard,
   contrastRatio,
@@ -33,8 +32,9 @@ import { supportsVoice } from './voice.ts';
 import type { AppShot } from './annotate.ts';
 import { CATALOG } from '../v3/catalog.ts';
 import { readDesktopContext } from './desktop.ts';
-import BuildFlow, { type BuildScreen } from './BuildFlow.tsx';
+import BuildFlow, { type BuildScreen, type CompiledBundle } from './BuildFlow.tsx';
 import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
+import { compileFlow, compileInputFromLegacy } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
@@ -274,7 +274,6 @@ export default function Slice2App() {
   const activeIdea = (idea.trim() || (demo ? SAMPLE_IDEA : '') || 'a new app idea').trim();
   const top = useMemo(() => topCardsFor(activeIdea), [activeIdea]);
   const activeFont = FONTS.find((item) => item.id === picks.fontId) ?? FONTS[0];
-  const activePalette = PALETTES.find((item) => item.id === picks.paletteId) ?? PALETTES[0];
   const activeMaterial = MATERIALS.find((item) => item.id === picks.materialId) ?? MATERIALS[0];
   const activeComposition = COMPOSITIONS.find((item) => item.id === picks.compositionId) ?? COMPOSITIONS[0];
   const activeMotion = MOTIONS.find((item) => item.id === picks.motionId) ?? MOTIONS[0];
@@ -290,7 +289,19 @@ export default function Slice2App() {
     () => ({ ...answers, specifics: [answers.specifics, ...assumptions.map((item) => `${item.label}: ${item.value}`)].filter(Boolean).join('; ') }),
     [answers, assumptions],
   );
-  const designMd = useMemo(() => buildDesignMd(activeIdea, picks, effectiveAnswers), [activeIdea, picks, effectiveAnswers]);
+  // One compiler for plan, design file, build prompt and export. No parallel thin path.
+  const [compilerEdits, setCompilerEdits] = useState<Record<string, string>>({});
+  const compilerInput = useMemo(() => compileInputFromLegacy(activeIdea, effectiveAnswers, picks), [activeIdea, effectiveAnswers, picks]);
+  const compiled = useMemo(() => compileFlow({ ...compilerInput, edits: compilerEdits }), [compilerInput, compilerEdits]);
+  const compiledBundle = useMemo<CompiledBundle>(() => ({
+    prompt: compiled.graph.outputs.promptMd,
+    architectureMd: compiled.graph.outputs.architectureMd,
+    designMd: compiled.graph.outputs.designMd,
+    inferenceJson: compiled.graph.outputs.inferenceJson,
+    promptHash: compiled.graph.outputs.promptHash,
+    architectureHash: compiled.graph.outputs.architectureHash,
+  }), [compiled]);
+  const designMd = compiled.graph.outputs.designMd; // buildDesignMd is only the default-style renderer section now
 
   useEffect(() => {
     if (screen !== 'idea') return;
@@ -969,19 +980,40 @@ export default function Slice2App() {
                       <div><dt>For</dt><dd>{readbackParts.who}</dd></div>
                       <div><dt>Must do</dt><dd>{featuresLine}</dd></div>
                       <div><dt>Done when</dt><dd>{doneLine}</dd></div>
-                      {assumptions.map((item) => (
-                        <div key={item.id}><dt>{item.label}</dt><dd>{item.value}</dd></div>
-                      ))}
                     </dl>
                     <h3 className="s0-sub">Look</h3>
                     <dl className="s0-picks">
-                      <div><dt>Style</dt><dd>{cardById(picks.cardId).name}</dd></div>
-                      <div><dt>Colour</dt><dd>{activePalette.name}</dd></div>
-                      <div><dt>Type</dt><dd>{activeFont.pairing}</dd></div>
-                      <div><dt>Feel</dt><dd>{activeMaterial.name}</dd></div>
+                      <div><dt>Style</dt><dd>{compiled.graph.design.aestheticName}</dd></div>
+                      <div><dt>Colour</dt><dd>{compiled.graph.design.paletteName}</dd></div>
+                      <div><dt>Type</dt><dd>{compiled.graph.design.typography[0]?.font ?? activeFont.pairing}</dd></div>
+                      <div><dt>Feel</dt><dd>{compiled.graph.design.packId === 'pixel-16bit' ? 'Pixel art, procedural tiles' : activeMaterial.name}</dd></div>
                     </dl>
                     {answers.not.trim() && (
                       <p className="s0-note"><strong>Never:</strong> {trimSentence(answers.not, 'no filler')}</p>
+                    )}
+                    <h3 className="s0-sub">Compiled plan</h3>
+                    <p className="s0-note"><strong>Screens:</strong> {compiled.plan.screens.join(', ')}</p>
+                    <p className="s0-note"><strong>Systems:</strong> {compiled.plan.systems.join(', ')}</p>
+                    <p className="s0-note"><strong>Stack:</strong> {compiled.plan.stack}</p>
+                    <p className="s0-note"><strong>Compiler check:</strong> {compiled.lint.checks.filter((c) => c.pass).length} of {compiled.lint.checks.length} gates passed. {compiled.graph.fidelity.label}</p>
+                    <h3 className="s0-sub">Assumed by Vortex (editable)</h3>
+                    {compiled.plan.assumptions.length === 0 ? (
+                      <p className="s0-note">No assumptions. Every decision came from your answers or shipped packs.</p>
+                    ) : (
+                      <ul className="s0-taste-list">
+                        {compiled.plan.assumptions.map((a) => (
+                          <li key={a.id}>
+                            <label htmlFor={`assume-${a.id}`}><strong>{a.label}</strong></label>
+                            <input
+                              id={`assume-${a.id}`}
+                              className="s0-input"
+                              value={compilerEdits[a.id] ?? a.value}
+                              onChange={(event) => setCompilerEdits((prev) => ({ ...prev, [a.id]: event.target.value }))}
+                            />
+                            <em> (source: {a.source})</em>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                   <aside className="s0-score" aria-label={`Design check ${rubric.total} of 50`}>
@@ -1015,10 +1047,16 @@ export default function Slice2App() {
                   {pro && savedPath ? ` Path: ${savedPath}` : ''}
                 </p>
                 {pro && (
-                  <details className="s0-md">
-                    <summary>Preview .vortex/DESIGN.md</summary>
-                    <pre>{designMd}</pre>
-                  </details>
+                  <>
+                    <details className="s0-md">
+                      <summary>Preview .vortex/ARCHITECTURE.md</summary>
+                      <pre>{compiled.graph.outputs.architectureMd}</pre>
+                    </details>
+                    <details className="s0-md">
+                      <summary>Preview .vortex/DESIGN.md</summary>
+                      <pre>{designMd}</pre>
+                    </details>
+                  </>
                 )}
 
                 <div className="s0-actions">
@@ -1038,6 +1076,7 @@ export default function Slice2App() {
                 clarity={clarity}
                 designMd={designMd}
                 plan={buildPlanText}
+                compiled={compiledBundle}
                 nextSteps={buildNextSteps}
                 selectedTaste={selectedTaste}
                 rubric={rubric}
@@ -1061,6 +1100,7 @@ export default function Slice2App() {
                 clarity={clarity}
                 designMd={designMd}
                 plan={buildPlanText}
+                compiled={compiledBundle}
                 nextSteps={buildNextSteps}
                 selectedTaste={selectedTaste}
                 rubric={rubric}

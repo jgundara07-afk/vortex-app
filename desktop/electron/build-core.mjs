@@ -9,6 +9,18 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { NEXT_FILE, SENT_FILE } from './hero-core.mjs';
 export * from './hero-core.mjs';
 
+// One compiler: the build prompt is always the compiled VORTEX-PROMPT.md, never a thin echo.
+// The app passes the compiled outputs in ctx.compiled; other callers compile here with the same module.
+const compilerModule = await import('../../src/compiler/index.ts').catch(() => null);
+
+export function compiledForCtx(ctx) {
+  if (ctx?.compiled?.prompt) return ctx.compiled;
+  if (!compilerModule) throw new Error('The Vortex compiler is not available in this runtime. Pass ctx.compiled from the app.');
+  const answers = { ...(ctx?.answers || {}) };
+  const input = compilerModule.compileInputFromLegacy(ctx?.idea || answers.idea || '', answers, ctx?.picks);
+  return compilerModule.compileFlow(input).graph.outputs;
+}
+
 export const LANES = {
   opencode: {
     id: 'opencode', name: 'OpenCode', command: 'opencode', label: 'OpenCode',
@@ -285,55 +297,15 @@ function sectionAnswers(ctx) {
 }
 
 export function buildPromptText(ctx) {
-  const design = String(ctx.designMd || '').trim() || '# Vortex design\n\n(No DESIGN.md was supplied. Use the plan below.)';
-  const taste = Array.isArray(ctx.selectedTaste) ? ctx.selectedTaste : [];
-  const rubric = ctx.rubric || {};
-  const items = Array.isArray(rubric.items) ? rubric.items : [];
-  const clarity = ctx.clarity || {};
-  const readback = ctx.readback || 'Not supplied.';
-  const plan = ctx.plan || 'Build the first working screen and the core action from the idea.';
-  return [
-    '# VORTEX BUILD PROMPT',
-    '',
-    `Idea: ${ctx.idea || 'Not sure'}`,
-    '',
-    'Build only inside this project folder. Do not write outside it. Do not delete .vortex/.',
-    '',
-    '## The nine answers',
-    ...sectionAnswers(ctx),
-    '',
-    '## Readback',
-    readback,
-    '',
-    '## Clarity board',
-    `- Clear: ${clarity.clear || ctx.clarityClear || 'Not supplied.'}`,
-    `- Vague: ${clarity.vague || ctx.clarityVague || 'Not supplied.'}`,
-    `- Missing: ${clarity.missing || ctx.clarityMissing || 'Not supplied.'}`,
-    '',
-    '## Plan',
-    plan,
-    '',
-    ...(ctx.nextMove ? ['## Next move chosen by the person', String(ctx.nextMove), ''] : []),
-    ...(ctx.sentPrompt ? ['## Edit turn from .vortex/SENT.md', String(ctx.sentPrompt), ''] : []),
-    '## Design values from .vortex/DESIGN.md',
-    design,
-    '',
-    '## Chosen taste cards',
-    ...(taste.length ? taste.map((card) => `- ${card.name} (${card.source}, ${card.licence}): ${card.does} Cost: ${card.cost}`) : ['- None selected. Use the core rules: short copy, one focal point, no filler.']),
-    '',
-    '## Quality rubric of 50',
-    'Score each item 0 to 5. Normal screen bar: 42/50. Hero screen bar: 45/50. No single category below half (2.5).',
-    'Motion is 200 to 300 ms, cubic-bezier(.2,.8,.2,1).',
-    ...(items.length ? items.map((item) => `- ${item.label}: target ${item.score}/5. ${item.evidence}`) : []),
-    `Current score: ${rubric.total ?? 'not scored'}/50.`,
-    '',
-    '## Rules for this turn',
-    '1. Read this file fully before you write anything.',
-    '2. Write the plan, then build the first screen in the chosen look, font, palette and material.',
-    '3. Run the checks you can run. Fix failures. Never show raw JSON to the person.',
-    '4. Stop after one working pass and wait for the screenshot checkpoint.',
-    '',
-  ].join('\n');
+  const compiled = compiledForCtx(ctx);
+  const parts = [String(compiled.promptMd || '').trimEnd(), ''];
+  parts.push('Build only inside this project folder. Do not write outside it. Do not delete .vortex/.', '');
+  parts.push(`Vortex architecture hash: ${compiled.architectureHash}. Compiled files: .vortex/ARCHITECTURE.md, .vortex/DESIGN.md, .vortex/VORTEX-PROMPT.md, .vortex/INFERENCE.json.`, '');
+  if (ctx.nextMove) parts.push('## Next move chosen by the person', String(ctx.nextMove), '');
+  if (ctx.sentPrompt) {
+    parts.push('## Edit turn from .vortex/SENT.md', 'Keep every node not named in this edit turn unchanged. Re-check the acceptance tests that cover the changed nodes.', String(ctx.sentPrompt), '');
+  }
+  return parts.join('\n');
 }
 
 export function writePromptFile(projectDir, ctx) {
@@ -659,16 +631,14 @@ function exportBody(ctx, file) {
   const answers = ctx.answers || {};
   const next = Array.isArray(ctx.nextSteps) && ctx.nextSteps.length ? ctx.nextSteps.slice(0, 3) : ['Open the first screen in a browser.', 'Replace the sample data with real local data.', 'Add the main action and test it end to end.'];
   const plan = ctx.plan || 'Build the first working screen and the core action from the idea.';
+  const compiled = ctx.compiled?.prompt ? ctx.compiled : null;
   return [
     `# ${file} — exported by Vortex`,
     '',
     'This file was written by Vortex so the work is never trapped in Vortex.',
     '',
-    '## Idea',
-    ctx.idea || 'Not sure',
-    '',
-    '## The nine answers',
-    ...sectionAnswers(ctx),
+    'Read `.vortex/VORTEX-PROMPT.md` in full and follow it. The compiled architecture is in `.vortex/ARCHITECTURE.md`, design in `.vortex/DESIGN.md`, provenance in `.vortex/INFERENCE.json`.',
+    ...(compiled ? [`Architecture hash: ${compiled.architectureHash}. Prompt hash: ${compiled.promptHash}.`] : []),
     '',
     '## Design values (from .vortex/DESIGN.md)',
     String(ctx.designMd || '').trim() || '(No design values supplied.)',

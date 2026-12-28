@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Answers, ClarityItem, RubricScore, TasteCard } from './designEngine.ts';
+import type { CompiledBundle } from './BuildFlow.tsx';
 import type {
   AgentBoard, AgentRow, AgentState, BuildHistoryEntry, BuildResult, DeltaCard, EditPart, EditReaction,
   LinterResult, NextMove, RestoreResult, SentComposeResult,
@@ -27,6 +28,8 @@ export interface Slice4FlowProps {
   clarity: ClarityItem[];
   designMd: string;
   plan: string;
+  /** Compiled Vortex outputs, forwarded so edit turns and agents read the same compiled prompt. */
+  compiled?: CompiledBundle | null;
   nextSteps: string[];
   selectedTaste: TasteCard[];
   rubric: RubricScore;
@@ -194,7 +197,7 @@ function laneName(id: string): string {
 }
 
 export default function Slice4Flow(props: Slice4FlowProps) {
-  const { screen, pro, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview, initialDump = null } = props;
+  const { screen, pro, idea, answers, readback, clarity, designMd, plan, compiled = null, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview, initialDump = null } = props;
   const bridge = typeof window !== 'undefined' ? window.vortexDesktop?.build : undefined;
   const [board, setBoard] = useState<AgentBoard>(demo ? DEMO_BOARD : EMPTY_BOARD);
   const [moves, setMoves] = useState<NextMove[]>(demo ? DEMO_MOVES : []);
@@ -219,13 +222,13 @@ export default function Slice4Flow(props: Slice4FlowProps) {
   const [keepNote, setKeepNote] = useState('');
 
   const ctx = useMemo(() => ({
-    idea, answers, readback, designMd,
+    idea, answers, readback, designMd, compiled,
     clarity: Object.fromEntries(clarity.map((item) => [item.id, item.suggestion])) as Record<string, string>,
     plan: `${plan}\n\nNext three steps:\n1. ${nextSteps[0] ?? ''}\n2. ${nextSteps[1] ?? ''}\n3. ${nextSteps[2] ?? ''}`,
     nextSteps,
     selectedTaste: selectedTaste.map((card) => ({ name: card.name, source: card.source, licence: card.licence, does: card.does, cost: card.cost })),
     rubric: { total: rubric.total, items: rubric.items.map((item) => ({ label: item.label, score: item.score, evidence: item.evidence })) },
-  }), [idea, answers, readback, designMd, clarity, plan, nextSteps, selectedTaste, rubric]);
+  }), [idea, answers, readback, designMd, compiled, clarity, plan, nextSteps, selectedTaste, rubric]);
 
   useEffect(() => {
     if (!bridge || !folder || demo) return;

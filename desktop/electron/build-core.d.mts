@@ -28,6 +28,7 @@ export interface BuildCtx {
   designMd?: string; selectedTaste?: Array<{ name: string; source: string; licence: string; does: string; cost: string }>;
   rubric?: { total?: number; items?: Array<{ label: string; score: number; evidence: string }> };
   plan?: string; nextSteps?: string[]; nextMove?: string; sentPrompt?: string; editTurn?: boolean;
+  compiled?: { prompt: string; architectureMd: string; designMd: string; inferenceJson: string; promptHash: string; architectureHash: string };
 }
 export interface BuildResult {
   ok: boolean; stopped?: boolean; refused?: boolean; failed?: boolean; message?: string; lane?: string; labeled?: boolean;

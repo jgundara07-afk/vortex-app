@@ -57,22 +57,24 @@ describe('V14 slice 3 build loop', () => {
     expect(line).not.toMatch(/at .*\(.*:\d+:\d+\)/);
   });
 
-  it('writes one prompt file with the idea, nine answers, readback, clarity, design, taste and rubric', () => {
+  it('writes the compiled prompt file: canonical sections, answer provenance and compiled design tokens', () => {
     const dir = project();
     const c = ctx();
     const prompt = buildPromptText(c);
     expect(prompt).toContain('a private galaxy music library');
     expect(prompt).toContain('Who is it for? Me first');
-    expect(prompt).toContain('What should this absolutely not be? No ads');
-    expect(prompt).toContain('## Readback');
-    expect(prompt).toContain('Clear: Private music library.');
+    expect(prompt).toContain('Never: No ads');
+    expect(prompt).toContain('# PHASE 0: GATEKEEPER / ASSUMPTIONS');
+    expect(prompt).toContain('# ROLE AND MISSION-CRITICAL DIRECTIVE');
+    expect(prompt).toContain('# 3. COMPLETE FEATURE MATRIX');
+    expect(prompt).toContain('# ACCEPTANCE TEST AND REPORT');
+    expect(prompt).not.toContain('## Readback');
     expect(prompt).toContain('Space Grotesk');
     expect(prompt).toContain('#0B0B10');
     expect(prompt).toContain('#A855F7');
-    expect(prompt).toContain('unslop');
-    expect(prompt).toContain('42/50');
-    expect(prompt).toContain('45/50');
+    expect(prompt).toContain('Built from Vortex rules. No model lane ran.');
     expect(prompt).toContain('cubic-bezier(.2,.8,.2,1)');
+    expect(prompt).toContain('Vortex architecture hash:');
     const written = writePromptFile(dir, c);
     expect(written.relativePath).toBe('.vortex/VORTEX-PROMPT.md');
     expect(readFileSync(join(dir, '.vortex', 'VORTEX-PROMPT.md'), 'utf8')).toBe(prompt);

@@ -1,0 +1,212 @@
+// generic-web-app domain pack, version 1. The honest fallback: it never pretends to be
+// a domain pack that is not shipped yet. It still produces a complete, buildable plan.
+import type {
+  AcceptanceSpec,
+  ArchitectureGraph,
+  CheckpointSpec,
+  DecisionNode,
+  EdgeCaseSpec,
+  EntitySpec,
+  FileSpec,
+  JourneySpec,
+  ScreenSpec,
+  StackChoice,
+  SystemSpec,
+} from '../../types.ts';
+import { evidenceFor, node, titleCase, type NodeDraft, type PackContext } from './common.ts';
+
+export const PACK_ID = 'generic-web-app';
+export const PACK_VERSION = 1;
+
+export function genericScreens(idea: string): ScreenSpec[] {
+  const states = ['empty', 'loading', 'error', 'success'];
+  const noun = titleCase(idea.split(/\s+/).slice(0, 3).join(' '));
+  return [
+    { id: 'home', name: 'Home', purpose: `One screen that explains ${noun} in plain words and shows the single primary action.`, primaryAction: 'Open the main list or create the first item.', states, behavior: 'Empty state explains the first action; no filler blocks.' },
+    { id: 'list', name: 'Main list', purpose: 'Browse, search, filter and sort the saved items.', primaryAction: 'Select an item or create a new one.', states, behavior: 'Search and sort work on the whole saved set.' },
+    { id: 'detail', name: 'Detail', purpose: 'Show one item with every field, edit and delete with confirmation.', primaryAction: 'Edit or delete the item.', states, behavior: 'Long values wrap without overlap at 375px.' },
+    { id: 'form', name: 'Create or edit form', purpose: 'Create or change an item with inline validation and a visible save state.', primaryAction: 'Save the item.', states, behavior: 'Invalid input shows a plain message next to the field and never saves.' },
+    { id: 'settings', name: 'Settings', purpose: 'Export data as JSON, import with validation, and reset with confirmation.', primaryAction: 'Export, import or reset data.', states, behavior: 'Import keeps a backup of the prior data before replacing it.' },
+  ];
+}
+
+export function genericEntities(): EntitySpec[] {
+  const f = (name: string, type: string, ...rules: string[]) => ({ name, type, rules });
+  return [
+    { name: 'Item', fields: [f('id', 'string', 'unique'), f('title', 'string', 'required, max 120 chars'), f('notes', 'string', 'optional'), f('status', '"active"|"done"|"archived"'), f('tags', 'string[]'), f('createdAt', 'string'), f('updatedAt', 'string')], relationships: ['has many Tag'] },
+    { name: 'Collection', fields: [f('id', 'string', 'unique'), f('name', 'string'), f('itemIds', 'string[]'), f('createdAt', 'string')], relationships: ['has many Item'] },
+    { name: 'Tag', fields: [f('id', 'string'), f('label', 'string', 'lowercase, trimmed'), f('itemCount', 'integer')], relationships: ['belongs to many Item'] },
+    { name: 'SavedView', fields: [f('id', 'string'), f('name', 'string'), f('query', 'string'), f('sort', '"title"|"updatedAt"')], relationships: ['filters Item'] },
+    { name: 'AppSettings', fields: [f('schemaVersion', 'integer'), f('lastOpenedId', 'string?'), f('reducedMotion', 'boolean'), f('textScale', '100|125|150')], relationships: ['belongs to AppData'] },
+    { name: 'AppData', fields: [f('schemaVersion', 'integer'), f('items', 'Item[]'), f('collections', 'Collection[]'), f('tags', 'Tag[]'), f('views', 'SavedView[]'), f('settings', 'AppSettings')], relationships: ['root stored document'] },
+  ];
+}
+
+export function genericSystems(idea: string): SystemSpec[] {
+  const noun = titleCase(idea.split(/\s+/).slice(0, 3).join(' '));
+  return [
+    { id: 'data-store', name: 'Local data store', responsibility: `Load, validate, save and migrate the ${noun} document. Every write bumps updatedAt and keeps schemaVersion.`, inputs: ['AppData'], outputs: ['saved AppData', 'store events'] },
+    { id: 'search-filter', name: 'Search, filter and sort', responsibility: 'Filter items by text and tag, sort by title or updatedAt with deterministic tie-break by id.', inputs: ['items', 'query', 'filter', 'sort'], outputs: ['visible Item[]'] },
+    { id: 'validation', name: 'Validation and recovery', responsibility: 'Validate items and imported JSON against the schema, keep a backup before replacement and preserve corrupted data under a backup key.', inputs: ['form input', 'import file'], outputs: ['plain-English errors', 'valid AppData'] },
+    { id: 'export-import', name: 'Export and import', responsibility: 'Download one JSON file with schema version and checksum; import validates before replacing anything.', inputs: ['AppData', 'file'], outputs: ['download', 'merged AppData'] },
+  ];
+}
+
+export function genericScreensAndScope(ctx: PackContext, idea: string): { architecture: ArchitectureGraph; draftNodes: DecisionNode[] } {
+  const noun = titleCase(idea.split(/\s+/).slice(0, 4).join(' ')) || 'Small App';
+  const text = `${idea} ${ctx.answers.map((a) => a.text).join(' ')}`.toLowerCase();
+  const isMusic = /music|playlist|album|songs?|mp3|audio/.test(text);
+  const screens = genericScreens(idea);
+  const entities = genericEntities();
+  const systems = genericSystems(idea);
+
+  const stackChoices: StackChoice[] = [
+    { name: 'React 19 + TypeScript 5 strict + Vite 6', job: 'app shell and static build', why: 'Fast static build that runs on any static host with no backend.', licence: 'MIT', rejected: ['Next.js server rendering'], revisit: 'Revisit only if server features become required.' },
+    { name: 'Zustand 5', job: 'state store', why: 'Small store with one clear slice for data and one for UI state.', licence: 'MIT', rejected: ['Redux Toolkit'], revisit: 'None for version one.' },
+    { name: 'IndexedDB through a typed wrapper; localStorage only for a version pointer', job: 'persistence', why: 'Survives reloads and works offline with no account.', licence: 'MIT', rejected: ['remote database', 'localStorage as the only store'], revisit: 'Revisit if sync is requested later.' },
+    { name: 'Vitest + Playwright', job: 'tests', why: 'Unit rules plus a real browser flow at 1440 and 375.', licence: 'MIT', rejected: ['Jest', 'Cypress'], revisit: 'None for version one.' },
+    { name: 'CSS variables and plain CSS modules', job: 'styling', why: 'Tokens stay visible and small; no component library default.', licence: 'MIT', rejected: ['Tailwind default', 'UI kit'], revisit: 'None for version one.' },
+  ];
+
+  const commands = [
+    { command: 'npm install', expected: 'Installs pinned dependencies, exit 0.' },
+    { command: 'npm run dev', expected: 'Serves the app locally with hot reload.' },
+    { command: 'npm test', expected: 'Vitest passes store, validation, search/sort and export/import round-trip tests.' },
+    { command: 'npm run build', expected: 'Produces dist/ static output, exit 0, bundle printed.' },
+    { command: 'npm run test:e2e', expected: 'Playwright completes create, edit, search, delete and screenshots at 1440 and 375.' },
+  ];
+
+  const files: FileSpec[] = [
+    { path: 'index.html', responsibility: 'Static entry document.' },
+    { path: 'package.json', responsibility: 'Pinned versions and scripts: dev, test, build, preview, test:e2e.' },
+    { path: 'vite.config.ts', responsibility: 'Static build and React plugin.' },
+    { path: 'src/main.tsx', responsibility: 'React root.' },
+    { path: 'src/App.tsx', responsibility: 'One shell switching the five screen states.' },
+    { path: 'src/styles/tokens.css', responsibility: 'Colour, type, spacing, radius and motion tokens.' },
+    { path: 'src/styles/app.css', responsibility: 'Shared layout, components and responsive rules.' },
+    { path: 'src/store/appStore.ts', responsibility: 'Zustand store: data slice and UI slice.' },
+    { path: 'src/lib/data.ts', responsibility: 'IndexedDB wrapper, schema version, export/import and recovery.' },
+    { path: 'src/lib/search.ts', responsibility: 'Search, filter and deterministic sort.' },
+    { path: 'src/lib/validate.ts', responsibility: 'Schema validation with plain-English errors.' },
+    { path: 'src/screens/Home.tsx', responsibility: 'Home screen.' },
+    { path: 'src/screens/List.tsx', responsibility: 'Main list screen.' },
+    { path: 'src/screens/Detail.tsx', responsibility: 'Detail screen.' },
+    { path: 'src/screens/Form.tsx', responsibility: 'Create and edit form screen.' },
+    { path: 'src/screens/Settings.tsx', responsibility: 'Settings and export/import screen.' },
+    { path: 'tests/store.test.ts', responsibility: 'Store, validation and export/import round trip.' },
+    { path: 'tests/e2e/app.spec.ts', responsibility: 'Playwright flow and 1440/375 screenshots.' },
+  ];
+
+  const edgeCases: EdgeCaseSpec[] = [
+    { id: 'empty', title: 'Empty data', detail: 'First run shows a plain empty state with one create action and no fake sample rows.', test: 'Fresh storage shows empty state and create form.' },
+    { id: 'corrupt-storage', title: 'Corrupted storage', detail: 'Keep the corrupted copy under a backup key, explain plainly, offer import or fresh start, never silently wipe.', test: 'Invalid JSON keeps backup key and shows recovery copy.' },
+    { id: 'long-text', title: 'Very long text', detail: 'Long titles and notes wrap and truncate with a full view; no overlap at 375px.', test: '400-character title renders without overflow at 375px.' },
+    { id: 'bad-import', title: 'Invalid import file', detail: 'Import validates schema and checksum before replacing anything and keeps a backup of the prior data.', test: 'Bad file shows plain error and leaves prior data intact.' },
+    { id: 'rapid-clicks', title: 'Rapid clicks and double submit', detail: 'Save button disables while saving; repeated clicks create one item only.', test: 'Double click on Save creates one record.' },
+    { id: 'keyboard', title: 'Keyboard only', detail: 'Every action is reachable in logical focus order with a visible focus ring.', test: 'Keyboard-only script creates and deletes an item.' },
+  ];
+
+  const acceptance: AcceptanceSpec[] = [
+    { id: 'a1', check: 'Create an item from the empty state and see it in the list after a reload.', command: 'npm run test:e2e', expected: 'Item persists after page reload.', automated: true, nodes: ['system.data-store', 'screen.form'] },
+    { id: 'a2', check: 'Edit and delete an item with confirmation; deleted items leave the list and do not return after reload.', command: 'npm run test:e2e', expected: 'Edit persists and delete removes only the chosen item.', automated: true, nodes: ['screen.detail'] },
+    { id: 'a3', check: 'Search and sort are deterministic on the whole saved set.', command: 'npm test', expected: 'tests/search.test.ts passes and ties break by id.', automated: true, nodes: ['algorithm.search-sort'] },
+    { id: 'a4', check: 'Invalid input shows a plain message and never saves.', command: 'npm test', expected: 'Validation rejects empty title and overlong fields.', automated: true, nodes: ['system.validation'] },
+    { id: 'a5', check: 'Export then import round-trips all data; invalid import keeps prior data with a backup.', command: 'npm test', expected: 'Round trip equals original; bad import returns errors and keeps backup.', automated: true, nodes: ['system.export-import', 'entity.app-data'] },
+    { id: 'a6', check: 'Keyboard-only flow creates, edits and deletes an item.', command: 'npm run test:e2e', expected: 'Keyboard script completes the flow with visible focus.', automated: true, nodes: ['screen.home'] },
+    { id: 'a7', check: 'Screenshots at 1440 and 375 show no overlap, no sideways scroll and readable text.', command: 'npm run test:e2e', expected: 'Screenshots in test-results/shots/ at 1440 x 900 and 375 x 812.', automated: true, nodes: ['design.layout'] },
+    { id: 'a8', check: 'No placeholder copy, fake rows or unfinished markers ship.', command: 'npm test', expected: 'Empty state shows no sample data; grep for unfinished markers is empty.', automated: true, nodes: ['ban.filler'] },
+  ];
+
+  const checkpoints: CheckpointSpec[] = [
+    { id: 'cp1', name: 'Checkpoint 1, working shell', goal: 'Home, list, form and detail work end to end with local save.', files: ['src/App.tsx', 'src/screens/', 'src/store/appStore.ts'], detail: 'Create, edit and delete one item; reload keeps it.', verify: 'npm run build && npm run test:e2e', expected: 'Exit 0; Playwright completes create and edit.' },
+    { id: 'cp2', name: 'Checkpoint 2, rules and data safety', goal: 'Validation, search/sort, export/import and corruption recovery.', files: ['src/lib/data.ts', 'src/lib/validate.ts', 'src/lib/search.ts'], detail: 'Import validates and backs up first; corrupted data is preserved.', verify: 'npm test', expected: 'Exit 0; store, search, validation and round-trip tests pass.' },
+    { id: 'cp3', name: 'Checkpoint 3, look and phone layout', goal: 'Tokens, typography, 1440 and 375 layouts, focus rings, reduced motion.', files: ['src/styles/tokens.css', 'src/styles/app.css'], detail: 'One focal point per screen; no sideways scroll.', verify: 'npm run test:e2e', expected: 'Screenshots at 1440 and 375 without overlap.' },
+    { id: 'cp4', name: 'Checkpoint 4, final audit', goal: 'Accessibility, empty/error states, no placeholder copy, report named checks.', files: ['tests/e2e/app.spec.ts'], detail: 'Report checks passed over total and screenshot paths.', verify: 'npm test && npm run build && npm run test:e2e', expected: 'All pass.' },
+  ];
+
+  const journeys: JourneySpec[] = [
+    { id: 'first-run', steps: ['Open home', 'Read one-sentence purpose', 'Create first item', 'See it in the list'], failure: 'Save failure shows a plain retry message and keeps the typed values.' },
+    { id: 'returning', steps: ['Open home', 'List restores saved items', 'Search or open detail', 'Edit and save'], failure: 'Corrupted data shows recovery with backup, never a silent wipe.' },
+    { id: 'export', steps: ['Open settings', 'Export JSON', 'Import on another browser', 'Validation confirms data'], failure: 'Invalid file keeps the existing data and shows the reason.' },
+  ];
+
+  const architecture: ArchitectureGraph = {
+    productName: ctx.workingTitle,
+    titleProvenance: 'working-title',
+    titleSlug: ctx.workingTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    thesis: `${noun}: a small, honest web app planned from the generic pack because the matching domain pack is not shipped in slice 1. Quality bar: the main job works end to end at 1440 and 375 with saved data that survives reload.`,
+    problem: 'The person has one repeated job to do and wants a clear, fast tool without filler or account friction.',
+    usersPrimary: ctx.answers.some((a) => a.id === 'who' && a.text) ? 'You first, then anyone who opens the exported data or shares the screen.' : 'you first',
+    usersSecondary: 'Anyone who opens the exported data file or a shared screen.',
+    corePromise: 'Open the app, finish the main job in a few clicks, and find the saved data again after a reload.',
+    coreLoop: ['Open the app', 'See the saved list or the empty state', 'Create or open one item', 'Edit and save', 'Find it again with search or sort'],
+    scope: {
+      v1: ['Five screens on one shell', 'Create, read, edit and delete one item type', 'Search, filter and deterministic sort', 'Local save, export and import with validation', 'Keyboard, reduced motion and 375px layout'],
+      later: ['accounts', 'cloud sync', 'multiplayer', 'payments', 'native mobile apps'],
+      never: ['fake sample data or placeholder rows', 'silent data loss', 'hard-coded demo numbers'],
+    },
+    journeys,
+    screens,
+    systems,
+    entities,
+    stateMachines: [{ id: 'app', states: ['loading', 'empty', 'ready', 'error'], transitions: ['loading -> empty (no saved items)', 'loading -> ready (saved items validated)', 'empty -> ready (first item saved)', 'ready -> error (storage failure)', 'error -> ready (retry or recovery)'] }],
+    algorithms: [
+      { id: 'search-sort', rule: 'Filter items by case-insensitive text match on title, notes and tags, then sort by the chosen key with id as deterministic tie-break.', formula: 'visible = items.filter(matches(query, tag)).sort((a, b) => key(a).localeCompare(key(b)) || a.id.localeCompare(b.id))' },
+      { id: 'validation', rule: 'Item title is required and at most 120 characters; status is one of active, done, archived; tags are trimmed and lowercased; invalid forms never save.', formula: 'valid = title.trim().length > 0 && title.length <= 120 && status in [active, done, archived]' },
+      { id: 'export-checksum', rule: 'Export adds schemaVersion and checksum; import verifies both before replacing anything and keeps the prior data as a backup.', formula: 'checksum = hash(JSON.stringify(dataWithoutChecksum)); replace only when schemaVersion matches and checksum equals.' },
+    ],
+    content: {
+      model: 'One local AppData document with items, collections, tags, saved views and settings. No server content.',
+      seed: ['No sample rows ship. The empty state explains the first action in one sentence.'],
+      authoring: 'Data is created in the app or imported as JSON. Import validates schema and checksum.',
+      correctness: 'Every saved item is user data; no invented statistics or fake progress exists.',
+    },
+    stack: { runtime: 'Browser static site: Node 22 LTS for tooling, no backend', choices: stackChoices, commands, rejected: ['Next.js server rendering for version one', 'remote database before sync is requested', 'UI kit default'] },
+    files,
+    dataStorage: 'Save after every meaningful action to IndexedDB through src/lib/data.ts. Export downloads one JSON file with schema version and checksum. Import validates before replacing, keeps a backup of the prior save and reports plainly what changed. Corrupted save keeps a backup copy and offers import or fresh start.',
+    interfaces: ['src/lib/data.ts: loadData, saveData, exportData, importData', 'src/lib/validate.ts: validateItem(input), validateImport(json)', 'src/lib/search.ts: filterAndSort(items, query, tag, sortKey)'],
+    accessibility: ['Every action is a real DOM control in logical focus order with a visible focus ring.', 'An aria-live="polite" region announces saves, errors and list changes.', 'Error states use text plus icon plus color, never color alone. Text scales to 150 percent at 375px. Touch targets at least 48px. Motion respects reduced motion.'],
+    performance: ['First screen under 2 seconds on a mid-tier phone connection, no layout shift when saving, bundle under 400 KB gzipped, list renders 500 items without visible lag.'],
+    edgeCases,
+    acceptance,
+    buildSlices: checkpoints,
+    risks: ['The domain pack for this idea is not shipped yet, so domain-specific systems come only from the answers as labelled assumptions.', 'Imported data can be malformed; validation and backup are required before replacement.'],
+    assumptions: ['Domain fallback: generic-web-app pack used because this idea does not match a shipped slice 1 pack.', 'Working title is derived from the idea and is editable in readback.', 'Data is saved on this device in version one unless the answers name a backend.'],
+    antiSlop: ['One focal point per screen, no filler copy, no placeholder rows, no invented numbers or fake progress.', 'Tokens are law: exact hex, named fonts, spacing and radius. No generic gradients, glassmorphism, glow, emoji icons or default SaaS cards.', 'Every screen has empty, loading, error and success states. Screenshot at 1440 and 375.'],
+    roles: ['frontend engineer', 'product designer', 'accessible web engineer'],
+    scopeCap: [`Five screens on one shell, four systems, six entities, one local data document, ${ctx.timebox} scope. Later: accounts, sync, multiplayer, payments, native apps.`],
+  };
+
+  const draftNodes: NodeDraft[] = [
+    { id: 'system.data-store', kind: 'system', label: 'Local data store', value: 'Load, validate, save and migrate the local document with schemaVersion; every write saves after the action.', source: 'domain-pack', packRule: 'generic-web-app:data-store', affects: ['data', 'screens.home'], echo: false },
+    { id: 'system.search-filter', kind: 'system', label: 'Search, filter and sort', value: 'Text and tag filter with sort by title or updatedAt and deterministic tie-break by id.', source: 'domain-pack', packRule: 'generic-web-app:search-sort', affects: ['screens.list'], echo: false },
+    { id: 'system.validation', kind: 'system', label: 'Validation and recovery', value: 'Inline validation with plain messages; imported JSON validated before replace; corrupted data kept under a backup key.', source: 'domain-pack', packRule: 'generic-web-app:validation', affects: ['screens.form', 'tests'], echo: false },
+    { id: 'system.export-import', kind: 'system', label: 'Export and import', value: 'One JSON file with schema version and checksum; import validates and backs up before replacing.', source: 'domain-pack', packRule: 'generic-web-app:export-import', affects: ['screens.settings'], echo: false },
+    { id: 'algorithm.search-sort', kind: 'algorithm', label: 'Deterministic search and sort', value: 'Case-insensitive filter on title, notes and tags; sort by chosen key with id tie-break.', source: 'domain-pack', packRule: 'generic-web-app:search-sort', affects: ['tests'], echo: false },
+    { id: 'algorithm.validation', kind: 'algorithm', label: 'Item validation rule', value: 'Title required, max 120 chars; status enum; tags trimmed and lowercase; invalid forms never save.', source: 'domain-pack', packRule: 'generic-web-app:validation', affects: ['tests', 'acceptance'], echo: false },
+    { id: 'algorithm.export-checksum', kind: 'algorithm', label: 'Export checksum rule', value: 'Export includes schemaVersion and checksum; import verifies both and keeps a backup before replacement.', source: 'domain-pack', packRule: 'generic-web-app:export-import', affects: ['acceptance'], echo: false },
+    { id: 'entity.app-data', kind: 'entity', label: 'AppData entity', value: 'AppData { schemaVersion, items, collections, tags, views, settings } is the single stored document.', source: 'domain-pack', packRule: 'generic-web-app:entities', affects: ['data'], echo: false },
+    { id: 'entity.item', kind: 'entity', label: 'Item entity', value: 'Item { id, title, notes, status, tags, createdAt, updatedAt } with unique id and required title.', source: 'domain-pack', packRule: 'generic-web-app:entities', affects: ['screens.detail', 'screens.form'], echo: false },
+    { id: 'constraint.local-first', kind: 'constraint', label: 'Local-first data', value: 'Version one saves on this device in IndexedDB with export/import; no accounts unless the answers ask for them.', source: 'domain-pack', packRule: 'generic-web-app:local-first', affects: ['stack', 'scope'], echo: false },
+    { id: 'constraint.no-placeholder-data', kind: 'constraint', label: 'No placeholder rows', value: 'Empty state explains the first action; no sample rows, fake metrics or placeholder copy ship.', source: 'domain-pack', packRule: 'generic-web-app:no-placeholder', affects: ['screens.home', 'tests'], echo: false },
+    { id: 'constraint.timebox-scope', kind: 'constraint', label: `Timebox scope (${ctx.timebox})`, value: `Five screens, four systems, one item type, local save. Later: accounts, sync, multiplayer, payments, native apps.`, source: 'domain-pack', packRule: 'generic-web-app:scope', evidence: evidenceFor(ctx.signals, 'timebox:'), affects: ['scope', 'acceptance'], echo: false },
+    ...screens.map<NodeDraft>((screen) => ({ id: `screen.${screen.id}`, kind: 'screen' as const, label: `Screen: ${screen.name}`, value: `${screen.purpose} Primary action: ${screen.primaryAction} States: ${screen.states.join(', ')}.`, source: 'domain-pack' as const, packRule: 'generic-web-app:screens', affects: ['screens', 'acceptance'], echo: false })),
+    ...edgeCases.map<NodeDraft>((edge, index) => ({ id: `edge.${edge.id}`, kind: 'requirement' as const, label: `Edge case: ${edge.title}`, value: `${edge.detail} Test: ${edge.test}`, source: 'domain-pack' as const, packRule: `generic-web-app:edge-${index + 1}`, affects: ['acceptance', 'tests'], echo: false })),
+    { id: 'checkpoint.sequence', kind: 'requirement', label: 'Four build checkpoints with verify commands', value: checkpoints.map((cp) => `${cp.name}: ${cp.verify}`).join(' | '), source: 'domain-pack', packRule: 'generic-web-app:checkpoints', affects: ['checkpoints'], echo: false },
+    { id: 'assumption.domain-fallback', kind: 'assumption', label: 'Generic domain fallback', value: 'No shipped domain pack matched this idea, so generic-web-app supplies the structure and domain specifics come only from the answers as labelled assumptions.', source: 'default', packRule: 'generic-web-app:fallback', confidence: 'low', affects: ['scope', 'assumptions'], echo: false },
+    { id: isMusic ? 'assumption.music-library-domain' : 'assumption.shape', kind: 'assumption', label: isMusic ? 'Music library domain inferred, pack not shipped' : 'Product shape inferred from answers', value: isMusic ? 'The idea reads as a music library. The music-library domain pack is slice 2; slice 1 uses generic-web-app and labels this gap honestly.' : `Product shape inferred as ${ctx.answers.length ? 'a small web app' : 'a small web app from blank answers'}; editable in readback.`, source: 'default', packRule: 'generic-web-app:fallback', confidence: 'low', affects: ['scope'], echo: false },
+  ];
+
+  return {
+    architecture,
+    draftNodes: draftNodes.map((draft) => {
+      const created = node(draft);
+      if (draft.id.startsWith('assumption.')) {
+        created.status = 'assumption';
+      }
+      return created;
+    }),
+  };
+}
+
+export { genericScreens as screens };

@@ -1,0 +1,347 @@
+// Inference graph builder, merge rules and provenance checks (delta 4 and 13).
+// Explicit user intent beats domain pack, style pack, model and taste.
+// Domain-pack and style-pack nodes need a pack rule id. Explicit nodes need an exact quote.
+import type {
+  ArchitectureGraph,
+  CompileInput,
+  DecisionNode,
+  DesignGraph,
+  Evidence,
+  RawAnswer,
+  Signal,
+  VortexGraph,
+} from './types.ts';
+import { BLANK_DEFAULTS, extractSignals, normalizeAnswers, quoteIsGrounded } from './signals.ts';
+import { classify } from './classify.ts';
+import { genericScreensAndScope } from './packs/domain/genericWebApp.ts';
+import { learningGameScreensAndScope } from './packs/domain/learningGame.ts';
+import { node, slugify, titleCase, type NodeDraft, type PackContext } from './packs/domain/common.ts';
+import { buildDefaultStyle, buildPixel16Bit } from './packs/style/index.ts';
+import { renderOutputs } from './render.ts';
+
+function firstSignal(signals: Signal[], prefix: string, kind?: Signal['kind']): Signal | undefined {
+  return signals.find((s) => s.normalized.startsWith(prefix) && (!kind || s.kind === kind));
+}
+
+function signalEvidence(signals: Signal[], prefix: string, kind?: Signal['kind']): Evidence | null {
+  return firstSignal(signals, prefix, kind)?.evidence[0] ?? null;
+}
+
+function answerText(answers: RawAnswer[], id: RawAnswer['id']): string {
+  return answers.find((a) => a.id === id)?.text ?? '';
+}
+
+function deriveWorkingTitle(answers: RawAnswer[], domainPack: string, pixel: boolean): string {
+  const idea = answerText(answers, 'build') || BLANK_DEFAULTS.build;
+  if (domainPack === 'learning-game') return pixel ? 'Crystal Quest Academy' : 'Quest Academy';
+  const words = idea.replace(/^(a|an|the)\s+/i, '').split(/\s+/).slice(0, 4).join(' ');
+  return titleCase(words) || 'New Project';
+}
+
+function workingAssumptionValue(signals: Signal[], name: string): string {
+  const named = signals.find((s) => s.kind === 'reference' && !/example/i.test(s.normalized));
+  if (!named) return 'No named reference in the answers; use the domain pack defaults only.';
+  if (named.value.toLowerCase() === 'krillion') {
+    return `Take short joyful quests, a friendly guide character, instant celebration and visible progress growth (editable assumption for ${named.value}; its traits were not supplied). If the user later supplies ${named.value} traits or images, replace this assumption and rerun only affected design and loop nodes. Do not invent facts about ${named.value} and do not copy its assets, characters, music or layouts.`;
+  }
+  void name;
+  return `Treat ${named.value} as a ${named.evidence[0]?.quote ? 'named reference' : 'reference'} only: its traits were not supplied, so adapt mood and craft from an editable assumption and never copy its assets, characters, music, logos or layouts.`;
+}
+
+function buildContext(answers: RawAnswer[], signals: Signal[], timebox: string, skill: string, workingTitle: string): PackContext {
+  return {
+    signals,
+    answers,
+    timebox,
+    skill,
+    subjects: signals.filter((s) => s.kind === 'subject').map((s) => s.value),
+    additive: Boolean(firstSignal(signals, 'reward:additive-only')),
+    noPunishment: Boolean(firstSignal(signals, 'ban:punishment')),
+    noFiller: Boolean(firstSignal(signals, 'ban:filler')) || /\b(filler|placeholder)\b/i.test(answerText(answers, 'antiVision')),
+    sharing: Boolean(firstSignal(signals, 'sharing:seed-link')),
+    localSave: Boolean(firstSignal(signals, 'data:local-save')),
+    responsiveBrowser: Boolean(firstSignal(signals, 'platform:browser-responsive')),
+    pixel: Boolean(firstSignal(signals, 'style:pixel-16bit', 'style')),
+    workingTitle,
+  };
+}
+
+function explicitNodes(answers: RawAnswer[], signals: Signal[]): DecisionNode[] {
+  const out: DecisionNode[] = [];
+  const add = (draft: NodeDraft) => {
+    const created = node(draft);
+    out.push(created);
+  };
+  const buildQuote = signalEvidence(signals, 'domain:learning', 'intent') ?? { answerId: 'build' as const, quote: answerText(answers, 'build') || BLANK_DEFAULTS.build };
+
+  if (firstSignal(signals, 'product-shape:game', 'intent') || firstSignal(signals, 'domain:learning', 'intent')) {
+    add({ id: 'intent.learning-game', kind: 'intent', label: 'Learning game intent', value: 'A video game that teaches hard subjects easily and keeps study fun and low-friction.', source: 'explicit', evidence: buildQuote, confidence: 'high', affects: ['classification', 'core-loop', 'screens'] });
+  } else {
+    add({ id: 'intent.primary', kind: 'intent', label: 'Primary intent', value: answerText(answers, 'build') || BLANK_DEFAULTS.build, source: answerText(answers, 'build') ? 'explicit' : 'default', evidence: { answerId: 'build', quote: answerText(answers, 'build') || BLANK_DEFAULTS.build }, confidence: answerText(answers, 'build') ? 'high' : 'low', affects: ['classification', 'screens'], status: answerText(answers, 'build') ? 'accepted' : 'assumption' });
+  }
+
+  if (firstSignal(signals, 'reward:additive-only') || firstSignal(signals, 'ban:punishment')) {
+    add({ id: 'reward.additive-only', kind: 'mechanic', label: 'Additive-only rewards', value: 'Correct answers and effort add coins, stars and unlocks. Wrong answers never remove currency, lives, streaks or progress.', source: 'explicit', evidence: signalEvidence(signals, 'reward:additive-only') ?? signalEvidence(signals, 'ban:punishment') ?? buildQuote, confidence: 'high', affects: ['economy', 'screens.feedback', 'algorithm.mastery', 'acceptance'], echo: false });
+  }
+  const punishment = firstSignal(signals, 'ban:punishment');
+  if (punishment) {
+    add({ id: 'ban.punishment', kind: 'ban', label: 'No punishment ban', value: 'No lives lost, no streak loss, no score subtraction, no shame screens, no locked-out learner. A wrong answer gives a hint, a smaller step and an effort reward.', source: 'explicit', evidence: punishment.evidence[0], confidence: 'high', affects: ['economy', 'screens.feedback', 'tests'] });
+  }
+  const filler = firstSignal(signals, 'ban:filler');
+  if (filler || answerText(answers, 'antiVision')) {
+    add({ id: 'ban.filler', kind: 'ban', label: 'No filler ban', value: 'No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.', source: 'explicit', evidence: filler?.evidence[0] ?? { answerId: 'antiVision', quote: answerText(answers, 'antiVision') }, confidence: 'high', affects: ['content', 'anti-slop', 'tests'] });
+  }
+  const segments = firstSignal(signals, 'session:short-segments');
+  if (segments) {
+    add({ id: 'session.short-segments', kind: 'requirement', label: 'Small study segments', value: 'One quest is 3 to 7 minutes, built from 30 to 90 second micro-steps. The player can stop after any question and resume at the exact question with rewards preserved.', source: 'explicit', evidence: segments.evidence[0], confidence: 'high', affects: ['core-loop', 'save', 'edge-cases', 'acceptance'] });
+  }
+  const share = firstSignal(signals, 'sharing:seed-link');
+  if (share) {
+    add({ id: 'share.seed-link', kind: 'requirement', label: 'Share with friends', value: 'Deterministic share link or code encodes subject, quest and seed; same initial quest for a friend; no account; no private progress in the link.', source: 'explicit', evidence: share.evidence[0], confidence: 'high', affects: ['share', 'scope', 'acceptance'] });
+  }
+  const theme = firstSignal(signals, 'sound:theme');
+  if (theme) {
+    add({ id: 'sound.theme', kind: 'requirement', label: 'Catchy original theme', value: 'Original synthesized theme tune with unlockable layers; no copied melodies; mute always reachable.', source: 'explicit', evidence: theme.evidence[0], confidence: 'high', affects: ['design.sound', 'screens.settings'] });
+  }
+  const platform = firstSignal(signals, 'platform:browser-responsive') ?? firstSignal(signals, 'platform:', 'platform');
+  if (platform) {
+    add({ id: 'platform.browser', kind: 'constraint', label: 'Platform from the final specifics', value: platform.value, source: 'explicit', evidence: platform.evidence[0], confidence: 'high', affects: ['stack', 'design.layout'] });
+  }
+  const localSave = firstSignal(signals, 'data:local-save');
+  if (localSave) {
+    add({ id: 'data.local-save', kind: 'constraint', label: 'Device-local data', value: 'Data saved on this device to start; no accounts in version one; export/import available.', source: 'explicit', evidence: localSave.evidence[0], confidence: 'high', affects: ['stack', 'save'] });
+  }
+  const timebox = firstSignal(signals, 'timebox:');
+  add({ id: 'timebox.primary', kind: 'constraint', label: 'Timebox', value: timebox?.value ?? BLANK_DEFAULTS.time, source: timebox ? 'explicit' : 'default', evidence: timebox?.evidence[0] ?? { answerId: 'time', quote: BLANK_DEFAULTS.time }, confidence: timebox ? 'high' : 'low', affects: ['scope', 'checkpoints'], status: timebox ? 'accepted' : 'assumption' });
+  const skill = firstSignal(signals, 'skill:');
+  add({ id: 'skill.level', kind: 'constraint', label: 'Builder skill level', value: skill?.value ?? BLANK_DEFAULTS.skill, source: skill ? 'explicit' : 'default', evidence: skill?.evidence[0] ?? { answerId: 'skill', quote: BLANK_DEFAULTS.skill }, confidence: skill ? 'high' : 'low', affects: ['stack', 'scope', 'ux'], status: skill ? 'accepted' : 'assumption' });
+
+  for (const ref of signals.filter((s) => s.kind === 'reference' && !/named-example/.test(s.normalized))) {
+    add({ id: `reference.${slugify(ref.value)}`, kind: 'requirement', label: `Named reference: ${ref.value}`, value: `${ref.value} was named by the user as a reference. Traits were not supplied, so they stay unknown and the prompt keeps the name with a labeled editable assumption. Do not invent facts about ${ref.value} and do not copy its assets, characters, music, logos or layouts.`, source: 'explicit', evidence: ref.evidence[0], confidence: 'medium', affects: ['design.references', 'phase0', 'assumptions'] });
+    add({ id: `assumption.reference.${slugify(ref.value)}`, kind: 'assumption', label: `Assumption for ${ref.value}`, value: workingAssumptionValue([ref], ref.value), source: 'default', evidence: ref.evidence[0], confidence: 'low', affects: ['design.references', 'core-loop'], status: 'assumption' });
+  }
+
+  // Evidence-only echo nodes: they quote answers for Phase 0 and never count as inference.
+  add({ id: 'answer.user', kind: 'intent', label: 'Who it is for', value: answerText(answers, 'who') || BLANK_DEFAULTS.who, source: answerText(answers, 'who') ? 'explicit' : 'default', evidence: { answerId: 'who', quote: answerText(answers, 'who') || BLANK_DEFAULTS.who }, confidence: 'high', affects: ['phase0'], echo: true });
+  add({ id: 'answer.success', kind: 'intent', label: 'Success as stated', value: answerText(answers, 'success') || BLANK_DEFAULTS.success, source: answerText(answers, 'success') ? 'explicit' : 'default', evidence: { answerId: 'success', quote: answerText(answers, 'success') || BLANK_DEFAULTS.success }, confidence: 'high', affects: ['phase0'], echo: true });
+  return out;
+}
+
+function styleNodes(design: DesignGraph, pixel: boolean): DecisionNode[] {
+  const source = pixel ? 'style-pack' : 'default';
+  const rule = (id: string) => `${design.packId}:${id}`;
+  const hex = design.tokens.map((t) => `${t.name} ${t.hex}`).join(', ');
+  return [
+    node({ id: 'style.pack', kind: 'design', label: 'Style pack', value: `${design.aestheticName}: ${design.aestheticSummary}`, source, packRule: rule('aesthetic'), affects: ['design', 'screens'], echo: false }),
+    node({ id: 'style.tokens', kind: 'design', label: 'Palette tokens', value: hex, source, packRule: rule('tokens'), affects: ['design.tokens', 'screens'], echo: false }),
+    node({ id: 'style.contrast', kind: 'design', label: 'Contrast pairs', value: design.contrastPairs.map((p) => `${p.pair} ${p.ratio}`).join('; '), source, packRule: rule('contrast'), affects: ['design.tokens', 'accessibility'], echo: false }),
+    node({ id: 'style.typography', kind: 'design', label: 'Typography roles', value: design.typography.map((t) => `${t.role}: ${t.font} (${t.licence})`).join('; '), source, packRule: rule('typography'), affects: ['design.typography'], echo: false }),
+    node({ id: 'style.layout', kind: 'design', label: 'Layout and targets', value: design.layout.join(' '), source, packRule: rule('layout'), affects: ['design.layout', 'screens'], echo: false }),
+    node({ id: 'style.rendering', kind: 'design', label: 'Rendering and material', value: [...design.rendering, ...design.material].join(' '), source, packRule: rule('rendering'), affects: ['design.material', 'design.effects'], echo: false }),
+    node({ id: 'style.motion', kind: 'design', label: 'Motion', value: design.motion.join(' '), source, packRule: rule('motion'), affects: ['design.motion'], echo: false }),
+    node({ id: 'style.sound', kind: 'design', label: 'Sound', value: design.sound.join(' '), source, packRule: rule('sound'), affects: ['design.sound'], echo: false }),
+    node({ id: 'style.bans', kind: 'design', label: 'Style bans', value: design.bans.join(' '), source, packRule: rule('bans'), affects: ['lint', 'anti-slop'], echo: false }),
+  ];
+}
+
+function styleExplicitNodes(signals: Signal[], design: DesignGraph): DecisionNode[] {
+  const out: DecisionNode[] = [];
+  const pixel = firstSignal(signals, 'style:pixel-16bit', 'style');
+  if (pixel) {
+    out.push(node({ id: 'look.pixel-16bit', kind: 'style', label: 'Explicit pixel 16-bit look', value: 'Simple pixel art at Super Nintendo or Sega Genesis peak: pixel tiles and sprites, limited palette, chunky HUD, pixel display type with readable body, frame-stepped motion, chiptune sound.', source: 'explicit', evidence: pixel.evidence[0], affects: ['design', 'style.pack'], echo: false }));
+  }
+  const mood = firstSignal(signals, 'mood:happy');
+  if (design.packId === 'pixel-16bit') {
+    out.push(node({ id: 'assumption.mood', kind: 'assumption', label: 'Default visual mood (not user intent)', value: 'Visual mood default: an original 16-bit cavern kingdom of deep teal, purple stone, amber light, red banners, glowing crystals and friendly monsters, in the spirit of a late-game Super Mario World world such as Valley of Bowser. This specific mood is a default assumption, not a user answer. Alternatives offered in readback: bright meadow kingdom, sky observatory, undersea grotto. Adapt mood and craft only. Never copy Nintendo characters, sprites, music, logos, maps or level layouts.', source: 'default', evidence: mood?.evidence[0], confidence: 'low', affects: ['design.tokens', 'design.references'], status: 'assumption', dependsOn: ['look.pixel-16bit'] }));
+  }
+  return out;
+}
+
+function nameNode(answers: RawAnswer[], nameValue: string, provenance: VortexGraph['name']['provenance']): DecisionNode {
+  const typed = answerText(answers, 'name');
+  if (typed) {
+    return node({ id: 'name.primary', kind: 'constraint', label: 'Product name', value: typed, source: 'explicit', evidence: { answerId: 'name', quote: typed }, affects: ['title', 'screens.title', 'share', 'slug'] });
+  }
+  void provenance;
+  return node({ id: 'name.working-title', kind: 'assumption', label: 'Working title (editable assumption)', value: nameValue, source: 'default', evidence: { answerId: 'name', quote: '' }, confidence: 'low', affects: ['title', 'screens.title', 'share', 'slug'], status: 'assumption' });
+}
+
+/** Validate provenance: exact-quote evidence for explicit nodes, pack rule for derived nodes. */
+export function provenanceProblems(nodes: DecisionNode[], answers: RawAnswer[]): string[] {
+  const problems: string[] = [];
+  for (const item of nodes) {
+    if (!item.source) problems.push(`${item.id}: node has no provenance source`);
+    if (item.source === 'explicit') {
+      if (!item.evidence.length) {
+        problems.push(`${item.id}: explicit node has no evidence quote`);
+      } else {
+        for (const ev of item.evidence) {
+          if (ev.quote && !quoteIsGrounded(ev.quote, ev.answerId, answers)) problems.push(`${item.id}: quote is not an exact substring of answer "${ev.answerId}"`);
+        }
+      }
+    } else if (item.source === 'domain-pack' || item.source === 'style-pack') {
+      if (!item.packRule) problems.push(`${item.id}: ${item.source} node has no pack rule id`);
+    }
+    if (item.status === 'accepted' && item.source !== 'explicit' && item.confidence === 'low' && !item.packRule) {
+      problems.push(`${item.id}: low-confidence node must carry an assumption or pack rule`);
+    }
+  }
+  return problems;
+}
+
+export function buildGraph(input: CompileInput): VortexGraph {
+  const answers = normalizeAnswers(input);
+  const signals = extractSignals(answers);
+  const classification = classify(answers, signals);
+  const pixel = classification.stylePackIds.includes('pixel-16bit');
+  const oneDay = /one day|one hour/i.test(answerText(answers, 'time') || '');
+  const timebox = firstSignal(signals, 'timebox:')?.value ?? BLANK_DEFAULTS.time;
+  const skill = firstSignal(signals, 'skill:')?.value ?? BLANK_DEFAULTS.skill;
+  const workingTitle = deriveWorkingTitle(answers, classification.domainPackIds[0], pixel);
+  const ctx = buildContext(answers, signals, timebox, skill, workingTitle);
+  const edits = input.edits ?? {};
+
+  // Name resolution: explicit > accepted suggestion > working title.
+  const typedName = answerText(answers, 'name');
+  const nameValue = edits['name.working-title'] || typedName || workingTitle;
+  const nameProvenance: VortexGraph['name']['provenance'] = typedName ? (input.name?.status === 'suggested-accepted' ? 'suggested-accepted' : 'explicit') : 'working-title';
+  if (nameValue !== workingTitle) ctx.workingTitle = nameValue;
+
+  // Pack-specific scope edits: promoting a labelled starter pack is content-only.
+  const promoteConsulting = /full|restore|promote/i.test(edits['assumption.consulting-starter'] ?? '');
+  const buildCtx: PackContext = { ...ctx, workingTitle: nameValue, promoteConsulting };
+
+  let architecture: ArchitectureGraph;
+  let packNodes: DecisionNode[];
+  if (classification.domainPackIds[0] === 'learning-game') {
+    const built = learningGameScreensAndScope(buildCtx);
+    architecture = built.architecture;
+    packNodes = built.draftNodes;
+  } else {
+    const idea = answerText(answers, 'build') || BLANK_DEFAULTS.build;
+    const built = genericScreensAndScope(buildCtx, idea);
+    architecture = built.architecture;
+    if (input.picks?.cardName) architecture.thesis = `${architecture.thesis}`;
+    architecture = { ...architecture, productName: nameValue, titleSlug: slugify(nameValue), thesis: architecture.thesis.replace(/^[^:]+:/, `${nameValue}:`) };
+    packNodes = built.draftNodes;
+  }
+  architecture.productName = nameValue;
+  architecture.titleSlug = slugify(nameValue);
+  architecture.titleProvenance = typedName ? 'explicit' : 'working-title';
+
+  const design: DesignGraph = pixel ? buildPixel16Bit() : buildDefaultStyle(input.picks, input.picks?.cardName);
+  if (pixel) {
+    // References and mood traits are attached by the reference step, not invented by the style pack.
+    const refs = signals
+      .filter((s) => s.kind === 'reference' && !/named-example/.test(s.normalized))
+      .map((ref) => ({
+        name: ref.value,
+        role: 'named by the user; traits unknown',
+        traitsKnown: false,
+        assumption: workingAssumptionValue([ref], ref.value),
+        doNotClone: `Never copy ${ref.value} assets, characters, music, logos, maps or layouts.`,
+      }));
+    if (firstSignal(signals, 'style:pixel-16bit', 'style')) {
+      refs.push({
+        name: 'Valley of Bowser (late-game Super Mario World mood)',
+        role: 'default mood assumption, not user intent',
+        traitsKnown: false,
+        assumption: 'Editable default mood: deep teal cavern, purple stone, amber light, red banners. Alternatives: bright meadow kingdom, sky observatory, undersea grotto. Adapt mood and craft only.',
+        doNotClone: 'Never copy Nintendo characters, sprites, music, logos, maps or level layouts.',
+      });
+    }
+    design.references = refs;
+  } else if (signals.some((s) => s.kind === 'reference' && !/named-example/.test(s.normalized))) {
+    design.references = signals
+      .filter((s) => s.kind === 'reference' && !/named-example/.test(s.normalized))
+      .map((ref) => ({ name: ref.value, role: 'named by the user; traits unknown', traitsKnown: false, assumption: workingAssumptionValue([ref], ref.value), doNotClone: `Never copy ${ref.value} assets, music, logos or layouts.` }));
+  }
+
+  const allNodes: DecisionNode[] = [
+    ...explicitNodes(answers, signals),
+    nameNode(answers, nameValue, nameProvenance),
+    ...styleExplicitNodes(signals, design),
+    ...styleNodes(design, pixel),
+    ...packNodes,
+  ];
+
+  // Remove the empty-quote evidence on default-assumption nodes: defaults do not claim a quote.
+  for (const item of allNodes) {
+    item.evidence = item.evidence.filter((ev) => ev.quote.length > 0 || item.source === 'explicit');
+    if (item.source === 'default' && item.kind === 'assumption') item.status = 'assumption';
+  }
+
+  // Apply user edits over the composed graph: the edited node is explicit user-edit and its dependents are marked invalid.
+  for (const [editId, editValue] of Object.entries(edits)) {
+    const target = allNodes.find((item) => item.id === editId);
+    if (target) {
+      target.value = editValue;
+      target.source = 'user-edit';
+      target.status = 'accepted';
+      target.evidence = [];
+      for (const dep of allNodes) {
+        if (dep.dependsOn?.includes(editId)) dep.invalidatedBy = editId;
+      }
+    }
+  }
+  if (edits['name.working-title']) {
+    const nameItem = allNodes.find((item) => item.id === 'name.working-title');
+    if (nameItem) {
+      nameItem.source = 'user-edit';
+      nameItem.status = 'accepted';
+      for (const dep of allNodes) if (dep.affects.some((a) => a === 'title' || a === 'screens.title')) dep.invalidatedBy = 'name.working-title';
+    }
+  }
+
+  // Deduplicate by id, first node wins (explicit before pack).
+  const seen = new Set<string>();
+  const nodes = allNodes.filter((item) => {
+    if (seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+  // Only assumption nodes are editable in readback; explicit and pack decision nodes change through answers.
+  for (const item of nodes) item.editable = item.status === 'assumption' && item.source !== 'explicit';
+
+  const dashes = answers;
+  void dashes;
+  void oneDay;
+  void slugify;
+
+  const graph: VortexGraph = {
+    version: 1,
+    sourceInput: { ...input, answers: input.answers ?? {} },
+    edits,
+    fidelity: { deterministic: true, modelLane: 'off', label: 'Built from Vortex rules. No model lane ran.' },
+    answers,
+    signals,
+    classification,
+    domainPackIds: classification.domainPackIds,
+    stylePackIds: classification.stylePackIds,
+    stackRecipeId: classification.domainPackIds[0] === 'learning-game' ? 'static-web-local-game' : 'static-web-local',
+    name: { value: nameValue, provenance: nameProvenance, slug: slugify(nameValue) },
+    architecture,
+    design,
+    prompt: null as never,
+    nodes,
+    assumptions: nodes.filter((item) => item.status === 'assumption' || item.kind === 'assumption'),
+    bans: signals.filter((s) => s.kind === 'ban'),
+    outputs: null as never,
+  };
+  return graph;
+}
+
+/** Finalize a graph: render outputs and attach them. */
+export function finalizeGraph(graph: VortexGraph): VortexGraph {
+  const rendered = renderOutputs({ ...graph, prompt: null as never, outputs: null as never });
+  return { ...graph, prompt: rendered.prompt, outputs: rendered.outputs };
+}
+
+/** Edit one editable assumption and rerender everything from the shared graph. */
+export function editAssumption(graph: VortexGraph, nodeId: string, newValue: string): VortexGraph {
+  const target = graph.nodes.find((item) => item.id === nodeId);
+  if (!target) throw new Error(`Unknown assumption node: ${nodeId}`);
+  if (!target.editable) throw new Error(`Node is not editable: ${nodeId}`);
+  const edits = { ...graph.edits, [nodeId]: newValue };
+  return finalizeGraph(buildGraph({ ...graph.sourceInput, edits }));
+}

@@ -1,0 +1,429 @@
+// Gate 1, slice 1: shared compiler types for the one VortexGraph.
+// Architecture, Design, Prompt and Inference are views of this one graph with shared node ids.
+
+export type AnswerId =
+  | 'build'
+  | 'who'
+  | 'features'
+  | 'look'
+  | 'success'
+  | 'antiVision'
+  | 'skill'
+  | 'time'
+  | 'name'
+  | 'anythingElseSpecific';
+
+export interface RawAnswer {
+  id: AnswerId;
+  text: string;
+  skipped: boolean;
+}
+
+export type NodeSource = 'explicit' | 'domain-pack' | 'style-pack' | 'model' | 'default' | 'repo' | 'user-edit';
+export type Confidence = 'high' | 'medium' | 'low';
+export type NodeStatus = 'accepted' | 'assumption' | 'rejected' | 'parked';
+
+export interface Evidence {
+  answerId: AnswerId;
+  quote: string;
+}
+
+export type SignalKind =
+  | 'intent'
+  | 'user'
+  | 'feature'
+  | 'constraint'
+  | 'ban'
+  | 'style'
+  | 'reference'
+  | 'subject'
+  | 'platform'
+  | 'timebox'
+  | 'skill'
+  | 'success'
+  | 'sharing'
+  | 'data'
+  | 'name'
+  | 'specific';
+
+export interface Signal {
+  id: string;
+  kind: SignalKind;
+  value: string;
+  normalized: string;
+  hardness: 'hard' | 'soft' | 'assumption';
+  confidence: Confidence;
+  evidence: Evidence[];
+  answerId: AnswerId;
+}
+
+export type DecisionKind =
+  | 'style'
+  | 'reference'
+  | 'intent'
+  | 'requirement'
+  | 'mechanic'
+  | 'screen'
+  | 'entity'
+  | 'system'
+  | 'design'
+  | 'constraint'
+  | 'ban'
+  | 'assumption'
+  | 'nonGoal'
+  | 'algorithm';
+
+/** One decision node in the shared inference graph. */
+export interface DecisionNode {
+  id: string;
+  kind: DecisionKind;
+  label: string;
+  value: string;
+  source: NodeSource;
+  evidence: Evidence[];
+  /** Domain or style pack rule id that justifies this node. */
+  packRule?: string;
+  confidence: Confidence;
+  affects: string[];
+  editable: boolean;
+  status: NodeStatus;
+  /** Echo nodes restate an answer and never count as inference. */
+  echo?: boolean;
+  dependsOn?: string[];
+  /** Set when Editing an assumption invalidates this node. */
+  invalidatedBy?: string;
+}
+
+export interface ScreenSpec {
+  id: string;
+  name: string;
+  purpose: string;
+  primaryAction: string;
+  states: string[];
+  behavior: string;
+}
+
+export interface EntityFieldSpec {
+  name: string;
+  type: string;
+  rules: string[];
+}
+
+export interface EntitySpec {
+  name: string;
+  fields: EntityFieldSpec[];
+  relationships: string[];
+}
+
+export interface SystemSpec {
+  id: string;
+  name: string;
+  responsibility: string;
+  inputs: string[];
+  outputs: string[];
+}
+
+export interface StateMachineSpec {
+  id: string;
+  states: string[];
+  transitions: string[];
+}
+
+export interface AlgorithmSpec {
+  id: string;
+  rule: string;
+  formula: string;
+}
+
+export interface StackChoice {
+  name: string;
+  job: string;
+  why: string;
+  licence: string;
+  rejected: string[];
+  revisit: string;
+}
+
+export interface CommandSpec {
+  command: string;
+  expected: string;
+}
+
+export interface AcceptanceSpec {
+  id: string;
+  check: string;
+  command: string;
+  expected: string;
+  automated: boolean;
+  nodes: string[];
+}
+
+export interface CheckpointSpec {
+  id: string;
+  name: string;
+  goal: string;
+  files: string[];
+  detail: string;
+  verify: string;
+  expected: string;
+}
+
+export interface JourneySpec {
+  id: string;
+  steps: string[];
+  failure: string;
+}
+
+export interface FileSpec {
+  path: string;
+  responsibility: string;
+}
+
+export interface EdgeCaseSpec {
+  id: string;
+  title: string;
+  detail: string;
+  test: string;
+}
+
+export interface Journey {
+  id: string;
+  steps: string[];
+  failure: string;
+}
+
+export interface ArchitectureGraph {
+  productName: string;
+  titleProvenance: 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped';
+  titleSlug: string;
+  thesis: string;
+  problem: string;
+  usersPrimary: string;
+  usersSecondary: string;
+  corePromise: string;
+  coreLoop: string[];
+  scope: { v1: string[]; later: string[]; never: string[] };
+  journeys: JourneySpec[];
+  screens: ScreenSpec[];
+  systems: SystemSpec[];
+  entities: EntitySpec[];
+  stateMachines: StateMachineSpec[];
+  algorithms: AlgorithmSpec[];
+  content: { model: string; seed: string[]; authoring: string; correctness: string };
+  stack: { runtime: string; choices: StackChoice[]; commands: CommandSpec[]; rejected: string[] };
+  files: FileSpec[];
+  dataStorage: string;
+  interfaces: string[];
+  accessibility: string[];
+  performance: string[];
+  edgeCases: EdgeCaseSpec[];
+  acceptance: AcceptanceSpec[];
+  buildSlices: CheckpointSpec[];
+  risks: string[];
+  assumptions: string[];
+  antiSlop: string[];
+  roles: string[];
+  scopeCap: string[];
+}
+
+export interface PaletteToken {
+  name: string;
+  hex: string;
+  role: string;
+}
+
+export interface ContrastPair {
+  pair: string;
+  ratio: string;
+  use: string;
+}
+
+export interface TypeRole {
+  role: string;
+  font: string;
+  licence: string;
+  usage: string;
+  fallback: string;
+}
+
+export interface ReferenceSpec {
+  name: string;
+  role: string;
+  traitsKnown: boolean;
+  assumption?: string;
+  doNotClone: string;
+}
+
+export interface DesignGraph {
+  packId: string;
+  packVersion: number;
+  fallbackLabel: string;
+  aestheticId: string;
+  aestheticName: string;
+  aestheticSummary: string;
+  paletteName: string;
+  tokens: PaletteToken[];
+  contrastPairs: ContrastPair[];
+  typography: TypeRole[];
+  layout: string[];
+  rendering: string[];
+  material: string[];
+  motion: string[];
+  effects: string[];
+  sound: string[];
+  assetPipeline: string[];
+  accessibility: string[];
+  bans: string[];
+  references: ReferenceSpec[];
+  traits: string[];
+  screenshotChecks: string[];
+  picks: {
+    cardId: string;
+    cardName: string;
+    fontName: string;
+    fontPairing: string;
+    paletteName: string;
+    materialName: string;
+  };
+}
+
+export interface PromptGraph {
+  title: string;
+  role: string;
+  roleDetail: string;
+  phase0: {
+    workspaceRule: string;
+    knowns: string[];
+    inferredDefaults: string[];
+    assumptions: string[];
+    clarifyingRule: string;
+  };
+  prd: {
+    problem: string;
+    users: string;
+    goal: string;
+    success: string;
+    antiVision: string;
+    journeys: string[];
+    requirements: string[];
+    nonFunctional: string[];
+    out: string[];
+  };
+  stack: string[];
+  edgeCases: string[];
+  featureMatrix: string[];
+  designSystem: string[];
+  dataAndCommands: string[];
+  antiSlop: string[];
+  checkpoints: string[];
+  acceptance: string[];
+  report: string[];
+}
+
+export interface ClassificationLabel {
+  id: string;
+  confidence: Confidence;
+  score: number;
+  packShipped: boolean;
+}
+
+export interface Classification {
+  domain: string;
+  shape: string;
+  confidence: Confidence;
+  alternatives: ClassificationLabel[];
+  domainPackIds: string[];
+  stylePackIds: string[];
+  genericFallback: boolean;
+  fallbackLabel: string;
+}
+
+export interface NamedReferenceRule {
+  value: string;
+  provenance: 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped';
+  slug: string;
+}
+
+export interface CompiledOutputs {
+  architectureMd: string;
+  designMd: string;
+  promptMd: string;
+  inferenceJson: string;
+  promptHash: string;
+  architectureHash: string;
+}
+
+export interface VortexGraph {
+  version: 1;
+  sourceInput: CompileInput;
+  edits: Record<string, string>;
+  fidelity: { deterministic: true; modelLane: 'off'; label: string };
+  answers: RawAnswer[];
+  signals: Signal[];
+  classification: Classification;
+  domainPackIds: string[];
+  stylePackIds: string[];
+  stackRecipeId: string;
+  name: NamedReferenceRule;
+  architecture: ArchitectureGraph;
+  design: DesignGraph;
+  prompt: PromptGraph;
+  nodes: DecisionNode[];
+  assumptions: DecisionNode[];
+  bans: Signal[];
+  outputs: CompiledOutputs;
+}
+
+export interface CompilePicks {
+  cardId?: string;
+  cardName?: string;
+  fontId?: string;
+  fontName?: string;
+  fontPairing?: string;
+  paletteId?: string;
+  paletteName?: string;
+  materialName?: string;
+  compositionId?: string;
+  motionId?: string;
+  tasteIds?: string[];
+}
+
+export interface CompileInput {
+  /** Idea line, the same text as the build answer when both are present. */
+  idea?: string;
+  /** User edits keyed by editable assumption node id. */
+  edits?: Record<string, string>;
+  answers: Partial<Record<AnswerId | 'idea' | 'not' | 'specifics', string>> & { name?: string };
+  name?: { value?: string; status?: 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped' };
+  picks?: CompilePicks;
+}
+
+export interface LintCheck {
+  id: string;
+  label: string;
+  pass: boolean;
+  blocking: boolean;
+  detail: string;
+}
+
+export interface LintResult {
+  pass: boolean;
+  checks: LintCheck[];
+  passed: number;
+  total: number;
+  blockingFailures: string[];
+  metrics: {
+    architectureWords: number;
+    promptWords: number;
+    sections: number;
+    inferenceNodes: number;
+    nonEchoNodes: number;
+    echoRatio: number;
+    tokenCount: number;
+    screens: number;
+    entities: number;
+    systems: number;
+    acceptance: number;
+    automatedCommands: number;
+  };
+}

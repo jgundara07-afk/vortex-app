@@ -36,13 +36,13 @@ export function deriveAgentBoard({ projectDir, ctx = {}, active = '' }) {
   const promptText = readText(root, '.vortex/VORTEX-PROMPT.md');
   const history = readHistory(root);
   const lastTurn = lastBuildTurn(history);
-  const idea = (/^Idea: (.+)$/m.exec(promptText) || /^Idea: (.+)$/m.exec(design) || [])[1] || '';
+  const idea = (/^Idea: (.+)$/m.exec(promptText) || /^Idea: (.+)$/m.exec(design) || /^Problem: (.+)$/m.exec(promptText) || [])[1] || '';
   const card = (/## Base card\n- ([^\n]+)/.exec(design) || [])[1] || '';
-  const planLine = (/## Plan\n([^\n]+)/.exec(promptText) || [])[1] || '';
+  const planLine = (/## Plan\n([^\n]+)/.exec(promptText) || /^# PRD\n+([^\n]+)/m.exec(promptText) || [])[1] || '';
   const fontPair = (/## Font\n- ([^\n]+)/.exec(design) || [])[1] || '';
   const palette = (/## Colour\n- ([^:]+):/.exec(design) || [])[1] || '';
   const score = ctx.rubric?.total ?? Number((/Current score: (\d+)\/50/.exec(promptText) || [])[1] || 0);
-  const hasAnswers = Boolean(idea && /## Answers/.test(design || promptText));
+  const hasAnswers = Boolean(idea && (/## Answers/.test(design || promptText) || /^# PHASE 0: GATEKEEPER/m.test(promptText)));
   const status = lastTurn?.status || '';
   const builderLine = !lastTurn
     ? 'Waiting for a build turn. Nothing has been written yet.'

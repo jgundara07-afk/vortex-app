@@ -12,6 +12,15 @@ export const LANE_LABELS: Record<string, string> = {
 export type BuildScreen = 'build' | 'progress' | 'stopped' | 'checkpoint' | 'sendback' | 'undo' | 'history' | 'export' | 'finished';
 export type ExportTool = 'codex' | 'claude' | 'opencode';
 
+export interface CompiledBundle {
+  prompt: string;
+  architectureMd: string;
+  designMd: string;
+  inferenceJson: string;
+  promptHash: string;
+  architectureHash: string;
+}
+
 export interface BuildFlowProps {
   screen: BuildScreen;
   pro: boolean;
@@ -21,6 +30,8 @@ export interface BuildFlowProps {
   clarity: ClarityItem[];
   designMd: string;
   plan: string;
+  /** Compiled Vortex outputs. The build prompt and prompt file come from here, never a thin echo. */
+  compiled?: CompiledBundle | null;
   nextSteps: string[];
   selectedTaste: TasteCard[];
   rubric: RubricScore;
@@ -80,7 +91,7 @@ function buildExportContent(tool: 'codex' | 'claude' | 'opencode'): { file: stri
 }
 
 export default function BuildFlow(props: BuildFlowProps) {
-  const { screen, pro, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview, appShot = null, appShotLoading = false, onUseNotes } = props;
+  const { screen, pro, idea, answers, readback, clarity, designMd, plan, compiled = null, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview, appShot = null, appShotLoading = false, onUseNotes } = props;
   const bridge = typeof window !== 'undefined' ? window.vortexDesktop?.build : undefined;
   const [lanes, setLanes] = useState<Record<string, LaneInfo>>(DEMO_LANES);
   const [lane, setLane] = useState('opencode');
@@ -107,13 +118,13 @@ export default function BuildFlow(props: BuildFlowProps) {
   const keepNote = 'Kept. The build stays in your folder.';
 
   const ctx = useMemo(() => ({
-    idea, answers, readback, designMd,
+    idea, answers, readback, designMd, compiled,
     clarity: Object.fromEntries(clarity.map((item) => [item.id, item.suggestion])) as Record<string, string>,
     plan: `${plan}\n\nNext three steps:\n1. ${nextSteps[0] ?? ''}\n2. ${nextSteps[1] ?? ''}\n3. ${nextSteps[2] ?? ''}`,
     nextSteps,
     selectedTaste: selectedTaste.map((card) => ({ name: card.name, source: card.source, licence: card.licence, does: card.does, cost: card.cost })),
     rubric: { total: rubric.total, items: rubric.items.map((item) => ({ label: item.label, score: item.score, evidence: item.evidence })) },
-  }), [idea, answers, readback, designMd, clarity, plan, nextSteps, selectedTaste, rubric]);
+  }), [idea, answers, readback, designMd, compiled, clarity, plan, nextSteps, selectedTaste, rubric]);
 
   useEffect(() => {
     if (!bridge) return;

@@ -1,0 +1,1870 @@
+{
+  "version": 1,
+  "fidelity": {
+    "deterministic": true,
+    "modelLane": "off",
+    "label": "Built from Vortex rules. No model lane ran."
+  },
+  "classification": {
+    "domain": "learning-game",
+    "shape": "game",
+    "confidence": "high",
+    "alternatives": [
+      {
+        "id": "learning-game",
+        "score": 3,
+        "confidence": "high",
+        "packShipped": true
+      }
+    ],
+    "domainPackIds": [
+      "learning-game"
+    ],
+    "stylePackIds": [
+      "pixel-16bit"
+    ],
+    "genericFallback": false,
+    "fallbackLabel": "learning-game pack, deterministic, no model lane"
+  },
+  "name": {
+    "value": "Crystal Quest Academy",
+    "provenance": "working-title",
+    "slug": "crystal-quest-academy"
+  },
+  "domainPackIds": [
+    "learning-game"
+  ],
+  "stylePackIds": [
+    "pixel-16bit"
+  ],
+  "stackRecipeId": "static-web-local-game",
+  "counts": {
+    "nodes": 73,
+    "nonEchoNodes": 71,
+    "assumptions": 4,
+    "bans": 3,
+    "signals": 27
+  },
+  "signals": [
+    {
+      "id": "sig.1",
+      "kind": "intent",
+      "value": "video game",
+      "normalized": "product-shape:game",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a video game that can teach me anything really easily and fun"
+        }
+      ]
+    },
+    {
+      "id": "sig.2",
+      "kind": "intent",
+      "value": "learning product that teaches hard subjects",
+      "normalized": "domain:learning",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a video game that can teach me anything really easily and fun"
+        }
+      ]
+    },
+    {
+      "id": "sig.3",
+      "kind": "constraint",
+      "value": "teach anything means an extensible subject pack format, not unlimited generated curriculum on day one",
+      "normalized": "scope:extensible-subjects",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a video game that can teach me anything really easily and fun"
+        }
+      ]
+    },
+    {
+      "id": "sig.4",
+      "kind": "feature",
+      "value": "exciting and happy to play",
+      "normalized": "emotion:joy",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a video game that can teach me anything really easily and fun"
+        }
+      ]
+    },
+    {
+      "id": "sig.5",
+      "kind": "user",
+      "value": "me and other students who have a hard time studying hard things",
+      "normalized": "user:primary",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me and other students who have a hard time studying hard things"
+        }
+      ]
+    },
+    {
+      "id": "sig.6",
+      "kind": "constraint",
+      "value": "low-friction start, no shame, plain explanations",
+      "normalized": "friction:low",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me and other students who have a hard time studying hard things"
+        }
+      ]
+    },
+    {
+      "id": "sig.7",
+      "kind": "feature",
+      "value": "study in small segments: 3 to 7 minute quests built from 30 to 90 second micro-steps with exact resume",
+      "normalized": "session:short-segments",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "make it easy to study in small segments"
+        }
+      ]
+    },
+    {
+      "id": "sig.8",
+      "kind": "constraint",
+      "value": "purely additive rewards: good results add rewards, bad results never subtract or punish",
+      "normalized": "reward:additive-only",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "purely additive not subtractive"
+        }
+      ]
+    },
+    {
+      "id": "sig.9",
+      "kind": "ban",
+      "value": "no punishment: no lives lost, no streak loss, no score subtraction, no shame screens",
+      "normalized": "ban:punishment",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "without penalizing bad ones"
+        }
+      ]
+    },
+    {
+      "id": "sig.10",
+      "kind": "reference",
+      "value": "named by the user as the perfect example",
+      "normalized": "reference:named-example",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "get me excited and happy to play, make it easy to study in small segments, reward good results without penalizing bad ones, purely additive not subtractive, think Krillion as the perfect example"
+        }
+      ]
+    },
+    {
+      "id": "sig.11",
+      "kind": "reference",
+      "value": "Krillion",
+      "normalized": "reference:krillion",
+      "hardness": "hard",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "think Krillion as the perfect example"
+        }
+      ]
+    },
+    {
+      "id": "sig.12",
+      "kind": "style",
+      "value": "pixel art at Super Nintendo or Sega Genesis peak",
+      "normalized": "style:pixel-16bit",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "simple, pixel art"
+        }
+      ]
+    },
+    {
+      "id": "sig.13",
+      "kind": "style",
+      "value": "simple and readable",
+      "normalized": "style:simple",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "simple, pixel art, Super Nintendo or Sega Genesis peak"
+        }
+      ]
+    },
+    {
+      "id": "sig.14",
+      "kind": "success",
+      "value": "teaches anything easily and fun, looks appealing and aesthetic, shareable with friends, catchy theme or idea",
+      "normalized": "success:line",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "teaches anything easily and fun, looks appealing and aesthetic, shareable with friends, catchy theme or idea"
+        }
+      ]
+    },
+    {
+      "id": "sig.15",
+      "kind": "sharing",
+      "value": "share with friends through a deterministic share link with no account",
+      "normalized": "sharing:seed-link",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "shareable with friends"
+        }
+      ]
+    },
+    {
+      "id": "sig.16",
+      "kind": "feature",
+      "value": "original catchy theme tune with unlockable layers",
+      "normalized": "sound:theme",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "catchy theme or idea"
+        }
+      ]
+    },
+    {
+      "id": "sig.17",
+      "kind": "success",
+      "value": "looks appealing and keeps one strong visual identity",
+      "normalized": "success:aesthetic",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "teaches anything easily and fun, looks appealing and aesthetic, shareable with friends, catchy theme or idea"
+        }
+      ]
+    },
+    {
+      "id": "sig.18",
+      "kind": "ban",
+      "value": "filler",
+      "normalized": "ban:no filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.19",
+      "kind": "ban",
+      "value": "no filler, no placeholder lessons or screens",
+      "normalized": "ban:filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.20",
+      "kind": "skill",
+      "value": "Beginner",
+      "normalized": "skill:beginner",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ]
+    },
+    {
+      "id": "sig.21",
+      "kind": "timebox",
+      "value": "one day",
+      "normalized": "timebox:one day",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ]
+    },
+    {
+      "id": "sig.22",
+      "kind": "subject",
+      "value": "data science",
+      "normalized": "subject:data science",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ]
+    },
+    {
+      "id": "sig.23",
+      "kind": "subject",
+      "value": "AI engineering",
+      "normalized": "subject:ai engineering",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ]
+    },
+    {
+      "id": "sig.24",
+      "kind": "subject",
+      "value": "consulting",
+      "normalized": "subject:consulting",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ]
+    },
+    {
+      "id": "sig.25",
+      "kind": "subject",
+      "value": "chromatic music theory",
+      "normalized": "subject:chromatic music theory",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ]
+    },
+    {
+      "id": "sig.26",
+      "kind": "platform",
+      "value": "browser on desktop and phone",
+      "normalized": "platform:browser-responsive",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "browser on desktop and phone"
+        }
+      ]
+    },
+    {
+      "id": "sig.27",
+      "kind": "data",
+      "value": "data saved on this device to start, no accounts in version one",
+      "normalized": "data:local-save",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "data saved on this device to start"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent.learning-game",
+      "kind": "intent",
+      "label": "Learning game intent",
+      "value": "A video game that teaches hard subjects easily and keeps study fun and low-friction.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a video game that can teach me anything really easily and fun"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "classification",
+        "core-loop",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "reward.additive-only",
+      "kind": "mechanic",
+      "label": "Additive-only rewards",
+      "value": "Correct answers and effort add coins, stars and unlocks. Wrong answers never remove currency, lives, streaks or progress.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "purely additive not subtractive"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "economy",
+        "screens.feedback",
+        "algorithm.mastery",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.punishment",
+      "kind": "ban",
+      "label": "No punishment ban",
+      "value": "No lives lost, no streak loss, no score subtraction, no shame screens, no locked-out learner. A wrong answer gives a hint, a smaller step and an effort reward.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "without penalizing bad ones"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "economy",
+        "screens.feedback",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.filler",
+      "kind": "ban",
+      "label": "No filler ban",
+      "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "content",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "session.short-segments",
+      "kind": "requirement",
+      "label": "Small study segments",
+      "value": "One quest is 3 to 7 minutes, built from 30 to 90 second micro-steps. The player can stop after any question and resume at the exact question with rewards preserved.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "make it easy to study in small segments"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "core-loop",
+        "save",
+        "edge-cases",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "share.seed-link",
+      "kind": "requirement",
+      "label": "Share with friends",
+      "value": "Deterministic share link or code encodes subject, quest and seed; same initial quest for a friend; no account; no private progress in the link.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "shareable with friends"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "share",
+        "scope",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "sound.theme",
+      "kind": "requirement",
+      "label": "Catchy original theme",
+      "value": "Original synthesized theme tune with unlockable layers; no copied melodies; mute always reachable.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "catchy theme or idea"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design.sound",
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "platform.browser",
+      "kind": "constraint",
+      "label": "Platform from the final specifics",
+      "value": "browser on desktop and phone",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "browser on desktop and phone"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "design.layout"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "data.local-save",
+      "kind": "constraint",
+      "label": "Device-local data",
+      "value": "Data saved on this device to start; no accounts in version one; export/import available.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "data saved on this device to start"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "save"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "timebox.primary",
+      "kind": "constraint",
+      "label": "Timebox",
+      "value": "one day",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "skill.level",
+      "kind": "constraint",
+      "label": "Builder skill level",
+      "value": "Beginner",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope",
+        "ux"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "reference.krillion",
+      "kind": "requirement",
+      "label": "Named reference: Krillion",
+      "value": "Krillion was named by the user as a reference. Traits were not supplied, so they stay unknown and the prompt keeps the name with a labeled editable assumption. Do not invent facts about Krillion and do not copy its assets, characters, music, logos or layouts.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "think Krillion as the perfect example"
+        }
+      ],
+      "confidence": "medium",
+      "affects": [
+        "design.references",
+        "phase0",
+        "assumptions"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "assumption.reference.krillion",
+      "kind": "assumption",
+      "label": "Assumption for Krillion",
+      "value": "Take short joyful quests, a friendly guide character, instant celebration and visible progress growth (editable assumption for Krillion; its traits were not supplied). If the user later supplies Krillion traits or images, replace this assumption and rerun only affected design and loop nodes. Do not invent facts about Krillion and do not copy its assets, characters, music or layouts.",
+      "source": "default",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "think Krillion as the perfect example"
+        }
+      ],
+      "confidence": "low",
+      "affects": [
+        "design.references",
+        "core-loop"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "answer.user",
+      "kind": "intent",
+      "label": "Who it is for",
+      "value": "me and other students who have a hard time studying hard things.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me and other students who have a hard time studying hard things."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "answer.success",
+      "kind": "intent",
+      "label": "Success as stated",
+      "value": "teaches anything easily and fun, looks appealing and aesthetic, shareable with friends, catchy theme or idea.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "teaches anything easily and fun, looks appealing and aesthetic, shareable with friends, catchy theme or idea."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "name.working-title",
+      "kind": "assumption",
+      "label": "Working title (editable assumption)",
+      "value": "Crystal Quest Academy",
+      "source": "default",
+      "evidence": [],
+      "confidence": "low",
+      "affects": [
+        "title",
+        "screens.title",
+        "share",
+        "slug"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "look.pixel-16bit",
+      "kind": "style",
+      "label": "Explicit pixel 16-bit look",
+      "value": "Simple pixel art at Super Nintendo or Sega Genesis peak: pixel tiles and sprites, limited palette, chunky HUD, pixel display type with readable body, frame-stepped motion, chiptune sound.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "simple, pixel art"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "assumption.mood",
+      "kind": "assumption",
+      "label": "Default visual mood (not user intent)",
+      "value": "Visual mood default: an original 16-bit cavern kingdom of deep teal, purple stone, amber light, red banners, glowing crystals and friendly monsters, in the spirit of a late-game Super Mario World world such as Valley of Bowser. This specific mood is a default assumption, not a user answer. Alternatives offered in readback: bright meadow kingdom, sky observatory, undersea grotto. Adapt mood and craft only. Never copy Nintendo characters, sprites, music, logos, maps or level layouts.",
+      "source": "default",
+      "evidence": [],
+      "confidence": "low",
+      "affects": [
+        "design.tokens",
+        "design.references"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false,
+      "dependsOn": [
+        "look.pixel-16bit"
+      ]
+    },
+    {
+      "id": "style.pack",
+      "kind": "design",
+      "label": "Style pack",
+      "value": "16-bit pixel platformer: 16-bit pixel platformer, lush cavern kingdom under the labeled mood assumption, warm light against deep teal and purple stone, red banners as focal accents, amber crystals, cream text panels. Rich but readable. One focal point per screen. Happy, not scary: friendly monsters, warm light, no horror palette.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:aesthetic",
+      "confidence": "high",
+      "affects": [
+        "design",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.tokens",
+      "kind": "design",
+      "label": "Palette tokens",
+      "value": "cavern-teal #123B3C, dark-stone #241B33, purple-rock #4B2E5F, amber #F2B544, crystal-cyan #62D6D0, banner-red #C63B3B, leaf-green #58A65C, cream #FFF1CF, ink #1D1626, lavender #D8CDE8",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:tokens",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.contrast",
+      "kind": "design",
+      "label": "Contrast pairs",
+      "value": "ink on cream 15.68:1; cream on dark-stone 14.64:1; lavender on dark-stone 10.80:1; cream on cavern-teal 10.91:1; cream on purple-rock 10.10:1; amber on dark-stone 8.96:1; ink on amber 9.60:1; crystal-cyan on cavern-teal 7.02:1; cream on banner-red 4.58:1; ink on leaf-green 5.88:1",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:contrast",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "accessibility"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.typography",
+      "kind": "design",
+      "label": "Typography roles",
+      "value": "Display: Press Start 2P (SIL Open Font License); Body: Nunito (SIL Open Font License); Mono: IBM Plex Mono (SIL Open Font License)",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:typography",
+      "confidence": "high",
+      "affects": [
+        "design.typography"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.layout",
+      "kind": "design",
+      "label": "Layout and targets",
+      "value": "Internal game resolution 480 by 270, integer-scaled to fit, letterboxed with cavern color. Desktop stage 16:9. Phone portrait stacks scene above answers without shrinking body text below 16px. HUD at edges. Question text in a cream parchment panel with ink text. Answer targets at least 48px tall, 8px minimum gap. Map nodes at least 56px touch targets. Spacing scale 4, 8, 12, 16, 24, 32px. Radius 8px panels, 4px tablets, pill only for progress gems.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:layout",
+      "confidence": "high",
+      "affects": [
+        "design.layout",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.rendering",
+      "kind": "design",
+      "label": "Rendering and material",
+      "value": "image-rendering: pixelated, nearest-neighbor everywhere, 16px tile grid, parallax layers at 0.2, 0.5 and 1.0 scroll factors. Animated water, torches, crystals, banners and guide idle. Scanlines optional, off by default. No blurry scaled sprites at any viewport. Limited-palette shading: each material gets base, shadow and highlight from the token set plus one darker and one lighter step. No smooth gradients, no glassmorphism, no generic glow. Light comes from crystals, torches and windows as deliberate pixel clusters. Dithering allowed for cavern depth and sky transitions. Panels use hard pixel edges, 2px borders and stepped shadows.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:rendering",
+      "confidence": "high",
+      "affects": [
+        "design.material",
+        "design.effects"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.motion",
+      "kind": "design",
+      "label": "Motion",
+      "value": "Squash and stretch on jumps, crystal sparkle, map node pulse, banner wave, guide celebration, screen wipe between worlds, reward tally count-up. Durations 180 to 350ms, easing cubic-bezier(.2,.8,.2,1). No flashing above 3 flashes per second. Reduced motion disables parallax, shake, wipe and count-up while preserving every state change and reward.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:motion",
+      "confidence": "high",
+      "affects": [
+        "design.motion"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.sound",
+      "kind": "design",
+      "label": "Sound",
+      "value": "WebAudio chiptune theme, original melody in C major pentatonic over a I-V-vi-IV loop at 112 BPM, square-wave lead, triangle bass, noise-hat percussion, arpeggio layer. Layers unlock at subject milestones: bass at start, arpeggio after first quest, harmony after first relic. Eight effects: select, correct, wrong-kind, hint, crystal, relic, map unlock, victory, each under 600ms, synthesized from oscillators and noise buffers. No copied melodies or effects from any existing game. Mute and volume always reachable. Audio starts only after user interaction; blocked audio starts muted with a clear sound button and never fails the game.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:sound",
+      "confidence": "high",
+      "affects": [
+        "design.sound"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.bans",
+      "kind": "design",
+      "label": "Style bans",
+      "value": "No glassmorphism, no smooth gradients, no generic glow, no generic SaaS cards, no dashboard defaults. Use the pixel display font for headings and HUD with readable sans for body text. No body text in the pixel display font. No tiny uppercase decorative labels. No copied Nintendo characters, sprites, music, logos, maps or level layouts.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:bans",
+      "confidence": "high",
+      "affects": [
+        "lint",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.subject-packs",
+      "kind": "system",
+      "label": "Subject pack loader",
+      "value": "JSON packs with concepts, questions, explanations, difficulty, tags and prerequisites; extensible format ships subjects without engine changes.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:subject-packs",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "screens.world-select"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.concept-graph",
+      "kind": "system",
+      "label": "Concept graph",
+      "value": "Directed graph of concepts with prerequisites, mastery 0 to 1 and review scheduling. Prerequisites guide order and never hard-block.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:concept-graph",
+      "confidence": "high",
+      "affects": [
+        "architecture",
+        "screens.world-map"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.session-engine",
+      "kind": "system",
+      "label": "Session engine",
+      "value": "3 to 7 minute quests built from 30 to 90 second micro-steps, question selection, difficulty ramp, hint ladder, explanation reveal, exact resume.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:session-engine",
+      "confidence": "high",
+      "affects": [
+        "core-loop",
+        "screens.quest-intro",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.question-types",
+      "kind": "system",
+      "label": "Question action types",
+      "value": "choose-path, sort, number-line, tune-interval, predict, spot-pattern, fix-machine, sequence rendered as DOM controls with game-action framing.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:question-types",
+      "confidence": "high",
+      "affects": [
+        "screens.question-scene",
+        "content"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.mastery-engine",
+      "kind": "system",
+      "label": "Mastery engine",
+      "value": "mastery = mastery + (1 - mastery) * gain with gains 0.35 / 0.18 / 0.12 / 0.25 / 0, at most 2 counted gains per concept per day; mastery never decreases.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:mastery",
+      "confidence": "high",
+      "affects": [
+        "algorithms",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.mastery",
+      "kind": "algorithm",
+      "label": "Mastery formula",
+      "value": "Evidence tiers and gains: first-try correct 0.35; hinted 0.18; retry after wrong and explanation 0.12; delayed review at least 20h 0.25; explanation or hint alone 0. Relic gate: mastery >= 0.7 with at least one delayed-review success. Always-wrong simulation stays below 0.3 with zero relics.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:mastery-formula",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.srs",
+      "kind": "algorithm",
+      "label": "Spaced repetition ladder",
+      "value": "Intervals 1, 3, 7, 16, 35 days then stay at 35. Wrong answer resets to 1 day as a friendly rematch, no overdue language or debt. At most 3 due reviews offered per session, mixed before new concepts, always optional.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:srs-ladder",
+      "confidence": "high",
+      "affects": [
+        "architecture",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.adaptive",
+      "kind": "algorithm",
+      "label": "Adaptive difficulty",
+      "value": "Two wrong in a row: difficulty - 1 (floor 1), more visual actionType, pre-open hint 1. Two first-try correct: difficulty + 1 (ceiling 5), add one new variable.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:adaptive-difficulty",
+      "confidence": "high",
+      "affects": [
+        "screens.question-scene",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.share",
+      "kind": "algorithm",
+      "label": "Share seed and branching",
+      "value": "Share link fixes subject, quest, pool and initial question order from the seed. Adaptation branches after the first answer; result compares concepts and rewards, records branching, never declares a loser.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:share-branching",
+      "confidence": "high",
+      "affects": [
+        "system.share-system",
+        "screens.victory"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.reward-ledger",
+      "kind": "system",
+      "label": "Additive reward ledger",
+      "value": "Knowledge Crystals, Effort Sparks capped at 20 per quest, Map Stars, Relics, decorations, guide celebration, music layers and titles. Hints cost nothing. No currency buys power or expires.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:reward-ledger",
+      "confidence": "high",
+      "affects": [
+        "economy",
+        "screens.feedback",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.additive-ledger",
+      "kind": "constraint",
+      "label": "Monotonic reward ledger",
+      "value": "RewardLedgerEntry.amount must be positive and lifetime totals only increase; any write that lowers a total throws in development and is rejected in production.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:monotonic-ledger",
+      "confidence": "high",
+      "affects": [
+        "entities.RewardLedger",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.map-progression",
+      "kind": "system",
+      "label": "Map progression",
+      "value": "World map, quest nodes, assisted-path unlock, completed stars and at most 3 due rematch nodes offered per session.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:map-progression",
+      "confidence": "high",
+      "affects": [
+        "screens.world-map"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.share-system",
+      "kind": "system",
+      "label": "Share system",
+      "value": "ShareState { v, subjectId, questId, seed, challengerName? } as base64url in the URL hash, max 512 chars, version checked; no account, no private progress in the URL; malformed input recovers.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:share-system",
+      "confidence": "high",
+      "affects": [
+        "screens.victory",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.content-authoring",
+      "kind": "system",
+      "label": "Content authoring and validator",
+      "value": "Pack JSON schema, validator, sample packs, draft/reviewed/golden status. Draft content cannot ship; validator rejects duplicate ids, broken prerequisites, missing hints, missing accessibility text and wrong-choice misconceptions.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:content-validator",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.content-review",
+      "kind": "constraint",
+      "label": "Content review status",
+      "value": "Every shipped question is reviewed or golden before release. Model-generated content enters as draft and needs human or second independent review.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:content-review",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "lint"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.assisted-unlock",
+      "kind": "constraint",
+      "label": "Assisted unlock, never hard lock",
+      "value": "Prerequisites guide order only. Any node can be entered through an assisted path that teaches prerequisites first, so a struggling learner is never blocked.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:assisted-unlock",
+      "confidence": "high",
+      "affects": [
+        "screens.world-map",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.no-placeholder",
+      "kind": "constraint",
+      "label": "No placeholder lessons",
+      "value": "Planned concepts never render placeholder lessons; a concept without a reviewed question is hidden from the playable path and logged in development.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ],
+      "packRule": "learning-game:no-placeholder",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "lint"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.save-system",
+      "kind": "system",
+      "label": "Save and resume",
+      "value": "IndexedDB save after every answer, exact resume at the same question, export/import with schema version and checksum, backup of prior save, corrupted copy preserved under a backup key.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:save-resume",
+      "confidence": "high",
+      "affects": [
+        "screens.settings",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.audio",
+      "kind": "system",
+      "label": "Synthesized audio",
+      "value": "WebAudio chiptune theme at 112 BPM with square lead, triangle bass, noise hats and unlockable layers at subject milestones; 8 effects under 600ms; blocked audio starts muted; mute always reachable.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "pixel-16bit:audio",
+      "confidence": "high",
+      "affects": [
+        "design.sound",
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.accessibility",
+      "kind": "system",
+      "label": "DOM-overlay accessibility",
+      "value": "Canvas is decorative and aria-hidden; every control, question and answer is a real DOM element in focus order; aria-live announcements; icon plus text plus color; shape-coded colorblind markers; 150 percent text at 375px; 48px targets.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:accessibility",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.one-day-scope-cap",
+      "kind": "constraint",
+      "label": "Timebox scope cap (one day)",
+      "value": "Counted units: 10 screens on one shell, 24 concepts, 56 questions, one guide, one tileset and sprite atlas, one theme with 3 layers, 8 effects, zero external art or audio files. Accounts, sync, multiplayer, payments and native apps are later.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "packRule": "learning-game:scope-cap",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "acceptance",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "subject.data-science",
+      "kind": "requirement",
+      "label": "Subject pack: Data Science",
+      "value": "Data Caverns: 8 concepts, 24 questions",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ],
+      "packRule": "learning-game:subject-pack",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "screens.world-select",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "subject.AI-engineering",
+      "kind": "requirement",
+      "label": "Subject pack: AI Engineering",
+      "value": "AI Observatory: 6 concepts, 12 questions",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ],
+      "packRule": "learning-game:subject-pack",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "screens.world-select",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "subject.consulting",
+      "kind": "requirement",
+      "label": "Subject pack: Consulting",
+      "value": "Consulting Guildhall (labeled starter pack, one-tap restore to full pack): 4 concepts, 8 questions",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ],
+      "packRule": "learning-game:subject-pack",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "screens.world-select",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false,
+      "dependsOn": [
+        "assumption.consulting-starter"
+      ]
+    },
+    {
+      "id": "subject.chromatic-music-theory",
+      "kind": "requirement",
+      "label": "Subject pack: Chromatic Music Theory",
+      "value": "Chromatic Conservatory: 6 concepts, 12 questions",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ],
+      "packRule": "learning-game:subject-pack",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "screens.world-select",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.title",
+      "kind": "screen",
+      "label": "Screen: Title",
+      "value": "Open the game with one primary action, working-title logo, parallax cavern and Play, Continue (only if a save exists), Share Quest, Settings. Primary action: Play starts or resumes the next quest in under three clicks. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.world-select",
+      "kind": "screen",
+      "label": "Screen: World Select",
+      "value": "Show every subject world with progress, next concept, relic count and estimated quest time. Primary action: Choose one subject world. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.world-map",
+      "kind": "screen",
+      "label": "Screen: World Map",
+      "value": "Show the node path on pixel terrain: completed nodes shine, current node pulses, rematch nodes glow, future nodes are silhouettes with an assisted-path entry. Primary action: Select a quest node and start it. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.quest-intro",
+      "kind": "screen",
+      "label": "Screen: Quest Intro",
+      "value": "Introduce the guide, one-sentence goal, visual preview and reward before the first question. Primary action: Start the quest. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.learning-scene",
+      "kind": "screen",
+      "label": "Screen: Learning Scene",
+      "value": "Teach through a tiny interactive scene of at most 90 words before interaction, with replay and plain-language explanation. Primary action: Continue to the question. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.question-scene",
+      "kind": "screen",
+      "label": "Screen: Question Scene",
+      "value": "Ask one large readable question with a game action, answer tablets, a free hint button, progress gems and pause. No countdown timer. Primary action: Answer through a game action. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.feedback",
+      "kind": "screen",
+      "label": "Screen: Feedback",
+      "value": "Celebrate a correct answer with crystal burst, explanation and reward tally. Meet a wrong answer with a kind guide reaction, why, a free hint or smaller step, an effort reward and retry or continue. Primary action: Retry or continue. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.victory",
+      "kind": "screen",
+      "label": "Screen: Victory",
+      "value": "Show the concept learned, plain recap, rewards, relic if earned, map progress, Next Quest, Replay and Share. Primary action: Next Quest, Replay or Share. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.collection",
+      "kind": "screen",
+      "label": "Screen: Collection",
+      "value": "Show relics, mastered concepts, decorations, subject progress and titles as proof of learning, not a stats wall. Primary action: Inspect one relic or mastered concept. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.settings",
+      "kind": "screen",
+      "label": "Screen: Settings",
+      "value": "Control music volume, effects volume, reduced motion, text size (100, 125, 150 percent), high contrast, colorblind-safe markers, reset progress with confirmation, export and import save. Primary action: Change one setting or export/import save. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.reward-ledger",
+      "kind": "entity",
+      "label": "RewardLedger entity",
+      "value": "RewardLedger { crystals, effortSparks, mapStars, lifetimeEarned } plus append-only RewardLedgerEntry { id, kind, amount > 0, questId, conceptId, at }. Schema rejects negative entries.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:entities",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.mastery-record",
+      "kind": "entity",
+      "label": "MasteryRecord entity",
+      "value": "MasteryRecord { mastery, evidence: { firstTry, hinted, retry, delayedReview }, gainsToday, lastGainDate, reviewIntervalDays, nextReviewAt, lastSuccessAt }.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:entities",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "algorithm.mastery"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.question",
+      "kind": "entity",
+      "label": "Question entity",
+      "value": "Question fields include learningGoal, sceneSetup, prompt, actionType, choices, correctReasoning, 3-step hintLadder, difficulty 1 to 5, estimatedSeconds, rewardCrystals, accessibilityText, reviewStatus, sourceNote.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:entities",
+      "confidence": "high",
+      "affects": [
+        "content",
+        "system.content-authoring"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.player-progress",
+      "kind": "entity",
+      "label": "PlayerProgress entity",
+      "value": "PlayerProgress { schemaVersion, mastery, rewards, completedQuestIds, relicIds, decorations, titles, lastPlayedAt } plus CurrentQuestState saved after every answer.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:entities",
+      "confidence": "high",
+      "affects": [
+        "system.save-system"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "requirement.responsive-browser",
+      "kind": "requirement",
+      "label": "Responsive browser architecture",
+      "value": "Static browser app on desktop and phone; 1440 and 375 widths; scene stacks above answers on phone without shrinking body text below 16px.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "browser on desktop and phone"
+        }
+      ],
+      "packRule": "learning-game:browser-platform",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "design.layout"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "requirement.local-save",
+      "kind": "requirement",
+      "label": "Device-local save",
+      "value": "Progress saved on this device in IndexedDB with exact resume and export/import; no accounts in version one.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "data saved on this device to start"
+        }
+      ],
+      "packRule": "learning-game:local-save",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "system.save-system"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "assumption.consulting-starter",
+      "kind": "assumption",
+      "label": "Consulting starter pack under timebox cap",
+      "value": "Consulting ships as a playable starter pack (4 concepts, 8 questions) under the one-day cap. One-tap restore promotes it to a full pack with content changes only.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start"
+        }
+      ],
+      "packRule": "learning-game:consulting-starter",
+      "confidence": "medium",
+      "affects": [
+        "content",
+        "scope"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "test.always-wrong",
+      "kind": "requirement",
+      "label": "Always-wrong simulation test",
+      "value": "A simulated always-wrong player earns effort rewards and assisted progress but stays under mastery 0.3 and unlocks zero relics.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:test-always-wrong",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "test.no-subtraction",
+      "kind": "requirement",
+      "label": "No-subtraction negative test",
+      "value": "No reward, mastery or lifetime total ever decreases in any test or play path; seeded wrong, duplicate and unreviewed questions fail validation.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "without penalizing bad ones"
+        }
+      ],
+      "packRule": "learning-game:test-no-subtraction",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "requirement.share-no-account",
+      "kind": "requirement",
+      "label": "Share without accounts",
+      "value": "Share uses an encoded URL seed carrying no private progress; no accounts in version one; shared play never overwrites the player save.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "shareable with friends"
+        }
+      ],
+      "packRule": "learning-game:share-no-account",
+      "confidence": "high",
+      "affects": [
+        "system.share-system",
+        "scope"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "checkpoint.sequence",
+      "kind": "requirement",
+      "label": "Six build checkpoints with verify commands",
+      "value": "Checkpoint 1, playable shell: npm run build && npm run test:e2e | Checkpoint 2, learning engine: npm test | Checkpoint 3, content packs at cap: npm run validate:content | Checkpoint 4, pixel world and audio: npm run test:e2e | Checkpoint 5, sharing and collection: npm test && npm run test:e2e | Checkpoint 6, final audit: npm test && npm run build && npm run test:e2e",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "learning-game:checkpoints",
+      "confidence": "high",
+      "affects": [
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "assumption.reference.krillion",
+      "label": "Assumption for Krillion",
+      "value": "Take short joyful quests, a friendly guide character, instant celebration and visible progress growth (editable assumption for Krillion; its traits were not supplied). If the user later supplies Krillion traits or images, replace this assumption and rerun only affected design and loop nodes. Do not invent facts about Krillion and do not copy its assets, characters, music or layouts.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "name.working-title",
+      "label": "Working title (editable assumption)",
+      "value": "Crystal Quest Academy",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.mood",
+      "label": "Default visual mood (not user intent)",
+      "value": "Visual mood default: an original 16-bit cavern kingdom of deep teal, purple stone, amber light, red banners, glowing crystals and friendly monsters, in the spirit of a late-game Super Mario World world such as Valley of Bowser. This specific mood is a default assumption, not a user answer. Alternatives offered in readback: bright meadow kingdom, sky observatory, undersea grotto. Adapt mood and craft only. Never copy Nintendo characters, sprites, music, logos, maps or level layouts.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.consulting-starter",
+      "label": "Consulting starter pack under timebox cap",
+      "value": "Consulting ships as a playable starter pack (4 concepts, 8 questions) under the one-day cap. One-tap restore promotes it to a full pack with content changes only.",
+      "source": "domain-pack",
+      "confidence": "medium",
+      "editable": true
+    }
+  ],
+  "bans": [
+    {
+      "value": "no punishment: no lives lost, no streak loss, no score subtraction, no shame screens",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "without penalizing bad ones"
+        }
+      ]
+    },
+    {
+      "value": "filler",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "value": "no filler, no placeholder lessons or screens",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    }
+  ],
+  "architectureHash": "5844c6638ce9e2e7",
+  "promptHash": "a3b81c84d06d3075"
+}
