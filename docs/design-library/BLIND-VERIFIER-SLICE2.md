@@ -105,3 +105,41 @@ D2-01 partial (content supplied by the fresh pass; commit pending); D2-02 partia
 - **S2-21 disclosed limit.** The fail-first log's nine failures are mostly missing new exports; that weakness is not hidden or counted as behavioral proof. The Slice 2 delta-absent history (`S2-A1`) remains disclosed. This fresh pass, repairs and checkpoint are committed after this append.
 
 Post-repair status recorded in `DELTA-TURN-A-CHECKPOINT.md`; a follow-up verifier addendum is appended below after the docs commit when available.
+
+## Post-repair independent verifier addendum (delta turn A)
+
+Date: 2026-12-28. Verifier: a separate auditor agent; it edited nothing. Tree inspected: `main` implementation commit `514b6393e5022e28f08ea9baec30812bb485c534` plus the uncommitted evidence docs (`DELTA-TURN-A-CHECKPOINT.md`, `delta-a-screenshots.json`, traceability addendum, Slice 2 checkpoint pointer) on base `1c3a6a7`. The pre-repair 22-row table and strongest counterexample above remain the historical first pass; this addendum records the post-repair confirmation.
+
+### Checks run independently
+
+- `npm run typecheck` — exit 0.
+- `npx vitest run tests/delta-turn-a.test.ts tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts tests/compiler-gate2.test.ts` — **58/58 passed**, 4 files (delta-turn-a has 11 tests).
+- `npm test` — **478/478 passed**, 47 files.
+- `node scripts/design-library-delta-a-oracle.mjs` — **PASS, 37 PNGs, 0 failures**.
+- `validateSlice2Catalog()` — pass true, 0 quality-gate failures, 289/679, 10/10 categories.
+- `failedRenderedAestheticTraitAssertions(pixel, { tag: 'div', className: 'dl-ae' })` — fails `rendered-layout`, `rendered-traits`, `rendered-content`, `rendered-pixel`, confirming a blank preview tree is rejected.
+- Live preview browser at 1440: pixel grid `8px 8px`, radius `0px`, 3 sprites, `pixelated`; editorial 3 computed tracks, headline `28px` vs body `9.5px`; brutalist radius `0px`, 4 raw blocks, border `3px`; hardware 3 knobs, 2 printed labels; novel brief 3/3 cards `data-closest-starting-point="true"` with "Closest starting points" summary; More like this changes score `0.5 → 1.5` with reason `+1 card`; look cards 3/3 show `leaked 0` and weight text `none (library ranker weights are local and not passed to Gate 2)`; no horizontal overflow.
+- Direction probe on a brief with `No playful, no neon.`: `playful` excludes `Bright playful`; 0 leaked on all 3 directions; runner-up scores `2.5`, `3`, `3` with distinct margins `0.5`, `-0.5`, `-1.75`; summaries match computed scores; weights empty and explicitly labelled.
+- Screenshot metadata: 37 rows = 7 before + 10 after + 20 spot; 37 unique SHA-256; 37 unique perceptual hashes; exact `1440x900` / `375x812`; `afterCommit` `514b639…`; `before-375-look-top` duplicate removed; checkpoint and oracle exist.
+
+### Post-repair classification of the 22 Slice 2 rows
+
+The pre-repair table stays 22 rows; changes after repair:
+
+| Row | Post-repair verdict | Reason |
+|---|---|---|
+| S2-12 | **PASS** (was partial) | `AestheticPreview.tsx` renders `aestheticPreviewTree.ts`; `aestheticPreviewGate.ts` asserts traits on the same tree inside `slice2RuleFailures`. Blank/dropped-grid trees fail; 50/50 trees pass; live computed checks pass. Residual limit: CSS-level styling is verified by live browser evidence, not by the tree gate. |
+| S2-19 | **PASS** (was partial) | Direction scores are computed from matched style-pack traits + brief cue hits + recommended bonus; runner-up margins are real score differences; all ban terms (including non-colour `playful`) are whole-word filtered and excluded; non-colour leakage is zero. Limit: More/Less weights are computed in the library ranker and explicitly not passed to Gate 2 (`none (...)` shown); full flow remains D2-04. |
+| S2-20 | **PASS for turn A packet** (was partial) | 37 unique PNGs, oracle PASS, metadata complete, duplicate removed, checkpoint present. Full D2-10 taste packet and Jatin taste approval remain later work. |
+| S2-21 | **PARTIAL — restated disclosed limit** | Fail-first log's nine failures are mostly missing new exports, not behavioral pre-implementation proof; Slice 2 delta-absent history remains disclosed. Not claimed as proof. |
+| Other 18 rows | Unchanged from pre-repair table | 17 pass (disclosed limits on S2-05, S2-07, S2-14, S2-16), S2-22 pass for Slice 2 checkpoint. |
+
+**Post-repair tally: 21 pass (with disclosed limits where noted), 1 partial restated as a disclosed limit (`S2-21`), 0 fail.**
+
+### Strongest remaining counterexample
+
+**CSS-level trait fidelity is not executed by the quality gate.** The gate now checks the preview tree and class hooks (for example `.dl-ae-columns`, `data-trait="pixel-grid"`, `.dl-ae-knob`), so a blank or structurally degraded preview fails. But if a stylesheet rule were deleted — for example `.dl-ae-columns { display:grid; grid-template-columns: repeat(3,1fr) }`, pixel `background-size: 8px 8px`, or brutalist `border-radius: 0` — `validateSlice2Catalog()` and all 478 tests would still pass while the rendered preview visibly lost its trait. The 50/50 live computed checks in `delta-a-browser.json` and the 20 spot-check PNGs prove the current tree renders correctly, but they are recorded browser evidence, not an automated gate assertion.
+
+### Turn A verdict and section 16
+
+D2-01 (fresh 22-row table + strongest counterexample + post-repair addendum), D2-11 (section-cited pre-code docs and 12 missed Slice 2 rows), D2-02 (50 named trait specs, rendered-tree gate, 50/50 live checks, 20 spot PNGs), and D2-08 (19 briefs, zero leakage, library ranker More/Less weights, direction reasons in cards and `INFERENCE.json`, non-colour ban test) are satisfied for declared turn A scope with the disclosed limits above. Section 16 respected: no new field/function requires a canonical `aestheticId`; ranking rows carry none; novel briefs are flagged `novelComposition`/`closestStartingPoint`; existing `DesignGraph.aestheticId` remains deferred to D2-05/Slice 5. **Accept delta turn A with disclosed limits; do not mark S2-21 or the CSS-gate limitation as closed.**

@@ -27,3 +27,21 @@ Status starts as "planned". Checkpoint status is recorded in `DELTA-TURN-A-CHECK
 | S2-M-10 | §15.2 | Versioned oracle fixture pack. | 7 named briefs; no held-out ranking pack. | Ranking part added now; control/compiler fixtures later. | tests, checkpoint | Disclosed | Checkpoint | 19 / 19 ranking fixtures; others deferred |
 | S2-M-11 | §§14.2-14.5 | Pre-code restatement, matrix, plan, unknowns. | Missing (S2-A1). | Closed by this document set. | `DELTA-TURN-A-*` docs | Docs committed before code | Git history | 4 / 4 docs |
 | S2-M-12 | §15.5, §15.8 | P0 mutation list and seven full user simulations. | Partial. | Deferred Slice 5/6; new mutation probes added now. | checkpoint disclosure | Disclosed | Checkpoint | 3 new probes; full simulations deferred |
+
+## Final status after checks and independent verifier classification
+
+| Requirement ID | Final status | Evidence | 
+|---|---|---|
+| DA-01 | Done with disclosed limit (`S2-21` fail-first weakness disclosed) | Independent fresh auditor classified all 22 rows `S2-01`..`S2-22` in `BLIND-VERIFIER-SLICE2.md`, named strongest counterexample (`S2-12`), partial rows repaired or restated |
+| DA-02 | Done | Pre-code comprehension, traceability and unknowns docs written before code; sections cited by number; `S2-M-01`..`S2-M-12` listed |
+| DA-03 | Done | 50 named trait specs; render-tree assertions in quality gate; 50/50 live preview checks; 20 spot-check PNGs; 4 defining examples verified computed |
+| DA-04 | Done with disclosed weight-input limit | 19/19 briefs ranked with zero leakage; reasons on 3/3 direction cards and `INFERENCE.json`; computed direction scores/runner-up; non-colour ban test; library ranker More/Less changes score and reason |
+| DA-05 | Done for turn A constraint; full §16 schema deferred to D2-05 | Novel brief flagged `novelComposition`/`closestStartingPoint`; no new canonical `aestheticId` requirement; test checks no `aestheticId` on ranking rows |
+| DA-06 | Done with disclosed fail-first limit | 9/9 fail-first failures recorded (mostly missing exports, disclosed); 478 tests pass; rendered-tree mutation and blank-tree failures covered; 58 focused tests |
+| DA-07 | Done for turn A packet; full D2-10 taste packet deferred | 7 before + 10 after + 20 spot PNGs; oracle PASS 37/37, 0 failures; metadata route/viewport/fixture/state/commit/requirements/environment; duplicate removed |
+| S2-M-01..S2-M-05 | Deferred as disclosed | Listed above; not claimed in turn A |
+| S2-M-06 | Done for turn A packet | This checkpoint reports row/evidence denominators for 22 Slice 2 rows and turn A rows |
+| S2-M-07 | Done for changed surfaces; full D2-10 later | Delta-A screenshot oracle and metadata in `delta-a-screenshots.json` |
+| S2-M-08..S2-M-10 | Deferred as disclosed | Section 16 schema (D2-05), references (Slice 3), typography/compiler (Slice 6) not started; ranking fixtures added now |
+| S2-M-11 | Done | Pre-code docs present and committed in implementation commit |
+| S2-M-12 | Deferred full simulations; new probe coverage added | New tests cover rendered-trait failure and non-colour direction bans; seven full simulations remain later work |

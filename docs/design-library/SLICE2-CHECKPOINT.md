@@ -123,3 +123,4 @@ Non-blocking findings recorded by the verifier: aesthetic previews still share o
 - Repair commit after the first verifier report: `e378732baec40c5cbe0bf614f6904ba6979bc36b` (pushed to `origin/main`).
 - Documentation follow-up commit with the second-pass verifier record: recorded in final reply.
 - Final verifier verdict: PASS for declared Slice 2 scope with disclosed limits; see `BLIND-VERIFIER-SLICE2.md`.
+- Delta turn A follow-up (2026-12-28): a fresh independent verifier classified all 22 Slice 2 rows (`S2-01`..`S2-22`) and named its strongest counterexample in `BLIND-VERIFIER-SLICE2.md`; repaired partial rows and delta-A evidence are recorded in `DELTA-TURN-A-CHECKPOINT.md`.
