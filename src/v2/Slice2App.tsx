@@ -196,6 +196,11 @@ function PalettePreview({ picks }: { picks: DesignPicks }) {
   );
 }
 
+/** One plain readback sentence for the prompt. Labels avoid "It should Import..." and "feel like Dark..." clashes. */
+export function readbackSentence(parts: { build: string; who: string; features: string; look: string; done: string }): string {
+  return `You want to build ${parts.build} for ${parts.who}. Must do: ${parts.features}. Look and feel: ${parts.look}. Done when: ${parts.done}.`;
+}
+
 /** True when the ask is a change to an app that already exists. */
 export function deltaAskOf(idea: string, specifics = ''): boolean {
   return /\b(delta|existing|add to|extend|update the|change the existing|in the existing)\b/i.test(`${idea} ${specifics}`);
@@ -504,8 +509,8 @@ export default function Slice2App() {
     done: trimSentence(effectiveAnswers.success, 'the main task works end to end'),
   };
   const doneLine = readbackParts.done.replace(/^done when\s+/i, '');
-  const featuresLine = effectiveAnswers.features.trim() ? readbackParts.features : 'Not set yet';
-  const readbackText = `You want to build ${readbackParts.build} for ${readbackParts.who}. It should ${readbackParts.features}. You want it to feel like ${readbackParts.look}. Done means ${readbackParts.done}.`;
+  const featuresLine = readbackParts.features;
+  const readbackText = readbackSentence(readbackParts);
   // A delta on an existing app gets delta words. A new app gets first-screen words. No sample content is claimed.
   const deltaAsk = deltaAskOf(activeIdea, effectiveAnswers.specifics);
   const { plan: buildPlanText, steps: buildNextSteps } = planWording(readbackParts, effectiveAnswers.not, deltaAsk);

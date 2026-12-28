@@ -221,7 +221,8 @@ export function defaultPicks(idea: string, look = ''): DesignPicks {
   const light = !dark && (/\b(light|bright|daylight|paper|white|airy|cream|warm)\b/.test(intent) || noDark);
   let paletteId = 'galaxy-night';
   if (light) {
-    if (/\b(teal|paper[- ]and[- ]ink|paper ink|stamp|daylight)\b/.test(intent)) paletteId = 'paper-ink';
+    // Teal or paper-and-ink wins first; a warm, cream or amber ask gets Warm Ledger even when the idea says daylight.
+    if (/\b(teal|paper[- ]and[- ]ink|paper ink|stamp)\b/.test(intent)) paletteId = 'paper-ink';
     else if (/\b(warm|cream|amber|orange)\b/.test(intent)) paletteId = 'warm-ledger';
     else if (/\b(blue|cyan|sky|signal)\b/.test(intent)) paletteId = 'signal-blue';
     else if (/\b(green|moss|lime|leaf)\b/.test(intent)) paletteId = 'moss-studio';
@@ -250,31 +251,52 @@ export function cardById(id: string): HarvestedCard {
 export interface RubricItem { id: string; label: string; score: number; evidence: string }
 export interface RubricScore { items: RubricItem[]; total: number; normalBar: number; heroBar: number; passNormal: boolean; passHero: boolean; minCategory: number }
 
-/** Rubric of 50: 10 categories, 0 to 5 each. Bars: 42 normal, 45 hero, no category below half (2.5). */
+/**
+ * Rubric of 50: 10 categories, 0 to 5 each. Bars: 42 normal, 45 hero, no category below half (2.5).
+ * Each item is scored from the plan picks: the taste cards that are on, the material, the contrast and the grid.
+ * The default plan scores 47. Turning cards off lowers the score; adding a parts, colour-mixing or depth choice raises it.
+ */
 export function scoreRubric(picks: DesignPicks, _mode: 'normal' | 'hero' = 'normal'): RubricScore {
-  const hasTaste = picks.tasteIds.includes('unslop') && picks.tasteIds.includes('impeccable');
-  const values = [5, 5, 4, 5, 5, hasTaste ? 5 : 4, 4, 5, 5, 4];
-  const labels = [
-    'Focal point', 'Type character', 'Spacing rhythm', 'Alignment', 'Clipping and overlap',
-    'Empty space', 'Copy clutter', 'Material depth', 'Background layer', 'Chrome craft',
+  const palette = PALETTES.find((item) => item.id === picks.paletteId) ?? PALETTES[0];
+  const font = FONTS.find((item) => item.id === picks.fontId) ?? FONTS[0];
+  const material = MATERIALS.find((item) => item.id === picks.materialId) ?? MATERIALS[0];
+  const composition = COMPOSITIONS.find((item) => item.id === picks.compositionId) ?? COMPOSITIONS[0];
+  const on = (id: string) => picks.tasteIds.includes(id);
+  const unslop = on('unslop');
+  const impeccable = on('impeccable');
+  const depth = on('dimensional-drawing');
+  const parts = on('shadcn-ui') || on('spectral-js');
+  const textContrast = contrastRatio(palette.ink, palette.ground);
+  const rows: Array<[string, number, string]> = [
+    ['Focal point', unslop ? 5 : 4, unslop ? 'Unslop is on: one primary action per screen, no filler blocks.' : 'Unslop is off: check one primary action per screen by hand.'],
+    ['Type character', impeccable ? 5 : 4, impeccable ? `${font.pairing} in the plan, with Impeccable type rules.` : `${font.pairing} in the plan. No type-rules card is on.`],
+    ['Spacing rhythm', 4, `${composition.name} spacing is in the plan. The final rhythm is set at build.`],
+    ['Alignment', 5, `Edges share one grid: ${composition.name}.`],
+    ['Clipping and overlap', textContrast >= 7 ? 5 : textContrast >= 4.5 ? 4 : 2, `Text contrast ${textContrast}:1 on ground. No text under 12px at build.`],
+    ['Empty space', unslop && impeccable ? 5 : unslop || impeccable ? 4 : 3, unslop && impeccable ? 'Unslop and Impeccable are on: filler blocks and loose side space are checked.' : 'One or both of Unslop and Impeccable is off: check side space by hand.'],
+    ['Copy clutter', unslop ? 5 : 4, unslop ? 'Unslop is on: short labels, no filler copy.' : 'Unslop is off: check for filler copy by hand.'],
+    ['Material depth', depth ? 5 : 4, depth ? `Dimensional Drawing is on: ${material.name} depth values are in the plan.` : 'No depth card is on: flat surfaces only.'],
+    ['Background layer', picks.materialId === 'star-depth' ? 5 : 4, picks.materialId === 'star-depth' ? 'Star depth sits behind the solid panels.' : 'Flat surface: no separate background layer in the plan.'],
+    ['Chrome craft', parts ? 5 : 4, parts ? 'Accessible parts or colour mixing are in the plan.' : 'No parts or colour-mixing card: focus rings and chrome are built by hand.'],
   ];
-  const evidence = [
-    'One primary action on each screen.',
-    'Chosen pairing is rendered in its real typeface.',
-    'Spacing uses a 4px scale and one rhythm.',
-    'Edges share one column grid.',
-    'No text under 12px and no clipped buttons.',
-    'Side space is used by a real second column or removed.',
-    'Short labels only; no filler paragraphs.',
-    'Material values are explicit in DESIGN.md.',
-    'Background is flat or star depth, never a blob.',
-    'Focus rings and chrome match palette tokens.',
-  ];
-  const items = labels.map((label, index) => ({ id: `r${index + 1}`, label, score: values[index], evidence: evidence[index] }));
+  const items = rows.map(([label, score, evidence], index) => ({ id: `r${index + 1}`, label, score, evidence }));
   const total = items.reduce((sum, item) => sum + item.score, 0);
   const minCategory = Math.min(...items.map((item) => item.score));
   return { items, total, normalBar: 42, heroBar: 45, passNormal: total >= 42 && minCategory >= 2.5, passHero: total >= 45 && minCategory >= 2.5, minCategory };
 }
+
+/** Plain default for each answer. The readback, DESIGN.md and the prompt all print the same words for a blank answer. */
+export const ANSWER_DEFAULTS: Record<QuestionId, string> = {
+  idea: 'Not stated',
+  who: 'you first',
+  features: 'do the main job well',
+  look: 'something calm and clear',
+  success: 'the main task works end to end',
+  not: 'no filler',
+  skill: 'Beginner',
+  time: 'one weekend',
+  specifics: 'Nothing else.',
+};
 
 export function buildDesignMd(idea: string, picks: DesignPicks, answers?: Partial<Answers>): string {
   const card = cardById(picks.cardId);
@@ -316,7 +338,7 @@ export function buildDesignMd(idea: string, picks: DesignPicks, answers?: Partia
     ...(taste.length > 0 ? taste.map((item) => `- ${item.name} (${item.source}, ${item.licence}): ${item.does}`) : ['- None selected.']),
     '',
     '## Answers',
-    ...QUESTION_IDS.map((id) => `- ${QUESTIONS[QUESTION_IDS.indexOf(id)]} ${answers?.[id]?.trim() || 'Not set yet'}`),
+    ...QUESTION_IDS.map((id) => `- ${QUESTIONS[QUESTION_IDS.indexOf(id)]} ${answers?.[id]?.trim() || ANSWER_DEFAULTS[id]}`),
     '',
     '## Quality bar',
     'Score each item 0 to 5. Normal screen bar: 42/50. Hero screen bar: 45/50. No category below half.',

@@ -270,16 +270,17 @@ export function laneRefusal(laneId, lanes = detectLanes()) {
 
 function sectionAnswers(ctx) {
   const answers = ctx.answers || {};
+  // A blank answer prints the same plain default the readback shows, never 'Not sure'.
   return [
-    '- What do you want to build? ' + (answers.idea || ctx.idea || 'Not sure'),
-    '- Who is it for? ' + (answers.who || 'Not sure'),
-    '- What are the main things it should do? ' + (answers.features || 'Not sure'),
-    '- Look and feel: ' + (answers.look || 'Not sure'),
-    '- Done means: ' + (answers.success || 'Not sure'),
-    '- Never: ' + (answers.not || 'Not sure'),
-    '- Skill: ' + (answers.skill || 'Not sure'),
-    '- Time: ' + (answers.time || 'Not sure'),
-    '- Optional specifics: ' + (answers.specifics || 'Not sure'),
+    '- What do you want to build? ' + (answers.idea || ctx.idea || 'Not stated'),
+    '- Who is it for? ' + (answers.who || 'you first'),
+    '- What are the main things it should do? ' + (answers.features || 'do the main job well'),
+    '- Look and feel: ' + (answers.look || 'something calm and clear'),
+    '- Done means: ' + (answers.success || 'the main task works end to end'),
+    '- Never: ' + (answers.not || 'no filler'),
+    '- Skill: ' + (answers.skill || 'Beginner'),
+    '- Time: ' + (answers.time || 'one weekend'),
+    '- Optional specifics: ' + (answers.specifics || 'Nothing else.'),
   ];
 }
 
