@@ -1,6 +1,6 @@
 {
   "label": "Built from Vortex rules. No model lane ran.",
-  "generatedBy": "preview browser Playwright session captured via CDP; local Chromium could not launch in this VM because libglib-2.0.so.0 and other OS libraries are absent",
+  "generatedBy": "preview browser Playwright session captured via CDP against live Vite dev server on port 3006; local Chromium could not launch in this VM because libglib-2.0.so.0 and other OS libraries are absent",
   "generatedAt": "2026-12-28T19:42:49.755Z",
   "fixtureBrief": "a calm booking app for a barber shop",
   "checks": [
@@ -70,11 +70,6 @@
       "detail": "state=paused; Paused: final frame. Static fallback stays available: Card sits 16px lower, fully visible."
     },
     {
-      "id": "motion-reduced-static",
-      "pass": true,
-      "detail": "Reduced motion static equivalent: Card sits 16px lower, fully visible. Card rests in its final slot with no offset.; animation=none"
-    },
-    {
       "id": "motion-preview-list",
       "pass": true,
       "detail": "preview buttons=6"
@@ -113,78 +108,181 @@
       "id": "sound-silent-disabled",
       "pass": true,
       "detail": "silent default play button disabled"
+    },
+    {
+      "id": "aesthetic-neon-arcade-palette",
+      "pass": true,
+      "detail": "Neon Arcade inner card background computed rgb(17, 6, 38) = #110626, not the old beige calm fallback"
+    },
+    {
+      "id": "aesthetic-red-black-beige-palette",
+      "pass": true,
+      "detail": "Red Black Beige inner card background computed rgb(241, 228, 204) = #F1E4CC"
+    },
+    {
+      "id": "motion-slide-up-animation",
+      "pass": true,
+      "detail": "Slide Up computed animation-name dlSlideUp; transform matrix active (translateY 0.42px mid-animation)"
+    },
+    {
+      "id": "motion-quick-fade-opacity-only",
+      "pass": true,
+      "detail": "Quick Fade computed animation-name dlFade, transform none, data-motion-property=opacity"
+    },
+    {
+      "id": "motion-pause-no-animation",
+      "pass": true,
+      "detail": "Pause motion set state paused and computed animation-name none"
+    },
+    {
+      "id": "motion-card-flip-preview-and-static",
+      "pass": true,
+      "detail": "Card Flip animates dlCardFlip; reduced frame kind=back-face with text Back face / Chair & Comb / Beard trim · 2:30 PM"
+    },
+    {
+      "id": "motion-reduced-static",
+      "pass": true,
+      "detail": "Reduced motion state replaces the animated demo with a per-preset static frame (data-static-kind) and the static final-state text"
+    },
+    {
+      "id": "layouts-split-rule",
+      "pass": true,
+      "detail": "Split Calendar computed grid-template-areas \"head side\" \"head main\" \"action action\"; Single Task Column computed \"head\" \"side\" \"main\" \"action\""
+    },
+    {
+      "id": "layouts-first-page-distinct",
+      "pass": true,
+      "detail": "First 6 layout cards had 6 distinct computed grid-template-areas; unit test covers 30 unique CSS grid rules"
+    },
+    {
+      "id": "effect-glow-pulse-animation",
+      "pass": true,
+      "detail": "Glow Pulse effect sample computed animation-name dlEffectGlowPulse"
+    },
+    {
+      "id": "effect-parallax-animation",
+      "pass": true,
+      "detail": "Parallax Layer effect sample computed animation-name dlEffectParallax"
+    },
+    {
+      "id": "axes-archetype-content",
+      "pass": true,
+      "detail": "Axes previews include Chair & Comb and Beard trim in copy and accessibility cards"
+    },
+    {
+      "id": "sound-bell-partial-note",
+      "pass": true,
+      "detail": "Bell Chime play note: Playing sine 1320Hz plus partial 2640Hz for 220ms."
+    },
+    {
+      "id": "library-preview-archetype-content",
+      "pass": true,
+      "detail": "Library card preview includes Chair & Comb / Beard trim / Book now plus Authored card / Rights clear pills"
+    },
+    {
+      "id": "locked-typography-compiles-to-plan",
+      "pass": true,
+      "detail": "Locked Editorial Georgia compiled Plan Look row shows Type Georgia and Library Editorial Georgia (locked)"
     }
   ],
   "overflow": [
     {
       "file": "after-1440-aesthetics.png",
       "viewport": "1440x900",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 1425,
+      "iw": 1440
     },
     {
       "file": "after-1440-typography.png",
       "viewport": "1440x900",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 1425,
+      "iw": 1440
     },
     {
       "file": "after-1440-layouts.png",
       "viewport": "1440x900",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 1425,
+      "iw": 1440
     },
     {
       "file": "after-1440-picker.png",
       "viewport": "1440x900",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 1425,
+      "iw": 1440
     },
     {
       "file": "after-1440-motion.png",
       "viewport": "1440x900",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 1425,
+      "iw": 1440
     },
     {
       "file": "after-1440-axes.png",
       "viewport": "1440x900",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 1425,
+      "iw": 1440
     },
     {
       "file": "after-1440-look-entry.png",
       "viewport": "1440x900",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 1425,
+      "iw": 1440
     },
     {
       "file": "after-375-aesthetics.png",
       "viewport": "375x812",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 360,
+      "iw": 375
     },
     {
       "file": "after-375-typography.png",
       "viewport": "375x812",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 360,
+      "iw": 375
     },
     {
       "file": "after-375-layouts.png",
       "viewport": "375x812",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 360,
+      "iw": 375
     },
     {
       "file": "after-375-picker.png",
       "viewport": "375x812",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 360,
+      "iw": 375
     },
     {
       "file": "after-375-motion.png",
       "viewport": "375x812",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 360,
+      "iw": 375
     },
     {
       "file": "after-375-axes.png",
       "viewport": "375x812",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 360,
+      "iw": 375
     },
     {
       "file": "after-375-look-entry.png",
       "viewport": "375x812",
-      "horizontalOverflow": false
+      "horizontalOverflow": false,
+      "sw": 360,
+      "iw": 375
     }
   ],
   "pass": true,

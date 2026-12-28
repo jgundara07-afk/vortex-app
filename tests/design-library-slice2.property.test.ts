@@ -8,10 +8,10 @@ import {
   buildSlice2Options,
   filterSlice2Options,
   findOption,
+  previewSignature,
   rankAesthetics,
   searchSlice2Options,
   slice2RuleFailures,
-  typographySpecimen,
   validateOptionCatalog,
   validateSlice2Catalog,
 } from '../src/designLibrary/index.ts';
@@ -178,17 +178,34 @@ describe('Slice 2: mutation probes', () => {
       caught: () => {
         const base = valid().find((option) => option.category === 'layouts')!;
         const mutated: DesignOption = { ...base, preview: { ...base.preview, archetype: 'generic-mock' } };
-        const catalog = validateSlice2Catalog();
-        expect(catalog.pass).toBe(true);
-        return mutated.preview.archetype !== 'calm-booking';
+        return slice2RuleFailures(mutated).some((failure) => failure.includes('calm-booking'));
       },
     },
     {
-      id: 'remove-system-fallback-from-specimen',
+      id: 'typography-no-declared-fallback',
       caught: () => {
         const base = valid().find((option) => option.category === 'typography')!;
-        const specimen = typographySpecimen(base.id)!;
-        return /serif|sans-serif|monospace|system-ui/i.test(specimen.fallback) && specimen.loadingCost.includes('0 KB');
+        const mutated: DesignOption = { ...base, tokens: base.tokens.filter((token) => !/^fallback:/i.test(token)) };
+        return slice2RuleFailures(mutated).some((failure) => /fallback/i.test(failure));
+      },
+    },
+    {
+      id: 'aesthetic-palette-missing',
+      caught: () => {
+        const base = valid().find((option) => option.category === 'aesthetics')!;
+        const mutated: DesignOption = { ...base, tokens: base.tokens.filter((token) => !/^preview-bg:/i.test(token)) };
+        return slice2RuleFailures(mutated).some((failure) => /preview-bg/.test(failure));
+      },
+    },
+    {
+      id: 'aesthetic-preview-collision',
+      caught: () => {
+        const aesthetics = valid().filter((option) => option.category === 'aesthetics');
+        const [first, second] = aesthetics;
+        const copied = first.tokens.filter((token) => /^(preview-(bg|ink|soft|accent|line)|geometry|texture):/i.test(token));
+        const mutated: DesignOption = { ...second, tokens: [...second.tokens.filter((token) => !/^(preview-(bg|ink|soft|accent|line)|geometry|texture):/i.test(token)), ...copied] };
+        const signatures = new Set([...aesthetics.map(previewSignature), previewSignature(mutated)]);
+        return signatures.size < aesthetics.length + 1;
       },
     },
   ];
@@ -196,6 +213,6 @@ describe('Slice 2: mutation probes', () => {
   it('catches every Slice 2 guard mutation', () => {
     const results = probes.map((probe) => ({ id: probe.id, caught: probe.caught() }));
     expect(results.filter((row) => !row.caught)).toEqual([]);
-    expect(probes).toHaveLength(8);
+    expect(probes).toHaveLength(10);
   });
 });

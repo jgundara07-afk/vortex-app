@@ -1,8 +1,8 @@
 {
   "label": "Built from Vortex rules. No model lane ran.",
   "generatedBy": "scripts/design-library-slice2-oracle.mjs",
-  "generatedAt": "2026-12-28T19:42:50.254Z",
-  "baseCommit": "52bef49fabdd4adfd5067ff068b676258a0fa1a3",
+  "generatedAt": "2026-12-28T20:11:29.526Z",
+  "baseCommit": "8ae4ffd7ca95e9c44a44886883e45c20bdcdd903",
   "captureSurface": "live Vite dev server through the preview browser, CDP screenshots at emulated 1440x900 and 375x812; working tree after Slice 2 changes",
   "fixtureBrief": "a calm booking app for a barber shop",
   "route": "/?screen=library&tab=aesthetics&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
@@ -44,11 +44,11 @@
       "isPng": true,
       "width": 1440,
       "height": 900,
-      "bytes": 165977,
-      "sha256": "e1489a95dcfa7992285b9617d7f71e786e627d1730c5a0401c9163214c7bf161",
+      "bytes": 166008,
+      "sha256": "5e0a15ae2db69c9b13c56a899ec900e0edf2245ec2fd1197a549240cec97bc4c",
       "perceptualHash": "811d35332b2f3333",
-      "meanLuminance": 27.67,
-      "luminanceStdDev": 35.91
+      "meanLuminance": 27.62,
+      "luminanceStdDev": 36.39
     },
     {
       "name": "after-375-aesthetics.png",
@@ -66,11 +66,11 @@
       "isPng": true,
       "width": 375,
       "height": 812,
-      "bytes": 77577,
-      "sha256": "f37a32a2e0cff78307717eaa573d435d70c526e55ada5f970d8135c148b353d7",
-      "perceptualHash": "1634301e2e2c2b07",
-      "meanLuminance": 45.7,
-      "luminanceStdDev": 53.43
+      "bytes": 77653,
+      "sha256": "2c20e70f281dc97cae162248666a4854ff959d02c2594ee1421dd446663a30c9",
+      "perceptualHash": "1634321e2e2c2b07",
+      "meanLuminance": 45.62,
+      "luminanceStdDev": 53.79
     },
     {
       "name": "after-1440-typography.png",
@@ -128,11 +128,11 @@
       "isPng": true,
       "width": 1440,
       "height": 900,
-      "bytes": 171765,
-      "sha256": "ff43d62c2f511d23996322e28c7ec218adaf0b7ec422bda64050c10576fa07b7",
+      "bytes": 173038,
+      "sha256": "32fe7912a55f8edc64e3f135ad1c6a58e71a3c031afef0eb046e9f979c4e76a4",
       "perceptualHash": "811d15332b131323",
-      "meanLuminance": 32.04,
-      "luminanceStdDev": 42.27
+      "meanLuminance": 32.09,
+      "luminanceStdDev": 42.49
     },
     {
       "name": "after-375-layouts.png",
@@ -148,11 +148,11 @@
       "isPng": true,
       "width": 375,
       "height": 812,
-      "bytes": 79652,
-      "sha256": "38e589180033c4062a157c33aa65e42501e55cac95544913d6fac9d551c1812f",
+      "bytes": 79638,
+      "sha256": "809d2aad9b50ac56f215b4f88424da5bef454cbd8576a460aa03b61f4c331f34",
       "perceptualHash": "2b3a0f1e2a680f17",
-      "meanLuminance": 57.34,
-      "luminanceStdDev": 63.65
+      "meanLuminance": 57.45,
+      "luminanceStdDev": 63.93
     },
     {
       "name": "after-1440-picker.png",
@@ -190,8 +190,8 @@
       "isPng": true,
       "width": 375,
       "height": 812,
-      "bytes": 110157,
-      "sha256": "4b9f8f1cc7b669bcb75613efafb985c0fca0b2d599af137be230fce1bf9bf889",
+      "bytes": 109933,
+      "sha256": "6ae4ff5ae5972dca1ec9f221896286a58b37863fddcdd70c53cbbee895ddeeee",
       "perceptualHash": "6b72372f2e3e373e",
       "meanLuminance": 50.47,
       "luminanceStdDev": 51.58
@@ -211,11 +211,11 @@
       "isPng": true,
       "width": 1440,
       "height": 900,
-      "bytes": 156901,
-      "sha256": "f80b8a63a3fa9359912450dd8a4b9f16d361313c73821df2b22980e37ed25dc4",
+      "bytes": 159141,
+      "sha256": "b410408c48fbf438bf57eab0a6975c33a8b584a467167b1ff2add3de249f3196",
       "perceptualHash": "811d35333b131717",
-      "meanLuminance": 25.47,
-      "luminanceStdDev": 32.87
+      "meanLuminance": 25.38,
+      "luminanceStdDev": 32.3
     },
     {
       "name": "after-375-motion.png",
@@ -232,11 +232,11 @@
       "isPng": true,
       "width": 375,
       "height": 812,
-      "bytes": 82473,
-      "sha256": "e209fab735be05d55fe96220faab8b32eeaef243990f402ca5f778a964a0d70e",
-      "perceptualHash": "2b3a3a033728323e",
-      "meanLuminance": 50.8,
-      "luminanceStdDev": 60.15
+      "bytes": 84880,
+      "sha256": "3261b69c04220d53ea256aa5b46a00cc77bca71f61e97381084b0313c72f9128",
+      "perceptualHash": "2b3a3a032b28323e",
+      "meanLuminance": 50.69,
+      "luminanceStdDev": 59.12
     },
     {
       "name": "after-1440-axes.png",
@@ -254,11 +254,11 @@
       "isPng": true,
       "width": 1440,
       "height": 900,
-      "bytes": 171852,
-      "sha256": "52e287ec4137334ac80d6a39292dc6b261cf5b47aecb48cec5cc82f179ff53ec",
-      "perceptualHash": "811d2d332927072f",
-      "meanLuminance": 24.45,
-      "luminanceStdDev": 25.23
+      "bytes": 171039,
+      "sha256": "5cd671bf1aca2131b402804e67ab81e64a9188d88c78f619bdb18ec82696ff5c",
+      "perceptualHash": "811d2d332927272f",
+      "meanLuminance": 25.64,
+      "luminanceStdDev": 29.97
     },
     {
       "name": "after-375-axes.png",
@@ -276,11 +276,11 @@
       "isPng": true,
       "width": 375,
       "height": 812,
-      "bytes": 68189,
-      "sha256": "6f3204c7791f112ed5922aeb8ecbeb7f854d045d739abe29358da1b1085b0928",
-      "perceptualHash": "2b734c6868343833",
-      "meanLuminance": 28.41,
-      "luminanceStdDev": 20.39
+      "bytes": 68143,
+      "sha256": "e6a5581802a5f314caad1e41d455a687adb7f33d02c95abce6597a371cee4f41",
+      "perceptualHash": "2b724c6868343833",
+      "meanLuminance": 28.34,
+      "luminanceStdDev": 20.17
     },
     {
       "name": "after-1440-look-entry.png",
@@ -295,11 +295,11 @@
       "isPng": true,
       "width": 1440,
       "height": 900,
-      "bytes": 199282,
-      "sha256": "a8840899d3ccda7a9b85cd37db43c0b1f0b8bc7e8ef3c1f6c46af423f1eb230b",
+      "bytes": 199290,
+      "sha256": "6d58266e6f3cf028df855e54d35b5da9ee4054d56112c64510974145b951a817",
       "perceptualHash": "811b012b0b1b1319",
-      "meanLuminance": 24.34,
-      "luminanceStdDev": 15.9
+      "meanLuminance": 24.35,
+      "luminanceStdDev": 15.91
     },
     {
       "name": "after-375-look-entry.png",
@@ -314,10 +314,10 @@
       "isPng": true,
       "width": 375,
       "height": 812,
-      "bytes": 69620,
-      "sha256": "4fb664cadb6de5b103ee764ef6dd2ee625b9e0a7dfbaab31453ed55d7263a28a",
+      "bytes": 69641,
+      "sha256": "a3398b5032ce2edfe25897ba9d5e517988cbf38f8206440799bb806d67d73b65",
       "perceptualHash": "564e525c1f0d3737",
-      "meanLuminance": 33.09,
+      "meanLuminance": 33.1,
       "luminanceStdDev": 22.6
     }
   ]

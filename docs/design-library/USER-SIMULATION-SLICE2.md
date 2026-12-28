@@ -2,7 +2,7 @@
 
 Built from Vortex rules. No model lane ran.
 
-Date: 2026-12-28. Fixture: `a calm booking app for a barber shop`. Browser: preview browser (Chromium) driven through a Playwright/CDP session against the live Vite dev server on port 3006, viewport 1440x900 and 375x812. Machine-readable record: `slice2-simulation.json` (22 checks, all pass). Screenshots: `docs/shots/design-library-slice2/` (14 PNGs).
+Date: 2026-12-28. Fixture: `a calm booking app for a barber shop`. Browser: preview browser (Chromium) driven through a Playwright/CDP session against the live Vite dev server on port 3006, viewport 1440x900 and 375x812. Machine-readable record: `slice2-simulation.json` (36 checks, all pass). Screenshots: `docs/shots/design-library-slice2/` (14 PNGs, recaptured after the verifier repair pass).
 
 Local Playwright Chromium could not launch in this VM because `libglib-2.0.so.0` and other OS libraries are missing and the shell user has no root. The preview browser session was used instead. Its CDP `Emulation.setDeviceMetricsOverride` plus `Page.captureScreenshot` produced exact 1440x900 and 375x812 PNGs; plain `page.screenshot` gave the host window size (720x693), so every saved image uses the CDP clipping path.
 
@@ -27,6 +27,17 @@ Local Playwright Chromium could not launch in this VM because `libglib-2.0.so.0`
 10. **Sound control.** `Play sample` on Soft Click wrote a sound recipe note in the card; `Silent default` button is disabled.
 11. **Horizontal overflow.** For all 7 surfaces at 1440 and 375, document `scrollWidth <= innerWidth + 1` (desktop 1425/1440 or 360/375 with scrollbar; no page horizontal overflow).
 12. **Look entry.** The Look screen shows `Open design library`, which opens the library screen.
+
+## Repair-pass checks (after first verifier rejection)
+
+- **Aesthetic palettes.** Neon Arcade inner card computed background `rgb(17, 6, 38)` (`#110626`), not beige. Red Black Beige computed `rgb(241, 228, 204)` (`#F1E4CC`).
+- **Motion animation identity.** Slide Up computed animation-name `dlSlideUp` with an active transform matrix; Quick Fade computed `dlFade`, transform `none`, `data-motion-property=opacity`; Pause set `animation-name: none`; Card Flip animated `dlCardFlip` and its reduced static frame had `data-static-kind=back-face` with text `Back face / Chair & Comb / Beard trim · 2:30 PM`.
+- **Layout previews.** Split Calendar computed `grid-template-areas: "head side" "head main" "action action"`; Single Task Column computed `"head" "side" "main" "action"`; first 6 layout cards had 6 distinct computed area sets (unit test covers all 30 CSS rules).
+- **Effect animations.** Glow Pulse sample computed `dlEffectGlowPulse`; Parallax Layer sample computed `dlEffectParallax`.
+- **Sound plan.** Bell Chime play note read `Playing sine 1320Hz plus partial 2640Hz for 220ms.` after the note display was fixed to show on the clicked sound card.
+- **Archetype content in remaining previews.** Axes and library previews included `Chair & Comb` and `Beard trim` (case-insensitive check after CSS uppercased the brand label).
+- **Locked typography compile.** Locked Editorial Georgia made the compiled Plan Look row read `Type Georgia`, `Library Editorial Georgia (locked)`; unit test also checks graph roles and prompt/architecture with the old display font gone.
+- **Overflow after repairs.** All 7 surfaces at 1440 (`sw=1425`, `iw=1440`) and all 7 at 375 (`sw=360`, `iw=375`) report no horizontal overflow.
 
 ## Screenshot capture notes
 

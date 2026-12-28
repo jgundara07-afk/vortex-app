@@ -21,6 +21,10 @@ import {
   validateSlice2Catalog,
   typographySpecimen,
   motionReducedStatic,
+  motionPreviewSpec,
+  previewSignature,
+  slice2RuleFailures,
+  soundPlaybackPlan,
   type Slice2Category,
 } from '../src/designLibrary/index.ts';
 import { compileFlow } from '../src/compiler/index.ts';
@@ -202,13 +206,13 @@ describe('Slice 2: typography rules', () => {
     }
   });
 
-  it('rejects a typography option with no fallback or no licence', () => {
+  it('rejects a typography option with no fallback stacks or no licence proof', () => {
     const toBeValid = buildSlice2Options().find((option) => option.category === 'typography')!;
     const noFallback = { ...toBeValid, tokens: toBeValid.tokens.filter((token) => !/fallback/i.test(token)) };
-    expect(validateOptionCatalog([noFallback]).pass).toBe(true); // schema alone cannot know type details
-    const specimen = typographySpecimen(toBeValid.id)!;
+    expect(slice2RuleFailures(noFallback)).toContain('typography needs declared fallback stacks');
+    const noLicence = { ...toBeValid, tokens: toBeValid.tokens.filter((token) => !/^licence:/i.test(token)), rights: { ...toBeValid.rights, licence: '' } };
+    expect(slice2RuleFailures(noLicence)).toContain('typography needs licence proof');
     expect(typographySpecimen('missing-pairing')).toBeUndefined();
-    expect(specimen.fallback).toBeTruthy();
   });
 });
 
@@ -239,6 +243,61 @@ describe('Slice 2: motion rules', () => {
     });
     expect(motionReducedStatic('missing-motion')).toBeUndefined();
   });
+
+  it('gives each motion preset its own animation name, property-driven target and static frame', () => {
+    const motion = buildSlice2Options().filter((option) => option.category === 'motion');
+    const specs = motion.map((option) => motionPreviewSpec(option));
+    const names = specs.map((spec) => spec.animationName);
+    expect(names.filter((name) => name !== 'none').length).toBeGreaterThan(30);
+    expect(new Set(names).size).toBe(names.length);
+    const quick = motionPreviewSpec(findOption('motion:quick-fade')!);
+    expect(quick.animationName).toBe('dlFade');
+    expect(quick.animates).toEqual(['opacity']);
+    expect(quick.animates).not.toContain('transform');
+    const slide = motionPreviewSpec(findOption('motion:slide-up')!);
+    expect(slide.animates).toEqual(['transform', 'opacity']);
+    expect(slide.animationName).not.toBe(quick.animationName);
+    expect(motionPreviewSpec(findOption('motion:card-flip')!).staticFrame).toBe('back-face');
+    expect(motionPreviewSpec(findOption('motion:toast-slide')!).staticFrame).toBe('toast-bottom');
+    const css = readFileSync(new URL('../src/v2/slice2.css', import.meta.url), 'utf8');
+    for (const name of new Set(names.filter((value) => value !== 'none'))) {
+      expect(css, name).toContain(`@keyframes ${name} `);
+    }
+    expect(css).toContain('@keyframes dlEffectGlowPulse');
+    expect(css).toContain('@keyframes dlEffectParallax');
+  });
+});
+
+describe('Slice 2: preview ownership', () => {
+  it('gives all 50 aesthetics their own palette tokens and 50 distinct rendered preview signatures', () => {
+    const aesthetics = buildSlice2Options().filter((option) => option.category === 'aesthetics');
+    expect(aesthetics).toHaveLength(50);
+    expect(new Set(aesthetics.map((option) => previewSignature(option))).size).toBe(50);
+    for (const option of aesthetics) {
+      for (const key of ['preview-bg', 'preview-ink', 'preview-soft', 'preview-accent', 'preview-line']) {
+        const token = option.tokens.find((line) => line.toLowerCase().startsWith(`${key}:`));
+        expect(token, `${option.id} ${key}`).toMatch(/^[a-z-]+: #[0-9A-Fa-f]{6}$/i);
+      }
+      expect(slice2RuleFailures(option), option.id).toEqual([]);
+    }
+    const neon = findOption('aesthetics:neon-arcade')!;
+    expect(neon.tokens).toContain('preview-bg: #110626');
+  });
+
+  it('gives each of the 30 layout patterns a unique CSS grid preview structure', () => {
+    const layouts = buildSlice2Options().filter((option) => option.category === 'layouts');
+    const structures = layouts.map((option) => option.tokens.find((token) => /^structure:/i.test(token))?.split(':')[1]?.trim() ?? '');
+    expect(structures).toHaveLength(30);
+    expect(new Set(structures).size).toBe(30);
+    const css = readFileSync(new URL('../src/v2/slice2.css', import.meta.url), 'utf8');
+    const declarations = new Set<string>();
+    for (const structure of structures) {
+      const match = css.match(new RegExp(`\\.dl-layout\\[data-structure="${structure}"\\] \\{([^}]+)\\}`));
+      expect(match, structure).not.toBeNull();
+      declarations.add(match![1].replace(/\s+/g, ' ').trim());
+    }
+    expect(declarations.size).toBe(30);
+  });
 });
 
 describe('Slice 2: sound, copy and accessibility axes', () => {
@@ -265,6 +324,20 @@ describe('Slice 2: sound, copy and accessibility axes', () => {
       expect(tokens, option.id).toMatch(/max words:/);
       expect(option.plainEffect.trim().length).toBeGreaterThan(20);
     }
+  });
+
+  it('plans distinct synthesis for partial, glide, bend and noise sound packs', () => {
+    const bell = soundPlaybackPlan(findOption('sound:bell-chime')!);
+    expect(bell.partialRatio).toBe(2);
+    expect(bell.waveform).toBe('sine');
+    const coin = soundPlaybackPlan(findOption('sound:coin-arcade')!);
+    expect(coin.chirpTo).toBeGreaterThan(coin.frequency);
+    const water = soundPlaybackPlan(findOption('sound:water-drop')!);
+    expect(water.chirpTo).toBeGreaterThan(water.frequency);
+    const wood = soundPlaybackPlan(findOption('sound:wood-tap')!);
+    expect(wood.noise).toBe(true);
+    const silent = soundPlaybackPlan(findOption('sound:silent-default')!);
+    expect(silent.silent).toBe(true);
   });
 
   it('has 12 accessibility and performance settings with measurable rules and fallbacks', () => {
@@ -372,6 +445,30 @@ describe('Slice 2: selectable and lockable options compile into graph and prompt
     expect(graph.outputs.promptMd).toContain(type.name);
     expect(graph.outputs.architectureMd).toContain(aesthetics.name);
     expect(graph.outputs.designMd).toContain(aesthetics.name);
+  });
+
+  it('replaces the default typography roles when a library typography pick is locked', () => {
+    const pick = findOption('typography:editorial-georgia')!;
+    const answers = {
+      idea: 'a calm booking app for a barber shop', build: 'a calm booking app for a barber shop', who: 'Barber shop owner',
+      features: 'Book a slot, see the calendar', look: 'calm warm booking', success: 'A booking is saved',
+      antiVision: 'No neon', skill: 'Beginner', time: 'one weekend', name: 'Chair and Comb', anythingElseSpecific: '',
+    };
+    const base = compileFlow({ idea: answers.idea, answers }).graph;
+    const defaultDisplay = base.design.typography.find((role) => role.role === 'Display')?.font;
+    const { graph } = compileFlow({
+      idea: answers.idea,
+      answers,
+      librarySelections: [{ id: pick.id, name: pick.name, category: 'typography', trait: pick.distinctTrait, locked: true }],
+    });
+    expect(graph.design.locked).toContain(pick.id);
+    expect(graph.design.typography.find((role) => role.role === 'Display')?.font).toBe('Georgia');
+    expect(graph.design.typography.find((role) => role.role === 'Body')?.font).toBe('Arial');
+    expect(graph.outputs.promptMd).toMatch(/Display: Georgia/);
+    expect(graph.outputs.architectureMd).toContain('Georgia');
+    if (defaultDisplay && defaultDisplay !== 'Georgia') {
+      expect(graph.outputs.promptMd).not.toContain(`Display: ${defaultDisplay}`);
+    }
   });
 
   it('does not compile options that are not selected', () => {

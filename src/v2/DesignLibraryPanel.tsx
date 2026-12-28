@@ -9,9 +9,12 @@ import {
   SLICE2_COUNTS,
   buildSlice2Options,
   filterSlice2Options,
+  motionPreviewSpec,
   motionReducedFor,
   rankAesthetics,
+  soundPlaybackPlan,
   typographySpecimen,
+  type MotionStaticFrame,
   type Slice2Category,
 } from '../designLibrary/index.ts';
 import type { DesignOption } from '../designLibrary/schema.ts';
@@ -40,34 +43,14 @@ const PAGE_SIZE: Partial<Record<LibraryTab, number>> = {
   aesthetics: 9, typography: 4, layouts: 6, materials: 8, effects: 8, motion: 6, libraries: 8,
 };
 
-const AESTHETIC_MOOD_PALETTES: Record<string, { bg: string; ink: string; soft: string; accent: string; line: string }> = {
-  calm: { bg: '#F4EFE6', ink: '#2A2520', soft: '#6B6058', accent: '#3F6B5E', line: '#D8D2C6' },
-  bold: { bg: '#EDE0C8', ink: '#141414', soft: '#4A4339', accent: '#C62828', line: '#C9B99D' },
-  technical: { bg: '#18211F', ink: '#E7F5EF', soft: '#A7BBB2', accent: '#37D39B', line: '#2E4A42' },
-  playful: { bg: '#171329', ink: '#FFF7FF', soft: '#C7B9E6', accent: '#FF4FB0', line: '#3D3160' },
-  editorial: { bg: '#F4EFE5', ink: '#1C1A17', soft: '#5A5148', accent: '#8C2F1F', line: '#D4C8B8' },
-  serious: { bg: '#0C1320', ink: '#E8F1FF', soft: '#9FB1CA', accent: '#38BDF8', line: '#243348' },
-  warm: { bg: '#FFF3E0', ink: '#3B2A1A', soft: '#7A6652', accent: '#E07A5F', line: '#E8D5BC' },
-  precise: { bg: '#F5F5F2', ink: '#111111', soft: '#5B5B58', accent: '#D7263D', line: '#D2D2CC' },
-  raw: { bg: '#FFFFFF', ink: '#000000', soft: '#444444', accent: '#000000', line: '#000000' },
-  nostalgic: { bg: '#E8E1D2', ink: '#2B2A27', soft: '#6B675F', accent: '#3F7A67', line: '#BFB6A2' },
-  premium: { bg: '#14120F', ink: '#F6F0E5', soft: '#C4B8A4', accent: '#C9A45C', line: '#3A3328' },
-  dramatic: { bg: '#1E0B12', ink: '#F7E9EA', soft: '#C6A4AA', accent: '#D9A441', line: '#4A202C' },
-  natural: { bg: '#EEF0E4', ink: '#273126', soft: '#64705E', accent: '#5B7F4B', line: '#CDD3BF' },
-  practical: { bg: '#F3F1EC', ink: '#1F2328', soft: '#5D646C', accent: '#2563EB', line: '#CFD3D8' },
-  clear: { bg: '#F5F9FC', ink: '#122334', soft: '#577086', accent: '#0B6BCB', line: '#CBD9E5' },
-  expressive: { bg: '#FBF5EA', ink: '#221A14', soft: '#6A5A4E', accent: '#E4572E', line: '#DCCDBB' },
-  crafted: { bg: '#F7F1E7', ink: '#372C22', soft: '#7C6B5B', accent: '#B4653C', line: '#DECFBD' },
-  friendly: { bg: '#FFF7E8', ink: '#2B2418', soft: '#786852', accent: '#F59E0B', line: '#EAD7B7' },
-  rebellious: { bg: '#F5F2E8', ink: '#111111', soft: '#4F4A42', accent: '#D7263D', line: '#1A1A1A' },
-  fun: { bg: '#FFF4FB', ink: '#301C3A', soft: '#7A5D8A', accent: '#E64BA0', line: '#EBCFE8' },
-  sunny: { bg: '#FFF5DC', ink: '#2E2A1A', soft: '#71684A', accent: '#F26430', line: '#EAD6A7' },
-  serious2: { bg: '#0C1320', ink: '#E8F1FF', soft: '#9FB1CA', accent: '#38BDF8', line: '#243348' },
-};
-
 function paletteFor(option: DesignOption) {
-  const mood = option.compatibility.mood[0] ?? 'calm';
-  return AESTHETIC_MOOD_PALETTES[mood] ?? AESTHETIC_MOOD_PALETTES.calm;
+  return {
+    bg: tokenValue(option, 'preview-bg') || '#F4EFE6',
+    ink: tokenValue(option, 'preview-ink') || '#2A2520',
+    soft: tokenValue(option, 'preview-soft') || '#6B6058',
+    accent: tokenValue(option, 'preview-accent') || '#3F6B5E',
+    line: tokenValue(option, 'preview-line') || '#D8D2C6',
+  };
 }
 
 function tokenValue(option: DesignOption, key: string): string {
@@ -117,7 +100,21 @@ function materialStyle(option: DesignOption): CSSProperties {
 
 function effectStyle(option: DesignOption): CSSProperties {
   const recipe = tokenValue(option, 'recipe');
-  return cssLinesToStyle(recipe);
+  const style = cssLinesToStyle(recipe);
+  if (/glowPulse/.test(recipe)) {
+    style.animationName = 'dlEffectGlowPulse';
+    style.animationDuration = '1.8s';
+    style.animationTimingFunction = 'ease-in-out';
+    style.animationIterationCount = 'infinite';
+  }
+  if (/var\(--scroll\)/.test(recipe)) {
+    delete style.transform;
+    style.animationName = 'dlEffectParallax';
+    style.animationDuration = '2.4s';
+    style.animationTimingFunction = 'ease-in-out';
+    style.animationIterationCount = 'infinite';
+  }
+  return style;
 }
 
 function normalizeTab(value: string | undefined): LibraryTab {
@@ -125,29 +122,59 @@ function normalizeTab(value: string | undefined): LibraryTab {
 }
 
 function playSoundRecipe(option: DesignOption): string {
-  const waveform = tokenValue(option, 'waveform');
-  const frequency = Number(tokenValue(option, 'frequency').replace(/[^0-9.]/g, '')) || 0;
-  const duration = Number(tokenValue(option, 'duration').replace(/[^0-9.]/g, '')) || 0;
-  const gain = Number(tokenValue(option, 'gain')) || 0.15;
-  if (waveform === 'silent' || !frequency || !duration) return 'Silent default: no audio plays. Every state has a text label.';
+  const plan = soundPlaybackPlan(option);
+  if (plan.silent) return plan.summary;
   try {
     const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return 'Audio preview is not available here; the synthesis recipe stays visible.';
     const audio = new Ctor();
-    const osc = audio.createOscillator();
+    const now = audio.currentTime;
+    const end = now + plan.durationMs / 1000;
     const volume = audio.createGain();
-    const type = waveform === 'square' || waveform === 'triangle' || waveform === 'sawtooth' ? waveform : 'sine';
-    osc.type = type;
-    osc.frequency.value = frequency;
-    volume.gain.setValueAtTime(0, audio.currentTime);
-    volume.gain.linearRampToValueAtTime(gain, audio.currentTime + 0.01);
-    volume.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + duration / 1000);
-    osc.connect(volume);
+    volume.gain.setValueAtTime(0, now);
+    volume.gain.linearRampToValueAtTime(plan.gain, now + 0.01);
+    volume.gain.exponentialRampToValueAtTime(0.0001, end);
     volume.connect(audio.destination);
-    osc.start();
-    osc.stop(audio.currentTime + duration / 1000 + 0.02);
-    window.setTimeout(() => { void audio.close().catch(() => undefined); }, duration + 80);
-    return `Playing ${waveform} at ${frequency}Hz for ${duration}ms.`;
+    const sources: AudioScheduledSourceNode[] = [];
+    if (plan.noise) {
+      const frames = Math.max(1, Math.floor(audio.sampleRate * Math.min(0.25, plan.durationMs / 1000)));
+      const buffer = audio.createBuffer(1, frames, audio.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < frames; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / frames);
+      const noise = audio.createBufferSource();
+      noise.buffer = buffer;
+      noise.playbackRate.value = Math.max(0.5, Math.min(4, plan.frequency / 600));
+      noise.connect(volume);
+      noise.start(now);
+      noise.stop(end + 0.02);
+      sources.push(noise);
+    } else {
+      const osc = audio.createOscillator();
+      osc.type = plan.waveform;
+      osc.frequency.setValueAtTime(plan.frequency, now);
+      if (plan.chirpTo) osc.frequency.exponentialRampToValueAtTime(plan.chirpTo, end);
+      else if (plan.bend === 'down') osc.frequency.exponentialRampToValueAtTime(Math.max(40, plan.frequency * 0.8), end);
+      osc.connect(volume);
+      osc.start(now);
+      osc.stop(end + 0.02);
+      sources.push(osc);
+      if (plan.partialRatio) {
+        const partial = audio.createOscillator();
+        const partialVolume = audio.createGain();
+        partial.type = plan.waveform;
+        partial.frequency.setValueAtTime(plan.frequency * plan.partialRatio, now);
+        partialVolume.gain.setValueAtTime(0, now);
+        partialVolume.gain.linearRampToValueAtTime(plan.gain * 0.35, now + 0.01);
+        partialVolume.gain.exponentialRampToValueAtTime(0.0001, end);
+        partial.connect(partialVolume);
+        partialVolume.connect(audio.destination);
+        partial.start(now);
+        partial.stop(end + 0.02);
+        sources.push(partial);
+      }
+    }
+    window.setTimeout(() => { for (const source of sources) { try { source.stop(); } catch { /* already stopped */ } } void audio.close().catch(() => undefined); }, plan.durationMs + 120);
+    return plan.summary;
   } catch {
     return 'Audio preview is blocked in this browser; the synthesis recipe stays visible.';
   }
@@ -257,6 +284,7 @@ function OptionVisual({ option }: { option: DesignOption }) {
   if (option.category === 'copyVoices') {
     return (
       <div className="dl-copy" data-archetype="calm-booking">
+        <span className="dl-copy__archetype">{SLICE2_ARCHETYPE_CONTENT.brand} · {SLICE2_ARCHETYPE_CONTENT.service} · {SLICE2_ARCHETYPE_CONTENT.time} · {SLICE2_ARCHETYPE_CONTENT.price}</span>
         <strong>{tokenValue(option, 'headline')}</strong>
         <span className="dl-copy__row"><span className="dl-copy__button">{tokenValue(option, 'button')}</span><span>{tokenValue(option, 'max words')} words max</span></span>
         <em>{tokenValue(option, 'error')}</em>
@@ -266,6 +294,7 @@ function OptionVisual({ option }: { option: DesignOption }) {
   if (option.category === 'accessibility') {
     return (
       <div className="dl-access" data-archetype="calm-booking">
+        <BookingContent compact />
         <span className="dl-pill">{tokenValue(option, 'target')}</span>
         <span className="dl-pill">{tokenValue(option, 'cost')}</span>
         <p>{tokenValue(option, 'rule')}</p>
@@ -274,6 +303,7 @@ function OptionVisual({ option }: { option: DesignOption }) {
   }
   return (
     <div className="dl-library" data-archetype="calm-booking">
+      <BookingContent compact />
       <span className="dl-pill">Authored card</span>
       <span className="dl-pill">Rights clear</span>
       <span className="dl-pill">{tokenValue(option, 'cost')}</span>
@@ -325,7 +355,7 @@ function OptionCard({
           >
             <Volume2 size={14} aria-hidden="true" /> {tokenValue(option, 'waveform') === 'silent' ? 'Silent default' : 'Play sample'}
           </button>
-          {soundNote && option.id.includes('soft-click') && <span className="dl-note">{soundNote}</span>}
+          {soundNote && <span className="dl-note">{soundNote}</span>}
         </div>
       )}
       <div className="dl-card__actions">
@@ -375,6 +405,32 @@ function OptionCard({
   );
 }
 
+function StaticMotionFrame({ option, kind }: { option: DesignOption; kind: MotionStaticFrame }) {
+  const c = SLICE2_ARCHETYPE_CONTENT;
+  return (
+    <div className="dl-motion-static__frame" data-testid="motion-static-frame" data-static-option={option.id} data-static-kind={kind}>
+      {kind === 'back-face' && <div className="dl-static-card dl-static-card--back"><span>Back face</span><strong>{c.brand}</strong><span>{c.service} · {c.time}</span></div>}
+      {kind === 'toast-bottom' && <div className="dl-static-shell"><span className="dl-static-line" /><div className="dl-static-toast">{c.service} booked · {c.time}</div></div>}
+      {kind === 'progress-full' && <div className="dl-static-progress"><span /><em>100% · {c.service}</em></div>}
+      {kind === 'full-text' && <div className="dl-static-surface"><strong>{c.service}</strong><span>Your {c.service.toLowerCase()} is booked for {c.time}. {c.action}.</span></div>}
+      {kind === 'check-filled' && <div className="dl-static-check">✓ <span>{c.service} booked</span></div>}
+      {kind === 'loading-static' && <div className="dl-static-skeleton"><span /><em>Loading {c.service.toLowerCase()} times…</em></div>}
+      {kind === 'open-panel' && <div className="dl-static-panel"><strong>{c.service} · {c.time}</strong><span>Answer panel open with full text visible.</span></div>}
+      {kind === 'closed-panel' && <div className="dl-static-panel dl-static-panel--closed"><span>Panel closed</span><button type="button" tabIndex={-1}>Reopen {c.service}</button></div>}
+      {kind === 'drawer-open' && <div className="dl-static-shell"><span className="dl-static-dim" /><div className="dl-static-drawer"><strong>{c.time}</strong><span>{c.action}</span></div></div>}
+      {kind === 'modal-full' && <div className="dl-static-shell"><span className="dl-static-dim" /><div className="dl-static-modal"><strong>{c.service}</strong><span>{c.time} · {c.price}</span></div></div>}
+      {kind === 'final-value' && <div className="dl-static-value"><strong>{c.price}</strong><span>{c.time} · {c.service}</span></div>}
+      {kind === 'underline-selected' && <div className="dl-static-tab"><span>{c.service}</span><em>{c.action}</em></div>}
+      {kind === 'success-badge' && <div className="dl-static-badge">✓ {c.action} complete</div>}
+      {kind === 'solid-caret' && <div className="dl-static-input">{c.service}<i /></div>}
+      {kind === 'error-field' && <div className="dl-static-error">{c.time} unavailable — Pick another slot.</div>}
+      {kind === 'marker-final' && <div className="dl-static-marker">● <span>{c.service} at {c.time}</span></div>}
+      {kind === 'list-rows' && <div className="dl-static-rows"><span>{c.brand}</span><span>{c.service}</span><span>{c.time} · {c.price}</span></div>}
+      {kind === 'rest-card' && <div className="dl-static-rest"><span>{c.brand}</span><strong>{c.service}</strong><span>{c.time} · {c.price}</span><span className="dl-static-cta">{c.action}</span></div>}
+    </div>
+  );
+}
+
 function MotionStage({ option, playing, reduced, onPlayToggle, onReducedToggle }: {
   option: DesignOption;
   playing: boolean;
@@ -383,15 +439,21 @@ function MotionStage({ option, playing, reduced, onPlayToggle, onReducedToggle }
   onReducedToggle: () => void;
 }) {
   const reducedView = motionReducedFor(option);
+  const spec = motionPreviewSpec(option);
   const duration = tokenValue(option, 'duration');
   const easing = tokenValue(option, 'easing');
   const state = reduced ? 'reduced' : playing ? 'playing' : 'paused';
   const style = {
     '--dl-dur': duration,
     '--dl-ease': easing,
+    animationName: state === 'playing' ? spec.animationName : 'none',
+    animationDuration: `${spec.durationMs}ms`,
+    animationTimingFunction: spec.easing,
+    animationIterationCount: 'infinite',
+    ...(option.id === 'motion:skeleton-shimmer' ? { backgroundImage: 'linear-gradient(90deg, #F4EFE6 25%, #D9D2C3 50%, #F4EFE6 75%)', backgroundSize: '200% 100%' } : {}),
   } as CSSProperties;
   return (
-    <div className="dl-motion-stage" data-testid="motion-stage" data-motion-state={state} data-motion-option={option.id}>
+    <div className="dl-motion-stage" data-testid="motion-stage" data-motion-state={state} data-motion-option={option.id} data-motion-animation={spec.animationName}>
       <div className="dl-motion-stage__head">
         <div>
           <h3 className="s0-sub">Motion preview on {option.preview.archetype}</h3>
@@ -407,17 +469,27 @@ function MotionStage({ option, playing, reduced, onPlayToggle, onReducedToggle }
         </div>
       </div>
       <div className="dl-motion-stage__body">
-        <div className={`dl-motion-demo${state === 'playing' ? ' is-playing' : ''}${state === 'reduced' ? ' is-reduced' : ''}`} style={style} data-testid="motion-demo">
-          <span className="dl-booking__brand">{SLICE2_ARCHETYPE_CONTENT.brand}</span>
-          <strong>{SLICE2_ARCHETYPE_CONTENT.service}</strong>
-          <span>{SLICE2_ARCHETYPE_CONTENT.time} · {SLICE2_ARCHETYPE_CONTENT.price}</span>
-          <span className="dl-booking__action">{SLICE2_ARCHETYPE_CONTENT.action}</span>
-        </div>
+        {state === 'reduced' ? (
+          <StaticMotionFrame option={option} kind={spec.staticFrame} />
+        ) : (
+          <div
+            className="dl-motion-demo"
+            style={style}
+            data-testid="motion-demo"
+            data-motion-animation={spec.animationName}
+            data-motion-property={spec.animates.join(',')}
+          >
+            <span className="dl-booking__brand">{SLICE2_ARCHETYPE_CONTENT.brand}</span>
+            <strong>{SLICE2_ARCHETYPE_CONTENT.service}</strong>
+            <span>{SLICE2_ARCHETYPE_CONTENT.time} · {SLICE2_ARCHETYPE_CONTENT.price}</span>
+            <span className="dl-booking__action">{SLICE2_ARCHETYPE_CONTENT.action}</span>
+          </div>
+        )}
         <div className="dl-motion-stage__status" data-testid="motion-status">
           {state === 'reduced' ? (
             <><strong>Reduced motion static equivalent:</strong> {reducedView?.staticLabel}. {reducedView?.finalState}</>
           ) : state === 'playing' ? (
-            <><strong>Playing:</strong> {option.name} moves the {tokenValue(option, 'property')} over {duration}.</>
+            <><strong>Playing:</strong> {option.name} animates {tokenValue(option, 'property')} with {spec.animationName} over {duration}.</>
           ) : (
             <><strong>Paused:</strong> final frame. Static fallback stays available: {reducedView?.staticLabel}.</>
           )}
@@ -449,7 +521,7 @@ export default function DesignLibraryPanel({
   const [motionId, setMotionId] = useState('motion:slide-up');
   const [playing, setPlaying] = useState(true);
   const [reduced, setReduced] = useState(false);
-  const [soundNote, setSoundNote] = useState('');
+  const [soundNote, setSoundNote] = useState<{ id: string; text: string } | null>(null);
   const allOptions = useMemo(() => buildSlice2Options(), []);
   const listTopRef = useRef<HTMLDivElement | null>(null);
 
@@ -492,7 +564,7 @@ export default function DesignLibraryPanel({
   }
 
   function handlePlaySound(option: DesignOption) {
-    setSoundNote(playSoundRecipe(option));
+    setSoundNote({ id: option.id, text: playSoundRecipe(option) });
   }
 
   function previewFor(category: Slice2Category): DesignOption[] {
@@ -623,7 +695,7 @@ export default function DesignLibraryPanel({
                         onToggleLock={onToggleLock}
                         compact={tab === 'axes'}
                         onPlaySound={handlePlaySound}
-                        soundNote={soundNote}
+                        soundNote={soundNote?.id === option.id ? soundNote.text : ''}
                       />
                     ))}
                   </div>
@@ -654,7 +726,7 @@ export default function DesignLibraryPanel({
                     onToggleLock={onToggleLock}
                     onPreviewMotion={(picked) => { setMotionId(picked.id); setPlaying(true); setReduced(false); }}
                     onPlaySound={handlePlaySound}
-                    soundNote={soundNote}
+                    soundNote={soundNote?.id === option.id ? soundNote.text : ''}
                   />
                 ))}
               </div>

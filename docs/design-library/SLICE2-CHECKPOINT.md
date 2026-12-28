@@ -13,10 +13,10 @@ Date: 2026-12-28. Branch: `main`. Slice: 2 only (50 aesthetics plus core option 
 - Legacy migration ledger: **0 / 87 integrated** (71 reference cards + 16 taste cards). The 25 integrated library cards are newly authored repo integration cards, not promoted legacy cards.
 - Palettes: **13 / 100 raw, 0 quality-gated**; palette controls were not started (Slice 4). References: **36 text fixtures / 200 pilot**, 0 image-backed, 0 quality-gated. Components 0/60; imagery 0/30.
 - Screenshots: **14 / 14 after** (7 surfaces x 1440 and 375), **0 before**. Deviation from the pre-code plan (which listed 12 after + 2 before): the library screen is new, so it has no pre-change state; the look-entry before state is the base-commit screen without the new `Open design library` button. All 14 PNGs pass the screenshot oracle with exact 1440x900 / 375x812 dimensions, unique SHA-256, unique dHash and non-blank luminance.
-- Browser simulation: **22 / 22 checks pass**, no horizontal overflow on any of the 14 surface/viewport combinations.
-- Full test suite: **462 passed / 462 tests across 46 files**. Focused Slice 2 tests: 28 (22 contract + 6 property with 8 mutation probes); Slice 1 tests remain 17 + 5; mutation suite 2.
+- Browser simulation: **36 / 36 checks pass**, no horizontal overflow on any of the 14 surface/viewport combinations.
+- Full test suite: **467 passed / 467 tests across 46 files**. Focused Slice 2 tests: 33 (27 contract + 6 property with 10 mutation probes); Slice 1 tests remain 17 + 5; mutation suite 2.
 - Typecheck, lint and build all exit 0.
-- Coverage (focused slice suite): all target files 91.08% lines; `designLibrary` 97.8% lines; `slice2.ts` 100% lines, 84.56% branches; `slice2Data.ts` 100% lines, 61.53% branches.
+- Coverage (focused slice suite): all target files 91.58% lines; `designLibrary` 98.01% lines; `slice2.ts` 100% lines, 81.48% branches; `aestheticPalettes.ts` 100% lines, 50% branches; `slice2Data.ts` 100% lines, 61.53% branches.
 
 ## Denominators and live counts
 
@@ -39,7 +39,7 @@ Date: 2026-12-28. Branch: `main`. Slice: 2 only (50 aesthetics plus core option 
 | Component recipes | 0 | 60 | 0; Slice 6 |
 | Imagery styles | 0 | 30 | 0; Slice 6 |
 | Screenshots | 14 after, 0 before | 14 after (actual) | pass; deviation recorded below |
-| Browser simulation checks | 22 | 22 | pass |
+| Browser simulation checks | 36 | 36 | pass |
 | Traceability rows | 22 pass | 22 | see below |
 
 ## Scope and assumptions
@@ -66,21 +66,37 @@ Date: 2026-12-28. Branch: `main`. Slice: 2 only (50 aesthetics plus core option 
 
 | Check | Result | Evidence |
 |---|---|---|
-| Focused Slice 2 contracts | 22 passed / 22 | `npx vitest run tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts` |
-| Property + mutation probes | 6 property tests passed; 8 mutation probes pass | `tests/design-library-slice2.property.test.ts` |
-| Full suite | 462 passed / 462, 46 files | `npm test` |
+| Focused Slice 2 contracts | 27 passed / 27 (plus property 6/6) | `npx vitest run tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts` |
+| Property + mutation probes | 6 property tests passed; 10 mutation probes pass, all real mutations | `tests/design-library-slice2.property.test.ts` |
+| Full suite | 467 passed / 467, 46 files | `npm test` |
 | Typecheck / lint / build | all exit 0 | `npm run typecheck`, `npm run lint`, `npm run build` |
 | Manifest | current 338, quality-gated 289/679, integrated 289; checked-in JSON regenerated deterministically | `node --experimental-strip-types scripts/design-library-manifest.mjs`, `docs/design-library/count-manifest.json` |
-| Coverage | 91.08% all target lines; designLibrary 97.8%; slice2.ts 100% lines | `docs/design-library/coverage-slice2.txt` |
-| Screenshot oracle | PASS, 14 PNGs, 0 failures | `node scripts/design-library-slice2-oracle.mjs`, `docs/design-library/screenshot-oracle-slice2.json` |
-| Browser simulation | 22 / 22 checks pass; no horizontal overflow | `docs/design-library/slice2-simulation.json`, `USER-SIMULATION-SLICE2.md` |
-| Visual review | 10 key shots reviewed (desktop aesthetics/typography/layouts/motion/picker/axes, mobile aesthetics and look-entry); no clipping or overflow seen in reviewed shots | `docs/shots/design-library-slice2/` |
+| Coverage | 91.58% all target lines; designLibrary 98.01%; slice2.ts 100% lines | `docs/design-library/coverage-slice2.txt` |
+| Screenshot oracle | PASS, 14 PNGs, 0 failures; all 14 recaptured after repair | `node scripts/design-library-slice2-oracle.mjs`, `docs/design-library/screenshot-oracle-slice2.json` |
+| Browser simulation | 36 / 36 checks pass; no horizontal overflow on 14 surface/viewport pairs | `docs/design-library/slice2-simulation.json`, `USER-SIMULATION-SLICE2.md` |
+| Visual review | Updated shots reviewed: desktop aesthetics, motion, layouts, typography, picker, axes, look-entry; mobile aesthetics, motion, look-entry; no clipping or overflow seen in reviewed shots | `docs/shots/design-library-slice2/` |
 
 ## Row status
 
 - S2-01 pass; S2-02 pass; S2-03 pass; S2-04 pass; S2-05 pass; S2-06 pass; S2-07 pass; S2-08 pass; S2-09 pass; S2-10 pass.
 - S2-11 pass; S2-12 pass; S2-13 pass; S2-14 pass; S2-15 pass; S2-16 pass; S2-17 pass as a deliberate deferral (palettes untouched, 0/100 quality-gated); S2-18 pass; S2-19 pass; S2-20 pass with the screenshot-count deviation noted above; S2-21 pass subject to independent verifier record in `BLIND-VERIFIER-SLICE2.md`; S2-22 pass when this checkpoint is committed and pushed.
 - Out of Slice 2 (not counted): S2-D1 palette controls/presets (Slice 4); S2-D2 references/legacy reference migration (Slice 3); S2-D3 components, imagery, Pro axis editing, full unselected filtering, incremental rerun, repo overwrite/trademark (Slice 6).
+
+## Verifier findings and repairs
+
+The independent auditor first rejected the slice (see `BLIND-VERIFIER-SLICE2.md`). Real gaps and their repairs:
+
+- **Aesthetic previews used a mood palette map with 11 missing moods**, so 14 of 50 aesthetics fell back to beige calm and only 34 rendered signatures were distinct (Neon Arcade showed beige). Repaired: `aestheticPalettes.ts` gives all 50 aesthetics explicit `preview-bg/ink/soft/accent/line` tokens in the catalog; the UI reads only those tokens; the validator rejects missing palettes and duplicate preview signatures; tests prove 50/50 distinct signatures; browser check shows Neon Arcade `#110626` and Red Black Beige `#F1E4CC`. The old mood map is removed.
+- **Motion previews all used one translate keyframe.** Repaired: `motionPreviewSpec` gives every preset its own animation name (34 keyframes plus Instant Cut `none`), animates the declared property list, and supplies a preset-specific static frame kind. Browser checks show Slide Up `dlSlideUp`, Quick Fade `dlFade` with `transform: none` and `data-motion-property=opacity`, pause `animation-name: none`, Card Flip `dlCardFlip`, and the reduced static frame `back-face` showing `Back face / Chair & Comb / Beard trim · 2:30 PM`.
+- **Locked typography was appended, not compiled into the design.** Repaired: a locked library typography pick now replaces `graph.design.typography` roles with the specimen's display/body/label fonts, stacks, sizes, line height, numeric rule and licence; stale brief-typography node is dropped. Test and browser check confirm locked Editorial Georgia makes Plan Type `Georgia` and prompt/architecture show Georgia, with the old display font removed.
+- **Layout previews had duplicate CSS and no `split` rule.** Repaired: 30 unique grid declarations including `split`; unit test parses all 30 rules and asserts 30 unique declarations; browser check confirms Split Calendar computes `"head side" "head main" "action action"`.
+- **Sound preview ignored authored flavours.** Repaired: `soundPlaybackPlan` reads waveform/frequency/duration/gain and applies noise, partial, chirp and bend rules; the WebAudio preview uses that plan. Bell Chime browser note reads `Playing sine 1320Hz plus partial 2640Hz for 220ms.`; tests cover partial, glide, bend, noise and silent plans.
+- **Glow Pulse and Parallax Layer effects did not animate.** Repaired: effect style maps `glowPulse` and the scroll variable to real CSS animations; browser checks show `dlEffectGlowPulse` and `dlEffectParallax`.
+- **Copy, accessibility and library previews lacked archetype content.** Repaired: they now render fixed calm-booking brand/service/time/price or compact brand/service/action content; browser checks confirm `Chair & Comb` and `Beard trim` in the previews.
+- **Two mutation probes were tautologies and one typography test was misnamed.** Repaired: 10 real probes (including archetype mismatch via rule failures, missing fallback, missing palette, palette collision); the typography contract test now asserts `slice2RuleFailures` rejects no-fallback and no-licence mutations.
+- **Docs overclaimed mutation coverage and archetype content.** This checkpoint and `USER-SIMULATION-SLICE2.md` now state the ten real probes, 36 simulation checks, 467 tests and the repaired preview ownership limits.
+
+Remaining disclosed limit after repair: aesthetics own palette + geometry + texture + density + colorfulness + mode + cues and 50 distinct preview signatures, but the preview renderer still uses palette + radius + texture pattern rather than a unique bespoke layout for each aesthetic. No rename or recolor filler is counted; all 50 have distinct traits, palettes and signatures.
 
 ## Honest limits and shortfall
 
@@ -97,5 +113,5 @@ Date: 2026-12-28. Branch: `main`. Slice: 2 only (50 aesthetics plus core option 
 
 - Starting commit: `52bef49fabdd4adfd5067ff068b676258a0fa1a3`.
 - Commands: `node --experimental-strip-types scripts/design-library-manifest.mjs`; `npx vitest run tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts tests/design-library-slice1.test.ts`; `npm test`; `npm run typecheck`; `npm run lint`; `npm run build`; coverage command in `coverage-slice2.txt` with `@vitest/coverage-v8@2.1.9` installed `--no-save --no-package-lock`; `node scripts/design-library-slice2-oracle.mjs`; preview-browser capture and simulation session.
-- Implementation checkpoint commit: recorded in final reply / git log.
-- Independent verifier: pending at checkpoint write; see `BLIND-VERIFIER-SLICE2.md` for final record.
+- Initial implementation checkpoint commit: `8ae4ffd7ca95e9c44a44886883e45c20bdcdd903` (pushed to `origin/main`).
+- Repair commit after the first verifier report: recorded in final reply / git log; final verifier record is in `BLIND-VERIFIER-SLICE2.md`.

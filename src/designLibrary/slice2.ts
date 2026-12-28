@@ -22,6 +22,7 @@ import {
   type Slice2Category,
 } from './slice2Constants.ts';
 import { validateOptionCatalog, type CatalogValidation } from './schema.ts';
+import { aestheticPaletteTokens } from './aestheticPalettes.ts';
 
 export {
   SLICE2_ARCHETYPE,
@@ -158,6 +159,7 @@ function buildAesthetics(): DesignOption[] {
         `density: ${seed.density}`,
         `color: ${seed.colorfulness}`,
         `mode: ${seed.mode}`,
+        ...aestheticPaletteTokens(seed.id),
         `cues: ${seed.cues.join(', ')}`,
       ],
       rightsLicence: 'Authored aesthetic rules in this repo; no third-party assets.',
@@ -339,7 +341,7 @@ function buildMotion(): DesignOption[] {
       compatibility: baseCompatibility({
         mood: seed.mood,
         performanceCost: seed.cost,
-        density: seed.duration > 600 ? ['balanced'] : ['balanced'],
+        density: ['balanced'],
       }),
       conflictsWith: [fullId('motion', neighbor.id)],
       bans: ['autoplay loop motion', 'motion without reduced-motion state'],
@@ -497,14 +499,38 @@ export interface Slice2CatalogValidation extends CatalogValidation {
   total: number;
 }
 
+const HEX = /^#[0-9A-Fa-f]{6}$/;
+const PREVIEW_PALETTE_KEYS = ['preview-bg', 'preview-ink', 'preview-soft', 'preview-accent', 'preview-line'] as const;
+const MOTION_PROPERTIES = new Set(['opacity', 'transform', 'width', 'height', 'background-position', 'clip-path', 'stroke-dashoffset', 'text content', 'box-shadow']);
+
+/** Unique catalog signature for an option's rendered preview recipe. */
+export function previewSignature(option: DesignOption): string {
+  const palette = PREVIEW_PALETTE_KEYS.map((key) => {
+    const token = option.tokens.find((line) => line.toLowerCase().startsWith(`${key}:`));
+    return token ? token.slice(token.indexOf(':') + 1).trim().toLowerCase() : '';
+  }).join(',');
+  const geometry = option.tokens.find((line) => /^geometry:/i.test(line)) ?? '';
+  const texture = option.tokens.find((line) => /^texture:/i.test(line)) ?? '';
+  return palette ? `${palette}|${geometry}|${texture}` : option.preview.asset;
+}
+
 /** Category-specific rules that the generic option schema cannot see. */
 export function slice2RuleFailures(option: DesignOption): string[] {
   const failures: string[] = [];
   const text = option.tokens.join(' | ');
+  if (option.preview.archetype !== SLICE2_ARCHETYPE) failures.push(`preview must use the named ${SLICE2_ARCHETYPE} archetype`);
+  if (option.category === 'aesthetics') {
+    for (const key of PREVIEW_PALETTE_KEYS) {
+      const value = option.tokens.find((line) => line.toLowerCase().startsWith(`${key}:`))?.split(':').slice(1).join(':').trim() ?? '';
+      if (!HEX.test(value)) failures.push(`aesthetics needs a valid ${key} preview palette token`);
+    }
+    if (!/geometry:/.test(text) || !/texture:/.test(text)) failures.push('aesthetics needs geometry and texture tokens');
+  }
   if (option.category === 'typography') {
     if (!/display:/.test(text)) failures.push('typography needs a display specimen stack');
     if (!/body:/.test(text)) failures.push('typography needs a body specimen stack');
     if (!/label:/.test(text)) failures.push('typography needs a label specimen stack');
+    if (!/fallback:/.test(text)) failures.push('typography needs declared fallback stacks');
     if (!/line-height/.test(text)) failures.push('typography needs line-height');
     if (!/letter-spacing/.test(text)) failures.push('typography needs letter-spacing');
     if (!/numeric:/.test(text)) failures.push('typography needs numeric behaviour');
@@ -515,6 +541,9 @@ export function slice2RuleFailures(option: DesignOption): string[] {
   if (option.category === 'motion') {
     if (!/duration:/.test(text)) failures.push('motion needs duration');
     if (!/easing:/.test(text)) failures.push('motion needs easing');
+    if (!/property:/.test(text)) failures.push('motion needs a property token');
+    const properties = (text.match(/property:\s*([^|]+)/)?.[1] ?? '').split(',').map((value) => value.trim()).filter(Boolean);
+    if (properties.length === 0 || properties.some((value) => !MOTION_PROPERTIES.has(value))) failures.push('motion property must be a named animatable property');
     if (!/reduced-motion:/.test(text)) failures.push('motion needs a reduced-motion static equivalent');
   }
   if (option.category === 'sound') {
@@ -543,6 +572,13 @@ export function validateSlice2Catalog(): Slice2CatalogValidation {
   const ruleFailures = options
     .map((option) => ({ id: option.id, failures: slice2RuleFailures(option) }))
     .filter((item) => item.failures.length > 0);
+  const signatures = new Map<string, string>();
+  for (const option of options.filter((item) => item.category === 'aesthetics')) {
+    const signature = previewSignature(option);
+    const first = signatures.get(signature);
+    if (first) ruleFailures.push({ id: option.id, failures: [`aesthetic preview signature duplicates ${first}`] });
+    else signatures.set(signature, option.id);
+  }
   const qualityGateFailures = [...base.qualityGateFailures, ...ruleFailures];
   const counts = Object.fromEntries(
     SLICE2_CATEGORIES.map((category) => [category, options.filter((option) => option.category === category).length]),
@@ -715,6 +751,150 @@ export function motionReducedStatic(id: string): MotionReducedView | undefined {
   const option = findOption(id) ?? findOption(`motion:${id}`);
   if (!option) return undefined;
   return motionReducedFor(option);
+}
+
+export type MotionStaticFrame =
+  | 'rest-card'
+  | 'list-rows'
+  | 'full-text'
+  | 'back-face'
+  | 'drawer-open'
+  | 'modal-full'
+  | 'progress-full'
+  | 'loading-static'
+  | 'open-panel'
+  | 'closed-panel'
+  | 'toast-bottom'
+  | 'check-filled'
+  | 'final-value'
+  | 'underline-selected'
+  | 'success-badge'
+  | 'solid-caret'
+  | 'error-field'
+  | 'marker-final';
+
+export const MOTION_PREVIEW_ANIMATIONS: Record<string, string> = {
+  'instant-cut': 'none',
+  'quick-fade': 'dlFade',
+  'slide-up': 'dlSlideUp',
+  'slide-down': 'dlSlideDown',
+  'slide-left': 'dlSlideLeft',
+  'slide-right': 'dlSlideRight',
+  'scale-in': 'dlScaleIn',
+  'pop-in': 'dlPopIn',
+  'gentle-spring': 'dlGentleSpring',
+  'snap-ease': 'dlSnapEase',
+  'slow-settle': 'dlSlowSettle',
+  'list-stagger': 'dlListStagger',
+  'text-typewriter': 'dlTypewriter',
+  'soft-pulse': 'dlSoftPulse',
+  'attention-shake': 'dlAttentionShake',
+  'card-flip': 'dlCardFlip',
+  'drawer-slide': 'dlDrawerSlide',
+  'modal-zoom': 'dlModalZoom',
+  'page-turn': 'dlPageTurn',
+  'progress-fill': 'dlProgressFill',
+  'skeleton-shimmer': 'dlSkeletonShimmer',
+  'tap-ripple': 'dlTapRipple',
+  'accordion-open': 'dlAccordionOpen',
+  'toast-slide': 'dlToastSlide',
+  'check-draw': 'dlCheckDraw',
+  'number-count': 'dlNumberCount',
+  'tab-underline': 'dlTabUnderline',
+  'drag-lift': 'dlDragLift',
+  'orbit-spin': 'dlOrbitSpin',
+  'parallax-scroll': 'dlParallaxScroll',
+  'confetti-burst': 'dlConfettiBurst',
+  'caret-blink': 'dlCaretBlink',
+  'bounce-in': 'dlBounceIn',
+  'ink-reveal': 'dlInkReveal',
+  'panel-collapse': 'dlPanelCollapse',
+};
+
+const MOTION_STATIC_FRAMES: Record<string, MotionStaticFrame> = {
+  'list-stagger': 'list-rows',
+  'text-typewriter': 'full-text',
+  'attention-shake': 'error-field',
+  'card-flip': 'back-face',
+  'drawer-slide': 'drawer-open',
+  'modal-zoom': 'modal-full',
+  'progress-fill': 'progress-full',
+  'skeleton-shimmer': 'loading-static',
+  'accordion-open': 'open-panel',
+  'toast-slide': 'toast-bottom',
+  'check-draw': 'check-filled',
+  'number-count': 'final-value',
+  'tab-underline': 'underline-selected',
+  'orbit-spin': 'loading-static',
+  'confetti-burst': 'success-badge',
+  'caret-blink': 'solid-caret',
+  'bounce-in': 'marker-final',
+  'ink-reveal': 'full-text',
+  'panel-collapse': 'closed-panel',
+};
+
+export interface MotionPreviewSpec {
+  id: string;
+  animationName: string;
+  durationMs: number;
+  easing: string;
+  property: string;
+  animates: string[];
+  staticFrame: MotionStaticFrame;
+}
+
+/** Per-preset preview spec: the stage animates the named preset and reduced motion shows its static frame. */
+export function motionPreviewSpec(option: DesignOption): MotionPreviewSpec {
+  const seedId = option.id.split(':')[1] ?? '';
+  const duration = Number((option.tokens.find((line) => /^duration:/i.test(line))?.split(':')[1] ?? '').replace(/[^0-9.]/g, '')) || 0;
+  const easing = option.tokens.find((line) => /^easing:/i.test(line))?.split(':').slice(1).join(':').trim() || 'linear';
+  const property = option.tokens.find((line) => /^property:/i.test(line))?.split(':').slice(1).join(':').trim() || 'opacity';
+  const animates = property.split(',').map((value) => value.trim()).filter(Boolean);
+  const animationName = seedId === 'instant-cut' ? 'none' : (MOTION_PREVIEW_ANIMATIONS[seedId] ?? 'dlFade');
+  const previewDuration = seedId === 'parallax-scroll' && duration === 0 ? 1600 : duration;
+  return {
+    id: option.id,
+    animationName,
+    durationMs: previewDuration,
+    easing,
+    property,
+    animates: animationName === 'none' ? [] : animates,
+    staticFrame: MOTION_STATIC_FRAMES[seedId] ?? 'rest-card',
+  };
+}
+
+export interface SoundPlaybackPlan {
+  silent: boolean;
+  waveform: 'sine' | 'square' | 'triangle' | 'sawtooth';
+  frequency: number;
+  durationMs: number;
+  gain: number;
+  noise: boolean;
+  partialRatio?: number;
+  chirpTo?: number;
+  bend: 'none' | 'up' | 'down';
+  summary: string;
+}
+
+const SOUND_NOISE_IDS = new Set(['wood-tap', 'typewriter-key', 'paper-rustle', 'retro-modem', 'cinematic-hit']);
+const SOUND_PARTIALS: Record<string, number> = { 'bell-chime': 2, 'kalimba-pluck': 2.76, 'marimba-note': 3, 'ambient-pad': 1.5 };
+/** Translate authored sound tokens into the synthesis recipe the preview actually plays. */
+export function soundPlaybackPlan(option: DesignOption): SoundPlaybackPlan {
+  const seedId = option.id.split(':')[1] ?? '';
+  const waveformToken = option.tokens.find((line) => /^waveform:/i.test(line))?.split(':')[1]?.trim() ?? 'silent';
+  const frequency = Number((option.tokens.find((line) => /^frequency:/i.test(line))?.split(':')[1] ?? '').replace(/[^0-9.]/g, '')) || 0;
+  const durationMs = Number((option.tokens.find((line) => /^duration:/i.test(line))?.split(':')[1] ?? '').replace(/[^0-9.]/g, '')) || 0;
+  const gain = Number((option.tokens.find((line) => /^gain:/i.test(line))?.split(':')[1] ?? '').trim()) || 0.15;
+  if (waveformToken === 'silent' || !frequency || !durationMs) {
+    return { silent: true, waveform: 'sine', frequency: 0, durationMs: 0, gain: 0, noise: false, bend: 'none', summary: 'Silent default: no audio plays. Every state has a text label.' };
+  }
+  const waveform = waveformToken === 'square' || waveformToken === 'triangle' || waveformToken === 'sawtooth' ? waveformToken : 'sine';
+  const noise = SOUND_NOISE_IDS.has(seedId) || /noise|data-burst/i.test(option.distinctTrait);
+  const partialRatio = SOUND_PARTIALS[seedId];
+  const chirpTo = seedId === 'coin-arcade' ? Math.round(frequency * 1.335) : seedId === 'water-drop' ? Math.round(frequency * 1.35) : undefined;
+  const bend = seedId === 'water-drop' ? 'up' : seedId === 'typewriter-key' ? 'down' : 'none';
+  const parts = [noise ? 'noise' : `${waveform} ${frequency}Hz`, partialRatio ? `plus partial ${Math.round(frequency * partialRatio)}Hz` : '', chirpTo ? `gliding to ${chirpTo}Hz` : '', bend === 'down' ? 'with a slight pitch drop' : '', `for ${durationMs}ms`].filter(Boolean);
+  return { silent: false, waveform, frequency, durationMs, gain, noise, partialRatio, chirpTo, bend, summary: `Playing ${parts.join(' ')}.` };
 }
 
 export { validateOptionCatalog };
