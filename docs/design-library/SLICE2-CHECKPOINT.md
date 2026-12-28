@@ -59,7 +59,7 @@ Date: 2026-12-28. Branch: `main`. Slice: 2 only (50 aesthetics plus core option 
 - Current truth composition: `current.ts` merges 289 new quality-gated options with 49 legacy remainder records (13 palettes + 36 reference text fixtures) = 338; manifest regenerated to 338 raw, 289/679 quality-gated, 289 integrated, 10 Slice 2 categories full.
 - Compiler compile path: `types.ts`, `inference.ts`, `render.ts` add library selections, locks, provenance and rendered sections.
 - Browser UI: `src/v2/DesignLibraryPanel.tsx`, wired into `Slice2App.tsx` as the `library` screen with tabs, search, mood/performance filters, pagination, previews for all 10 categories, brief ranker, select/lock/clear, sound sample control, motion stage, and Plan `Library` row; `slice2.css` adds `.dl-*` styles and 375 responsive rules.
-- Tests: `tests/design-library-slice2.test.ts` (22), `tests/design-library-slice2.property.test.ts` (6 tests, 8 mutation probes); Slice 1 tests and mutation tests updated for 338 current / 289 quality-gated truth.
+- Tests: `tests/design-library-slice2.test.ts` (27), `tests/design-library-slice2.property.test.ts` (6 tests, 10 mutation probes); Slice 1 tests and mutation tests updated for 338 current / 289 quality-gated truth.
 - Evidence: `slice2-simulation.json`, `USER-SIMULATION-SLICE2.md`, `screenshot-oracle-slice2.json`, `coverage-slice2.txt`, `docs/shots/design-library-slice2/` (14 PNGs), `scripts/design-library-slice2-oracle.mjs`.
 
 ## Check results
@@ -98,6 +98,12 @@ The independent auditor first rejected the slice (see `BLIND-VERIFIER-SLICE2.md`
 
 Remaining disclosed limit after repair: aesthetics own palette + geometry + texture + density + colorfulness + mode + cues and 50 distinct preview signatures, but the preview renderer still uses palette + radius + texture pattern rather than a unique bespoke layout for each aesthetic. No rename or recolor filler is counted; all 50 have distinct traits, palettes and signatures.
 
+## Second verifier pass
+
+Date: 2026-12-28. Re-checked committed tree `e378732baec40c5cbe0bf614f6904ba6979bc36b`; remote `origin/main` matched and the worktree was clean at inspection. Verdict: **PASS for declared Slice 2 scope, with disclosed limits.** The verifier confirmed all first-pass blocking gaps fixed: 50 catalog-owned aesthetic palettes and 50 distinct signatures with Neon Arcade `#110626`; per-preset motion animations, property targets and reduced static frames; locked typography replacing default roles; 30 unique layout CSS grids including `split`; sound plan using authored tokens; effect animations; archetype content in copy/accessibility/library; 10 real mutation probes; 33 focused tests, 467 full tests and typecheck exit 0; 14 PNG oracle rows matching current hashes; 36 passing simulation checks with no overflow.
+
+Non-blocking findings recorded by the verifier: aesthetic previews still share one renderer template (palette + radius + texture) rather than 50 bespoke compositions; some motion keyframes use proxy visual properties for width/height/text/stroke targets; locked overrides cover typography only and other locked axes append to `librarySelections`/prompt; `DesignLibraryPanel.tsx` and `slice2.ts` remain large; Parallax Scroll showed token duration `0ms` while previewing for 1600ms; checkpoint line 62 still said 22 tests / 8 probes. Repairs in the follow-up commit: Parallax Scroll display now says `1600ms preview`; line 62 says 27 tests / 10 probes; this second-pass record is added. Structural items remain disclosed limits and later-slice work, not Slice 2 blockers.
+
 ## Honest limits and shortfall
 
 - Exact remaining shortfall to 679 quality-gated: **390 options** = 100 palettes + 164 image-backed references (200 pilot minus 36 text fixtures) + 60 components + 30 imagery + 36 reference fixtures not yet quality-gated. This slice does not claim those.
@@ -114,4 +120,6 @@ Remaining disclosed limit after repair: aesthetics own palette + geometry + text
 - Starting commit: `52bef49fabdd4adfd5067ff068b676258a0fa1a3`.
 - Commands: `node --experimental-strip-types scripts/design-library-manifest.mjs`; `npx vitest run tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts tests/design-library-slice1.test.ts`; `npm test`; `npm run typecheck`; `npm run lint`; `npm run build`; coverage command in `coverage-slice2.txt` with `@vitest/coverage-v8@2.1.9` installed `--no-save --no-package-lock`; `node scripts/design-library-slice2-oracle.mjs`; preview-browser capture and simulation session.
 - Initial implementation checkpoint commit: `8ae4ffd7ca95e9c44a44886883e45c20bdcdd903` (pushed to `origin/main`).
-- Repair commit after the first verifier report: recorded in final reply / git log; final verifier record is in `BLIND-VERIFIER-SLICE2.md`.
+- Repair commit after the first verifier report: `e378732baec40c5cbe0bf614f6904ba6979bc36b` (pushed to `origin/main`).
+- Documentation follow-up commit with the second-pass verifier record: recorded in final reply.
+- Final verifier verdict: PASS for declared Slice 2 scope with disclosed limits; see `BLIND-VERIFIER-SLICE2.md`.

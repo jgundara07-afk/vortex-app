@@ -30,9 +30,23 @@ Audited committed tree `8ae4ffd7ca95e9c44a44886883e45c20bdcdd903` (pushed to `or
 - Replaced tautological probes with real mutations: 10 probes now include archetype mismatch via `slice2RuleFailures`, missing fallback, missing aesthetic palette and preview signature collision. The misnamed typography test now asserts real rule failures for no-fallback and no-licence mutations.
 - Corrected docs and evidence counts: 467 full tests, 33 focused Slice 2 tests, 10 probes, 36 simulation checks, 14 recaptured PNGs, oracle PASS, coverage 91.58% all target lines / 98.01% designLibrary / 100% `slice2.ts` lines.
 
-## Second verifier pass
+## Second verifier pass: PASS
 
-Pending at this write. The repair commit hash and the final verdict will be appended here and in `SLICE2-CHECKPOINT.md` after re-verification.
+Date: 2026-12-28. Re-checked committed tree `e378732baec40c5cbe0bf614f6904ba6979bc36b`; remote `origin/main` matched and the worktree was clean at inspection. The verifier ran focused tests 33/33, full suite 467/467 across 46 files and typecheck exit 0, and checked that the 14 oracle rows match current PNG hashes and 36 simulation checks pass.
+
+Verdict: **PASS for declared Slice 2 scope, with disclosed limits.** It confirmed: 50 catalog-owned aesthetic palettes with 50/50 distinct signatures and Neon Arcade `#110626`; per-preset motion animation names, property targets and reduced static frames; locked typography replacing roles with Plan row `Type Georgia` / `Library Editorial Georgia (locked)`; 30 unique layout CSS selectors including `split`; `soundPlaybackPlan` using noise/partial/chirp/bend with Bell Chime note `plus partial 2640Hz`; Glow Pulse/Parallax animations; archetype content in copy/accessibility/library; and 10 real mutation probes.
+
+Non-blocking findings it named:
+
+- Aesthetic previews share one renderer template (palette + radius + texture), so most distinctness comes from palette.
+- Some motion keyframes animate proxy visual properties rather than literal width/height/text/stroke.
+- Locked overrides cover typography only; locked motion/material/effects/sound still append to `librarySelections` and prompt lines.
+- `DesignLibraryPanel.tsx` and `slice2.ts` remain large, and preview definitions are duplicated between data, CSS and JSX.
+- Parallax Scroll displayed token duration `0ms` while previewing for 1600ms; checkpoint line 62 still said 22 tests / 8 probes.
+
+Follow-up repairs after this pass: Parallax Scroll now displays `1600ms preview` and status uses that shown duration; checkpoint line 62 now says 27 tests / 10 probes; this record is in the follow-up commit. The structural items (single preview registry/renderer split, literal keyframe properties, overrides for every locked axis) stay disclosed as later work, not Slice 2 blockers.
+
+The verifier did not re-run browser flows in this pass; browser observations come from the recorded simulation and the earlier probe runs.
 
 ## Remaining disclosed limits
 

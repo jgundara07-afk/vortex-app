@@ -442,6 +442,7 @@ function MotionStage({ option, playing, reduced, onPlayToggle, onReducedToggle }
   const spec = motionPreviewSpec(option);
   const duration = tokenValue(option, 'duration');
   const easing = tokenValue(option, 'easing');
+  const shownDuration = spec.durationMs === 0 ? duration : `${spec.durationMs}ms${duration === '0ms' ? ' preview' : ''}`;
   const state = reduced ? 'reduced' : playing ? 'playing' : 'paused';
   const style = {
     '--dl-dur': duration,
@@ -457,7 +458,7 @@ function MotionStage({ option, playing, reduced, onPlayToggle, onReducedToggle }
       <div className="dl-motion-stage__head">
         <div>
           <h3 className="s0-sub">Motion preview on {option.preview.archetype}</h3>
-          <p className="s0-note"><strong>{option.name}</strong> · {duration} · {easing} · {tokenValue(option, 'property')}</p>
+          <p className="s0-note"><strong>{option.name}</strong> · {shownDuration} · {easing} · {tokenValue(option, 'property')}</p>
         </div>
         <div className="dl-motion-stage__controls">
           <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-motion-play onClick={onPlayToggle}>
@@ -489,7 +490,7 @@ function MotionStage({ option, playing, reduced, onPlayToggle, onReducedToggle }
           {state === 'reduced' ? (
             <><strong>Reduced motion static equivalent:</strong> {reducedView?.staticLabel}. {reducedView?.finalState}</>
           ) : state === 'playing' ? (
-            <><strong>Playing:</strong> {option.name} animates {tokenValue(option, 'property')} with {spec.animationName} over {duration}.</>
+            <><strong>Playing:</strong> {option.name} animates {tokenValue(option, 'property')} with {spec.animationName} over {shownDuration}.</>
           ) : (
             <><strong>Paused:</strong> final frame. Static fallback stays available: {reducedView?.staticLabel}.</>
           )}
