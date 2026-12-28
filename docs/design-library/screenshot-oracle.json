@@ -1,0 +1,240 @@
+{
+  "label": "Built from Vortex rules. No model lane ran.",
+  "generatedBy": "scripts/design-library-slice1-oracle.mjs",
+  "generatedAt": "2026-12-28T18:08:26.981Z",
+  "baseCommit": "dc4e163ec4c0fdaca9c7524540bb0067d043aed6",
+  "captureSurface": "live Vite dev server, Playwright, Chromium; working tree after Slice 1 changes",
+  "fixtureBrief": "a private galaxy music library",
+  "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+  "checks": {
+    "pngHeader": true,
+    "nonBlankPixels": true,
+    "distinctSha256": true,
+    "perceptualHashRecorded": true,
+    "metadataRecorded": true,
+    "viewportWidths": true,
+    "readbackGrowth": true
+  },
+  "relatedEvidence": {
+    "userSimulation": "docs/design-library/USER-SIMULATION.md",
+    "graphMatchTests": "tests/design-library-slice1.test.ts and tests/design-library-slice1.property.test.ts"
+  },
+  "limitations": [
+    "This script validates PNG artifacts only: dimensions, non-blank luminance variance, SHA-256, dHash, metadata and readback growth. It does not re-run the browser or measure horizontal overflow.",
+    "Browser controls, overflow and state checks are recorded in USER-SIMULATION.md from Playwright runs; graph-match checks are in the test suite.",
+    "Pixel-level text clipping is not detected automatically; visual review was manual.",
+    "Route state is reached by navigating from the question screen with Playwright; state is reset on reload."
+  ],
+  "pass": true,
+  "failures": [],
+  "rows": [
+    {
+      "name": "after-1440-name.png",
+      "surface": "name-question",
+      "viewport": "1440x900",
+      "actions": "Next through Q3..Q8 to Q9 (name second-to-last)",
+      "requirements": [
+        "S1-05",
+        "S1-06",
+        "S1-07"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 84612,
+      "sha256": "255d3b33e5dee37bf44fac0ee07700a88718b28b094b35ed848c8e111c2aa7bf",
+      "perceptualHash": "811a3a1e32000000",
+      "meanLuminance": 16.44,
+      "luminanceStdDev": 12.32
+    },
+    {
+      "name": "after-375-name.png",
+      "surface": "name-question",
+      "viewport": "375x812",
+      "actions": "Next through Q3..Q8 to Q9 (name second-to-last)",
+      "requirements": [
+        "S1-05",
+        "S1-06",
+        "S1-07"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 61739,
+      "sha256": "a587863a1766b0ffa290a52254843e0e3fcbd0dd1fe1437f620de45b746a932e",
+      "perceptualHash": "327d575b346f2929",
+      "meanLuminance": 27.36,
+      "luminanceStdDev": 20.11
+    },
+    {
+      "name": "after-1440-specifics.png",
+      "surface": "specifics-dump",
+      "viewport": "1440x900",
+      "actions": "Skip empty name, type a dump with a ban conflict",
+      "requirements": [
+        "S1-06",
+        "S1-09",
+        "S1-10",
+        "S1-11"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 1425,
+      "height": 1068,
+      "bytes": 147706,
+      "sha256": "6ac07d15394713c34576f8e79623c4e6b00d6f9571e8497dcd952cae9245db4d",
+      "perceptualHash": "840e323e1e1a3e36",
+      "meanLuminance": 17.9,
+      "luminanceStdDev": 12.16
+    },
+    {
+      "name": "after-375-specifics.png",
+      "surface": "specifics-dump",
+      "viewport": "375x812",
+      "actions": "Skip empty name, type a dump with a ban conflict",
+      "requirements": [
+        "S1-06",
+        "S1-09",
+        "S1-10",
+        "S1-11"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 360,
+      "height": 1389,
+      "bytes": 125376,
+      "sha256": "378f11f845abd1e90f46824ee72cd6a7eb927222d92def964fce95c4da48c4b1",
+      "perceptualHash": "a92d72470b5b2f5d",
+      "meanLuminance": 26.97,
+      "luminanceStdDev": 16.1
+    },
+    {
+      "name": "after-1440-readback-working-title.png",
+      "surface": "readback-working-title",
+      "viewport": "1440x900",
+      "actions": "See readback after skipped name",
+      "requirements": [
+        "S1-07",
+        "S1-10",
+        "S1-11",
+        "S1-12"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 1425,
+      "height": 2353,
+      "bytes": 311753,
+      "sha256": "fc39c332d63c242c5ca42b69d80548a97808aaa7df3bcad0aaf034e82dadaeef",
+      "perceptualHash": "3713331f21212135",
+      "meanLuminance": 18.71,
+      "luminanceStdDev": 8.54
+    },
+    {
+      "name": "after-375-readback-working-title.png",
+      "surface": "readback-working-title",
+      "viewport": "375x812",
+      "actions": "See readback after skipped name",
+      "requirements": [
+        "S1-07",
+        "S1-10",
+        "S1-11",
+        "S1-12"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 360,
+      "height": 2999,
+      "bytes": 241153,
+      "sha256": "986c565f7d8eff52c34387f540c533c07df677d6bbd9fd4b498d04f3463041eb",
+      "perceptualHash": "3d0f37612b1b3b73",
+      "meanLuminance": 28.03,
+      "luminanceStdDev": 11.75
+    },
+    {
+      "name": "after-1440-readback-named.png",
+      "surface": "readback-named",
+      "viewport": "1440x900",
+      "actions": "Type Vaultwave in readback name field",
+      "requirements": [
+        "S1-07",
+        "S1-12"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 1425,
+      "height": 2353,
+      "bytes": 323789,
+      "sha256": "15d155d531ba189c6a88e0f600b7c5956665d707ab57349357b4f6b679a4deeb",
+      "perceptualHash": "3733331721212135",
+      "meanLuminance": 18.74,
+      "luminanceStdDev": 8.6
+    },
+    {
+      "name": "after-375-readback-named.png",
+      "surface": "readback-named",
+      "viewport": "375x812",
+      "actions": "Type Vaultwave in readback name field",
+      "requirements": [
+        "S1-07",
+        "S1-12"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 360,
+      "height": 2969,
+      "bytes": 233624,
+      "sha256": "65452cabd0cb2af609d2071425f5f44c4a2827f6bfddc2dc562be05ccce00c82",
+      "perceptualHash": "1b270b713b21633b",
+      "meanLuminance": 27.41,
+      "luminanceStdDev": 11.33
+    },
+    {
+      "name": "before-1440-readback.png",
+      "surface": "readback-before",
+      "viewport": "1440x900",
+      "actions": "Pre-change baseline readback",
+      "requirements": [
+        "S1-12"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 1425,
+      "height": 2014,
+      "bytes": 235637,
+      "sha256": "865feae73a76f3ad54b3f7b2923f9c738eed35275308c5519a7bfe1842efff9a",
+      "perceptualHash": "ad0f2b2121213131",
+      "meanLuminance": 19.17,
+      "luminanceStdDev": 9.39
+    },
+    {
+      "name": "before-375-readback.png",
+      "surface": "readback-before",
+      "viewport": "375x812",
+      "actions": "Pre-change baseline readback",
+      "requirements": [
+        "S1-12"
+      ],
+      "route": "/?screen=question&idea=a%20private%20galaxy%20music%20library&demo=1",
+      "fixtureBrief": "a private galaxy music library",
+      "isPng": true,
+      "width": 360,
+      "height": 2289,
+      "bytes": 170796,
+      "sha256": "573e503a3e2f636d754694dcdd0b01b5c7c55771d782cf7e947ae977ec8534d2",
+      "perceptualHash": "130b393b116b370f",
+      "meanLuminance": 25.59,
+      "luminanceStdDev": 10.45
+    }
+  ]
+}

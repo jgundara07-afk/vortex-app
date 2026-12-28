@@ -1,0 +1,51 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app
+
+ ❯ tests/design-library-slice1.test.ts (0 test)
+ ❯ tests/design-library-mutations.test.ts (0 test)
+ ❯ tests/design-library-slice1.property.test.ts (0 test)
+ ❯ tests/design-engine.test.ts (8 tests | 1 failed) 37ms
+   × V14 slice 2 design engine > asks ten plain-English questions with name and specifics closing in order 7ms
+     → expected [ 'What do you want to build?', …(8) ] to have a length of 10 but got 9
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/design-library-mutations.test.ts [ tests/design-library-mutations.test.ts ]
+ FAIL  tests/design-library-slice1.property.test.ts [ tests/design-library-slice1.property.test.ts ]
+Error: Failed to load url ../src/designLibrary/index.ts (resolved id: ../src/designLibrary/index.ts) in /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app/tests/design-library-slice1.property.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/design-library-slice1.test.ts [ tests/design-library-slice1.test.ts ]
+Error: Failed to load url ../src/designLibrary/index.ts (resolved id: ../src/designLibrary/index.ts) in /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app/tests/design-library-slice1.property.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/design-engine.test.ts > V14 slice 2 design engine > asks ten plain-English questions with name and specifics closing in order
+AssertionError: expected [ 'What do you want to build?', …(8) ] to have a length of 10 but got 9
+
+- Expected
++ Received
+
+- 10
++ 9
+
+ ❯ tests/design-engine.test.ts:9:23
+      7| describe('V14 slice 2 design engine', () => {
+      8|   it('asks ten plain-English questions with name and specifics closing…
+      9|     expect(QUESTIONS).toHaveLength(10);
+       |                       ^
+     10|     expect(QUESTIONS[0]).toBe('What do you want to build?');
+     11|     expect(QUESTIONS[8]).toBe('What would you like the name to be?');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ Test Files  4 failed (4)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:11:47
+   Duration  780ms (transform 236ms, setup 0ms, collect 159ms, tests 37ms, environment 1ms, prepare 437ms)
+

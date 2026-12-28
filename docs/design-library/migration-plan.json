@@ -1,0 +1,3364 @@
+{
+  "generatedFrom": [
+    "src/v2/library.generated.ts",
+    "src/v2/designEngine.ts"
+  ],
+  "references": {
+    "total": 71,
+    "unique": 71,
+    "duplicates": 0,
+    "integrated": 0,
+    "readyToMigrate": 0,
+    "blocked": 71,
+    "entries": [
+      {
+        "sourceId": "legacy-reference:stripe",
+        "category": "references",
+        "displayName": "Stripe",
+        "source": "https://stripe.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-stripe-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/stripe.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:vercel",
+        "category": "references",
+        "displayName": "Vercel",
+        "source": "https://vercel.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-vercel-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/vercel.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:framer",
+        "category": "references",
+        "displayName": "Framer",
+        "source": "https://www.framer.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-framer-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/framer.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:raycast",
+        "category": "references",
+        "displayName": "Raycast",
+        "source": "https://www.raycast.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-raycast-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/raycast.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:notion",
+        "category": "references",
+        "displayName": "Notion",
+        "source": "https://www.notion.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-notion-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/notion.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:figma",
+        "category": "references",
+        "displayName": "Figma",
+        "source": "https://www.figma.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-figma-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/figma.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:ramp",
+        "category": "references",
+        "displayName": "Ramp",
+        "source": "https://ramp.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-ramp-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/ramp.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:plausible",
+        "category": "references",
+        "displayName": "Plausible",
+        "source": "https://plausible.io",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-plausible-io",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/plausible.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:posthog",
+        "category": "references",
+        "displayName": "PostHog",
+        "source": "https://posthog.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-posthog-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/posthog.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:metabase",
+        "category": "references",
+        "displayName": "Metabase",
+        "source": "https://www.metabase.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-metabase-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/metabase.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:supabase",
+        "category": "references",
+        "displayName": "Supabase",
+        "source": "https://supabase.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-supabase-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/supabase.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:retool",
+        "category": "references",
+        "displayName": "Retool",
+        "source": "https://retool.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-retool-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/retool.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:mixpanel",
+        "category": "references",
+        "displayName": "Mixpanel",
+        "source": "https://mixpanel.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-mixpanel-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/mixpanel.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:airtable",
+        "category": "references",
+        "displayName": "Airtable",
+        "source": "https://www.airtable.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-airtable-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/airtable.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:cal",
+        "category": "references",
+        "displayName": "Cal.com",
+        "source": "https://cal.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-cal-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/cal.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:calendly",
+        "category": "references",
+        "displayName": "Calendly",
+        "source": "https://calendly.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-calendly-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/calendly.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:fresha",
+        "category": "references",
+        "displayName": "Fresha",
+        "source": "https://www.fresha.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-fresha-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/fresha.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:booksy",
+        "category": "references",
+        "displayName": "Booksy",
+        "source": "https://booksy.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-booksy-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/booksy.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:mindbody",
+        "category": "references",
+        "displayName": "Mindbody",
+        "source": "https://www.mindbodyonline.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-mindbodyonline-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/mindbody.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:resy",
+        "category": "references",
+        "displayName": "Resy",
+        "source": "https://resy.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-resy-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/resy.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:square-appointments",
+        "category": "references",
+        "displayName": "Square Appointments",
+        "source": "https://squareup.com/us/en/appointments",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-squareup-com-us-en-appointments",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/square-appointments.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:shopify",
+        "category": "references",
+        "displayName": "Shopify",
+        "source": "https://www.shopify.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-shopify-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/shopify.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:gumroad",
+        "category": "references",
+        "displayName": "Gumroad",
+        "source": "https://gumroad.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-gumroad-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/gumroad.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:patagonia",
+        "category": "references",
+        "displayName": "Patagonia",
+        "source": "https://www.patagonia.com.au/",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-patagonia-com-au",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/patagonia.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:allbirds",
+        "category": "references",
+        "displayName": "Allbirds",
+        "source": "https://www.allbirds.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-allbirds-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/allbirds.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:gymshark",
+        "category": "references",
+        "displayName": "Gymshark",
+        "source": "https://www.gymshark.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-gymshark-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/gymshark.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:glossier",
+        "category": "references",
+        "displayName": "Glossier",
+        "source": "https://www.glossier.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-glossier-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/glossier.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:bigcommerce",
+        "category": "references",
+        "displayName": "BigCommerce",
+        "source": "https://www.bigcommerce.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-bigcommerce-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/bigcommerce.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:bluesky",
+        "category": "references",
+        "displayName": "Bluesky",
+        "source": "https://bsky.app",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-bsky-app",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/bluesky.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:substack",
+        "category": "references",
+        "displayName": "Substack",
+        "source": "https://substack.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-substack-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/substack.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:discord",
+        "category": "references",
+        "displayName": "Discord",
+        "source": "https://discord.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-discord-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/discord.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:pinterest",
+        "category": "references",
+        "displayName": "Pinterest",
+        "source": "https://www.pinterest.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-pinterest-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/pinterest.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:mastodon",
+        "category": "references",
+        "displayName": "Mastodon",
+        "source": "https://joinmastodon.org",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-joinmastodon-org",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/mastodon.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:tumblr",
+        "category": "references",
+        "displayName": "Tumblr",
+        "source": "https://www.tumblr.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-tumblr-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/tumblr.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:linkedin",
+        "category": "references",
+        "displayName": "LinkedIn",
+        "source": "https://www.linkedin.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-linkedin-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/linkedin.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:deezer",
+        "category": "references",
+        "displayName": "Deezer",
+        "source": "https://www.deezer.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-deezer-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/deezer.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:apple-music",
+        "category": "references",
+        "displayName": "Apple Music",
+        "source": "https://music.apple.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-music-apple-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/apple-music.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:soundcloud",
+        "category": "references",
+        "displayName": "SoundCloud",
+        "source": "https://soundcloud.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-soundcloud-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/soundcloud.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:bandlab",
+        "category": "references",
+        "displayName": "BandLab",
+        "source": "https://www.bandlab.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-bandlab-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/bandlab.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:audius",
+        "category": "references",
+        "displayName": "Audius",
+        "source": "https://audius.co",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-audius-co",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/audius.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:splice",
+        "category": "references",
+        "displayName": "Splice",
+        "source": "https://splice.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-splice-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/splice.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:ableton",
+        "category": "references",
+        "displayName": "Ableton",
+        "source": "https://www.ableton.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-ableton-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/ableton.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:native-instruments",
+        "category": "references",
+        "displayName": "Native Instruments",
+        "source": "https://www.native-instruments.com/en/catalog/",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-native-instruments-com-en-catalog",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/native-instruments.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:steam",
+        "category": "references",
+        "displayName": "Steam",
+        "source": "https://store.steampowered.com/search/?filter=topsellers",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-store-steampowered-com-search-filter-topsellers",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/steam.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:itch",
+        "category": "references",
+        "displayName": "itch.io",
+        "source": "https://itch.io/games",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-itch-io-games",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/itch.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:playstation",
+        "category": "references",
+        "displayName": "PlayStation",
+        "source": "https://www.playstation.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-playstation-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/playstation.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:roblox",
+        "category": "references",
+        "displayName": "Roblox",
+        "source": "https://www.roblox.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-roblox-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/roblox.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:riot",
+        "category": "references",
+        "displayName": "Riot Games",
+        "source": "https://www.riotgames.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-riotgames-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/riot.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:gog",
+        "category": "references",
+        "displayName": "GOG",
+        "source": "https://www.gog.com/en/games",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-gog-com-en-games",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/gog.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:xbox",
+        "category": "references",
+        "displayName": "Xbox",
+        "source": "https://www.xbox.com/en-US/games",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-xbox-com-en-us-games",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/xbox.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:savee",
+        "category": "references",
+        "displayName": "Savee",
+        "source": "https://savee.it",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-savee-it",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/savee.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:dribbble",
+        "category": "references",
+        "displayName": "Dribbble",
+        "source": "https://dribbble.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-dribbble-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/dribbble.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:onepagelove",
+        "category": "references",
+        "displayName": "One Page Love",
+        "source": "https://onepagelove.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-onepagelove-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/onepagelove.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:are-na",
+        "category": "references",
+        "displayName": "Are.na",
+        "source": "https://www.are.na",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-are-na",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/are-na.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:cosmos",
+        "category": "references",
+        "displayName": "Cosmos",
+        "source": "https://www.cosmos.so",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-cosmos-so",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/cosmos.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:godly",
+        "category": "references",
+        "displayName": "Godly",
+        "source": "https://godly.website",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-godly-website",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/godly.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:its-nice-that",
+        "category": "references",
+        "displayName": "It's Nice That",
+        "source": "https://www.itsnicethat.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-itsnicethat-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/its-nice-that.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:github",
+        "category": "references",
+        "displayName": "GitHub",
+        "source": "https://github.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-github-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/github.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:obsidian",
+        "category": "references",
+        "displayName": "Obsidian",
+        "source": "https://obsidian.md",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-obsidian-md",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/obsidian.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:vscode",
+        "category": "references",
+        "displayName": "Visual Studio Code",
+        "source": "https://code.visualstudio.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-code-visualstudio-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/vscode.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:zed",
+        "category": "references",
+        "displayName": "Zed",
+        "source": "https://zed.dev",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-zed-dev",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/zed.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:opencode",
+        "category": "references",
+        "displayName": "OpenCode",
+        "source": "https://opencode.ai",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-opencode-ai",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/opencode.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:freebuff",
+        "category": "references",
+        "displayName": "Freebuff",
+        "source": "https://freebuff.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-freebuff-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/freebuff.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:linear",
+        "category": "references",
+        "displayName": "Linear",
+        "source": "https://linear.app",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-linear-app",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/linear.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:cash-app",
+        "category": "references",
+        "displayName": "Cash App",
+        "source": "https://cash.app",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-cash-app",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/cash-app.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:flighty",
+        "category": "references",
+        "displayName": "Flighty",
+        "source": "https://flighty.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-flighty-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/flighty.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:wise",
+        "category": "references",
+        "displayName": "Wise",
+        "source": "https://wise.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-wise-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/wise.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:uber",
+        "category": "references",
+        "displayName": "Uber",
+        "source": "https://www.uber.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-uber-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/uber.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:airbnb",
+        "category": "references",
+        "displayName": "Airbnb",
+        "source": "https://www.airbnb.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-airbnb-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/airbnb.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:strava",
+        "category": "references",
+        "displayName": "Strava",
+        "source": "https://www.strava.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-strava-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/strava.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-reference:headspace",
+        "category": "references",
+        "displayName": "Headspace",
+        "source": "https://www.headspace.com",
+        "licence": "Unknown; legacy card has no licence field",
+        "dedupe": {
+          "key": "url:https-www-headspace-com",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "Unknown; legacy card has no licence field",
+          "allowedUse": "Internal inspiration only until migration checks pass.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "image",
+          "image": "/library/headspace.jpg",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      }
+    ]
+  },
+  "libraries": {
+    "total": 16,
+    "unique": 16,
+    "duplicates": 0,
+    "integrated": 0,
+    "readyToMigrate": 0,
+    "blocked": 16,
+    "entries": [
+      {
+        "sourceId": "legacy-library:unslop",
+        "category": "libraries",
+        "displayName": "unslop",
+        "source": "heydamir/unslop",
+        "licence": "CC BY 4.0",
+        "dedupe": {
+          "key": "name:unslop",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "CC BY 4.0",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:impeccable",
+        "category": "libraries",
+        "displayName": "Impeccable",
+        "source": "pbakaus/impeccable",
+        "licence": "Apache-2.0",
+        "dedupe": {
+          "key": "name:impeccable",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "Apache-2.0",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:dimensional-drawing",
+        "category": "libraries",
+        "displayName": "Dimensional Drawing",
+        "source": "enesozturk/dimensional-drawing",
+        "licence": "MIT",
+        "dedupe": {
+          "key": "name:dimensional-drawing",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "MIT",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:shadcn-ui",
+        "category": "libraries",
+        "displayName": "shadcn/ui",
+        "source": "shadcn/ui",
+        "licence": "MIT",
+        "dedupe": {
+          "key": "name:shadcn-ui",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "MIT",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:gsap",
+        "category": "libraries",
+        "displayName": "GSAP",
+        "source": "gsap.com",
+        "licence": "No-charge licence",
+        "dedupe": {
+          "key": "name:gsap",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "No-charge licence",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:spectral-js",
+        "category": "libraries",
+        "displayName": "Spectral.js",
+        "source": "spectral.js",
+        "licence": "MIT",
+        "dedupe": {
+          "key": "name:spectral-js",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "MIT",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:css-doodle",
+        "category": "libraries",
+        "displayName": "css-doodle",
+        "source": "css-doodle.com",
+        "licence": "MPL-2.0",
+        "dedupe": {
+          "key": "name:css-doodle",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "MPL-2.0",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:canvas-ui",
+        "category": "libraries",
+        "displayName": "Canvas UI",
+        "source": "Community card",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:canvas-ui",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:liquid-glass",
+        "category": "libraries",
+        "displayName": "Liquid Glass",
+        "source": "Community card",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:liquid-glass",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:looseleaf",
+        "category": "libraries",
+        "displayName": "Looseleaf",
+        "source": "Community card",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:looseleaf",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:tegaki",
+        "category": "libraries",
+        "displayName": "Tegaki",
+        "source": "Community card",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:tegaki",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:hairline",
+        "category": "libraries",
+        "displayName": "Hairline",
+        "source": "Community card",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:hairline",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:ascii-rest",
+        "category": "libraries",
+        "displayName": "ascii.rest",
+        "source": "ascii.rest",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:ascii-rest",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:glsl-studies",
+        "category": "libraries",
+        "displayName": "GLSL Studies",
+        "source": "Community card",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:glsl-studies",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:three-js",
+        "category": "libraries",
+        "displayName": "Three.js",
+        "source": "threejs.org",
+        "licence": "MIT",
+        "dedupe": {
+          "key": "name:three-js",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "clear",
+          "licence": "MIT",
+          "allowedUse": "Declared by the card licence field.",
+          "exportable": true
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      },
+      {
+        "sourceId": "legacy-library:anatomy",
+        "category": "libraries",
+        "displayName": "Anatomy",
+        "source": "Community card",
+        "licence": "As declared by user",
+        "dedupe": {
+          "key": "name:anatomy",
+          "status": "unique",
+          "duplicateOf": null
+        },
+        "rights": {
+          "status": "unknown",
+          "licence": "As declared by user",
+          "allowedUse": "Internal inspiration only until the author confirms rights.",
+          "exportable": false
+        },
+        "preview": {
+          "kind": "none",
+          "image": "",
+          "archetype": ""
+        },
+        "qualityGate": {
+          "pass": false,
+          "failures": [
+            "preview needs an asset or renderer output",
+            "preview needs a named product archetype",
+            "compatibility needs mood"
+          ]
+        },
+        "migrationStatus": "blocked",
+        "blockers": [
+          "Rights unknown",
+          "Preview is not on a product archetype",
+          "Quality gate: preview needs an asset or renderer output",
+          "Quality gate: preview needs a named product archetype",
+          "Quality gate: compatibility needs mood"
+        ],
+        "integrated": false
+      }
+    ]
+  },
+  "summary": {
+    "total": 87,
+    "unique": 87,
+    "duplicates": 0,
+    "integrated": 0,
+    "readyToMigrate": 0,
+    "blocked": 87
+  }
+}

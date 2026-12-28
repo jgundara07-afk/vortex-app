@@ -1,0 +1,7 @@
+// Slice 1 design-library truth layer. No model lane runs here.
+export * from './schema.ts';
+export * from './registry.ts';
+export * from './current.ts';
+export * from './manifest.ts';
+export * from './migration.ts';
+export * from './closing.ts';

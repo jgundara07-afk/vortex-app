@@ -5,9 +5,11 @@ import {
 } from '../src/v2/designEngine.ts';
 
 describe('V14 slice 2 design engine', () => {
-  it('asks nine plain-English questions', () => {
-    expect(QUESTIONS).toHaveLength(9);
+  it('asks ten plain-English questions with name and specifics closing in order', () => {
+    expect(QUESTIONS).toHaveLength(10);
     expect(QUESTIONS[0]).toBe('What do you want to build?');
+    expect(QUESTIONS[8]).toBe('What would you like the name to be?');
+    expect(QUESTIONS[9]).toBe('Anything else specific to add?');
   });
 
   it('passes the 10-brief eval: 10/10 relevant top pick, zero wrong category in top 3', () => {

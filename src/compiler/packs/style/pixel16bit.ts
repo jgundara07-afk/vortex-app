@@ -2,6 +2,7 @@
 // wins over every base card, palette or font default. It translates the approved
 // golden visual system into tokens, type, layout, material, motion, sound and bans.
 import type { ContrastPair, DesignGraph, PaletteToken, TypeRole } from '../../types.ts';
+import { designStateFor } from '../../designState.ts';
 
 export const PACK_ID = 'pixel-16bit';
 export const PACK_VERSION = 1;
@@ -123,6 +124,14 @@ export function buildPixel16Bit(): DesignGraph {
     ],
     references: [],
     traits: ['16-bit pixel platformer', 'limited palette', 'tile grid and sprite atlas', 'chunky HUD', 'frame-stepped motion', 'chiptune sound'],
+    ...designStateFor({
+      packId: PACK_ID,
+      aestheticId: 'pixel-16bit-platformer',
+      paletteName: 'Cavern Kingdom (pixel-16bit, limited)',
+      styled: true,
+      hasSoundOption: true,
+      fallbackLabel: 'pixel-16bit style pack (explicit user look intent)',
+    }),
     screenshotChecks: [
       'Screenshots at 1440 and 375 show pixel tiles and sprites, limited palette, HUD and no blurry sprites.',
       'No glass, no smooth gradient, no generic card grid, no purple SaaS dashboard.',

@@ -11,7 +11,8 @@ export const QUESTIONS = [
   'What should this absolutely not be?',
   'How technical are you? Beginner, Builder, Pro.',
   'How much time do you want to spend building?',
-  'Anything else I should know? (optional)',
+  'What would you like the name to be?',
+  'Anything else specific to add?',
 ] as const;
 
 export const QUESTION_HINTS = [
@@ -23,10 +24,11 @@ export const QUESTION_HINTS = [
   'Bans and things it must never become.',
   'Pick one. Any answer works.',
   'Pick one. Any answer works.',
-  'Only fill this in if you already know. Not sure is fine.',
+  'Type a name, accept a suggestion, or skip. A working title is fine.',
+  'Add anything else: links, files, constraints, must-haves, bans. It becomes typed items, not raw prompt text.',
 ] as const;
 
-export const QUESTION_IDS = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'] as const;
+export const QUESTION_IDS = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'name', 'specifics'] as const;
 export type QuestionId = (typeof QUESTION_IDS)[number];
 export type Answers = Record<QuestionId, string>;
 
@@ -40,6 +42,7 @@ export const SAMPLE_ANSWERS: Answers = {
   not: 'No ads, no tracking, no piracy, no login wall.',
   skill: 'Builder',
   time: 'one day',
+  name: '',
   specifics: 'Windows desktop first. Local files only for v1.',
 };
 
@@ -295,6 +298,7 @@ export const ANSWER_DEFAULTS: Record<QuestionId, string> = {
   not: 'no filler',
   skill: 'Beginner',
   time: 'one weekend',
+  name: '',
   specifics: 'Nothing else.',
 };
 

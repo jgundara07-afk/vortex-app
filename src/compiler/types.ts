@@ -275,6 +275,20 @@ export interface ReferenceSpec {
   doNotClone: string;
 }
 
+export interface DesignProvenanceEntry {
+  id: string;
+  label: string;
+  source: NodeSource;
+  detail: string;
+}
+
+export interface DesignPreviewAsset {
+  kind: 'image' | 'procedural' | 'none';
+  asset: string;
+  archetype: string;
+  alt: string;
+}
+
 export interface DesignGraph {
   packId: string;
   packVersion: number;
@@ -307,6 +321,14 @@ export interface DesignGraph {
   compatConflicts?: string[];
   /** One reproducible eval brief for this style pack. */
   evalBrief?: { id: string; brief: string; expect: string };
+  /** Slice 1 design-library state. Selected options carry provenance; unselected options stay out later. */
+  selected: string[];
+  locked: string[];
+  rejected: string[];
+  banned: string[];
+  provenance: DesignProvenanceEntry[];
+  conflicts: ConflictRecord[];
+  previewAsset: DesignPreviewAsset | null;
   picks: {
     cardId: string;
     cardName: string;

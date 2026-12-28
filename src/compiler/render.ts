@@ -99,7 +99,15 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
   const isBooking = graph.domainPackIds[0] === 'booking-service';
   const isRedirect = Boolean(a.redirect?.length);
   const name = graph.name.value;
-  const nameLabel = graph.name.provenance === 'working-title' ? `${name} (working title, editable assumption because the user skipped the name question)` : graph.name.provenance === 'explicit' ? name : `${name} (accepted suggestion)`;
+  const skippedName = graph.name.provenance === 'working-title' || graph.name.provenance === 'skipped';
+  const nameLabel = skippedName ? `${name} (working title, editable assumption because the user skipped the name question)` : graph.name.provenance === 'explicit' ? name : `${name} (accepted suggestion)`;
+  const specificNodes = graph.nodes.filter((n) => n.id.startsWith('specifics.item.'));
+  const parkedSpecifics = specificNodes.filter((n) => n.status === 'assumption');
+  const specificSummary = (() => {
+    const counts = new Map<string, number>();
+    for (const item of specificNodes) counts.set(item.label, (counts.get(item.label) ?? 0) + 1);
+    return [...counts.entries()].map(([label, count]) => `${count} ${label.toLowerCase()}`).join(', ');
+  })();
 
   const knowns = answers.map((answer) => {
     const text = answer.text || BLANK_DEFAULTS[answer.id];
@@ -111,7 +119,16 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     if (answer.id === 'antiVision') return `- Never: ${text}`;
     if (answer.id === 'skill') return `- Skill: ${text}`;
     if (answer.id === 'time') return `- Time: ${text}`;
-    if (answer.id === 'name') return `- ${QUESTION_LABELS.name} ${answer.text ? `${answer.text} (explicit name; share title ${answer.text}; folder ${graph.name.slug})` : `skipped; working title ${name}, slug ${graph.name.slug} (working-title provenance; prompt title FULL VORTEX PROMPT: ${name}; title screen ${name} logo; share title ${name}; folder ${graph.name.slug})`}`;
+    if (answer.id === 'name') {
+      if (graph.name.provenance === 'suggested-accepted') {
+        return `- ${QUESTION_LABELS.name} ${answer.text} (accepted suggestion; prompt title FULL VORTEX PROMPT: ${name}; title screen ${name} logo; share title ${name}; folder ${graph.name.slug})`;
+      }
+      return `- ${QUESTION_LABELS.name} ${answer.text ? `${answer.text} (explicit name; title screen ${answer.text} logo; share title ${answer.text}; folder ${graph.name.slug})` : `skipped; working title ${name}, slug ${graph.name.slug} (working-title provenance; prompt title FULL VORTEX PROMPT: ${name}; title screen ${name} logo; share title ${name}; folder ${graph.name.slug})`}`;
+    }
+    if (answer.id === 'anythingElseSpecific') {
+      if (!answer.text.trim() || /^nothing else\.?$/i.test(answer.text.trim())) return '- Specifics transformed: 0 typed items; raw dump not echoed.';
+      return `- Specifics transformed (${specificNodes.length} typed ${specificNodes.length === 1 ? 'item' : 'items'}, ${parkedSpecifics.length} parked ${parkedSpecifics.length === 1 ? 'assumption' : 'assumptions'}; raw dump not echoed): ${specificSummary || 'none'}.`;
+    }
     return `- Optional specifics: ${text || 'Nothing else.'}`;
   });
 
@@ -202,6 +219,13 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
       ...a.systems.map((sys) => `- ${sys.name}: ${sys.responsibility}`),
       ...a.algorithms.map((alg) => `- ${alg.id}: ${alg.rule} Formula: ${alg.formula}`),
       ...a.scopeCap.map((line) => `- ${line}`),
+    );
+  }
+  if (specificNodes.length > 0) {
+    featureMatrix.push(
+      '',
+      '### Specifics from the final dump',
+      ...specificNodes.map((item) => `- ${item.label} [${item.status === 'assumption' ? 'parked assumption' : 'accepted'}; source: specifics-dump; node ${item.id}]: ${item.value}`),
     );
   }
   if (graph.conflicts.length > 0) {
@@ -539,6 +563,7 @@ export function renderArchitectureMd(graph: VortexGraph): string {
   const a: ArchitectureGraph = graph.architecture;
   const d = graph.design;
   const cite = (ids: string[]) => ids.filter((id) => graph.nodes.some((n) => n.id === id)).map((id) => `[${id}]`).join(' ');
+  const specificNodes = graph.nodes.filter((n) => n.id.startsWith('specifics.item.'));
   return [
     '# Vortex architecture',
     '',
@@ -572,6 +597,7 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     'Never:',
     ...a.scope.never.map((x) => `- ${x}`),
     '',
+    ...(specificNodes.length ? ['Specifics from the final dump:', ...specificNodes.map((item) => `- ${item.label} [${item.status === 'assumption' ? 'parked assumption' : 'accepted'}; source: specifics-dump; node ${item.id}]: ${item.value}`), ''] : []),
     cite(['constraint.one-day-scope-cap', 'timebox.primary', 'skill.level']),
     '',
     '## 4. User journeys',
@@ -829,7 +855,13 @@ export function plainPlanOf(graph: VortexGraph): {
   };
 }
 
-export function compileInputFromLegacy(idea: string, answers: Partial<Answers>, picks?: CompileInput['picks']): CompileInput {
+export function compileInputFromLegacy(
+  idea: string,
+  answers: Partial<Answers>,
+  picks?: CompileInput['picks'],
+  name?: { value?: string; status?: 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped' },
+): CompileInput {
+  const nameValue = (name?.value ?? answers.name ?? '').trim();
   const merged: CompileInput['answers'] = {
     idea,
     build: idea,
@@ -840,9 +872,15 @@ export function compileInputFromLegacy(idea: string, answers: Partial<Answers>, 
     antiVision: answers.not ?? '',
     skill: answers.skill ?? '',
     time: answers.time ?? '',
+    name: nameValue,
     anythingElseSpecific: answers.specifics ?? '',
   };
-  return { idea, answers: merged, picks };
+  return {
+    idea,
+    answers: merged,
+    name: { value: nameValue, status: name?.status ?? (nameValue ? 'explicit' : 'working-title') },
+    picks,
+  };
 }
 
 void normalizeAnswers;

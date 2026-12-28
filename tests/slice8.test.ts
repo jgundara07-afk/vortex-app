@@ -96,7 +96,8 @@ describe('slice 8 final acceptance: the plan score reacts to the plan', () => {
     expect(md).toMatch(/look and feel like\? something calm and clear/);
     expect(md).toMatch(/would make this successful\? the main task works end to end/);
     expect(md).toMatch(/absolutely not be\? no filler/);
-    expect(md).toMatch(/Anything else I should know\? \(optional\) Nothing else\./);
+    expect(md).toMatch(/What would you like the name to be\?/);
+    expect(md).toMatch(/Anything else specific to add\? Nothing else\./);
     expect(ANSWER_DEFAULTS.features).toBe('do the main job well');
   });
 });
@@ -123,13 +124,17 @@ describe('slice 8 final acceptance: blank answers print the readback defaults in
     expect(prompt).toContain('- Never: no filler');
     expect(prompt).toContain('- Skill: Beginner');
     expect(prompt).toContain('- Time: one weekend');
-    expect(prompt).toContain('- Optional specifics: Nothing else.');
+    expect(prompt).not.toContain('- Optional specifics:');
+    expect(prompt).toContain('- Specifics transformed: 0 typed items; raw dump not echoed.');
   });
 
   it('real answers are kept as written', () => {
     const prompt = buildPromptText(ctx({ idea: 'a private galaxy music library', who: 'Me first', features: 'Import local audio, make playlists', look: 'Dark calm galaxy', success: 'Ten albums round-trip', not: 'No ads', skill: 'Builder', time: 'one day', specifics: 'Windows desktop first.' }));
     expect(prompt).toContain('- Who is it for? Me first');
     expect(prompt).toContain('- Look and feel: Dark calm galaxy');
-    expect(prompt).toContain('- Optional specifics: Windows desktop first.');
+    expect(prompt).not.toContain('- Optional specifics:');
+    expect(prompt).toContain('Windows desktop first');
+    expect(prompt).toContain('source: specifics-dump');
+    expect(prompt).toMatch(/- Specifics transformed \(1 typed item, 0 parked assumptions; raw dump not echoed\):/);
   });
 });

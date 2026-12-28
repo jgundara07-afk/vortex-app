@@ -10,7 +10,7 @@ export interface ReadbackLine {
   kind: ReadbackKind;
   label: string;
   value: string;
-  provenance: DecisionNode['source'] | 'dump';
+  provenance: DecisionNode['source'] | 'dump' | 'suggested-accepted' | 'working-title' | 'skipped';
   detail: string;
   quote?: string;
   answerId?: string;
@@ -55,6 +55,21 @@ export function buildSignalReadback(graph: VortexGraph, dump?: DumpParse | null)
       continue;
     }
     const fill = fillFor(fillAlias[item.answerId] ?? item.answerId);
+    if (item.answerId === 'anythingElseSpecific') {
+      const specificNodes = graph.nodes.filter((n) => n.id.startsWith('specifics.item.'));
+      const parked = specificNodes.filter((n) => n.status === 'assumption');
+      understood.push({
+        id: 'answer.anythingElseSpecific',
+        kind: 'understood',
+        label: item.label,
+        value: specificNodes.length > 0 ? specificNodes.map((entry) => `${entry.label.replace(/^Specific /, '').toLowerCase()}: ${entry.value.split('.')[0]}`).join('; ') : 'Nothing else.',
+        provenance: fill ? 'dump' : 'explicit',
+        detail: `Transformed into ${specificNodes.length} typed items and ${parked.length} parked assumptions. Raw dump is not echoed in the prompt.`,
+        quote: fill?.quote,
+        answerId: item.answerId,
+      });
+      continue;
+    }
     understood.push({
       id: `answer.${item.answerId}`,
       kind: 'understood',
@@ -64,6 +79,29 @@ export function buildSignalReadback(graph: VortexGraph, dump?: DumpParse | null)
       detail: fill ? `Filled from your dump: "${fill.quote}" (${fill.rule}).` : 'From your answer.',
       quote: fill?.quote,
       answerId: item.answerId,
+    });
+  }
+
+  // Closing name question: explicit or accepted suggestion is understood; skip or working title is an editable unknown.
+  if (graph.name.provenance === 'explicit' || graph.name.provenance === 'suggested-accepted') {
+    understood.push({
+      id: 'answer.name',
+      kind: 'understood',
+      label: 'Name',
+      value: graph.name.value,
+      provenance: graph.name.provenance,
+      detail: graph.name.provenance === 'suggested-accepted' ? 'Accepted suggestion. It reaches prompt title, title screen, share title and slug.' : 'Chosen name. It reaches prompt title, title screen, share title and slug.',
+      answerId: 'name',
+    });
+  } else {
+    unknown.push({
+      id: 'name.working-title',
+      kind: 'unknown',
+      label: 'Name',
+      value: graph.name.value,
+      provenance: graph.name.provenance,
+      detail: 'Working title; the name question was skipped or not set. Edit it in readback or the plan.',
+      answerId: 'name',
     });
   }
 
@@ -106,9 +144,6 @@ export function buildSignalReadback(graph: VortexGraph, dump?: DumpParse | null)
   for (const c of graph.conflicts.filter((x) => !x.resolved)) {
     unknown.push({ id: `conflict.${c.id}`, kind: 'unknown', label: 'Open conflict', value: c.question ?? c.topic, provenance: 'default', detail: 'High-impact conflict left open; at most three questions are allowed.' });
   }
-  const nameLine = graph.name.provenance === 'working-title' || graph.name.provenance === 'skipped';
-  if (nameLine) unknown.push({ id: 'name.working-title', kind: 'unknown', label: 'Name', value: graph.name.value, provenance: 'default', detail: 'Working title; you can change it in the plan or readback.' });
-  else unknown.push({ id: 'unknown.name', kind: 'unknown', label: 'Name', value: graph.name.value, provenance: 'explicit', detail: 'Chosen name.' });
   for (const u of UNKNOWN_LABELS) {
     if (u.id === 'name' || seen.has(`unknown.${u.id}`)) continue;
     if (graph.assumptions.some((a) => a.id.includes(u.id))) continue;

@@ -239,7 +239,8 @@ describe('Gate 1 slice 1: learning-game fixture from the exact golden answers', 
     expect(graph.answers.find((a) => a.id === 'name')?.skipped).toBe(true);
     expect(graph.name.provenance).toBe('working-title');
     expect(graph.name.value).toBe('Crystal Quest Academy');
-    expect(graph.outputs.promptMd).toContain('studying data science, AI engineering, consulting, and chromatic music theory');
+    expect(graph.outputs.promptMd).not.toContain('studying data science, AI engineering, consulting, and chromatic music theory; browser on desktop and phone; data saved on this device to start.');
+    expect(graph.outputs.promptMd).toContain('- Specifics transformed');
     expect(graph.outputs.architectureMd).toMatch(/Subject pack: Data Science/);
     expect(graph.outputs.architectureMd).toMatch(/browser on desktop and phone/);
     expect(graph.outputs.architectureMd).toMatch(/Data saved on this device/);

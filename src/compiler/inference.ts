@@ -24,6 +24,7 @@ import { buildStylePack, chooseStylePack, SHIPPED_STYLE_PACK_IDS } from './packs
 import { renderOutputs } from './render.ts';
 import { applyScalingToArchitecture, applyScalingToNodes, buildScalingPlan } from './scaling.ts';
 import { applyPaletteInput } from './palette.ts';
+import { lockedPaletteChoice, transformSpecifics, type SpecificKind } from '../designLibrary/closing.ts';
 
 function firstSignal(signals: Signal[], prefix: string, kind?: Signal['kind']): Signal | undefined {
   return signals.find((s) => s.normalized.startsWith(prefix) && (!kind || s.kind === kind));
@@ -185,6 +186,39 @@ function styleExplicitNodes(signals: Signal[], design: DesignGraph, answers: Raw
   return out;
 }
 
+const SPECIFIC_NODE_KIND: Record<SpecificKind, DecisionNode['kind']> = {
+  requirement: 'requirement',
+  constraint: 'constraint',
+  screen: 'screen',
+  entity: 'entity',
+  'edge-case': 'constraint',
+  test: 'requirement',
+  'non-goal': 'ban',
+  parked: 'assumption',
+};
+
+/** One shared specifics pipeline: raw dump -> typed decision nodes and parked assumptions with exact evidence. */
+function specificsNodes(answers: RawAnswer[]): DecisionNode[] {
+  const raw = answerText(answers, 'anythingElseSpecific').trim();
+  if (!raw || /^nothing else\.?$/i.test(raw)) return [];
+  const tx = transformSpecifics(raw, { antiVision: answerText(answers, 'antiVision') });
+  return tx.items.map((item, index) =>
+    node({
+      id: `specifics.item.${index + 1}.${slugify(item.value).slice(0, 32)}`,
+      kind: SPECIFIC_NODE_KIND[item.kind],
+      label: item.kind === 'parked' ? 'Parked specifics item' : item.kind === 'edge-case' ? 'Specific edge case' : item.kind === 'test' ? 'Specific acceptance test' : item.kind === 'non-goal' ? 'Specific non-goal' : `Specific ${item.kind}`,
+      // Keep each node's own content; only parked/conflict items carry the resolution reason to avoid repeated padding.
+      value: item.kind === 'parked' ? `${item.value}. ${item.reason}` : item.value,
+      source: 'explicit',
+      evidence: { answerId: 'anythingElseSpecific', quote: item.quote },
+      confidence: item.kind === 'parked' ? 'medium' : 'high',
+      affects: item.affectedStages,
+      status: item.kind === 'parked' ? 'assumption' : 'accepted',
+      echo: false,
+    }),
+  );
+}
+
 function nameNode(answers: RawAnswer[], nameValue: string, provenance: VortexGraph['name']['provenance']): DecisionNode {
   const typed = answerText(answers, 'name');
   if (typed) {
@@ -229,10 +263,15 @@ export function buildGraph(input: CompileInput): VortexGraph {
   const ctx = buildContext(answers, signals, timebox, skill, workingTitle);
   const edits = input.edits ?? {};
 
-  // Name resolution: explicit > accepted suggestion > working title.
+  // Name resolution: explicit > accepted suggestion > skipped/working title.
   const typedName = answerText(answers, 'name');
+  const requestedNameStatus = input.name?.status;
   const nameValue = edits['name.working-title'] || typedName || workingTitle;
-  const nameProvenance: VortexGraph['name']['provenance'] = typedName ? (input.name?.status === 'suggested-accepted' ? 'suggested-accepted' : 'explicit') : 'working-title';
+  const nameProvenance: VortexGraph['name']['provenance'] = typedName
+    ? (requestedNameStatus === 'suggested-accepted' ? 'suggested-accepted' : 'explicit')
+    : requestedNameStatus === 'skipped'
+      ? 'skipped'
+      : 'working-title';
   if (nameValue !== workingTitle) ctx.workingTitle = nameValue;
 
   // Pack-specific scope edits: promoting a labelled starter pack is content-only.
@@ -282,13 +321,36 @@ export function buildGraph(input: CompileInput): VortexGraph {
   const pickedStyle = input.stylePackId && SHIPPED_STYLE_PACK_IDS.includes(input.stylePackId) ? input.stylePackId : null;
   const styleId = pickedStyle ?? classification.stylePackIds[0] ?? 'default-clean';
   let design: DesignGraph = buildStylePack(styleId, input.picks, input.picks?.cardName);
+  const lockedPalette = input.picks?.paletteId
+    ? lockedPaletteChoice({
+        id: input.picks.paletteId,
+        name: design.paletteName,
+        mood: [design.paletteName, design.picks.paletteName, design.paletteMode ?? ''].join(' '),
+        hexes: design.tokens.map((token) => token.hex),
+      })
+    : null;
+  const lockedPicks = [
+    ...(lockedPalette ? [lockedPalette.id] : []),
+    ...(input.picks?.fontId ? [`typography:${input.picks.fontId}`] : []),
+    ...(input.picks?.materialName ? [`material:${slugify(input.picks.materialName)}`] : []),
+  ];
+  design = { ...design, banned: [...design.bans], locked: lockedPicks };
   const subjectCount = signals.filter((s) => s.kind === 'subject').length;
   const resolved = detectConflicts({ signals, answers, domainPackId: classification.domainPackIds[0], stylePackId: design.packId, shape: classification.shape, timebox, design, subjectCount });
   const conflicts = resolved.conflicts;
-  design = resolved.design;
+  design = { ...resolved.design, conflicts: [...resolved.conflicts], banned: [...resolved.design.bans] };
   // Explicit palette input (custom hex, described words or image pixels) applies after style bans.
   const paletteProvided = Boolean(input.paletteInput && classification.shape !== 'non-software');
-  if (paletteProvided && input.paletteInput) design = applyPaletteInput(design, input.paletteInput);
+  if (paletteProvided && input.paletteInput) {
+    design = applyPaletteInput(design, input.paletteInput);
+    design = {
+      ...design,
+      provenance: [
+        ...design.provenance,
+        { id: `palette-input:${design.paletteMode ?? 'custom'}`, label: 'Palette input', source: 'user-edit', detail: design.paletteName },
+      ],
+    };
+  }
   // Explicit typography from the brief wins over the labelled default style. Deep style
   // packs keep their own named type; this covers a brief that names its fonts directly.
   let explicitTypographyNode: DecisionNode | null = null;
@@ -363,6 +425,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
   const allNodes: DecisionNode[] = [
     ...explicitNodes(answers, signals),
     nameNode(answers, nameValue, nameProvenance),
+    ...specificsNodes(answers),
     ...styleExplicitNodes(signals, design, answers),
     ...styleNodes(design, design.packId !== 'default-clean'),
     ...(explicitTypographyNode ? [explicitTypographyNode] : []),

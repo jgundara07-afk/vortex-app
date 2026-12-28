@@ -33,8 +33,12 @@ import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
 import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections, proAxesFor } from '../compiler/index.ts';
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
+import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics } from '../designLibrary/index.ts';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
+
+type NameStatus = 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped';
+const DUMP_IDS: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
 
 type Screen =
   | 'home' | 'settings'
@@ -141,6 +145,7 @@ function defaultsForIdea(idea: string): Answers {
     not: inferred?.nonGoals.join(' ') ?? '',
     skill: 'Beginner',
     time: 'one weekend',
+    name: '',
     specifics: '',
   };
 }
@@ -245,7 +250,7 @@ export default function Slice2App() {
     return demo ? { ...SAMPLE_ANSWERS, idea: baseIdea } : defaultsForIdea(baseIdea);
   });
   const [qIndex, setQIndex] = useState(startScreen === 'question' ? 2 : 0);
-  const [assumptionEdits, setAssumptionEdits] = useState<Record<string, string>>({});
+  const [nameStatus, setNameStatus] = useState<NameStatus>('working-title');
   const [clarity, setClarity] = useState(() => clarityBoard(demo ? { ...SAMPLE_ANSWERS, idea: urlIdea || SAMPLE_IDEA } : defaultsForIdea(urlIdea || initialIdeaFromLaunch())));
   const [picks, setPicks] = useState<DesignPicks>(() => defaultPicks(urlIdea || (demo ? SAMPLE_IDEA : initialIdeaFromLaunch() || SAMPLE_IDEA)));
   const picksTouched = useRef(false);
@@ -280,18 +285,14 @@ export default function Slice2App() {
   const rubric = useMemo(() => scoreRubric(picks), [picks]);
   const lowest = useMemo(() => rubric.items.reduce((low, item) => (item.score < low.score ? item : low), rubric.items[0]), [rubric]);
   const selectedTaste = TASTE_CARDS.filter((card) => picks.tasteIds.includes(card.id));
-  const baseAssumptions = useMemo(() => assumptionsFor(activeIdea, answers), [activeIdea, answers]);
-  const assumptions = useMemo(
-    () => baseAssumptions.map((item) => ({ ...item, value: assumptionEdits[item.id] ?? item.value })),
-    [baseAssumptions, assumptionEdits],
-  );
-  const effectiveAnswers = useMemo<Answers>(
-    () => ({ ...answers, specifics: [answers.specifics, ...assumptions.map((item) => `${item.label}: ${item.value}`)].filter(Boolean).join('; ') }),
-    [answers, assumptions],
-  );
+  // The compiler owns assumptions and specifics; never append UI assumptions into the raw specifics dump.
+  const effectiveAnswers: Answers = answers;
   // One compiler for plan, design file, build prompt and export. No parallel thin path.
   const [compilerEdits, setCompilerEdits] = useState<Record<string, string>>({});
-  const compilerInput = useMemo(() => compileInputFromLegacy(activeIdea, effectiveAnswers, picks), [activeIdea, effectiveAnswers, picks]);
+  const compilerInput = useMemo(
+    () => compileInputFromLegacy(activeIdea, effectiveAnswers, picks, { value: answers.name, status: nameStatus }),
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus],
+  );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
     if (paletteMode === 'describe' && paletteText.trim()) return { mode: 'describe' as const, value: paletteText };
@@ -300,6 +301,12 @@ export default function Slice2App() {
   }, [paletteMode, paletteText, palettePixels, paletteImageName]);
   const compiled = useMemo(() => compileFlow({ ...compilerInput, edits: compilerEdits, stylePackId: styleOverride ?? undefined, paletteInput, dump: idea.trim() || undefined }), [compilerInput, compilerEdits, styleOverride, paletteInput, idea]);
   const readbackBoard: SignalReadback = useMemo(() => buildSignalReadback(compiled.graph, parseDump(idea)), [compiled, idea]);
+  const specificLockedChoices = useMemo(() => {
+    const palette = PALETTES.find((item) => item.id === picks.paletteId) ?? PALETTES[0];
+    return [lockedPaletteChoice({ id: palette.id, name: palette.name, mood: palette.mood, hexes: [palette.ground, palette.surface, palette.ink, palette.soft, palette.accent, palette.line] })];
+  }, [picks.paletteId]);
+  const specificsTransform = useMemo(() => transformSpecifics(answers.specifics, { antiVision: answers.not, locked: specificLockedChoices }), [answers.specifics, answers.not, specificLockedChoices]);
+  const nameSuggestions = useMemo(() => groundedNameSuggestions(activeIdea, compiled.graph.name.value), [activeIdea, compiled.graph.name.value]);
   const directionResult = useMemo(() => buildDirections(compiled.graph), [compiled]);
   const proView = useMemo(() => proAxesFor(compiled.graph.design), [compiled]);
 
@@ -481,7 +488,7 @@ export default function Slice2App() {
     setClarity(clarityBoard(defaultsForIdea('')));
     picksTouched.current = false;
     setPicks(defaultPicks(''));
-    setAssumptionEdits({});
+    setNameStatus('working-title');
     setQIndex(0);
     setPendingDump(null);
     setScreen('idea');
@@ -494,9 +501,9 @@ export default function Slice2App() {
     setIdeaError('');
     setAnswers(baseAnswers);
     setClarity(clarityBoard(baseAnswers));
+    setNameStatus(baseAnswers.name?.trim() ? 'explicit' : 'working-title');
     picksTouched.current = true;
     setPicks({ ...defaultPicks(project.idea), ...project.picks });
-    setAssumptionEdits({});
     setUndoPick(null);
     setQIndex(0);
     setPendingDump(null);
@@ -514,9 +521,9 @@ export default function Slice2App() {
     setIdeaError('');
     setAnswers(baseAnswers);
     setClarity(clarityBoard(baseAnswers));
+    setNameStatus(baseAnswers.name?.trim() ? 'explicit' : 'working-title');
     picksTouched.current = true;
     setPicks(nextPicks);
-    setAssumptionEdits({});
     setUndoPick(null);
     setQIndex(0);
     setPendingDump(null);
@@ -555,7 +562,7 @@ export default function Slice2App() {
 
   function go(next: Screen) {
     const target = normalizeScreen(next);
-    if (target === 'question' && qIndex > 8) setQIndex(0);
+    if (target === 'question' && qIndex >= QUESTION_IDS.length) setQIndex(0);
     setScreen(target);
     if (!['home', 'settings', 'idea'].includes(target)) remember(target);
     window.scrollTo(0, 0);
@@ -602,30 +609,56 @@ export default function Slice2App() {
     setPaletteText('');
     setPalettePixels(null);
     setClarity(clarityBoard(nextAnswers));
-    setAssumptionEdits({});
-    const order: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
-    const firstOpen = order.findIndex((id) => !merged.applied.some((f) => f.answerId === id));
-    setQIndex(firstOpen < 0 ? 0 : Math.min(firstOpen, 8));
-    remember(firstOpen < 0 ? 'readback' : 'question', value, nextAnswers, picks);
-    go(firstOpen < 0 ? 'readback' : 'question');
+    setNameStatus('working-title');
+    const firstOpen = DUMP_IDS.findIndex((id) => !merged.applied.some((f) => f.answerId === id));
+    const startQuestion = firstOpen < 0 || firstOpen >= 8 ? 8 : firstOpen;
+    setQIndex(startQuestion);
+    remember('question', value, nextAnswers, picks);
+    go('question');
+  }
+
+  function dumpIdAtQuestion(index: number): DumpAnswerId | null {
+    const id = QUESTION_IDS[index];
+    if (!id || id === 'name') return null;
+    return id as DumpAnswerId;
   }
 
   function finishQuestion() {
-    const dumpOrder: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
+    const currentIdAtQuestion = QUESTION_IDS[qIndex];
+    if (currentIdAtQuestion === 'name') {
+      if (answers.name.trim()) {
+        if (nameStatus !== 'suggested-accepted') setNameStatus('explicit');
+      } else {
+        setNameStatus('skipped');
+      }
+    }
     let next = qIndex + 1;
-    while (next < 9 && dumpFullIds.has(dumpOrder[next])) next += 1;
-    if (next < 9) {
+    while (next < QUESTION_IDS.length) {
+      const dumpId = dumpIdAtQuestion(next);
+      if (dumpId && dumpFullIds.has(dumpId)) next += 1;
+      else break;
+    }
+    if (next < QUESTION_IDS.length) {
       setQIndex(next);
       return;
     }
     setClarity(clarityBoard(answers));
-    setAssumptionEdits({});
     go('readback');
   }
 
+  function skipName() {
+    setAnswer('name', '');
+    setNameStatus('skipped');
+    setQIndex(QUESTION_IDS.length - 1);
+  }
+
   function notSure() {
+    if (currentId === 'name') {
+      skipName();
+      return;
+    }
     setAnswer(currentId, '');
-    if (qIndex < 8) setQIndex((index) => index + 1);
+    if (qIndex < QUESTION_IDS.length - 1) setQIndex((index) => index + 1);
     else finishQuestion();
   }
 
@@ -658,6 +691,8 @@ export default function Slice2App() {
 
   const currentQuestion = QUESTIONS[qIndex];
   const currentId = QUESTION_IDS[qIndex];
+  const currentDumpId = currentId === 'name' ? null : (currentId as DumpAnswerId);
+  const currentDumpFill = currentDumpId ? dumpFills.find((fill) => fill.answerId === currentDumpId) : undefined;
   const isTextQuestion = qIndex !== 6 && qIndex !== 7;
   const groupIndex = STEP_GROUPS.findIndex((group) => group.screens.includes(screen));
   const isNonSoftware = Boolean(compiled.graph.architecture.redirect?.length);
@@ -875,16 +910,16 @@ export default function Slice2App() {
             {screen === 'question' && (
               <section className="s0-card s0-question">
                 <div className="s0-qtop">
-                  <span className="s0-meta">Question {qIndex + 1} of 9</span>
-                  <div className="s0-bar" aria-hidden="true"><span style={{ width: `${((qIndex + 1) / 9) * 100}%` }} /></div>
+                  <span className="s0-meta">Question {qIndex + 1} of {QUESTION_IDS.length}</span>
+                  <div className="s0-bar" aria-hidden="true"><span style={{ width: `${((qIndex + 1) / QUESTION_IDS.length) * 100}%` }} /></div>
                 </div>
                 <h2 className="s0-h2">{currentQuestion}</h2>
                 <p className="s0-hint">{QUESTION_HINTS[qIndex]}</p>
-                {dumpFills.some((f) => f.answerId === (['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'] as DumpAnswerId[])[qIndex]) && (
+                {currentDumpFill && (
                   <div className="s2-dump-evidence" data-testid="dump-evidence">
                     <span className="s0-tag">From your paste</span>
-                    <p className="s0-note">Evidence quote: “{dumpFills.find((f) => f.answerId === (['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'] as DumpAnswerId[])[qIndex])?.quote}”</p>
-                    <p className="s0-note">Rule: {dumpFills.find((f) => f.answerId === (['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'] as DumpAnswerId[])[qIndex])?.rule}. Edit it if wrong.</p>
+                    <p className="s0-note">Evidence quote: “{currentDumpFill.quote}”</p>
+                    <p className="s0-note">Rule: {currentDumpFill.rule}. Edit it if wrong.</p>
                   </div>
                 )}
                 {dumpFills.length > 0 && (
@@ -902,6 +937,42 @@ export default function Slice2App() {
                       <button key={value} type="button" className={`s0-choice${answers.time === value ? ' is-on' : ''}`} aria-pressed={answers.time === value} onClick={() => setAnswer('time', value)}>{value}</button>
                     ))}
                   </div>
+                ) : qIndex === 8 ? (
+                  <div className="s2-name-question" data-testid="name-question">
+                    <label className="v2-sr" htmlFor="s2-answer-name">Name</label>
+                    <input
+                      id="s2-answer-name"
+                      className="s0-input"
+                      type="text"
+                      value={answers.name}
+                      placeholder="Type a name, or pick a suggestion"
+                      aria-label={currentQuestion}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setAnswer('name', value);
+                        setNameStatus(value.trim() ? 'explicit' : 'working-title');
+                      }}
+                    />
+                    <div className="s2-name-suggestions" data-testid="name-suggestions">
+                      <span className="s0-meta">Grounded suggestions</span>
+                      {nameSuggestions.map((suggestion, index) => (
+                        <button
+                          key={suggestion}
+                          type="button"
+                          className="s0-choice s0-choice--compact"
+                          data-suggestion={suggestion}
+                          onClick={() => {
+                            setAnswer('name', suggestion);
+                            setNameStatus('suggested-accepted');
+                            setQIndex(QUESTION_IDS.length - 1);
+                          }}
+                        >
+                          {index === 0 ? `${suggestion} (recommended)` : suggestion}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="s0-note">Skip uses the working title “{compiled.graph.name.value}” in readback. You can rename it there.</p>
+                  </div>
                 ) : qIndex === 0 ? (
                   <VoiceField
                     id="s2-answer"
@@ -916,17 +987,47 @@ export default function Slice2App() {
                 ) : (
                   <textarea
                     id="s2-answer"
-                    className="s0-answer"
-                    rows={3}
+                    className={`s0-answer${currentId === 'specifics' ? ' s0-answer--tall' : ''}`}
+                    rows={currentId === 'specifics' ? 6 : 3}
                     value={answers[currentId]}
+                    placeholder={currentId === 'specifics' ? 'Add must-haves, bans, links, files, edge cases or anything else specific.' : undefined}
                     onChange={(event) => setAnswer(currentId, event.target.value)}
                     aria-label={currentQuestion}
                   />
                 )}
+                {currentId === 'specifics' && (
+                  <div className="s2-specifics-preview" data-testid="specifics-preview">
+                    <p className="s0-meta">Specifics dump preview: {specificsTransform.items.length} typed {specificsTransform.items.length === 1 ? 'item' : 'items'}, {specificsTransform.assumptions.length} parked {specificsTransform.assumptions.length === 1 ? 'assumption' : 'assumptions'}, {specificsTransform.conflicts.length} {specificsTransform.conflicts.length === 1 ? 'conflict' : 'conflicts'}. Raw text is not echoed in the prompt.</p>
+                    {specificsTransform.items.length === 0 ? (
+                      <p className="s0-note">Nothing yet. Add only what matters; an empty answer is fine.</p>
+                    ) : (
+                      <ul className="s2-specifics-items">
+                        {specificsTransform.items.map((item) => (
+                          <li key={item.id} data-specific-kind={item.kind}>
+                            <span className="s0-tag">{item.kind}</span> <strong>{item.value}</strong>
+                            <p className="s0-note">{item.reason}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {specificsTransform.conflicts.map((conflict) => (
+                      <div key={conflict.id} className="s2-conflict-diff" data-testid="specifics-conflict-preview">
+                        <p className="s0-note"><strong>Conflict diff:</strong> {conflict.earlier} versus “{conflict.incoming}”. {conflict.resolution}</p>
+                        <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => setAnswer('specifics', revertSpecificsConflict(answers.specifics, conflict))}>{conflict.revertLabel}</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div className="s0-actions">
-                  <button type="button" className="s0-btn s0-btn--primary" onClick={finishQuestion}>{qIndex === 8 ? 'Review my answers' : 'Next'}</button>
+                  <button type="button" id="s2-question-next" className="s0-btn s0-btn--primary" onClick={finishQuestion}>{qIndex === QUESTION_IDS.length - 1 ? 'See readback' : 'Next'}</button>
                   {isTextQuestion && (
-                    <button type="button" className="s0-btn s0-btn--ghost" onClick={notSure}>Not sure</button>
+                    currentId === 'name' ? (
+                      <button type="button" id="s2-skip-name" className="s0-btn s0-btn--ghost" onClick={skipName}>Skip name</button>
+                    ) : currentId === 'specifics' ? (
+                      <button type="button" id="s2-skip-specifics" className="s0-btn s0-btn--ghost" onClick={() => { setAnswer('specifics', ''); finishQuestion(); }}>Skip</button>
+                    ) : (
+                      <button type="button" className="s0-btn s0-btn--ghost" onClick={notSure}>Not sure</button>
+                    )
                   )}
                   <button type="button" className="s0-btn s0-btn--text" onClick={() => setQIndex((index) => Math.max(0, index - 1))} disabled={qIndex === 0}>Back</button>
                 </div>
@@ -937,6 +1038,54 @@ export default function Slice2App() {
               <section className="s0-card" data-testid="signal-readback">
                 <h2 className="s0-h2">Signal readback</h2>
                 <p className="s0-hint">Plain-language readback before any design direction. Each line names its provenance. Correct any line and the plan and graphs recompile ({compiled.lint.checks.filter((c) => c.pass).length} of {compiled.lint.checks.length} gates pass now).</p>
+                <div className="s2-closing-readback" data-testid="readback-closing">
+                  <div className="s2-closing-readback__block">
+                    <h3 className="s0-sub">Name</h3>
+                    <p className="s2-closing-readback__name" data-testid="readback-name" data-name-provenance={compiled.graph.name.provenance}>
+                      <strong>{compiled.graph.name.value}</strong>{' '}
+                      <span className={`s0-tag s2-prov s2-prov--${compiled.graph.name.provenance}`}>{compiled.graph.name.provenance === 'working-title' || compiled.graph.name.provenance === 'skipped' ? 'working title' : compiled.graph.name.provenance}</span>
+                    </p>
+                    <p className="s0-note" data-testid="readback-name-detail">
+                      {compiled.graph.name.provenance === 'working-title' || compiled.graph.name.provenance === 'skipped'
+                        ? 'Working title because the name question was skipped. You can type a name here; every title surface updates.'
+                        : `This name reaches the prompt title, title screen text, share title and folder slug ${compiled.graph.name.slug}.`}
+                    </p>
+                    <label className="s0-select"><span className="s0-meta">Name (edit to rename everywhere)</span>
+                      <input
+                        id="s2-readback-name"
+                        className="s0-input"
+                        value={answers.name}
+                        placeholder={compiled.graph.name.value}
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          setAnswer('name', value);
+                          setNameStatus(value.trim() ? 'explicit' : 'working-title');
+                        }}
+                      />
+                    </label>
+                    <p className="s0-meta" data-testid="readback-name-slug">Slug: {compiled.graph.name.slug}</p>
+                  </div>
+                  <div className="s2-closing-readback__block">
+                    <h3 className="s0-sub">Anything else specific</h3>
+                    <p className="s0-note" data-testid="readback-specifics-summary">Transformed into {specificsTransform.items.length} typed {specificsTransform.items.length === 1 ? 'item' : 'items'} and {specificsTransform.assumptions.length} parked {specificsTransform.assumptions.length === 1 ? 'assumption' : 'assumptions'}; {specificsTransform.conflicts.length} {specificsTransform.conflicts.length === 1 ? 'conflict' : 'conflicts'}. Raw dump is not echoed in the prompt.</p>
+                    {specificsTransform.items.length > 0 && (
+                      <ul className="s2-specifics-items" data-testid="specifics-items">
+                        {specificsTransform.items.map((item) => (
+                          <li key={item.id} data-specific-kind={item.kind}>
+                            <span className="s0-tag">{item.kind}</span> <strong>{item.value}</strong>
+                            <span className="s0-meta"> {item.affectedStages.join(', ')}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {specificsTransform.conflicts.map((conflict) => (
+                      <div key={conflict.id} className="s2-conflict-diff" data-testid="readback-conflict-diff">
+                        <p className="s0-note"><strong>Conflict diff:</strong> {conflict.earlier} versus “{conflict.incoming}”. {conflict.resolution}</p>
+                        <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => setAnswer('specifics', revertSpecificsConflict(answers.specifics, conflict))}>{conflict.revertLabel}</button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
                 {dumpCaptures.length > 0 && (
                   <p className="s0-note" data-testid="readback-captures">Captured from your dump as notes only (not fetched): {dumpCaptures.map((c) => c.url).join(', ')}</p>
                 )}
@@ -952,6 +1101,7 @@ export default function Slice2App() {
                     {lines.length === 0 && <p className="s0-note">None.</p>}
                     <div className="s2-readback-lines">
                       {lines.map((line) => {
+                        if (line.answerId === 'name' || line.answerId === 'anythingElseSpecific') return null;
                         const answerKey = line.answerId === 'antiVision' ? 'not' : line.answerId === 'anythingElseSpecific' ? 'specifics' : line.answerId;
                         const editableAnswer = kind === 'understood' && answerKey && answerKey in answers;
                         const canonical = kind === 'understood' && /^answer\./.test(line.id);
@@ -993,7 +1143,7 @@ export default function Slice2App() {
                 )}
                 <div className="s0-actions">
                   <button type="button" id="s2-readback-next" className="s0-btn s0-btn--primary" onClick={() => { if (!picksTouched.current) setPicks(defaultPicks(activeIdea, answers.look)); go(isNonSoftware ? 'plan' : 'look'); }}>{isNonSoftware ? 'See the real-world plan' : 'See three directions'}</button>
-                  <button type="button" className="s0-btn s0-btn--text" onClick={() => { const order: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics']; const firstOpen = order.findIndex((id) => !dumpFullIds.has(id)); setQIndex(firstOpen < 0 ? 0 : Math.min(firstOpen, 8)); go('question'); }}>Change answers</button>
+                  <button type="button" className="s0-btn s0-btn--text" onClick={() => { const firstOpen = DUMP_IDS.findIndex((id) => !dumpFullIds.has(id)); const startQuestion = firstOpen < 0 || firstOpen >= 8 ? 8 : firstOpen; setQIndex(startQuestion); go('question'); }}>Change answers</button>
                 </div>
               </section>
             )}

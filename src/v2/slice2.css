@@ -285,3 +285,25 @@
 .s2-dump-fills .s0-tag, .s2-dump-evidence .s0-tag { white-space: normal; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 .s2-direction__facts div { grid-template-columns: 84px minmax(0, 1fr); }
 .s2-direction__facts dd { overflow-wrap: anywhere; }
+
+/* Design-library Slice 1: closing name and specifics surfaces */
+.s2-prov--working-title, .s2-prov--skipped { background: rgba(251, 191, 36, 0.16); color: #fbbf24; }
+.s2-prov--suggested-accepted { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+.s2-name-question { margin-top: 16px; display: grid; gap: 12px; }
+.s2-name-question .s0-input { margin-top: 0; }
+.s2-name-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.s2-name-suggestions .s0-meta { flex: 1 0 100%; }
+.s0-choice--compact { min-height: 38px; padding: 0 12px; font-size: 13px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.s2-specifics-preview { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--s0-line); border-radius: 8px; background: #0b0b12; }
+.s2-specifics-items { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.s2-specifics-items li { font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.s2-specifics-items li .s0-note { margin-top: 2px; }
+.s2-conflict-diff { margin-top: 12px; padding: 10px 12px; border-left: 3px solid #fbbf24; background: rgba(251, 191, 36, 0.07); border-radius: 6px; overflow-wrap: anywhere; }
+.s2-closing-readback { margin-top: 18px; padding: 14px; border: 1px solid var(--s0-line); border-radius: 10px; background: #0d0d14; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.s2-closing-readback__block { min-width: 0; }
+.s2-closing-readback__block .s0-sub { margin-top: 0; }
+.s2-closing-readback__name { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 18px; overflow-wrap: anywhere; }
+.s2-closing-readback .s0-select { display: block; margin-top: 12px; }
+.s2-closing-readback .s0-input { margin-top: 6px; font-size: 14px; }
+.s2-closing-readback .s2-specifics-items { margin-top: 8px; }
+@media (max-width: 720px) { .s2-closing-readback { grid-template-columns: 1fr; } }

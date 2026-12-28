@@ -413,7 +413,7 @@ export function lintCompiled(graph: VortexGraph): LintResult {
   }
 
   const name = graph.name;
-  const nameOk = promptMd.includes(name.value) && promptMd.includes(name.slug) && (name.provenance !== 'working-title' || /working title|working-title/i.test(promptMd));
+  const nameOk = promptMd.includes(name.value) && promptMd.includes(name.slug) && (!['working-title', 'skipped'].includes(name.provenance) || /working title|working-title/i.test(promptMd));
   add('name-propagation', 'Name or working title reaches prompt title, title screen, share title and folder slug', nameOk, true, nameOk ? `"${name.value}" (${name.provenance}) and slug ${name.slug} present.` : `Name "${name.value}" or slug "${name.slug}" missing from prompt.`);
 
   const shockWords = hasAny(combined, ['take turns drawing', 'drawing and guessing']);

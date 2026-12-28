@@ -4,6 +4,7 @@
 // sound, bans, compatibility conflicts, screenshot checks and one eval brief.
 // No model lane runs here and no reference is a live lookup: reference records are fixtures.
 import type { ContrastPair, DesignGraph, PaletteToken, ReferenceSpec, TypeRole } from '../../types.ts';
+import { designStateFor } from '../../designState.ts';
 import { ratioText } from './pixel16bit.ts';
 
 export interface StyleSpec {
@@ -1067,6 +1068,14 @@ export function buildSpecStyle(spec: StyleSpec): DesignGraph {
     bans: spec.bans,
     references: spec.references,
     traits: spec.traits,
+    ...designStateFor({
+      packId: spec.id,
+      aestheticId: spec.aestheticId,
+      paletteName: spec.paletteName,
+      styled: true,
+      hasSoundOption: spec.sound.some((line) => !/^No audio by default/i.test(line)),
+      fallbackLabel: `${spec.id} style pack (explicit look intent)`,
+    }),
     screenshotChecks: spec.screenshotChecks,
     compatConflicts: spec.compatConflicts,
     evalBrief: spec.evalBrief,

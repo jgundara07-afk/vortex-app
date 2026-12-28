@@ -3,6 +3,7 @@
 // honest about being a default and never claims explicit style intent.
 import { FONTS, PALETTES, cardById, contrastRatio } from '../../../v2/designEngine.ts';
 import type { CompilePicks, ContrastPair, DesignGraph, PaletteToken, TypeRole } from '../../types.ts';
+import { designStateFor } from '../../designState.ts';
 import { ratioText } from './pixel16bit.ts';
 
 export const PACK_ID = 'default-clean';
@@ -65,6 +66,14 @@ export function buildDefaultStyle(picks: CompilePicks = {}, _cardOverride?: stri
     ],
     references: [],
     traits: ['labelled default style', 'palette and type from your picks', 'calm readable surfaces'],
+    ...designStateFor({
+      packId: PACK_ID,
+      aestheticId: 'default-clean',
+      paletteName: palette.name,
+      styled: false,
+      hasSoundOption: false,
+      fallbackLabel: 'default-clean style pack (labelled default; no explicit style pack matched, following your picks)',
+    }),
     screenshotChecks: [
       'Screenshots at 1440 and 375 show no overlap, no sideways scroll and readable body text.',
       'Palette hex values in the screenshot match the tokens above.',

@@ -1,0 +1,336 @@
+{
+  "label": "Built from Vortex rules. No model lane ran.",
+  "generatedFrom": [
+    "src/designLibrary/registry.ts",
+    "src/designLibrary/current.ts",
+    "src/compiler/packs/style/*",
+    "src/v2/library.generated.ts",
+    "src/v2/designEngine.ts"
+  ],
+  "mode": "snapshot",
+  "summary": {
+    "pilotTotal": 679,
+    "currentTotal": 149,
+    "qualityGatedTotal": 0,
+    "integratedTotal": 0,
+    "completionModePass": false
+  },
+  "categories": [
+    {
+      "id": "aesthetics",
+      "label": "Aesthetics",
+      "pilot": 50,
+      "current": 13,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 37,
+      "qualityGateShortfall": 50,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "palettes",
+      "label": "Palette presets",
+      "pilot": 100,
+      "current": 13,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 87,
+      "qualityGateShortfall": 100,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "references",
+      "label": "Image-backed references",
+      "pilot": 200,
+      "current": 36,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 164,
+      "qualityGateShortfall": 200,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 36,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 71,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "typography",
+      "label": "Typography pairings",
+      "pilot": 40,
+      "current": 13,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 27,
+      "qualityGateShortfall": 40,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "layouts",
+      "label": "Layout patterns",
+      "pilot": 30,
+      "current": 13,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 17,
+      "qualityGateShortfall": 30,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "components",
+      "label": "Component recipes",
+      "pilot": 60,
+      "current": 0,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 60,
+      "qualityGateShortfall": 60,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "imagery",
+      "label": "Imagery and icon styles",
+      "pilot": 30,
+      "current": 0,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 30,
+      "qualityGateShortfall": 30,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "materials",
+      "label": "Materials and textures",
+      "pilot": 40,
+      "current": 13,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 27,
+      "qualityGateShortfall": 40,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "motion",
+      "label": "Motion presets",
+      "pilot": 35,
+      "current": 13,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 22,
+      "qualityGateShortfall": 35,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "effects",
+      "label": "Effects and rendering",
+      "pilot": 30,
+      "current": 13,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 17,
+      "qualityGateShortfall": 30,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "sound",
+      "label": "Sound packs",
+      "pilot": 15,
+      "current": 5,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 10,
+      "qualityGateShortfall": 15,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "copyVoices",
+      "label": "Copy voices",
+      "pilot": 12,
+      "current": 0,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 12,
+      "qualityGateShortfall": 12,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility and performance settings",
+      "pilot": 12,
+      "current": 1,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 11,
+      "qualityGateShortfall": 12,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 0,
+        "integrated": 0
+      }
+    },
+    {
+      "id": "libraries",
+      "label": "Libraries, repos, and taste cards",
+      "pilot": 25,
+      "current": 16,
+      "qualityGated": 0,
+      "integrated": 0,
+      "shortfall": 9,
+      "qualityGateShortfall": 25,
+      "meetsPilot": false,
+      "completionModePass": false,
+      "currentBreakdown": {
+        "textFixtures": 0,
+        "imageBacked": 0,
+        "exportable": 0,
+        "inspirationOnly": 0,
+        "legacyDisconnected": 16,
+        "integrated": 0
+      }
+    }
+  ],
+  "duplicateIds": [],
+  "nearDuplicateFailures": [],
+  "completionMode": {
+    "enabled": false,
+    "pass": false,
+    "failures": [
+      "aesthetics: 13 current of 50 pilot",
+      "aesthetics: 0 quality-gated of 50 pilot",
+      "palettes: 13 current of 100 pilot",
+      "palettes: 0 quality-gated of 100 pilot",
+      "references: 36 current of 200 pilot",
+      "references: 0 quality-gated of 200 pilot",
+      "typography: 13 current of 40 pilot",
+      "typography: 0 quality-gated of 40 pilot",
+      "layouts: 13 current of 30 pilot",
+      "layouts: 0 quality-gated of 30 pilot",
+      "components: 0 current of 60 pilot",
+      "components: 0 quality-gated of 60 pilot",
+      "imagery: 0 current of 30 pilot",
+      "imagery: 0 quality-gated of 30 pilot",
+      "materials: 13 current of 40 pilot",
+      "materials: 0 quality-gated of 40 pilot",
+      "motion: 13 current of 35 pilot",
+      "motion: 0 quality-gated of 35 pilot",
+      "effects: 13 current of 30 pilot",
+      "effects: 0 quality-gated of 30 pilot",
+      "sound: 5 current of 15 pilot",
+      "sound: 0 quality-gated of 15 pilot",
+      "copyVoices: 0 current of 12 pilot",
+      "copyVoices: 0 quality-gated of 12 pilot",
+      "accessibility: 1 current of 12 pilot",
+      "accessibility: 0 quality-gated of 12 pilot",
+      "libraries: 16 current of 25 pilot",
+      "libraries: 0 quality-gated of 25 pilot"
+    ]
+  }
+}
