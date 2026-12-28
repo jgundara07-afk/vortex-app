@@ -59,6 +59,21 @@
 .s0-idea-input::placeholder { color: #77758a; }
 .s0-idea-input:focus { border-color: var(--s0-accent); outline: none; box-shadow: 0 0 0 1px var(--s0-accent); }
 .s0-idea-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+/* Voice: one mic button beside the field, a plain note, and a paste fallback that stays visible. */
+.s0-voice-field { display: flex; align-items: flex-start; gap: 10px; }
+.s0-voice-field--idea { margin-top: 26px; }
+.s0-voice-field--answer { margin-top: 16px; }
+.s0-voice-field .s0-idea-input, .s0-voice-field .s0-answer { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+.s0-mic { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--s0-line-strong); border-radius: 8px; background: transparent; color: var(--v2-ink); font: 500 14px var(--v2-sans); cursor: pointer; }
+.s0-mic:hover { border-color: #5a5970; }
+.s0-mic:focus-visible { outline: 2px solid var(--s0-accent); outline-offset: 2px; }
+.s0-mic.is-on { border-color: var(--s0-accent); color: var(--s0-accent); }
+.s0-voice-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 8px; }
+.s0-voice-note { margin: 0; color: #a5a3b0; font: 400 13.5px/1.45 var(--v2-sans); }
+.s0-voice-fallback { margin-top: 10px; padding: 12px 14px 10px; border: 1px solid var(--s0-line); border-radius: 8px; background: #0b0b12; }
+.s0-voice-fallback .s0-meta { display: block; }
+.s0-voice-paste { margin-top: 8px; min-height: 64px; font-size: 15px; }
+.s0-voice-fallback__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 .s0-examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--s0-line); }
 .s0-example { background: none; border: 0; padding: 0; color: #c6c4d0; font: 400 14px var(--v2-sans); text-decoration: underline; text-decoration-color: #5a5970; text-underline-offset: 4px; cursor: pointer; }
 .s0-example:hover { color: var(--v2-ink); text-decoration-color: var(--v2-ink); }
@@ -309,6 +324,8 @@
 @media (max-width: 560px) {
   .s0-idea { padding: 40px 18px 40px; }
   .s0-idea-input { font-size: 18px; padding: 14px 16px; min-height: 104px; }
+  .s0-voice-field--idea { margin-top: 20px; }
+  .s0-mic { padding: 0 10px; font-size: 13.5px; }
   .s0-idea-actions .s0-btn--primary { flex: 1 1 100%; }
   .s0-card { padding: 20px 16px; }
   .s0-readback > div, .s0-picks > div { grid-template-columns: 1fr; gap: 3px; }

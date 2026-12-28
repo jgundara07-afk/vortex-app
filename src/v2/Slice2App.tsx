@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Check, Mic } from 'lucide-react';
+import { Check } from 'lucide-react';
 import {
   CLARITY_PROMPTS,
   COMPOSITIONS,
@@ -30,7 +30,7 @@ import { CATALOG } from '../v3/catalog.ts';
 import { readDesktopContext } from './desktop.ts';
 import BuildFlow, { type BuildScreen } from './BuildFlow.tsx';
 import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
-import { cleanupTranscript, getSpeechRecognitionCtor, type VoiceRecognitionLike } from './voice.ts';
+import { VoiceField } from './Voice.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 
@@ -211,10 +211,6 @@ export default function Slice2App() {
   const [picks, setPicks] = useState<DesignPicks>(() => defaultPicks(urlIdea || (demo ? SAMPLE_IDEA : initialIdeaFromLaunch() || SAMPLE_IDEA)));
   const [seeAll, setSeeAll] = useState(false);
   const [undoPick, setUndoPick] = useState<DesignPicks | null>(null);
-  const [voiceState, setVoiceState] = useState<'idle' | 'listening'>('idle');
-  const [voiceNote, setVoiceNote] = useState('');
-  const voiceRef = useRef<VoiceRecognitionLike | null>(null);
-  const voiceBase = useRef('');
   const ideaRef = useRef<HTMLTextAreaElement | null>(null);
   const [savedPath, setSavedPath] = useState('');
   const [saveNote, setSaveNote] = useState('');
@@ -268,7 +264,6 @@ export default function Slice2App() {
     return () => { alive = false; };
   }, [screen, designMd]);
 
-  useEffect(() => () => { try { voiceRef.current?.stop(); } catch { /* noop */ } }, []);
 
   function go(next: Screen) {
     const target = normalizeScreen(next);
@@ -292,43 +287,6 @@ export default function Slice2App() {
     setPicks((prev) => ({ ...prev, ...patch }));
   }
 
-  function toggleVoice() {
-    const Ctor = getSpeechRecognitionCtor();
-    if (!Ctor) {
-      setVoiceNote('Voice is not available here. Typing still works.');
-      return;
-    }
-    if (voiceState === 'listening') {
-      try { voiceRef.current?.stop(); } catch { /* noop */ }
-      setVoiceState('idle');
-      setVoiceNote('');
-      return;
-    }
-    try {
-      const recognition = new Ctor();
-      voiceRef.current = recognition;
-      voiceBase.current = idea;
-      recognition.lang = 'en-US';
-      recognition.continuous = false;
-      recognition.interimResults = true;
-      recognition.onresult = (event) => {
-        let text = '';
-        for (let i = 0; i < event.results.length; i += 1) text += event.results[i][0]?.transcript ?? '';
-        setIdea(`${voiceBase.current ? `${voiceBase.current} ` : ''}${cleanupTranscript(text)}`.trim());
-      };
-      recognition.onerror = () => {
-        setVoiceState('idle');
-        setVoiceNote('Voice could not start. Typing still works.');
-      };
-      recognition.onend = () => setVoiceState('idle');
-      recognition.start();
-      setVoiceState('listening');
-      setVoiceNote('Listening. Speak now.');
-    } catch {
-      setVoiceState('idle');
-      setVoiceNote('Voice could not start. Typing still works.');
-    }
-  }
 
   function startFromIdea(text?: string) {
     const value = (text ?? idea).trim();
@@ -424,29 +382,20 @@ export default function Slice2App() {
           <h1 className="s0-h1">What do you want to build?</h1>
           <p className="s0-lede">One line is enough. Write it like you would tell a friend.</p>
           <label className="v2-sr" htmlFor="v2-idea">Your idea</label>
-          <textarea
+          <VoiceField
             id="v2-idea"
-            ref={ideaRef}
             className="s0-idea-input"
+            wrapperClassName="s0-voice-field--idea"
+            fieldRef={ideaRef}
             value={idea}
             rows={3}
             placeholder="a private galaxy music library"
-            onChange={(event) => { setIdea(event.target.value); setIdeaError(''); }}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' && !event.shiftKey) {
-                event.preventDefault();
-                startFromIdea();
-              }
-            }}
+            onChange={(next) => { setIdea(next); setIdeaError(''); }}
+            onEnter={() => startFromIdea()}
           />
           {ideaError && <p className="s0-error" role="alert">{ideaError}</p>}
           <div className="s0-idea-actions">
             <button type="button" id="s2-start" className="s0-btn s0-btn--primary" onClick={() => startFromIdea()}>Start</button>
-            <button type="button" id="s2-speak" className="s0-btn s0-btn--text" onClick={toggleVoice} aria-pressed={voiceState === 'listening'}>
-              <Mic size={16} strokeWidth={1.6} aria-hidden="true" />
-              {voiceState === 'listening' ? 'Stop' : 'Speak'}
-            </button>
-            {voiceNote && <span className="s0-meta" role="status" data-testid="voice-note">{voiceNote}</span>}
           </div>
           <div className="s0-examples">
             <span className="s0-meta">Try</span>
@@ -495,6 +444,17 @@ export default function Slice2App() {
                       <button key={value} type="button" className={`s0-choice${answers.time === value ? ' is-on' : ''}`} aria-pressed={answers.time === value} onClick={() => setAnswer('time', value)}>{value}</button>
                     ))}
                   </div>
+                ) : qIndex === 0 ? (
+                  <VoiceField
+                    id="s2-answer"
+                    className="s0-answer"
+                    wrapperClassName="s0-voice-field--answer"
+                    value={answers.idea}
+                    rows={3}
+                    ariaLabel={currentQuestion}
+                    onChange={(next) => setAnswer('idea', next)}
+                    onEnter={finishQuestion}
+                  />
                 ) : (
                   <textarea
                     id="s2-answer"
