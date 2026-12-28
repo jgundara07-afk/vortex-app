@@ -4,6 +4,8 @@ Vortex turns a rough idea into a plain plan, a look (palette, type, feel) and a 
 
 This README states what is proven as of slice 8 (Dec 2026) and marks everything else as unproven.
 
+See [docs/PROOF.md](docs/PROOF.md) for every screen at 1440×900 and 375×812 with before/after pairs, and [docs/REPORT-SLICE8.md](docs/REPORT-SLICE8.md) for the slice 8 acceptance report. Still unproven: the Electron paths (desktop window, folder picker, real prompt file on disk), the Windows install, live lane runs, and voice dictation on a real mic.
+
 ## Install on Windows
 
 Needs Node 22.18 or newer. Run these in Windows PowerShell, in order:
@@ -86,7 +88,7 @@ npm test
 npm run build
 ```
 
-The unit tests cover the design engine, prompt text, plan wording, delta asks, the CLI and the build core. The slice 8 browser eval is a scratch script and is not committed. Screenshots from slices 0, 4, 6, 7 and 8 are in `docs/shots/`.
+The unit tests cover the design engine, prompt text, plan wording, delta asks, the CLI and the build core. The slice 8 browser eval is a scratch script and is not committed. Screenshots from slices 0, 3, 4, 6, 7 and 8 are in `docs/shots/`; `docs/PROOF.md` indexes them.
 
 ## Legacy web UI
 
