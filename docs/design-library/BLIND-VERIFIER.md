@@ -54,4 +54,18 @@ Verdict: previous core gap is fixed. Probe confirmed 5 clauses -> 5 `specifics.i
 
 ## Final re-verification
 
-Recorded after commit and push in the Build Receipt and final reply.
+Date: 2026-12-28. Checked committed tree `ca7c22a7e4d8bee9945a81c419135ef2f0869b50`; remote `main` matched and the worktree was clean at inspection.
+
+Verdict: **PASS for declared Slice 1 scope, with disclosed limits.** The verifier accepted Slice 1 as complete for truth manifest, taxonomy schema, closing questions UI and DesignGraph state fields. It confirmed this is not design-library completion: **0 / 679 quality-gated options**. Its read-only probe confirmed: 3 specifics clauses became 3 typed `specifics.item.*` nodes, 1 parked assumption, matching prompt counts, architecture content, no raw multi-clause echo, single-clause unprovenanced echo detected, and live locked `paper-ink` conflict detected. It also confirmed the earlier core compiler gap is closed and prior evidence shows 434 tests, typecheck, lint, build, coverage, oracle and Playwright flows passing.
+
+Disclosed limits the verifier still noted (not blocking for Slice 1):
+
+- `previewAsset` stays `null` and `rejected` stays empty (declared placeholders; no quality-gated preview renderer or rejection workflow in Slice 1).
+- Live locked-pick conflict rules cover the locked palette only; locked typography/material choices are not turned into conflict rules.
+- Screenshot oracle records inspected base commit `dc4e163`, not artifact commit `ca7c22a`.
+- `Slice2App.tsx` still calls `transformSpecifics` separately from the compiler even though both now pass the same options; closing indices `6/7/8/9` and `DUMP_IDS` are still repeated in the UI.
+- `assumptionsFor` remains exported but is no longer on the compiler input path.
+- `specificsRawEchoed` is line-pattern based; a raw line containing “specifics-dump” wording could evade it.
+- The 12 mutation/guard probes are mostly production regression assertions, not a full fault-injection harness (labeled honestly in the checkpoint).
+
+Single most valuable next pass named by the verifier: expose one shared closing-derived view for UI and compiler so the UI does not recompute specifics or question order. That is Slice 2 or later work, not part of this checkpoint.
