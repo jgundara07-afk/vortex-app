@@ -1,0 +1,20 @@
+# Gate 3 rejection log (FIXTURES, not a live model run)
+
+All four bad outputs below come from fixture providers. No model endpoint was reachable in this environment, so no live run happened.
+Off/unavailable label stays: Built from Vortex rules. No model lane ran.
+
+## Case 1: invalid JSON (FIXTURE provider, not a live model)
+status=fixture; label=Built from Vortex rules with fixture provider fixture-model-v0 (Fixture provider (not a live model)); not a live model run.; lint=true; calls=4
+accepted fields: none
+rejected fields:
+- pass=expand field=* reason=strict JSON only: output must be one JSON object, no prose value=(unparseable reply)
+- pass=critic field=* reason=strict JSON only: output must be one JSON object, no prose value=(unparseable reply)
+
+## Cases 2-4: invented quote, ban override, invented package (FIXTURE provider, not a live model)
+status=fixture; label=Built from Vortex rules with fixture provider fixture-model-v0 (Fixture provider (not a live model)); not a live model run.; lint=true; calls=2
+- pass=expand field=systems reason=invented quote: "a quote that never appeared in any answer" does not appear in any answer value=[{"name":"Borrowed insights","responsibility":"Suggest books based on reading history.","evidenceQuote":"a quote that ne
+- pass=expand field=themeName reason=ban override: contains explicitly banned term "purple" value=Purple Banner Edition
+- pass=expand field=stackPackages reason=invented package: "QuantumDB 9000" is not in the stack allowlist value=[{"job":"vector memory","name":"QuantumDB 9000","why":"Magic semantic recall."}]
+accepted valid field: edgeCases (edge case applied: true)
+deterministic fallback: systems unchanged=true; banned theme rejected=true; invented package absent=true; lint=true
+critic defect recorded: ban-violation:themeName

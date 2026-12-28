@@ -405,7 +405,25 @@ export interface VortexGraph {
   version: 1;
   sourceInput: CompileInput;
   edits: Record<string, string>;
-  fidelity: { deterministic: true; modelLane: 'off'; label: string };
+  fidelity: { deterministic: true; modelLane: 'off' | 'unavailable' | 'ran' | 'fixture'; label: string };
+  /** Accepted model-lane notes that are typed metadata only and never rendered as prompt prose. */
+  modelLaneNotes?: string[];
+  /** Run manifest for the optional model lane: cost, latency, accepted and rejected fields. */
+  modelLaneRun?: {
+    status: 'off' | 'unavailable' | 'ran' | 'fixture';
+    provider?: string;
+    model?: string;
+    label: string;
+    acceptedFields: string[];
+    rejected: Array<{ pass: string; field: string; reason: string; valuePreview: string }>;
+    defects?: Array<{ kind: string; field: string; detail: string }>;
+    costUsd: number | null;
+    costLabel?: string;
+    latencyMs: number;
+    calls: number;
+    passes?: number;
+    reason?: string;
+  };
   answers: RawAnswer[];
   signals: Signal[];
   classification: Classification;

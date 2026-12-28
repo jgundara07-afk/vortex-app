@@ -1,0 +1,46 @@
+{
+  "fixtures": true,
+  "live": false,
+  "entries": [
+    {
+      "fixture": true,
+      "case": "Case 1: invalid JSON",
+      "pass": "expand",
+      "field": "*",
+      "reason": "strict JSON only: output must be one JSON object, no prose",
+      "valuePreview": "(unparseable reply)"
+    },
+    {
+      "fixture": true,
+      "case": "Case 1: invalid JSON",
+      "pass": "critic",
+      "field": "*",
+      "reason": "strict JSON only: output must be one JSON object, no prose",
+      "valuePreview": "(unparseable reply)"
+    },
+    {
+      "fixture": true,
+      "case": "Cases 2-4",
+      "pass": "expand",
+      "field": "systems",
+      "reason": "invented quote: \"a quote that never appeared in any answer\" does not appear in any answer",
+      "valuePreview": "[{\"name\":\"Borrowed insights\",\"responsibility\":\"Suggest books based on reading history.\",\"evidenceQuote\":\"a quote that ne"
+    },
+    {
+      "fixture": true,
+      "case": "Cases 2-4",
+      "pass": "expand",
+      "field": "themeName",
+      "reason": "ban override: contains explicitly banned term \"purple\"",
+      "valuePreview": "Purple Banner Edition"
+    },
+    {
+      "fixture": true,
+      "case": "Cases 2-4",
+      "pass": "expand",
+      "field": "stackPackages",
+      "reason": "invented package: \"QuantumDB 9000\" is not in the stack allowlist",
+      "valuePreview": "[{\"job\":\"vector memory\",\"name\":\"QuantumDB 9000\",\"why\":\"Magic semantic recall.\"}]"
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "mode": "fixture",
+  "fixture": true,
+  "liveBlocked": false,
+  "liveReason": "",
+  "result": {
+    "seed": 20261228,
+    "labelsStripped": true,
+    "entries": [
+      {
+        "id": "heldout-music-vinyl",
+        "shownOrder": [
+          "candidate",
+          "deterministic"
+        ],
+        "scores": {
+          "deterministic": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.1,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 125.7
+          },
+          "candidate": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.1,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 125.7
+          }
+        },
+        "winner": "tie"
+      },
+      {
+        "id": "heldout-booking-barber",
+        "shownOrder": [
+          "deterministic",
+          "candidate"
+        ],
+        "scores": {
+          "deterministic": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.5,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 126.1
+          },
+          "candidate": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.5,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 126.1
+          }
+        },
+        "winner": "tie"
+      },
+      {
+        "id": "heldout-non-software-cinema",
+        "shownOrder": [
+          "deterministic",
+          "candidate"
+        ],
+        "scores": {
+          "deterministic": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": false,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 5,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 6.9,
+              "edgeCases": 5,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 4.9
+            },
+            "total": 106.8
+          },
+          "candidate": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": false,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 5,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 6.9,
+              "edgeCases": 6.3,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 4.9
+            },
+            "total": 108.1
+          }
+        },
+        "winner": "candidate"
+      },
+      {
+        "id": "reading-tracker-single",
+        "shownOrder": [
+          "deterministic",
+          "candidate"
+        ],
+        "scores": {
+          "deterministic": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.5,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 126.1
+          },
+          "candidate": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.5,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 126.1
+          }
+        },
+        "winner": "tie"
+      },
+      {
+        "id": "team-board-multi-user",
+        "shownOrder": [
+          "deterministic",
+          "candidate"
+        ],
+        "scores": {
+          "deterministic": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.1,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 125.7
+          },
+          "candidate": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 8.1,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 10,
+              "actionability": 7.6
+            },
+            "total": 125.7
+          }
+        },
+        "winner": "tie"
+      },
+      {
+        "id": "recipe-box-single",
+        "shownOrder": [
+          "deterministic",
+          "candidate"
+        ],
+        "scores": {
+          "deterministic": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 7,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 8.3,
+              "actionability": 7.6
+            },
+            "total": 122.9
+          },
+          "candidate": {
+            "gates": {
+              "canonicalSections": true,
+              "noPlaceholder": true,
+              "scalingSpecs": true,
+              "edgeCasesWithTests": true,
+              "exactCommands": true,
+              "provenanceOrAssumptionLabels": true
+            },
+            "gatesPassed": 6,
+            "axes": {
+              "structure": 10,
+              "domainDepth": 7,
+              "edgeCases": 10,
+              "specificity": 10,
+              "honesty": 10,
+              "designCoherence": 8.3,
+              "actionability": 7.6
+            },
+            "total": 122.9
+          }
+        },
+        "winner": "tie"
+      }
+    ],
+    "totals": {
+      "deterministic": 733.3,
+      "candidate": 734.6
+    },
+    "wins": {
+      "deterministic": 0,
+      "candidate": 1,
+      "tie": 5
+    },
+    "gatesPassed": {
+      "deterministic": 35,
+      "candidate": 35
+    },
+    "verdict": "candidate",
+    "verdictRule": "The model lane is kept only if candidate strictly beats deterministic on total score over the blind held-out set, with no gate regression and more per-brief wins. Otherwise the lane stays optional, small and off by default, or is cut."
+  },
+  "briefs": [
+    {
+      "id": "heldout-music-vinyl",
+      "note": "FIXTURE provider calls=2; accepted=domainUnderstanding,content"
+    },
+    {
+      "id": "heldout-booking-barber",
+      "note": "FIXTURE provider calls=2; accepted=domainUnderstanding,edgeCases,content"
+    },
+    {
+      "id": "heldout-non-software-cinema",
+      "note": "FIXTURE provider calls=2; accepted=domainUnderstanding,edgeCases,content"
+    },
+    {
+      "id": "reading-tracker-single",
+      "note": "FIXTURE provider calls=2; accepted=domainUnderstanding,edgeCases,content"
+    },
+    {
+      "id": "team-board-multi-user",
+      "note": "FIXTURE provider calls=2; accepted=domainUnderstanding,edgeCases,content"
+    },
+    {
+      "id": "recipe-box-single",
+      "note": "FIXTURE provider calls=2; accepted=domainUnderstanding,edgeCases,content"
+    }
+  ]
+}

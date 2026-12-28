@@ -667,6 +667,8 @@ export function renderArchitectureMd(graph: VortexGraph): string {
 export interface InferenceJson {
   version: 1;
   fidelity: VortexGraph['fidelity'];
+  modelLaneNotes?: string[];
+  modelLaneRun?: VortexGraph['modelLaneRun'];
   classification: VortexGraph['classification'];
   name: VortexGraph['name'];
   domainPackIds: string[];
@@ -705,6 +707,8 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
   return {
     version: 1,
     fidelity: graph.fidelity,
+    ...(graph.modelLaneNotes?.length ? { modelLaneNotes: graph.modelLaneNotes } : {}),
+    ...(graph.modelLaneRun ? { modelLaneRun: graph.modelLaneRun } : {}),
     classification: graph.classification,
     name: graph.name,
     domainPackIds: graph.domainPackIds,

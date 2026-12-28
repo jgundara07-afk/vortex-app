@@ -1,6 +1,7 @@
 // One shared Vortex compiler. The app plan path, build context and any caller use this entry.
 // Deterministic packs first; no model lane runs in slice 1.
 import type { CompileInput, LintResult, VortexGraph } from './types.ts';
+import { applyModelLane, DEFAULT_MODEL_LANE_SETTINGS, runModelLane, type ModelLaneDeps, type ModelLaneReport, type ModelLaneSettings, type ModelProvider } from './modelLane.ts';
 import { buildGraph, finalizeGraph } from './inference.ts';
 import { plainPlanOf } from './render.ts';
 import { lintCompiled } from './lint.ts';
@@ -45,6 +46,10 @@ export { parseCustomHexes, describePalette, extractPaletteFromPixels, applyPalet
 export { proAxesFor } from './proAxes.ts';
 export type { ProAxis, ProAxesView } from './proAxes.ts';
 export { buildScalingPlan, applyScalingToArchitecture, applyScalingToNodes, scalingPromptLines, isMultiUserBrief } from './scaling.ts';
+export { runBlindEval, scoreOutput, stripLabels, seededRandom } from './evalHarness.ts';
+export type { BlindEntry, BlindEntryResult, BlindEvalResult, OutputScore } from './evalHarness.ts';
+export { runModelLane, applyModelLane, DEFAULT_MODEL_LANE_SETTINGS, createProvider, makeFixtureProvider, parseStrictJson, validateExpandField, bannedTermsFromGraph, keyIsSet, LANE_LABEL_OFF, ALLOWED_PACKAGES } from './modelLane.ts';
+export type { ModelProvider, ProviderKind, ModelLaneSettings, ModelLaneDeps, ModelLaneReport, RejectionEntry, AcceptedField, CriticDefect, ModelLanePassRecord } from './modelLane.ts';
 
 export interface CompileResult {
   graph: VortexGraph;
@@ -53,8 +58,26 @@ export interface CompileResult {
 }
 
 /** Compile from the app flow: idea, nine answers and picks. Returns graph, docs, lint and plain plan. */
-export function compileFlow(input: CompileInput): CompileResult {
-  const graph = finalizeGraph(buildGraph(input));
+export function compileFlow(input: CompileInput, lane?: ModelLaneReport): CompileResult {
+  const built = buildGraph(input);
+  const withLane = lane ? applyModelLane(built, lane) : built;
+  const graph = finalizeGraph(withLane);
   const lint = lintCompiled(graph);
   return { graph, lint, plan: plainPlanOf(graph) };
+}
+
+/**
+ * Compile with the optional model lane. The lane is off by default. If it is off, not configured
+ * or no endpoint is reachable, the deterministic compiler runs alone and the label stays
+ * "Built from Vortex rules". Rejected model fields fall back one field at a time.
+ */
+export async function compileWithLane(
+  input: CompileInput,
+  options: { settings?: ModelLaneSettings; provider?: ModelProvider; deps?: ModelLaneDeps } = {},
+): Promise<CompileResult & { lane: ModelLaneReport }> {
+  const settings = options.settings ?? DEFAULT_MODEL_LANE_SETTINGS;
+  const base = compileFlow(input);
+  const lane = await runModelLane(base.graph, settings, options.provider, options.deps);
+  const compiled = compileFlow(input, lane);
+  return { ...compiled, lane };
 }

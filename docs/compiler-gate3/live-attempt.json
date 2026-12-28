@@ -1,0 +1,15 @@
+{
+  "live": false,
+  "blocked": true,
+  "reason": "BLOCKED, no model endpoint reachable",
+  "results": [
+    {
+      "endpoint": "local Ollama 127.0.0.1:11434",
+      "baseUrl": "http://127.0.0.1:11434",
+      "model": "llama3.2",
+      "status": "unavailable",
+      "reason": "no endpoint reachable at http://127.0.0.1:11434",
+      "elapsedMs": 304
+    }
+  ]
+}
