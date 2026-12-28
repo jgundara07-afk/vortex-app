@@ -34,9 +34,9 @@ function pixelTree(): PreviewNode {
   return node('div', 'dl-ae-pixel', [
     node('div', 'dl-ae-pixel__top', [node('span', undefined, [c.brand]), node('span', undefined, ['1UP 0035'])]),
     node('div', 'dl-ae-sprites', [
-      node('i', 'dl-ae-sprite dl-ae-sprite--1', [], { style: { width: '24px', height: '24px', imageRendering: 'pixelated' } }),
-      node('i', 'dl-ae-sprite dl-ae-sprite--2', [], { style: { width: '24px', height: '24px', imageRendering: 'pixelated' } }),
-      node('i', 'dl-ae-sprite dl-ae-sprite--3', [], { style: { width: '24px', height: '24px', imageRendering: 'pixelated' } }),
+      node('i', 'dl-ae-sprite dl-ae-sprite--1', [], { style: { width: '24px', height: '24px', imageRendering: 'pixelated', background: 'var(--ae-accent)', boxShadow: '0 -8px 0 -4px var(--ae-accent), -8px 0 0 -4px var(--ae-accent), 8px 0 0 -4px var(--ae-accent), 0 0 0 2px var(--ae-ink)' } }),
+      node('i', 'dl-ae-sprite dl-ae-sprite--2', [], { style: { width: '24px', height: '24px', imageRendering: 'pixelated', background: 'var(--ae-soft)', boxShadow: '8px -8px 0 -4px var(--ae-soft), -8px 0 0 -4px var(--ae-soft), 16px 0 0 -4px var(--ae-soft), 0 0 0 2px var(--ae-ink)' } }),
+      node('i', 'dl-ae-sprite dl-ae-sprite--3', [], { style: { width: '8px', height: '8px', imageRendering: 'pixelated', background: 'var(--ae-ink)', boxShadow: '8px -8px 0 0 var(--ae-accent), 16px 0 0 0 var(--ae-accent), 8px 8px 0 0 var(--ae-accent)' } }),
     ], { dataTrait: 'sprite-shapes', attrs: { 'aria-hidden': 'true' } }),
     node('div', 'dl-ae-pixel__panel', [
       node('strong', undefined, [c.service]),

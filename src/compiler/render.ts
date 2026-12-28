@@ -655,7 +655,9 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     `Type: ${d.typography.map((t) => `${t.role} ${t.font}`).join('; ')}`,
     `Layout: ${d.layout.join(' ')}`,
     `Material and motion: ${[...d.material, ...d.motion].join(' ')}`,
+    `Effects: ${d.effects.join(' ')}`,
     `Sound: ${d.sound.join(' ')}`,
+    `Accessibility: ${d.accessibility.join(' ')}`,
     ...(d.librarySelections?.length
       ? [`Compiled library selections: ${d.librarySelections.map((item) => `${item.name} (${item.id}${item.locked ? ', locked' : ', selected'})`).join('; ')}`]
       : []),
@@ -761,6 +763,14 @@ export interface InferenceJson {
   conflicts: Array<{ id: string; topic: string; winner: string; loser: string; resolution: string; resolved: boolean; question?: string }>;
   precedenceOrder: string[];
       clarifyingQuestions: string[];
+    tokens: VortexGraph['design']['tokens'];
+    typography: VortexGraph['design']['typography'];
+    layout: string[];
+    material: string[];
+    effects: string[];
+    motion: string[];
+    sound: string[];
+    accessibility: string[];
     librarySelections?: VortexGraph['design']['librarySelections'];
     lockedAxes?: VortexGraph['design']['lockedAxes'];
     copyVoice?: VortexGraph['design']['copyVoice'];
@@ -877,6 +887,15 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
     conflicts: graph.conflicts,
     precedenceOrder: ['safety-legal', 'explicit-ban', 'explicit-want', 'timebox', 'domain-pack', 'style-pack', 'model', 'taste'],
     clarifyingQuestions: graph.clarifyingQuestions,
+    tokens: graph.design.tokens,
+    typography: graph.design.typography,
+    layout: graph.design.layout,
+    material: graph.design.material,
+    effects: graph.design.effects,
+    motion: graph.design.motion,
+    sound: graph.design.sound,
+    accessibility: graph.design.accessibility,
+    ...(graph.design.copyVoice ? { copyVoice: graph.design.copyVoice } : {}),
     ...(graph.design.librarySelections?.length ? { librarySelections: graph.design.librarySelections } : {}),
     ...(graph.design.lockedAxes?.length ? { lockedAxes: graph.design.lockedAxes } : {}),
     ...(graph.design.copyVoice ? { copyVoice: graph.design.copyVoice } : {}),

@@ -61,6 +61,14 @@ describe('R2-03 resolved-style preview trait gate', () => {
   it('fails when resolved style is removed from the preview tree: pixel grid, editorial columns, brutalist border, hardware panel', () => {
     const cases: Array<[string, (tree: ReturnType<typeof aestheticPreviewTree>) => void, RegExp]> = [
       ['aesthetics:pixel-arcade', (tree) => { if (tree.style) delete tree.style.backgroundSize; }, /rendered-style/],
+      ['aesthetics:pixel-arcade', (tree) => {
+        const stack = [tree];
+        while (stack.length > 0) {
+          const item = stack.pop()!;
+          if ((item.className ?? '').split(/\s+/).includes('dl-ae-sprite') && item.style) delete item.style.boxShadow;
+          if (Array.isArray(item.children)) for (const child of item.children) if (typeof child !== 'string') stack.push(child);
+        }
+      }, /rendered-style/],
       ['aesthetics:editorial-broadsheet', (tree) => {
         const columns = tree.children?.[0] && typeof tree.children[0] !== 'string' ? tree.children[0].children?.find((node) => typeof node !== 'string' && node.className === 'dl-ae-columns') : null;
         if (columns && typeof columns !== 'string' && columns.style) delete columns.style.gridTemplateColumns;
@@ -220,7 +228,13 @@ describe('R2-05 locked axes compile by replacement or named merge, never silent 
       expect(promptMd, `VORTEX-PROMPT.md ${selection.id}`).toContain(selection.name);
       expect(inferenceText, `INFERENCE.json ${selection.id}`).toContain(selection.id);
     }
-    expect(JSON.stringify(inference.tokens ?? graph.design.tokens), 'tokens output').toContain(graph.design.tokens[0].hex);
+    expect(inference.tokens, 'INFERENCE.json tokens').toEqual(graph.design.tokens);
+    expect(JSON.stringify(inference.tokens), 'tokens output').toContain(graph.design.tokens[0].hex);
+    for (const selection of selections) {
+      expect(architectureMd, `ARCHITECTURE effects ${selection.id}`).toContain('4px 4px 0');
+      expect(promptMd, `PROMPT effects ${selection.id}`).toContain('4px 4px 0');
+      expect(inferenceText, `INFERENCE effects ${selection.id}`).toContain('4px 4px 0');
+    }
     const unselected = optionById('layouts:three-pane');
     const unselectedName = unselected.name;
     expect(unselectedLibraryLeakage(graph, buildSlice2Options())).toEqual([]);

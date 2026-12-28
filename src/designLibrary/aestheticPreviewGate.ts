@@ -40,7 +40,7 @@ function resolvedStylePass(layout: string, tree: PreviewNode, nodes: PreviewNode
     case 'pixel': {
       const sprites = nodes.filter((node) => (node.className ?? '').split(/\s+/).includes('dl-ae-sprite'));
       const gridOk = styleOf(tree, 'backgroundSize').includes('8px') && styleOf(tree, 'imageRendering') === 'pixelated' && styleOf(tree, 'borderRadius') === '0';
-      const spriteOk = sprites.length >= 3 && sprites.every((sprite) => /^(8|16|24|32)px$/.test(styleOf(sprite, 'width')) && styleOf(sprite, 'width') === styleOf(sprite, 'height'));
+      const spriteOk = sprites.length >= 3 && sprites.every((sprite) => /^(8|16|24|32)px$/.test(styleOf(sprite, 'width')) && styleOf(sprite, 'width') === styleOf(sprite, 'height') && /^var\(--ae-(accent|soft|ink)\)$/.test(styleOf(sprite, 'background')) && styleOf(sprite, 'boxShadow').includes('var(--ae-'));
       return check('Pixel preview resolves an 8px grid, pixelated rendering, square corners and integer-scaled sprites', gridOk && spriteOk);
     }
     case 'editorial': {
