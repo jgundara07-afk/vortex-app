@@ -27,6 +27,7 @@ const DOMAIN_DEFAULTS: Record<string, string[]> = {
   'learning-game': ['pixel-16bit', 'bright-playful', 'editorial-paper'],
   'music-library': ['dark-calm', 'red-black-beige', 'minimal-utility'],
   'booking-service': ['minimal-utility', 'warm-editorial', 'bright-playful'],
+  'campaign-outreach': ['avalanche-ink', 'minimal-utility', 'editorial-paper'],
   'generic-web-app': ['minimal-utility', 'editorial-paper', 'bright-playful'],
 };
 
@@ -52,6 +53,7 @@ const TYPE_STANCES: Record<string, string> = {
   handmade: 'Fraunces display, Nunito body, IBM Plex Mono tags',
   'retro-computer': 'Archivo window titles, Inter body, IBM Plex Mono menus',
   'swiss-editorial': 'Archivo headlines, Inter body, IBM Plex Mono grid indices',
+  'avalanche-ink': 'Archivo display and body, IBM Plex Mono labels and numerals',
 };
 
 const LAYOUT_STANCES: Record<string, string> = {
@@ -67,6 +69,7 @@ const LAYOUT_STANCES: Record<string, string> = {
   handmade: 'Cut-paper cards with hard offset shadows and typed tags',
   'retro-computer': 'Window panels with blue title bars and beveled borders',
   'swiss-editorial': 'Flush-left 12-column grid with one red signal block',
+  'avalanche-ink': 'Campaign rail beside a next-action queue, solid blocks with hard borders and a goggles hero',
 };
 
 const TRADEOFFS: Record<string, string> = {
@@ -82,6 +85,7 @@ const TRADEOFFS: Record<string, string> = {
   handmade: 'Warm and human, but rotated tags and texture must stay restrained to keep readability.',
   'retro-computer': 'Fun and clear for desktop tools, but beige windows feel dated for modern consumer apps.',
   'swiss-editorial': 'Sharp and credible for data and content, but cold for playful or handmade briefs.',
+  'avalanche-ink': 'Memorable print-and-ink character with a hard three-colour limit, but texture must stay light so campaign queues stay readable.',
 };
 
 function bannedColours(signals: Signal[]): string[] {

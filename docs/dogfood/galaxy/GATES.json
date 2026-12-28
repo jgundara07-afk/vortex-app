@@ -69,7 +69,7 @@
       "label": "Design, data and command specifics are coherent",
       "pass": true,
       "blocking": true,
-      "detail": "Hex tokens: 10; contrast ratios: 8; px/ms values: 27; exact commands: 19."
+      "detail": "Hex tokens: 10 (minimum 6); contrast ratios: 8; px/ms values: 27; exact commands: 19."
     },
     {
       "id": "data-structure",

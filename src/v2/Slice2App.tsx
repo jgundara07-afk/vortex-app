@@ -22,6 +22,7 @@ import {
 import { deriveScopeFromIdea, inferLocal } from './infer.ts';
 import { DEMO_APP_SHOT } from './demoFixtures.ts';
 import { projectIdFor, projectNameFromIdea, readRecentProjects, reopenScreen, saveRecentProject, timeAgo, type RecentProject } from './projects.ts';
+import { buildHistoryProject, mergeHistoryProjects, parseHistoryProject, type HistoryProject } from './localHistory.ts';
 import { browserDoctorRows, modelModeOf, modelStateWords, plainDoctorRow, type RawDoctorRow } from './settings.ts';
 import { supportsVoice } from './voice.ts';
 import type { AppShot } from './annotate.ts';
@@ -253,6 +254,10 @@ export default function Slice2App() {
   const [savedPath, setSavedPath] = useState('');
   const [saveNote, setSaveNote] = useState('');
   const [projects, setProjects] = useState<RecentProject[]>(() => readRecentProjects());
+  const [diskHistory, setDiskHistory] = useState<HistoryProject[]>([]);
+  const [historyNote, setHistoryNote] = useState('');
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const historyFileRef = useRef<HTMLInputElement | null>(null);
   const [nowTick, setNowTick] = useState(() => Date.now());
   const [settingsReturn, setSettingsReturn] = useState<Screen>('home');
   const [doctorRaw, setDoctorRaw] = useState<RawDoctorRow[] | null>(null);
@@ -297,6 +302,44 @@ export default function Slice2App() {
   const readbackBoard: SignalReadback = useMemo(() => buildSignalReadback(compiled.graph, parseDump(idea)), [compiled, idea]);
   const directionResult = useMemo(() => buildDirections(compiled.graph), [compiled]);
   const proView = useMemo(() => proAxesFor(compiled.graph.design), [compiled]);
+
+  // Gate 6 Home retrieval: list compiled projects from the local history folder only.
+  // Electron uses the IPC bridge; the Vite preview server uses /api/history. No account, no cloud.
+  useEffect(() => {
+    if (screen !== 'home' || demo) return;
+    let alive = true;
+    setHistoryLoading(true);
+    const load = async () => {
+      try {
+        const bridge = window.vortexDesktop;
+        if (bridge?.listHistory) {
+          const result = await bridge.listHistory();
+          if (!alive) return;
+          if (result?.ok) {
+            setDiskHistory((prev) => mergeHistoryProjects([prev.filter((item) => item.source === 'file'), result.projects ?? []]));
+            setHistoryNote(result.folder ? `Local folder: ${result.folder}` : 'Local history folder.');
+          } else {
+            setHistoryNote(result?.error ? `Could not read the local history folder: ${result.error}` : 'The local history folder is not available.');
+          }
+          return;
+        }
+        const response = await fetch('/api/history', { cache: 'no-store' });
+        if (!response.ok) throw new Error('No local history endpoint');
+        const data = (await response.json()) as { ok?: boolean; folder?: string; projects?: HistoryProject[]; reason?: string };
+        if (!alive) return;
+        if (!data?.ok) throw new Error(data?.reason || 'No local history endpoint');
+        setDiskHistory((prev) => mergeHistoryProjects([prev.filter((item) => item.source === 'file'), Array.isArray(data.projects) ? data.projects : []]));
+        setHistoryNote(`Local folder: ${data.folder || '.vortex/history'}`);
+      } catch {
+        if (!alive) return;
+        setHistoryNote('No local history folder is reachable here. Use Open project file from disk.');
+      } finally {
+        if (alive) setHistoryLoading(false);
+      }
+    };
+    void load();
+    return () => { alive = false; };
+  }, [screen, demo]);
   const dumpPreview = useMemo(() => parseDump(idea), [idea]);
   const dumpFullIds = useMemo(() => new Set(dumpFills.map((f) => f.answerId)), [dumpFills]);
   const compiledBundle = useMemo<CompiledBundle>(() => ({
@@ -377,11 +420,33 @@ export default function Slice2App() {
     return () => { alive = false; };
   }, [screen, demo, context?.cwd]);
 
+  function persistHistoryProject(project: RecentProject) {
+    if (demo) return;
+    const entry = buildHistoryProject(project, compiled);
+    const save = async () => {
+      try {
+        const bridge = window.vortexDesktop;
+        if (bridge?.saveHistory) {
+          await bridge.saveHistory(entry);
+          return;
+        }
+        await fetch('/api/history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry),
+        });
+      } catch {
+        // Local history is optional: a static browser build still keeps recent projects.
+      }
+    };
+    void save();
+  }
+
   function remember(nextScreen: string, nextIdea = idea, nextAnswers = answers, nextPicks = picks) {
     if (demo) return;
     const value = nextIdea.trim();
     if (!value) return;
-    const saved = saveRecentProject({
+    const project = {
       id: projectIdFor(value, context?.cwd || ''),
       name: projectNameFromIdea(value),
       idea: value,
@@ -389,8 +454,10 @@ export default function Slice2App() {
       screen: nextScreen,
       answers: nextAnswers,
       picks: nextPicks,
-    });
+    };
+    const saved = saveRecentProject(project);
     setProjects(saved);
+    persistHistoryProject(saved[0] ?? { ...project, updatedAt: new Date().toISOString() });
   }
 
   function goHome() {
@@ -438,6 +505,52 @@ export default function Slice2App() {
     setNowTick(Date.now());
     setScreen(normalizeScreen(reopenScreen(project.screen) as Screen));
     window.scrollTo(0, 0);
+  }
+
+  function openHistoryProject(entry: HistoryProject) {
+    const baseAnswers = { ...defaultsForIdea(entry.idea), ...entry.answers, idea: entry.idea };
+    const nextPicks = { ...defaultPicks(entry.idea), ...entry.picks };
+    setIdea(entry.idea);
+    setIdeaError('');
+    setAnswers(baseAnswers);
+    setClarity(clarityBoard(baseAnswers));
+    picksTouched.current = true;
+    setPicks(nextPicks);
+    setAssumptionEdits({});
+    setUndoPick(null);
+    setQIndex(0);
+    setPendingDump(null);
+    setStyleOverride(null);
+    const saved = saveRecentProject({
+      id: entry.id,
+      name: entry.name,
+      idea: entry.idea,
+      folder: entry.folder || context?.cwd || '',
+      screen: entry.screen,
+      answers: baseAnswers,
+      picks: nextPicks,
+    });
+    setProjects(saved);
+    setNowTick(Date.now());
+    setHistoryNote(entry.source === 'file' ? `Opened local file: ${entry.fileName ?? entry.name}` : `Opened from local history: ${entry.name}`);
+    setScreen(normalizeScreen(reopenScreen(entry.screen) as Screen));
+    window.scrollTo(0, 0);
+  }
+
+  async function loadHistoryFile(file: File) {
+    try {
+      const text = await file.text();
+      const parsed = parseHistoryProject(text, 'file', file.name);
+      if (!parsed.ok) {
+        setHistoryNote(`Could not open ${file.name}: ${parsed.error}`);
+        return;
+      }
+      const entry: HistoryProject = { ...parsed.project, source: 'file', fileName: file.name, updatedAt: new Date().toISOString() };
+      setDiskHistory((prev) => mergeHistoryProjects([[entry], prev.filter((item) => item.id !== entry.id)]));
+      setHistoryNote(`Added ${file.name} from local disk. Press Open to load it.`);
+    } catch {
+      setHistoryNote(`Could not read ${file.name}.`);
+    }
   }
 
   function go(next: Screen) {
@@ -606,6 +719,50 @@ export default function Slice2App() {
           ) : (
             <p className="s0-note s0-home__empty">No projects yet. Start a new idea and it will show up here.</p>
           )}
+          <section className="s0-local" data-testid="disk-history">
+            <div className="s0-home__row">
+              <h2 className="s0-sub s0-home__sub">Past compiled projects</h2>
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => historyFileRef.current?.click()}>Open project file from disk</button>
+            </div>
+            <p className="s0-note s0-local__hint">Read from this computer’s local history folder (.vortex/history). Local only. No account, no cloud.</p>
+            {historyNote && <p className="s0-note s0-local__note" data-testid="history-note">{historyNote}</p>}
+            <input
+              ref={historyFileRef}
+              id="s0-history-file"
+              className="s0-history-file"
+              type="file"
+              accept=".json,application/json"
+              aria-label="Open a compiled project file from disk"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) void loadHistoryFile(file);
+                event.target.value = '';
+              }}
+            />
+            {historyLoading ? (
+              <p className="s0-note s0-local__note">Checking the local history folder…</p>
+            ) : diskHistory.length > 0 ? (
+              <ul className="s0-projects s0-history-list" data-testid="history-projects">
+                {diskHistory.map((entry) => (
+                  <li key={entry.id}>
+                    <button type="button" className="s0-project s0-project--history" data-history-id={entry.id} onClick={() => openHistoryProject(entry)}>
+                      <span className="s0-project__text">
+                        <strong>{entry.name}</strong>
+                        <span className="s0-meta">Last compiled {timeAgo(entry.updatedAt, nowTick)}</span>
+                      </span>
+                      <span className="s0-project__idea">{entry.idea}</span>
+                      <span className="s0-project__open">Open</span>
+                    </button>
+                    <p className="s0-note s0-history-meta">
+                      Compiled: {entry.compiled.gatesPassed}/{entry.compiled.gatesTotal} gates · style {entry.compiled.stylePackId} · domain {entry.compiled.domainPackIds[0] ?? 'generic-web-app'} · {entry.source === 'file' ? `local file ${entry.fileName ?? entry.name}` : 'local history folder'} · {entry.compiled.laneLabel}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="s0-note s0-local__empty">No compiled projects saved on this computer yet. Compile a project and it will appear here. You can also open a project file from disk.</p>
+            )}
+          </section>
         </main>
       )}
 

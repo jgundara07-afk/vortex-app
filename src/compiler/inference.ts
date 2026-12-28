@@ -17,6 +17,7 @@ import { genericScreensAndScope, redirectPlan } from './packs/domain/genericWebA
 import { learningGameScreensAndScope } from './packs/domain/learningGame.ts';
 import { musicScreensAndScope } from './packs/domain/musicLibrary.ts';
 import { bookingScreensAndScope } from './packs/domain/bookingService.ts';
+import { campaignScreensAndScope } from './packs/domain/campaignOutreach.ts';
 import { conflictNodes, detectConflicts, questionsFromConflicts } from './conflicts.ts';
 import { node, slugify, titleCase, type NodeDraft, type PackContext } from './packs/domain/common.ts';
 import { buildStylePack, chooseStylePack, SHIPPED_STYLE_PACK_IDS } from './packs/style/index.ts';
@@ -255,6 +256,10 @@ export function buildGraph(input: CompileInput): VortexGraph {
     packNodes = built.draftNodes;
   } else if (classification.domainPackIds[0] === 'booking-service') {
     const built = bookingScreensAndScope(buildCtx, ideaText);
+    architecture = built.architecture;
+    packNodes = built.draftNodes;
+  } else if (classification.domainPackIds[0] === 'campaign-outreach') {
+    const built = campaignScreensAndScope(buildCtx, ideaText);
     architecture = built.architecture;
     packNodes = built.draftNodes;
   } else {

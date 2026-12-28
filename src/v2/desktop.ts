@@ -1,5 +1,6 @@
 // Desktop shell context for the Vortex window (Tauri primary, Electron fallback).
 import type { AppShot } from './annotate.ts';
+import type { HistoryProject } from './localHistory.ts';
 // The CLI passes idea, folder, tool and out folder at launch. Nothing is sent from here.
 
 export type DesktopShell = 'tauri' | 'electron-fallback' | 'browser';
@@ -94,6 +95,10 @@ interface DesktopBridge {
   doctor?: () => Promise<DoctorResponse>;
   /** Screenshot of the built app plus its real element boxes (desktop window only). */
   appShot?: (projectDir: string) => Promise<AppShot>;
+  /** Gate 6 local compiled-project history folder (.vortex/history). Electron fallback only. */
+  listHistory?: () => Promise<{ ok: boolean; folder?: string; projects?: HistoryProject[]; error?: string }>;
+  saveHistory?: (project: HistoryProject) => Promise<{ ok: boolean; project?: HistoryProject; error?: string }>;
+  readHistory?: (id: string) => Promise<{ ok: boolean; project?: HistoryProject; error?: string }>;
   build?: BuildBridge;
 }
 

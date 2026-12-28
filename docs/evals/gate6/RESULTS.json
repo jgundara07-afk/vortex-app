@@ -1,0 +1,247 @@
+{
+  "gate": "Gate 6 turn 1",
+  "lane": "off",
+  "laneLabel": "Built from Vortex rules. No model lane ran.",
+  "note": "Deterministic compiler proof on real brief inputs only. No model lane ran; no app was built, served or run as proof here. Fixture-looking synthetic output is not shown as live.",
+  "realBriefs": [
+    {
+      "key": "avalanche-visual-prototype",
+      "name": "Avalanche Visual Prototype (Gate 4 real brief, vault sources only)",
+      "source": "real",
+      "sourceRef": "docs/dogfood/avalanche/BRIEF.json; vault 00-INBOX/Avalanche Aesthetic.md, 02-PROJECTS-QUESTS/Avalanche Positioning.md, Avalanche Writer Skill.md, Freebuff messages/Avalanche Visual Prototype/PROMPT.md",
+      "lane": "off",
+      "laneLabel": "Built from Vortex rules. No model lane ran.",
+      "labelOk": true,
+      "domain": "campaign-outreach",
+      "shape": "tracker",
+      "domainPackIds": [
+        "campaign-outreach"
+      ],
+      "stylePackIds": [
+        "avalanche-ink"
+      ],
+      "stylePackId": "avalanche-ink",
+      "genericFallback": false,
+      "scaling": "single-user",
+      "tokens": [
+        {
+          "name": "paper",
+          "hex": "#EDE6D6"
+        },
+        {
+          "name": "ink",
+          "hex": "#121212"
+        },
+        {
+          "name": "signal",
+          "hex": "#1B4D6B"
+        }
+      ],
+      "maxUiColors": 3,
+      "gates": {
+        "pass": true,
+        "passed": 28,
+        "total": 28,
+        "failed": []
+      },
+      "styleObedience": {
+        "pass": true,
+        "detail": "Avalanche black ink pack tokens, named fonts and style rules present in the prompt. Colour limit holds: maximum 3 UI colors (#EDE6D6, #121212, #1B4D6B)."
+      },
+      "hashes": {
+        "promptHash": "7e9dc92cc4aa206e",
+        "architectureHash": "d3300ac5019a2cf9"
+      },
+      "screens": [
+        "Campaign board",
+        "Next-action queue",
+        "Campaign detail and plan",
+        "Prospect and research brief",
+        "Draft review and approval",
+        "Follow-up planner",
+        "Import lists and drafts",
+        "Replies and outcomes"
+      ],
+      "hasCampaignBoard": true,
+      "hasNextActionQueue": true,
+      "hasFollowUpPlanner": true,
+      "hasDraftApproval": true,
+      "hasImportQueue": true,
+      "systemsIncludeDedupe": true,
+      "directions": [
+        "avalanche-ink",
+        "minimal-utility",
+        "editorial-paper"
+      ],
+      "proAxes": [
+        "tokens",
+        "typography",
+        "layout",
+        "material",
+        "motion",
+        "effects",
+        "sound",
+        "bans",
+        "colour-limit",
+        "references"
+      ],
+      "colourLimitAxis": [
+        "Maximum 3 UI colours: #EDE6D6, #121212, #1B4D6B"
+      ]
+    },
+    {
+      "key": "avalanche-outreach",
+      "name": "Avalanche",
+      "source": "real",
+      "sourceRef": "vault 00-INBOX/Avalanche Aesthetic.md, 02-PROJECTS-QUESTS/Avalanche Positioning.md, Avalanche Writer Skill.md, Freebuff messages/Avalanche Visual Prototype/PROMPT.md",
+      "lane": "off",
+      "laneLabel": "Built from Vortex rules. No model lane ran.",
+      "labelOk": true,
+      "domain": "campaign-outreach",
+      "shape": "tracker",
+      "domainPackIds": [
+        "campaign-outreach"
+      ],
+      "stylePackIds": [
+        "avalanche-ink"
+      ],
+      "stylePackId": "avalanche-ink",
+      "genericFallback": false,
+      "scaling": "single-user",
+      "tokens": [
+        {
+          "name": "paper",
+          "hex": "#EDE6D6"
+        },
+        {
+          "name": "ink",
+          "hex": "#121212"
+        },
+        {
+          "name": "signal",
+          "hex": "#1B4D6B"
+        }
+      ],
+      "maxUiColors": 3,
+      "gates": {
+        "pass": true,
+        "passed": 28,
+        "total": 28,
+        "failed": []
+      },
+      "styleObedience": {
+        "pass": true,
+        "detail": "Avalanche black ink pack tokens, named fonts and style rules present in the prompt. Colour limit holds: maximum 3 UI colors (#EDE6D6, #121212, #1B4D6B)."
+      },
+      "hashes": {
+        "promptHash": "80f06609ff03fb57",
+        "architectureHash": "7223573e7895b737"
+      },
+      "screens": [
+        "Campaign board",
+        "Next-action queue",
+        "Campaign detail and plan",
+        "Prospect and research brief",
+        "Draft review and approval",
+        "Follow-up planner",
+        "Import lists and drafts",
+        "Replies and outcomes"
+      ],
+      "hasCampaignBoard": true,
+      "hasNextActionQueue": true,
+      "hasFollowUpPlanner": true,
+      "hasDraftApproval": true,
+      "hasImportQueue": true,
+      "systemsIncludeDedupe": true,
+      "directions": [
+        "avalanche-ink",
+        "minimal-utility",
+        "editorial-paper"
+      ],
+      "proAxes": [
+        "tokens",
+        "typography",
+        "layout",
+        "material",
+        "motion",
+        "effects",
+        "sound",
+        "bans",
+        "colour-limit",
+        "references"
+      ],
+      "colourLimitAxis": [
+        "Maximum 3 UI colours: #EDE6D6, #121212, #1B4D6B"
+      ]
+    }
+  ],
+  "fourthColourGuard": {
+    "promptMutation": {
+      "added": "#FF00FF",
+      "pass": false,
+      "detail": "Missing: none. Colour limit FAILED: maximum 3 UI colors, found 4: #EDE6D6, #121212, #1B4D6B, #FF00FF."
+    },
+    "fourHexPalette": {
+      "pass": false,
+      "detail": "Missing: none. Colour limit FAILED: maximum 3 UI colors, found 5: #EDE6D6, #EEE8D8, #121212, #FF00FF, #B6B1A5."
+    },
+    "guardWorks": true
+  },
+  "libraryAndProAxes": {
+    "shippedDomainPacks": [
+      "learning-game",
+      "music-library",
+      "booking-service",
+      "campaign-outreach",
+      "generic-web-app"
+    ],
+    "shippedStylePackIds": [
+      "pixel-16bit",
+      "red-black-beige",
+      "analog-hardware",
+      "editorial-paper",
+      "dark-calm",
+      "bright-playful",
+      "brutalist",
+      "minimal-utility",
+      "cinematic",
+      "handmade",
+      "retro-computer",
+      "swiss-editorial",
+      "avalanche-ink"
+    ],
+    "shippedStylePacks": [
+      "pixel-16bit",
+      "red-black-beige",
+      "analog-hardware",
+      "editorial-paper",
+      "dark-calm",
+      "bright-playful",
+      "brutalist",
+      "minimal-utility",
+      "cinematic",
+      "handmade",
+      "retro-computer",
+      "swiss-editorial",
+      "avalanche-ink",
+      "default-clean"
+    ],
+    "deepStyleSpecCount": 12,
+    "campaignOutreachInDomainList": true,
+    "avalancheInkInStyleList": true,
+    "cliLane": "off",
+    "cliLaneLabel": "Built from Vortex rules. No model lane ran.",
+    "cliHasCampaignOutreach": true,
+    "cliHasAvalancheInk": true,
+    "proAxisOnAvalanche": true,
+    "proAxisValue": [
+      "Maximum 3 UI colours: #EDE6D6, #121212, #1B4D6B"
+    ],
+    "proAxisHiddenOnGeneric": true
+  },
+  "gtmOutreachFolder": {
+    "reachable": false,
+    "checked": "find /workspace /tmp /home -maxdepth 4 (directory gtm-outreach or file companies.csv): no matches",
+    "impact": "campaign-outreach pack is sourced from vault notes; gtm-outreach file/field details from the user description are labelled assumptions in the pack output."
+  }
+}

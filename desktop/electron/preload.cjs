@@ -21,6 +21,9 @@ contextBridge.exposeInMainWorld('vortexDesktop', {
   canCancel: true,
   cancel: () => ipcRenderer.send('vortex:cancel'),
   saveDesign: (markdown) => ipcRenderer.invoke('vortex:save-design', markdown),
+  listHistory: () => ipcRenderer.invoke('vortex:history-list'),
+  saveHistory: (project) => ipcRenderer.invoke('vortex:history-save', project),
+  readHistory: (id) => ipcRenderer.invoke('vortex:history-read', id),
   doctor: () => ipcRenderer.invoke('vortex:doctor'),
   appShot: (projectDir) => ipcRenderer.invoke('vortex:app-shot', projectDir),
   build: {

@@ -33,6 +33,7 @@ export { buildSubjects, PACK_ID as LEARNING_GAME_PACK_ID } from './packs/domain/
 export { PACK_ID as GENERIC_WEB_APP_PACK_ID, redirectPlan } from './packs/domain/genericWebApp.ts';
 export { PACK_ID as MUSIC_LIBRARY_PACK_ID, musicScreensAndScope } from './packs/domain/musicLibrary.ts';
 export { PACK_ID as BOOKING_SERVICE_PACK_ID, bookingScreensAndScope } from './packs/domain/bookingService.ts';
+export { PACK_ID as CAMPAIGN_OUTREACH_PACK_ID, campaignScreensAndScope } from './packs/domain/campaignOutreach.ts';
 export { buildPixel16Bit, pixelContrastPairs, contrastPrecise, ratioText } from './packs/style/pixel16bit.ts';
 export { buildDefaultStyle } from './packs/style/defaultStyle.ts';
 export { buildStylePack, SHIPPED_STYLE_PACK_IDS, STYLE_SPECS, styleSpecById, chooseStylePack } from './packs/style/index.ts';

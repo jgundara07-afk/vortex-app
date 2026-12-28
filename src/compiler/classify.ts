@@ -6,13 +6,14 @@ import type { Classification, ClassificationLabel, Confidence, RawAnswer, Signal
 import { hasSignal } from './signals.ts';
 import { chooseStylePack } from './packs/style/index.ts';
 
-export const SHIPPED_DOMAIN_PACKS = ['learning-game', 'music-library', 'booking-service', 'generic-web-app'] as const;
-export const SHIPPED_STYLE_PACKS = ['pixel-16bit', 'red-black-beige', 'analog-hardware', 'editorial-paper', 'dark-calm', 'bright-playful', 'brutalist', 'minimal-utility', 'cinematic', 'handmade', 'retro-computer', 'swiss-editorial', 'default-clean'] as const;
+export const SHIPPED_DOMAIN_PACKS = ['learning-game', 'music-library', 'booking-service', 'campaign-outreach', 'generic-web-app'] as const;
+export const SHIPPED_STYLE_PACKS = ['pixel-16bit', 'red-black-beige', 'analog-hardware', 'editorial-paper', 'dark-calm', 'bright-playful', 'brutalist', 'minimal-utility', 'cinematic', 'handmade', 'retro-computer', 'swiss-editorial', 'avalanche-ink', 'default-clean'] as const;
 
 const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[] }> = [
   { id: 'learning-game', patterns: [/\bteach|learn|study|study\w*|lesson|tutor|educat\w*|quiz\w*\b/i, /\b(game|playable|arcade|quest|level)\b/i] },
   { id: 'music-library', patterns: [/\b(music library|audio library|music player|local music|mp3|flac|lossless|audio files?|audio tracks?|vinyl rips?|play counts?|track plays?|mini-player|gapless|crossfade)\b/i], negatives: [/\bteach|learning game\b|music theory\b/i] },
   { id: 'booking-service', patterns: [/\b(book(?:ing)?\s+(?:page|system|site|form|link|app|flow|software)|appointments?|salon|barber|reservations?|no[- ]shows?|double[- ]book(?:ing|ed)?|reschedul(?:e|ing)|cancel or reschedule|book a (?:chair|slot|session|table|room|class|appointment)|reserve (?:a |the )?(?:slot|court|room|chair|table)|request (?:a )?(?:chair|slot|appointment)|availability rules|open slots?)\b/i], negatives: [/\bteach|learning game\b/i] },
+  { id: 'campaign-outreach', patterns: [/\b(cold outreach|outreach campaigns?|campaign board|campaign list|campaign tracker|next[- ]action queue|follow[- ]up (?:planning|planner|queue|sequence)|outreach queue|prospect research|research briefs?|prospect list|send queue|deliverability tracking|suppression list|reply classification|human[- ]approved batches|outreach pipeline)\b/i], negatives: [/\bworksheet|quiz|learning game\b/i] },
   { id: 'commerce-store', patterns: [/\b(store|shop|commerce|checkout|cart|sells?|ceramics|storefront|products? (?:for sale|catalog|catalogue|page|shop|store))\b/i], negatives: [/\bbooking|appointment|barber|salon|reservation\b/i] },
   { id: 'dashboard-analytics', patterns: [/\b(dashboard|analytics|metrics|chart|sales report|kpi)\b/i] },
   { id: 'social-community', patterns: [/\b(social app|community|forum|feed|book club|friends feed)\b/i] },
@@ -126,7 +127,7 @@ export function classify(answers: RawAnswer[], signals: Signal[]): Classificatio
   const domain = top?.id ?? 'generic-web-app';
   const topScore = top?.score ?? 0;
 
-  const DOMAIN_SHAPE: Record<string, string> = { 'learning-game': 'game', 'music-library': 'player', 'booking-service': 'workflow', 'commerce-store': 'storefront', 'productivity-tracker': 'tracker', 'dashboard-analytics': 'dashboard', 'creative-editor': 'editor', 'social-community': 'feed', 'portfolio-content': 'crud-app', 'media-player': 'player', 'chat-ai-tool': 'companion', 'developer-tool': 'workflow' };
+  const DOMAIN_SHAPE: Record<string, string> = { 'learning-game': 'game', 'music-library': 'player', 'booking-service': 'workflow', 'campaign-outreach': 'tracker', 'commerce-store': 'storefront', 'productivity-tracker': 'tracker', 'dashboard-analytics': 'dashboard', 'creative-editor': 'editor', 'social-community': 'feed', 'portfolio-content': 'crud-app', 'media-player': 'player', 'chat-ai-tool': 'companion', 'developer-tool': 'workflow' };
   let shape = shapeLabels[0]?.id ?? 'crud-app';
   if (DOMAIN_SHAPE[domain]) shape = DOMAIN_SHAPE[domain];
 

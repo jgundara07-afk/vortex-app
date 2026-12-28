@@ -11,6 +11,8 @@ import { TASTE_LIMIT, tasteToday } from './src/v2/taste.ts';
 import { addTaste, loadTaste, removeTaste } from './src/v2/tasteStore.ts';
 import { clearTeam, importTeamFromFile, loadTeam, previewTeamFromFile, writeTeamExport } from './src/v2/teamStore.ts';
 import { clearInstalledPacks, listMarketplace, recordInstalledPack, uninstallPack } from './src/v2/marketplaceStore.ts';
+import { HISTORY_FOLDER, parseHistoryProject } from './src/v2/localHistory.ts';
+import { listHistoryProjects, saveHistoryProject } from './src/v2/historyStore.ts';
 
 interface ReqLike {
   method?: string;
@@ -48,7 +50,8 @@ function freeLanePlugin(): Plugin {
       path !== '/api/skillopt' &&
       path !== '/api/taste' &&
       path !== '/api/team' &&
-      path !== '/api/marketplace'
+      path !== '/api/marketplace' &&
+      path !== '/api/history'
     ) {
       next();
       return;
@@ -77,6 +80,15 @@ function freeLanePlugin(): Plugin {
       }
       return;
     }
+    if (path === '/api/history' && req.method === 'GET') {
+      try {
+        res.end(JSON.stringify({ ok: true, folder: HISTORY_FOLDER, projects: listHistoryProjects(process.cwd()) }));
+      } catch (error) {
+        res.statusCode = 500;
+        res.end(JSON.stringify({ ok: false, reason: error instanceof Error ? error.message : 'Could not read the local history folder.' }));
+      }
+      return;
+    }
     if (req.method !== 'POST') {
       res.statusCode = 405;
       res.end(JSON.stringify({ ok: false, reason: 'POST only' }));
@@ -86,7 +98,7 @@ function freeLanePlugin(): Plugin {
     let tooBig = false;
     req.on('data', (chunk) => {
       body += chunk.toString();
-      if (body.length > 120000) tooBig = true;
+      if (body.length > (path === '/api/history' ? 1600000 : 120000)) tooBig = true;
     });
     req.on('end', () => {
       void (async () => {
@@ -116,6 +128,7 @@ function freeLanePlugin(): Plugin {
           file?: unknown;
           source?: unknown;
           id?: unknown;
+          project?: unknown;
         } = {};
         try {
           parsedBody = JSON.parse(body || '{}') as typeof parsedBody;
@@ -123,6 +136,23 @@ function freeLanePlugin(): Plugin {
         } catch {
           res.statusCode = 400;
           res.end(JSON.stringify({ ok: false, reason: 'bad json' }));
+          return;
+        }
+        if (path === '/api/history') {
+          const payload = parsedBody.project && typeof parsedBody.project === 'object' ? JSON.stringify(parsedBody.project) : body;
+          const parsed = parseHistoryProject(payload, 'file');
+          if (!parsed.ok) {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ ok: false, reason: parsed.error }));
+            return;
+          }
+          const saved = saveHistoryProject(process.cwd(), parsed.project);
+          if (!saved.ok) {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ ok: false, reason: saved.error || 'Could not save the local history entry.' }));
+            return;
+          }
+          res.end(JSON.stringify({ ok: true, project: saved.project }));
           return;
         }
         if (path === '/api/marketplace') {

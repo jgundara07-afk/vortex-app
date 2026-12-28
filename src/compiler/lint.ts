@@ -163,6 +163,7 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
   const commands = promptMd.match(/`(?:npm|node|npx) [^`]+`/g) ?? [];
   const entityLines = promptMd.split('\n').filter((line) => /^- [A-Z][A-Za-z]+ \{ .+: .+ \}/.test(line));
   const stateLines = promptMd.split('\n').filter((line) => /states .+Transitions:/.test(line));
+  const chosenSpec = stylePackIds.length ? styleSpecById(stylePackIds[0]) : undefined;
 
   if (options.redirect) {
     const redirectWords = words(promptMd).length;
@@ -172,13 +173,13 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
     const fakeApp = /five screens|app shell with|bookings? appear|track library is|screens: [1-9]|5 screens/i.test(promptMd);
     add('no-fake-app', 'Non-software idea never produces a fake app claim', !fakeApp, true, fakeApp ? 'Prompt claims app screens or app systems for a non-software idea.' : 'No app screens, app systems or app-shell claims in the prompt.');
   } else {
-    const coherent = hexes.size >= 6 && ratios.length >= 3 && sizes.length >= 4 && commands.length >= 3;
-    add('specificity-coherence', 'Design, data and command specifics are coherent', coherent, true, `Hex tokens: ${hexes.size}; contrast ratios: ${ratios.length}; px/ms values: ${sizes.length}; exact commands: ${commands.length}.`);
+    const minHexes = chosenSpec?.maxUiColors ? Math.min(6, chosenSpec.maxUiColors) : 6;
+    const coherent = hexes.size >= minHexes && ratios.length >= 3 && sizes.length >= 4 && commands.length >= 3;
+    add('specificity-coherence', 'Design, data and command specifics are coherent', coherent, true, `Hex tokens: ${hexes.size} (minimum ${minHexes}); contrast ratios: ${ratios.length}; px/ms values: ${sizes.length}; exact commands: ${commands.length}.`);
     const stateOk = entityLines.length >= 4 && stateLines.length >= 1;
     add('data-structure', 'Entities have fields and a state machine exists', stateOk, true, `Entities with fields: ${entityLines.length}; state machines: ${stateLines.length}.`);
   }
 
-  const chosenSpec = stylePackIds.length ? styleSpecById(stylePackIds[0]) : undefined;
   if (pixel) {
     const required = ['480 by 270', 'Press Start 2P', '16 by 16', 'hud', ...(options.paletteOverride ? [] : ['#F2B544']), 'pixelated', 'chiptune', 'nunito', 'contrast'];
     const missingStyle = hasAll(promptMd, required);
@@ -187,7 +188,15 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
   } else if (chosenSpec) {
     const requiredStyle = options.paletteOverride ? chosenSpec.required.filter((r) => !/^#[0-9A-Fa-f]{6}$/.test(r)) : chosenSpec.required;
     const missingStyle = hasAll(promptMd, requiredStyle);
-    add('style-obedience', `${chosenSpec.name} style is translated: tokens, named type and look rules present`, missingStyle.length === 0, true, missingStyle.length ? `Missing: ${missingStyle.join(', ')}.` : `${chosenSpec.name} pack tokens, named fonts and style rules present in the prompt.`);
+    // A hard colour ceiling counts distinct hexes in generated prompt content, not the locked user answers.
+    const bodyHexes = [...new Set((bodyWithoutKnownAnswers(promptMd).match(/#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b/g) ?? []).map((h) => h.toUpperCase()))];
+    const overColorLimit = Boolean(chosenSpec.maxUiColors && bodyHexes.length > chosenSpec.maxUiColors);
+    const colorDetail = chosenSpec.maxUiColors
+      ? overColorLimit
+        ? ` Colour limit FAILED: maximum ${chosenSpec.maxUiColors} UI colors, found ${bodyHexes.length}: ${bodyHexes.join(', ')}.`
+        : ` Colour limit holds: maximum ${chosenSpec.maxUiColors} UI colors (${bodyHexes.join(', ')}).`
+      : '';
+    add('style-obedience', `${chosenSpec.name} style is translated: tokens, named type and look rules present`, missingStyle.length === 0 && !overColorLimit, true, missingStyle.length || overColorLimit ? `Missing: ${missingStyle.join(', ') || 'none'}.${colorDetail}` : `${chosenSpec.name} pack tokens, named fonts and style rules present in the prompt.${colorDetail}`);
   } else {
     const hasTokens = hexes.size >= 4 && /Typography|font/i.test(promptMd);
     add('style-obedience', 'Default style has tokens and named type', hasTokens, true, hasTokens ? 'Tokens and named type present for the labelled default style.' : 'Missing tokens or named type.');

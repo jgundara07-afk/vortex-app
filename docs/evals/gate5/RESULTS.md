@@ -2,7 +2,7 @@
 
 Lane: off. Built from Vortex rules. No model lane ran.
 
-Seed: 20261228. Two full runs. Run 1 hash: `0f4d681ce3748fb82a14d0e01a185839723657c941297335886b51dfa36b1f09`. Run 2 hash: `0f4d681ce3748fb82a14d0e01a185839723657c941297335886b51dfa36b1f09`. Identical: **yes**.
+Seed: 20261228. Two full runs. Run 1 hash: `ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d`. Run 2 hash: `ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d`. Identical: **yes**.
 
 Score formula: `70 * (existing gates passed / existing gates total) + 30 * (judge rules passed / 6)`. Pass needs every existing gate and all six judge rules.
 
@@ -61,7 +61,7 @@ Before/after details for the two turn 2 fixes are in `HELDOUT-BEFORE-AFTER.md`.
 | allotment-forum | synthetic | social community | Builder | multi-user | social-community/feed -> generic-web-app (fallback) | handmade | 100 | 29/29 | 6/6 | PASS |
 | architecture-studio-portfolio | synthetic | portfolio | Pro | multi-user | portfolio-content/crud-app -> generic-web-app (fallback) | swiss-editorial | 100 | 28/28 | 6/6 | PASS |
 | art-print-marketplace | synthetic | marketplace | Builder | multi-user | commerce-store/storefront -> generic-web-app (fallback) | editorial-paper | 100 | 28/28 | 6/6 | PASS |
-| avalanche-outreach | real | outreach | Builder | single-user | generic-web-app/crud-app -> generic-web-app (fallback) | default-clean | 100 | 27/27 | 6/6 | PASS |
+| avalanche-outreach | real | outreach | Builder | single-user | campaign-outreach/tracker -> campaign-outreach | avalanche-ink | 100 | 28/28 | 6/6 | PASS |
 | bike-marketplace | synthetic | marketplace | Builder | multi-user | generic-web-app/crud-app -> generic-web-app (fallback) | minimal-utility | 100 | 28/28 | 6/6 | PASS |
 | book-club-tracker | synthetic | reading tracker | Builder | multi-user | productivity-tracker/tracker -> generic-web-app (fallback) | editorial-paper | 100 | 28/28 | 6/6 | PASS |
 | budget-expense-tracker | synthetic | finance | Beginner | single-user | finance/tracker -> generic-web-app (fallback) | minimal-utility | 100 | 29/29 | 6/6 | PASS |

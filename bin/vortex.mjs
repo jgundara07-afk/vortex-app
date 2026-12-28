@@ -25,6 +25,8 @@ import {
 import { runTui, tryClipboard } from '../src/v13/tui.ts';
 import { writeReferencePack } from '../src/v13/pack.ts';
 import { iterationContext, saveIteration, translateAsk, undoLast } from '../src/v13/iterate.ts';
+import { SHIPPED_STYLE_PACK_IDS, STYLE_SPECS } from '../src/compiler/packs/style/index.ts';
+import { SHIPPED_DOMAIN_PACKS } from '../src/compiler/classify.ts';
 
 const HELP = `vortex ${VORTEX_VERSION} - turn a rough idea into a full PRD and developer prompt in a desktop app window
 
@@ -37,6 +39,7 @@ Usage:
   vortex launch --tool <tool> --idea "<idea>" --return-file .vortex/VORTEX-PROMPT.md
   vortex iterate [options]            Iteration mode in this project: one simple ask becomes one delta
   vortex doctor                       check Node, PATH, library, taste, model lane and adapters
+  vortex packs [--json]               list shipped domain packs and style packs from the compiler library
   vortex install --all                write slash and skill adapters for OpenCode, Claude Code, Codex, Freebuff
 
 Run options:
@@ -197,7 +200,7 @@ function parse(argv) {
     } else if (arg.startsWith('--') && ADAPTER_TOOLS.includes(arg.slice(2))) opts.flags.add(arg.slice(2));
     else if (arg === '--all') opts.flags.add('all');
     else if (arg.startsWith('-')) fail(`unknown option ${arg}. Run with --help.`);
-    else if (opts.command === null && ['run', 'doctor', 'install', 'launch', 'app', 'iterate'].includes(arg)) opts.command = arg;
+    else if (opts.command === null && ['run', 'doctor', 'packs', 'install', 'launch', 'app', 'iterate'].includes(arg)) opts.command = arg;
     else opts.words.push(arg);
   }
   if (opts.command === null) opts.command = 'app';
@@ -426,6 +429,44 @@ function runNonInteractive(opts) {
     }
   }
   process.exit(compiled.lint.pass ? 0 : 3);
+}
+
+// ---------- packs ----------
+function runPacks() {
+  const jsonMode = process.argv.includes('--json');
+  const domainDescriptions = {
+    'learning-game': 'learning game with quests, hints and effort rewards',
+    'music-library': 'owned music library and player',
+    'booking-service': 'service booking and day list',
+    'campaign-outreach': 'campaign board, next-action queue and follow-up planning for cold outreach',
+    'generic-web-app': 'honest generic fallback when no specific domain pack matches',
+  };
+  const payload = {
+    lane: 'off',
+    laneLabel: 'Built from Vortex rules. No model lane ran.',
+    domainPacks: SHIPPED_DOMAIN_PACKS.map((id) => ({ id, description: domainDescriptions[id] || 'shipped domain pack' })),
+    stylePacks: SHIPPED_STYLE_PACK_IDS.map((id) => {
+      const spec = STYLE_SPECS.find((entry) => entry.id === id);
+      return spec
+        ? { id, name: spec.name, maxUiColors: spec.maxUiColors ?? null, colours: spec.tokens.map((token) => token[1]) }
+        : { id, name: id === 'pixel-16bit' ? 'Pixel 16-bit platformer' : 'Labelled default clean', maxUiColors: null, colours: [] };
+    }),
+  };
+  if (jsonMode) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+  console.log('Vortex shipped packs');
+  console.log(payload.laneLabel);
+  console.log('');
+  console.log(`Domain packs (${payload.domainPacks.length}):`);
+  for (const pack of payload.domainPacks) console.log(`- ${pack.id}: ${pack.description}`);
+  console.log('');
+  console.log(`Style packs (${payload.stylePacks.length}):`);
+  for (const pack of payload.stylePacks) {
+    const limit = pack.maxUiColors ? ` (maximum ${pack.maxUiColors} UI colours: ${pack.colours.join(', ')})` : '';
+    console.log(`- ${pack.id}: ${pack.name}${limit}`);
+  }
 }
 
 // ---------- doctor ----------
@@ -707,6 +748,8 @@ if (opts.command === 'run') {
   runIterate(opts);
 } else if (opts.command === 'doctor') {
   runDoctor();
+} else if (opts.command === 'packs') {
+  runPacks();
 } else if (opts.command === 'install') {
   try {
     await runInstall(opts);

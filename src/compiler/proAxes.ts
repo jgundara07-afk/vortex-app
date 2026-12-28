@@ -25,6 +25,7 @@ const CANDIDATE_AXES: Array<{ id: string; label: string; read: (d: DesignGraph) 
   { id: 'effects', label: 'Effects', read: (d) => d.effects },
   { id: 'sound', label: 'Sound', read: (d) => d.sound },
   { id: 'bans', label: 'Bans', read: (d) => d.bans },
+  { id: 'colour-limit', label: 'UI colour limit', read: (d) => (d.maxUiColors ? [`Maximum ${d.maxUiColors} UI colours: ${d.tokens.map((t) => t.hex).join(', ')}`] : []) },
   { id: 'pixel-assets', label: 'Pixel tile and sprite pipeline', read: (d) => (d.packId === 'pixel-16bit' ? d.assetPipeline : []) },
   { id: 'references', label: 'Reference records', read: (d) => d.references.map((r) => `${r.name}: ${r.assumption ?? ''}`) },
 ];

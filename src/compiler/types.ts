@@ -301,6 +301,8 @@ export interface DesignGraph {
   /** Every palette value says whether it is explicit (user hex/words/image) or comes from the style pack. */
   paletteProvenance?: Array<{ name: string; hex: string; provenance: 'explicit' | 'style-pack'; source: string }>;
   paletteMode?: 'style-pack' | 'custom-hex' | 'describe' | 'extract';
+  /** Hard UI colour ceiling for packs that limit the palette (e.g. Avalanche: 3 UI colours). */
+  maxUiColors?: number;
   /** Known clashes with other packs or domains and which side yields. */
   compatConflicts?: string[];
   /** One reproducible eval brief for this style pack. */

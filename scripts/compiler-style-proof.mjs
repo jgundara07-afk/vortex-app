@@ -30,6 +30,7 @@ const CUES = {
   'handmade': 'handmade craft paper workshop',
   'retro-computer': 'retro computer beige desktop',
   'swiss-editorial': 'swiss editorial grid poster',
+  'avalanche-ink': 'black-ink, weathered-print, goggles, maximum three UI colors',
 };
 
 const lines = [];
@@ -45,7 +46,7 @@ const write = (name, text) => {
   writeFileSync(target, text, 'utf8');
 };
 
-pass('style/count', SHIPPED_STYLE_PACK_IDS.length === 12 && STYLE_SPECS.length === 11, `12 shipped: pixel-16bit + ${STYLE_SPECS.length} deep packs (${SHIPPED_STYLE_PACK_IDS.slice(1).join(', ')})`);
+pass('style/count', SHIPPED_STYLE_PACK_IDS.length === 13 && STYLE_SPECS.length === 12, `13 shipped: pixel-16bit + ${STYLE_SPECS.length} deep packs (${SHIPPED_STYLE_PACK_IDS.slice(1).join(', ')})`);
 pass('style/red-black-beige-present', SHIPPED_STYLE_PACK_IDS.includes('red-black-beige') && /red/i.test(styleSpecById('red-black-beige')?.aestheticName ?? ''), `${styleSpecById('red-black-beige')?.name}: palette ${styleSpecById('red-black-beige')?.paletteName}`);
 
 const pixel = buildStylePack('pixel-16bit');
@@ -71,7 +72,7 @@ for (const spec of STYLE_SPECS) {
     lint: run.lint.pass,
     provenance: provenanceProblems(g.nodes, g.answers).length === 0,
     references: design.references.length >= 3 && design.references.every((r) => /reference record/.test(r.role) && /Do not copy/i.test(r.doNotClone)),
-    tokens: design.tokens.length >= 4 && design.contrastPairs.filter((p) => !/large|non-text|below 4\.5/i.test(p.use)).every((p) => parseFloat(p.ratio) >= 4.5),
+    tokens: (spec.maxUiColors ? design.tokens.length === spec.maxUiColors : design.tokens.length >= 4) && design.contrastPairs.filter((p) => !/large|non-text|below 4\.5/i.test(p.use)).every((p) => parseFloat(p.ratio) >= 4.5),
     typeRoles: ['Display', 'Body', 'Label'].every((role) => design.typography.some((t) => t.role === role && t.font && t.licence)),
     layoutMaterialMotion: design.layout.length >= 2 && design.material.length >= 2 && design.motion.length >= 2 && design.effects.length >= 1 && design.sound.length >= 1,
     bans: design.bans.length >= 2,

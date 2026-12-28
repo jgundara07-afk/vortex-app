@@ -147,6 +147,104 @@ ipcMain.handle('vortex:save-design', async (_event, markdown) => {
   }
 });
 
+// ---- Gate 6 local compiled-project history. Plain JSON files in <cwd>/.vortex/history. No network. ----
+const HISTORY_DIR = path.join(cwd, '.vortex', 'history');
+const HISTORY_LIMIT = 50;
+const HISTORY_FILE_LIMIT = 2000000;
+const HISTORY_LANE_LABEL = 'Built from Vortex rules. No model lane ran.';
+
+function historyStem(id) {
+  const text = String(id || '');
+  const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'project';
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return `${slug}-${hash.toString(16).padStart(8, '0')}`;
+}
+function safeHistoryFile(fileName) {
+  return typeof fileName === 'string' && /^[a-z0-9][a-z0-9-]{0,79}\.json$/i.test(fileName) && !fileName.includes('..');
+}
+function record(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+function validHistoryEntry(raw) {
+  if (!record(raw) || raw.version !== 1) return false;
+  if (typeof raw.id !== 'string' || !raw.id.trim() || raw.id.length > 200) return false;
+  if (typeof raw.name !== 'string' || !raw.name.trim() || raw.name.length > 120) return false;
+  if (typeof raw.idea !== 'string' || raw.idea.length > 2000) return false;
+  if (typeof raw.folder !== 'string' || raw.folder.length > 500) return false;
+  if (typeof raw.screen !== 'string' || raw.screen.length > 60) return false;
+  if (typeof raw.updatedAt !== 'string' || !Number.isFinite(Date.parse(raw.updatedAt))) return false;
+  if (!record(raw.answers) || !record(raw.picks) || !record(raw.compiled)) return false;
+  const c = raw.compiled;
+  if (typeof c.promptMd !== 'string' || c.promptMd.length > 500000 || typeof c.architectureMd !== 'string' || c.architectureMd.length > 500000) return false;
+  if (typeof c.designMd !== 'string' || c.designMd.length > 300000 || typeof c.inferenceJson !== 'string' || c.inferenceJson.length > 600000) return false;
+  if (typeof c.promptHash !== 'string' || typeof c.architectureHash !== 'string') return false;
+  if (!Array.isArray(c.domainPackIds) || !c.domainPackIds.every((id) => typeof id === 'string')) return false;
+  if (typeof c.stylePackId !== 'string' || !c.stylePackId.trim()) return false;
+  if (typeof c.gatesPassed !== 'number' || !Number.isFinite(c.gatesPassed) || c.gatesPassed < 0 || typeof c.gatesTotal !== 'number' || !Number.isFinite(c.gatesTotal) || c.gatesTotal < 0) return false;
+  if (c.laneLabel !== HISTORY_LANE_LABEL) return false;
+  return true;
+}
+function readHistoryEntries() {
+  if (!fs.existsSync(HISTORY_DIR)) return [];
+  let names = [];
+  try { names = fs.readdirSync(HISTORY_DIR).filter((name) => safeHistoryFile(name)).sort(); } catch { return []; }
+  const byId = new Map();
+  for (const fileName of names) {
+    try {
+      const text = fs.readFileSync(path.join(HISTORY_DIR, fileName), 'utf8');
+      if (text.length > HISTORY_FILE_LIMIT) continue;
+      const raw = JSON.parse(text);
+      if (!validHistoryEntry(raw)) continue;
+      const entry = { ...raw, source: 'disk', fileName };
+      const current = byId.get(entry.id);
+      if (!current || Date.parse(entry.updatedAt) > Date.parse(current.updatedAt)) byId.set(entry.id, entry);
+    } catch { /* skip malformed file */ }
+  }
+  return [...byId.values()].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)).slice(0, HISTORY_LIMIT);
+}
+
+ipcMain.handle('vortex:history-list', async () => {
+  try {
+    return { ok: true, folder: '.vortex/history', projects: readHistoryEntries() };
+  } catch (error) {
+    return { ok: false, folder: '.vortex/history', projects: [], error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
+ipcMain.handle('vortex:history-save', async (_event, entry) => {
+  let text = '';
+  try { text = JSON.stringify(entry); } catch { return { ok: false, error: 'The project could not be written as JSON.' }; }
+  if (text.length > HISTORY_FILE_LIMIT || !validHistoryEntry(entry)) return { ok: false, error: 'The project history entry is not valid.' };
+  const fileName = `${historyStem(entry.id)}.json`;
+  if (!safeHistoryFile(fileName)) return { ok: false, error: 'The project id cannot make a safe local file name.' };
+  try {
+    fs.mkdirSync(HISTORY_DIR, { recursive: true });
+    const project = { ...entry, source: 'disk', fileName };
+    fs.writeFileSync(path.join(HISTORY_DIR, fileName), `${JSON.stringify(project, null, 2)}\n`, 'utf8');
+    const entries = readHistoryEntries();
+    for (const old of entries.slice(HISTORY_LIMIT)) {
+      if (safeHistoryFile(old.fileName)) fs.rmSync(path.join(HISTORY_DIR, old.fileName), { force: true });
+    }
+    return { ok: true, project: readHistoryEntries().find((item) => item.id === project.id) || project };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
+ipcMain.handle('vortex:history-read', async (_event, id) => {
+  if (typeof id !== 'string' || !id || id.length > 200) return { ok: false, error: 'The project id is not valid.' };
+  try {
+    const project = readHistoryEntries().find((item) => item.id === id);
+    return project ? { ok: true, project } : { ok: false, error: 'That project is not in the local history folder.' };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
 // ---- Slice 3 build loop bridge. All writes go through build-core.mjs and stay inside the chosen folder. ----
 let activeBuild = null; // { controller, sender }
 function buildCore() {

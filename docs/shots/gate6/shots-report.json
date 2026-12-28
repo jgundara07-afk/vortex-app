@@ -1,0 +1,49 @@
+{
+  "lane": "off",
+  "laneLabel": "Built from Vortex rules. No model lane ran.",
+  "note": "Screenshots captured in the cloud preview browser against the local Vite dev server on port 3006. The local history folder was seeded by deterministic compilation of two real Avalanche briefs (28/28 gates each). The Home list is real local-disk history retrieval, not fixture output shown as live.",
+  "sizes": {
+    "1440": {
+      "viewport": "1440x900",
+      "shots": [
+        "docs/shots/gate6/1440-home-history.png"
+      ],
+      "checked": {
+        "screen": "home",
+        "title": "Past compiled projects",
+        "localOnlyNote": true,
+        "laneLabel": true,
+        "campaignOutreachVisible": true,
+        "avalancheInkVisible": true,
+        "entries": [
+          "gate6-visual-prototype",
+          "gate6-outreach"
+        ],
+        "horizontalOverflow": false
+      }
+    },
+    "375": {
+      "viewport": "375x812",
+      "shots": [
+        "docs/shots/gate6/375-home-history.png",
+        "docs/shots/gate6/375-opened-project.png"
+      ],
+      "checked": {
+        "screen": "home",
+        "title": "Past compiled projects",
+        "localOnlyNote": true,
+        "laneLabel": true,
+        "campaignOutreachVisible": true,
+        "avalancheInkVisible": true,
+        "entries": [
+          "gate6-visual-prototype",
+          "gate6-outreach"
+        ],
+        "horizontalOverflow": false,
+        "openRestoresScreen": "plan",
+        "openShowsAvalancheAnd28Of28Gates": true,
+        "openShowsLaneLabel": true
+      }
+    }
+  }
+}

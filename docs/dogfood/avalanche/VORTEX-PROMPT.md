@@ -2,9 +2,9 @@
 
 FULL VORTEX PROMPT: Avalanche
 
-You are the builder of Avalanche: Avalanche: a small, honest web app planned from the generic-web-app fallback pack because the matching domain pack is not shipped yet. No domain specificity claimed: domain rules come only from the answers as labelled assumptions. Quality bar: the main job works end to end at 1440 and 375 with saved data that survives reload.
+You are the builder of Avalanche: Avalanche: a local campaign desk that keeps sourced outreach research, human-approved drafts, next actions and follow-ups in one place so nothing is forgotten and no message is sent without a deliberate human decision.
 
-Roles on this build: frontend engineer, product designer, accessible web engineer. Quality bar: the main job works end to end at 1440 and 375, saved data survives reload and export/import, and every error shows a plain recovery message. Zero placeholders, zero TODOs, full error handling and honest labels for fixtures and stubs. Every screen has empty, loading, error and success states.
+Roles on this build: frontend engineer, campaign operations designer, accessible web engineer, QA engineer for import and dedupe rules. Quality bar: the main job works end to end at 1440 and 375, saved data survives reload and export/import, and every error shows a plain recovery message. Zero placeholders, zero TODOs, full error handling and honest labels for fixtures and stubs. Every screen has empty, loading, error and success states.
 
 # PHASE 0: GATEKEEPER / ASSUMPTIONS
 
@@ -29,174 +29,212 @@ Inferred defaults, editable in readback:
 4. Import validates schema and checksum before replacing data and keeps a backup.
 
 Editable assumptions, labeled with provenance, never presented as user intent:
-- Generic domain fallback (no domain specificity claimed) (default / assumption, rule generic-web-app:fallback): No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.
-- Product shape inferred from answers (default / assumption, rule generic-web-app:fallback): Product shape inferred as a small web app; editable in readback. No domain specificity claimed.
+- gtm-outreach folder shape is unverified (default / assumption, rule campaign-outreach:gtm-import): The gtm-outreach folder was not reachable in this environment. File names companies.csv, research/<slug>.json, state/outbox.json, out/queue.csv, out/queue.md and the run.py flow come from the user description and stay labelled assumptions until real files are checked.
+- Voice profile default (default / assumption, rule campaign-outreach:voice): Default voice profile is cold for strangers and formal for established contacts, with the Writer Skill rules as guardrails; editable per campaign and recipient.
 
 Clarifying budget: at most three questions total across the whole flow. Everything unresolved in the answers is an editable assumption in readback, never a silent default presented as user intent.
 
 # PRD
 
-Problem: The person has one repeated job to do and wants a clear, fast tool without filler or account friction.
+Problem: Individual outreach scatters across documents, spreadsheets and inbox drafts; good prospects lose their follow-up, bulk tools reward volume, and it is easy to send a stale draft that was edited after approval.
 
-Users: Primary: You first, then anyone who opens the exported data or shares the screen. Secondary: Anyone who opens the exported data file or a shared screen.
+Users: Primary: One person running their own cold outreach: a student, founder or creator working from their own contacts and laptop. Jatin is user zero, by name only, with no invented private data. Secondary: No team workspace in version one. Later, a small team could share campaigns with roles, but only if the brief asks for shared access.
 
-Goal: Open the app, finish the main job in a few clicks, and find the saved data again after a reload. Domain note: generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed. No domain specificity claimed.
+Goal: Open one board, see the next human action, approve the exact words, and never lose a follow-up or send to a duplicate or suppressed person.
 
-Success: Done means the measurable checks below pass: Create an item from the empty state and see it in the list after a reload. Edit and delete an item with confirmation; deleted items leave the list and do not return after reload. Search and sort are deterministic on the whole saved set. Invalid input shows a plain message and never saves.
+Success: Done means the measurable checks below pass: Campaign board lists campaigns by status and selecting a campaign opens its detail panel. Checking off the first next action marks it done, writes a timestamp and produces the next due action. Importing two rows with the same site skips the second with a duplicate-site reason and never merges records. Importing two rows with the same verified person key skips the second with a duplicate-person reason.
 
-Anti-vision: fake sample data or placeholder rows; silent data loss; hard-coded demo numbers; volume cannons: no 200k emails/mo; side domains; autopilot; invented metrics; Google Docs with cold templates; AI-slop emails; sending without human approval; invented personalization
+Anti-vision: Automatic sending without a human approving the exact text; Bulk volume cannon features such as 200k monthly sends or side domains; Invented personalization, metrics, replies or case studies; Silent merge of duplicate companies or people; Sending to suppressed or opted-out contacts; Unscraped private contact data or guessed email addresses; volume cannons: no 200k emails/mo; side domains; autopilot; invented metrics; Google Docs with cold templates; AI-slop emails; sending without human approval; invented personalization
 
 Journeys:
-- first-run: Open home -> Read one-sentence purpose -> Create first item -> See it in the list. Failure path: Save failure shows a plain retry message and keeps the typed values.
-- returning: Open home -> List restores saved items -> Search or open detail -> Edit and save. Failure path: Corrupted data shows recovery with backup, never a silent wipe.
-- export: Open settings -> Export JSON -> Import on another browser -> Validation confirms data. Failure path: Invalid file keeps the existing data and shows the reason.
+- campaign-run: Create a campaign with one ask and a voice profile -> Add a prospect with a sourced research brief -> Write or import a draft and clear anti-slop checks -> Approve exact text, then mark it sent manually -> Check off the follow-up due after 4 business days -> Log the reply and close or update the campaign. Failure path: If a draft was edited after approval, the send step stays blocked until the exact text is approved again.
+- import-run: Import companies.csv, research files and outbox.json from a local folder -> Review duplicate site and duplicate person skips -> Confirm hand-edited outbox drafts win -> Write out/queue.csv and out/queue.md -> Approve drafts and work the next-action queue. Failure path: A malformed file or duplicate row stops that row with a plain reason; it never wipes existing data or merges people.
+- reply-stop: A sent prospect receives a reply -> Log the reply in Replies and outcomes -> Every scheduled follow-up for that prospect stops -> Update campaign status when all due actions are done. Failure path: If a reply arrives after queueing, the stock follow-up action is cancelled before any send.
 
 Requirements:
-- Home (primary action: Open the main list or create the first item.)
-- Main list (primary action: Select an item or create a new one.)
-- Detail (primary action: Edit or delete the item.)
-- Create or edit form (primary action: Save the item.)
-- Settings (primary action: Export, import or reset data.)
+- Campaign board (primary action: Select a campaign or move it to its next status.)
+- Next-action queue (primary action: Check off the next action or open the prospect it belongs to.)
+- Campaign detail and plan (primary action: Edit the campaign plan or add a researched prospect.)
+- Prospect and research brief (primary action: Save a sourced research brief or mark a missing fact as unknown.)
+- Draft review and approval (primary action: Approve the exact text for the send queue or send it back for changes.)
+- Follow-up planner (primary action: Schedule, mark sent, or close a follow-up.)
+- Import lists and drafts (primary action: Preview the deduped queue and write queue.csv and queue.md.)
+- Replies and outcomes (primary action: Log a reply or outcome and stop follow-ups where required.)
 
 Non-functional:
-- Accessibility: Every action is a real DOM control in logical focus order with a visible focus ring.
-- Accessibility: An aria-live="polite" region announces saves, errors and list changes.
-- Accessibility: Error states use text plus icon plus color, never color alone. Text scales to 150 percent at 375px. Touch targets at least 48px. Motion respects reduced motion.
-- Performance: First screen under 2 seconds on a mid-tier phone connection, no layout shift when saving, bundle under 400 KB gzipped, list renders 500 items without visible lag.
+- Accessibility: Every action is a real DOM control in logical focus order with a visible focus ring; status is shown with text and icon, never colour alone.
+- Accessibility: An aria-live="polite" region announces approval changes, duplicate skips, queue exports and stop-rule changes.
+- Accessibility: At 375px the campaign board stacks into one status list and tables scroll or become cards without overlap; touch targets are at least 44px and text scales to 150 percent.
+- Performance: First screen under 2 seconds on a mid-tier phone connection, queue build for 500 prospects under 100ms locally, no layout shift when a check-off updates the list, bundle under 450 KB gzipped.
 
 Out:
-- Later (out of this build): accounts
-- Later (out of this build): cloud sync
-- Later (out of this build): multiplayer
-- Later (out of this build): payments
-- Later (out of this build): native mobile apps
-- Never: fake sample data or placeholder rows
-- Never: silent data loss
-- Never: hard-coded demo numbers
+- Later (out of this build): Optional email provider connection after explicit approval
+- Later (out of this build): Shared team workspace with roles and audit log
+- Later (out of this build): Calendar integration for follow-up reminders
+- Later (out of this build): Voice sample learning loop from approved finals
+- Never: Automatic sending without a human approving the exact text
+- Never: Bulk volume cannon features such as 200k monthly sends or side domains
+- Never: Invented personalization, metrics, replies or case studies
+- Never: Silent merge of duplicate companies or people
+- Never: Sending to suppressed or opted-out contacts
+- Never: Unscraped private contact data or guessed email addresses
 
 # 1. STRICT TECH STACK & DEPENDENCIES
 
-- Runtime: Browser static site: Node 22 LTS for tooling, no backend
-- app shell and static build: React 19 + TypeScript 5 strict + Vite 6. Why: Fast static build that runs on any static host with no backend. Licence: MIT. Rejected: Next.js server rendering. Revisit trigger: Revisit only if server features become required.
-- state store: Zustand 5. Why: Small store with one clear slice for data and one for UI state. Licence: MIT. Rejected: Redux Toolkit. Revisit trigger: None for version one.
-- persistence: IndexedDB through a typed wrapper; localStorage only for a version pointer. Why: Survives reloads and works offline with no account. Licence: MIT. Rejected: remote database, localStorage as the only store. Revisit trigger: Revisit if sync is requested later.
-- tests: Vitest + Playwright. Why: Unit rules plus a real browser flow at 1440 and 375. Licence: MIT. Rejected: Jest, Cypress. Revisit trigger: None for version one.
-- styling: CSS variables and plain CSS modules. Why: Tokens stay visible and small; no component library default. Licence: MIT. Rejected: Tailwind default, UI kit. Revisit trigger: None for version one.
-- Rejected as a default: Next.js server rendering for version one; remote database before sync is requested; UI kit default
+- Runtime: Browser static site: React 19, TypeScript 5 strict, Vite 6, no backend and no automatic email sending. Optional local JSON/CSV files bridge to the person's own folder.
+- local campaign desk shell and static build: React 19 + TypeScript 5 strict + Vite 6. Why: One static browser prototype with no backend, accounts or external trackers. Licence: MIT. Rejected: Next.js server rendering, hosted CRM backend, native mobile app. Revisit trigger: Revisit only if a team server or email provider is explicitly requested.
+- UI and local data state: Zustand 5. Why: Small typed store for campaigns, queue, drafts and filters; all writes go through pure helpers. Licence: MIT. Rejected: Redux Toolkit. Revisit trigger: None for version one.
+- persistence and folder handoff: IndexedDB through a typed wrapper; JSON and CSV import/export for portable files. Why: Saves locally without an account and still reads or writes the queue files the person already uses. Licence: MIT. Rejected: remote database, cloud sync, automatic email sending. Revisit trigger: Revisit if the person asks for a shared team workspace.
+- tests: Vitest + Playwright. Why: Unit tests for dedupe, approval hash, follow-up cadence and browser flows at 1440 and 375. Licence: MIT. Rejected: Jest, Cypress. Revisit trigger: None for version one.
+- styling: CSS variables and plain CSS modules. Why: The style pack tokens stay visible; solid blocks and clear boundaries need no UI kit. Licence: MIT. Rejected: Tailwind default, UI kit. Revisit trigger: None for version one.
+- Rejected as a default: Next.js server rendering for version one; hosted CRM backend; automatic email sending; cloud account requirement; UI kit default
 
 # 2. HARD ENGINEERING EDGE CASES
 
-1. Empty data: First run shows a plain empty state with one create action and no fake sample rows. Test: Fresh storage shows empty state and create form.
-2. Corrupted storage: Keep the corrupted copy under a backup key, explain plainly, offer import or fresh start, never silently wipe. Test: Invalid JSON keeps backup key and shows recovery copy.
-3. Very long text: Long titles and notes wrap and truncate with a full view; no overlap at 375px. Test: 400-character title renders without overflow at 375px.
-4. Invalid import file: Import validates schema and checksum before replacing anything and keeps a backup of the prior data. Test: Bad file shows plain error and leaves prior data intact.
-5. Rapid clicks and double submit: Save button disables while saving; repeated clicks create one item only. Test: Double click on Save creates one record.
-6. Keyboard only: Every action is reachable in logical focus order with a visible focus ring. Test: Keyboard-only script creates and deletes an item.
-7. Single-user label: This is a single-user local app. It never claims accounts, shared teams, a cache server or a queue. Test: Prompt and INFERENCE.json contain single-user and do not claim multi-user scaling.
-8. Local store limit: SQLite or the local browser store is the only store; a second writer on the same file is refused with a plain message. Test: Two local windows writing at once keep the last complete save and show a conflict note.
+1. Duplicate company site in import: Two rows share one normalized domain; the second row is skipped with reason duplicate site and is listed in the skip report, never merged into the first person. Test: Import with two rows for the same host yields one prospect and one duplicate-site skip.
+2. Duplicate person across rows or campaigns: A verified email or normalized name plus company matches an existing person key; the second row is skipped with reason duplicate person and the existing history stays intact. Test: Import two rows with the same verified email yields one prospect and one duplicate-person skip.
+3. Hand-edited outbox draft: state/outbox.json holds an edited draft for a prospect; it wins over the generated draft, is marked hand-edited and clears any earlier approval hash. Test: Outbox text appears in queue output and approvedTextHash is empty until re-approved.
+4. Missing or empty research file: A company row without research/<slug>.json stays in the queue as needing research; unknowns stay visible and no personalization is invented. Test: Row without research file gets an update_brief action and empty verified facts.
+5. Reply arrives after a follow-up was queued: Logging a reply marks every scheduled follow-up for that prospect stopped with reason reply and removes future follow-up actions from the queue. Test: Queued follow-up stops and no later follow-up action appears after reply.
+6. Third touch reached: After touch 3 is sent, no touch 4 is created; the prospect closes with reason max_touches unless a reply or outcome is logged. Test: Sending touch 3 leaves zero scheduled follow-ups and stopReason max_touches.
+7. Suppressed address, domain or person: Before queueing a send or follow-up, check email, domain, person and site suppression keys; a hit blocks the action and shows the suppression reason. Test: Suppressed email blocks queueing and marks the prospect suppressed.
+8. Malformed CSV, JSON or outbox file: Invalid files are rejected with a plain row or field error; prior data stays untouched and no partial silent import occurs. Test: Broken research JSON shows an error and leaves the current queue unchanged.
+9. Single-user label: This is a single-user local app. It never claims accounts, shared teams, a cache server or a queue. Test: Prompt and INFERENCE.json contain single-user and do not claim multi-user scaling.
+10. Local store limit: SQLite or the local browser store is the only store; a second writer on the same file is refused with a plain message. Test: Two local windows writing at once keep the last complete save and show a conflict note.
 
 # 3. COMPLETE FEATURE MATRIX
 
 ### Feature matrix
-1. Home: One screen that explains A Precision Tool in plain words and shows the single primary action. Primary action: Open the main list or create the first item. Behaviour: Empty state explains the first action; no filler blocks. States: empty, loading, error, success.
-2. Main list: Browse, search, filter and sort the saved items. Primary action: Select an item or create a new one. Behaviour: Search and sort work on the whole saved set. States: empty, loading, error, success.
-3. Detail: Show one item with every field, edit and delete with confirmation. Primary action: Edit or delete the item. Behaviour: Long values wrap without overlap at 375px. States: empty, loading, error, success.
-4. Create or edit form: Create or change an item with inline validation and a visible save state. Primary action: Save the item. Behaviour: Invalid input shows a plain message next to the field and never saves. States: empty, loading, error, success.
-5. Settings: Export data as JSON, import with validation, and reset with confirmation. Primary action: Export, import or reset data. Behaviour: Import keeps a backup of the prior data before replacing it. States: empty, loading, error, success.
-- Local data store: Load, validate, save and migrate the A Precision Tool document. Every write bumps updatedAt and keeps schemaVersion.
-- Search, filter and sort: Filter items by text and tag, sort by title or updatedAt with deterministic tie-break by id.
-- Validation and recovery: Validate items and imported JSON against the schema, keep a backup before replacement and preserve corrupted data under a backup key.
-- Export and import: Download one JSON file with schema version and checksum; import validates before replacing anything.
-- search-sort: Filter items by case-insensitive text match on title, notes and tags, then sort by the chosen key with id as deterministic tie-break. Formula: visible = items.filter(matches(query, tag)).sort((a, b) => key(a).localeCompare(key(b)) || a.id.localeCompare(b.id))
-- validation: Item title is required and at most 120 characters; status is one of active, done, archived; tags are trimmed and lowercased; invalid forms never save. Formula: valid = title.trim().length > 0 && title.length <= 120 && status in [active, done, archived]
-- export-checksum: Export adds schemaVersion and checksum; import verifies both before replacing anything and keeps the prior data as a backup. Formula: checksum = hash(JSON.stringify(dataWithoutChecksum)); replace only when schemaVersion matches and checksum equals.
-- Five screens on one shell, four systems, six entities, one local data document, design prototype; no build timebox stated scope. Later: accounts, sync, multiplayer, payments, native apps.
+1. Campaign board: Show every outreach campaign on one board with status columns and a detail panel. Each campaign card shows its goal, audience, offer, target count, replies and the next due action. Primary action: Select a campaign or move it to its next status. Behaviour: Campaigns are isolated by organisation, sending account, approved claims and exclusions. Status filtering and campaign select work with the keyboard; no invented metrics appear. States: empty, loading, error, success.
+2. Next-action queue: List the next human action across all campaigns in due order: research a prospect, review a draft, send an approved note, log an outcome, or plan a follow-up. Primary action: Check off the next action or open the prospect it belongs to. Behaviour: Checking an action writes a dated audit entry and computes the next action. No message is ever sent from this screen; a send action only copies the approved text or opens the chosen mail tool for the person to send. States: empty, loading, error, success.
+3. Campaign detail and plan: Show one campaign: goal, one ask, offer, proof points, voice profile, approved claims, exclusions, sending account and sequence steps. Primary action: Edit the campaign plan or add a researched prospect. Behaviour: Editing a campaign plan never rewrites approved drafts silently; drafts whose campaign claims changed get marked for re-review. States: empty, loading, error, success.
+4. Prospect and research brief: Keep one company and person record with sourced facts, source links and dates, unknowns, contact route confidence, duplicate warning and a bounded deliverable idea. Primary action: Save a sourced research brief or mark a missing fact as unknown. Behaviour: Every personalization detail needs a source link or an explicit unknown. A duplicate site or duplicate person opens a warning instead of adding a second queue row. States: empty, loading, error, success.
+5. Draft review and approval: Show the exact draft, its voice profile, recipient context, word count, one ask, anti-slop warnings and the approve action. Primary action: Approve the exact text for the send queue or send it back for changes. Behaviour: Approval stores a hash of the exact text. Editing after approval clears approval; a draft without a current approval cannot enter the send queue. States: empty, loading, error, success.
+6. Follow-up planner: Plan and show due follow-ups by campaign with the next touch date, touch count, stop conditions and reply status. Primary action: Schedule, mark sent, or close a follow-up. Behaviour: Follow-up cadence is 4 to 5 business days, with at most 3 touches per prospect. A reply, opt-out, bounce or suppression stops every later touch. States: empty, loading, error, success.
+7. Import lists and drafts: Import local company rows, research files and hand-edited drafts, preview duplicate site and duplicate person skips, then write the queue as CSV and Markdown. Primary action: Preview the deduped queue and write queue.csv and queue.md. Behaviour: A duplicate site/domain or duplicate person is skipped and listed with the reason; it is never silently merged. A hand-edited outbox draft wins over a generated draft and is labelled so. States: empty, loading, error, success.
+8. Replies and outcomes: Record replies, bounces, opt-outs, meetings and opportunities against a prospect and campaign, and keep the suppression list. Primary action: Log a reply or outcome and stop follow-ups where required. Behaviour: No reply is never shown as a rejection. An opt-out or hard bounce adds a suppression entry immediately and blocks every queued send or follow-up for that address, domain or person. States: empty, loading, error, success.
+- Site and person dedupe guard: Normalize company site domains and person keys, check every import and manual add against existing prospects, skip exact duplicates and return the reason. Never silently merge two different people or companies.
+- Import and queue builder: Read local companies.csv, research/<slug>.json and state/outbox.json, attach sourced research, let hand-edited outbox drafts win, then write deterministic out/queue.csv and out/queue.md.
+- Exact-draft approval gate: Hash the exact subject and body on approval; block the send queue when the hash is missing or stale; clear approval when the text changes. Sending stays a manual human action.
+- Follow-up and suppression planner: Create the next follow-up 4 to 5 business days after a touch, cap at 3 touches, and stop every later action when a reply, opt-out, bounce or suppression hits.
+- Outcome and reply tracker: Record replies, bounces, opt-outs, meetings, opportunities and not-now outcomes against the prospect and campaign; no reply stays unknown. Update suppression and campaign totals from recorded events only.
+- dedupe-key: Normalize a site key by lowercasing the host, removing scheme, leading www and trailing slash or path. Normalize a person key by verified lowercase email when present, else lowercase trimmed person name plus company site key. Skip a row when either key already exists in the same campaign or in the suppression list; list the skip reason instead of merging silently. Formula: siteKey = host(stripScheme(lower(site))).replace(/^www\./, ""); personKey = verifiedEmail ? lower(email) : lower(name) + "@" + siteKey; skip if siteKey in existingSites || personKey in existingPersons || suppressed(siteKey, personKey)
+- outbox-override: When state/outbox.json contains a hand-edited draft for a prospect slug or person key, it wins over the generated draft. Mark editedInOutbox true and clear any old approval hash because the text changed. Formula: if outbox[key] exists: draft.text = outbox[key].text; draft.editedInOutbox = true; draft.approvedTextHash = null; draft.status = "edited"
+- follow-up-cadence: Schedule the first follow-up 4 business days after a sent draft, later touches 5 business days apart, at most 3 touches total. Stop all follow-ups when the prospect replied, opted out, bounced, is suppressed or closed. Formula: nextDue = addBusinessDays(lastTouchAt, touchNumber === 1 ? 4 : 5); if touchNumber >= 3 || hasStop(prospect) then status = stopped; stopReason = reply|opt_out|bounce|suppressed|max_touches|closed
+- approval-hash: Approval is valid only when SHA-256 of the exact subject, line break and body equals approvedTextHash. Editing the draft clears the hash and blocks queueing. The send action never fires automatically. Formula: approved = approvedTextHash === sha256(subject + "\n" + body); queueAllowed = approved && !suppressed(prospect) && researchBrief.unknowns has no unsourced personalization; edit => approvedTextHash = null
+- 8 screens on one shell, 5 systems, 8 entities, 4 exact algorithms, 2 state machines, local-only data and iterative human-approved queue. Later: optional provider connection, shared team workspace, calendar reminders.
 
 # 4. DESIGN SYSTEM INTEGRATION
 
-Aesthetic: Default clean look from your picks (Galaxy Night). Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.
-Style pack: default-clean style pack (labelled default; no explicit style pack matched, following your picks).
-Palette tokens, exact hex: --ground: #0B0B10 (page ground), --surface: #14121F (panels and cards), --ink: #F2F0EA (primary text), --soft: #B7B3C2 (secondary text), --accent: #A855F7 (primary accent and focus), --line: #2A2738 (borders and dividers).
+Aesthetic: Avalanche black ink. Black ink on weathered newsprint with one signal blue, halftone texture and low-resolution graphics reserved for the marketing hero. The product UI stays simple and intuitive with a hard limit of maximum three UI colors, solid blocks and clear boundaries, so campaigns and next actions organize the screen; the goggles mark holds a mountain reflected in the visor.
+Style pack: avalanche-ink style pack (explicit look intent).
+Palette tokens, exact hex: --paper: #EDE6D6 (weathered newsprint ground and solid product blocks), --ink: #121212 (black ink type, outlines and solid blocks), --signal: #1B4D6B (single signal blue for active state, links and primary actions).
 Contrast pairs, verified:
-- ink on ground 17.23:1: Body text on the page ground; target 4.5:1 or better.
-- ink on surface 16.22:1: Body text inside panels; target 4.5:1 or better.
-- soft on surface 9.01:1: Secondary text; keep at 4.5:1 or better for body-sized text.
-- accent on ground 4.96:1: Accent labels and focus ring; use large or icon weight below 4.5:1.
+- ink on paper 15.07:1: Body text and rules on the printed paper ground; target 7:1 or better.
+- signal on paper 7.28:1: Links, focus and primary action labels on paper; target 4.5:1 or better.
+- paper on ink 15.07:1: Inverse text on solid ink blocks and primary buttons; target 7:1 or better.
+- paper on signal 7.28:1: Inverse text on the signal blue block; target 4.5:1 or better.
 Typography, named fonts with licences:
-- Display: Space Grotesk (Check the font licence before shipping). Headings and screen titles. Fallback: system-ui.
-- Label: IBM Plex Mono, monospace (Check the font licence before shipping). Labels, numbers and small meta text; never below 12px. Fallback: ui-monospace.
-- Body: system-ui (System font). Body copy at 16px or larger, line height 1.5. Fallback: sans-serif.
+- Display: Archivo (SIL Open Font License). Campaign and block headings at weight 700 to 900, minimum 28px desktop and 24px phone; tight tracking, never body text. Fallback: system-ui, sans-serif.
+- Body: Archivo (SIL Open Font License). Body copy at 16px or larger, line height 1.5, maximum measure 68 characters; print-like clarity, no serif body. Fallback: system-ui, sans-serif.
+- Label: IBM Plex Mono (SIL Open Font License). Queue positions, dates, status stamps and small labels at 12px or larger; never below 12px. Fallback: ui-monospace, monospace.
 Layout:
-- Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone.
-- One primary action per screen. Panels use radius 8px and a 1px line border.
-- Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.
+- Solid-block product grid: campaign board on the left and next-action queue on the right at 1440, with a clear 1px ink boundary between zones and no floating cards.
+- Campaigns and next actions organize the screen: each campaign is one solid block with a stamped status strip, its next action and due date shown inside the block.
+- On 375 the campaign board stacks above the next-action queue; the primary action becomes a full-width solid ink bar above the safe area and touch targets stay at least 44px.
+- Maximum three UI colors hold across every block, border, text, hover and focus state; never introduce a fourth accent, tint or gradient color.
 Rendering and material:
-- Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px.
-- Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.
+- Product UI is flat solid ink blocks on paper with 1px clear boundaries and square corners; save weathered-print grain and low-resolution graphics for the marketing hero only.
+- Marketing hero may use black ink, halftone dots, weathered print wear and a genuinely low-resolution snow or summit mark; no photo-real rider portrait.
+- Goggles mark: the mountain visor reflection is the one memorable move, drawn as an original economical mark; snow plume and snowflake stay small secondary marks.
+- Print texture never sits under small body text; body copy stays on flat paper for contrast and readability.
+- Weathered newsprint paper, black printing ink and one signal blue block; texture is most visible on the marketing hero and subtle in the product.
+- Halftone dots and ink wear are decorative only; solid blocks stay crisp with hard edges and clear boundaries.
 Effects:
-- No decorative effect stack. One accent per screen. Focus ring visible on every control.
+- One goggles visor mark per product screen at most; snow plume and snowflake are economical secondary marks and never a decorative pattern stack.
+- No shadow glow, no glass, no gradient mesh and no fourth highlight color; state changes use solid block fill plus text or icon.
 Motion:
-- 200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.
+- Visor reflection parallax is the one motion moment: pointer or scroll shifts the mountain reflection by 6px over 420ms with cubic-bezier(0.2, 0.8, 0.2, 1), then settles without bounce; it runs at 60fps and never moves layout.
+- Checking off a next action presses it 0.98 for 120ms, stamps it done and moves the next queue item into place over 200ms with no confetti or glow.
+- Reduced-motion fallback removes parallax and stamp movement, keeps the final visor state and uses an instant check-off with text confirmation.
 Sound:
-- No audio by default. If sound is added later it starts only after a user action, with mute first-class.
+- No audio by default; if a sound is added later it starts only after a user action, with mute first-class.
 Asset pipeline, exact:
-- No raster art required. Any icons use one family and one stroke weight.
+- No external art required. If icons or illustration are added, one family, one stroke weight and one owner licence; no stock people or protected assets.
 References:
-- No named references in the answers. No invented references.
-Design bans: No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.
-Screenshot checks: Screenshots at 1440 and 375 show no overlap, no sideways scroll and readable body text. Palette hex values in the screenshot match the tokens above.
+- Avalanche vault brand direction (00-INBOX/Avalanche Aesthetic.md, 2026-12-03): brand reference record; goggles visor mountain, snow plume and snowflake marks, black ink, max three UI colors. Traits known: yes, from the user. Editable assumption: Pack reference: adapt the goggles visor mountain, economical snow marks, solid blocks and three-color limit; do not copy any image file, logo or existing app layout.. Do-not-clone rule: Do not copy the vault image files, mark artwork pixel for pixel, or use the banned AI-drawn rider portrait.
+- Avalanche Visual Prototype prompt (Freebuff messages/Avalanche Visual Prototype/PROMPT.md): style reference record; Cosmos snowboard print mood, halftone, low-res graphics, visor motion and three-color tokens. Traits known: yes, from the user. Editable assumption: Pack reference: adapt black ink, weathered print, halftone wear and the visor reflection motion spec; do not copy any reference site.. Do-not-clone rule: Do not copy any Cosmos, Refero, Mobbin or Awwwards layout, asset or motion sequence verbatim.
+- Avalanche marks in the vault (04-SOURCES/Avalanche Marks): mark reference record; Goggles-original, Goggles-weathered, Plume-original and Plume-weathered files exist. Traits known: yes, from the user. Editable assumption: Pack reference: use original SVG marks in that spirit; exact mark paths are not extracted by the compiler and stay an editable design task.. Do-not-clone rule: Do not copy or embed vault PNG files directly, and do not claim they are original redraws.
+Design bans: Hard limit: maximum three UI colors. A fourth hex or accent color fails style-obedience and must not ship in the product. No purple, neon, gradient mesh, glassmorphism or soft rounded SaaS cards; no stock or AI-drawn rider portraits. No low-resolution graphics or heavy weathered texture inside product data tables and body copy; those stay clean paper and ink. No volume-cannon framing, fake urgency, invented metrics or auto-send promise in the visual product copy.
+Compatibility conflicts:
+- Explicit request for a fourth colour or custom palette with more than three hexes: the Avalanche three-color limit holds and style-obedience fails until the extra colour is removed.
+- Dark-mode-only explicit request: explicit look wins; choose dark-calm or cinematic instead of Avalanche ink.
+- Request for photo-real rider art or stock portraits: the original goggles, plume and snowflake marks hold; never substitute an AI-drawn rider portrait.
+Screenshot checks: At 1440 and 375 the product shows exactly three UI colors, solid blocks, clear boundaries and square corners; no fourth accent, gradient or glass. Campaigns and next actions organize the screen: the campaign blocks and next-action queue are the first readable structure, with one goggles mark at most. Text on paper, ink and signal blocks meets 4.5:1 or better; body text scales to 150 percent at 375 and the visor parallax respects reduced motion.
 
 # 5. DATA, STATE, FILES, COMMANDS
 
 Entities and fields:
-- Item { id: string (unique), title: string (required, max 120 chars), notes: string (optional), status: "active"|"done"|"archived", tags: string[], createdAt: string, updatedAt: string }. Relationships: has many Tag.
-- Collection { id: string (unique), name: string, itemIds: string[], createdAt: string }. Relationships: has many Item.
-- Tag { id: string, label: string (lowercase, trimmed), itemCount: integer }. Relationships: belongs to many Item.
-- SavedView { id: string, name: string, query: string, sort: "title"|"updatedAt" }. Relationships: filters Item.
-- AppSettings { schemaVersion: integer, lastOpenedId: string?, reducedMotion: boolean, textScale: 100|125|150 }. Relationships: belongs to AppData.
-- AppData { schemaVersion: integer, items: Item[], collections: Collection[], tags: Tag[], views: SavedView[], settings: AppSettings }. Relationships: root stored document.
+- Campaign { id: string (unique), name: string (required, max 100 chars), goal: string (required), offer: string (one clear ask), audience: string (required), status: "draft"|"researching"|"ready_for_review"|"active"|"follow_up_due"|"paused"|"done", voiceProfile: "formal"|"cold"|"peer"|"follow_up", organisation: string (campaign isolation boundary), sendingAccount: string (manual send identity), approvedClaims: string[] (only claims with a source or user confirmation), exclusions: string[] (topics and companies never mentioned), createdAt: string (ISO timestamp), updatedAt: string (ISO timestamp) }. Relationships: has many Prospect; has many Draft; has many NextAction.
+- Prospect { id: string (unique), campaignId: string (required, foreign key Campaign), companyName: string (required), site: string (normalized domain key), personName: string (required), personKey: string (normalized person key: verified email or name plus company), email: string? (only when verified from an official source), role: string (target person role), routeConfidence: "high"|"medium"|"low"|"none", researchBriefId: string? (foreign key ResearchBrief), status: "new"|"researching"|"ready"|"queued"|"sent"|"replied"|"follow_up_due"|"closed"|"suppressed", duplicateOf: string? (prospect id when a duplicate site or person was matched), lastTouchAt: string? (ISO timestamp), nextActionAt: string? (ISO timestamp) }. Relationships: belongs to Campaign; has one ResearchBrief; has many Draft; has many FollowUp.
+- ResearchBrief { id: string (unique), prospectId: string (required, one brief per prospect), slug: string (lowercase filename stem for research/<slug>.json), sources: Array<{url: string, retrievedAt: string, quote: string}> (every non-unknown fact cites one), verifiedFacts: string[] (quoted or paraphrased from a source), unknowns: string[] (missing facts stay visible, never guessed), hook: string (one relevant observation with a source), fitReason: string (why this person and campaign match), deliverableIdea: string? (small bounded artifact when the campaign offers one), updatedAt: string (ISO timestamp) }. Relationships: belongs to Prospect; cites Source records.
+- Draft { id: string (unique), prospectId: string (required), campaignId: string (required), voiceProfile: "formal"|"cold"|"peer"|"follow_up", text: string (the exact message body), wordCount: integer (cold target 90 to 130 words unless profile says longer), oneAsk: string (one clear ask), status: "generated"|"edited"|"approved"|"sent"|"rejected", approvedTextHash: string? (SHA-256 of exact approved text and subject), editedInOutbox: boolean (hand-edited draft from state/outbox.json), updatedAt: string (ISO timestamp) }. Relationships: belongs to Prospect; belongs to Campaign; has many FollowUp touch references.
+- NextAction { id: string (unique), campaignId: string (required), prospectId: string? (required except campaign-level actions), kind: "research"|"review_draft"|"send"|"follow_up"|"log_outcome"|"update_brief", title: string (required, plain words), dueAt: string (ISO timestamp), status: "open"|"done"|"skipped"|"blocked", blockedReason: string? (required when status is blocked), createdAt: string (ISO timestamp), completedAt: string? (ISO timestamp) }. Relationships: belongs to Campaign; belongs to Prospect; supports one Draft or FollowUp.
+- FollowUp { id: string (unique), prospectId: string (required), campaignId: string (required), touchNumber: 1|2|3 (never above 3), dueAt: string (4 to 5 business days after the prior touch), status: "scheduled"|"due"|"sent"|"stopped", stopReason: "reply"|"opt_out"|"bounce"|"suppressed"|"max_touches"|"closed"|null }. Relationships: belongs to Prospect; belongs to Campaign.
+- Outcome { id: string (unique), prospectId: string (required), campaignId: string (required), kind: "reply"|"bounce"|"opt_out"|"meeting"|"opportunity"|"not_now"|"no_response", note: string (factual note, no inferred sentiment), occurredAt: string (ISO timestamp), sourceQuote: string? (optional exact reply excerpt) }. Relationships: belongs to Prospect; belongs to Campaign; may create Suppression.
+- Suppression { id: string (unique), kind: "email"|"domain"|"person"|"site", valueNormalized: string (lowercase trimmed key used by the queue gate), reason: "opt_out"|"hard_bounce"|"manual", createdAt: string (ISO timestamp) }. Relationships: blocks Prospect, Draft send actions and FollowUp actions.
 State machines:
-- app: states loading, empty, ready, error. Transitions: loading -> empty (no saved items); loading -> ready (saved items validated); empty -> ready (first item saved); ready -> error (storage failure); error -> ready (retry or recovery).
-Storage: Save after every meaningful action to IndexedDB through src/lib/data.ts. Export downloads one JSON file with schema version and checksum. Import validates before replacing, keeps a backup of the prior save and reports plainly what changed. Corrupted save keeps a backup copy and offers import or fresh start.
+- campaign-prospect: states draft, researching, ready_for_review, active, follow_up_due, replied, closed, paused, suppressed. Transitions: draft -> researching (first prospect added); researching -> ready_for_review (sourced brief and draft ready); ready_for_review -> active (draft approved and marked sent by a human); active -> follow_up_due (follow-up due date reached with no stop condition); active -> replied (reply logged); follow_up_due -> replied (reply logged); follow_up_due -> active (follow-up marked sent under the touch cap); paused -> active (person resumes); any -> closed (person closes or max touches reached); any -> suppressed (opt-out, hard bounce or suppression entry).
+- draft-followup: states generated, edited, approved, sent, rejected, stopped. Transitions: generated -> edited (human edits text or outbox draft overrides); edited -> approved (exact text hash stored); approved -> edited (any edit clears approval hash); approved -> sent (human marks sent manually); approved -> rejected (human rejects); sent -> stopped (reply, opt-out, bounce, suppression or touch cap).
+Storage: Save after every meaningful action to IndexedDB through src/lib/data.ts. Import companies.csv, research/<slug>.json and state/outbox.json from local files; export out/queue.csv and out/queue.md plus a full JSON backup. Invalid imports keep the prior data untouched and show plain row errors. This is local-only: no accounts, no cloud sync and no automatic sending.
 Local interfaces:
-- src/lib/data.ts: loadData, saveData, exportData, importData
-- src/lib/validate.ts: validateItem(input), validateImport(json)
-- src/lib/search.ts: filterAndSort(items, query, tag, sortKey)
+- src/lib/dedupe.ts: normalizeSiteKey(site), normalizePersonKey(person), findDuplicate(prospect, existing), suppressed(prospect, suppression)
+- src/lib/gtmImport.ts: parseCompaniesCsv(text), parseResearchJson(text), parseOutboxJson(text), buildQueue(input)
+- src/lib/approval.ts: draftTextHash(subject, body), approveDraft(draft), clearApproval(draft), canQueue(draft, prospect, suppression)
+- src/lib/followUp.ts: nextFollowUpDate(lastTouchAt, touchNumber), stopFollowUps(prospectId, reason), applyOutcome(outcome)
+- src/lib/queueExport.ts: toQueueCsv(queue), toQueueMarkdown(queue, skips)
 File tree:
 ```text
 index.html  # Static entry document.
-package.json  # Pinned versions and scripts: dev, test, build, preview, test:e2e.
+package.json  # Pinned versions and scripts: dev, test, build, preview, typecheck.
 vite.config.ts  # Static build and React plugin.
 src/main.tsx  # React root.
-src/App.tsx  # One shell switching the five screen states.
-src/styles/tokens.css  # Colour, type, spacing, radius and motion tokens.
-src/styles/app.css  # Shared layout, components and responsive rules.
-src/store/appStore.ts  # Zustand store: data slice and UI slice.
-src/lib/data.ts  # IndexedDB wrapper, schema version, export/import and recovery.
-src/lib/search.ts  # Search, filter and deterministic sort.
-src/lib/validate.ts  # Schema validation with plain-English errors.
-src/screens/Home.tsx  # Home screen.
-src/screens/List.tsx  # Main list screen.
-src/screens/Detail.tsx  # Detail screen.
-src/screens/Form.tsx  # Create and edit form screen.
-src/screens/Settings.tsx  # Settings and export/import screen.
-tests/store.test.ts  # Store, validation and export/import round trip.
-tests/e2e/app.spec.ts  # Playwright flow and 1440/375 screenshots.
+src/App.tsx  # One shell switching the eight campaign screens.
+src/styles/tokens.css  # Colour, type, spacing, border and motion tokens.
+src/styles/app.css  # Shared layout, solid blocks and responsive rules.
+src/store/campaignStore.ts  # Zustand store: campaigns, prospects, drafts, actions, outcomes and suppression.
+src/lib/data.ts  # IndexedDB wrapper, schema version, JSON backup/restore and recovery.
+src/lib/dedupe.ts  # Site key and person key normalization, duplicate detection and skip reasons.
+src/lib/gtmImport.ts  # Parse local companies.csv, research/<slug>.json and state/outbox.json with validation.
+src/lib/queueExport.ts  # Write deterministic queue.csv and queue.md plus the skip report.
+src/lib/approval.ts  # Hash exact approved draft text, clear approval on edits, check send-queue eligibility.
+src/lib/followUp.ts  # Cadence dates, touch cap and stop conditions for reply, opt-out, bounce and suppression.
+src/screens/CampaignBoard.tsx  # Campaign board with status columns and detail panel.
+src/screens/NextActionQueue.tsx  # Ordered next-action queue with check-off and next-step planning.
+src/screens/CampaignDetail.tsx  # Campaign goal, offer, voice profile, approved claims and exclusions.
+src/screens/ProspectResearch.tsx  # Company/person record and sourced research brief.
+src/screens/DraftApproval.tsx  # Exact draft view, anti-slop hints, approval hash and send queue gate.
+src/screens/FollowUpPlanner.tsx  # Due follow-ups, touch counts and stop rules.
+src/screens/ImportOutbox.tsx  # Import local files, preview skips and export queue.csv and queue.md.
+src/screens/RepliesOutcomes.tsx  # Log replies and outcomes; manage suppression list.
+scripts/check-queue.mjs  # Node check for dedupe, approval hash, follow-up stop rule and queue export.
+tests/queue.test.ts  # Unit tests for dedupe, cadence, approval hash and export.
+tests/e2e/app.spec.ts  # Playwright flows and 1440/375 screenshots.
 ```
 Commands, exact, with expected results:
 - `npm install`: Installs pinned dependencies, exit 0.
-- `npm run dev`: Serves the app locally with hot reload.
-- `npm test`: Vitest passes store, validation, search/sort and export/import round-trip tests.
+- `npm run typecheck`: TypeScript strict check passes with no errors.
+- `npm test`: Vitest passes dedupe, approval, follow-up, import/export and layout checks.
 - `npm run build`: Produces dist/ static output, exit 0, bundle printed.
-- `npm run test:e2e`: Playwright completes create, edit, search, delete and screenshots at 1440 and 375.
-Performance budget: First screen under 2 seconds on a mid-tier phone connection, no layout shift when saving, bundle under 400 KB gzipped, list renders 500 items without visible lag.
+- `node scripts/check-queue.mjs`: Prints PASS and the queue, skip and suppression counts for the sample folder.
+Performance budget: First screen under 2 seconds on a mid-tier phone connection, queue build for 500 prospects under 100ms locally, no layout shift when a check-off updates the list, bundle under 450 KB gzipped.
 
 # 6. ANTI-SLOP AND QUALITY BAR
 
 Reference first, adapt never clone.
-- One focal point per screen, no filler copy, no placeholder rows, no invented numbers or fake progress.
-- Tokens are law: exact hex, named fonts, spacing and radius. No generic gradients, glassmorphism, glow, emoji icons or default SaaS cards.
-- Every screen has empty, loading, error and success states. Screenshot at 1440 and 375.
+- One focal point per screen; real campaign data only; no fake prospects, invented reply rates, fake meetings or placeholder pipeline values.
+- No automatic sending, no invented personalization, no template that ignores the recipient context, and no claim of deliverability results without measured data.
+- Every screen has empty, loading, error and success states. Screenshot at 1440 and 375 and revise until the campaign board and next-action queue read clearly in two seconds.
 - Hard ban ban.filler: No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.
 - Hard ban ban.volume-cannons-no-200k-emails-mo: Never include: volume cannons: no 200k emails/mo.
 - Hard ban ban.side-domains: Never include: side domains.
@@ -207,17 +245,20 @@ Reference first, adapt never clone.
 - Hard ban ban.sending-without-human-approval: Never include: sending without human approval.
 - Hard ban ban.invented-personalization: Never include: invented personalization.
 Domain bans from the style pack:
-- No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy.
-- No generic SaaS filler blocks, fake metrics or cards with no job.
-- The default style is labelled as a default, never presented as the user say-so look.
+- Hard limit: maximum three UI colors. A fourth hex or accent color fails style-obedience and must not ship in the product.
+- No purple, neon, gradient mesh, glassmorphism or soft rounded SaaS cards; no stock or AI-drawn rider portraits.
+- No low-resolution graphics or heavy weathered texture inside product data tables and body copy; those stay clean paper and ink.
+- No volume-cannon framing, fake urgency, invented metrics or auto-send promise in the visual product copy.
 - Built from Vortex rules. No model lane ran. Fixture and stub evidence is labeled. Percentages are reported only as named checks passed over named checks total. No invented stats, users or placeholder content.
 
 # 7. CHECKPOINT SELF-VERIFICATION PIPELINE
 
-- Checkpoint 1, working shell. Goal: Home, list, form and detail work end to end with local save. Files: src/App.tsx, src/screens/, src/store/appStore.ts. Detail: Create, edit and delete one item; reload keeps it. Verify: `npm run build && npm run test:e2e` Expected: Exit 0; Playwright completes create and edit.
-- Checkpoint 2, rules and data safety. Goal: Validation, search/sort, export/import and corruption recovery. Files: src/lib/data.ts, src/lib/validate.ts, src/lib/search.ts. Detail: Import validates and backs up first; corrupted data is preserved. Verify: `npm test` Expected: Exit 0; store, search, validation and round-trip tests pass.
-- Checkpoint 3, look and phone layout. Goal: Tokens, typography, 1440 and 375 layouts, focus rings, reduced motion. Files: src/styles/tokens.css, src/styles/app.css. Detail: One focal point per screen; no sideways scroll. Verify: `npm run test:e2e` Expected: Screenshots at 1440 and 375 without overlap.
-- Checkpoint 4, final audit. Goal: Accessibility, empty/error states, no placeholder copy, report named checks. Files: tests/e2e/app.spec.ts. Detail: Report checks passed over total and screenshot paths. Verify: `npm test && npm run build && npm run test:e2e` Expected: All pass.
+- Data model and rules. Goal: Define typed campaigns, prospects, briefs, drafts, next actions, follow-ups, outcomes and suppression. Files: src/lib/dedupe.ts, src/lib/approval.ts, src/lib/followUp.ts. Detail: Pure rule functions first; every rule testable without UI. Verify: `npm test` Expected: Rule unit tests pass.
+- Local store and import. Goal: Load, validate and save local data; import companies.csv, research JSON and outbox JSON. Files: src/store/campaignStore.ts, src/lib/data.ts, src/lib/gtmImport.ts. Detail: Bad files show plain errors and leave data intact. Verify: `npm test` Expected: Import and persistence tests pass.
+- Campaign board and detail. Goal: Build the campaign board with status groups and detail panel. Files: src/screens/CampaignBoard.tsx, src/screens/CampaignDetail.tsx. Detail: Campaign selection and status filter work with keyboard. Verify: `npm run build` Expected: Static build succeeds.
+- Queue, research and draft approval. Goal: Build next-action queue, research brief and exact-draft approval screens. Files: src/screens/NextActionQueue.tsx, src/screens/ProspectResearch.tsx, src/screens/DraftApproval.tsx. Detail: Send queue only accepts approved current hashes and unsuppressed prospects. Verify: `npm test` Expected: Approval and queue tests pass.
+- Follow-ups, outcomes and queue export. Goal: Build follow-up planner, replies/outcomes, suppression and queue.csv/queue.md export. Files: src/screens/FollowUpPlanner.tsx, src/screens/RepliesOutcomes.tsx, src/lib/queueExport.ts. Detail: Stop rules and outbox override work end to end. Verify: `node scripts/check-queue.mjs` Expected: Check prints PASS with queue, skip and suppression counts.
+- Responsive and accessibility pass. Goal: Check both widths, keyboard order, focus rings and reduced motion. Files: src/styles/app.css, tests/e2e/app.spec.ts. Detail: No overlap at 375px; all controls reachable by keyboard. Verify: `npm run build` Expected: Build succeeds and screenshot checks pass.
 
 # 8. SCALING AND CONCURRENCY
 
@@ -244,14 +285,16 @@ Cost cap: $0 per month hosting; no paid services and no cloud spend.
 
 # ACCEPTANCE TEST AND REPORT
 
-- [a1] Create an item from the empty state and see it in the list after a reload. Verify: `npm run test:e2e` Expected: Item persists after page reload.
-- [a2] Edit and delete an item with confirmation; deleted items leave the list and do not return after reload. Verify: `npm run test:e2e` Expected: Edit persists and delete removes only the chosen item.
-- [a3] Search and sort are deterministic on the whole saved set. Verify: `npm test` Expected: tests/search.test.ts passes and ties break by id.
-- [a4] Invalid input shows a plain message and never saves. Verify: `npm test` Expected: Validation rejects empty title and overlong fields.
-- [a5] Export then import round-trips all data; invalid import keeps prior data with a backup. Verify: `npm test` Expected: Round trip equals original; bad import returns errors and keeps backup.
-- [a6] Keyboard-only flow creates, edits and deletes an item. Verify: `npm run test:e2e` Expected: Keyboard script completes the flow with visible focus.
-- [a7] Screenshots at 1440 and 375 show no overlap, no sideways scroll and readable text. Verify: `npm run test:e2e` Expected: Screenshots in test-results/shots/ at 1440 x 900 and 375 x 812.
-- [a8] No placeholder copy, fake rows or unfinished markers ship. Verify: `npm test` Expected: Empty state shows no sample data; grep for unfinished markers is empty.
+- [a1] Campaign board lists campaigns by status and selecting a campaign opens its detail panel. Verify: `npm test` Expected: Board renders seven status groups and select updates the detail panel.
+- [a2] Checking off the first next action marks it done, writes a timestamp and produces the next due action. Verify: `npm test` Expected: Action status becomes done and a new or updated next action is visible.
+- [a3] Importing two rows with the same site skips the second with a duplicate-site reason and never merges records. Verify: `node scripts/check-queue.mjs` Expected: Output includes duplicate-site skip and exactly one kept prospect.
+- [a4] Importing two rows with the same verified person key skips the second with a duplicate-person reason. Verify: `node scripts/check-queue.mjs` Expected: Output includes duplicate-person skip and keeps the first prospect history.
+- [a5] A hand-edited draft in state/outbox.json wins over the generated draft and is marked hand-edited with no approval hash. Verify: `node scripts/check-queue.mjs` Expected: queue.md contains the outbox text and editedInOutbox true; hash is empty.
+- [a6] Approving an exact draft stores its hash; editing one character clears approval and blocks the send queue. Verify: `npm test` Expected: Approved draft queues; after edit queueAllowed is false until re-approved.
+- [a7] A sent draft schedules a follow-up 4 business days later, the second 5 business days later, and caps the sequence at 3 touches. Verify: `npm test` Expected: Follow-up dates match business-day rule and no fourth touch is created.
+- [a8] Logging a reply, opt-out, bounce or suppression stops every scheduled follow-up for that prospect immediately. Verify: `npm test` Expected: All future follow-ups are stopped with the matching stop reason.
+- [a9] A company row without a research file gets a research action and shows unknown facts instead of invented personalization. Verify: `npm test` Expected: Missing-research row has empty verified facts and an update-brief action.
+- [a10] The static production build succeeds and the main flows work at 1440px and 375px with keyboard navigation. Verify: `npm run build` Expected: Build exits 0 and Playwright checks pass at both widths.
 End-to-end journey: A new user opens the app, creates the first item from the empty state, edits it, finds it with search or sort, reloads the page and still sees it, exports the data, imports it elsewhere, and an invalid import keeps the prior data with a plain error.
 
 At the end of each checkpoint, stop and wait for approval before the next checkpoint.

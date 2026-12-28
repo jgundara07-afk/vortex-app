@@ -1,5 +1,5 @@
-// Style pack registry. Twelve shipped packs: pixel-16bit plus eleven deep packs from specs,
-// with the labelled default-clean fallback when no explicit look matches.
+// Style pack registry. Thirteen shipped packs: pixel-16bit plus twelve deep packs from specs
+// (including avalanche-ink, the three-colour Avalanche pack), with the labelled default-clean fallback when no explicit look matches.
 import type { CompilePicks, DesignGraph } from '../../types.ts';
 import { buildPixel16Bit, PACK_ID as PIXEL_PACK_ID } from './pixel16bit.ts';
 import { buildDefaultStyle, PACK_ID as DEFAULT_PACK_ID } from './defaultStyle.ts';
@@ -10,7 +10,7 @@ export { buildPixel16Bit, pixelContrastPairs, contrastPrecise, ratioText, PACK_I
 export { buildDefaultStyle, PACK_ID as DEFAULT_STYLE_PACK_ID, PACK_VERSION as DEFAULT_STYLE_PACK_VERSION } from './defaultStyle.ts';
 export { STYLE_SPECS, buildSpecStyle, chooseStylePack, type StyleSpec };
 
-/** The twelve shipped style packs: pixel-16bit plus the eleven deep specs. */
+/** The thirteen shipped style packs: pixel-16bit plus the twelve deep specs. */
 export const SHIPPED_STYLE_PACK_IDS: string[] = [PIXEL_PACK_ID, ...STYLE_SPECS.map((s) => s.id)];
 
 export function styleSpecById(id: string): StyleSpec | undefined {

@@ -1,4 +1,4 @@
-// Gate 1 slice 2 turn 2 tests: the twelve deep style packs. Fixture proof only; no model lane.
+// Gate 1 slice 2 turn 2 tests plus Gate 6 avalanche-ink: thirteen deep style packs. Fixture proof only; no model lane.
 import { describe, expect, it } from 'vitest';
 import {
   STYLE_SPECS,
@@ -9,6 +9,8 @@ import {
   extractSignals,
   normalizeAnswers,
   provenanceProblems,
+  proAxesFor,
+  lintPromptText,
   styleSpecById,
   type StyleSpec,
 } from '../src/compiler/index.ts';
@@ -25,6 +27,7 @@ const CUES: Record<string, string> = {
   'handmade': 'handmade craft paper workshop',
   'retro-computer': 'retro computer beige desktop',
   'swiss-editorial': 'swiss editorial grid poster',
+  'avalanche-ink': 'black-ink, weathered-print, goggles, maximum three UI colors',
 };
 
 const neutralInput = (look: string, idea = 'a simple todo tracker') => ({
@@ -34,12 +37,13 @@ const neutralInput = (look: string, idea = 'a simple todo tracker') => ({
 
 const largeOnly = (use: string) => /large|non-text|below 4\.5/i.test(use);
 
-describe('Gate 1 slice 2 turn 2: twelve shipped style packs', () => {
-  it('ships twelve packs: pixel-16bit plus eleven deep specs, including a red-black-beige editorial pack', () => {
-    expect(SHIPPED_STYLE_PACK_IDS).toHaveLength(12);
-    expect(new Set(SHIPPED_STYLE_PACK_IDS).size).toBe(12);
+describe('Gate 1 slice 2 turn 2 plus Gate 6: thirteen shipped style packs', () => {
+  it('ships thirteen packs: pixel-16bit plus twelve deep specs, including red-black-beige and avalanche-ink', () => {
+    expect(SHIPPED_STYLE_PACK_IDS).toHaveLength(13);
+    expect(new Set(SHIPPED_STYLE_PACK_IDS).size).toBe(13);
     expect(SHIPPED_STYLE_PACK_IDS[0]).toBe('pixel-16bit');
     expect(SHIPPED_STYLE_PACK_IDS).toContain('red-black-beige');
+    expect(SHIPPED_STYLE_PACK_IDS).toContain('avalanche-ink');
     expect(SHIPPED_STYLE_PACK_IDS).not.toContain('default-clean');
     expect(STYLE_SPECS.map((s) => s.id)).toEqual(SHIPPED_STYLE_PACK_IDS.slice(1));
     expect(styleSpecById('red-black-beige')?.aestheticName).toMatch(/Red-black-beige/);
@@ -55,8 +59,15 @@ describe('Gate 1 slice 2 turn 2: twelve shipped style packs', () => {
       expect(d.fallbackLabel, where).toMatch(new RegExp(spec.id));
       expect(d.aestheticName.length, where).toBeGreaterThan(4);
       expect(d.aestheticSummary.split(/\s+/).length, where).toBeGreaterThanOrEqual(15);
-      // Tokens and contrast.
-      expect(d.tokens.length, where).toBeGreaterThanOrEqual(4);
+      // Tokens and contrast. Avalanche-ink is the one hard-capped three-colour pack.
+      if (spec.maxUiColors) {
+        expect(d.maxUiColors, where).toBe(spec.maxUiColors);
+        expect(d.tokens.length, where).toBe(spec.maxUiColors);
+        expect(d.tokens.length, where).toBeLessThanOrEqual(3);
+      } else {
+        expect(d.maxUiColors, where).toBeUndefined();
+        expect(d.tokens.length, where).toBeGreaterThanOrEqual(4);
+      }
       expect(new Set(d.tokens.map((t) => t.hex)).size, `${where} unique hexes`).toBe(d.tokens.length);
       palettes.add(d.tokens.map((t) => `${t.name}${t.hex}`).join(','));
       expect(d.contrastPairs.length, where).toBeGreaterThanOrEqual(4);
@@ -176,6 +187,70 @@ describe('Gate 1 slice 2 turn 2: twelve shipped style packs', () => {
 function buildSpecStyleSafe(spec: StyleSpec) {
   return buildStylePack(spec.id);
 }
+
+describe('Gate 6: Avalanche black ink style pack and three-colour hard limit', () => {
+  const AVALANCHE_LOOK = 'Product UI: simple and intuitive, maximum three UI colors, solid blocks, clear boundaries. Marketing hero: black-ink, weathered-print, low-resolution graphic energy.';
+  const avalancheBrief = (look = AVALANCHE_LOOK) => ({
+    idea: 'a precision tool for individuals to make cold outreach easy to track and send out',
+    answers: {
+      idea: 'a precision tool for individuals to make cold outreach easy to track and send out',
+      who: 'one person running their own outreach campaigns',
+      features: 'campaign board, next-action queue, follow-up planner, human approval before send',
+      look,
+      success: 'a campaign has a researched prospect, an approved draft, one checked-off action and a planned follow-up',
+      antiVision: 'no auto-send, no invented metrics, no rider portrait',
+      skill: 'Builder',
+      time: 'one weekend',
+      anythingElseSpecific: 'Local static prototype.',
+    },
+  });
+
+  it('selects avalanche-ink from the Avalanche look and ships exactly three UI colours', () => {
+    const answers = normalizeAnswers(avalancheBrief());
+    expect(chooseStylePack(answers).packId).toBe('avalanche-ink');
+    const design = buildStylePack('avalanche-ink');
+    expect(design.maxUiColors).toBe(3);
+    expect(design.tokens.map((t) => t.hex)).toEqual(['#EDE6D6', '#121212', '#1B4D6B']);
+    expect(design.tokens).toHaveLength(3);
+    expect(design.paletteName).toContain('Avalanche');
+    expect(design.bans.join(' ')).toContain('maximum three UI colors');
+    const { graph, lint } = compileFlow(avalancheBrief());
+    expect(graph.stylePackIds).toEqual(['avalanche-ink']);
+    expect(graph.outputs.promptMd).toContain('maximum three UI colors');
+    expect(lint.pass, lint.blockingFailures.join(', ')).toBe(true);
+    const obedience = lint.checks.find((c) => c.id === 'style-obedience');
+    expect(obedience?.pass).toBe(true);
+    expect(obedience?.detail).toContain('Colour limit holds: maximum 3 UI colors');
+  });
+
+  it('fails style-obedience when a fourth colour is added to the prompt', () => {
+    const { graph, lint } = compileFlow(avalancheBrief());
+    expect(lint.checks.find((c) => c.id === 'style-obedience')?.pass).toBe(true);
+    const fourth = graph.outputs.promptMd.replace('Design bans:', 'Extra accent: #FF00FF.\nDesign bans:');
+    const result = lintPromptText(fourth, graph.answers, { stylePackIds: graph.stylePackIds });
+    const obedience = result.checks.find((c) => c.id === 'style-obedience');
+    expect(obedience?.pass).toBe(false);
+    expect(obedience?.detail).toContain('Colour limit FAILED');
+    expect(obedience?.detail).toContain('#FF00FF');
+    expect(result.pass).toBe(false);
+  });
+
+  it('fails style-obedience when a custom palette adds a fourth hex', () => {
+    const { graph, lint } = compileFlow({ ...avalancheBrief(), paletteInput: { mode: 'custom-hex', value: '#EDE6D6 #121212 #1B4D6B #FF00FF' } });
+    expect(graph.stylePackIds).toEqual(['avalanche-ink']);
+    const obedience = lint.checks.find((c) => c.id === 'style-obedience');
+    expect(obedience?.pass).toBe(false);
+    expect(obedience?.detail).toContain('Colour limit FAILED');
+    expect(lint.pass).toBe(false);
+  });
+
+  it('exposes the three-colour limit only on avalanche-ink Pro axes', () => {
+    const ink = proAxesFor(buildStylePack('avalanche-ink'));
+    expect(ink.axes.find((a) => a.id === 'colour-limit')?.value).toEqual(['Maximum 3 UI colours: #EDE6D6, #121212, #1B4D6B']);
+    const minimal = proAxesFor(buildStylePack('minimal-utility'));
+    expect(minimal.axes.some((a) => a.id === 'colour-limit')).toBe(false);
+  });
+});
 
 describe('Gate 1 slice 2 turn 2: style selection and fallback', () => {
   it('negated cues never select a pack; the positive cue in the same sentence does', () => {

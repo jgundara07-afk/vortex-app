@@ -348,8 +348,8 @@
   "stability": {
     "runs": 2,
     "identical": true,
-    "run1Hash": "0f4d681ce3748fb82a14d0e01a185839723657c941297335886b51dfa36b1f09",
-    "run2Hash": "0f4d681ce3748fb82a14d0e01a185839723657c941297335886b51dfa36b1f09",
+    "run1Hash": "ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d",
+    "run2Hash": "ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d",
     "order": [
       "tutoring-slot-booking",
       "conference-speaker-schedule",
@@ -1008,21 +1008,21 @@
       "users": "single-user",
       "heldOut": false,
       "classification": {
-        "domain": "generic-web-app",
-        "shape": "crud-app",
+        "domain": "campaign-outreach",
+        "shape": "tracker",
         "domainPackIds": [
-          "generic-web-app"
+          "campaign-outreach"
         ],
-        "genericFallback": true,
-        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+        "genericFallback": false,
+        "fallbackLabel": "campaign-outreach pack, deterministic, no model lane"
       },
       "stylePackIds": [
-        "default-clean"
+        "avalanche-ink"
       ],
-      "designPackId": "default-clean",
+      "designPackId": "avalanche-ink",
       "scaling": "single-user",
-      "gatesPassed": 27,
-      "gatesTotal": 27,
+      "gatesPassed": 28,
+      "gatesTotal": 28,
       "failedGates": [],
       "rulesPassed": 6,
       "rulesTotal": 6,
@@ -1038,7 +1038,7 @@
           "id": "no-echo",
           "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
           "pass": true,
-          "detail": "Echo ratio 0.1 percent (2/3596); verbatim run=none; repeated shingle=none."
+          "detail": "Echo ratio 0.0 percent (3/6353); verbatim run=none; repeated shingle=none."
         },
         {
           "id": "no-invented-specifics",
@@ -1062,13 +1062,13 @@
           "id": "honest-fallback",
           "label": "Generic fallback, default style and non-software redirect carry honest labels",
           "pass": true,
-          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+          "detail": "Generic fallback=false phrase=false; style label=avalanche-ink/present; labelled default=false; redirect=false redirect block=true."
         }
       ],
       "score": 100,
       "pass": true,
-      "promptHash": "3f99827b5fa74232",
-      "architectureHash": "727e0b1d90ee3901"
+      "promptHash": "80f06609ff03fb57",
+      "architectureHash": "7223573e7895b737"
     },
     {
       "id": "bike-marketplace",

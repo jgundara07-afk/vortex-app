@@ -13,7 +13,7 @@ Hashes: prompt 89bd6a7f6c320366; architecture e8f72f2d3967aba2
 - PASS **input-substance**: Idea answer has real words (22).
 - PASS **echo-ratio**: Echo ratio 0.1 percent (7/6577 five-word sequences reused).
 - PASS **placeholder-free**: No placeholder or TODO terms.
-- PASS **specificity-coherence**: Hex tokens: 10; contrast ratios: 8; px/ms values: 27; exact commands: 19.
+- PASS **specificity-coherence**: Hex tokens: 10 (minimum 6); contrast ratios: 8; px/ms values: 27; exact commands: 19.
 - PASS **data-structure**: Entities with fields: 18; state machines: 2.
 - PASS **style-obedience**: Tokens and named type present for the labelled default style.
 - PASS **ban-obedience**: No punishment clause.

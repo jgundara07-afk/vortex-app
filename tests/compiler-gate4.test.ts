@@ -101,10 +101,15 @@ describe('Gate 4 dogfood fixes', () => {
     expect(graph.classification.domain).not.toBe('commerce-store');
     expect(graph.classification.domain).not.toBe('learning-game');
     expect(graph.classification.domain).not.toBe('dashboard-analytics');
-    expect(graph.domainPackIds).toEqual(['generic-web-app']);
-    expect(graph.classification.genericFallback).toBe(true);
-    expect(graph.classification.fallbackLabel).toContain('no domain specificity claimed');
-    expect(graph.outputs.promptMd).toContain('no domain specificity claimed');
+    expect(graph.domainPackIds).toEqual(['campaign-outreach']);
+    expect(graph.classification.domain).toBe('campaign-outreach');
+    expect(graph.classification.shape).toBe('tracker');
+    expect(graph.classification.genericFallback).toBe(false);
+    expect(graph.domainPackIds).not.toContain('generic-web-app');
+    expect(graph.design.packId).toBe('avalanche-ink');
+    expect(graph.design.tokens).toHaveLength(3);
+    expect(graph.design.maxUiColors).toBe(3);
+    expect(graph.outputs.promptMd).not.toContain('no domain specificity claimed');
     expect(lint.pass).toBe(true);
   });
 

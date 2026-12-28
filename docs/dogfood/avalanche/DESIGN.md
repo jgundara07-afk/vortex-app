@@ -3,118 +3,99 @@
 File: .vortex/DESIGN.md
 
 Product: Avalanche (explicit)
-Style pack: default-clean v1 — default-clean style pack (labelled default; no explicit style pack matched, following your picks)
+Style pack: avalanche-ink v1 — avalanche-ink style pack (explicit look intent)
 
 ## Aesthetic
-Default clean look from your picks (Galaxy Night). Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.
+Avalanche black ink. Black ink on weathered newsprint with one signal blue, halftone texture and low-resolution graphics reserved for the marketing hero. The product UI stays simple and intuitive with a hard limit of maximum three UI colors, solid blocks and clear boundaries, so campaigns and next actions organize the screen; the goggles mark holds a mountain reflected in the visor.
 
 ## Palette tokens
-- `--ground: #0B0B10` — page ground
-- `--surface: #14121F` — panels and cards
-- `--ink: #F2F0EA` — primary text
-- `--soft: #B7B3C2` — secondary text
-- `--accent: #A855F7` — primary accent and focus
-- `--line: #2A2738` — borders and dividers
+- `--paper: #EDE6D6` — weathered newsprint ground and solid product blocks
+- `--ink: #121212` — black ink type, outlines and solid blocks
+- `--signal: #1B4D6B` — single signal blue for active state, links and primary actions
 
 ## Contrast pairs
-- ink on ground: 17.23:1 — Body text on the page ground; target 4.5:1 or better.
-- ink on surface: 16.22:1 — Body text inside panels; target 4.5:1 or better.
-- soft on surface: 9.01:1 — Secondary text; keep at 4.5:1 or better for body-sized text.
-- accent on ground: 4.96:1 — Accent labels and focus ring; use large or icon weight below 4.5:1.
+- ink on paper: 15.07:1 — Body text and rules on the printed paper ground; target 7:1 or better.
+- signal on paper: 7.28:1 — Links, focus and primary action labels on paper; target 4.5:1 or better.
+- paper on ink: 15.07:1 — Inverse text on solid ink blocks and primary buttons; target 7:1 or better.
+- paper on signal: 7.28:1 — Inverse text on the signal blue block; target 4.5:1 or better.
 
 ## Typography
-- Display: Space Grotesk (Check the font licence before shipping). Headings and screen titles. Fallback: system-ui.
-- Label: IBM Plex Mono, monospace (Check the font licence before shipping). Labels, numbers and small meta text; never below 12px. Fallback: ui-monospace.
-- Body: system-ui (System font). Body copy at 16px or larger, line height 1.5. Fallback: sans-serif.
+- Display: Archivo (SIL Open Font License). Campaign and block headings at weight 700 to 900, minimum 28px desktop and 24px phone; tight tracking, never body text. Fallback: system-ui, sans-serif.
+- Body: Archivo (SIL Open Font License). Body copy at 16px or larger, line height 1.5, maximum measure 68 characters; print-like clarity, no serif body. Fallback: system-ui, sans-serif.
+- Label: IBM Plex Mono (SIL Open Font License). Queue positions, dates, status stamps and small labels at 12px or larger; never below 12px. Fallback: ui-monospace, monospace.
 
 ## Layout
-- Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone.
-- One primary action per screen. Panels use radius 8px and a 1px line border.
-- Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.
+- Solid-block product grid: campaign board on the left and next-action queue on the right at 1440, with a clear 1px ink boundary between zones and no floating cards.
+- Campaigns and next actions organize the screen: each campaign is one solid block with a stamped status strip, its next action and due date shown inside the block.
+- On 375 the campaign board stacks above the next-action queue; the primary action becomes a full-width solid ink bar above the safe area and touch targets stay at least 44px.
+- Maximum three UI colors hold across every block, border, text, hover and focus state; never introduce a fourth accent, tint or gradient color.
 
 ## Rendering and material
-- Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px.
-- Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.
+- Product UI is flat solid ink blocks on paper with 1px clear boundaries and square corners; save weathered-print grain and low-resolution graphics for the marketing hero only.
+- Marketing hero may use black ink, halftone dots, weathered print wear and a genuinely low-resolution snow or summit mark; no photo-real rider portrait.
+- Goggles mark: the mountain visor reflection is the one memorable move, drawn as an original economical mark; snow plume and snowflake stay small secondary marks.
+- Print texture never sits under small body text; body copy stays on flat paper for contrast and readability.
+- Weathered newsprint paper, black printing ink and one signal blue block; texture is most visible on the marketing hero and subtle in the product.
+- Halftone dots and ink wear are decorative only; solid blocks stay crisp with hard edges and clear boundaries.
 
 ## Effects
-- No decorative effect stack. One accent per screen. Focus ring visible on every control.
+- One goggles visor mark per product screen at most; snow plume and snowflake are economical secondary marks and never a decorative pattern stack.
+- No shadow glow, no glass, no gradient mesh and no fourth highlight color; state changes use solid block fill plus text or icon.
 
 ## Motion
-- 200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.
+- Visor reflection parallax is the one motion moment: pointer or scroll shifts the mountain reflection by 6px over 420ms with cubic-bezier(0.2, 0.8, 0.2, 1), then settles without bounce; it runs at 60fps and never moves layout.
+- Checking off a next action presses it 0.98 for 120ms, stamps it done and moves the next queue item into place over 200ms with no confetti or glow.
+- Reduced-motion fallback removes parallax and stamp movement, keeps the final visor state and uses an instant check-off with text confirmation.
 
 ## Sound
-- No audio by default. If sound is added later it starts only after a user action, with mute first-class.
+- No audio by default; if a sound is added later it starts only after a user action, with mute first-class.
 
 ## Asset pipeline
-- No raster art required. Any icons use one family and one stroke weight.
+- No external art required. If icons or illustration are added, one family, one stroke weight and one owner licence; no stock people or protected assets.
 
 ## References
-- No named references in the answers.
+- Avalanche vault brand direction (00-INBOX/Avalanche Aesthetic.md, 2026-12-03) (brand reference record; goggles visor mountain, snow plume and snowflake marks, black ink, max three UI colors). Traits known: yes. Pack reference: adapt the goggles visor mountain, economical snow marks, solid blocks and three-color limit; do not copy any image file, logo or existing app layout. Do not clone: Do not copy the vault image files, mark artwork pixel for pixel, or use the banned AI-drawn rider portrait.
+- Avalanche Visual Prototype prompt (Freebuff messages/Avalanche Visual Prototype/PROMPT.md) (style reference record; Cosmos snowboard print mood, halftone, low-res graphics, visor motion and three-color tokens). Traits known: yes. Pack reference: adapt black ink, weathered print, halftone wear and the visor reflection motion spec; do not copy any reference site. Do not clone: Do not copy any Cosmos, Refero, Mobbin or Awwwards layout, asset or motion sequence verbatim.
+- Avalanche marks in the vault (04-SOURCES/Avalanche Marks) (mark reference record; Goggles-original, Goggles-weathered, Plume-original and Plume-weathered files exist). Traits known: yes. Pack reference: use original SVG marks in that spirit; exact mark paths are not extracted by the compiler and stay an editable design task. Do not clone: Do not copy or embed vault PNG files directly, and do not claim they are original redraws.
 
 ## Bans
-- No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy.
-- No generic SaaS filler blocks, fake metrics or cards with no job.
-- The default style is labelled as a default, never presented as the user say-so look.
+- Hard limit: maximum three UI colors. A fourth hex or accent color fails style-obedience and must not ship in the product.
+- No purple, neon, gradient mesh, glassmorphism or soft rounded SaaS cards; no stock or AI-drawn rider portraits.
+- No low-resolution graphics or heavy weathered texture inside product data tables and body copy; those stay clean paper and ink.
+- No volume-cannon framing, fake urgency, invented metrics or auto-send promise in the visual product copy.
 
 ## Screenshot checks
-- Screenshots at 1440 and 375 show no overlap, no sideways scroll and readable body text.
-- Palette hex values in the screenshot match the tokens above.
+- At 1440 and 375 the product shows exactly three UI colors, solid blocks, clear boundaries and square corners; no fourth accent, gradient or glass.
+- Campaigns and next actions organize the screen: the campaign blocks and next-action queue are the first readable structure, with one goggles mark at most.
+- Text on paper, ink and signal blocks meets 4.5:1 or better; body text scales to 150 percent at 375 and the visor parallax respects reduced motion.
+
+## Compatibility conflicts
+- Explicit request for a fourth colour or custom palette with more than three hexes: the Avalanche three-color limit holds and style-obedience fails until the extra colour is removed.
+- Dark-mode-only explicit request: explicit look wins; choose dark-calm or cinematic instead of Avalanche ink.
+- Request for photo-real rider art or stock portraits: the original goggles, plume and snowflake marks hold; never substitute an AI-drawn rider portrait.
+
+## Eval brief
+- avalanche-outreach-prototype: Build the Avalanche visual prototype: a marketing hero with a black-ink weathered print feel and a product UI with a campaign board and next-action queue.
+- Expect: Black ink on paper, maximum three UI colors, solid blocks, Archivo and IBM Plex Mono, goggles visor mark, campaign board and next-action queue organized on one screen.
 
 ## Accessibility
-- Visible focus ring, logical focus order, text contrast 4.5:1 or better on its own surface, text scaling to 150 percent, reduced-motion support.
+- Visible focus ring on every control, logical focus order, text contrast 4.5:1 or better on its own surface, text scaling to 150 percent, reduced-motion support, 44px minimum touch targets.
+- State is never carried by colour alone: pair colour with text or an icon.
 
-## Picks section (legacy renderer)
-File: .vortex/DESIGN.md
-
-Idea: a precision tool for individuals to make cold outreach as easy as possible to track and send out
-
-## Base card
-- Supabase (Dashboard)
-- Why: Developer tool dark mode with green status signals and real data.
-- Source: https://supabase.com
-- Tokens: ground #0B0B10, surface #14121F, ink #F2F0EA, accent #A855F7, line #2A2738
-
-## Font
-- Instrument Sans + JetBrains Mono
-- Display: Instrument Sans; label: JetBrains Mono, monospace
-- Why: Warmer editorial text with a precise mono label. Good for gallery and portfolio screens.
-
-## Colour
-- Galaxy Night: ground #0B0B10, surface #14121F, ink #F2F0EA, soft #B7B3C2, accent #A855F7, line #2A2738
-- Text contrast: 17.2:1 on ground; 5:1 accent on ground
-- Mood: Quiet deep space with one tyrian accent.
-
-## Material, composition and motion
-- Material: Solid muted panels — Surface #14121F at 96%, 1px line #2A2738, radius 8px, shadow 0 8px 24px rgb(0 0 0 / 28%)
-- Composition: Left column — max-width 1120px, 12-column grid, 32px gutter, 48px page margin
-- Motion: 200 to 300 ms, cubic-bezier(.2,.8,.2,1)
-
-## Taste cards
-- unslop (heydamir/unslop, CC BY 4.0): Removes generic AI layout habits and filler blocks. Credit heydamir.
-- Impeccable (pbakaus/impeccable, Apache-2.0): Design taste rules for type, spacing and polish.
-- Dimensional Drawing (enesozturk/dimensional-drawing, MIT): Layered shadows and depth for cards and objects.
-
-## Answers
-- What do you want to build? a precision tool for individuals to make cold outreach as easy as possible to track and send out
-- Who is it for? individuals doing cold outreach; Jatin is user zero
-- What are the main things it should do? Campaign board with campaign list and detail panel; next-action queue; reply/status states; research briefs with sourced facts; writer with voice rules and human approval before send; sending and deliverability tracking; follow-up planning so nothing is forgotten.
-- What should it look and feel like? Product UI: simple and intuitive, maximum three UI colors, solid blocks, clear boundaries, campaigns and next actions organize the screen. Marketing hero: black-ink, weathered-print, low-resolution graphic energy, goggles mark with mountain reflected in visor, snow plume mark.
-- What would make this successful? A visual browser prototype: marketing hero plus product UI with working campaign select, next-action check-off, status filter, progress updates, keyboard access, mobile responsive, reduced motion.
-- What should this absolutely not be? No volume cannons: no 200k emails/mo, no side domains, no autopilot, no invented metrics; no Google Docs with cold templates; no AI-slop emails; no sending without human approval; no invented personalization.
-- How technical are you? Beginner, Builder, Pro. Prototype brief, no repo yet
-- How much time do you want to spend building? design prototype; no build timebox stated
-- Anything else I should know? (optional) Static site, minimal dependencies, no backend, no paid anything, no external assets or trackers. Optional snowboarder mini-game is only a backlog idea, not MVP.
-
-## Quality bar
-Score each item 0 to 5. Normal screen bar: 42/50. Hero screen bar: 45/50. No category below half.
+## Design picks resolved by the style pack
+- Base: Avalanche black ink (style pack)
+- Colour: Avalanche ink, paper and signal blue
+- Type: Archivo + IBM Plex Mono
+- Material: Weathered newsprint, black ink and solid blocks
 
 ## Provenance
-- style.pack: Default clean look from your picks (Galaxy Night): Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is th… [default, default-clean:aesthetic]
-- style.tokens: ground #0B0B10, surface #14121F, ink #F2F0EA, soft #B7B3C2, accent #A855F7, line #2A2738 [default, default-clean:tokens]
-- style.contrast: ink on ground 17.23:1; ink on surface 16.22:1; soft on surface 9.01:1; accent on ground 4.96:1 [default, default-clean:contrast]
-- style.typography: Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); B… [default, default-clean:typography]
-- style.layout: Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone. One primary action per screen. Panels use r… [default, default-clean:layout]
-- style.rendering: Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Material: solid muted panels with a 1px #2A2738 line an… [default, default-clean:rendering]
-- style.motion: 200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change. [default, default-clean:motion]
-- style.sound: No audio by default. If sound is added later it starts only after a user action, with mute first-class. [default, default-clean:sound]
-- style.bans: No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards… [default, default-clean:bans]
+- look.avalanche-ink: Avalanche black ink: black ink, weathered newsprint, maximum three UI colors, solid blocks and clear boundaries, halftone print texture, gog… [explicit]
+- style.pack: Avalanche black ink: Black ink on weathered newsprint with one signal blue, halftone texture and low-resolution graphics reserved for the ma… [style-pack, avalanche-ink:aesthetic]
+- style.tokens: paper #EDE6D6, ink #121212, signal #1B4D6B [style-pack, avalanche-ink:tokens]
+- style.contrast: ink on paper 15.07:1; signal on paper 7.28:1; paper on ink 15.07:1; paper on signal 7.28:1 [style-pack, avalanche-ink:contrast]
+- style.typography: Display: Archivo (SIL Open Font License); Body: Archivo (SIL Open Font License); Label: IBM Plex Mono (SIL Open Font License) [style-pack, avalanche-ink:typography]
+- style.layout: Solid-block product grid: campaign board on the left and next-action queue on the right at 1440, with a clear 1px ink boundary between zones… [style-pack, avalanche-ink:layout]
+- style.rendering: Product UI is flat solid ink blocks on paper with 1px clear boundaries and square corners; save weathered-print grain and low-resolution gra… [style-pack, avalanche-ink:rendering]
+- style.motion: Visor reflection parallax is the one motion moment: pointer or scroll shifts the mountain reflection by 6px over 420ms with cubic-bezier(0.2… [style-pack, avalanche-ink:motion]
+- style.sound: No audio by default; if a sound is added later it starts only after a user action, with mute first-class. [style-pack, avalanche-ink:sound]
+- style.bans: Hard limit: maximum three UI colors. A fourth hex or accent color fails style-obedience and must not ship in the product. No purple, neon, g… [style-pack, avalanche-ink:bans]

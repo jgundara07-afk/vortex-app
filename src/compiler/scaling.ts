@@ -90,6 +90,23 @@ const DOMAIN_SCALING: Record<string, DomainScaling> = {
       { id: 'scale-stream-slow', title: 'Scaling: slow stream under load', detail: 'Signed URL redirects keep API workers free; if p95 first byte passes 800ms the load test fails and the cache TTL is reviewed.', test: '1000-user load test records first-byte p95 under 800ms.' },
     ],
   },
+  'campaign-outreach': {
+    assumptions: { concurrent: 'Assume 1 local user on one device for version one; a shared team workspace would assume 25 concurrent users.', ratio: 'Assume 20 reads per write: the board and queue are opened far more often than a status changes.', realtime: 'No realtime needed for one person; a shared team workspace would poll every 15 seconds.', uploads: 'Local CSV and JSON files are read from disk; no shared uploads in version one.', auth: 'No accounts in version one; a shared workspace would use email magic-link sign-in with workspaceId isolation.', data: 'About 2 MB per campaign per month: prospects, research notes, drafts, outcomes and audit actions.' },
+    cacheKey: 'campaign:{workspaceId}:board:{cursor}', cacheTtl: '15 seconds, invalidated on campaign, prospect, draft or next-action change.', invalidation: 'Delete board and queue keys after the write commits; never wait for TTL.',
+    queue: 'queue-export jobs for large imports and follow-up due checks; version one runs them locally on demand.', jobRetry: '3 retries with exponential backoff 1s, 4s, 16s; after that mark the export failed with a plain retry action.', idempotency: 'idempotencyKey import:{workspaceId}:{fileHash} and send-log:{draftId}:{clientActionId} stored 24 hours so a double click logs one send.',
+    indexList: ['prospects(workspace_id, campaign_id, site_key)', 'prospects(workspace_id, person_key)', 'next_actions(workspace_id, status, due_at)', 'suppression(workspace_id, kind, value_normalized) unique'],
+    pagination: ['Keyset pagination on prospects by (updated_at, id), limit 50; queue view reads due actions in due order without OFFSET.'],
+    rateLimits: ['Local imports: 10 per minute per user; export: 20 per hour per user; a shared workspace would cap writes at 60 per minute per user and login at 10 per minute per IP.'],
+    pool: 'Connection pool: max 10 connections per API instance, 5s acquire timeout, release in finally.',
+    objectStorage: 'Object storage: none in version one; imported files stay local and exports download locally. A shared workspace would use signed URLs with a 10 MB file cap for CSV or JSON.',
+    observability: ['Structured logs without contact details or draft text; only ids, counts and route names.', 'Metrics: queue build time, import skip counts, approval failures, follow-up due count and export failures.', 'Alerts: export error rate above 2 percent for 5 minutes or queue build p95 above 1s.'],
+    loadTests: ['Load test at 10, 100 and 1000 users only for a shared workspace: board reads p95 under 300ms, writes under 500ms, error rate under 1 percent. Single-user version is a local browser test.'],
+    costCaps: ['Cost cap: $0 hosting for local-only version one; a shared workspace cap is $25 per month at 1000 active users, alert at 80 percent.'],
+    edges: [
+      { id: 'scale-import-double', title: 'Scaling: double import click', detail: 'The import idempotency key and file hash keep one import result; duplicate site and duplicate person rows are still listed once in the skip report.', test: 'Two import clicks on the same folder produce one queue and identical skip counts.' },
+      { id: 'scale-send-double', title: 'Scaling: double send log', detail: 'The send-log idempotency key records one sent event for a draft, so two clicks never create two follow-ups or two sent rows.', test: 'Double click on mark sent creates one send log and one follow-up.' },
+    ],
+  },
   generic: {
     assumptions: { concurrent: 'Assume 100 concurrent users at peak for the shared workspace; 1 for the local tool.', ratio: 'Assume 20 reads per write: users browse lists and open items far more than they save.', realtime: 'Live updates are optional; poll every 15s unless the brief asks for realtime collaboration.', uploads: 'Assume uploads are on: images and PDF files up to 25 MB go to object storage.', auth: 'Email magic-link sign-in with one personal workspace per user and team workspaces with role-checked membership; tenant isolation by workspaceId on every query.', data: 'About 20 MB of metadata per user per year plus uploaded objects.' },
     cacheKey: 'items:{workspaceId}:page:{cursor}', cacheTtl: '15 seconds, invalidated on item create, update or delete.', invalidation: 'Delete workspace page keys and item keys after the write commits; never hold a stale list past TTL.',

@@ -6,25 +6,25 @@
     "label": "Built from Vortex rules. No model lane ran."
   },
   "classification": {
-    "domain": "generic-web-app",
-    "shape": "crud-app",
+    "domain": "campaign-outreach",
+    "shape": "tracker",
     "confidence": "low",
     "alternatives": [
       {
-        "id": "generic-web-app",
-        "score": 0,
-        "confidence": "low",
+        "id": "campaign-outreach",
+        "score": 1,
+        "confidence": "medium",
         "packShipped": true
       }
     ],
     "domainPackIds": [
-      "generic-web-app"
+      "campaign-outreach"
     ],
     "stylePackIds": [
-      "default-clean"
+      "avalanche-ink"
     ],
-    "genericFallback": true,
-    "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+    "genericFallback": false,
+    "fallbackLabel": "campaign-outreach pack, deterministic, no model lane"
   },
   "name": {
     "value": "Avalanche",
@@ -32,15 +32,15 @@
     "slug": "avalanche"
   },
   "domainPackIds": [
-    "generic-web-app"
+    "campaign-outreach"
   ],
   "stylePackIds": [
-    "default-clean"
+    "avalanche-ink"
   ],
   "stackRecipeId": "static-web-local",
   "counts": {
-    "nodes": 51,
-    "nonEchoNodes": 49,
+    "nodes": 66,
+    "nonEchoNodes": 64,
     "assumptions": 2,
     "bans": 8,
     "signals": 16
@@ -590,13 +590,34 @@
       "echo": false
     },
     {
+      "id": "look.avalanche-ink",
+      "kind": "style",
+      "label": "Explicit look: Avalanche black ink",
+      "value": "Avalanche black ink: black ink, weathered newsprint, maximum three UI colors, solid blocks and clear boundaries, halftone print texture, goggles mountain visor mark, snow plume and snowflake marks, low-resolution marketing hero.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "Product UI: simple and intuitive, maximum three UI colors, solid blocks, clear boundaries, campaigns and next actions organize the screen. Marketing hero: black-ink, weathered-print, low-resolution graphic energy, goggles mark with mountain reflected in visor, snow plume mark."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
       "id": "style.pack",
       "kind": "design",
       "label": "Style pack",
-      "value": "Default clean look from your picks (Galaxy Night): Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.",
-      "source": "default",
+      "value": "Avalanche black ink: Black ink on weathered newsprint with one signal blue, halftone texture and low-resolution graphics reserved for the marketing hero. The product UI stays simple and intuitive with a hard limit of maximum three UI colors, solid blocks and clear boundaries, so campaigns and next actions organize the screen; the goggles mark holds a mountain reflected in the visor.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:aesthetic",
+      "packRule": "avalanche-ink:aesthetic",
       "confidence": "high",
       "affects": [
         "design",
@@ -610,10 +631,10 @@
       "id": "style.tokens",
       "kind": "design",
       "label": "Palette tokens",
-      "value": "ground #0B0B10, surface #14121F, ink #F2F0EA, soft #B7B3C2, accent #A855F7, line #2A2738",
-      "source": "default",
+      "value": "paper #EDE6D6, ink #121212, signal #1B4D6B",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:tokens",
+      "packRule": "avalanche-ink:tokens",
       "confidence": "high",
       "affects": [
         "design.tokens",
@@ -627,10 +648,10 @@
       "id": "style.contrast",
       "kind": "design",
       "label": "Contrast pairs",
-      "value": "ink on ground 17.23:1; ink on surface 16.22:1; soft on surface 9.01:1; accent on ground 4.96:1",
-      "source": "default",
+      "value": "ink on paper 15.07:1; signal on paper 7.28:1; paper on ink 15.07:1; paper on signal 7.28:1",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:contrast",
+      "packRule": "avalanche-ink:contrast",
       "confidence": "high",
       "affects": [
         "design.tokens",
@@ -644,10 +665,10 @@
       "id": "style.typography",
       "kind": "design",
       "label": "Typography roles",
-      "value": "Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); Body: system-ui (System font)",
-      "source": "default",
+      "value": "Display: Archivo (SIL Open Font License); Body: Archivo (SIL Open Font License); Label: IBM Plex Mono (SIL Open Font License)",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:typography",
+      "packRule": "avalanche-ink:typography",
       "confidence": "high",
       "affects": [
         "design.typography"
@@ -660,10 +681,10 @@
       "id": "style.layout",
       "kind": "design",
       "label": "Layout and targets",
-      "value": "Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone. One primary action per screen. Panels use radius 8px and a 1px line border. Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.",
-      "source": "default",
+      "value": "Solid-block product grid: campaign board on the left and next-action queue on the right at 1440, with a clear 1px ink boundary between zones and no floating cards. Campaigns and next actions organize the screen: each campaign is one solid block with a stamped status strip, its next action and due date shown inside the block. On 375 the campaign board stacks above the next-action queue; the primary action becomes a full-width solid ink bar above the safe area and touch targets stay at least 44px. Maximum three UI colors hold across every block, border, text, hover and focus state; never introduce a fourth accent, tint or gradient color.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:layout",
+      "packRule": "avalanche-ink:layout",
       "confidence": "high",
       "affects": [
         "design.layout",
@@ -677,10 +698,10 @@
       "id": "style.rendering",
       "kind": "design",
       "label": "Rendering and material",
-      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
-      "source": "default",
+      "value": "Product UI is flat solid ink blocks on paper with 1px clear boundaries and square corners; save weathered-print grain and low-resolution graphics for the marketing hero only. Marketing hero may use black ink, halftone dots, weathered print wear and a genuinely low-resolution snow or summit mark; no photo-real rider portrait. Goggles mark: the mountain visor reflection is the one memorable move, drawn as an original economical mark; snow plume and snowflake stay small secondary marks. Print texture never sits under small body text; body copy stays on flat paper for contrast and readability. Weathered newsprint paper, black printing ink and one signal blue block; texture is most visible on the marketing hero and subtle in the product. Halftone dots and ink wear are decorative only; solid blocks stay crisp with hard edges and clear boundaries.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:rendering",
+      "packRule": "avalanche-ink:rendering",
       "confidence": "high",
       "affects": [
         "design.material",
@@ -694,10 +715,10 @@
       "id": "style.motion",
       "kind": "design",
       "label": "Motion",
-      "value": "200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.",
-      "source": "default",
+      "value": "Visor reflection parallax is the one motion moment: pointer or scroll shifts the mountain reflection by 6px over 420ms with cubic-bezier(0.2, 0.8, 0.2, 1), then settles without bounce; it runs at 60fps and never moves layout. Checking off a next action presses it 0.98 for 120ms, stamps it done and moves the next queue item into place over 200ms with no confetti or glow. Reduced-motion fallback removes parallax and stamp movement, keeps the final visor state and uses an instant check-off with text confirmation.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:motion",
+      "packRule": "avalanche-ink:motion",
       "confidence": "high",
       "affects": [
         "design.motion"
@@ -710,10 +731,10 @@
       "id": "style.sound",
       "kind": "design",
       "label": "Sound",
-      "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
-      "source": "default",
+      "value": "No audio by default; if a sound is added later it starts only after a user action, with mute first-class.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:sound",
+      "packRule": "avalanche-ink:sound",
       "confidence": "high",
       "affects": [
         "design.sound"
@@ -726,10 +747,10 @@
       "id": "style.bans",
       "kind": "design",
       "label": "Style bans",
-      "value": "No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.",
-      "source": "default",
+      "value": "Hard limit: maximum three UI colors. A fourth hex or accent color fails style-obedience and must not ship in the product. No purple, neon, gradient mesh, glassmorphism or soft rounded SaaS cards; no stock or AI-drawn rider portraits. No low-resolution graphics or heavy weathered texture inside product data tables and body copy; those stay clean paper and ink. No volume-cannon framing, fake urgency, invented metrics or auto-send promise in the visual product copy.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:bans",
+      "packRule": "avalanche-ink:bans",
       "confidence": "high",
       "affects": [
         "lint",
@@ -746,7 +767,7 @@
       "value": "single-user: no accounts, shared access, realtime or uploads cue; default local single-user app",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:scaling",
+      "packRule": "campaign-outreach:scaling",
       "confidence": "high",
       "affects": [
         "stack",
@@ -759,49 +780,16 @@
       "echo": false
     },
     {
-      "id": "system.data-store",
+      "id": "system.campaign.dedupe-guard",
       "kind": "system",
-      "label": "Local data store",
-      "value": "Load, validate, save and migrate the local document with schemaVersion; every write saves after the action.",
+      "label": "Site and person dedupe guard",
+      "value": "Normalize site host and person key; skip duplicate site or duplicate person with a visible reason; never merge silently.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:data-store",
+      "packRule": "campaign-outreach:dedupe",
       "confidence": "high",
       "affects": [
-        "data",
-        "screens.home"
-      ],
-      "editable": false,
-      "status": "accepted",
-      "echo": false
-    },
-    {
-      "id": "system.search-filter",
-      "kind": "system",
-      "label": "Search, filter and sort",
-      "value": "Text and tag filter with sort by title or updatedAt and deterministic tie-break by id.",
-      "source": "domain-pack",
-      "evidence": [],
-      "packRule": "generic-web-app:search-sort",
-      "confidence": "high",
-      "affects": [
-        "screens.list"
-      ],
-      "editable": false,
-      "status": "accepted",
-      "echo": false
-    },
-    {
-      "id": "system.validation",
-      "kind": "system",
-      "label": "Validation and recovery",
-      "value": "Inline validation with plain messages; imported JSON validated before replace; corrupted data kept under a backup key.",
-      "source": "domain-pack",
-      "evidence": [],
-      "packRule": "generic-web-app:validation",
-      "confidence": "high",
-      "affects": [
-        "screens.form",
+        "screen.import-outbox",
         "tests"
       ],
       "editable": false,
@@ -809,31 +797,33 @@
       "echo": false
     },
     {
-      "id": "system.export-import",
+      "id": "system.campaign.queue-builder",
       "kind": "system",
-      "label": "Export and import",
-      "value": "One JSON file with schema version and checksum; import validates and backs up before replacing.",
+      "label": "Import and queue builder",
+      "value": "Read local companies.csv, research/<slug>.json and state/outbox.json; attach sourced facts; write out/queue.csv and out/queue.md with a skip report.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:export-import",
+      "packRule": "campaign-outreach:queue-builder",
       "confidence": "high",
       "affects": [
-        "screens.settings"
+        "screen.import-outbox",
+        "data"
       ],
       "editable": false,
       "status": "accepted",
       "echo": false
     },
     {
-      "id": "algorithm.search-sort",
-      "kind": "algorithm",
-      "label": "Deterministic search and sort",
-      "value": "Case-insensitive filter on title, notes and tags; sort by chosen key with id tie-break.",
+      "id": "system.campaign.approval-gate",
+      "kind": "system",
+      "label": "Exact-draft approval gate",
+      "value": "Hash exact subject and body on approval; stale or missing hash blocks send queue; edit clears approval; sending stays manual.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:search-sort",
+      "packRule": "campaign-outreach:approval",
       "confidence": "high",
       "affects": [
+        "screen.draft-approval",
         "tests"
       ],
       "editable": false,
@@ -841,13 +831,47 @@
       "echo": false
     },
     {
-      "id": "algorithm.validation",
-      "kind": "algorithm",
-      "label": "Item validation rule",
-      "value": "Title required, max 120 chars; status enum; tags trimmed and lowercase; invalid forms never save.",
+      "id": "system.campaign.follow-up-planner",
+      "kind": "system",
+      "label": "Follow-up and suppression planner",
+      "value": "Plan first follow-up after 4 business days, later ones after 5, cap at 3 touches; stop on reply, opt-out, bounce or suppression.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:validation",
+      "packRule": "campaign-outreach:follow-ups",
+      "confidence": "high",
+      "affects": [
+        "screen.follow-up-planner",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.campaign.outcome-tracker",
+      "kind": "system",
+      "label": "Outcome and reply tracker",
+      "value": "Record replies, bounces, opt-outs, meetings, opportunities and not-now outcomes; update suppression and totals from recorded events only.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:outcomes",
+      "confidence": "high",
+      "affects": [
+        "screen.replies-outcomes",
+        "data"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.campaign.dedupe-key",
+      "kind": "algorithm",
+      "label": "Dedupe key rule",
+      "value": "siteKey strips scheme and www and lowercases host; personKey uses verified email else name plus company; skip duplicates with reason and never merge silently.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:dedupe",
       "confidence": "high",
       "affects": [
         "tests",
@@ -858,15 +882,33 @@
       "echo": false
     },
     {
-      "id": "algorithm.export-checksum",
+      "id": "algorithm.campaign.outbox-override",
       "kind": "algorithm",
-      "label": "Export checksum rule",
-      "value": "Export includes schemaVersion and checksum; import verifies both and keeps a backup before replacement.",
+      "label": "Outbox override rule",
+      "value": "A hand-edited outbox draft wins over the generated draft, sets editedInOutbox and clears any approval hash until re-approved.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:export-import",
+      "packRule": "campaign-outreach:queue-builder",
       "confidence": "high",
       "affects": [
+        "screen.import-outbox",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.campaign.follow-up-cadence",
+      "kind": "algorithm",
+      "label": "Follow-up cadence and stop rule",
+      "value": "First touch 4 business days after send, later touches 5 business days apart, max 3; reply, opt-out, bounce, suppression or closed stops all future touches.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:follow-ups",
+      "confidence": "high",
+      "affects": [
+        "tests",
         "acceptance"
       ],
       "editable": false,
@@ -874,15 +916,68 @@
       "echo": false
     },
     {
-      "id": "entity.app-data",
-      "kind": "entity",
-      "label": "AppData entity",
-      "value": "AppData { schemaVersion, items, collections, tags, views, settings } is the single stored document.",
+      "id": "algorithm.campaign.approval-hash",
+      "kind": "algorithm",
+      "label": "Approval hash rule",
+      "value": "Approval valid only when SHA-256 of subject newline body equals approvedTextHash; editing clears hash; queue gate also checks suppression and sourced personalization.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:entities",
+      "packRule": "campaign-outreach:approval",
       "confidence": "high",
       "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.campaign.no-auto-send",
+      "kind": "constraint",
+      "label": "No automatic sending",
+      "value": "The app never sends email automatically; a human marks an approved draft sent or opens the chosen mail tool.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:no-auto-send",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.campaign.sourced-personalization",
+      "kind": "constraint",
+      "label": "Sourced personalization only",
+      "value": "Every recipient fact cites a source URL and date or stays unknown; no invented personal details, guessed addresses or fake familiarity.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:sourcing",
+      "confidence": "high",
+      "affects": [
+        "screen.prospect-research",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.campaign.campaign-isolation",
+      "kind": "constraint",
+      "label": "Campaign isolation",
+      "value": "Campaigns keep separate organisation, sending account, approved claims, exclusions and voice profile so one campaign never leaks into another.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:isolation",
+      "confidence": "high",
+      "affects": [
+        "screen.campaign-detail",
         "data"
       ],
       "editable": false,
@@ -890,30 +985,13 @@
       "echo": false
     },
     {
-      "id": "entity.item",
-      "kind": "entity",
-      "label": "Item entity",
-      "value": "Item { id, title, notes, status, tags, createdAt, updatedAt } with unique id and required title.",
-      "source": "domain-pack",
-      "evidence": [],
-      "packRule": "generic-web-app:entities",
-      "confidence": "high",
-      "affects": [
-        "screens.detail",
-        "screens.form"
-      ],
-      "editable": false,
-      "status": "accepted",
-      "echo": false
-    },
-    {
-      "id": "constraint.local-first",
+      "id": "constraint.campaign.local-only",
       "kind": "constraint",
-      "label": "Local-first data",
-      "value": "Version one saves on this device in IndexedDB with export/import; no accounts unless the answers ask for them.",
+      "label": "Local-only version one",
+      "value": "Data stays on this device in IndexedDB with JSON backup; no accounts, no cloud sync and no external trackers.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:local-first",
+      "packRule": "campaign-outreach:local-only",
       "confidence": "high",
       "affects": [
         "stack",
@@ -924,16 +1002,128 @@
       "echo": false
     },
     {
-      "id": "constraint.no-placeholder-data",
-      "kind": "constraint",
-      "label": "No placeholder rows",
-      "value": "Empty state explains the first action; no sample rows, fake metrics or placeholder copy ship.",
+      "id": "entity.campaign.campaign",
+      "kind": "entity",
+      "label": "Campaign entity",
+      "value": "Campaign { id, name, goal, offer, audience, status, voiceProfile, organisation, sendingAccount, approvedClaims, exclusions, createdAt, updatedAt }.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:no-placeholder",
+      "packRule": "campaign-outreach:entities",
       "confidence": "high",
       "affects": [
-        "screens.home",
+        "screen.campaign-board"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.campaign.prospect",
+      "kind": "entity",
+      "label": "Prospect entity",
+      "value": "Prospect { id, campaignId, companyName, site, personName, personKey, email, role, routeConfidence, researchBriefId, status, duplicateOf, lastTouchAt, nextActionAt }.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:entities",
+      "confidence": "high",
+      "affects": [
+        "screen.prospect-research"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.campaign.research",
+      "kind": "entity",
+      "label": "ResearchBrief entity",
+      "value": "ResearchBrief { id, prospectId, slug, sources, verifiedFacts, unknowns, hook, fitReason, deliverableIdea, updatedAt }.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:entities",
+      "confidence": "high",
+      "affects": [
+        "screen.prospect-research"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.campaign.draft",
+      "kind": "entity",
+      "label": "Draft entity",
+      "value": "Draft { id, prospectId, campaignId, voiceProfile, text, wordCount, oneAsk, status, approvedTextHash, editedInOutbox, updatedAt }.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:entities",
+      "confidence": "high",
+      "affects": [
+        "screen.draft-approval"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.campaign.next-action",
+      "kind": "entity",
+      "label": "NextAction entity",
+      "value": "NextAction { id, campaignId, prospectId, kind, title, dueAt, status, blockedReason, createdAt, completedAt }.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:entities",
+      "confidence": "high",
+      "affects": [
+        "screen.next-action-queue"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.campaign.follow-up",
+      "kind": "entity",
+      "label": "FollowUp entity",
+      "value": "FollowUp { id, prospectId, campaignId, touchNumber, dueAt, status, stopReason }.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:entities",
+      "confidence": "high",
+      "affects": [
+        "screen.follow-up-planner"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.campaign.outcome",
+      "kind": "entity",
+      "label": "Outcome entity",
+      "value": "Outcome { id, prospectId, campaignId, kind, note, occurredAt, sourceQuote }.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:entities",
+      "confidence": "high",
+      "affects": [
+        "screen.replies-outcomes"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.campaign.suppression",
+      "kind": "entity",
+      "label": "Suppression entity",
+      "value": "Suppression { id, kind, valueNormalized, reason, createdAt } blocks queueing and follow-ups for a matching email, domain, person or site.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:entities",
+      "confidence": "high",
+      "affects": [
+        "screen.replies-outcomes",
         "tests"
       ],
       "editable": false,
@@ -941,35 +1131,13 @@
       "echo": false
     },
     {
-      "id": "constraint.timebox-scope",
-      "kind": "constraint",
-      "label": "Timebox scope (design prototype; no build timebox stated)",
-      "value": "Five screens, four systems, one item type, local save. Later: accounts, sync, multiplayer, payments, native apps.",
-      "source": "domain-pack",
-      "evidence": [
-        {
-          "answerId": "time",
-          "quote": "design prototype; no build timebox stated"
-        }
-      ],
-      "packRule": "generic-web-app:scope",
-      "confidence": "high",
-      "affects": [
-        "scope",
-        "acceptance"
-      ],
-      "editable": false,
-      "status": "accepted",
-      "echo": false
-    },
-    {
-      "id": "screen.home",
+      "id": "screen.campaign-board",
       "kind": "screen",
-      "label": "Screen: Home",
-      "value": "One screen that explains A Precision Tool in plain words and shows the single primary action. Primary action: Open the main list or create the first item. States: empty, loading, error, success.",
+      "label": "Screen: Campaign board",
+      "value": "Show every outreach campaign on one board with status columns and a detail panel. Each campaign card shows its goal, audience, offer, target count, replies and the next due action. Primary action: Select a campaign or move it to its next status. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:screens",
+      "packRule": "campaign-outreach:screens",
       "confidence": "high",
       "affects": [
         "screens",
@@ -980,13 +1148,13 @@
       "echo": false
     },
     {
-      "id": "screen.list",
+      "id": "screen.next-action-queue",
       "kind": "screen",
-      "label": "Screen: Main list",
-      "value": "Browse, search, filter and sort the saved items. Primary action: Select an item or create a new one. States: empty, loading, error, success.",
+      "label": "Screen: Next-action queue",
+      "value": "List the next human action across all campaigns in due order: research a prospect, review a draft, send an approved note, log an outcome, or plan a follow-up. Primary action: Check off the next action or open the prospect it belongs to. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:screens",
+      "packRule": "campaign-outreach:screens",
       "confidence": "high",
       "affects": [
         "screens",
@@ -997,13 +1165,13 @@
       "echo": false
     },
     {
-      "id": "screen.detail",
+      "id": "screen.campaign-detail",
       "kind": "screen",
-      "label": "Screen: Detail",
-      "value": "Show one item with every field, edit and delete with confirmation. Primary action: Edit or delete the item. States: empty, loading, error, success.",
+      "label": "Screen: Campaign detail and plan",
+      "value": "Show one campaign: goal, one ask, offer, proof points, voice profile, approved claims, exclusions, sending account and sequence steps. Primary action: Edit the campaign plan or add a researched prospect. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:screens",
+      "packRule": "campaign-outreach:screens",
       "confidence": "high",
       "affects": [
         "screens",
@@ -1014,13 +1182,13 @@
       "echo": false
     },
     {
-      "id": "screen.form",
+      "id": "screen.prospect-research",
       "kind": "screen",
-      "label": "Screen: Create or edit form",
-      "value": "Create or change an item with inline validation and a visible save state. Primary action: Save the item. States: empty, loading, error, success.",
+      "label": "Screen: Prospect and research brief",
+      "value": "Keep one company and person record with sourced facts, source links and dates, unknowns, contact route confidence, duplicate warning and a bounded deliverable idea. Primary action: Save a sourced research brief or mark a missing fact as unknown. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:screens",
+      "packRule": "campaign-outreach:screens",
       "confidence": "high",
       "affects": [
         "screens",
@@ -1031,13 +1199,13 @@
       "echo": false
     },
     {
-      "id": "screen.settings",
+      "id": "screen.draft-approval",
       "kind": "screen",
-      "label": "Screen: Settings",
-      "value": "Export data as JSON, import with validation, and reset with confirmation. Primary action: Export, import or reset data. States: empty, loading, error, success.",
+      "label": "Screen: Draft review and approval",
+      "value": "Show the exact draft, its voice profile, recipient context, word count, one ask, anti-slop warnings and the approve action. Primary action: Approve the exact text for the send queue or send it back for changes. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:screens",
+      "packRule": "campaign-outreach:screens",
       "confidence": "high",
       "affects": [
         "screens",
@@ -1048,13 +1216,64 @@
       "echo": false
     },
     {
-      "id": "edge.empty",
-      "kind": "requirement",
-      "label": "Edge case: Empty data",
-      "value": "First run shows a plain empty state with one create action and no fake sample rows. Test: Fresh storage shows empty state and create form.",
+      "id": "screen.follow-up-planner",
+      "kind": "screen",
+      "label": "Screen: Follow-up planner",
+      "value": "Plan and show due follow-ups by campaign with the next touch date, touch count, stop conditions and reply status. Primary action: Schedule, mark sent, or close a follow-up. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:edge-1",
+      "packRule": "campaign-outreach:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.import-outbox",
+      "kind": "screen",
+      "label": "Screen: Import lists and drafts",
+      "value": "Import local company rows, research files and hand-edited drafts, preview duplicate site and duplicate person skips, then write the queue as CSV and Markdown. Primary action: Preview the deduped queue and write queue.csv and queue.md. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.replies-outcomes",
+      "kind": "screen",
+      "label": "Screen: Replies and outcomes",
+      "value": "Record replies, bounces, opt-outs, meetings and opportunities against a prospect and campaign, and keep the suppression list. Primary action: Log a reply or outcome and stop follow-ups where required. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.duplicate-site",
+      "kind": "requirement",
+      "label": "Edge case: Duplicate company site in import",
+      "value": "Two rows share one normalized domain; the second row is skipped with reason duplicate site and is listed in the skip report, never merged into the first person. Test: Import with two rows for the same host yields one prospect and one duplicate-site skip.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:edge-1",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1065,13 +1284,13 @@
       "echo": false
     },
     {
-      "id": "edge.corrupt-storage",
+      "id": "edge.duplicate-person",
       "kind": "requirement",
-      "label": "Edge case: Corrupted storage",
-      "value": "Keep the corrupted copy under a backup key, explain plainly, offer import or fresh start, never silently wipe. Test: Invalid JSON keeps backup key and shows recovery copy.",
+      "label": "Edge case: Duplicate person across rows or campaigns",
+      "value": "A verified email or normalized name plus company matches an existing person key; the second row is skipped with reason duplicate person and the existing history stays intact. Test: Import two rows with the same verified email yields one prospect and one duplicate-person skip.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:edge-2",
+      "packRule": "campaign-outreach:edge-2",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1082,13 +1301,13 @@
       "echo": false
     },
     {
-      "id": "edge.long-text",
+      "id": "edge.outbox-override",
       "kind": "requirement",
-      "label": "Edge case: Very long text",
-      "value": "Long titles and notes wrap and truncate with a full view; no overlap at 375px. Test: 400-character title renders without overflow at 375px.",
+      "label": "Edge case: Hand-edited outbox draft",
+      "value": "state/outbox.json holds an edited draft for a prospect; it wins over the generated draft, is marked hand-edited and clears any earlier approval hash. Test: Outbox text appears in queue output and approvedTextHash is empty until re-approved.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:edge-3",
+      "packRule": "campaign-outreach:edge-3",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1099,13 +1318,13 @@
       "echo": false
     },
     {
-      "id": "edge.bad-import",
+      "id": "edge.missing-research",
       "kind": "requirement",
-      "label": "Edge case: Invalid import file",
-      "value": "Import validates schema and checksum before replacing anything and keeps a backup of the prior data. Test: Bad file shows plain error and leaves prior data intact.",
+      "label": "Edge case: Missing or empty research file",
+      "value": "A company row without research/<slug>.json stays in the queue as needing research; unknowns stay visible and no personalization is invented. Test: Row without research file gets an update_brief action and empty verified facts.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:edge-4",
+      "packRule": "campaign-outreach:edge-4",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1116,13 +1335,13 @@
       "echo": false
     },
     {
-      "id": "edge.rapid-clicks",
+      "id": "edge.reply-after-followup",
       "kind": "requirement",
-      "label": "Edge case: Rapid clicks and double submit",
-      "value": "Save button disables while saving; repeated clicks create one item only. Test: Double click on Save creates one record.",
+      "label": "Edge case: Reply arrives after a follow-up was queued",
+      "value": "Logging a reply marks every scheduled follow-up for that prospect stopped with reason reply and removes future follow-up actions from the queue. Test: Queued follow-up stops and no later follow-up action appears after reply.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:edge-5",
+      "packRule": "campaign-outreach:edge-5",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1133,13 +1352,13 @@
       "echo": false
     },
     {
-      "id": "edge.keyboard",
+      "id": "edge.third-touch",
       "kind": "requirement",
-      "label": "Edge case: Keyboard only",
-      "value": "Every action is reachable in logical focus order with a visible focus ring. Test: Keyboard-only script creates and deletes an item.",
+      "label": "Edge case: Third touch reached",
+      "value": "After touch 3 is sent, no touch 4 is created; the prospect closes with reason max_touches unless a reply or outcome is logged. Test: Sending touch 3 leaves zero scheduled follow-ups and stopReason max_touches.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:edge-6",
+      "packRule": "campaign-outreach:edge-6",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1150,13 +1369,47 @@
       "echo": false
     },
     {
-      "id": "checkpoint.sequence",
+      "id": "edge.suppression-hit",
       "kind": "requirement",
-      "label": "Four build checkpoints with verify commands",
-      "value": "Checkpoint 1, working shell: npm run build && npm run test:e2e | Checkpoint 2, rules and data safety: npm test | Checkpoint 3, look and phone layout: npm run test:e2e | Checkpoint 4, final audit: npm test && npm run build && npm run test:e2e",
+      "label": "Edge case: Suppressed address, domain or person",
+      "value": "Before queueing a send or follow-up, check email, domain, person and site suppression keys; a hit blocks the action and shows the suppression reason. Test: Suppressed email blocks queueing and marks the prospect suppressed.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "generic-web-app:checkpoints",
+      "packRule": "campaign-outreach:edge-7",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.malformed-import",
+      "kind": "requirement",
+      "label": "Edge case: Malformed CSV, JSON or outbox file",
+      "value": "Invalid files are rejected with a plain row or field error; prior data stays untouched and no partial silent import occurs. Test: Broken research JSON shows an error and leaves the current queue unchanged.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:edge-8",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "checkpoint.campaign.sequence",
+      "kind": "requirement",
+      "label": "Six campaign build checkpoints with verify commands",
+      "value": "Data model and rules: npm test | Local store and import: npm test | Campaign board and detail: npm run build | Queue, research and draft approval: npm test | Follow-ups, outcomes and queue export: node scripts/check-queue.mjs | Responsive and accessibility pass: npm run build",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:checkpoints",
       "confidence": "high",
       "affects": [
         "checkpoints"
@@ -1166,33 +1419,35 @@
       "echo": false
     },
     {
-      "id": "assumption.domain-fallback",
+      "id": "assumption.campaign.gtm-folder",
       "kind": "assumption",
-      "label": "Generic domain fallback (no domain specificity claimed)",
-      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "label": "gtm-outreach folder shape is unverified",
+      "value": "The gtm-outreach folder was not reachable in this environment. File names companies.csv, research/<slug>.json, state/outbox.json, out/queue.csv, out/queue.md and the run.py flow come from the user description and stay labelled assumptions until real files are checked.",
       "source": "default",
       "evidence": [],
-      "packRule": "generic-web-app:fallback",
+      "packRule": "campaign-outreach:gtm-import",
       "confidence": "low",
       "affects": [
         "scope",
-        "assumptions"
+        "assumptions",
+        "screen.import-outbox"
       ],
       "editable": true,
       "status": "assumption",
       "echo": false
     },
     {
-      "id": "assumption.shape",
+      "id": "assumption.campaign.voice-profile",
       "kind": "assumption",
-      "label": "Product shape inferred from answers",
-      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "label": "Voice profile default",
+      "value": "Default voice profile is cold for strangers and formal for established contacts, with the Writer Skill rules as guardrails; editable per campaign and recipient.",
       "source": "default",
       "evidence": [],
-      "packRule": "generic-web-app:fallback",
+      "packRule": "campaign-outreach:voice",
       "confidence": "low",
       "affects": [
-        "scope"
+        "screen.draft-approval",
+        "assumptions"
       ],
       "editable": true,
       "status": "assumption",
@@ -1201,17 +1456,17 @@
   ],
   "assumptions": [
     {
-      "id": "assumption.domain-fallback",
-      "label": "Generic domain fallback (no domain specificity claimed)",
-      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "id": "assumption.campaign.gtm-folder",
+      "label": "gtm-outreach folder shape is unverified",
+      "value": "The gtm-outreach folder was not reachable in this environment. File names companies.csv, research/<slug>.json, state/outbox.json, out/queue.csv, out/queue.md and the run.py flow come from the user description and stay labelled assumptions until real files are checked.",
       "source": "default",
       "confidence": "low",
       "editable": true
     },
     {
-      "id": "assumption.shape",
-      "label": "Product shape inferred from answers",
-      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "id": "assumption.campaign.voice-profile",
+      "label": "Voice profile default",
+      "value": "Default voice profile is cold for strangers and formal for established contacts, with the Writer Skill rules as guardrails; editable per campaign and recipient.",
       "source": "default",
       "confidence": "low",
       "editable": true
@@ -1292,7 +1547,7 @@
     }
   ],
   "honesty": {
-    "domainSpecificity": "no domain specificity claimed (generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed)",
+    "domainSpecificity": "domain pack: campaign-outreach",
     "redirect": false
   },
   "scaling": {
@@ -1384,6 +1639,6 @@
     "taste"
   ],
   "clarifyingQuestions": [],
-  "architectureHash": "15e0767029de049f",
-  "promptHash": "911e4a14d5290435"
+  "architectureHash": "d3300ac5019a2cf9",
+  "promptHash": "7e9dc92cc4aa206e"
 }
