@@ -6,12 +6,12 @@ export const QUESTIONS = [
   'What do you want to build?',
   'Who is it for?',
   'What are the main things it should do?',
-  'What should it look and feel like? Dump anything, links, colors, vibes, examples.',
+  'What should it look and feel like?',
   'What would make this successful?',
   'What should this absolutely not be?',
   'How technical are you? Beginner, Builder, Pro.',
   'How much time do you want to spend building?',
-  'Optional specifics, collapsed inside their sections, not at the bottom.',
+  'Anything else I should know? (optional)',
 ] as const;
 
 export const QUESTION_HINTS = [
@@ -296,7 +296,7 @@ export function buildDesignMd(idea: string, picks: DesignPicks, answers?: Partia
     ...(taste.length > 0 ? taste.map((item) => `- ${item.name} (${item.source}, ${item.licence}): ${item.does}`) : ['- None selected.']),
     '',
     '## Answers',
-    ...QUESTION_IDS.map((id) => `- ${QUESTIONS[QUESTION_IDS.indexOf(id)]} ${answers?.[id]?.trim() || 'Not sure'}`),
+    ...QUESTION_IDS.map((id) => `- ${QUESTIONS[QUESTION_IDS.indexOf(id)]} ${answers?.[id]?.trim() || 'Not set yet'}`),
     '',
     '## Quality bar',
     'Score each item 0 to 5. Normal screen bar: 42/50. Hero screen bar: 45/50. No category below half.',

@@ -5,6 +5,7 @@ import type {
   LinterResult, NextMove, RestoreResult, SentComposeResult,
 } from './desktop.ts';
 import type { LaneInfo } from './desktop.ts';
+import { DEMO_EDIT_DIFF, diffCounts, type DemoDiff } from './demoFixtures.ts';
 
 const DEMO_LANES: Record<string, LaneInfo> = {
   opencode: { id: 'opencode', name: 'OpenCode', command: 'opencode', installed: false, live: false, labeled: false, version: '', path: '', install: 'npm install -g opencode-ai', argsPreview: 'opencode run "Read .vortex/VORTEX-PROMPT.md in full and follow it. Build only inside this project folder. Do not write outside it."' },
@@ -19,6 +20,7 @@ export type Slice4Screen = 'ending' | 'nextmoves' | 'dump' | 'parts' | 'delta' |
 
 export interface Slice4FlowProps {
   screen: Slice4Screen;
+  pro: boolean;
   idea: string;
   answers: Answers;
   readback: string;
@@ -36,10 +38,41 @@ export interface Slice4FlowProps {
 
 export const EXAMPLE_DUMP = 'Keep the purple accent and the Space Grotesk font. Make the hero heading bigger. Make the spacing calmer. Add a search box on the first screen. Drop the sample panel paragraph.';
 export const EXAMPLE_REACTIONS: Record<string, EditReaction> = { 'part-1': 'keep', 'part-2': 'bigger', 'part-3': 'calmer', 'part-4': 'different', 'part-5': 'drop' };
-export const REACTION_LABELS: Record<EditReaction, string> = { keep: 'keep', bigger: 'bigger', calmer: 'calmer', different: 'different', drop: 'drop' };
+export const REACTION_LABELS: Record<EditReaction, string> = { keep: 'Keep', bigger: 'Bigger', calmer: 'Calmer', different: 'Change', drop: 'Remove' };
 const REACTION_ORDER: EditReaction[] = ['keep', 'bigger', 'calmer', 'different', 'drop'];
 const STATE_LABELS: Record<AgentState, string> = { waiting: 'Waiting', working: 'Working', done: 'Done', failed: 'Failed', skipped: 'Skipped' };
 const LANE_LABELS: Record<string, string> = { opencode: 'OpenCode', claude: 'Claude Code', codex: 'Codex', freebuff: 'Freebuff', custom: 'Custom command', stub: 'Labeled stub lane' };
+
+/** Plain words for a next move. Lane names, file names, turn ids and exit codes stay in Pro. */
+function plainMove(move: NextMove): { title: string; why: string } {
+  const title = move.title.replace(/\s+from turn-\d+/g, '').replace(/\bturn-\d+\b/g, 'the last turn');
+  let why = move.why
+    .replace(/(?:Labeled stub lane|OpenCode|Claude Code|Codex|Freebuff|Custom command) exited with code \d+ in turn-\d+\.\s*/, 'The build stopped on a failed check. ')
+    .replace(/\.vortex\/DESIGN\.md/g, 'the design file')
+    .replace(/\.vortex\/VORTEX-PROMPT\.md/g, 'the plan file')
+    .replace(/index\.html/g, 'the home page')
+    .replace(/check\.mjs/g, 'the check')
+    .replace(/\bturn-\d+\b/g, 'the last turn');
+  if (move.id === 'add-plan-item') why = why.replace('no file in the folder mentions it yet', 'the build has not made it yet');
+  if (move.id === 'first-screen') why = 'The folder has no home page yet.';
+  if (move.id === 'fix-failing-check') why = 'The last build left one failed check. Your saved copy is ready for Undo.';
+  if (move.id === 'set-design-values') why = why.replace(/^\.vortex\/DESIGN\.md is missing /, 'The design file is missing ');
+  return { title, why };
+}
+
+/** Plain words for a change card. File names stay in Pro. */
+function plainText(value: string): string {
+  return value
+    .replace(/accent #[0-9A-Fa-f]{6}/g, 'the chosen accent')
+    .replace(/#[0-9A-Fa-f]{6}/g, 'the chosen colour')
+    .replace(/\.vortex\/DESIGN\.md/g, 'the design file')
+    .replace(/\.vortex\/VORTEX-PROMPT\.md/g, 'the plan file')
+    .replace(/styles\.css/g, 'the styles')
+    .replace(/index\.html/g, 'the page')
+    .replace(/app\.js/g, 'the code')
+    .replace(/check\.mjs/g, 'the check')
+    .replace(/\bturn-\d+\b/g, 'the saved copy');
+}
 
 // Demo fixtures for the screenshot path only. Live runs read the folder through the Electron bridge.
 export const DEMO_AGENTS: AgentRow[] = [
@@ -132,12 +165,13 @@ export const DEMO_COMPOSED: SentComposeResult = {
   ok: true, parts: DEMO_PARTS, selected: DEMO_PARTS, deltas: DEMO_DELTAS, prompt: DEMO_SENT_PROMPT,
   content: DEMO_SENT_PROMPT, linter: DEMO_LINTER, path: '.vortex/SENT.md',
 };
-const DEMO_DIFF_EDIT = { added: [], changed: ['index.html', 'styles.css'], removed: [], diffLines: 14, filesChanged: 2 };
 const DEMO_RESTORE_EDIT: RestoreResult = { ok: true, turn: 'turn-002', snapshotId: 'snap-3f9c2a7e1d', restored: 4, removed: 0, verified: 4, mismatches: [], files: 4 };
 export const DEMO_HISTORY4: BuildHistoryEntry[] = [
-  { number: 1, turn: 'turn-001', snapshotId: 'snap-7c1a9d2e4b', lane: 'stub', labeled: true, status: 'done', startedAt: '2026-12-27T09:44:02.000Z', filesChanged: 4, note: 'Labeled stub lane wrote the first screen.', screenshots: 'snapshot before + files after' },
-  { number: 2, turn: 'turn-002', snapshotId: 'snap-3f9c2a7e1d', lane: 'stub', labeled: true, status: 'done', startedAt: '2026-12-27T10:02:18.000Z', filesChanged: 2, note: 'Edit turn from .vortex/SENT.md.', editTurn: true, sentPath: '.vortex/SENT.md', screenshots: 'snapshot before + files after', dump: EXAMPLE_DUMP, delta: DEMO_DELTAS.map((item) => item.change) },
+  { number: 1, turn: 'turn-001', snapshotId: 'snap-7c1a9d2e4b', lane: 'stub', labeled: true, status: 'done', startedAt: '2026-12-27T09:44:02.000Z', filesChanged: 4, note: 'First build turn wrote the first screen.', screenshots: 'snapshot before + files after' },
+  { number: 2, turn: 'turn-002', snapshotId: 'snap-3f9c2a7e1d', lane: 'stub', labeled: true, status: 'done', startedAt: '2026-12-27T10:02:18.000Z', filesChanged: 2, note: 'Edit turn from your notes.', editTurn: true, sentPath: '.vortex/SENT.md', screenshots: 'snapshot before + files after', dump: EXAMPLE_DUMP, delta: DEMO_DELTAS.map((item) => item.change) },
 ];
+
+const EMPTY_BOARD: AgentBoard = { ok: true, folder: '', fileCount: 0, files: [], agents: [], lastWrite: '', counts: {} };
 
 function splitDumpLocal(text: string): EditPart[] {
   const clean = text.replace(/\r/g, '').trim();
@@ -158,10 +192,10 @@ function laneName(id: string): string {
 }
 
 export default function Slice4Flow(props: Slice4FlowProps) {
-  const { screen, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview } = props;
+  const { screen, pro, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview } = props;
   const bridge = typeof window !== 'undefined' ? window.vortexDesktop?.build : undefined;
-  const [board, setBoard] = useState<AgentBoard>(DEMO_BOARD);
-  const [moves, setMoves] = useState<NextMove[]>(DEMO_MOVES);
+  const [board, setBoard] = useState<AgentBoard>(demo ? DEMO_BOARD : EMPTY_BOARD);
+  const [moves, setMoves] = useState<NextMove[]>(demo ? DEMO_MOVES : []);
   const [dumpText, setDumpText] = useState(screen === 'dump' ? EXAMPLE_DUMP : '');
   const [parts, setParts] = useState<EditPart[]>(screen === 'parts' ? DEMO_PARTS : []);
   const [picked, setPicked] = useState<Record<string, boolean>>(() => Object.fromEntries(DEMO_PARTS.map((part) => [part.id, true])));
@@ -170,16 +204,16 @@ export default function Slice4Flow(props: Slice4FlowProps) {
   const [dumpError, setDumpError] = useState('');
   const [queueStatus, setQueueStatus] = useState('');
   const [queuedTitle, setQueuedTitle] = useState('');
-  const [lane, setLane] = useState('stub');
+  const [lane, setLane] = useState('opencode');
   const [lanes, setLanes] = useState(DEMO_LANES);
   const [editRefusal, setEditRefusal] = useState('');
   const [editError, setEditError] = useState('');
   const [busy, setBusy] = useState(false);
   const [manifest, setManifest] = useState<{ turn: string; snapshotId: string } | null>(screen === 'editcheckpoint' || screen === 'editundo' ? { turn: 'turn-002', snapshotId: 'snap-3f9c2a7e1d' } : null);
-  const [diff, setDiff] = useState<{ added: string[]; changed: string[]; removed: string[]; diffLines: number; filesChanged: number } | null>(screen === 'editcheckpoint' ? DEMO_DIFF_EDIT : null);
+  const [diff, setDiff] = useState<DemoDiff | null>(screen === 'editcheckpoint' ? DEMO_EDIT_DIFF : null);
   const [restore, setRestore] = useState<RestoreResult | null>(screen === 'editundo' ? DEMO_RESTORE_EDIT : null);
-  const [history, setHistory] = useState<BuildHistoryEntry[]>(DEMO_HISTORY4);
-  const [reopenNote, setReopenNote] = useState(screen === 'edithistory' ? 'Reopened turn-002. 4 files restored and 4 hashes verified.' : '');
+  const [history, setHistory] = useState<BuildHistoryEntry[]>(demo ? DEMO_HISTORY4 : []);
+  const [reopenNote, setReopenNote] = useState(screen === 'edithistory' ? 'Reopened turn-002. 4 files restored and 4 fingerprints verified.' : '');
   const [keepNote, setKeepNote] = useState('');
 
   const ctx = useMemo(() => ({
@@ -194,7 +228,15 @@ export default function Slice4Flow(props: Slice4FlowProps) {
   useEffect(() => {
     if (!bridge || !folder || demo) return;
     let alive = true;
-    void bridge.lanes('').then((result) => { if (alive && result?.ok && result.lanes) setLanes(result.lanes); }).catch(() => undefined);
+    void bridge.lanes('').then((result) => {
+      if (!alive || !result?.ok || !result.lanes) return;
+      setLanes(result.lanes);
+      if (!pro) {
+        const found = result.lanes;
+        const order = ['opencode', 'claude', 'codex', 'freebuff'];
+        setLane((prev) => (prev !== 'stub' && prev !== 'custom' && found[prev]?.installed ? prev : order.find((id) => found[id]?.installed) ?? 'opencode'));
+      }
+    }).catch(() => undefined);
     if (screen === 'ending' || screen === 'nextmoves') {
       void bridge.agents({ projectDir: folder, ctx }).then((result) => { if (alive && result?.ok && result.board) setBoard(result.board); }).catch(() => undefined);
       void bridge.nextMoves({ projectDir: folder, ctx }).then((result) => { if (alive && result?.ok && Array.isArray(result.moves)) setMoves(result.moves); }).catch(() => undefined);
@@ -203,7 +245,11 @@ export default function Slice4Flow(props: Slice4FlowProps) {
       void bridge.history(folder).then((result) => { if (alive && result?.ok && Array.isArray(result.turns) && result.turns.length) setHistory(result.turns); }).catch(() => undefined);
     }
     return () => { alive = false; };
-  }, [bridge, folder, ctx, screen, demo]);
+  }, [bridge, folder, ctx, screen, demo, pro]);
+
+  useEffect(() => {
+    if (!pro && (lane === 'stub' || lane === 'custom')) setLane('opencode');
+  }, [pro, lane]);
 
   async function queueMove(move: NextMove) {
     setQueueStatus('');
@@ -212,37 +258,34 @@ export default function Slice4Flow(props: Slice4FlowProps) {
       const result = await bridge.queueMove({ projectDir: folder, move }).catch(() => null);
       if (!result?.ok) { setQueueStatus(result?.error || 'Could not put this move in the next turn.'); return; }
     }
-    setQueueStatus(`Added to the next build turn's prompt: ${move.promptLine}`);
+    setQueueStatus(`Added to the next build turn: ${move.promptLine}`);
   }
 
   function splitAndGo() {
     setDumpError('');
     const next = splitDumpLocal(dumpText);
-    if (!next.length) { setDumpError('Type what you want to change first.'); return; }
+    if (next.length === 0) { setDumpError('Type what you want to change first.'); return; }
     setParts(next);
-    setPicked((prev) => ({ ...Object.fromEntries(next.map((part) => [part.id, prev[part.id] ?? true])) }));
-    setReactions((prev) => ({ ...Object.fromEntries(next.map((part) => [part.id, prev[part.id] ?? 'keep'])) }));
+    setPicked(Object.fromEntries(next.map((part) => [part.id, true])));
+    setReactions({});
     setComposed(null);
     go('parts');
   }
 
   async function buildDelta() {
     setDumpError('');
-    const selectedIds = parts.filter((part) => picked[part.id] !== false).map((part) => part.id);
-    if (!selectedIds.length) { setDumpError('Pick at least one part to keep in this turn.'); return; }
-    if (bridge && folder) {
-      const result = await bridge.composeEdit({ projectDir: folder, dump: dumpText, selectedIds, reactions }).catch(() => null);
-      if (result && !result.error) {
-        setComposed(result);
-        go('delta');
-        return;
-      }
-      setDumpError(result?.error || 'Could not build the delta cards.');
+    const selectedParts = parts.filter((part) => picked[part.id] !== false);
+    if (selectedParts.length === 0) { setDumpError('Keep at least one part for this edit.'); return; }
+    if (bridge && folder && !demo) {
+      const result = await bridge.composeEdit({ projectDir: folder, dump: dumpText, selectedIds: selectedParts.map((part) => part.id), reactions }).catch(() => null);
+      if (!result?.ok || !result.prompt) { setDumpError(result?.error || 'Could not build the edit prompt.'); return; }
+      setComposed(result);
+      go('delta');
       return;
     }
-    const selected = DEMO_PARTS.filter((part) => selectedIds.includes(part.id));
-    const deltas = DEMO_DELTAS.filter((delta) => selectedIds.includes(delta.partId)).map((delta) => ({ ...delta, reaction: reactions[delta.partId] ?? delta.reaction }));
-    setComposed({ ...DEMO_COMPOSED, selected, deltas });
+    const reactionsFor = Object.fromEntries(selectedParts.map((part) => [part.id, reactions[part.id] || 'keep'])) as Record<string, EditReaction>;
+    const deltas = DEMO_DELTAS.filter((delta) => selectedParts.some((part) => part.id === delta.partId)).map((delta) => ({ ...delta, reaction: reactionsFor[delta.partId] || delta.reaction, change: delta.change.replace(delta.part.replace(/[.!?]+$/, ''), delta.part.replace(/[.!?]+$/, '')) }));
+    setComposed({ ...DEMO_COMPOSED, parts, selected: selectedParts, deltas });
     go('delta');
   }
 
@@ -251,18 +294,20 @@ export default function Slice4Flow(props: Slice4FlowProps) {
     setEditRefusal('');
     if (demo) {
       setManifest({ turn: 'turn-002', snapshotId: 'snap-3f9c2a7e1d' });
-      setDiff(DEMO_DIFF_EDIT);
+      setDiff(DEMO_EDIT_DIFF);
       setKeepNote('');
       go('editcheckpoint');
       return;
     }
-    if (!bridge) { setEditError('The real build runs in the Electron desktop window. This browser preview cannot start a build.'); return; }
+    if (!bridge) { setEditError('The real build runs in the desktop window. This browser preview cannot start a build.'); return; }
     const info = lanes[lane];
     if (lane !== 'stub' && lane !== 'custom' && info && !info.installed) {
-      setEditRefusal(`${info.name} is not installed. Vortex looked for the "${info.command}" command on your PATH. To install it: ${info.install}`);
+      setEditRefusal(pro
+        ? `${info.name} is not installed. Vortex looked for the "${info.command}" command on your PATH. To install it: ${info.install}`
+        : `${info.name} is not installed on this computer. To install it: ${info.install}. Open Pro to pick another tool.`);
       return;
     }
-    if (lane === 'custom') { setEditRefusal('Custom command lane: type the command in the Custom command box on the Build screen.'); return; }
+    if (lane === 'custom') { setEditRefusal('Type the command in the Custom command box on the Build screen.'); return; }
     setBusy(true);
     try {
       const result: BuildResult = await bridge.start({
@@ -295,329 +340,360 @@ export default function Slice4Flow(props: Slice4FlowProps) {
   async function undoHistoryTurn(turn: string) {
     if (bridge && folder && !demo) {
       const result = await bridge.restore(folder, turn).catch(() => null);
-      setReopenNote(result?.ok ? `Reopened ${turn}. ${result.restored} files restored and ${result.verified} hashes verified.` : `Could not reopen ${turn}: ${result?.error || result?.mismatches?.join(', ') || 'unknown error'}`);
+      setReopenNote(result?.ok ? `Reopened ${turn}. ${result.restored} files restored and ${result.verified} fingerprints verified.` : `Could not reopen ${turn}: ${result?.error || result?.mismatches?.join(', ') || 'unknown error'}`);
       return;
     }
-    setReopenNote(`Reopened ${turn}. 4 files restored and 4 hashes verified.`);
+    setReopenNote(`Reopened ${turn}. 4 files restored and 4 fingerprints verified.`);
   }
 
   const laneInfo = lanes[lane] ?? DEMO_LANES[lane];
   const laneLine = lane === 'stub'
-    ? 'Labeled stub lane (proof only): writes real files and applies the edit delta. Labeled, not live.'
+    ? 'Labeled stub lane (proof only): writes real files and applies the edit. Labeled, not live.'
     : laneInfo?.installed
       ? `${laneInfo.name}: live CLI on this machine. Command: ${laneInfo.argsPreview}`
       : `${laneInfo?.name || laneName(lane)} is not installed here. Refusal only.`;
-  const selectedParts = parts.filter((part) => picked[part.id] !== false);
   const linter = composed?.linter ?? null;
   const shownMoves = moves.slice(0, 3);
+  const failedAgent = board.agents.find((agent) => agent.state === 'failed');
+  const workingAgent = board.agents.find((agent) => agent.state === 'working');
+  const diffInfo = diffCounts(diff);
+  const diffLabel = diff
+    ? `${diffInfo.files} ${diffInfo.files === 1 ? 'file' : 'files'} changed${diffInfo.lines !== null ? ` · ${diffInfo.lines} lines` : ''}`
+    : 'Not measured yet';
 
   return (
     <div className="s4" data-s4-screen={screen}>
       {screen === 'ending' && (
-        <section className="s2-card s4-ending">
-          <span className="s2-micro">ENDING · WHAT EXISTS NOW</span>
-          <h2 className="simple-title simple-title--sm">{board.fileCount > 0 ? 'The idea is now a real folder' : 'Nothing is built yet'}</h2>
-          <p className="s4-topline" id="s4-topline">
-            <strong>{board.fileCount} files</strong> in <code>{folder}</code>. Last agent wrote: {board.lastWrite}
+        <section className="s0-card s4-ending">
+          <h2 className="s0-h2">{board.fileCount > 0 ? 'Your idea is now a folder' : 'Nothing is built yet'}</h2>
+          <p className="s0-end-line" id="s4-topline">
+            <strong>{board.fileCount} {board.fileCount === 1 ? 'file' : 'files'}</strong> in <code>{pro || !demo ? (folder || board.folder || 'your project folder') : 'your project folder'}</code>
           </p>
-          <div className="s4-agents" role="list" aria-label="Agents and their real state">
-            {board.agents.map((agent) => (
-              <article key={agent.id} role="listitem" className="s4-agent" data-state={agent.state} data-agent={agent.id}>
-                <header>
-                  <h3>{agent.name}</h3>
-                  <span className="s4-state">{STATE_LABELS[agent.state]}</span>
-                </header>
-                <p>{agent.line}</p>
-                {agent.state === 'working' && <span className="s4-pulse" aria-hidden="true" />}
-                {agent.evidence && <span className="s4-evidence">from {agent.evidence}</span>}
-              </article>
-            ))}
+          {(failedAgent || workingAgent) && (
+            <p className="s0-attention">
+              {failedAgent
+                ? (pro ? `${failedAgent.name} needs a look: ${failedAgent.line}` : 'One step needs a look before you continue.')
+                : (pro ? `${workingAgent?.name} is still running: ${workingAgent?.line}` : `${workingAgent?.name || 'A step'} is still running.`)}
+            </p>
+          )}
+          <details className="s0-fold s0-helpers">
+            <summary>What ran, step by step</summary>
+            <ul className="s0-agentlist" role="list" aria-label="Steps and their real state">
+              {board.agents.map((agent) => (
+                <li key={agent.id} role="listitem" data-state={agent.state} data-agent={agent.id}>
+                  <span className="s0-agent__name">{agent.name}</span>
+                  <span className="s0-agent__state">{STATE_LABELS[agent.state]}</span>
+                  <span className="s0-agent__line">{agent.line}</span>
+                  {pro && agent.evidence && <span className="s0-agent__from">from {agent.evidence}</span>}
+                </li>
+              ))}
+            </ul>
+            <p className="s0-note">States come from real files and history in this folder. No step is shown unless it ran.</p>
+          </details>
+
+          <h3 className="s0-sub s0-sub--spaced">Next moves</h3>
+          {shownMoves.length === 0 ? <p className="s0-note">No gaps found in this folder.</p> : (
+            <ol className="s0-rows s0-rows--moves">
+              {shownMoves.map((move) => {
+                const view = pro ? move : plainMove(move);
+                return (
+                <li key={move.id}>
+                  <span className="s0-rank">{move.rank}</span>
+                  <div>
+                    <strong>{view.title}</strong>
+                    <p>{view.why}</p>
+                  </div>
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => void queueMove(move)}>Put in next turn</button>
+                </li>
+                );
+              })}
+            </ol>
+          )}
+          {queueStatus && <p className="s0-status" role="status">{queueStatus}</p>}
+
+          <div className="s0-actions">
+            <button type="button" id="s4-open-dump" className="s0-btn s0-btn--primary" onClick={() => go('dump')}>Edit this build</button>
+            <button type="button" className="s0-btn s0-btn--ghost" onClick={() => go('editcheckpoint')}>Before and after</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('edithistory')}>History</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('nextmoves')}>All next moves</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('export')}>Export</button>
+            {pro && <button type="button" className="s0-btn s0-btn--text" onClick={() => go('design')}>Show DESIGN.md</button>}
           </div>
-          <p className="s4-legend">States come from real files and history in this folder. No percentage, no tick, no agent that did not run. A running box has one moving element. Reduced motion removes all movement and keeps the states readable.</p>
-          <div className="s4-next-preview">
-            <div className="s4-rowhead">
-              <h3 className="s2-sub">Next moves, best first</h3>
-              <button type="button" className="s2-btn s2-btn--quiet s2-btn--sm" onClick={() => go('nextmoves')}>Open next moves</button>
-            </div>
-            {shownMoves.length === 0 ? <p className="s2-note">No gaps found in this folder.</p> : (
-              <ol className="s4-moves">
-                {shownMoves.map((move) => (
-                  <li key={move.id}>
-                    <span className="s4-rank">{move.rank}</span>
-                    <div>
-                      <strong>{move.title}</strong>
-                      <span className="s4-gap">{move.gap}</span>
-                      <p>Why this one: {move.why}</p>
-                    </div>
-                    <button type="button" className="s2-btn s2-btn--ghost s2-btn--sm" onClick={() => void queueMove(move)}>Put in next turn</button>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {queueStatus && <p className="s3-ok" role="status">{queueStatus}</p>}
-          </div>
-          <div className="s2-actions">
-            <button type="button" id="s4-open-dump" className="s2-btn s2-btn--primary" onClick={() => go('dump')}>Edit this build</button>
-            <button type="button" className="s2-btn s2-btn--ghost" onClick={() => go('editcheckpoint')}>Before and after</button>
-            <button type="button" className="s2-btn s2-btn--ghost" onClick={() => go('edithistory')}>Open history</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('export')}>Export</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('design')}>Show DESIGN.md</button>
-          </div>
-          <p className="s2-footnote">Screenshot fixture note: the mixed-state capture uses the demo fixture for the screenshot path. Live runs read this folder through the Electron bridge.</p>
+          {pro && <p className="s0-note">Screenshot path uses the mixed-state demo fixture. Live runs read this folder through the desktop bridge.</p>}
         </section>
       )}
 
       {screen === 'nextmoves' && (
-        <section className="s2-card">
-          <span className="s2-micro">NEXT MOVES · AT MOST THREE · BEST FIRST</span>
-          <h2 className="simple-title simple-title--sm">Next moves, ranked and real</h2>
-          <p className="s2-hint">Each move comes from a real gap in this folder or plan: a missing screen, a failing test, an unset design value, a plan item with no code. One click puts it into the next build turn&apos;s prompt as <code>.vortex/NEXT.md</code>.</p>
-          {shownMoves.length === 0 ? <p className="s2-note">No gaps found in this folder. Nothing to queue.</p> : (
-            <ol className="s4-moves s4-moves--full">
-              {shownMoves.map((move) => (
+        <section className="s0-card">
+          <h2 className="s0-h2">Next moves</h2>
+          <p className="s0-hint">Each move comes from a real gap in this folder: a failing check, a missing file, an unset design value or a plan item with no code. Put one in the next turn and it joins the next prompt.</p>
+          {shownMoves.length === 0 ? <p className="s0-note">No gaps found in this folder. Nothing to queue.</p> : (
+            <ol className="s0-rows s0-rows--moves">
+              {shownMoves.map((move) => {
+                const view = pro ? move : plainMove(move);
+                return (
                 <li key={move.id} data-move={move.id}>
-                  <span className="s4-rank">{move.rank}</span>
+                  <span className="s0-rank">{move.rank}</span>
                   <div>
-                    <strong>{move.title}</strong>
-                    <span className="s4-gap">{move.gap}</span>
-                    <p>Why this one: {move.why}</p>
-                    <p className="s4-promptline">Prompt line: {move.promptLine}</p>
+                    <strong>{view.title}</strong>
+                    <p>{view.why}</p>
+                    {pro && <p className="s0-note">Prompt line: {move.promptLine}</p>}
                   </div>
-                  <button type="button" className="s2-btn s2-btn--ghost s2-btn--sm" onClick={() => void queueMove(move)}>Put in next turn</button>
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => void queueMove(move)}>Put in next turn</button>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           )}
-          {queueStatus && <p className="s3-ok" role="status">Added {queuedTitle}: {queueStatus}</p>}
-          <div className="s2-actions">
-            <button type="button" className="s2-btn s2-btn--primary" onClick={() => go('dump')}>Edit this build</button>
-            <button type="button" className="s2-btn s2-btn--ghost" onClick={() => go('build')}>Start a build turn</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('ending')}>Back to ending</button>
+          {queueStatus && <p className="s0-status" role="status">Added {queuedTitle}: {queueStatus}</p>}
+          <div className="s0-actions">
+            <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('dump')}>Edit this build</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('ending')}>Back to the folder</button>
           </div>
         </section>
       )}
 
       {screen === 'dump' && (
-        <section className="s2-card">
-          <span className="s2-micro">EDIT TURN · ONE DUMP BOX</span>
-          <h2 className="simple-title simple-title--sm">Dump everything you think at once</h2>
-          <p className="s2-hint">Write it messy. Vortex splits it into parts. You pick which parts matter, then pick one reaction per part: keep, bigger, calmer, different, drop. Nothing is sent.</p>
-          <label className="s2-micro" htmlFor="s4-dump">YOUR DUMP</label>
-          <textarea id="s4-dump" className="s4-dump" rows={5} value={dumpText} placeholder={EXAMPLE_DUMP} onChange={(event) => setDumpText(event.target.value)} />
-          <div className="s2-actions">
-            <button type="button" id="s4-split" className="s2-btn s2-btn--primary" onClick={splitAndGo}>Split into parts</button>
-            <button type="button" className="s2-btn s2-btn--ghost" onClick={() => {
+        <section className="s0-card">
+          <h2 className="s0-h2">What do you want to change?</h2>
+          <p className="s0-hint">Write it in plain words. One line or many. Nothing is sent yet.</p>
+          <label className="v2-sr" htmlFor="s4-dump">Your changes</label>
+          <textarea id="s4-dump" className="s0-answer s0-answer--tall" rows={5} value={dumpText} placeholder={EXAMPLE_DUMP} onChange={(event) => setDumpText(event.target.value)} />
+          <div className="s0-actions">
+            <button type="button" id="s4-split" className="s0-btn s0-btn--primary" onClick={splitAndGo}>Split into parts</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => {
               setParts(DEMO_PARTS);
               setPicked(Object.fromEntries(DEMO_PARTS.map((part) => [part.id, true])));
               setReactions({ ...EXAMPLE_REACTIONS });
               setComposed(null);
               setDumpText(EXAMPLE_DUMP);
               go('parts');
-            }}>Use the example dump</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('ending')}>Back to ending</button>
+            }}>Use the example</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('ending')}>Back</button>
           </div>
-          {dumpError && <p className="s2-error" role="alert">{dumpError}</p>}
-          <p className="s2-footnote">The example dump is the demo script wording: &quot;{EXAMPLE_DUMP}&quot;</p>
+          {dumpError && <p className="s0-error" role="alert">{dumpError}</p>}
         </section>
       )}
 
       {screen === 'parts' && (
-        <section className="s2-card">
-          <span className="s2-micro">EDIT TURN · PARTS PICKER · ONE REACTION PER PART</span>
-          <h2 className="simple-title simple-title--sm">Pick the parts that matter</h2>
-          <p className="s2-hint">Vortex split your dump into {parts.length} parts. Turn off any part you do not want in this turn. Then choose one reaction per part: keep, bigger, calmer, different, drop.</p>
-          <ol className="s4-parts">
+        <section className="s0-card">
+          <div className="s0-title-row">
+            <div>
+              <h2 className="s0-h2">Check the parts</h2>
+              <p className="s0-hint">Vortex split your words into {parts.length} parts. Keep the ones you mean, and pick what to do with each.</p>
+            </div>
+            <div className="s0-parts-side">
+              <button type="button" id="s4-delta-btn" className="s0-btn s0-btn--primary" onClick={() => void buildDelta()}>Next: see what changes</button>
+            </div>
+          </div>
+          <ol className="s0-parts">
             {parts.map((part, index) => {
               const on = picked[part.id] !== false;
               const reaction = reactions[part.id] || 'keep';
               return (
-                <li key={part.id} className={`s4-part${on ? '' : ' is-off'}`} data-part={part.id}>
-                  <div className="s4-part__head">
-                    <span className="s4-rank">{index + 1}</span>
-                    <strong>{part.title}</strong>
-                    <label className="s4-pick">
+                <li key={part.id} className={`s0-part${on ? '' : ' is-off'}`} data-part={part.id}>
+                  <div className="s0-part__head">
+                    <label className="s0-pick">
                       <input type="checkbox" checked={on} onChange={(event) => setPicked((prev) => ({ ...prev, [part.id]: event.target.checked }))} />
-                      Use this part
+                      <span>Keep part {index + 1}</span>
                     </label>
+                    <strong>{part.title}</strong>
                   </div>
-                  <div className="s4-chips" role="group" aria-label={`Reaction for part ${index + 1}`}>
-                    {REACTION_ORDER.map((value) => (
-                      <button key={value} type="button" className={`s4-chip${reaction === value ? ' is-on' : ''}`} aria-pressed={reaction === value} onClick={() => setReactions((prev) => ({ ...prev, [part.id]: value }))}>{REACTION_LABELS[value]}</button>
-                    ))}
-                  </div>
+                  {on && (
+                    <div className="s0-reactions" role="group" aria-label={`Change for part ${index + 1}`}>
+                      {REACTION_ORDER.map((value) => (
+                        <button key={value} type="button" className={`s0-reaction${reaction === value ? ' is-on' : ''}`} aria-pressed={reaction === value} onClick={() => setReactions((prev) => ({ ...prev, [part.id]: value }))}>{REACTION_LABELS[value]}</button>
+                      ))}
+                    </div>
+                  )}
                 </li>
               );
             })}
           </ol>
-          {dumpError && <p className="s2-error" role="alert">{dumpError}</p>}
-          <div className="s2-actions">
-            <button type="button" id="s4-delta-btn" className="s2-btn s2-btn--primary" onClick={() => void buildDelta()}>Build delta cards ({selectedParts.length} parts)</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('dump')}>Back to the dump</button>
+          {dumpError && <p className="s0-error" role="alert">{dumpError}</p>}
+          <div className="s0-actions">
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('dump')}>Back to your words</button>
           </div>
-          <p className="s2-footnote">The delta cards show what will change, the target file or design value, and what will not change.</p>
         </section>
       )}
 
       {screen === 'delta' && composed && (
-        <section className="s2-card">
-          <span className="s2-micro">EDIT TURN · DELTA CARDS</span>
-          <h2 className="simple-title simple-title--sm">What will change, and what will not</h2>
-          <p className="s2-hint">One card per chosen part. Each card names the target file or design value and what stays the same. The prompt for the next turn is built from these cards.</p>
-          <div className="s4-deltas">
+        <section className="s0-card">
+          <div className="s0-title-row">
+            <div>
+              <h2 className="s0-h2">What will change</h2>
+              <p className="s0-hint">One card for each part. Each one names what changes and what stays the same.</p>
+            </div>
+            <div className="s0-parts-side">
+              <button type="button" id="s4-sent-open" className="s0-btn s0-btn--primary" onClick={() => go('sent')}>Next: the edit prompt</button>
+            </div>
+          </div>
+          <div className="s0-deltas">
             {composed.deltas.map((delta, index) => (
-              <article key={delta.partId} className="s4-delta" data-reaction={delta.reaction} data-part={delta.partId}>
+              <article key={delta.partId} className="s0-delta" data-reaction={delta.reaction} data-part={delta.partId}>
                 <header>
-                  <span className="s2-micro">PART {index + 1}</span>
-                  <span className="s4-chip is-on">{REACTION_LABELS[delta.reaction]}</span>
+                  <span className="s0-meta">Part {index + 1}</span>
+                  <span className="s0-tag">{REACTION_LABELS[delta.reaction]}</span>
                 </header>
-                <p className="s4-delta__part">{delta.part}</p>
+                <p className="s0-delta__part">{delta.part}</p>
                 <dl>
-                  <div><dt>What will change</dt><dd>{delta.change}</dd></div>
-                  <div><dt>Target file or design value</dt><dd><code>{delta.targetLabel}</code></dd></div>
-                  <div><dt>What will not change</dt><dd>{delta.unchanged}</dd></div>
+                  <div><dt>Changes</dt><dd>{pro ? delta.change : plainText(delta.change)}</dd></div>
+                  <div><dt>{pro ? 'File' : 'Goes in'}</dt><dd>{pro ? <code>{delta.targetLabel}</code> : plainText(delta.targetLabel)}</dd></div>
+                  <div><dt>Stays</dt><dd>{pro ? delta.unchanged : plainText(delta.unchanged)}</dd></div>
                 </dl>
               </article>
             ))}
           </div>
-          <div className="s2-actions">
-            <button type="button" id="s4-sent-open" className="s2-btn s2-btn--primary" onClick={() => go('sent')}>Preview SENT.md prompt</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('parts')}>Back to parts</button>
+          <div className="s0-actions">
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('parts')}>Back to parts</button>
           </div>
         </section>
       )}
 
       {screen === 'sent' && composed && (
-        <section className="s2-card">
-          <span className="s2-micro">EDIT TURN · GROUNDED PROMPT · LINTER CHECK</span>
-          <h2 className="simple-title simple-title--sm">Ground prompt with a linter check</h2>
-          <div className="s4-sentpath" role="status">
-            <span className="s2-micro">SAVED PROMPT PATH</span>
-            <strong id="s4-sent-path">.vortex/SENT.md</strong>
-            <code>{folder}/.vortex/SENT.md</code>
-          </div>
+        <section className="s0-card">
+          <h2 className="s0-h2">Ready to run this edit</h2>
+          <p className="s0-hint">Vortex checked every claim in the edit prompt against your folder. Nothing changes until you run it.</p>
           {linter && (
-            <div className={`s4-linter${linter.ok ? ' is-ok' : ' is-fail'}`} role="status">
-              <strong id="s4-linter">Linter: {linter.summary} {linter.ok ? 'PASS' : 'FAIL'}</strong>
-              <ul>
-                {linter.checks.map((check, index) => (
-                  <li key={`${check.target}-${index}`}><span className={check.ok ? 's4-pass' : 's4-fail'}>{check.ok ? 'PASS' : 'FAIL'}</span> <code>{check.target}</code>{check.values.length ? ` (${check.values.join(', ')})` : ''}{check.reason ? ` — ${check.reason}` : ''}</li>
-                ))}
-              </ul>
+            <div className={`s0-panel ${linter.ok ? 'is-ok' : 'is-bad'}`} role="status">
+              <strong id="s4-linter" className="s0-sub">{linter.ok ? `All ${linter.total} claims match real files in your folder.` : `${linter.passed} of ${linter.total} claims match. Fix the rest before running.`}</strong>
+              {!linter.ok && (
+                <ul className="s0-lint">
+                  {linter.checks.filter((check) => !check.ok).map((check, index) => (
+                    <li key={`${check.target}-${index}`}><span className="s0-tag s0-tag--removed">fail</span> <code>{check.target}</code>{check.reason ? ` — ${check.reason}` : ''}</li>
+                  ))}
+                </ul>
+              )}
+              {pro && (
+                <details className="s0-fold">
+                  <summary>All {linter.total} checks</summary>
+                  <ul className="s0-lint">
+                    {linter.checks.map((check, index) => (
+                      <li key={`${check.target}-${index}`}><span className={check.ok ? 's0-okword' : 's0-failword'}>{check.ok ? 'PASS' : 'FAIL'}</span> <code>{check.target}</code>{check.values.length ? ` (${check.values.join(', ')})` : ''}{check.reason ? ` — ${check.reason}` : ''}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </div>
           )}
-          <div className="s2-lanes">
-            <label className="s2-lane"><span className="s2-micro">NEXT TURN LANE</span>
-              <select value={lane} onChange={(event) => { setLane(event.target.value); setEditRefusal(''); setEditError(''); }}>
-                <option value="opencode">OpenCode (first)</option>
-                <option value="claude">Claude Code</option>
-                <option value="codex">Codex</option>
-                <option value="freebuff">Freebuff</option>
-                <option value="stub">Labeled stub lane (proof only)</option>
-              </select>
-            </label>
-            <div className="s2-lane-note"><strong>{laneInfo?.name ?? laneName(lane)}</strong><span>{laneLine}</span></div>
+          {pro && (
+            <div className="s0-pro-panel">
+              <label className="s0-select"><span className="s0-meta">Next turn lane</span>
+                <select value={lane} onChange={(event) => { setLane(event.target.value); setEditRefusal(''); setEditError(''); }}>
+                  <option value="opencode">OpenCode (first)</option>
+                  <option value="claude">Claude Code</option>
+                  <option value="codex">Codex</option>
+                  <option value="freebuff">Freebuff</option>
+                  <option value="stub">Labeled stub lane (proof only)</option>
+                </select>
+              </label>
+              <p className="s0-note"><strong>{laneInfo?.name ?? laneName(lane)}</strong> · {laneLine}</p>
+              <p className="s0-note">Saved prompt: <code>{folder}/.vortex/SENT.md</code></p>
+            </div>
+          )}
+          {editRefusal && <p className="s0-error" role="alert">{editRefusal}</p>}
+          {editError && <p className="s0-error" role="alert">{editError}</p>}
+          <details className="s0-md">
+            <summary>Preview the edit prompt</summary>
+            <pre>{composed.prompt}</pre>
+          </details>
+          <div className="s0-actions">
+            <button type="button" id="s4-run" className="s0-btn s0-btn--primary" onClick={() => void runEditTurn()} disabled={busy || Boolean(linter && !linter.ok)}>{busy ? 'Running…' : 'Run this edit'}</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('delta')}>Back to what changes</button>
           </div>
-          {editRefusal && <p className="s3-refusal" role="alert">{editRefusal}</p>}
-          {editError && <p className="s2-error" role="alert">{editError}</p>}
-          <details className="s2-md" open><summary>Preview .vortex/SENT.md</summary><pre>{composed.prompt}</pre></details>
-          <div className="s2-actions">
-            <button type="button" id="s4-run" className="s2-btn s2-btn--primary" onClick={() => void runEditTurn()} disabled={busy}>{busy ? 'Running…' : 'Run this edit turn'}</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('delta')}>Back to delta cards</button>
-          </div>
-          <p className="s2-footnote">The linter checks every Target line in the prompt. Each target must be a real file or a design value in .vortex/DESIGN.md. The next build turn reads this prompt and keeps a before snapshot for Undo.</p>
         </section>
       )}
 
       {screen === 'editcheckpoint' && (
-        <section className="s2-card">
-          <span className="s2-micro">EDIT TURN · BEFORE AND AFTER · {manifest ? `${manifest.turn.toUpperCase()} · ${manifest.snapshotId}` : 'TURN-002'}</span>
-          <h2 className="simple-title simple-title--sm">Look at what changed before you keep it</h2>
-          <p className="s2-hint">Before is the snapshot taken before the edit turn. After is the first screen now. Undo restores every file by hash.</p>
-          <div className="s3-compare">
-            <figure className="s3-compare__item">
-              <figcaption><span className="s2-badge">BEFORE</span> Snapshot with hashes before the edit turn.</figcaption>
-              <div className="s3-before">
-                <span className="s2-micro">SNAPSHOT BEFORE</span>
-                <strong>{folder}</strong>
-                <p>Files and SHA-256 hashes live in <code>.vortex/snapshots/{manifest?.turn || 'turn-002'}/manifest.json</code>.</p>
+        <section className="s0-card">
+          <h2 className="s0-h2">Look at what changed</h2>
+          <p className="s0-hint">Before is the saved copy from before this edit. After is the first screen now. Undo puts every file back.</p>
+          <div className="s0-compare">
+            <figure className="s0-compare__item">
+              <figcaption>Before</figcaption>
+              <div className="s0-before">
+                <strong>The folder before this edit.</strong>
+                <p>A saved copy with file fingerprints was kept, so Undo can restore it exactly.</p>
+                {pro && <code>.vortex/snapshots/{manifest?.turn || 'turn-002'}/manifest.json</code>}
               </div>
             </figure>
-            <figure className="s3-compare__item">
-              <figcaption><span className="s2-badge s3-badge--after">AFTER</span> First screen after the edit turn.</figcaption>
+            <figure className="s0-compare__item">
+              <figcaption>After</figcaption>
               {afterPreview}
             </figure>
           </div>
-          <div className="s3-diff">
-            <div className="s3-diff__head">
-              <span className="s2-micro">FILE LIST</span>
-              <span><strong>{diff?.filesChanged ?? 2}</strong> files changed · <strong>{diff?.diffLines ?? 14}</strong> diff lines</span>
+          <div className="s0-diff">
+            <div className="s0-diff__head">
+              <span className="s0-meta">Files changed</span>
+              <span>{diffLabel}</span>
             </div>
-            <ul>
-              {(diff?.added ?? []).map((file) => <li key={file}><span className="s3-tag s3-tag--added">added</span><code>{file}</code></li>)}
-              {(diff?.changed ?? []).map((file) => <li key={file}><span className="s3-tag s3-tag--changed">changed</span><code>{file}</code></li>)}
-              {(diff?.removed ?? []).map((file) => <li key={file}><span className="s3-tag s3-tag--removed">removed</span><code>{file}</code></li>)}
-            </ul>
-            <p className="s2-note">Sent prompt: <code>.vortex/SENT.md</code> · Build prompt: <code>.vortex/VORTEX-PROMPT.md</code> · Snapshot: <code>{manifest?.turn || 'turn-002'}</code> {manifest?.snapshotId ? `(${manifest.snapshotId})` : ''}</p>
+            {diff && (pro ? (
+              <ul>
+                {diff.added.map((file) => <li key={file}><span className="s0-tag s0-tag--added">added</span><code>{file}</code></li>)}
+                {diff.changed.map((file) => <li key={file}><span className="s0-tag s0-tag--changed">changed</span><code>{file}</code></li>)}
+                {diff.removed.map((file) => <li key={file}><span className="s0-tag s0-tag--removed">removed</span><code>{file}</code></li>)}
+              </ul>
+            ) : (
+              <p className="s0-note">Only the files for this edit changed. Everything else is exactly as it was.</p>
+            ))}
+            {!diff && <p className="s0-note">The file list was not measured. Run the edit to see it.</p>}
+            {pro && <p className="s0-note">Edit prompt: <code>.vortex/SENT.md</code> · Snapshot: <code>{manifest?.turn || 'turn-002'}</code> {manifest?.snapshotId ? `(${manifest.snapshotId})` : ''}</p>}
           </div>
-          <div className="s2-actions">
-            <button type="button" id="s4-keep" className="s2-btn s2-btn--primary" onClick={() => setKeepNote('Kept. The build stays in your folder.')}>Keep</button>
-            <button type="button" id="s4-undo" className="s2-btn s2-btn--danger" onClick={() => void undoEdit()}>Undo</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('edithistory')}>History</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('ending')}>Back to ending</button>
+          <div className="s0-actions">
+            <button type="button" id="s4-keep" className="s0-btn s0-btn--primary" onClick={() => setKeepNote('Kept. The build stays in your folder.')}>Keep</button>
+            <button type="button" id="s4-undo" className="s0-btn s0-btn--danger" onClick={() => void undoEdit()}>Undo</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('edithistory')}>History</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('ending')}>Back to the folder</button>
           </div>
-          {keepNote && <p className="s3-ok" role="status">{keepNote}</p>}
+          {keepNote && <p className="s0-status" role="status">{keepNote}</p>}
         </section>
       )}
 
       {screen === 'editundo' && restore && (
-        <section className="s2-card">
-          <span className="s2-micro">EDIT TURN · UNDO RESULT</span>
-          <h2 className="simple-title simple-title--sm">Undone by hash</h2>
-          <div className="s3-restore" role="status">
-            <span className="s2-micro">UNDO RESULT</span>
-            <strong>{restore.ok ? 'Undone. Every file hash matches the snapshot.' : 'Undo finished with a mismatch.'}</strong>
-            <p><strong>{restore.restored}</strong> files restored · <strong>{restore.removed}</strong> added files removed · <strong>{restore.verified}</strong> hashes verified · mismatches: <strong>{restore.mismatches.length}</strong></p>
-            <p className="s2-note">Snapshot {restore.turn} {restore.snapshotId ? `(${restore.snapshotId})` : ''}. The folder is back to its exact state before the edit turn.</p>
-            {restore.mismatches.length > 0 && <p className="s2-note">Mismatches: {restore.mismatches.join(', ')}</p>}
+        <section className="s0-card">
+          <h2 className="s0-h2">{restore.ok ? 'Undone' : 'Undo needs a look'}</h2>
+          <div className="s0-panel" role="status">
+            <strong className="s0-sub">{restore.ok ? 'Your folder is back to how it was before this edit.' : 'Undo finished with a mismatch.'}</strong>
+            <p className="s0-note">{restore.restored} files restored · {restore.removed} added files removed · {restore.verified} fingerprints verified · {restore.mismatches.length} mismatches.</p>
+            {restore.mismatches.length > 0 && <p className="s0-note">Mismatches: {restore.mismatches.join(', ')}</p>}
+            {pro && <p className="s0-note">Snapshot {restore.turn} {restore.snapshotId ? `(${restore.snapshotId})` : ''}.</p>}
           </div>
-          <div className="s2-actions">
-            <button type="button" className="s2-btn s2-btn--primary" onClick={() => go('edithistory')}>Open history</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('ending')}>Back to ending</button>
+          <div className="s0-actions">
+            <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('edithistory')}>Open history</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('ending')}>Back to the folder</button>
           </div>
         </section>
       )}
 
       {screen === 'edithistory' && (
-        <section className="s2-card">
-          <span className="s2-micro">HISTORY · NUMBERED · EACH TURN REOPENABLE</span>
-          <h2 className="simple-title simple-title--sm">Every turn, with its delta and Undo</h2>
-          <p className="s2-hint">Each turn keeps its snapshot id, its delta, its before/after files, the files it changed, and one Undo. Reopen restores that turn by hash.</p>
-          <ol className="s4-history">
+        <section className="s0-card">
+          <h2 className="s0-h2">History</h2>
+          <p className="s0-hint">Every turn keeps a saved copy you can go back to.</p>
+          <ol className="s0-rows">
             {history.map((entry, index) => (
               <li key={`${entry.number ?? index}-${entry.snapshotId}`} data-turn={entry.turn}>
-                <span className="s4-rank">{entry.number ?? index + 1}</span>
+                <span className="s0-rank">{entry.number ?? index + 1}</span>
                 <div>
-                  <strong>{entry.turn} · {laneName(entry.lane)}{entry.labeled ? ' · labeled stub' : ''}{entry.editTurn ? ' · edit turn' : ''}</strong>
-                  <code>{entry.snapshotId}</code>
-                  <p>{entry.status} · {entry.filesChanged} files changed{entry.sentPath ? ` · sent prompt ${entry.sentPath}` : ''}{entry.note ? ` · ${entry.note}` : ''}</p>
-                  <p className="s4-shots">Before/after: snapshot {entry.snapshotId} before the turn + files after this turn.</p>
-                  {entry.delta && entry.delta.length > 0 && (
-                    <ul className="s4-history__delta">
+                  <strong>{pro ? `${entry.turn}${entry.editTurn ? ' · edit' : ''} · ${laneName(entry.lane)}${entry.labeled ? ' · labeled stub' : ''}` : `Saved copy ${entry.number ?? index + 1}${entry.editTurn ? ' · edit' : ''}`}</strong>
+                  <p>{entry.status} · {entry.filesChanged} files changed{entry.note ? ` · ${entry.note}` : ''}</p>
+                  {pro && <code>{entry.snapshotId}</code>}
+                  {pro && entry.delta && entry.delta.length > 0 && (
+                    <ul className="s0-history__delta">
                       {entry.delta.map((line, deltaIndex) => <li key={deltaIndex}>{line}</li>)}
                     </ul>
                   )}
                 </div>
-                <div className="s4-history__actions">
-                  <button type="button" className="s2-btn s2-btn--ghost s2-btn--sm" onClick={() => void undoHistoryTurn(entry.turn)} disabled={entry.turn === 'export'}>Undo {entry.turn}</button>
-                  <button type="button" className="s2-btn s2-btn--quiet s2-btn--sm" onClick={() => void undoHistoryTurn(entry.turn)} disabled={entry.turn === 'export'}>Reopen this turn</button>
+                <div className="s0-rowactions">
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => void undoHistoryTurn(entry.turn)} disabled={entry.turn === 'export'}>{pro ? `Undo ${entry.turn}` : 'Undo'}</button>
+                  <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => void undoHistoryTurn(entry.turn)} disabled={entry.turn === 'export'}>Reopen</button>
                 </div>
               </li>
             ))}
           </ol>
-          {reopenNote && <p className="s3-ok" role="status">{reopenNote}</p>}
-          <div className="s2-actions">
-            <button type="button" className="s2-btn s2-btn--ghost" onClick={() => go('editcheckpoint')}>Back to before and after</button>
-            <button type="button" className="s2-btn s2-btn--quiet" onClick={() => go('ending')}>Back to ending</button>
+          {reopenNote && <p className="s0-status" role="status">{pro ? reopenNote : plainText(reopenNote)}</p>}
+          <div className="s0-actions">
+            <button type="button" className="s0-btn s0-btn--ghost" onClick={() => go('editcheckpoint')}>Back to before and after</button>
+            <button type="button" className="s0-btn s0-btn--text" onClick={() => go('ending')}>Back to the folder</button>
           </div>
         </section>
       )}

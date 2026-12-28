@@ -135,7 +135,8 @@ export function nextMoves({ projectDir, ctx = {} }) {
     for (const item of features.split(/[,\n;]+/).map((part) => part.trim().replace(/[.!?]+$/, '')).filter((part) => part.length > 3)) {
       const words = item.toLowerCase().split(/\s+/).filter((word) => word && !stop.has(word));
       if (!words.length) continue;
-      const hits = words.filter((word) => allText.includes(word)).length;
+      // Whole-word match only: "display" in CSS is not the word "play", and "forEach" is not "each".
+      const hits = words.filter((word) => new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(allText)).length;
       const found = words.length === 1 ? hits === 1 : hits >= Math.min(2, words.length);
       if (!found) {
         add(5, { id: 'add-plan-item', gap: 'plan item with no code', title: `Build the plan item: ${item}`, why: `"${item}" is in the plan, but no file in the folder mentions it yet.`, promptLine: `Add this plan item to the app: ${item}. Keep the current files and design values.` });

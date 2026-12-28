@@ -379,6 +379,7 @@ function stubFiles(root, ctx) {
   const surface = hex('surface', '#14121F');
   const ink = hex('ink', '#F2F0EA');
   const accent = hex('accent', '#A855F7');
+  const contrastText = '#0B0B10';
   const soft = hex('soft', '#B7B3C2');
   const line = hex('line', '#2A2738');
   const idea = String(ctx.idea || 'a new app').trim();
@@ -393,14 +394,19 @@ function stubFiles(root, ctx) {
 </head>
 <body>
   <main class="shell">
-    <p class="eyebrow">VORTEX · LABELED STUB BUILD</p>
+    <p class="eyebrow">Vortex starter</p>
     <h1>${escapeHtml(title)}</h1>
-    <p class="lede">${escapeHtml(ctx.readback || 'A first working screen built from your plan.')}</p>
+    <p class="lede">A first working screen. Change anything.</p>
     <section class="panel">
-      <h2>What exists now</h2>
-      <p>This is the first screen. It was written as real files in this folder by the labeled stub lane.</p>
-      <button type="button" onclick="document.getElementById('state').textContent='Primary action works.'">Primary action</button>
-      <p id="state" role="status">Ready.</p>
+      <h2>Your list</h2>
+      <p>Type a line and press Add. Your lines stay after a reload.</p>
+      <form id="add-form" class="row">
+        <label class="sr" for="item">New line</label>
+        <input id="item" name="item" type="text" maxlength="120" placeholder="Type something" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="list"></ul>
+      <p id="state" role="status">Nothing added yet.</p>
     </section>
   </main>
   <script src="./app.js"></script>
@@ -411,16 +417,22 @@ function stubFiles(root, ctx) {
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Space Grotesk', 'Segoe UI', sans-serif; }
 .shell { max-width: 880px; margin: 0 auto; padding: 56px 24px; display: grid; gap: 18px; }
-.eyebrow { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--soft); }
-h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.04; margin: 0; max-width: 14ch; }
+.eyebrow { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.04; margin: 0; max-width: 18ch; }
 .lede { color: var(--soft); max-width: 60ch; margin: 0; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 10px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 12px; }
 .panel h2 { margin: 0; font-size: 18px; }
 .panel p { margin: 0; color: var(--soft); }
-button { justify-self: start; background: ${accent}; color: ${ground}; border: 0; border-radius: 6px; padding: 10px 16px; font: 600 13px 'Space Grotesk', sans-serif; cursor: pointer; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+input { flex: 1 1 180px; min-width: 0; padding: 10px 12px; border: 1px solid var(--soft); border-radius: 6px; background: var(--ground); color: var(--ink); font: 400 15px 'Space Grotesk', sans-serif; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; }
+button { background: var(--accent); color: ${contrastText}; border: 0; border-radius: 6px; padding: 10px 16px; font: 600 13px 'Space Grotesk', sans-serif; cursor: pointer; }
+li button { background: transparent; color: var(--soft); border: 1px solid var(--line); padding: 6px 10px; }
 `;
-  const js = `// Labeled stub build. Real file, small behaviour.\nconst state = document.getElementById('state');\nif (state) state.textContent = 'Ready.';\n`;
-  const checkFail = `import { readFileSync } from 'node:fs';\nconst css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8');\nif (!css.includes('--accent')) { console.error('missing accent token'); process.exit(1); }\nconsole.log('check ok');\n`;
+  const js = `// Vortex starter. Real behaviour: add a line, keep it, remove it.\nconst KEY = 'vortex.starter.items';\nconst form = document.getElementById('add-form');\nconst input = document.getElementById('item');\nconst list = document.getElementById('list');\nconst state = document.getElementById('state');\nlet items = [];\ntry { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { items = []; }\nif (!Array.isArray(items)) items = [];\nfunction save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* storage blocked */ } }\nfunction render() {\n  if (!list) return;\n  list.textContent = '';\n  items.forEach((text, index) => {\n    const row = document.createElement('li');\n    const label = document.createElement('span');\n    label.textContent = text;\n    const remove = document.createElement('button');\n    remove.type = 'button';\n    remove.textContent = 'Remove';\n    remove.addEventListener('click', () => { items.splice(index, 1); save(); render(); });\n    row.append(label, remove);\n    list.append(row);\n  });\n  if (state) state.textContent = items.length === 0 ? 'Nothing added yet.' : items.length + ' line' + (items.length === 1 ? '' : 's') + ' saved.';\n}\nif (form && input) form.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const text = input.value.trim();\n  if (!text) return;\n  items.push(text);\n  input.value = '';\n  save();\n  render();\n});\nrender();\n`;
+  const checkFail = `import { readFileSync } from 'node:fs';\nconst css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8');\nif (!css.includes('--accent:')) { console.error('missing accent token'); process.exit(1); }\nconsole.log('check ok');\n`;
   const checkPass = `import { readFileSync } from 'node:fs';\nconst css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8');\nif (!css.includes('--accent:')) { console.error('missing accent token'); process.exit(1); }\nif (!css.includes('--ground:')) { console.error('missing ground token'); process.exit(1); }\nconsole.log('check ok');\n`;
   return { html, css, js, checkFail, checkPass, ground, surface, ink, accent, soft, line };
 }

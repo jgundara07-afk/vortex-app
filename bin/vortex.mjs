@@ -432,36 +432,45 @@ function runNonInteractive(opts) {
 function runDoctor() {
   const checks = doctorChecks({ cwd: process.cwd(), home: homedir() });
   console.log(`Vortex ${VORTEX_VERSION} doctor`);
+  console.log(`Folder: ${process.cwd()}`);
   let blocked = 0;
   let missing = 0;
+  const words = { PASS: 'OK', MISSING: 'NOT SET UP', BLOCKED: 'NEEDS A FIX' };
+  const plainName = (name) => name
+    .replace(/^CLI lane: ([A-Za-z ]+?) \(.*\)$/, '$1 tool')
+    .replace(/^(.+?) adapter \(.*\)$/, '$1 shortcut')
+    .replace(/^Design file \(.*\)$/, 'Design file')
+    .replace(/^Snapshot folder \(.*\)$/, 'Snapshot folder')
+    .replace(/^Library data present$/, 'Reference library')
+    .replace(/^Taste file path$/, 'Taste file')
+    .replace(/^Model lane or local mode$/, 'AI model (optional)');
+  // Drop developer prose from the row text so a beginner reads one plain line per check.
+  const tidy = (value) => String(value || '')
+    .replace(/\s*Auto-push:[\s\S]*$/, '')
+    .replace(/\s*Test:[\s\S]*$/, '')
+    .replace(/The lane refuses cleanly; the labeled stub lane still works\./, 'You can still build with the built-in starter.')
+    .replace(/\s+/g, ' ')
+    .trim();
   const row = (status, name, detail, fix) => {
     if (status === 'BLOCKED') blocked += 1;
     if (status === 'MISSING') missing += 1;
-    console.log(`${status.padEnd(7)} ${name}`);
-    console.log(`        ${detail}`);
-    console.log(`        Fix: ${fix}`);
+    console.log(`${(words[status] || status).padEnd(12)} ${plainName(name)}: ${tidy(detail)}`);
+    if (status !== 'PASS' && fix && fix !== 'No fix needed.') console.log(`             Fix: ${tidy(fix)}`);
   };
   checks.forEach((check) => {
-    row(check.status ?? (check.pass ? 'PASS' : 'MISSING'), check.name, check.detail, check.fix || 'No fix needed.');
+    row(check.status ?? (check.pass ? 'PASS' : 'MISSING'), check.name, tidy(check.detail), check.fix || 'No fix needed.');
   });
   const shell = findDesktopShell();
   if (shell) {
-    row('PASS', 'Desktop window shell', `${shell.label} at ${shell.bin}${shell.kind === 'electron-fallback' ? ' (fallback; Tauri binary not built)' : ''}`, 'No fix needed.');
+    row('PASS', 'Desktop window', `${shell.label}, found at ${shell.bin}${shell.kind === 'electron-fallback' ? ' (fallback window; Tauri window not built)' : ''}`, 'No fix needed.');
   } else {
-    row('BLOCKED', 'Desktop window shell', 'No Tauri binary or Electron fallback found, or dist/index.html is missing.', 'From the vortex-app folder run npm install for the Electron fallback, or npm run desktop:build for the Tauri window.');
+    row('BLOCKED', 'Desktop window', 'No Tauri window or Electron fallback found, or the built app is missing.', 'In the vortex-app folder run npm install for the Electron window, or npm run desktop:build for the Tauri window.');
   }
   console.log('');
-  ['opencode', 'claude', 'codex', 'freebuff'].forEach((tool) => {
-    const mech = mechanismFor(tool);
-    console.log(`${TOOL_LABELS[tool]} auto-push: ${mech.label}`);
-    console.log(`  Test: ${mech.test}`);
-    console.log(`  Note: ${mech.note}`);
-  });
-  console.log('');
   if (blocked === 0) {
-    console.log(missing === 0 ? 'All checks PASS.' : `No BLOCKED checks. ${missing} MISSING item(s) are optional until you install or build; each row has a one-line fix.`);
+    console.log(missing === 0 ? 'All checks OK.' : `No fixes needed. ${missing} item${missing === 1 ? ' is' : 's are'} not set up yet and optional until you install or build.`);
   } else {
-    console.log(`${blocked} BLOCKED check(s). Run the fix lines above.`);
+    console.log(`${blocked} check${blocked === 1 ? ' needs' : 's need'} a fix. Run the Fix lines above.`);
   }
   process.exit(blocked === 0 ? 0 : 1);
 }
