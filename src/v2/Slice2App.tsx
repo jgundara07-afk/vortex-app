@@ -1352,6 +1352,7 @@ export default function Slice2App() {
                 referenceSelections={referenceSelections}
                 onReferenceChange={setReferenceSelections}
                 onCustomReferenceAdded={(record) => setCustomReferences((prev) => [...prev.filter((item) => item.id !== record.id), record])}
+                customReferenceRecords={customReferences}
               />
             )}
 

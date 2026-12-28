@@ -489,6 +489,7 @@ export default function DesignLibraryPanel({
   referenceSelections,
   onReferenceChange,
   onCustomReferenceAdded,
+  customReferenceRecords,
 }: {
   initialTab?: string;
   selections: DesignLibrarySelection[];
@@ -498,6 +499,7 @@ export default function DesignLibraryPanel({
   referenceSelections: ReferenceSelection[];
   onReferenceChange: (next: ReferenceSelection[]) => void;
   onCustomReferenceAdded: (record: ReferenceRecord) => void;
+  customReferenceRecords: ReferenceRecord[];
 }) {
   const [tab, setTab] = useState<LibraryTab>(() => normalizeTab(initialTab));
   const [query, setQuery] = useState('');
@@ -649,7 +651,7 @@ export default function DesignLibraryPanel({
       <p className="s0-note">Library truth after Slice 3: 489 quality-gated options of 679 pilot across 11 categories (289 Slice 2 + 200 image-backed references). References: 200/200 image-backed; exportable 200/200 and inspiration-only 0/200 as separate denominators; legacy 87 audited, 0 passed / 87 failed. Palettes stay 13 raw / 0 quality-gated until Slice 4; components and imagery stay 0 until Slice 6.</p>
 
       {tab === 'references' && (
-        <ReferenceRepositoryPanel selections={referenceSelections} onChange={onReferenceChange} onCustomAdded={onCustomReferenceAdded} />
+        <ReferenceRepositoryPanel selections={referenceSelections} onChange={onReferenceChange} onCustomAdded={onCustomReferenceAdded} customRecords={customReferenceRecords} />
       )}
 
       {tab !== 'references' && (<>

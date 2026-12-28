@@ -57,7 +57,7 @@
         "Do not clone an exact composition or wording",
         "Do not reuse the preview as a product image"
       ],
-      "imageHash": "b022e4a99550670602988918f62e3b10549d52c7f2781aa0f3bccf000fdc1590"
+      "imageHash": "975c5c82302f65a3407702cc246f279fd63ddf80b33b15a84ecae546e4b0c060"
     },
     {
       "id": "reference:software-booking-flow-gloss-dark",
@@ -96,7 +96,7 @@
         "Do not clone an exact composition or wording",
         "Do not reuse the preview as a product image"
       ],
-      "imageHash": "829ae41292fd92a2a61360facac195227989ef9f5f2dbeda3ddca6c1059ae1ec"
+      "imageHash": "b8dc77b66fc44c5e473db450f61685b269d061af93adc5d08b4d0135a1bb775f"
     }
   ],
   "files": [
@@ -105,18 +105,18 @@
       "role": "base reference screen",
       "source": "Vortex procedural reference generator — Warm paper calm (vortex://references/software-booking-flow-paper-calm)",
       "rights": "generated-procedural; Vortex authored procedural preview; original generated image; export permitted",
-      "sha256": "b022e4a99550670602988918f62e3b10549d52c7f2781aa0f3bccf000fdc1590",
-      "bytes": 1010,
-      "exportable": true
+      "sha256": "975c5c82302f65a3407702cc246f279fd63ddf80b33b15a84ecae546e4b0c060",
+      "exportable": true,
+      "bytes": 1073
     },
     {
       "path": ".vortex/references/accent.png",
       "role": "accent reference",
       "source": "Vortex procedural reference generator — Gloss dark (vortex://references/software-booking-flow-gloss-dark)",
       "rights": "generated-procedural; Vortex authored procedural preview; original generated image; export permitted",
-      "sha256": "829ae41292fd92a2a61360facac195227989ef9f5f2dbeda3ddca6c1059ae1ec",
-      "bytes": 1150,
-      "exportable": true
+      "sha256": "b8dc77b66fc44c5e473db450f61685b269d061af93adc5d08b4d0135a1bb775f",
+      "exportable": true,
+      "bytes": 1196
     },
     {
       "path": ".vortex/references/font-specimen.png",

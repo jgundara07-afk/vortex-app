@@ -4,6 +4,7 @@ import { LIBRARY } from '../v2/library.ts';
 import { TASTE_CARDS } from '../v2/designEngine.ts';
 import type { DesignOption, OptionCompatibility, OptionPreview, OptionRights } from './schema.ts';
 import { REFERENCE_RECORDS } from './referenceData.generated.ts';
+import { sha256Bytes } from './hashSha256.ts';
 
 export type ReferenceRole =
   | 'base'
@@ -283,8 +284,8 @@ export function composeReferenceRoles(selections: ReferenceSelection[], records:
       avoid.push(record.id);
       continue;
     }
-    if (selection.role === 'base') base = record;
-    if (selection.role === 'accent') accent = record;
+    if (selection.role === 'base' && !base) base = record;
+    if (selection.role === 'accent' && !accent) accent = record;
     if (selection.role === 'base' || selection.role === 'accent' || selection.role === 'colour-only') {
       fields.colour.push(`${record.name}: palette anchors ${record.traits.paletteAnchors.join(' / ')}`);
     }
@@ -325,15 +326,19 @@ export function composeReferenceRoles(selections: ReferenceSelection[], records:
   };
 }
 
-function hash64(text: string): string {
-  let hash = 0xcbf29ce484222325n;
-  const prime = 0x100000001b3n;
-  const mask = 0xffffffffffffffffn;
-  for (let i = 0; i < text.length; i += 1) {
-    hash ^= BigInt(text.charCodeAt(i) & 0xff);
-    hash = (hash * prime) & mask;
+function decodeBase64DataUrl(value: string): Uint8Array | null {
+  try {
+    const binary = atob(value.slice(value.indexOf(',') + 1));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes.length > 0 ? bytes : null;
+  } catch {
+    return null;
   }
-  return hash.toString(16).padStart(16, '0').repeat(4).slice(0, 64);
+}
+
+function hash64(text: string): string {
+  return sha256Bytes(new TextEncoder().encode(text));
 }
 
 let userReferenceCounter = 0;
@@ -406,9 +411,15 @@ export function handleUserReference(input: { mode: 'upload' | 'link' | 'paste-im
     if (!/^data:image\/(png|jpeg|jpg|webp);base64,[a-zA-Z0-9+/=]+$/.test(value)) {
       return { ok: false, label: 'Could not decode image data; upload a PNG, JPEG or WebP or describe the reference.', record: null, error: 'decode-failed' };
     }
+    const bytes = decodeBase64DataUrl(value);
+    if (!bytes) {
+      return { ok: false, label: 'Could not decode image data; the data URL has no image bytes.', record: null, error: 'decode-failed' };
+    }
     const name = input.fileName?.trim() || 'Uploaded reference';
-    const record = makeRecord('upload', name, 'user-supplied', true, value, `Use the uploaded image "${name}" as a visual reference; confirm it is yours or licensed, then adapt its focal hierarchy, colour balance and density without copying identity.`, 'clear', 'User image decoded locally');
-    return { ok: true, label: 'User image decoded locally. Rights: user-supplied; export allowed only if you confirm rights.', record };
+    const record = makeRecord('upload', name, 'user-supplied', true, value, `Use the uploaded image "${name}" as a visual reference; confirm it is yours or licensed, then adapt its focal hierarchy, colour balance and density without copying identity.`, 'clear', 'User image data URL accepted locally');
+    record.imageHash = sha256Bytes(bytes);
+    record.medium = `user image (${bytes.length} bytes decoded)`;
+    return { ok: true, label: 'User image data URL accepted locally and its bytes hashed. Rights: user-supplied; export allowed only if you confirm rights. Image format magic bytes are not verified.', record };
   }
   if (input.mode === 'link') {
     return { ok: false, label: 'Link not fetched locally; no scrape was attempted. Paste an image or describe the reference instead.', record: null, error: 'link-not-fetched' };

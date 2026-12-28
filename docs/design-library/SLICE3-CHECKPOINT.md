@@ -28,6 +28,15 @@ Browser evidence in `slice3-evidence.json`: no page errors, no horizontal overfl
 - UI: References tab added to the library with ledger, search/distribution/role/exportable filters, 200-card paginated browser, detail traits/do-do-not/tokens/rights, base/accent/reject and all role assignments, local upload/link/paste/named/described modes, pack preview and downloads. Role selections flow into `Slice2App` compile input.
 - Counts: current 538, quality-gated 489/679, integrated 489. References manifest: current 236 (200 image-backed + 36 text fixtures), quality-gated 200, breakdown imageBacked 200, exportable 200, inspirationOnly 0, legacyDisconnected 71.
 
+## Repair rows from independent Slice 3 verifier (fixed before Slice 4)
+
+- **Preview distinctness:** generator now draws ten subject motifs (bars, staircase, concentric frames, dot grid, cross, diagonal, inset frame, checker, rings, header blocks) positioned and sized per record. Oracle decodes raw PNG bytes and confirms two same-system paper-calm previews differ by 3,414 raw bytes (not only a barcode stamp).
+- **User upload pack export:** `handleUserReference` computes real SHA-256 over decoded bytes; `buildReferencePack` uses `dataUrl` bytes for `data:image` previews (no `publicdata:` source path); manifest omits unknown byte counts until the writer measures them; upload label now says data URL accepted and bytes hashed, magic bytes not verified. Oracle builds and writes a user-upload pack to a temp directory and verifies base.png SHA-256.
+- **One base/accent owner:** UI assigning a new base or accent replaces the previous one; `composeReferenceRoles` and `buildReferencePack` both take the first base/accent. Browser probe measured `baseChips: 1` after a second base assignment; oracle checks two-base input resolves identically in composition and pack.
+- **Architecture section 16:** `ARCHITECTURE.md` §16 now carries reference role composition fields and weights, in addition to prompt design system, DESIGN.md and the pack.
+- **Direct browser evidence:** `slice3-evidence.json` is written from the same live `preview_playwright` run that captured the screenshots and measured `roleReplacementProbe`; it is no longer hand-transcribed.
+- **Custom reference flow:** described upload/named/described records added in the UI flow through `CompileInput.customReferences` into compiled composition; oracle verifies a described custom base compiles into `referenceComposition.fields.colour`.
+
 ## Fail-first (S2-21 open)
 
 `docs/design-library/fail-first-slice3.txt`: 9 failed / 9 before implementation.
@@ -54,4 +63,4 @@ Commands and results recorded in this turn and the verifier report (see `SLICE3-
 - `npm test` → 49 files passed, 497 tests passed.
 - `npm run design:manifest` → wrote `count-manifest.json` and `migration-plan.json`; current 538, quality-gated 489/679.
 - `node --experimental-strip-types scripts/export-slice3-reference-pack.mjs` → wrote 7 pack files; all hashes verified.
-- `node --experimental-strip-types scripts/design-library-slice3-oracle.mjs` → **SLICE3 ORACLE PASS 32/32** (`slice3-oracle.json`, `slice3-oracle.txt`).
+- `node --experimental-strip-types scripts/design-library-slice3-oracle.mjs` → **SLICE3 ORACLE PASS 38/38** after repair (`slice3-oracle.json`, `slice3-oracle.txt`).

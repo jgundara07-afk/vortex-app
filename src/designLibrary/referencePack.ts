@@ -171,6 +171,18 @@ function drawSynthetic(kind: 'font-specimen' | 'palette' | 'material', palette: 
   function y2(x: number): boolean { return x % 18 === 0; }
 }
 
+function decodeDataUrl(dataUrl: string): Uint8Array | null {
+  try {
+    const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes.length > 0 ? bytes : null;
+  } catch {
+    return null;
+  }
+}
+
 function canExport(record: ReferenceRecord): boolean {
   return Boolean(record.exportable) && EXPORTABLE_CLASSES.has(record.rightsClass);
 }
@@ -196,16 +208,22 @@ export function buildReferencePack(input: ReferencePackInput): ReferencePack {
   const files: ReferencePackFile[] = [];
   const imageEntry = (record: ReferenceRecord, role: ReferenceRole, path: string, fileRole: string): ReferencePackFile | null => {
     if (!canExport(record)) return null;
-    return {
+    const base = {
       path,
       role: fileRole,
       source: `${record.sourceName} (${record.sourceUrl})`,
       rights: `${record.rightsClass}; ${record.licence}`,
-      sha256: record.imageHash,
-      bytes: 0,
       exportable: true,
-      sourcePath: `public${record.preview}`,
     };
+    if (record.preview.startsWith('data:image/')) {
+      const bytes = decodeDataUrl(record.preview);
+      if (!bytes) return null;
+      return { ...base, sha256: sha256Bytes(bytes), bytes: bytes.length, dataUrl: record.preview };
+    }
+    if (record.preview.startsWith('/references/')) {
+      return { ...base, sha256: record.imageHash, bytes: 0, sourcePath: `public${record.preview}` };
+    }
+    return null;
   };
   if (base) {
     const entry = imageEntry(base, 'base', '.vortex/references/base.png', 'base reference screen');
@@ -281,7 +299,7 @@ export function buildReferencePack(input: ReferencePackInput): ReferencePack {
 
   const manifestFiles = files
     .filter((file) => file.path.endsWith('.png'))
-    .map((file) => ({ path: file.path, role: file.role, source: file.source, rights: file.rights, sha256: file.sha256, bytes: file.bytes, exportable: file.exportable }));
+    .map((file) => ({ path: file.path, role: file.role, source: file.source, rights: file.rights, sha256: file.sha256, ...(file.bytes > 0 ? { bytes: file.bytes } : {}), exportable: file.exportable }));
   const referencesJson = `${JSON.stringify({
     title: input.title,
     version: 1,

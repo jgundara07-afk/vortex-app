@@ -34,16 +34,17 @@ export default function ReferenceRepositoryPanel({
   selections,
   onChange,
   onCustomAdded,
+  customRecords,
 }: {
   selections: ReferenceSelection[];
   onChange: (next: ReferenceSelection[]) => void;
   onCustomAdded?: (record: ReferenceRecord) => void;
+  customRecords: ReferenceRecord[];
 }) {
   const builtin = useMemo(() => buildReferenceRecords(), []);
   const ledger = useMemo(() => referenceRightsLedger(), []);
   const legacy = useMemo(() => auditLegacyReferences(), []);
-  const [custom, setCustom] = useState<ReferenceRecord[]>([]);
-  const allRecords = useMemo(() => [...builtin, ...custom], [builtin, custom]);
+  const allRecords = useMemo(() => [...builtin, ...customRecords], [builtin, customRecords]);
   const [query, setQuery] = useState('');
   const [distribution, setDistribution] = useState<'' | ReferenceDistribution>('');
   const [roleFilter, setRoleFilter] = useState<'' | ReferenceRole>('');
@@ -74,9 +75,13 @@ export default function ReferenceRepositoryPanel({
   const selectionFor = (id: string) => selections.find((item) => item.id === id);
 
   function assignRole(id: string, role: ReferenceRole) {
-    const existing = selections.find((item) => item.id === id);
-    if (existing) onChange(selections.map((item) => (item.id === id ? { ...item, role } : item)));
-    else onChange([...selections, { id, role }]);
+    // One base and one accent: assigning a new base/accent replaces the previous one.
+    const next = role === 'base' || role === 'accent'
+      ? selections.filter((item) => item.id === id || item.role !== role)
+      : selections;
+    const existing = next.find((item) => item.id === id);
+    if (existing) onChange(next.map((item) => (item.id === id ? { ...item, role } : item)));
+    else onChange([...next, { id, role }]);
   }
 
   function removeSelection(id: string) {
@@ -102,7 +107,6 @@ export default function ReferenceRepositoryPanel({
     setUserResult({ ok: result.ok, label: result.label });
     if (result.record) {
       const record = result.record as ReferenceRecord;
-      setCustom((prev) => [record, ...prev]);
       onCustomAdded?.(record);
       setActiveId(record.id);
     }
@@ -287,9 +291,9 @@ export default function ReferenceRepositoryPanel({
           <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="reference-user-add" onClick={addUserReference}>Add local reference</button>
           {userResult && <span className={`dl-ref-result${userResult.ok ? ' is-ok' : ' is-fail'}`} data-testid="reference-user-result">{userResult.ok ? 'Added: ' : 'Not added: '}{userResult.label}</span>}
         </div>
-        {custom.length > 0 && (
+        {customRecords.length > 0 && (
           <ul className="dl-ref-user__list">
-            {custom.map((record) => (
+            {customRecords.map((record) => (
               <li key={record.id}><button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => setActiveId(record.id)}>{record.name}</button> <span className="s0-meta">{record.rightsClass} · {record.exportable ? 'exportable' : 'inspiration-only'}</span></li>
             ))}
           </ul>

@@ -1,17 +1,20 @@
 {
   "label": "Built from Vortex rules. No model lane ran.",
-  "measuredAt": "2026-12-28T22:17:06.185Z",
+  "measuredAt": "2026-12-28T22:29:47.378Z",
+  "measuredBy": "preview_playwright live browser probe; written from the same run",
   "url": "https://pv-0ffb26b22979-agent37-abed6a29-6ae7-4354-a262-bc329d6d3e2d.freebuff.site/?screen=library&tab=references&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
   "desktop": {
     "viewport": "1440x900",
     "innerWidth": 1440,
     "innerHeight": 900,
     "scrollWidth": 1425,
-    "scrollHeight": 2724,
+    "scrollHeight": 2756,
     "imagesLoaded": 12,
     "pageErrors": [],
     "ledger": "200/200 exportable 200/200 inspiration-only 0/200",
-    "selectedRoles": 2,
+    "selectedRoles": 3,
+    "baseChips": 1,
+    "accentChips": 1,
     "packPreviewChars": 4719,
     "oldLibraryControlsHidden": true,
     "packTextColor": "rgb(42, 37, 32)",
@@ -22,14 +25,21 @@
     "innerWidth": 375,
     "innerHeight": 812,
     "scrollWidth": 360,
-    "scrollHeight": 7499,
+    "scrollHeight": 7587,
     "imagesLoaded": 12,
     "pageErrors": [],
-    "selectedRoles": 2,
+    "ledger": "200/200 exportable 200/200 inspiration-only 0/200",
+    "selectedRoles": 3,
+    "baseChips": 1,
+    "accentChips": 1,
     "packPreviewChars": 4719,
-    "detailGridColumns": "294px",
-    "cardWidth": 294,
-    "oldLibraryControlsHidden": true
+    "oldLibraryControlsHidden": true,
+    "packTextColor": "rgb(42, 37, 32)",
+    "cardTitleColor": "rgb(31, 27, 22)"
+  },
+  "roleReplacementProbe": {
+    "baseChipsAfterSecondAssign": 1,
+    "secondBaseChipText": "Analytics dashboard — Warm paper calm · base×"
   },
   "userModesObserved": {
     "link": "Not added: Link not fetched locally; no scrape was attempted. Paste an image or describe the reference instead.",
@@ -37,28 +47,28 @@
   },
   "screenshots": {
     "slice3-references-1440.png": {
-      "sha256": "039d06a3ab331f8f6e27d73085290e1ab97d43b9ac3d8d9e200e3f9f017477fb",
+      "sha256": "be3f4ea7ff81f3b8d174c9006483a14676c760e8fb0e0fafd3e6fcd91c4304c5",
       "width": 1440,
       "height": 900,
-      "bytes": 176152
+      "bytes": 176643
     },
     "slice3-references-375.png": {
-      "sha256": "7d56885ae199f24f1e60782eb34bc855224f77201469a6ad07344c1e429bec74",
+      "sha256": "a2947ae144a6361d94fef3d603a1ea79b27d2738ee27f4657f878c41e656f9cc",
       "width": 375,
       "height": 812,
-      "bytes": 36335
+      "bytes": 36908
     },
     "slice3-references-1440-full.png": {
-      "sha256": "6cb6b87185acda70cd8247a9a941093862858e55473447d2172922547fb4b037",
+      "sha256": "e7ccef51cfe62c5650270c97b975d19cd2f77af2bce05b977e0c81cacd5b8da1",
       "width": 1425,
-      "height": 2724,
-      "bytes": 541535
+      "height": 2756,
+      "bytes": 551995
     },
     "slice3-references-375-full.png": {
-      "sha256": "56b4dd0d3bef9f445de7ffa28724c9868eb81872774575a6bfdf71df37e0dff0",
+      "sha256": "bbba5290cdc67fb1dd33132c7207491316bdad99879c3fc63fd8bc34c4054033",
       "width": 360,
-      "height": 7499,
-      "bytes": 507028
+      "height": 7587,
+      "bytes": 520846
     }
   }
 }

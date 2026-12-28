@@ -1,14 +1,19 @@
 // Independent Slice 3 oracle: re-reads disk artifacts, PNG bytes, stylesheet probes and compiled outputs.
 // Run: node --experimental-strip-types scripts/design-library-slice3-oracle.mjs
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { inflateSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   auditLegacyReferences,
   buildReferenceRecords,
+  composeReferenceRoles,
+  handleUserReference,
   referenceRightsLedger,
 } from '../src/designLibrary/slice3References.ts';
+import { writeReferencePack } from '../src/designLibrary/referencePackWriter.ts';
 import { cssTraitContractFailures } from '../src/designLibrary/aestheticCssContract.ts';
 import { buildReferencePack } from '../src/designLibrary/referencePack.ts';
 import { buildCountManifest, compileFlow } from '../src/compiler/index.ts';
@@ -139,10 +144,55 @@ let evidenceOk = false;
 let evidenceDetail = 'missing';
 if (existsSync(evidencePath)) {
   const evidence = JSON.parse(readFileSync(evidencePath, 'utf8'));
-  evidenceOk = evidence.desktop?.scrollWidth <= evidence.desktop?.innerWidth && evidence.mobile?.scrollWidth <= evidence.mobile?.innerWidth && evidence.desktop?.pageErrors?.length === 0 && evidence.mobile?.pageErrors?.length === 0 && evidence.desktop?.imagesLoaded === 12 && evidence.mobile?.imagesLoaded === 12 && evidence.desktop?.ledger === '200/200 exportable 200/200 inspiration-only 0/200';
+  evidenceOk = evidence.desktop?.scrollWidth <= evidence.desktop?.innerWidth && evidence.mobile?.scrollWidth <= evidence.mobile?.innerWidth && evidence.desktop?.pageErrors?.length === 0 && evidence.mobile?.pageErrors?.length === 0 && evidence.desktop?.imagesLoaded === 12 && evidence.mobile?.imagesLoaded === 12 && evidence.desktop?.ledger === '200/200 exportable 200/200 inspiration-only 0/200' && evidence.desktop?.baseChips === 1 && evidence.mobile?.baseChips === 1 && evidence.roleReplacementProbe?.baseChipsAfterSecondAssign === 1 && /live browser probe/i.test(evidence.measuredBy || '');
   evidenceDetail = JSON.stringify({ desktop: evidence.desktop, mobile: evidence.mobile });
 }
 check('browser evidence: no horizontal overflow, no page errors, all 12 thumbnails loaded', evidenceOk, evidenceDetail);
+
+
+// 6b. Visual distinctness, user upload export, single-base consistency and architecture composition.
+function pngRaw(file) {
+  const buf = readFileSync(file);
+  let at = 8; const chunks = [];
+  while (at < buf.length) {
+    const len = buf.readUInt32BE(at); const type = buf.subarray(at + 4, at + 8).toString('ascii');
+    if (type === 'IDAT') chunks.push(buf.subarray(at + 8, at + 8 + len));
+    at += 12 + len;
+  }
+  return inflateSync(Buffer.concat(chunks));
+}
+const rawA = pngRaw(join(root, 'public/references/software-music-player-paper-calm.png'));
+const rawB = pngRaw(join(root, 'public/references/software-booking-flow-paper-calm.png'));
+let differingBytes = 0;
+for (let i = 0; i < Math.min(rawA.length, rawB.length); i += 1) if (rawA[i] !== rawB[i]) differingBytes += 1;
+check('same-system previews differ beyond a tiny barcode marker (motif-level pixel difference)', differingBytes > 2000, `${differingBytes} decoded raw bytes differ between two paper-calm previews`);
+const upload = handleUserReference({ mode: 'upload', fileName: 'my-shot.png', value: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAFgwJ/lK3Q6wAAAABJRU5ErkJggg==' });
+const uploadRecord = upload.record;
+const uploadPack = uploadRecord ? buildReferencePack({ title: 'User upload', selections: [{ id: uploadRecord.id, role: 'base' }], records: [uploadRecord] }) : null;
+const uploadBase = uploadPack?.files.find((f) => f.path === '.vortex/references/base.png');
+const uploadBytes = uploadRecord ? pngRawDataUrl(uploadRecord.preview) : null;
+function pngRawDataUrl(dataUrl) { const binary = atob(dataUrl.slice(dataUrl.indexOf(',') + 1)); return Uint8Array.from(binary, (c) => c.charCodeAt(0)); }
+check('user upload record has real sha256 and pack base.png uses dataUrl bytes (no publicdata path)', Boolean(uploadRecord && /^data:image\/png/.test(uploadRecord.preview) && uploadRecord.imageHash === sha256(uploadBytes) && uploadBase?.dataUrl === uploadRecord.preview && uploadBase?.sourcePath === undefined && uploadBase?.sha256 === uploadRecord.imageHash && (uploadBase?.bytes ?? 0) > 0), uploadRecord ? `hash ${uploadRecord.imageHash.slice(0, 12)}, bytes ${uploadBase?.bytes}` : 'upload rejected');
+let uploadWriteOk = false; let uploadWriteDetail = '';
+if (uploadRecord) {
+  const temp = mkdtempSync(join(tmpdir(), 'vortex-ref-upload-'));
+  try {
+    const written = writeReferencePack(temp, { title: 'User upload', selections: [{ id: uploadRecord.id, role: 'base' }], records: [uploadRecord] }, root);
+    const writtenBase = written.files.find((f) => f.path === '.vortex/references/base.png');
+    uploadWriteOk = Boolean(writtenBase && existsSync(join(temp, '.vortex/references/base.png')) && writtenBase.sha256 === uploadRecord.imageHash);
+    uploadWriteDetail = writtenBase ? `${writtenBase.bytes} bytes written and hashed` : 'base.png missing from writer output';
+  } finally { rmSync(temp, { recursive: true, force: true }); }
+}
+check('user upload pack writer writes base.png with matching sha256', uploadWriteOk, uploadWriteDetail);
+const firstBase = records.find((r) => r.roles.includes('base'));
+const secondBase = records.find((r) => r.id !== firstBase.id && r.roles.includes('base'));
+const twoBases = composeReferenceRoles([{ id: firstBase.id, role: 'base' }, { id: secondBase.id, role: 'base' }], records);
+const twoBasePack = buildReferencePack({ title: 'Two bases', selections: [{ id: firstBase.id, role: 'base' }, { id: secondBase.id, role: 'base' }], records });
+check('duplicate base input resolves to the same first base in composition and pack', twoBases.base?.id === firstBase.id && twoBases.weights[secondBase.id] > 0 && twoBasePack.referencesMd.includes(firstBase.name) && twoBasePack.files.find((f) => f.path.endsWith('/base.png'))?.sha256 === firstBase.imageHash, `compose ${twoBases.base?.id}, pack base hash ${twoBasePack.files.find((f) => f.path.endsWith('/base.png'))?.sha256?.slice(0, 12)}`);
+check('ARCHITECTURE section 16 carries reference role composition inputs', out.architectureMd.includes('Reference role composition (section 16 composition inputs)') && out.architectureMd.includes(accent.name));
+const described = handleUserReference({ mode: 'described', value: 'warm paper, red stamp, dense columns' });
+const describedCompile = described.record ? compileFlow({ idea: answers.idea, answers, referenceSelections: [{ id: described.record.id, role: 'base' }], customReferences: [described.record] }).graph : null;
+check('described custom reference flows into compiled reference composition', Boolean(describedCompile?.design.referenceSelections?.length === 1 && describedCompile.design.referenceComposition?.fields.colour.some((line) => line.includes('Describe') || line.includes('Described') || line.includes('warm paper'))), described.record?.id ?? 'not added');
 
 const passed = checks.filter((check) => check.pass).length;
 const failed = checks.length - passed;

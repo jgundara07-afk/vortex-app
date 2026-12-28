@@ -1,7 +1,7 @@
 {
   "oracle": "design-library-slice3",
-  "passed": 32,
-  "total": 32,
+  "passed": 38,
+  "total": 38,
   "failed": 0,
   "checks": [
     {
@@ -147,22 +147,52 @@
     {
       "name": "screenshots 1440x900 first then 375x812 exist",
       "pass": true,
-      "detail": "slice3-references-1440.png 1440x900, slice3-references-375.png 375x812, slice3-references-1440-full.png 1425x2724, slice3-references-375-full.png 360x7499"
+      "detail": "slice3-references-1440.png 1440x900, slice3-references-375.png 375x812, slice3-references-1440-full.png 1425x2756, slice3-references-375-full.png 360x7587"
     },
     {
       "name": "full-page screenshots match content width (1425 desktop / 360 mobile scrollWidth) and are taller than viewport",
       "pass": true,
-      "detail": "slice3-references-1440-full.png 1425x2724, slice3-references-375-full.png 360x7499"
+      "detail": "slice3-references-1440-full.png 1425x2756, slice3-references-375-full.png 360x7587"
     },
     {
       "name": "all four screenshot hashes are unique",
       "pass": true,
-      "detail": "039d06a3ab33, 7d56885ae199, 6cb6b87185ac, 56b4dd0d3bef"
+      "detail": "be3f4ea7ff81, a2947ae144a6, e7ccef51cfe6, bbba5290cdc6"
     },
     {
       "name": "browser evidence: no horizontal overflow, no page errors, all 12 thumbnails loaded",
       "pass": true,
-      "detail": "{\"desktop\":{\"viewport\":\"1440x900\",\"innerWidth\":1440,\"innerHeight\":900,\"scrollWidth\":1425,\"scrollHeight\":2724,\"imagesLoaded\":12,\"pageErrors\":[],\"ledger\":\"200/200 exportable 200/200 inspiration-only 0/200\",\"selectedRoles\":2,\"packPreviewChars\":4719,\"oldLibraryControlsHidden\":true,\"packTextColor\":\"rgb(42, 37, 32)\",\"cardTitleColor\":\"rgb(31, 27, 22)\"},\"mobile\":{\"viewport\":\"375x812\",\"innerWidth\":375,\"innerHeight\":812,\"scrollWidth\":360,\"scrollHeight\":7499,\"imagesLoaded\":12,\"pageErrors\":[],\"selectedRoles\":2,\"packPreviewChars\":4719,\"detailGridColumns\":\"294px\",\"cardWidth\":294,\"oldLibraryControlsHidden\":true}}"
+      "detail": "{\"desktop\":{\"viewport\":\"1440x900\",\"innerWidth\":1440,\"innerHeight\":900,\"scrollWidth\":1425,\"scrollHeight\":2756,\"imagesLoaded\":12,\"pageErrors\":[],\"ledger\":\"200/200 exportable 200/200 inspiration-only 0/200\",\"selectedRoles\":3,\"baseChips\":1,\"accentChips\":1,\"packPreviewChars\":4719,\"oldLibraryControlsHidden\":true,\"packTextColor\":\"rgb(42, 37, 32)\",\"cardTitleColor\":\"rgb(31, 27, 22)\"},\"mobile\":{\"viewport\":\"375x812\",\"innerWidth\":375,\"innerHeight\":812,\"scrollWidth\":360,\"scrollHeight\":7587,\"imagesLoaded\":12,\"pageErrors\":[],\"ledger\":\"200/200 exportable 200/200 inspiration-only 0/200\",\"selectedRoles\":3,\"baseChips\":1,\"accentChips\":1,\"packPreviewChars\":4719,\"oldLibraryControlsHidden\":true,\"packTextColor\":\"rgb(42, 37, 32)\",\"cardTitleColor\":\"rgb(31, 27, 22)\"}}"
+    },
+    {
+      "name": "same-system previews differ beyond a tiny barcode marker (motif-level pixel difference)",
+      "pass": true,
+      "detail": "3414 decoded raw bytes differ between two paper-calm previews"
+    },
+    {
+      "name": "user upload record has real sha256 and pack base.png uses dataUrl bytes (no publicdata path)",
+      "pass": true,
+      "detail": "hash 54a6f041879d, bytes 70"
+    },
+    {
+      "name": "user upload pack writer writes base.png with matching sha256",
+      "pass": true,
+      "detail": "70 bytes written and hashed"
+    },
+    {
+      "name": "duplicate base input resolves to the same first base in composition and pack",
+      "pass": true,
+      "detail": "compose reference:software-music-player-paper-calm, pack base hash e03bd41e1290"
+    },
+    {
+      "name": "ARCHITECTURE section 16 carries reference role composition inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "described custom reference flows into compiled reference composition",
+      "pass": true,
+      "detail": "user-reference:described:my7uozj5:2"
     }
   ]
 }

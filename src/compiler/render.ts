@@ -717,6 +717,12 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     '',
     '## 16. Accessibility',
     ...a.accessibility.map((x) => `- ${x}`),
+    ...(d.referenceComposition ? [
+      '',
+      'Reference role composition (section 16 composition inputs):',
+      ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => d.referenceComposition!.fields[field].map((line) => `- ${field}: ${line}`)),
+      `- role weights: ${Object.entries(d.referenceComposition.weights).map(([id, weight]) => `${id}=${weight}`).join(', ') || 'none'}${d.referenceComposition.reject.length ? `; rejected: ${d.referenceComposition.reject.join(', ')}` : ''}`,
+    ] : []),
     '',
     '## 17. Performance budgets',
     ...a.performance.map((x) => `- ${x}`),
