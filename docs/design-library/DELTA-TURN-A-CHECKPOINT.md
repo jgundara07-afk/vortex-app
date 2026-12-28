@@ -62,6 +62,6 @@ Wait for Muse review of this checkpoint. Slice 3 starts only after that review; 
 
 - Starting commit: `1c3a6a7f4c6dafd67d4b44accee1c84a87bd4df3`.
 - Implementation commit: `514b6393e5022e28f08ea9baec30812bb485c534` (`agent(Freebuff): delta turn A trait-gated previews and ranking reasons`).
-- Evidence packet commit: the docs commit that adds this checkpoint and `delta-a-screenshots.json` (pushed to `origin/main`; see final reply).
+- Evidence packet commit: `e3473db5a643892600c0205f3d2674fa018df8f0` (`agent(Freebuff): record delta turn A verifier addendum and evidence packet`), followed by this receipt-hash note commit, both pushed to `origin/main`.
 - Commands: `npm run typecheck`; `npm run lint`; `npm run build`; `npm test`; `npx vitest run tests/delta-turn-a.test.ts tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts tests/compiler-gate2.test.ts`; `node scripts/design-library-delta-a-oracle.mjs`; `npm run design:manifest`; preview-browser CDP capture/checks.
 - Independent verifier: `docs/design-library/BLIND-VERIFIER-SLICE2.md` fresh pass table and strongest counterexample, plus repair notes and post-repair addendum.
