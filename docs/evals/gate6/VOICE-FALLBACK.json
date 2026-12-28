@@ -1,0 +1,49 @@
+{
+  "gate": "Gate 6 turn 2 voice fallback proof",
+  "lane": "off",
+  "laneLabel": "Built from Vortex rules. No model lane ran.",
+  "microphonePath": "unproven: no real local speech model or microphone was used",
+  "localSpeechLabels": {
+    "activeLocalLabel": "Local speech-to-text. Audio stays on this computer. No cloud speech service, no keys.",
+    "unavailableNote": "No local speech model is installed here. Type or paste your words instead.",
+    "permissionLabel": "Local voice needs microphone permission. Audio is processed only on this computer. Type or paste instead if you prefer."
+  },
+  "fallback": {
+    "rawDumpLength": 1344,
+    "mergedSameAsCleanup": true,
+    "parsedFillIds": [
+      "idea",
+      "who",
+      "features",
+      "look",
+      "success",
+      "not"
+    ],
+    "fillsApplied": [
+      "idea",
+      "features",
+      "not"
+    ],
+    "resultLength": 1344
+  },
+  "compile": {
+    "domainPackIds": [
+      "campaign-outreach"
+    ],
+    "stylePackIds": [
+      "avalanche-ink"
+    ],
+    "stylePackId": "avalanche-ink",
+    "maxUiColors": 3,
+    "gates": {
+      "pass": true,
+      "passed": 28,
+      "total": 28,
+      "failed": []
+    },
+    "labelOk": true,
+    "promptHash": "c8450ad96022e60a",
+    "architectureHash": "43e1a97ce62fae3e"
+  },
+  "note": "Drives the same paste/merge helpers as VoiceField on the real Avalanche dump. The browser proof in Gate 6 turn 2 report covers the actual fallback UI; microphone and model path remain unproven."
+}

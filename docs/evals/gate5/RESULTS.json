@@ -348,8 +348,8 @@
   "stability": {
     "runs": 2,
     "identical": true,
-    "run1Hash": "ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d",
-    "run2Hash": "ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d",
+    "run1Hash": "df5062e11b22711b9b754583acffea608c840faab588f7b45865520536f8a3d1",
+    "run2Hash": "df5062e11b22711b9b754583acffea608c840faab588f7b45865520536f8a3d1",
     "order": [
       "tutoring-slot-booking",
       "conference-speaker-schedule",
@@ -1038,7 +1038,7 @@
           "id": "no-echo",
           "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
           "pass": true,
-          "detail": "Echo ratio 0.0 percent (3/6353); verbatim run=none; repeated shingle=none."
+          "detail": "Echo ratio 0.0 percent (3/7541); verbatim run=none; repeated shingle=none."
         },
         {
           "id": "no-invented-specifics",
@@ -1067,8 +1067,8 @@
       ],
       "score": 100,
       "pass": true,
-      "promptHash": "80f06609ff03fb57",
-      "architectureHash": "7223573e7895b737"
+      "promptHash": "5c522917fd3ae2c9",
+      "architectureHash": "1276887a321ceb1b"
     },
     {
       "id": "bike-marketplace",

@@ -1,4 +1,4 @@
-# Gate 6 turn 1 proof results
+# Gate 6 proof results (regenerated in turn 2)
 
 Lane: off. **Built from Vortex rules. No model lane ran.**
 
@@ -21,7 +21,7 @@ Deterministic compiler output only. No model lane ran. No app was built, served 
 - Has campaign board / next-action queue / follow-up planner / draft approval / import queue: true / true / true / true / true
 - Style obedience: PASS — Avalanche black ink pack tokens, named fonts and style rules present in the prompt. Colour limit holds: maximum 3 UI colors (#EDE6D6, #121212, #1B4D6B).
 - Directions: avalanche-ink, minimal-utility, editorial-paper; Pro axes: tokens, typography, layout, material, motion, effects, sound, bans, colour-limit, references; UI colour limit axis: Maximum 3 UI colours: #EDE6D6, #121212, #1B4D6B
-- Hashes: prompt 7e9dc92cc4aa206e; architecture d3300ac5019a2cf9
+- Hashes: prompt 5633c7429acb370a; architecture ea8e82e89fad0ced
 
 ### avalanche-outreach
 
@@ -33,7 +33,7 @@ Deterministic compiler output only. No model lane ran. No app was built, served 
 - Has campaign board / next-action queue / follow-up planner / draft approval / import queue: true / true / true / true / true
 - Style obedience: PASS — Avalanche black ink pack tokens, named fonts and style rules present in the prompt. Colour limit holds: maximum 3 UI colors (#EDE6D6, #121212, #1B4D6B).
 - Directions: avalanche-ink, minimal-utility, editorial-paper; Pro axes: tokens, typography, layout, material, motion, effects, sound, bans, colour-limit, references; UI colour limit axis: Maximum 3 UI colours: #EDE6D6, #121212, #1B4D6B
-- Hashes: prompt 80f06609ff03fb57; architecture 7223573e7895b737
+- Hashes: prompt 5c522917fd3ae2c9; architecture 1276887a321ceb1b
 
 ## Fourth colour must fail style-obedience
 
@@ -48,10 +48,11 @@ Deterministic compiler output only. No model lane ran. No app was built, served 
 - CLI `vortex packs --json`: lane off; label Built from Vortex rules. No model lane ran.; campaign-outreach present: true; avalanche-ink present with 3-colour limit: true
 - Pro axis on avalanche-ink: colour-limit shown (Maximum 3 UI colours: #EDE6D6, #121212, #1B4D6B); hidden on generic app: yes
 
-## gtm-outreach folder
+## Campaign-outreach correction
 
-- Reachable: no. find /workspace /tmp /home -maxdepth 4 (directory gtm-outreach or file companies.csv): no matches.
-- Impact: campaign-outreach pack is sourced from vault notes; gtm-outreach file/field details from the user description are labelled assumptions in the pack output.
+- Real files attached and read as reference: companies.csv, run.py, state/outbox.json, out/queue.csv, research/<slug>.json.
+- Checked: Real gtm-outreach files were read as read-only reference in Gate 6 turn 2. Their shapes were mirrored in campaign-outreach: companies.csv columns, research JSON fields, 10-point score and sort, site and person dedupe, hand-edited outbox precedence, dry-run, 20-column queue.csv and queue.md footer.
+- Remaining assumption: profile/draft_template.md and profile/experience.md were not attached, so the mirrored shape and missing profile templates stay labelled assumption.campaign.gtm-shape. No real names, emails or drafts were copied.
 
 ## Not proven
 

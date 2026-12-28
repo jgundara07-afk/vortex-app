@@ -1,4 +1,4 @@
-// Gate 6 turn 1 deterministic proof on the two real Avalanche briefs.
+// Gate 6 deterministic proof on the two real Avalanche briefs (regenerated in turn 2 after the campaign-outreach correction).
 // Model lane is off: no model call is made. Nothing here is a live app run or a fixture shown as live.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -124,24 +124,25 @@ const library = {
 };
 
 const results = {
-  gate: 'Gate 6 turn 1',
+  gate: 'Gate 6 turn 2 (campaign-outreach correction pass)',
   lane: 'off',
   laneLabel: LANE_LABEL,
   note: 'Deterministic compiler proof on real brief inputs only. No model lane ran; no app was built, served or run as proof here. Fixture-looking synthetic output is not shown as live.',
   realBriefs: rows,
   fourthColourGuard: fourthColour,
   libraryAndProAxes: library,
-  gtmOutreachFolder: {
-    reachable: false,
-    checked: 'find /workspace /tmp /home -maxdepth 4 (directory gtm-outreach or file companies.csv): no matches',
-    impact: 'campaign-outreach pack is sourced from vault notes; gtm-outreach file/field details from the user description are labelled assumptions in the pack output.',
+  campaignOutreachCorrection: {
+    realFilesAttached: true,
+    files: ['companies.csv', 'run.py', 'state/outbox.json', 'out/queue.csv', 'research/<slug>.json'],
+    checked: 'Real gtm-outreach files were read as read-only reference in Gate 6 turn 2. Their shapes were mirrored in campaign-outreach: companies.csv columns, research JSON fields, 10-point score and sort, site and person dedupe, hand-edited outbox precedence, dry-run, 20-column queue.csv and queue.md footer.',
+    remainingAssumption: 'profile/draft_template.md and profile/experience.md were not attached, so the mirrored shape and missing profile templates stay labelled assumption.campaign.gtm-shape. No real names, emails or drafts were copied.',
   },
 };
 
 writeFileSync(join(out, 'RESULTS.json'), `${JSON.stringify(results, null, 2)}\n`, 'utf8');
 
 const md = [
-  '# Gate 6 turn 1 proof results',
+  '# Gate 6 proof results (regenerated in turn 2)',
   '',
   `Lane: off. **${LANE_LABEL}**`,
   '',
@@ -180,10 +181,11 @@ const md = [
   `- CLI \`vortex packs --json\`: lane ${library.cliLane}; label ${library.cliLaneLabel}; campaign-outreach present: ${library.cliHasCampaignOutreach}; avalanche-ink present with 3-colour limit: ${library.cliHasAvalancheInk}`,
   `- Pro axis on avalanche-ink: colour-limit ${library.proAxisOnAvalanche ? 'shown' : 'MISSING'} (${library.proAxisValue?.join('; ') ?? 'none'}); hidden on generic app: ${library.proAxisHiddenOnGeneric ? 'yes' : 'NO'}`,
   '',
-  '## gtm-outreach folder',
+  '## Campaign-outreach correction',
   '',
-  `- Reachable: ${results.gtmOutreachFolder.reachable ? 'yes' : 'no'}. ${results.gtmOutreachFolder.checked}.`,
-  `- Impact: ${results.gtmOutreachFolder.impact}`,
+  `- Real files attached and read as reference: ${results.campaignOutreachCorrection.files.join(', ')}.`,
+  `- Checked: ${results.campaignOutreachCorrection.checked}`,
+  `- Remaining assumption: ${results.campaignOutreachCorrection.remainingAssumption}`,
   '',
   '## Not proven',
   '',

@@ -72,16 +72,79 @@ describe('Gate 6 campaign-outreach pack', () => {
     expect(edges).toEqual(expect.arrayContaining(['duplicate-site', 'duplicate-person', 'outbox-override', 'missing-research', 'reply-after-followup', 'third-touch', 'suppression-hit']));
   });
 
-  it('labels the unreachable gtm-outreach folder as an assumption and never claims automatic sending', () => {
+  it('mirrors the real gtm-outreach files and never claims automatic sending', () => {
     const { graph } = compileFlow(AVALANCHE);
     const assumptions = graph.architecture.assumptions.join(' ').toLowerCase();
-    expect(assumptions).toContain('gtm-outreach folder was not reachable');
-    expect(assumptions).toContain('assumption');
-    expect(graph.nodes.some((n) => n.id === 'assumption.campaign.gtm-folder' && n.status === 'assumption')).toBe(true);
+    // The old unreachable-folder assumption is gone; the real attached shape is mirrored and only the missing profile templates stay assumed.
+    expect(assumptions).not.toContain('not reachable');
+    expect(assumptions).not.toContain('unverified');
+    expect(assumptions).not.toContain("user's description");
+    expect(assumptions).toContain('run.py');
+    expect(assumptions).toContain('does not execute python');
+    expect(assumptions).toContain('profile/draft_template.md');
+    expect(assumptions).toContain('profile/experience.md');
+    expect(assumptions).toContain('edited true');
+    expect(graph.nodes.some((n) => n.id === 'assumption.campaign.gtm-shape' && n.status === 'assumption')).toBe(true);
+    expect(graph.nodes.some((n) => n.id === 'assumption.campaign.gtm-folder')).toBe(false);
     const blob = `${graph.outputs.promptMd}\n${graph.outputs.architectureMd}`.toLowerCase();
     expect(blob).toContain('automatic sending');
     expect(blob).toContain('duplicate site');
     expect(blob).toContain('duplicate person');
+  });
+
+  it('encodes the real companies.csv columns, research fields and 10-point score formula', () => {
+    const { graph } = compileFlow(AVALANCHE);
+    const blob = `${graph.outputs.promptMd}\n${graph.outputs.architectureMd}`.toLowerCase();
+    for (const term of [
+      'company,website,priority_note',
+      'research/<slug',
+      'state/outbox.json',
+      'out/queue.csv',
+      'out/queue.md',
+      'signal', 'what', 'source_url', 'source_title',
+      'open_gtm_role', 'role_url', 'gtm_role_score', 'remote_fit',
+      'person', 'profile_url', 'contact_route', 'angle', 'subject', 'hook', 'signoff', 'notes',
+      'signal_age_days', '14', '45', '120',
+      'score desc, fresh desc, role desc, company name asc',
+      'needs-research', 'no research file yet',
+      'dup_row', 'dup_person', 'kept-your-edit', 'generated_draft',
+      'draft_status', 'profile/experience.md', 'one_number', 'one_artefact', 'one_constraint',
+      '--dry-run', 'writes nothing',
+      'unknowns are blank on purpose', 'nothing here was sent',
+    ]) expect(blob, term).toContain(term);
+    expect(blob).not.toContain('not reachable');
+  });
+
+  it('describes how duplicate site rows, duplicate person rows and missing research really behave', () => {
+    const { graph } = compileFlow(AVALANCHE);
+    const systems = graph.architecture.systems.map((s) => `${s.name} ${s.responsibility}`).join(' ').toLowerCase();
+    const algorithms = graph.architecture.algorithms.map((a) => `${a.id} ${a.rule} ${a.formula}`).join(' ').toLowerCase();
+    const edges = graph.architecture.edgeCases.map((e) => `${e.id} ${e.detail} ${e.test}`).join(' ').toLowerCase();
+    // Duplicate site: first row wins; later row is skipped and reported.
+    expect(algorithms).toContain('first csv row');
+    expect(algorithms).toContain('dup_row');
+    expect(edges).toContain('skipped completely');
+    // Duplicate person: row and draft stay; person fields are blanked; same site is allowed; subject email is not used for dedupe.
+    expect(algorithms).toContain('person_index');
+    expect(algorithms).toContain('dup_person');
+    expect(algorithms).toContain('keeping the row and draft');
+    expect(edges).toContain('same person on the same site is allowed');
+    expect(edges).toContain('subject email is not used for dedupe');
+    // Missing research: queue row stays with score 0 and needs-research.
+    expect(edges).toContain('needs-research');
+    expect(edges).toContain('score 0');
+    // Hand-edited outbox: edited true + non-empty draft keeps rec.draft; blank draft is regenerated; run.py never sets edited.
+    expect(algorithms).toContain('record.edited is true');
+    expect(algorithms).toContain('kept-your-edit');
+    expect(algorithms).toContain('generated_draft');
+    expect(algorithms).toContain('run.py never sets edited');
+    expect(edges).toContain('blank edited draft');
+    // Queue output: exact 20 columns and markdown footer.
+    expect(systems).toContain('out/queue.csv');
+    expect(systems).toContain('out/queue.md');
+    expect(systems).toContain('dry-run');
+    expect(systems).toContain('unknowns are blank on purpose');
+    expect(systems).toContain('nothing here was sent');
   });
 
   it('passes all gates on both real Avalanche briefs and leaves the rest of the 50-brief corpus alone', () => {

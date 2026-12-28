@@ -2,7 +2,7 @@
 
 Lane: off. Built from Vortex rules. No model lane ran.
 
-Seed: 20261228. Two full runs. Run 1 hash: `ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d`. Run 2 hash: `ebe6daafe341fa5dcc86298bb69ce7a764b53d33c184f5dbfef0d2eba8930c8d`. Identical: **yes**.
+Seed: 20261228. Two full runs. Run 1 hash: `df5062e11b22711b9b754583acffea608c840faab588f7b45865520536f8a3d1`. Run 2 hash: `df5062e11b22711b9b754583acffea608c840faab588f7b45865520536f8a3d1`. Identical: **yes**.
 
 Score formula: `70 * (existing gates passed / existing gates total) + 30 * (judge rules passed / 6)`. Pass needs every existing gate and all six judge rules.
 

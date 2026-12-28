@@ -2,13 +2,17 @@
 
 Vortex turns a rough idea into a plain plan, a look (palette, type, feel) and a build prompt. Version **14.0.0**. No key is needed, and nothing is sent to a model.
 
-This README states what is proven as of slice 8 (Dec 2026) and marks everything else as unproven.
+**Built from Vortex rules. No model lane ran.**
 
-See [docs/PROOF.md](docs/PROOF.md) for every screen at 1440×900 and 375×812 with before/after pairs, and [docs/REPORT-SLICE8.md](docs/REPORT-SLICE8.md) for the slice 8 acceptance report. Still unproven: the Electron paths (desktop window, folder picker, real prompt file on disk), the Windows install, live lane runs, and voice dictation on a real mic.
+This README states what is checked as of Gate 6 turn 2 (Dec 2026) and marks everything else as unproven. See [docs/INSTALL-PROOF.md](docs/INSTALL-PROOF.md) for the exact install checks run here, [docs/SHELL-DECISION.md](docs/SHELL-DECISION.md) for why Electron is the release shell for now, and [docs/PROOF.md](docs/PROOF.md) for earlier screen evidence.
+
+Still unproven: running any command on a Windows laptop, the NSIS installer build and install/uninstall, the Electron window on Windows (and in this Linux container, where required system libraries are missing), the Tauri build, live lane runs, and microphone dictation with a real local speech model.
 
 ## Install on Windows
 
-Needs Node 22.18 or newer. Run these in Windows PowerShell, in order:
+Needs Node 22.18 or newer (Node 24 works). Run these in Windows PowerShell. Two install paths exist: the npm CLI package and the Electron NSIS installer. Each has parts checked on Linux and parts that still need Jatin's Windows laptop.
+
+### A. From source (developer checkout)
 
 ```powershell
 git clone https://github.com/jgundara07-afk/vortex-app.git
@@ -20,11 +24,56 @@ vortex doctor
 vortex install --all
 ```
 
-- `npm install` installs dependencies and builds `dist/`.
+- `npm install` installs dependencies and runs `scripts/postinstall.mjs`, which builds `dist/` when TypeScript and Vite are present.
+- `npm link` puts `vortex` on PATH using the `bin.vortex` entry in `package.json`.
 - `vortex --version` prints `14.0.0`.
-- `vortex doctor` prints one row per check with `PASS`, `MISSING` or `BLOCKED` and a one-line fix.
-- `vortex install --all` writes slash and skill adapters for OpenCode, Claude Code, Codex and Freebuff. Add `--project` to also write the project copies.
-- The install path on Windows is **not proven yet** (see below).
+- `vortex doctor` prints one row per check with `PASS` (shown as `OK`), `MISSING` (shown as `NOT SET UP`) or `BLOCKED` (shown as `NEEDS A FIX`) and a one-line fix. `vortex doctor --json` prints the rows as JSON.
+- `vortex install --all` writes the launcher shims for OpenCode (`~/.config/opencode/commands/vortex.md`), Claude Code (`~/.claude/skills/vortex/SKILL.md`), and one shared Codex/Freebuff skill (`~/.agents/skills/vortex/SKILL.md`). Add `--project` to also write the project copies next to the current folder.
+
+### B. From the packed npm tarball
+
+```powershell
+npm pack
+npm install -g ./vortex-14.0.0.tgz
+vortex --version
+vortex doctor
+vortex install --all
+```
+
+- `package.json` has a `files` allowlist and stays `private: true` (it is not published to the npm registry). A pack is about 7 MB and includes `bin/`, `src/`, `dist/`, `desktop/`, `src-tauri/`, `commands/`, the postinstall/build helpers and `README.md`; docs and screenshots are excluded.
+- Node cannot strip TypeScript under `node_modules`, so the CLI is bundled to plain JavaScript in `dist/cli/vortex.mjs` by `scripts/build-cli.mjs` during `npm run build`. `bin/vortex.mjs` runs that bundle when installed and falls back to `bin/cli-src.mjs` in a source checkout before a build.
+- Electron is a production dependency. Electron 45 downloads its runtime on first launch, so the first `vortex` window may take longer and needs a network connection. npm 11 can skip lifecycle scripts; the prebuilt `dist/` still works for the CLI, and `npx install-electron` can fetch the Electron runtime manually if needed.
+- `vortex launch` uses a built Tauri binary when present, otherwise the Electron fallback window. The packaged Windows installer (path C) is the normal way to give someone the window without the CLI.
+
+### C. Windows installer (Electron fallback, NSIS)
+
+The shell decision is recorded in [docs/SHELL-DECISION.md](docs/SHELL-DECISION.md): **Electron fallback is the Windows release shell for now**; Tauri stays source-only until it reaches IPC parity and is verified on the laptop.
+
+`desktop/electron/electron-builder.yml` configures a current-user NSIS installer (`Vortex-Setup-14.0.0.exe`, no admin prompt, Start Menu and Desktop shortcuts). To build it on a Windows machine (or Wine):
+
+```powershell
+npm install
+npm install --no-save electron-builder
+npm run desktop:dist:win
+```
+
+- `desktop:dist:win` runs `node scripts/make-icons.mjs` (creates `src-tauri/icons/icon.ico`, which is gitignored) and then `electron-builder --win nsis --config desktop/electron/electron-builder.yml`.
+- `electron-builder` is **not** a dependency in this repo, and the installer was **not** built or run here.
+- The installer is unsigned unless a code-signing certificate is added, so Windows SmartScreen will warn on first run.
+- An alternate Tauri NSIS config (`bundle.windows.nsis`, current-user, embedded WebView2 bootstrapper) is in `src-tauri/tauri.conf.json`. It is not built; Tauri needs Rust, Cargo, MSVC Build Tools and WebView2, which were not available here.
+
+### What is checked here and what is not
+
+Checked on Linux (see [docs/INSTALL-PROOF.md](docs/INSTALL-PROOF.md)):
+- `npm pack` allowlist and size.
+- Global install from the packed tarball into a temporary prefix (`npm install -g --prefix ... --offline`).
+- Installed `vortex --version`, `vortex packs --json`, `vortex install --all` into a temporary home, idempotent second run, `--yes` backup, and `vortex doctor --json` before/after.
+- Config syntax/fields for the Electron NSIS file and Tauri NSIS block; `scripts/postinstall.mjs` no-op when build tools are absent.
+
+Not checked here (needs Windows):
+- PowerShell `npm link`, execution on Windows, and installed Electron window launch on Windows or here (this container lacks `libglib-2.0.so.0`).
+- Building or running the NSIS installer, install/uninstall, shortcuts, SmartScreen/antivirus.
+- Tauri build and window, live coding-tool lanes, and microphone dictation.
 
 ## What the app does today
 
@@ -73,11 +122,11 @@ Prompt file path: `<chosen folder>/.vortex/VORTEX-PROMPT.md`. Design file: `<cho
 
 **Not proven (needs a real Windows PC with a display):**
 
-- The Windows install block above (`npm link`, `vortex --version`, `vortex doctor`, `vortex install --all`).
-- Every Electron path: opening the desktop window, choosing a folder, writing `.vortex/DESIGN.md` and `.vortex/VORTEX-PROMPT.md` to disk, running a lane, the before/after snapshot and Undo.
+- Running the Windows install path on Windows (`npm link` or the tarball install), the NSIS installer build/install/uninstall, and the Electron window on Windows.
+- Every Electron window path on Windows: opening the window, choosing a folder, writing `.vortex/DESIGN.md` and `.vortex/VORTEX-PROMPT.md` to disk, running a lane, the before/after snapshot and Undo. The window could not be launched in this container because system libraries are missing.
 - The Tauri desktop build (`npm run desktop:build`).
 - Live runs of OpenCode, Claude Code, Codex and Freebuff.
-- Voice dictation.
+- Microphone dictation with a real local speech model. The typed/paste fallback is checked; the local voice interface, labels and permission step are in place but the microphone path is unproven.
 
 ## Tests
 
@@ -88,7 +137,7 @@ npm test
 npm run build
 ```
 
-The unit tests cover the design engine, prompt text, plan wording, delta asks, the CLI and the build core. The slice 8 browser eval is a scratch script and is not committed. Screenshots from slices 0, 3, 4, 6, 7 and 8 are in `docs/shots/`; `docs/PROOF.md` indexes them.
+The unit tests cover the design engine, prompt text, plan wording, delta asks, the CLI, installer/doctor checks and the build core. The slice 8 browser eval is a scratch script and is not committed. Screenshots from slices 0, 3, 4, 6, 7 and 8 are in `docs/shots/`; `docs/PROOF.md` indexes them.
 
 ## Legacy web UI
 

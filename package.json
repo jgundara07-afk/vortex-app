@@ -9,9 +9,9 @@
   "type": "module",
   "scripts": {
     "start": "node bin/start.mjs",
-    "postinstall": "npm run build",
+    "postinstall": "node scripts/postinstall.mjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
-    "build": "tsc --noEmit && vite build --base=./",
+    "build": "tsc --noEmit && vite build --base=./ && node scripts/build-cli.mjs",
     "desktop:build": "node scripts/make-icons.mjs && npm run build && tauri build",
     "desktop:window": "electron desktop/electron/main.cjs",
     "tauri": "tauri",
@@ -31,7 +31,8 @@
     "vortex": "node bin/vortex.mjs",
     "eval": "node scripts/eval.mjs",
     "shots:v5": "node scripts/v5-shots.mjs",
-    "shots:simplify": "node scripts/simplify-shots.mjs"
+    "shots:simplify": "node scripts/simplify-shots.mjs",
+    "desktop:dist:win": "node scripts/make-icons.mjs && electron-builder --win nsis --config desktop/electron/electron-builder.yml"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.4",
@@ -39,7 +40,8 @@
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "electron": "^45.8.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
@@ -49,7 +51,6 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
-    "electron": "^45.8.2",
     "eslint": "^9.39.2",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0",
@@ -62,5 +63,17 @@
   },
   "engines": {
     "node": ">=22.18"
-  }
+  },
+  "files": [
+    "bin",
+    "src",
+    "dist",
+    "desktop",
+    "src-tauri",
+    "commands",
+    "scripts/postinstall.mjs",
+    "scripts/build-cli.mjs",
+    "scripts/make-icons.mjs",
+    "README.md"
+  ]
 }

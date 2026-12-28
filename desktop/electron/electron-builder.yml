@@ -1,0 +1,30 @@
+# Windows NSIS installer config for the Electron fallback shell.
+# Decision record: docs/SHELL-DECISION.md. This config is checked for shape here, not built or run on Windows.
+appId: com.vortex.desktop
+productName: Vortex
+copyright: Copyright (c) 2026 Jatin Gundara
+directories:
+  output: release
+files:
+  - dist/**/*
+  - desktop/electron/**/*
+  - package.json
+extraMetadata:
+  main: desktop/electron/main.cjs
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: src-tauri/icons/icon.ico
+  artifactName: Vortex-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Vortex
+  uninstallDisplayName: Vortex
+  deleteAppDataOnUninstall: false

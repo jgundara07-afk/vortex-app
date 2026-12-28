@@ -1,5 +1,7 @@
 /**
- * V9 voice input helpers. Browser recognition is optional, local only and never required for typing.
+ * Legacy V9 voice helpers kept for old imports.
+ * Browser SpeechRecognition is disabled because it may use a cloud speech service.
+ * The active VoiceField uses src/v2/localVoice.ts only: local engine or typed/paste fallback.
  * No audio is stored and no voice choice changes taste or ranking.
  */
 export const VOICE_HIDDEN_KEY = 'vortex.voice.hidden';
@@ -96,12 +98,9 @@ export function mergeTranscript(base: string, spoken: string): string {
 }
 
 export function getSpeechRecognitionCtor(): VoiceRecognitionCtor | null {
-  if (typeof window === 'undefined') return null;
-  const scope = window as unknown as {
-    SpeechRecognition?: VoiceRecognitionCtor;
-    webkitSpeechRecognition?: VoiceRecognitionCtor;
-  };
-  return scope.SpeechRecognition ?? scope.webkitSpeechRecognition ?? null;
+  // Browser SpeechRecognition is disabled on purpose: it may send audio to a browser maker's cloud service.
+  // Use src/v2/localVoice.ts and the local-only VoiceField instead; typing and paste always work.
+  return null;
 }
 
 function readFlag(key: string): boolean {

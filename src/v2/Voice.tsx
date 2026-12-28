@@ -1,200 +1,237 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { Mic } from 'lucide-react';
+import { cleanupTranscript, mergeTranscript, saveVoiceUsed } from './voice.ts';
 import {
-  VOICE_LANG,
-  cleanupTranscript,
-  getSpeechRecognitionCtor,
-  mergeTranscript,
-  saveVoiceUsed,
-  supportsVoice,
-  voiceErrorNote,
-  type VoiceRecognitionLike,
-} from './voice.ts';
+  LOCAL_VOICE_LABEL,
+  LOCAL_VOICE_UNAVAILABLE,
+  PERMISSION_LABEL,
+  getLocalSpeechBridge,
+  getLocalSpeechStatus,
+  requestLocalMicrophone,
+  stopStream,
+  transcribeWithBridge,
+} from './localVoice.ts';
 
-function clearStartTimer(ref: { current: ReturnType<typeof setTimeout> | null }): void {
-  if (ref.current !== null) {
-    clearTimeout(ref.current);
-    ref.current = null;
-  }
-}
-
-const MIC_UNAVAILABLE_NOTE = 'Mic is not available here. Type your words, or paste words you dictated in another app.';
 const READY_NOTE = 'Words are in the field. Check them, then go on when you are ready.';
 
+type VoicePhase = 'idle' | 'permission' | 'listening' | 'processing';
+
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve) => {
+    try {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const value = String(reader.result ?? '');
+        resolve(value.includes(',') ? value.slice(value.indexOf(',') + 1) : value);
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(blob);
+    } catch {
+      resolve('');
+    }
+  });
+}
+
 export interface VoiceDictation {
-  supported: boolean;
-  listening: boolean;
+  phase: VoicePhase;
   note: string;
   fallbackOpen: boolean;
-  setFallbackOpen: (open: boolean) => void;
   pasteText: string;
   setPasteText: (text: string) => void;
   toggle: () => void;
+  allow: () => void;
+  stop: () => void;
+  openFallback: () => void;
+  closeFallback: () => void;
+  closePermission: () => void;
   applyPaste: () => void;
 }
 
 /**
- * Live dictation into the text field the person is editing.
- * It only ever changes the text in that field. It never presses Start or Next, so the person
- * always reads and fixes the words before they go forward.
+ * Local-only dictation into the text field the person is editing.
+ * No browser SpeechRecognition and no cloud speech service are used. A local desktop bridge is optional.
+ * Typing and paste always work, and the person always checks the words before going on.
  */
 export function useVoiceDictation(value: string, onChange: (next: string) => void): VoiceDictation {
-  const [supported] = useState<boolean>(() => supportsVoice());
-  const [listening, setListening] = useState(false);
+  const [phase, setPhase] = useState<VoicePhase>('idle');
   const [note, setNote] = useState('');
   const [fallbackOpen, setFallbackOpen] = useState(false);
   const [pasteText, setPasteText] = useState('');
-  const recRef = useRef<VoiceRecognitionLike | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const startedRef = useRef(false);
-  const baseRef = useRef('');
-  const finalRef = useRef('');
-  const interimRef = useRef('');
+  const streamRef = useRef<MediaStream | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const aliveRef = useRef(true);
   const valueRef = useRef(value);
   const changeRef = useRef(onChange);
   valueRef.current = value;
   changeRef.current = onChange;
 
-
-  // No mic in this browser: the paste fallback is shown and stays visible.
-  useEffect(() => {
-    if (supportsVoice()) return;
-    setFallbackOpen(true);
-    setNote(MIC_UNAVAILABLE_NOTE);
+  const releaseStream = useCallback(() => {
+    stopStream(streamRef.current);
+    streamRef.current = null;
   }, []);
 
-  // Leaving the screen stops the mic. The words already in the field stay.
-  useEffect(() => () => {
-    clearStartTimer(timerRef);
-    try { recRef.current?.abort?.(); } catch { /* noop */ }
+  // Leaving the screen stops the microphone and any recorder. Words already in the field stay.
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+      const recorder = recorderRef.current;
+      if (recorder) {
+        recorder.onstop = null;
+        recorder.ondataavailable = null;
+        recorder.onerror = null;
+        try {
+          if (recorder.state !== 'inactive') recorder.stop();
+        } catch {
+          // The recorder may already be stopped.
+        }
+      }
+      recorderRef.current = null;
+      releaseStream();
+    };
+  }, [releaseStream]);
+
+  const openFallback = useCallback(() => {
+    setPhase('idle');
+    setFallbackOpen(true);
+  }, []);
+
+  const closeFallback = useCallback(() => setFallbackOpen(false), []);
+
+  const closePermission = useCallback(() => {
+    setPhase('idle');
+    setNote('');
   }, []);
 
   const stop = useCallback(() => {
-    clearStartTimer(timerRef);
-    if (!startedRef.current) {
-      // The mic never answered. Stop waiting and show the paste fallback.
-      try { recRef.current?.abort?.(); } catch { /* noop */ }
-      recRef.current = null;
-      setListening(false);
-      setFallbackOpen(true);
-      setNote('Mic stopped. You can type or paste your words instead.');
+    const recorder = recorderRef.current;
+    if (!recorder || recorder.state === 'inactive') {
+      releaseStream();
+      setPhase('idle');
       return;
     }
-    try { recRef.current?.stop(); } catch { /* noop */ }
-  }, []);
-
-  const start = useCallback(() => {
-    const Ctor = getSpeechRecognitionCtor();
-    if (!Ctor) {
+    setPhase('processing');
+    setNote('Transcribing locally…');
+    try {
+      recorder.stop();
+    } catch {
+      releaseStream();
+      recorderRef.current = null;
+      setPhase('idle');
       setFallbackOpen(true);
-      setNote(MIC_UNAVAILABLE_NOTE);
+      setNote('The local recorder could not stop. Type or paste your words instead.');
+    }
+  }, [releaseStream]);
+
+  const allow = useCallback(async () => {
+    setPhase('processing');
+    setNote('Checking microphone permission…');
+    const mic = await requestLocalMicrophone();
+    if (!aliveRef.current) {
+      if (mic.ok) stopStream(mic.stream);
+      return;
+    }
+    if (!mic.ok) {
+      setPhase('idle');
+      setFallbackOpen(true);
+      setNote(mic.note);
+      return;
+    }
+    streamRef.current = mic.stream;
+    const bridge = getLocalSpeechBridge();
+    const status = await getLocalSpeechStatus(bridge);
+    if (!aliveRef.current) {
+      releaseStream();
+      return;
+    }
+    if (!status.available) {
+      releaseStream();
+      setPhase('idle');
+      setFallbackOpen(true);
+      setNote(LOCAL_VOICE_UNAVAILABLE);
+      return;
+    }
+    if (!bridge || typeof bridge.transcribe !== 'function' || typeof MediaRecorder === 'undefined') {
+      releaseStream();
+      setPhase('idle');
+      setFallbackOpen(true);
+      setNote('This local speech model cannot record in this window. Type or paste your words instead.');
       return;
     }
     try {
-      const recognition = new Ctor();
-      recRef.current = recognition;
-      startedRef.current = false;
-      baseRef.current = valueRef.current;
-      finalRef.current = '';
-      interimRef.current = '';
-      recognition.lang = VOICE_LANG;
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      recognition.onstart = () => {
-        startedRef.current = true;
-        clearStartTimer(timerRef);
-        setListening(true);
-        setNote('Listening. Speak now. Press Stop when you are done.');
+      const recorder = new MediaRecorder(mic.stream);
+      recorderRef.current = recorder;
+      chunksRef.current = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) chunksRef.current.push(event.data);
       };
-      recognition.onresult = (event) => {
-        let settled = '';
-        let open = '';
-        for (let i = 0; i < event.results.length; i += 1) {
-          const piece = event.results[i]?.[0]?.transcript ?? '';
-          if (event.results[i]?.isFinal) settled += piece;
-          else open += piece;
-        }
-        finalRef.current = settled;
-        interimRef.current = open;
-        const head = mergeTranscript(baseRef.current, settled);
-        const live = open.trim() ? `${head ? `${head} ` : ''}${open.trim()}` : head;
-        changeRef.current(live);
+      recorder.onerror = () => {
+        recorderRef.current = null;
+        releaseStream();
+        if (!aliveRef.current) return;
+        setPhase('idle');
+        setFallbackOpen(true);
+        setNote('The local recorder failed. Type or paste your words instead.');
       };
-      recognition.onerror = (event) => {
-        clearStartTimer(timerRef);
-        const plain = voiceErrorNote(event.error);
-        if (plain.note) setNote(plain.note);
-        if (plain.blocked) {
-          // The mic cannot be used here. Stop waiting and keep the paste fallback open.
-          try { recRef.current?.abort?.(); } catch { /* noop */ }
-          recRef.current = null;
-          startedRef.current = false;
-          setListening(false);
-          setFallbackOpen(true);
-        }
-      };
-      recognition.onend = () => {
-        clearStartTimer(timerRef);
-        recRef.current = null;
-        startedRef.current = false;
-        setListening(false);
-        const spoken = finalRef.current.trim() || interimRef.current.trim();
-        if (spoken) {
-          changeRef.current(mergeTranscript(baseRef.current, spoken));
+      recorder.onstop = async () => {
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        chunksRef.current = [];
+        recorderRef.current = null;
+        releaseStream();
+        const base64 = await blobToBase64(blob);
+        const result = await transcribeWithBridge(bridge, base64, blob.type || 'audio/webm');
+        if (!aliveRef.current) return;
+        setPhase('idle');
+        if (result.ok && result.text) {
+          changeRef.current(mergeTranscript(valueRef.current, result.text));
           saveVoiceUsed();
           setNote(READY_NOTE);
+        } else {
+          setFallbackOpen(true);
+          setNote(result.error || 'The local speech model could not transcribe that. Type or paste your words instead.');
         }
-        finalRef.current = '';
-        interimRef.current = '';
       };
-      recognition.start();
-      setListening(true);
-      setNote('Starting the mic…');
-      // If the mic never answers (blocked prompt, no device, no speech service), stop waiting
-      // and show the paste fallback instead of leaving the person on a dead button.
-      clearStartTimer(timerRef);
-      timerRef.current = setTimeout(() => {
-        if (startedRef.current) return;
-        try { recRef.current?.abort?.(); } catch { /* noop */ }
-        recRef.current = null;
-        setListening(false);
-        setFallbackOpen(true);
-        setNote('The mic did not start here. Paste your words instead.');
-      }, 8000);
+      recorder.start();
+      setPhase('listening');
+      setNote('Recording locally. Press Stop when you are done.');
     } catch {
-      clearStartTimer(timerRef);
-      setListening(false);
+      recorderRef.current = null;
+      releaseStream();
+      setPhase('idle');
       setFallbackOpen(true);
-      setNote('Voice could not start. Paste your words instead.');
+      setNote('The local recorder could not start. Type or paste your words instead.');
     }
-  }, []);
+  }, [releaseStream]);
 
   const toggle = useCallback(() => {
-    if (listening) {
+    if (phase === 'permission') {
+      closePermission();
+      return;
+    }
+    if (phase === 'processing') return;
+    if (phase === 'listening') {
       stop();
       return;
     }
-    if (!supportsVoice()) {
-      setFallbackOpen(true);
-      setNote(MIC_UNAVAILABLE_NOTE);
-      return;
-    }
-    start();
-  }, [listening, start, stop]);
+    setNote('');
+    setPhase('permission');
+  }, [closePermission, phase, stop]);
 
   const applyPaste = useCallback(() => {
     const raw = pasteText;
     if (!cleanupTranscript(raw)) {
-      setNote('Paste your words first, then press Use these words.');
+      setNote('Type or paste your words first, then press Use these words.');
       return;
     }
     changeRef.current(mergeTranscript(valueRef.current, raw));
     saveVoiceUsed();
     setPasteText('');
+    setFallbackOpen(false);
     setNote(READY_NOTE);
   }, [pasteText]);
 
-  return { supported, listening, note, fallbackOpen, setFallbackOpen, pasteText, setPasteText, toggle, applyPaste };
+  return { phase, note, fallbackOpen, pasteText, setPasteText, toggle, allow, stop, openFallback, closeFallback, closePermission, applyPaste };
 }
 
 interface VoiceFieldProps {
@@ -205,15 +242,19 @@ interface VoiceFieldProps {
   placeholder?: string;
   rows?: number;
   ariaLabel?: string;
-  /** Enter without Shift moves on. It is ignored while the mic is listening. */
+  /** Enter without Shift moves on. It is ignored while voice is in use. */
   onEnter?: () => void;
   wrapperClassName?: string;
   fieldRef?: RefObject<HTMLTextAreaElement>;
 }
 
-/** The idea field for question 1: one mic button beside it and a plain paste fallback. */
+/** The dump-first text field: optional local voice, always working typing and paste fallback. */
 export function VoiceField({ id, className, value, onChange, placeholder, rows = 3, ariaLabel, onEnter, wrapperClassName = '', fieldRef }: VoiceFieldProps) {
   const voice = useVoiceDictation(value, onChange);
+  const listening = voice.phase === 'listening';
+  const busy = voice.phase === 'processing';
+  const buttonLabel = listening ? 'Stop' : busy ? 'Working…' : voice.phase === 'permission' ? 'Cancel' : 'Speak locally';
+  const buttonAria = listening ? 'Stop local voice input' : busy ? 'Local voice is working' : voice.phase === 'permission' ? 'Cancel microphone permission' : 'Speak locally';
   return (
     <>
       <div className={`s0-voice-field ${wrapperClassName}`.trim()}>
@@ -229,48 +270,60 @@ export function VoiceField({ id, className, value, onChange, placeholder, rows =
           onKeyDown={(event) => {
             if (event.key !== 'Enter' || event.shiftKey) return;
             event.preventDefault();
-            if (voice.listening) return; // Never send while dictating. The person checks the words first.
+            if (voice.phase !== 'idle') return; // Never advance while permission, recording or transcription is open.
             onEnter?.();
           }}
         />
         <button
           type="button"
           id={`${id}-mic`}
-          className={`s0-mic${voice.listening ? ' is-on' : ''}`}
+          className={`s0-mic${listening ? ' is-on' : ''}`}
           onClick={voice.toggle}
-          aria-pressed={voice.listening}
-          aria-label={voice.listening ? 'Stop voice input' : 'Speak your words'}
+          disabled={busy}
+          aria-pressed={listening}
+          aria-expanded={voice.phase === 'permission'}
+          aria-label={buttonAria}
         >
           <Mic size={16} strokeWidth={1.6} aria-hidden="true" />
-          <span>{voice.listening ? 'Stop' : 'Speak'}</span>
+          <span>{buttonLabel}</span>
         </button>
       </div>
+      <p className="s0-voice-note s0-voice-local-label" data-testid="voice-local-label">
+        {LOCAL_VOICE_LABEL} Typing and paste always work.
+      </p>
+      {voice.phase === 'permission' && (
+        <div className="s0-voice-permission" data-testid="voice-permission">
+          <p className="s0-meta">Local voice needs permission</p>
+          <p className="s0-voice-note">{PERMISSION_LABEL}</p>
+          <div className="s0-voice-fallback__actions">
+            <button type="button" id={`${id}-allow`} className="s0-btn s0-btn--ghost s0-btn--sm" onClick={voice.allow}>Allow microphone</button>
+            <button type="button" id={`${id}-permission-type`} className="s0-btn s0-btn--text s0-btn--sm" onClick={voice.openFallback}>Type or paste instead</button>
+          </div>
+        </div>
+      )}
       <div className="s0-voice-row">
         {voice.note && <p className="s0-voice-note" role="status" data-testid="voice-note">{voice.note}</p>}
         {!voice.fallbackOpen && (
-          <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => voice.setFallbackOpen(true)}>Paste instead</button>
+          <button type="button" id={`${id}-type-instead`} className="s0-btn s0-btn--text s0-btn--sm" onClick={voice.openFallback}>Paste or type instead</button>
         )}
       </div>
       {voice.fallbackOpen && (
         <div className="s0-voice-fallback" data-testid="voice-fallback">
-          <label className="s0-meta" htmlFor={`${id}-paste`}>Paste your words here</label>
+          <label className="s0-meta" htmlFor={`${id}-paste`}>Type or paste your words here</label>
           <textarea
             id={`${id}-paste`}
             className="s0-answer s0-voice-paste"
             rows={2}
             value={voice.pasteText}
-            placeholder="Copy words you dictated in another app, then paste them here."
+            placeholder="Type or paste words you dictated in another app. You can also edit the field above directly."
             onChange={(event) => voice.setPasteText(event.target.value)}
           />
           <div className="s0-voice-fallback__actions">
             <button type="button" id={`${id}-paste-use`} className="s0-btn s0-btn--ghost s0-btn--sm" onClick={voice.applyPaste} disabled={!voice.pasteText.trim()}>Use these words</button>
-            {voice.supported && (
-              <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => voice.setFallbackOpen(false)}>Close</button>
-            )}
+            <button type="button" id={`${id}-fallback-close`} className="s0-btn s0-btn--text s0-btn--sm" onClick={voice.closeFallback}>Close</button>
           </div>
         </div>
       )}
     </>
   );
 }
-

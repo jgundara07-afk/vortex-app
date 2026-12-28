@@ -74,6 +74,10 @@
 .s0-voice-fallback .s0-meta { display: block; }
 .s0-voice-paste { margin-top: 8px; min-height: 64px; font-size: 15px; }
 .s0-voice-fallback__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.s0-voice-local-label { margin-top: 8px; color: #b5b2c2; font: 400 12.5px/1.45 var(--v2-sans); }
+.s0-voice-permission { margin-top: 10px; padding: 12px 14px 10px; border: 1px solid var(--s0-line-strong); border-radius: 8px; background: #0e0e15; }
+.s0-voice-permission .s0-voice-note { margin-top: 4px; }
+.s0-mic:disabled { opacity: 0.65; cursor: default; }
 .s0-examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--s0-line); }
 .s0-example { background: none; border: 0; padding: 0; color: #c6c4d0; font: 400 14px var(--v2-sans); text-decoration: underline; text-decoration-color: #5a5970; text-underline-offset: 4px; cursor: pointer; }
 .s0-example:hover { color: var(--v2-ink); text-decoration-color: var(--v2-ink); }

@@ -188,6 +188,7 @@ describe('slice 6: plain settings and doctor', () => {
     expect(plainDoctorName('vortex on PATH')).toBe('Terminal command');
     expect(plainDoctorFix('Install: Install Freebuff from freebuff.com, then run freebuff login')).toBe('Optional. Not needed to build. Use the built-in starter instead.');
     expect(plainDoctorDetail('No Tauri window or Electron fallback found, or the built app is missing.')).toBe('The desktop window is not built yet.');
+    expect(plainDoctorDetail('Electron fallback window (runtime downloads on first launch), found at /workspace/app/node_modules/electron/cli.js (fallback window; Tauri window not built)')).toBe('Electron fallback window is available. The Tauri window is not built yet.');
   });
 
   it('every real doctor row reads plain after cleanup: no paths, no PATH, no npm, no .vortex', () => {

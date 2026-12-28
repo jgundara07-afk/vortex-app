@@ -6,14 +6,14 @@ Domain pack: campaign-outreach (classified campaign-outreach / tracker, fallback
 Style: avalanche-ink (avalanche-ink)
 Scaling: single-user
 Name: Avalanche (explicit)
-Hashes: prompt 7e9dc92cc4aa206e; architecture d3300ac5019a2cf9
+Hashes: prompt 5633c7429acb370a; architecture ea8e82e89fad0ced
 
 - PASS **template-order**: All 11 headings present in canonical order.
 - PASS **sections-complete**: 12 sections with content.
 - PASS **input-substance**: Idea answer has real words (17).
-- PASS **echo-ratio**: Echo ratio 0.1 percent (6/6374 five-word sequences reused).
+- PASS **echo-ratio**: Echo ratio 0.1 percent (6/7562 five-word sequences reused).
 - PASS **placeholder-free**: No placeholder or TODO terms.
-- PASS **specificity-coherence**: Hex tokens: 3 (minimum 3); contrast ratios: 9; px/ms values: 21; exact commands: 21.
+- PASS **specificity-coherence**: Hex tokens: 3 (minimum 3); contrast ratios: 9; px/ms values: 21; exact commands: 22.
 - PASS **data-structure**: Entities with fields: 8; state machines: 2.
 - PASS **style-obedience**: Avalanche black ink pack tokens, named fonts and style rules present in the prompt. Colour limit holds: maximum 3 UI colors (#EDE6D6, #121212, #1B4D6B).
 - PASS **ban-obedience**: No punishment clause.
@@ -22,9 +22,9 @@ Hashes: prompt 7e9dc92cc4aa206e; architecture d3300ac5019a2cf9
 - PASS **architecture-sections**: 23 of 23 sections present.
 - PASS **screens**: 8 screens; all have primary actions and empty/loading/error/success states: yes.
 - PASS **entities**: 8 entities, all with fields: yes.
-- PASS **systems**: 5 systems; 2 state machines; 4 algorithms.
-- PASS **acceptance**: 10 checks; 5 exact commands; every check has a command and expected result: yes.
-- PASS **inference-depth**: 66 decision nodes; 64 non-echo inference nodes; 2 assumptions.
+- PASS **systems**: 5 systems; 2 state machines; 5 algorithms.
+- PASS **acceptance**: 11 checks; 5 exact commands; every check has a command and expected result: yes.
+- PASS **inference-depth**: 68 decision nodes; 66 non-echo inference nodes; 2 assumptions.
 - PASS **provenance-labels**: All nodes labelled; explicit quotes are exact substrings; pack nodes cite pack rules.
 - PASS **honest-generic-label**: Domain pack shipped; generic label not needed.
 - PASS **clarifying-budget**: 0 clarifying question(s); 0 conflict record(s), 0 unresolved.

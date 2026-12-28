@@ -24,7 +24,7 @@ import { DEMO_APP_SHOT } from './demoFixtures.ts';
 import { projectIdFor, projectNameFromIdea, readRecentProjects, reopenScreen, saveRecentProject, timeAgo, type RecentProject } from './projects.ts';
 import { buildHistoryProject, mergeHistoryProjects, parseHistoryProject, type HistoryProject } from './localHistory.ts';
 import { browserDoctorRows, modelModeOf, modelStateWords, plainDoctorRow, type RawDoctorRow } from './settings.ts';
-import { supportsVoice } from './voice.ts';
+import { supportsVoice } from './localVoice.ts';
 import type { AppShot } from './annotate.ts';
 import { CATALOG } from '../v3/catalog.ts';
 import { readDesktopContext } from './desktop.ts';
@@ -798,7 +798,7 @@ export default function Slice2App() {
             <dl className="s0-readback">
               <div><dt>{modelStateWords(modelMode, false).title}</dt><dd data-testid="settings-model">{modelStateWords(modelMode, false).body}</dd></div>
               <div><dt>Your words and picks</dt><dd>Saved on this device only. Nothing is sent to a server.</dd></div>
-              <div><dt>Voice</dt><dd>{supportsVoice() ? 'The mic can be used here. You can also type or paste your words.' : 'The mic is not available here. You can type or paste your words.'}</dd></div>
+              <div><dt>Voice</dt><dd>{supportsVoice() ? 'A local voice bridge is present here. Audio stays on this computer; the model is checked when you press Speak locally. You can also type or paste your words.' : 'Local speech-to-text is not set up here. Typing and paste always work.'}</dd></div>
               <div><dt>Secrets</dt><dd>No key or password is ever shown. Settings only says whether a key is set.</dd></div>
             </dl>
           </section>

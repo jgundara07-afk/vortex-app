@@ -1,7 +1,7 @@
 {
   "lane": "off",
   "laneLabel": "Built from Vortex rules. No model lane ran.",
-  "note": "Screenshots captured in the cloud preview browser against the local Vite dev server on port 3006. The local history folder was seeded by deterministic compilation of two real Avalanche briefs (28/28 gates each). The Home list is real local-disk history retrieval, not fixture output shown as live.",
+  "note": "Screenshots captured in the cloud preview browser against the local Vite dev server on port 3006. The local history folder was seeded by deterministic compilation of two real Avalanche briefs (28/28 gates each). The Home list is real local-disk history retrieval, not fixture output shown as live. Turn 2 screenshots capture the changed dump-first idea screen (local-only voice label, permission panel, typed/paste fallback) and the Settings voice wording; microphone permission was denied in the browser only to prove the fallback path. No real microphone or local speech model ran.",
   "sizes": {
     "1440": {
       "viewport": "1440x900",
@@ -43,6 +43,46 @@
         "openRestoresScreen": "plan",
         "openShowsAvalancheAnd28Of28Gates": true,
         "openShowsLaneLabel": true
+      }
+    }
+  },
+  "turn2": {
+    "note": "Changed screens: dump-first idea screen (VoiceField) and Settings voice wording. Both widths checked; no horizontal overflow.",
+    "1440": {
+      "viewport": "1440x900",
+      "shots": [
+        "docs/shots/gate6/1440-voice-idea.png",
+        "docs/shots/gate6/1440-voice-permission.png",
+        "docs/shots/gate6/1440-voice-fallback.png",
+        "docs/shots/gate6/1440-voice-idea-typed.png",
+        "docs/shots/gate6/1440-settings-voice.png"
+      ],
+      "checked": {
+        "screen": "idea",
+        "localSpeechLabel": true,
+        "permissionPanel": true,
+        "deniedPermissionFallsBack": true,
+        "typedFallbackFillsSixOfNine": true,
+        "startCarriesFillsForward": true,
+        "settingsVoiceRowLocalOnly": true,
+        "horizontalOverflow": false
+      }
+    },
+    "375": {
+      "viewport": "375x812",
+      "shots": [
+        "docs/shots/gate6/375-voice-idea.png",
+        "docs/shots/gate6/375-voice-permission.png",
+        "docs/shots/gate6/375-voice-idea-typed.png",
+        "docs/shots/gate6/375-settings-voice.png"
+      ],
+      "checked": {
+        "screen": "idea",
+        "localSpeechLabel": true,
+        "permissionPanel": true,
+        "typedFallbackFillsSixOfNine": true,
+        "settingsVoiceRowLocalOnly": true,
+        "horizontalOverflow": false
       }
     }
   }

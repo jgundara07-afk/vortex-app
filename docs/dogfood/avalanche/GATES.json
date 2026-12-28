@@ -25,8 +25,8 @@
     "slug": "avalanche"
   },
   "hashes": {
-    "promptHash": "7e9dc92cc4aa206e",
-    "architectureHash": "d3300ac5019a2cf9"
+    "promptHash": "5633c7429acb370a",
+    "architectureHash": "ea8e82e89fad0ced"
   },
   "checks": [
     {
@@ -55,7 +55,7 @@
       "label": "Echo ratio under 25 percent with no verbatim answer run or repeated padding",
       "pass": true,
       "blocking": true,
-      "detail": "Echo ratio 0.1 percent (6/6374 five-word sequences reused)."
+      "detail": "Echo ratio 0.1 percent (6/7562 five-word sequences reused)."
     },
     {
       "id": "placeholder-free",
@@ -69,7 +69,7 @@
       "label": "Design, data and command specifics are coherent",
       "pass": true,
       "blocking": true,
-      "detail": "Hex tokens: 3 (minimum 3); contrast ratios: 9; px/ms values: 21; exact commands: 21."
+      "detail": "Hex tokens: 3 (minimum 3); contrast ratios: 9; px/ms values: 21; exact commands: 22."
     },
     {
       "id": "data-structure",
@@ -132,21 +132,21 @@
       "label": "At least 3 systems, 1 state machine and 2 algorithms",
       "pass": true,
       "blocking": true,
-      "detail": "5 systems; 2 state machines; 4 algorithms."
+      "detail": "5 systems; 2 state machines; 5 algorithms."
     },
     {
       "id": "acceptance",
       "label": "At least 8 acceptance checks with expected results and 3+ automated commands",
       "pass": true,
       "blocking": true,
-      "detail": "10 checks; 5 exact commands; every check has a command and expected result: yes."
+      "detail": "11 checks; 5 exact commands; every check has a command and expected result: yes."
     },
     {
       "id": "inference-depth",
       "label": "At least 35 decision nodes and 20 non-echo inference nodes",
       "pass": true,
       "blocking": true,
-      "detail": "66 decision nodes; 64 non-echo inference nodes; 2 assumptions."
+      "detail": "68 decision nodes; 66 non-echo inference nodes; 2 assumptions."
     },
     {
       "id": "provenance-labels",

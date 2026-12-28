@@ -39,8 +39,8 @@
   ],
   "stackRecipeId": "static-web-local",
   "counts": {
-    "nodes": 66,
-    "nonEchoNodes": 64,
+    "nodes": 68,
+    "nonEchoNodes": 66,
     "assumptions": 2,
     "bans": 8,
     "signals": 16
@@ -783,7 +783,7 @@
       "id": "system.campaign.dedupe-guard",
       "kind": "system",
       "label": "Site and person dedupe guard",
-      "value": "Normalize site host and person key; skip duplicate site or duplicate person with a visible reason; never merge silently.",
+      "value": "norm_domain lowercases and strips scheme, www. and path. First row per site wins; later same-site rows are skipped and reported dup_row. Person key is lowercase trimmed person.profile_url in state.person_index; on another site, dup_person blanks person fields but keeps the row and draft. Never merge silently.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:dedupe",
@@ -800,7 +800,7 @@
       "id": "system.campaign.queue-builder",
       "kind": "system",
       "label": "Import and queue builder",
-      "value": "Read local companies.csv, research/<slug>.json and state/outbox.json; attach sourced facts; write out/queue.csv and out/queue.md with a skip report.",
+      "value": "Read companies.csv (company, website, priority_note; priority_note unused by run.py), research/<slug>.json, state/outbox.json and profile/draft_template.md; missing research gives needs-research score 0; score, sort, render drafts; write out/queue.csv (20 columns), out/queue.md and state/outbox.json; dry run writes nothing.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:queue-builder",
@@ -868,7 +868,7 @@
       "id": "algorithm.campaign.dedupe-key",
       "kind": "algorithm",
       "label": "Dedupe key rule",
-      "value": "siteKey strips scheme and www and lowercases host; personKey uses verified email else name plus company; skip duplicates with reason and never merge silently.",
+      "value": "siteKey = norm_domain(website): lowercase, strip scheme and www., text before first slash; duplicate site skips later CSV row as dup_row. personKey = lowercase trimmed person.profile_url; state.person_index maps it to site key; duplicate on another site reports dup_person and blanks person fields but keeps row and draft; same site allowed.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:dedupe",
@@ -882,10 +882,27 @@
       "echo": false
     },
     {
+      "id": "algorithm.campaign.queue-score-sort",
+      "kind": "algorithm",
+      "label": "Queue score and sort rule",
+      "value": "Score out of 10: fresh 3/2/1/0 at 14/45/120 days; role gtm_role_score default 1; contact 2 email, else 1 profile_url, else 0; remote remote_fit default 1. Sort score desc, fresh desc, role desc, company asc; rank 1..n; signal_age_days = (TODAY - signal.date).days.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:score",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
       "id": "algorithm.campaign.outbox-override",
       "kind": "algorithm",
       "label": "Outbox override rule",
-      "value": "A hand-edited outbox draft wins over the generated draft, sets editedInOutbox and clears any approval hash until re-approved.",
+      "value": "Render draft from profile/draft_template.md fields {{subject}}, {{first_name}}, {{hook}}, {{bridge}}, {{work}}, {{ask}}, {{signoff}}. edited true with non-empty draft keeps rec.draft as draft_status kept-your-edit, refreshes generated_draft and score; blank edit regenerates. run.py never sets edited true itself.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:queue-builder",
@@ -1037,7 +1054,7 @@
       "id": "entity.campaign.research",
       "kind": "entity",
       "label": "ResearchBrief entity",
-      "value": "ResearchBrief { id, prospectId, slug, sources, verifiedFacts, unknowns, hook, fitReason, deliverableIdea, updatedAt }.",
+      "value": "ResearchBrief { id, prospectId, slug, company, website, signal { what, date, source_url, source_title }, open_gtm_role, role_url, gtm_role_score, remote_fit, person { name, first_name, title, profile_url, email }, contact_route, angle { subject, hook, work, ask, signoff }, notes, updatedAt }.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:entities",
@@ -1053,7 +1070,7 @@
       "id": "entity.campaign.draft",
       "kind": "entity",
       "label": "Draft entity",
-      "value": "Draft { id, prospectId, campaignId, voiceProfile, text, wordCount, oneAsk, status, approvedTextHash, editedInOutbox, updatedAt }.",
+      "value": "Draft { id, key, company, website, subject, generated_draft, draft, edited, draft_status, approvedTextHash, updatedAt }. draft_status is drafted, updated, unchanged, kept-your-edit or needs-research.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:entities",
@@ -1185,7 +1202,7 @@
       "id": "screen.prospect-research",
       "kind": "screen",
       "label": "Screen: Prospect and research brief",
-      "value": "Keep one company and person record with sourced facts, source links and dates, unknowns, contact route confidence, duplicate warning and a bounded deliverable idea. Primary action: Save a sourced research brief or mark a missing fact as unknown. States: empty, loading, error, success.",
+      "value": "Keep one company and person record with the research file fields: company and website, dated signal (what, date, source_url, source_title), open_gtm_role and role_url, gtm_role_score, remote_fit, person fields, contact_route, angle fields and notes. Primary action: Save a sourced research brief or mark a missing fact as unknown. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:screens",
@@ -1202,7 +1219,7 @@
       "id": "screen.draft-approval",
       "kind": "screen",
       "label": "Screen: Draft review and approval",
-      "value": "Show the exact draft, its voice profile, recipient context, word count, one ask, anti-slop warnings and the approve action. Primary action: Approve the exact text for the send queue or send it back for changes. States: empty, loading, error, success.",
+      "value": "Show the exact draft, its generated_draft source, draft_status (drafted, updated, unchanged, kept-your-edit or needs-research), recipient angle, anti-slop warnings and the approve action. Primary action: Approve the exact text for the send queue or send it back for changes. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:screens",
@@ -1236,7 +1253,7 @@
       "id": "screen.import-outbox",
       "kind": "screen",
       "label": "Screen: Import lists and drafts",
-      "value": "Import local company rows, research files and hand-edited drafts, preview duplicate site and duplicate person skips, then write the queue as CSV and Markdown. Primary action: Preview the deduped queue and write queue.csv and queue.md. States: empty, loading, error, success.",
+      "value": "Import companies.csv (columns company,website,priority_note), research/<slug>.json and state/outbox.json, preview the report and ranked queue, then write out/queue.csv (20 columns), out/queue.md with its unknowns-sent footer and state/outbox.json. Primary action: Preview the ranked queue with a dry run, then write out/queue.csv, out/queue.md and state/outbox.json. States: empty, loading, error, success.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:screens",
@@ -1270,7 +1287,7 @@
       "id": "edge.duplicate-site",
       "kind": "requirement",
       "label": "Edge case: Duplicate company site in import",
-      "value": "Two rows share one normalized domain; the second row is skipped with reason duplicate site and is listed in the skip report, never merged into the first person. Test: Import with two rows for the same host yields one prospect and one duplicate-site skip.",
+      "value": "norm_domain lowercases the website, strips http(s):// and www., and keeps the text before the first slash. The first CSV row for a site wins; a later row with the same site is skipped completely and added to report.dup_row. Test: CSV with two rows for the same normalized site yields one queue row and one dup_row entry for the later company.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:edge-1",
@@ -1286,8 +1303,8 @@
     {
       "id": "edge.duplicate-person",
       "kind": "requirement",
-      "label": "Edge case: Duplicate person across rows or campaigns",
-      "value": "A verified email or normalized name plus company matches an existing person key; the second row is skipped with reason duplicate person and the existing history stays intact. Test: Import two rows with the same verified email yields one prospect and one duplicate-person skip.",
+      "label": "Edge case: Duplicate person across companies",
+      "value": "Person key is lowercase trimmed person.profile_url in state.person_index. If the key already belongs to another site, report dup_person and blank person_name, person_title, person_profile and email while the queue row and its draft stay. Same person on the same site is allowed; subject email is not used for dedupe. Test: Research file whose profile_url is indexed to another site leaves the second row with blank person fields and a dup_person report.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:edge-2",
@@ -1304,7 +1321,7 @@
       "id": "edge.outbox-override",
       "kind": "requirement",
       "label": "Edge case: Hand-edited outbox draft",
-      "value": "state/outbox.json holds an edited draft for a prospect; it wins over the generated draft, is marked hand-edited and clears any earlier approval hash. Test: Outbox text appears in queue output and approvedTextHash is empty until re-approved.",
+      "value": "state/outbox.json record.edited true with a non-empty draft wins as kept-your-edit: keep record.draft, regenerate generated_draft from current research and template, update score. run.py never sets edited true itself, so hand edits are marked in state/outbox.json. A blank edited draft is regenerated and not kept. Test: Edited record appears in queue with status kept-your-edit and new generated_draft; a blank edited draft is regenerated.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:edge-3",
@@ -1321,10 +1338,27 @@
       "id": "edge.missing-research",
       "kind": "requirement",
       "label": "Edge case: Missing or empty research file",
-      "value": "A company row without research/<slug>.json stays in the queue as needing research; unknowns stay visible and no personalization is invented. Test: Row without research file gets an update_brief action and empty verified facts.",
+      "value": "A company row without research/<slug(company)>.json adds a queue row with score 0, draft_status needs-research and notes no research file yet. queue.md prints that no verified facts file exists yet and fills nothing in; no personalization is invented. Test: Row without research file has score 0, draft_status needs-research and the needs-research message in queue.md.",
       "source": "domain-pack",
       "evidence": [],
       "packRule": "campaign-outreach:edge-4",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.dry-run",
+      "kind": "requirement",
+      "label": "Edge case: Dry run writes nothing",
+      "value": "run.py --dry-run loads state, prints the report and ranked table, and returns before creating out/queue.csv, out/queue.md or updating state/outbox.json. Test: Dry run prints run table and leaves existing output files and state file bytes unchanged.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "campaign-outreach:edge-5",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1341,7 +1375,7 @@
       "value": "Logging a reply marks every scheduled follow-up for that prospect stopped with reason reply and removes future follow-up actions from the queue. Test: Queued follow-up stops and no later follow-up action appears after reply.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "campaign-outreach:edge-5",
+      "packRule": "campaign-outreach:edge-6",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1358,7 +1392,7 @@
       "value": "After touch 3 is sent, no touch 4 is created; the prospect closes with reason max_touches unless a reply or outcome is logged. Test: Sending touch 3 leaves zero scheduled follow-ups and stopReason max_touches.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "campaign-outreach:edge-6",
+      "packRule": "campaign-outreach:edge-7",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1375,7 +1409,7 @@
       "value": "Before queueing a send or follow-up, check email, domain, person and site suppression keys; a hit blocks the action and shows the suppression reason. Test: Suppressed email blocks queueing and marks the prospect suppressed.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "campaign-outreach:edge-7",
+      "packRule": "campaign-outreach:edge-8",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1389,10 +1423,10 @@
       "id": "edge.malformed-import",
       "kind": "requirement",
       "label": "Edge case: Malformed CSV, JSON or outbox file",
-      "value": "Invalid files are rejected with a plain row or field error; prior data stays untouched and no partial silent import occurs. Test: Broken research JSON shows an error and leaves the current queue unchanged.",
+      "value": "The local app validates CSV, research JSON and outbox JSON before building and shows a plain row or field error; run.py itself assumes valid files and stops on bad JSON. Existing app data stays untouched and no partial silent import occurs. Test: Broken research JSON shows an error and leaves the current queue unchanged.",
       "source": "domain-pack",
       "evidence": [],
-      "packRule": "campaign-outreach:edge-8",
+      "packRule": "campaign-outreach:edge-9",
       "confidence": "high",
       "affects": [
         "acceptance",
@@ -1419,14 +1453,14 @@
       "echo": false
     },
     {
-      "id": "assumption.campaign.gtm-folder",
+      "id": "assumption.campaign.gtm-shape",
       "kind": "assumption",
-      "label": "gtm-outreach folder shape is unverified",
-      "value": "The gtm-outreach folder was not reachable in this environment. File names companies.csv, research/<slug>.json, state/outbox.json, out/queue.csv, out/queue.md and the run.py flow come from the user description and stay labelled assumptions until real files are checked.",
+      "label": "gtm-outreach shape mirrored; templates not attached",
+      "value": "The pack mirrors the attached real companies.csv, run.py, state/outbox.json, out/queue.csv and research/<slug>.json shape; the local app does not execute Python. profile/draft_template.md and profile/experience.md were not attached, so template body and experience proof values stay editable assumptions; hand-edit detection relies on edited true in state/outbox.json.",
       "source": "default",
       "evidence": [],
       "packRule": "campaign-outreach:gtm-import",
-      "confidence": "low",
+      "confidence": "medium",
       "affects": [
         "scope",
         "assumptions",
@@ -1456,11 +1490,11 @@
   ],
   "assumptions": [
     {
-      "id": "assumption.campaign.gtm-folder",
-      "label": "gtm-outreach folder shape is unverified",
-      "value": "The gtm-outreach folder was not reachable in this environment. File names companies.csv, research/<slug>.json, state/outbox.json, out/queue.csv, out/queue.md and the run.py flow come from the user description and stay labelled assumptions until real files are checked.",
+      "id": "assumption.campaign.gtm-shape",
+      "label": "gtm-outreach shape mirrored; templates not attached",
+      "value": "The pack mirrors the attached real companies.csv, run.py, state/outbox.json, out/queue.csv and research/<slug>.json shape; the local app does not execute Python. profile/draft_template.md and profile/experience.md were not attached, so template body and experience proof values stay editable assumptions; hand-edit detection relies on edited true in state/outbox.json.",
       "source": "default",
-      "confidence": "low",
+      "confidence": "medium",
       "editable": true
     },
     {
@@ -1639,6 +1673,6 @@
     "taste"
   ],
   "clarifyingQuestions": [],
-  "architectureHash": "d3300ac5019a2cf9",
-  "promptHash": "7e9dc92cc4aa206e"
+  "architectureHash": "ea8e82e89fad0ced",
+  "promptHash": "5633c7429acb370a"
 }

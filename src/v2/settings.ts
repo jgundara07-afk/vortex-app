@@ -68,6 +68,7 @@ export function plainDoctorDetail(value: string): string {
     .replace(/is not on (?:the )?PATH\.?/gi, 'is not installed on this computer.')
     .replace(/vortex command not found on (?:the )?PATH\.?/i, 'The terminal command is not set up on this computer yet.')
     .replace(/^not installed\.$/i, 'Not installed yet.')
+    .replace(/^Electron fallback window.*$/i, 'Electron fallback window is available. The Tauri window is not built yet.')
     .replace(/^No Tauri window or Electron fallback found, or the built app is missing\.$/i, 'The desktop window is not built yet.');
 }
 
@@ -111,8 +112,8 @@ export function browserDoctorRows(input: { voiceReady: boolean; folder: string }
     {
       name: 'Voice input',
       status: input.voiceReady ? 'PASS' : 'MISSING',
-      detail: input.voiceReady ? 'The mic can be used here. Typing and paste always work.' : 'The mic is not available here. You can type or paste your words.',
-      fix: input.voiceReady ? '' : 'No fix needed. Type or paste your words instead.',
+      detail: input.voiceReady ? 'A local voice bridge is present here. Audio stays on this computer. Typing and paste always work.' : 'Local speech-to-text is not set up here. Typing and paste always work.',
+      fix: input.voiceReady ? '' : 'No fix needed. Type or paste your words instead, or install a local speech model later.',
     },
     { name: 'Projects', status: 'PASS', detail: 'Recent projects are saved in this browser on this device.', fix: '' },
     {

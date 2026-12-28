@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanupTranscript, mergeTranscript, supportsVoice, voiceErrorNote } from '../../src/v2/voice.ts';
+import { cleanupTranscript, getSpeechRecognitionCtor, mergeTranscript, supportsVoice, voiceErrorNote } from '../../src/v2/voice.ts';
 
 describe('voice dictation helpers: editable transcript and paste fallback', () => {
   it('cleans a messy spoken transcript but keeps the speaker words', () => {
@@ -29,7 +29,14 @@ describe('voice dictation helpers: editable transcript and paste fallback', () =
     expect(voiceErrorNote('aborted').note).toBe('');
   });
 
-  it('reports no mic support in a plain Node test environment', () => {
+  it('reports no mic support in a plain Node test environment and disables browser speech recognition', () => {
     expect(supportsVoice()).toBe(false);
+    const scope = globalThis as unknown as { window?: unknown };
+    const before = scope.window;
+    scope.window = { SpeechRecognition: class FakeRecognition {}, webkitSpeechRecognition: class FakeRecognition {} };
+    expect(getSpeechRecognitionCtor()).toBeNull();
+    expect(supportsVoice()).toBe(false);
+    if (before === undefined) delete scope.window;
+    else scope.window = before;
   });
 });
