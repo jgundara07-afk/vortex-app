@@ -50,7 +50,9 @@ export interface EchoResult {
 /** Echo ratio: share of prompt 5-word sequences that also appear in the raw answers, plus a verbatim run detector. */
 export function measureEcho(promptMd: string, answers: RawAnswer[]): EchoResult {
   const body = bodyWithoutKnownAnswers(promptMd);
-  const answerText = answers.filter((a) => a.id !== 'name' && a.id !== 'anythingElseSpecific').map((a) => a.text).join('. ');
+  // antiVision is a ban list that the Never and hard-ban lines must restate; it is checked by the
+  // bans-respected judge rule, not counted as padding echo. Name and specifics are labels, not prose.
+  const answerText = answers.filter((a) => a.id !== 'name' && a.id !== 'anythingElseSpecific' && a.id !== 'antiVision').map((a) => a.text).join('. ');
   const answerGrams = ngrams(words(answerText), 5);
   const bodyWords = words(body);
   const promptGrams = ngrams(bodyWords, 5);
@@ -60,6 +62,7 @@ export function measureEcho(promptMd: string, answers: RawAnswer[]): EchoResult 
   // Verbatim run: any 7 consecutive words from any single answer that appears in the body.
   let verbatimRun = '';
   for (const answer of answers) {
+    if (answer.id === 'antiVision' || answer.id === 'name' || answer.id === 'anythingElseSpecific') continue;
     const aw = words(answer.text);
     for (let i = 0; i + 7 <= aw.length; i += 1) {
       const run = aw.slice(i, i + 7).join(' ');
@@ -148,7 +151,10 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
   const echoPass = echo.ratio < ECHO_LIMIT && !echo.verbatimRun && !echo.repeatedShingle;
   add('echo-ratio', `Echo ratio under ${Math.round(ECHO_LIMIT * 100)} percent with no verbatim answer run or repeated padding`, echoPass, true, `Echo ratio ${(echo.ratio * 100).toFixed(1)} percent (${echo.matched}/${echo.total} five-word sequences reused)${echo.verbatimRun ? `; verbatim answer run: "${echo.verbatimRun}"` : ''}${echo.repeatedShingle ? `; repeated 10-word padding shingle x${echo.repeatedShingle.count}: "${echo.repeatedShingle.text}"` : ''}.`);
 
-  const placeholderHits = hasAny(promptMd, ['lorem ipsum', 'TODO:', 'TBD', 'coming soon', 'placeholder text', 'replace this with']);
+  // Ban lines quote the user's anti-vision words on purpose ("no placeholder text"); only positive copy counts.
+  const positiveLines = promptMd.split('\n').filter((line) => !/^\s*(?:-\s*)?(?:Never:|Anti-vision:|Hard ban\b)/i.test(line));
+  const positiveText = positiveLines.join('\n');
+  const placeholderHits = hasAny(positiveText, ['lorem ipsum', 'TODO:', 'TBD', 'coming soon', 'placeholder text', 'replace this with']);
   add('placeholder-free', 'No placeholder or TODO copy', placeholderHits.length === 0, true, placeholderHits.length ? `Placeholder terms: ${placeholderHits.join(', ')}` : 'No placeholder or TODO terms.');
 
   const hexes = new Set(promptMd.match(/#[0-9A-Fa-f]{6}\b/g) ?? []);
@@ -315,6 +321,8 @@ export function lintCompiled(graph: VortexGraph): LintResult {
   const uncovered: string[] = [];
   for (const signal of graph.signals) {
     if (signal.hardness !== 'hard') continue;
+    // Name signals are covered by the name-propagation gate, not the domain-signal coverage gate.
+    if (signal.kind === 'name') continue;
     const byQuote = graph.nodes.some((n) => !n.echo && n.evidence.some((ev) => ev.answerId === signal.answerId && ev.quote === signal.evidence[0]?.quote));
     const byKind =
       (signal.kind === 'intent' && graph.nodes.some((n) => n.id === 'intent.learning-game' || n.id === 'intent.primary')) ||

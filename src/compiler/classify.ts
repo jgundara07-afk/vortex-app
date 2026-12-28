@@ -12,7 +12,7 @@ export const SHIPPED_STYLE_PACKS = ['pixel-16bit', 'red-black-beige', 'analog-ha
 const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[] }> = [
   { id: 'learning-game', patterns: [/\bteach|learn|study|study\w*|lesson|tutor|educat\w*|quiz\w*\b/i, /\b(game|playable|arcade|quest|level)\b/i] },
   { id: 'music-library', patterns: [/\b(music library|playlist|albums?|songs?|mp3|flac|lossless|audio files?|audio tracks?|vinyl rips?|play counts?|mini-player|gapless|crossfade)\b/i], negatives: [/\bteach|learning game\b|music theory\b/i] },
-  { id: 'booking-service', patterns: [/\b(book(?:ing)?|appointment|salon|barber|reservation|availability|no-show|chairs?|slots?|deposit)\b/i], negatives: [/\bteach|learning game\b/i] },
+  { id: 'booking-service', patterns: [/\b(book(?:ing)?\s+(?:page|system|site|form|link|app|flow|software)|appointments?|salon|barber|reservations?|no[- ]shows?|double[- ]book(?:ing|ed)?|reschedul(?:e|ing)|cancel or reschedule|book a (?:chair|slot|session|table|room|class|appointment)|reserve (?:a |the )?(?:slot|court|room|chair|table)|request (?:a )?(?:chair|slot|appointment)|availability rules|open slots?)\b/i], negatives: [/\bteach|learning game\b/i] },
   { id: 'commerce-store', patterns: [/\b(store|shop|commerce|checkout|cart|sells?|ceramics|storefront|products? (?:for sale|catalog|catalogue|page|shop|store))\b/i], negatives: [/\bbooking|appointment|barber|salon|reservation\b/i] },
   { id: 'dashboard-analytics', patterns: [/\b(dashboard|analytics|metrics|chart|sales report|kpi)\b/i] },
   { id: 'social-community', patterns: [/\b(social app|community|forum|feed|book club|friends feed)\b/i] },
@@ -106,7 +106,10 @@ export function classify(answers: RawAnswer[], signals: Signal[]): Classificatio
 
   const labels: ClassificationLabel[] = [];
   for (const rule of DOMAIN_RULES) {
-    const score = scoreOf(rule.patterns, fullText, rule.negatives);
+    // learning-game needs both a learning cue and a game cue; a classroom tool with no game is not a game pack.
+    const score = rule.id === 'learning-game'
+      ? (rule.patterns.every((pattern) => pattern.test(fullText)) ? scoreOf(rule.patterns, fullText, rule.negatives) : 0)
+      : scoreOf(rule.patterns, fullText, rule.negatives);
     if (score > 0) labels.push({ id: rule.id, score, confidence: tier(score), packShipped: (SHIPPED_DOMAIN_PACKS as readonly string[]).includes(rule.id) });
   }
   const learningCue = hasSignal(signals, 'intent', 'domain:learning') && hasSignal(signals, 'intent', 'product-shape:game');

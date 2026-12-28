@@ -47,6 +47,8 @@ export { proAxesFor } from './proAxes.ts';
 export type { ProAxis, ProAxesView } from './proAxes.ts';
 export { buildScalingPlan, applyScalingToArchitecture, applyScalingToNodes, scalingPromptLines, isMultiUserBrief } from './scaling.ts';
 export { runBlindEval, scoreOutput, stripLabels, seededRandom } from './evalHarness.ts';
+export { judgeCompiled, extractBans } from './evalJudge.ts';
+export type { JudgeResult, JudgeRule } from './evalJudge.ts';
 export type { BlindEntry, BlindEntryResult, BlindEvalResult, OutputScore } from './evalHarness.ts';
 export { runModelLane, applyModelLane, DEFAULT_MODEL_LANE_SETTINGS, createProvider, makeFixtureProvider, parseStrictJson, validateExpandField, bannedTermsFromGraph, keyIsSet, LANE_LABEL_OFF, ALLOWED_PACKAGES } from './modelLane.ts';
 export type { ModelProvider, ProviderKind, ModelLaneSettings, ModelLaneDeps, ModelLaneReport, RejectionEntry, AcceptedField, CriticDefect, ModelLanePassRecord } from './modelLane.ts';

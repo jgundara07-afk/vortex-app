@@ -4,7 +4,7 @@
 // Neither label can leak into the other direction (see lint gate scaling-label).
 import type { ArchitectureGraph, EdgeCaseSpec, ScalingPlan } from './types.ts';
 
-const MULTI_USER_CUES = /\b(multi[- ]?user|multiplayer|multiple (?:users|people|teams|staff|tenants|organi[sz]ations)|users? (?:sign|log)s? (?:up|in)|sign[- ]?in|log[- ]?in|login|accounts?|teams?|tenants?|concurrent|real[- ]?time|collaborat\w*|live updates?|(?:1000|1,000|500|hundreds?|thousands?) (?:of )?(?:users|people) (?:at once|open|online|sign)|leaderboard|shared (?:workspace|board|inbox|document)|upload (?:files?|images?|pdfs?|videos?)|staff accounts|clients? (?:sign|log) in)\b/i;
+const MULTI_USER_CUES = /\b(multi[- ]?user|multiplayer|multiple (?:users|people|teams|staff|tenants|organi[sz]ations)|users? (?:sign|log)s? (?:up|in)|sign[- ]?in|log[- ]?in|login|accounts?|team (?:accounts?|workspaces?)|tenants?|concurrent|real[- ]?time|collaborat\w*|live updates?|(?:1000|1,000|500|hundreds?|thousands?) (?:of )?(?:users|people) (?:at once|open|online|sign)|leaderboard|shared (?:workspace|board|inbox|document)|upload (?:files?|images?|pdfs?|videos?)|staff accounts|clients? (?:sign|log) in)\b/i;
 
 const LOCAL_CUES = /\b(local(?:ly)?|on my (?:device|computer|laptop|machine)|offline|no server|no cloud|single[- ]?user|just me|only me|data saved on this device|this device)\b/i;
 
@@ -40,7 +40,7 @@ interface DomainScaling {
 
 const DOMAIN_SCALING: Record<string, DomainScaling> = {
   'learning-game': {
-    assumptions: { concurrent: 'Assume 50 concurrent players at peak if shared; 1 for the local single-user game.', ratio: 'Assume 20 reads per write: players read questions and progress far more often than they submit answers.', realtime: 'No realtime needed for solo play; leaderboard refreshes on request if shared.', uploads: 'No file uploads; content packs are JSON reviewed in the repo.', auth: 'No accounts for the local game; shared mode needs student and teacher roles with tenant isolation per class.', data: 'About 200 KB per player: progress, mastery, rewards and settings.' },
+    assumptions: { concurrent: 'Assume 50 concurrent players at peak if shared; 1 for a solo local game.', ratio: 'Assume 20 reads per write: players read questions and progress far more often than they submit answers.', realtime: 'No realtime needed for solo play; leaderboard refreshes on request if shared.', uploads: 'No file uploads; content packs are JSON reviewed in the repo.', auth: 'No accounts for the local game; shared mode needs student and teacher roles with tenant isolation per class.', data: 'About 200 KB per player: progress, mastery, rewards and settings.' },
     cacheKey: 'leaderboard:{classId}:{quizId}:top50', cacheTtl: '60 seconds, invalidated on an accepted answer that changes the top 50.', invalidation: 'Delete the leaderboard key after a submission commits; never wait for TTL.',
     queue: 'answer-submissions queue for validated attempts and content-pack exports.', jobRetry: '3 retries with exponential backoff 1s, 4s, 16s; after that park the job and show a retry message.', idempotency: 'idempotencyKey attempt:{playerId}:{questionId}:{clientAttemptId} stored for 24 hours so a double submit counts once.',
     indexList: ['attempts(player_id, created_at)', 'attempts(quiz_id, score DESC)', 'progress(player_id, concept_id) unique'],

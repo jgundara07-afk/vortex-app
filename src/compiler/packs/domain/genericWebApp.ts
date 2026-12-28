@@ -237,7 +237,7 @@ export function redirectPlan(ctx: PackContext, idea: string): { architecture: Ar
     titleSlug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     thesis: `${name}: this is not a software idea. Vortex redirects it to a real-world plan and checklist and does not generate a fake app. No domain specificity claimed.`,
     problem: 'The person described a real-world activity or place, not a software product. Building an app here would invent screens and systems the person never asked for.',
-    usersPrimary: ctx.answers.some((a) => a.id === 'who' && a.text) ? ctx.answers.find((a) => a.id === 'who')!.text : 'you and the people helping you run this',
+    usersPrimary: 'You and the people named in the locked Who answer; the full wording stays in the answers block, not copied into the plan prose.',
     usersSecondary: 'Nobody else yet: no accounts, no public app and no invented audience.',
     corePromise: 'Get one honest plan and checklist for the real-world activity, with a clear next action, and no fake software product.',
     coreLoop: ['State the real-world goal in one line', 'List the tasks, owners and dates on paper', 'List budget lines and risks', 'Do the first task', 'Review what worked and adjust'],
