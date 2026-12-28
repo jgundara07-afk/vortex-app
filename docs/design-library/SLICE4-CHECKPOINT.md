@@ -1,6 +1,6 @@
 # Slice 4 / D2-09 checkpoint — palette studio
 
-Status: **100% of declared Slice 4 scope delivered; declared limits below.** This is a pushed evidence packet, not a halt.
+Status: **100% of declared functional Slice 4 scope delivered after verifier repair pass; R4-08 design debt remains partial and disclosed.** This is a pushed evidence packet, not a halt.
 
 ## Denominators
 
@@ -11,7 +11,7 @@ Status: **100% of declared Slice 4 scope delivered; declared limits below.** Thi
 | Core palette APIs | 13 | 13 (`filterPalettePresets`, `customAnchorsPalette`, `describePaletteText`, `extractPalette`, `mixPalettes`, `buildHarmonyVariants`, `repairContrast`, `limitedPaletteMode`, `exportPaletteTokens`, `paletteStateFromColors`, `assignPaletteRole`, `togglePaletteLock`, `buildPaletteOptions`) |
 | Studio modes in UI | 5 | 5 (preset, custom, describe, extract, mix) + custom anchors, harmony, limited |
 | Library manifest | palettes 113 current / 100 quality-gated / 100 pilot | summary 638 current / 589 quality-gated / 679 pilot |
-| Slice 4 oracle | 27 checks passed | 27 |
+| Slice 4 oracle | 30 checks passed | 30 |
 | Regression suite | 504 tests passed | 504 (50 files) |
 | Live screenshots | 4 PNGs, unique hashes | 1440×900, 375×812, plus both full-page |
 | Taste approval | 0 | 50 (asynchronous, non-blocking; not filled) |
@@ -25,12 +25,12 @@ Status: **100% of declared Slice 4 scope delivered; declared limits below.** Thi
 - Palette studio supports the real Chair & Comb booking surface (ground, surface, panel, ink, soft, accent CTA, 6 swatches), locking, role hex edit, repair, harmony, limited mode, export and Apply to build.
 - Live browser probes observed: 100 presets; search `brass` returns 10 and selects Brass & Ink; locking ground+accent then setting accent `#F1E5D0` on light Parchment & Tea makes repair return **unresolved 1 pair** with ground/accent unchanged; limited mode with only surface locked refuses and reports **nothing was changed**; with locks removed limited succeeds to 3 colours and unchecking restores the full palette; CSS/JSON export parse; describe/extract/mix labels update; Apply to build updates the applied pill. 0 page errors.
 - Screenshots in `docs/design-library/screenshots/`: `slice4-palettes-1440.png` (1440×900), `slice4-palettes-375.png` (375×812, scrolled to the studio), plus full-page `-1440-full.png` (1425×2246) and `-375-full.png` (360×3288); hashes unique; evidence in `docs/design-library/slice4-evidence.json` (desktop scrollWidth 1425 ≤ 1440, mobile 360 ≤ 375, overflow false, errors []).
-- Slice 4 oracle `scripts/design-library-slice4-oracle.mjs` 27/27; output `slice4-oracle.json` / `slice4-oracle.txt`. Slice 3 oracle refreshed to manifest 638/589 and stays 38/38.
+- Slice 4 oracle `scripts/design-library-slice4-oracle.mjs` 30/30 after the repair pass; output `slice4-oracle.json` / `slice4-oracle.txt`. Slice 3 oracle refreshed to manifest 638/589 and stays 38/38.
 - Slice 1/2 tests updated for new truth (palettes 113/100, summary 638/589; completion failures now only components, imagery and pilot remainder).
 
 ## In progress
 
-- Independent blind audit of this checkpoint (started after push; repair rows will be issued for any partial/fail rows and logged separately).
+- Independent blind audit of `af60cdb` completed (`SLICE4-VERIFIER.md`); repair rows R4-01 through R4-07 fixed and live-probed, R4-08 (duplicate palette engines, monolith panel, source-string UI tests) remains partial and disclosed. Focused re-audit of the repair commit requested after push.
 - Taste approval remains pending with Jatin (0/50) — asynchronous, not a blocker.
 
 ## Blocked
@@ -48,12 +48,14 @@ npm run design:manifest
   exit 0 — current 638 raw, quality-gated 589/679; palettes 113/100
 npm run typecheck
   exit 0 — tsc --noEmit, no diagnostics
-npx vitest run tests/slice4-palettes.test.ts tests/design-library-slice1.test.ts tests/design-library-slice2.test.ts
-  exit 0 — 3 files, 51 tests passed
+npx vitest run tests/slice4-palettes.test.ts
+  exit 0 — 7 tests passed (regression + invariant fuzz included)
+npx vitest run tests/design-library-slice1.test.ts tests/design-library-slice2.test.ts
+  exit 0 — 44 tests passed
 npm test
   exit 0 — 50 files, 504 tests passed
 node --experimental-strip-types scripts/design-library-slice4-oracle.mjs
-  exit 0 — SLICE4 ORACLE PASS 27/27
+  exit 0 — SLICE4 ORACLE PASS 30/30 (both before and after repair)
 node --experimental-strip-types scripts/design-library-slice3-oracle.mjs
   exit 0 — SLICE3 ORACLE PASS 38/38
 ```
@@ -65,8 +67,15 @@ Screenshot hashes (sha256 prefix): 1440 `cb66350e9fa30b2f`, 375 `1cea516a109a302
 1. **Fail-first timing for Slice 4 core**: the palette core module and 100 presets were written before `tests/slice4-palettes.test.ts`. The 4 initial failures (3 passed, 4 failed) were missing manifest presets, one test bug, missing compiler wiring and missing `PaletteStudioPanel.tsx`; they are **not** behavioral fail-first proof for the core color math, repair, extraction or limited mode. The fail-first log is `docs/design-library/fail-first-slice4.txt`; timing is not renamed pass.
 2. **S2-21** remains open from Slice 3 for the same reason (fail-first failures mostly missing exports).
 3. **Presets are authored procedural data**, not externally curated or rights-led acquisitions; they are quality-gated against contrast and the option quality gate, not user-tested taste.
-4. **Extract live probe used the built-in sample only** (`sample-pixels.png`); the file-upload path into `extractPalette` was not exercised in the browser this turn (the underlying API is oracle-tested with RGBA pixels).
-5. **Describe word matching** can pick both "deep red" and "red" when the text contains "deep red" (overlapping regex), producing label `Described palette: deep red, red, paper, black`; deterministic and contrast-repaired, but the word list is not deduplicated across overlapping phrases.
-6. **Delta file not read this turn**: `DESIGN-LIBRARY-COMPLETION-DELTA.md` was not present on the filesystem (noted in the prior slice too); Slice 4 scope came from the user message, not a fresh read of the delta.
+4. **Extract upload was exercised in the repair pass**: live probe uploaded `upload-sample.png` and got 32 colour clusters with locked ground preserved; the earlier stale limit was removed.
+5. **Describe word matching was repaired**: non-overlapping spans now give `Described palette: deep red, paper, black` with ink `#121212`.
+6. **R4-08 design debt remains partial**: two palette engines still duplicate colour math/describe/extract (`compiler/palette.ts`, `designLibrary/slice4Palettes.ts`), `PaletteStudioPanel` is a large monolith, and no automated DOM/Playwright test suite exists for the Slice 4 UI (browser interaction evidence is recorded, not CI).
+7. **Delta file not read this turn**: `DESIGN-LIBRARY-COMPLETION-DELTA.md` was not present on the filesystem (noted in the prior slice too); Slice 4 scope came from the user message, not a fresh read of the delta.
 
-Strongest counterexample observed live: on Parchment & Tea with **both ground and accent locked** and accent set to `#F1E5D0`, contrast repair does not silently change either locked colour; it reports `accent on ground 1.08:1 < 3:1` unresolved and leaves both hexes exact. For limited mode, locking `surface` on a palette where surface differs from ground/ink/accent makes the 3-colour limit impossible; it refuses with `Limited mode needs 4 distinct colours because locked roles (surface) require them ... nothing was changed` and leaves the checkbox off. Conversely, the weakest area is the core fail-first timing (limit 1): mutating the core module would not have been caught by a pre-code behavioral test in this slice.
+## Verifier repair pass (after audit of `af60cdb`)
+
+The independent auditor found a real correctness failure in the central repair promise: with `ink` and `accent` locked and ink set to `#D8D2C6` on Parchment & Tea, `repairContrast` could return `ok:true` while `ink on ground` still failed. Repair row **R4-01** replaced the single sequential pass with an iterative solver that revalidates all pairs and derives `ok` only from final `after`; a regression test, a 100-preset × 5-lock-combination invariant fuzz, the oracle, and a live probe now cover it. Live probe after repair: `data-repair-ok=false`, message `Contrast repair left 1 pair(s) unresolved and never changed locked roles (ink, accent): ink on ground 1.28:1 < 4.5:1. (changed: ground, surface, soft)`, locked ink and accent hexes unchanged, `ink-ground` pair `data-pass=false`.
+
+Other repaired rows: R4-02 custom anchors now derive from edited/locked anchors only (live: ground `#20242C` → ink `#FAFAF7`, surface `#30333B`); R4-03 compiler enforces limited mode to ≤3 distinct tokens and honestly refuses when locks force 4; R4-04 describe matches non-overlapping words and maps black to ink `#121212`; R4-05 describe/extract preserve locked roles; R4-06 `slice4-evidence.json` now records the interaction transcript and the oracle validates it; R4-07 upload extract was exercised live (`upload-sample.png`: 32 clusters). **R4-08 remains partial**: duplicate palette engines, the monolith panel and source-string UI tests are disclosed design/quality debt, not renamed pass. See `SLICE4-VERIFIER.md` for all rows.
+
+Strongest counterexample after repair: with `ink` and `accent` both locked and ink at `#D8D2C6`, repair still cannot fix `ink on ground` — it reports `ok:false` and one unresolved pair while changing unlocked `ground, surface, soft`; locked hexes stay exact. The weakest remaining area is R4-08 design debt and the core fail-first timing limit: mutating the core module would still not have been caught by a pre-code behavioral test, and there is no automated DOM suite for the studio beyond the recorded live probe.

@@ -12,6 +12,63 @@
     "headingColor": "rgb(42, 37, 32)",
     "presetText": "Parchment & Tea"
   },
+  "repairLocked": {
+    "ok": "false",
+    "message": "Contrast repair left 1 pair(s) unresolved and never changed locked roles (ink, accent): ink on ground 1.28:1 < 4.5:1. (changed: ground, surface, soft)",
+    "ink": "#D8D2C6",
+    "accent": "#2F6F5E",
+    "accentBefore": "#2F6F5E",
+    "inkPair": "false",
+    "inkPairText": "ink on ground: 1.28:1 / 4.5:1"
+  },
+  "anchors": {
+    "label": "Custom anchors palette (ground)",
+    "note": "Derived remaining roles from ground; locked roles stayed exact.",
+    "ground": "#20242C",
+    "ink": "#FAFAF7",
+    "inkBefore": "#15161A",
+    "surface": "#30333B"
+  },
+  "describeLocked": {
+    "label": "Described palette: deep red, paper, black",
+    "note": "Described palette: deep red, paper, black; locked roles (ink) stayed exact.",
+    "ink": "#15161A",
+    "inkBefore": "#15161A",
+    "repairOk": "true"
+  },
+  "extractLocked": {
+    "label": "Extracted palette (sample-pixels.png: 7 colour clusters)",
+    "note": "Extracted palette (sample-pixels.png: 7 colour clusters); locked roles (ground) stayed exact.",
+    "ground": "#F5EDE6",
+    "groundBefore": "#F5EDE6"
+  },
+  "extractFile": {
+    "label": "Extracted palette (upload-sample.png: 32 colour clusters)",
+    "note": "Extracted palette (upload-sample.png: 32 colour clusters); locked roles (ground) stayed exact."
+  },
+  "limitedRefused": {
+    "note": "Limited mode needs 4 distinct colours because locked roles (surface) require them, above the 3-colour limit; nothing was changed.",
+    "checked": false,
+    "surface": "#FBF7F4",
+    "surfaceBefore": "#FBF7F4"
+  },
+  "limitedOk": {
+    "note": "Limited palette mode: 3 distinct colours (max 3); locked roles (none) stayed exact.",
+    "checked": true,
+    "surface": "#F5EDE6"
+  },
+  "limitedRestored": {
+    "surface": "#FBF7F4",
+    "surfaceBefore": "#FBF7F4",
+    "checked": false
+  },
+  "exports": {
+    "cssRoot": true,
+    "cssHasGround": true,
+    "jsonColors": 6,
+    "tailwind": true
+  },
+  "applied": "Applied: Parchment & Tea",
   "mobile": {
     "viewport": {
       "w": 375,

@@ -1,7 +1,7 @@
 {
   "oracle": "design-library-slice4",
-  "passed": 27,
-  "total": 27,
+  "passed": 30,
+  "total": 30,
   "failed": 0,
   "checks": [
     {
@@ -45,9 +45,9 @@
       "detail": "accent: \"not-a-colour\" is not a 3 or 6 digit hex colour; kept the base accent."
     },
     {
-      "name": "describe mode picks colour words deterministically and repairs contrast",
+      "name": "describe mode picks non-overlapping colour words, maps black to ink and repairs contrast",
       "pass": true,
-      "detail": "Described palette: deep red, red, paper, black"
+      "detail": "Described palette: deep red, paper, black"
     },
     {
       "name": "extract mode clusters supplied pixels deterministically and reports the image name",
@@ -107,7 +107,17 @@
     {
       "name": "compiler custom palette keeps locked colours exact, repairs unlocked roles and records studio metadata",
       "pass": true,
-      "detail": "Contrast repaired by changing ink; locked roles (ground, accent) stayed exact."
+      "detail": "Contrast repaired by changing ink, soft; locked roles (ground, accent) stayed exact."
+    },
+    {
+      "name": "compiler enforces limited mode to at most 3 distinct token colours when locks allow",
+      "pass": true,
+      "detail": "3 distinct tokens"
+    },
+    {
+      "name": "compiler limited mode refuses honestly when locked roles force more than 3 colours",
+      "pass": true,
+      "detail": "Limited mode needs 4 distinct colours because locked roles (ground, surface, ink, accent) require them, above the 3-colour limit; nothing was changed."
     },
     {
       "name": "no selected studio palette leaves default compiled tokens unchanged",
@@ -123,6 +133,11 @@
       "name": "live palette evidence shows 100 presets, 6 booking-surface swatches, no overflow and no page errors",
       "pass": true,
       "detail": "desktop 1425/1440, mobile 360/375, errors 0"
+    },
+    {
+      "name": "live interaction evidence records lock-safe repair, anchor derivation, locked describe/extract, upload, limited refusal/restore, exports and apply",
+      "pass": true,
+      "detail": "repairOk=false, anchors=Custom anchors palette (ground), upload=Extracted palette (upload-sample.png: 32 colour clusters)"
     },
     {
       "name": "palette studio component carries search, filters, surface, anchors, modes, harmony, repair, lock, limited, export and apply hooks",

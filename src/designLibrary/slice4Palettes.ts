@@ -260,30 +260,39 @@ export function repairContrast(colors: PaletteColors, lockedRoles: PaletteRole[]
     ['soft', 'surface', 4.5],
     ['accent', 'ground', 3],
   ];
-  for (const [fg, bg, min] of checks) {
-    if (contrastRatio(next[fg], next[bg]) >= min) continue;
-    if (!locked.includes(fg)) {
-      const adjusted = adjustForContrast(next[fg], next[bg], min);
-      if (adjusted !== next[fg]) { next[fg] = adjusted; changed.add(fg); }
-    } else if (!locked.includes(bg)) {
-      const adjusted = adjustForContrast(next[bg], next[fg], min);
-      if (adjusted !== next[bg]) { next[bg] = adjusted; changed.add(bg); }
+  // Iterate until a full pass makes no change. A later adjustment (for example ground for accent or ink)
+  // can break an earlier pair, so success is derived only from a final revalidation of all pairs.
+  for (let pass = 0; pass < 8; pass += 1) {
+    let failing = 0;
+    let progressed = false;
+    for (const [fg, bg, min] of checks) {
+      if (contrastRatio(next[fg], next[bg]) >= min) continue;
+      failing += 1;
+      if (!locked.includes(fg)) {
+        const adjusted = adjustForContrast(next[fg], next[bg], min);
+        if (adjusted !== next[fg]) { next[fg] = adjusted; changed.add(fg); progressed = true; }
+      }
+      if (contrastRatio(next[fg], next[bg]) < min && !locked.includes(bg)) {
+        const adjusted = adjustForContrast(next[bg], next[fg], min);
+        if (adjusted !== next[bg]) { next[bg] = adjusted; changed.add(bg); progressed = true; }
+      }
     }
-    const ratio = contrastRatio(next[fg], next[bg]);
-    if (ratio < min) {
-      unrepaired.push({
-        pair: `${fg} on ${bg}`,
-        ratio: Math.round(ratio * 100) / 100,
-        min,
-        reason: locked.includes(fg) && locked.includes(bg)
-          ? `Both ${fg} and ${bg} are locked; contrast stays ${ratio.toFixed(2)}:1 below ${min}:1. Unlock one role to repair.`
-          : `Could not reach ${min}:1 without a larger change; contrast is ${ratio.toFixed(2)}:1.`,
-      });
-    }
+    if (failing === 0 || !progressed) break;
   }
   const lockedPreserved = locked.every((role) => next[role] === colors[role]);
   const after = paletteContrastPairs(next);
-  const ok = unrepaired.length === 0 && lockedPreserved;
+  for (const pair of after) {
+    if (pair.pass) continue;
+    unrepaired.push({
+      pair: `${pair.fg} on ${pair.bg}`,
+      ratio: pair.ratio,
+      min: pair.min,
+      reason: locked.includes(pair.fg) && locked.includes(pair.bg)
+        ? `Both ${pair.fg} and ${pair.bg} are locked; contrast stays ${pair.ratio.toFixed(2)}:1 below ${pair.min}:1. Unlock one role to repair.`
+        : `Could not reach ${pair.min}:1 without a larger change; contrast is ${pair.ratio.toFixed(2)}:1.`,
+    });
+  }
+  const ok = after.every((pair) => pair.pass) && lockedPreserved;
   const changedList = PALETTE_ROLES.filter((role) => changed.has(role));
   const message = ok
     ? changedList.length
@@ -358,13 +367,19 @@ export function describePaletteText(text: string, baseColors: PaletteColors = PA
   let ground: string | undefined;
   let ink: string | undefined;
   let accent: string | undefined;
+  const consumed: Array<[number, number]> = [];
   for (const [pattern, hex, label] of COLOR_WORDS) {
-    if (!pattern.test(input)) continue;
+    const match = input.match(pattern);
+    if (!match || match.index === undefined) continue;
+    const start = match.index;
+    const end = start + match[0].length;
+    if (consumed.some(([s, e]) => start < e && end > s)) continue;
+    consumed.push([start, end]);
     words.push(label);
     const light = luminance(hex) > 0.45;
     if (light && !ground) ground = hex;
-    if (!light && !ink && !accent && /black|ebony|obsidian|charcoal|graphite/i.test(label)) ink = hex;
-    else if (!accent && !/paper|cream|ivory|sand|white/i.test(label)) accent = hex;
+    if (!light && !ink && /^(black|charcoal|grey)$/i.test(label)) ink = hex;
+    else if (!accent && !/^(paper|cream|ivory|sand|white)$/i.test(label)) accent = hex;
   }
   if (/\bdark\b|\bnight\b|\bmidnight\b/i.test(input) && !ground) { ground = '#101114'; ink = '#F3F5FA'; }
   if (/\blight\b|\bdaylight\b|\bair(y|ier)\b/i.test(input) && !ground) { ground = '#F4EFE6'; ink = '#2B2520'; }

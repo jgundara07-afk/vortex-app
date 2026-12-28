@@ -371,7 +371,7 @@ export interface DesignGraph {
   paletteProvenance?: Array<{ name: string; hex: string; provenance: 'explicit' | 'style-pack'; source: string }>;
   paletteMode?: 'style-pack' | 'custom-hex' | 'describe' | 'extract' | 'preset' | 'custom' | 'harmony' | 'limited' | 'mix';
   /** Slice 4 palette studio state: source label, harmony, limited mode, locked roles and repair note. */
-  paletteStudio?: { label: string; mode: string; harmony?: string; limited?: boolean; lockedRoles?: string[]; changedRoles?: string[]; repairNote?: string };
+  paletteStudio?: { label: string; mode: string; harmony?: string; limited?: boolean; limitNote?: string; lockedRoles?: string[]; changedRoles?: string[]; repairNote?: string };
   /** Hard UI colour ceiling for packs that limit the palette (e.g. Avalanche: 3 UI colours). */
   maxUiColors?: number;
   /** Known clashes with other packs or domains and which side yields. */

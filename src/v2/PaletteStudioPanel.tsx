@@ -78,6 +78,7 @@ export default function PaletteStudioPanel({
   const [selectedId, setSelectedId] = useState(first.id);
   const [label, setLabel] = useState(first.name);
   const [state, setState] = useState<PaletteState>(() => stateFromPreset(first));
+  const [editedAnchors, setEditedAnchors] = useState<PaletteRole[]>([]);
   const [repairResult, setRepairResult] = useState<ContrastRepairResult | null>(null);
   const [limitedOn, setLimitedOn] = useState(false);
   const [limitedNote, setLimitedNote] = useState('');
@@ -106,6 +107,7 @@ export default function PaletteStudioPanel({
     setLabel(preset.name);
     setMode('preset');
     preLimitedRef.current = null;
+    setEditedAnchors([]);
     setState(stateFromPreset(preset, lockedRoles));
     setRepairResult(null);
     setLimitedOn(false);
@@ -115,8 +117,16 @@ export default function PaletteStudioPanel({
 
   function updateRole(role: PaletteRole, hex: string) {
     setState((current) => assignPaletteRole(current, role, hex));
+    setEditedAnchors((current) => current.includes(role) ? current : [...current, role]);
     setRepairResult(null);
     setLimitedOn(false);
+  }
+
+  // Keep locked roles exact after describe/extract and let repair report any conflict instead of hiding it.
+  function preserveLocks(nextColors: PaletteColors) {
+    const merged: PaletteColors = { ...nextColors };
+    for (const role of lockedRoles) merged[role] = colors[role];
+    return repairContrast(merged, lockedRoles);
   }
 
   function runRepair(useZeroLocks = false) {
@@ -128,34 +138,46 @@ export default function PaletteStudioPanel({
   }
 
   function applyAnchors() {
-    const result = customAnchorsPalette(colors, selectedPreset.colors, { lockedRoles });
-    setState((current) => paletteStateFromColors(result.colors, 'custom-anchors', lockedRoles));
+    const anchorRoles = PALETTE_ROLES.filter((role) => editedAnchors.includes(role) || lockedRoles.includes(role));
+    if (anchorRoles.length === 0) {
+      setDescribeNote('Edit at least one role hex, or lock a role, before deriving the other roles from anchors.');
+      return;
+    }
+    const anchors: Partial<PaletteColors> = {};
+    for (const role of anchorRoles) anchors[role] = colors[role];
+    const result = customAnchorsPalette(anchors, selectedPreset.colors, { lockedRoles });
+    setState(paletteStateFromColors(result.colors, 'custom-anchors', lockedRoles));
+    setEditedAnchors(anchorRoles);
     setRepairResult(result.repair);
     setMode('custom');
-    setLabel('Custom anchors palette');
+    setLabel(`Custom anchors palette (${anchorRoles.join(', ')})`);
     setLimitedOn(false);
-    setDescribeNote(result.errors.length ? `Anchor notes: ${result.errors.join(' ')}` : 'Custom anchors applied; locked roles stayed exact.');
+    setDescribeNote(result.errors.length ? `Anchor notes: ${result.errors.join(' ')}` : `Derived remaining roles from ${anchorRoles.join(', ')}; locked roles stayed exact.`);
     setExportText('');
   }
 
   function runDescribe() {
     const result = describePaletteText(describeText, selectedPreset.colors);
-    setState(paletteStateFromColors(result.colors, 'describe', lockedRoles));
-    setRepairResult(result.repair);
+    const repaired = preserveLocks(result.colors);
+    setState(paletteStateFromColors(repaired.colors, 'describe', lockedRoles));
+    setEditedAnchors(lockedRoles);
+    setRepairResult(repaired);
     setMode('describe');
     setLabel(result.label);
-    setDescribeNote(result.label);
+    setDescribeNote(lockedRoles.length ? `${result.label}; locked roles (${lockedRoles.join(', ')}) stayed exact.` : result.label);
     setLimitedOn(false);
     setExportText('');
   }
 
   function runExtractPixels(pixels: number[], imageName: string) {
     const result = extractPalette(pixels, imageName, selectedPreset.colors);
-    setState(paletteStateFromColors(result.colors, `extract:${imageName}`, lockedRoles));
-    setRepairResult(result.repair);
+    const repaired = preserveLocks(result.colors);
+    setState(paletteStateFromColors(repaired.colors, `extract:${imageName}`, lockedRoles));
+    setEditedAnchors(lockedRoles);
+    setRepairResult(repaired);
     setMode('extract');
     setLabel(result.label);
-    setExtractNote(result.label);
+    setExtractNote(lockedRoles.length ? `${result.label}; locked roles (${lockedRoles.join(', ')}) stayed exact.` : result.label);
     setLimitedOn(false);
     setExportText('');
   }
@@ -187,6 +209,7 @@ export default function PaletteStudioPanel({
     const b = palettePresetById(mixB) ?? presets[9];
     const result = mixPalettes(a.colors, b.colors, mixRatio / 100, lockedRoles);
     setState(paletteStateFromColors(result.colors, 'mix', lockedRoles));
+    setEditedAnchors(lockedRoles);
     setRepairResult(result.repair);
     setMode('mix');
     setLabel(result.label);
@@ -199,6 +222,7 @@ export default function PaletteStudioPanel({
     const variant = harmonyVariants.find((item) => item.id === harmony);
     if (!variant) return;
     setState(paletteStateFromColors(variant.colors, `harmony:${variant.id}`, lockedRoles));
+    setEditedAnchors(lockedRoles);
     setRepairResult(repairContrast(variant.colors, lockedRoles));
     setLabel(`${label.split(' · ')[0]} · ${variant.label}`);
     setMode('custom');

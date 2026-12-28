@@ -94,7 +94,10 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
     expect(invalid.colors.accent).toBe(base.accent);
     expect(invalid.errors.join(' ')).toMatch(/hex/i);
     const described = describePaletteText('warm paper with a deep red stamp and black ink');
-    expect(described.matchedWords.length).toBeGreaterThan(0);
+    expect(described.matchedWords).toEqual(['deep red', 'paper', 'black']);
+    expect(described.colors.ink).toBe('#121212');
+    expect(described.colors.ground).toBe('#FAF8F2');
+    expect(described.colors.accent).toBe('#6E1111');
     expect(contrastRatio(described.colors.ink, described.colors.ground)).toBeGreaterThanOrEqual(4.5);
     const noWords = describePaletteText('quiet confidence');
     expect(noWords.label).toMatch(/no colour words matched/i);
@@ -147,6 +150,29 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
     expect(lockedAccent.unrepaired.some((item) => item.pair === 'accent on ground')).toBe(true);
     for (const role of ['ground', 'ink'] as const) expect(lockedGroundInk.colors[role]).toBe(bad[role]);
     expect(lockedAccent.colors.accent).toBe('#EDE3D0');
+    // Regression: ink+accent locked used to report ok:true while a final pair still failed.
+    const light = buildPalettePresets().find((preset) => preset.lightness === 'light')!;
+    const inkAndAccentLocked = repairContrast({ ...light.colors, ink: '#D8D2C6' }, ['ink', 'accent']);
+    expect(inkAndAccentLocked.ok).toBe(false);
+    expect(inkAndAccentLocked.colors.ink).toBe('#D8D2C6');
+    expect(inkAndAccentLocked.colors.accent).toBe(light.colors.accent);
+    expect(inkAndAccentLocked.after.some((pair) => !pair.pass)).toBe(true);
+    expect(inkAndAccentLocked.unrepaired.length).toBe(inkAndAccentLocked.after.filter((pair) => !pair.pass).length);
+    // Invariant fuzz: ok always equals final revalidation, and locked roles never move.
+    const lockCombos: Array<Array<'ground' | 'surface' | 'ink' | 'soft' | 'accent' | 'line'>> = [
+      ['ink', 'accent'], ['ink', 'soft'], ['surface', 'accent'], ['ground', 'soft'], ['ground', 'ink', 'accent'],
+    ];
+    for (const preset of buildPalettePresets()) {
+      for (const locks of lockCombos) {
+        const mutated = { ...preset.colors };
+        const target = (['ink', 'soft', 'accent'] as const).find((role) => !locks.includes(role)) ?? 'line';
+        mutated[target] = '#8A8A8A';
+        const result = repairContrast(mutated, locks);
+        expect(result.ok, `${preset.id} ${locks.join('+')}`).toBe(result.after.every((pair) => pair.pass));
+        expect(result.unrepaired.length).toBe(result.after.filter((pair) => !pair.pass).length);
+        for (const role of locks) expect(result.colors[role], `${preset.id} ${locks.join('+')} ${role}`).toBe(mutated[role]);
+      }
+    }
   });
 
   it('assigns roles, locks colours, exports CSS/JSON/Tailwind tokens and supports limited palette mode', () => {
@@ -209,6 +235,20 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
     expect(custom.graph.design.paletteStudio?.limited).toBe(true);
     expect(custom.graph.outputs.promptMd).toContain('My locked palette');
     expect(custom.graph.outputs.promptMd).toMatch(/locked roles.*ground.*accent/i);
+    // Limited mode is enforced at compile time, not only recorded as metadata.
+    const limitedCompile = compileFlow(barberInput({ palettePresetId: preset.id, paletteLimited: true }));
+    expect(limitedCompile.graph.design.paletteStudio?.limited).toBe(true);
+    expect(new Set(limitedCompile.graph.design.tokens.map((token) => token.hex)).size).toBeLessThanOrEqual(3);
+    const impossible = compileFlow(barberInput({
+      paletteColors: { ground: '#F5EDE6', surface: '#FBF7F4', ink: '#1F1B16', soft: '#756F69', accent: '#0E7490', line: '#CEC7C1' },
+      paletteStudioLabel: 'Four locked roles',
+      paletteLimited: true,
+      paletteLockedRoles: ['ground', 'surface', 'ink', 'accent'],
+    }));
+    expect(impossible.graph.design.paletteStudio?.limited).toBe(false);
+    expect(impossible.graph.design.paletteStudio?.limitNote).toMatch(/above the 3-colour limit|nothing was changed/i);
+    expect(impossible.graph.design.tokens.find((token) => token.name === 'ground')?.hex).toBe('#F5EDE6');
+    expect(impossible.graph.design.tokens.find((token) => token.name === 'accent')?.hex).toBe('#0E7490');
     const defaults = compileFlow(barberInput());
     expect(defaults.graph.design.tokens.find((item) => item.name === 'ground')?.hex).not.toBe(preset.colors.ground);
   });
@@ -241,6 +281,10 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
     expect(panel).toContain('PaletteStudioPanel');
     const app = readFileSync(join(root, 'src/v2/Slice2App.tsx'), 'utf8');
     expect(app).toMatch(/palettePresetId|studioPalette/);
+    // UI anchors must derive from edited/locked roles only and describe/extract must preserve locks.
+    expect(source).toContain('editedAnchors');
+    expect(source).toContain('Derived remaining roles from');
+    expect(source).toContain('preserveLocks');
   });
 });
 

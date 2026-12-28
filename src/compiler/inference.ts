@@ -25,7 +25,7 @@ import { renderOutputs } from './render.ts';
 import { applyScalingToArchitecture, applyScalingToNodes, buildScalingPlan } from './scaling.ts';
 import { buildReferenceRecords, composeReferenceRoles, type ReferenceRole } from '../designLibrary/slice3References.ts';
 import { applyPaletteColors, applyPaletteInput } from './palette.ts';
-import { PALETTE_ROLES, normalizeHex, palettePresetById, repairContrast, type PaletteColors, type PaletteRole } from '../designLibrary/slice4Palettes.ts';
+import { PALETTE_ROLES, limitedPaletteMode, normalizeHex, palettePresetById, repairContrast, type PaletteColors, type PaletteRole } from '../designLibrary/slice4Palettes.ts';
 import { lockedPaletteChoice, transformSpecifics, type SpecificKind } from '../designLibrary/closing.ts';
 import { applyLockedLibrarySelections } from './libraryCompile.ts';
 
@@ -379,18 +379,32 @@ export function buildGraph(input: CompileInput): VortexGraph {
   }
   if (studioColors) {
     const lockedRoles = (input.paletteLockedRoles ?? []).filter((role): role is PaletteRole => (PALETTE_ROLES as readonly string[]).includes(role));
-    const repair = repairContrast(studioColors, lockedRoles);
-    design = applyPaletteColors(design, repair.colors, studioMode, studioLabel, studioSource);
+    let repair = repairContrast(studioColors, lockedRoles);
+    let studioLimited = false;
+    let limitNote = '';
+    let finalColors = repair.colors;
+    if (input.paletteLimited) {
+      const limited = limitedPaletteMode(studioColors, 3, lockedRoles);
+      if (limited.ok) {
+        finalColors = limited.colors;
+        repair = limited.repair;
+        studioLimited = true;
+      } else {
+        limitNote = limited.message;
+      }
+    }
+    design = applyPaletteColors(design, finalColors, studioMode, studioLabel, studioSource);
     design = {
       ...design,
       paletteStudio: {
         label: studioLabel,
         mode: studioMode ?? 'custom',
         harmony: input.paletteHarmony,
-        limited: Boolean(input.paletteLimited),
+        limited: studioLimited,
+        limitNote: limitNote || undefined,
         lockedRoles,
         changedRoles: repair.changedRoles,
-        repairNote: repair.message,
+        repairNote: limitNote ? `${repair.message} ${limitNote}` : repair.message,
       },
       provenance: [
         ...design.provenance,
