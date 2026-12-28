@@ -64,8 +64,7 @@ What would change it: one live Ollama or OpenAI-compatible endpoint, then run `n
 
 ## 8. Screenshots
 
-No screen changed this turn. Proof shows the current plan screen with the lane off, 28 of 28 gates passed and `Built from Vortex rules. No model lane ran.` at both sizes:
-`docs/shots/compiler-gate3/1440-plan-lane-off.png` and `375-plan-lane-off.png` (viewed).
+No screen changed this turn. The screenshots show the top of the current plan screen at both sizes. The compiler check line below the fold was read from the page text by the screenshot script at both sizes: `Compiler check: 28 of 28 gates passed. Built from Vortex rules. No model lane ran.` Files: `docs/shots/compiler-gate3/1440-plan-lane-off.png` and `375-plan-lane-off.png` (viewed).
 
 ## 9. Checks
 
