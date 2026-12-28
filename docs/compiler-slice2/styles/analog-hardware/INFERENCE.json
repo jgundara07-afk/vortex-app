@@ -1,0 +1,969 @@
+{
+  "version": 1,
+  "fidelity": {
+    "deterministic": true,
+    "modelLane": "off",
+    "label": "Built from Vortex rules. No model lane ran."
+  },
+  "classification": {
+    "domain": "productivity-tracker",
+    "shape": "tracker",
+    "confidence": "low",
+    "alternatives": [
+      {
+        "id": "productivity-tracker",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      }
+    ],
+    "domainPackIds": [
+      "generic-web-app"
+    ],
+    "stylePackIds": [
+      "analog-hardware"
+    ],
+    "genericFallback": true,
+    "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+  },
+  "name": {
+    "value": "Build A Small Browser",
+    "provenance": "working-title",
+    "slug": "build-a-small-browser"
+  },
+  "domainPackIds": [
+    "generic-web-app"
+  ],
+  "stylePackIds": [
+    "analog-hardware"
+  ],
+  "stackRecipeId": "static-web-local",
+  "counts": {
+    "nodes": 43,
+    "nonEchoNodes": 41,
+    "assumptions": 3,
+    "bans": 2,
+    "signals": 7
+  },
+  "signals": [
+    {
+      "id": "sig.1",
+      "kind": "user",
+      "value": "me",
+      "normalized": "user:primary",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me"
+        }
+      ]
+    },
+    {
+      "id": "sig.2",
+      "kind": "style",
+      "value": "analog synth panel with knobs",
+      "normalized": "look-cue:analog synth panel with ",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "analog synth panel with knobs"
+        }
+      ]
+    },
+    {
+      "id": "sig.3",
+      "kind": "success",
+      "value": "the core task works end to end and survives a reload",
+      "normalized": "success:line",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "the core task works end to end and survives a reload"
+        }
+      ]
+    },
+    {
+      "id": "sig.4",
+      "kind": "ban",
+      "value": "filler",
+      "normalized": "ban:no filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.5",
+      "kind": "ban",
+      "value": "no filler, no placeholder lessons or screens",
+      "normalized": "ban:filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.6",
+      "kind": "skill",
+      "value": "Beginner",
+      "normalized": "skill:beginner",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ]
+    },
+    {
+      "id": "sig.7",
+      "kind": "timebox",
+      "value": "one day",
+      "normalized": "timebox:one day",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent.primary",
+      "kind": "intent",
+      "label": "Primary intent",
+      "value": "Build a small browser synth patch tool where every knob maps to a real audio parameter, in the look of an analog hardware panel.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "Build a small browser synth patch tool where every knob maps to a real audio parameter, in the look of an analog hardware panel."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "classification",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.filler",
+      "kind": "ban",
+      "label": "No filler ban",
+      "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "content",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "timebox.primary",
+      "kind": "constraint",
+      "label": "Timebox",
+      "value": "one day",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "skill.level",
+      "kind": "constraint",
+      "label": "Builder skill level",
+      "value": "Beginner",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope",
+        "ux"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "answer.user",
+      "kind": "intent",
+      "label": "Who it is for",
+      "value": "me",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "answer.success",
+      "kind": "intent",
+      "label": "Success as stated",
+      "value": "the core task works end to end and survives a reload",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "the core task works end to end and survives a reload"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "name.working-title",
+      "kind": "assumption",
+      "label": "Working title (editable assumption)",
+      "value": "Build A Small Browser",
+      "source": "default",
+      "evidence": [],
+      "confidence": "low",
+      "affects": [
+        "title",
+        "screens.title",
+        "share",
+        "slug"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "look.analog-hardware",
+      "kind": "style",
+      "label": "Explicit look: Analog hardware panel",
+      "value": "Analog hardware panel: charcoal panel, amber display wells, brushed metal header strip, mono control legends, hard bevels, single status LED.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "analog synth panel with knobs"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.pack",
+      "kind": "design",
+      "label": "Style pack",
+      "value": "Analog hardware panel: A warm charcoal synth panel with amber backlit displays, brushed metal edges and a single LED status. Controls feel physical and labelled; everything sits where a hand expects it.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:aesthetic",
+      "confidence": "high",
+      "affects": [
+        "design",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.tokens",
+      "kind": "design",
+      "label": "Palette tokens",
+      "value": "ground #1E1C18, surface #2B2823, raised #36322B, ink #F2E9D8, soft #C0B59F, amber #F0A63A, led #8FD6A8, line #4C463C",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:tokens",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.contrast",
+      "kind": "design",
+      "label": "Contrast pairs",
+      "value": "ink on ground 14.11:1; ink on surface 12.18:1; soft on surface 7.24:1; amber on ground 8.28:1; ground on amber 8.28:1; ink on raised 10.57:1",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:contrast",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "accessibility"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.typography",
+      "kind": "design",
+      "label": "Typography roles",
+      "value": "Display: Archivo (SIL Open Font License); Label: JetBrains Mono (SIL Open Font License); Body: Inter (SIL Open Font License)",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:typography",
+      "confidence": "high",
+      "affects": [
+        "design.typography"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.layout",
+      "kind": "design",
+      "label": "Layout and targets",
+      "value": "Dense control surface: max-width 1200px, 12-column module grid with 12px gaps; each module has one job and one header strip. Primary values sit in amber-on-charcoal display wells; controls group in rows of related function. Knobs and sliders are only visual when they map to a real value; every control also accepts keyboard arrows and has a visible numeric field. Phone stacks modules in one column with 16px gutter and keeps 48px control targets.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:layout",
+      "confidence": "high",
+      "affects": [
+        "design.layout",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.rendering",
+      "kind": "design",
+      "label": "Rendering and material",
+      "value": "Flat charcoal plates with 1px seams and a subtle brushed-metal line texture on headers only; no gloss, no glass. Displays use monospaced digits with fixed width so values do not jitter; no glow except a 1px amber edge on active wells. Warm charcoal plastic, brushed aluminium edge strips, backlit amber LCD wells and one green status LED. Buttons have a raised bevel and a pressed inset of 1px; depth is hard, never a soft drop shadow.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:rendering",
+      "confidence": "high",
+      "affects": [
+        "design.material",
+        "design.effects"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.motion",
+      "kind": "design",
+      "label": "Motion",
+      "value": "Instant tactile feedback: 80 to 120ms press states; value changes snap with one 120ms fade. No bounce loops. Reduced motion removes the fade and keeps the numeric change immediate.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:motion",
+      "confidence": "high",
+      "affects": [
+        "design.motion"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.sound",
+      "kind": "design",
+      "label": "Sound",
+      "value": "Optional short synthesized click and relay tick under 60ms, off by default, starts after user action, mute always reachable. Never autoplay audio and never use sound as the only feedback for a change.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:sound",
+      "confidence": "high",
+      "affects": [
+        "design.sound"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.bans",
+      "kind": "design",
+      "label": "Style bans",
+      "value": "No neon purple, no glassmorphism, no gradient chrome, no generic SaaS cards. No fake knobs that do not change a real value; no decorative meters that lie. No all-caps paragraphs; caps only for control legends and short labels.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "analog-hardware:bans",
+      "confidence": "high",
+      "affects": [
+        "lint",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.data-store",
+      "kind": "system",
+      "label": "Local data store",
+      "value": "Load, validate, save and migrate the local document with schemaVersion; every write saves after the action.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:data-store",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "screens.home"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.search-filter",
+      "kind": "system",
+      "label": "Search, filter and sort",
+      "value": "Text and tag filter with sort by title or updatedAt and deterministic tie-break by id.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:search-sort",
+      "confidence": "high",
+      "affects": [
+        "screens.list"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.validation",
+      "kind": "system",
+      "label": "Validation and recovery",
+      "value": "Inline validation with plain messages; imported JSON validated before replace; corrupted data kept under a backup key.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:validation",
+      "confidence": "high",
+      "affects": [
+        "screens.form",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.export-import",
+      "kind": "system",
+      "label": "Export and import",
+      "value": "One JSON file with schema version and checksum; import validates and backs up before replacing.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:export-import",
+      "confidence": "high",
+      "affects": [
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.search-sort",
+      "kind": "algorithm",
+      "label": "Deterministic search and sort",
+      "value": "Case-insensitive filter on title, notes and tags; sort by chosen key with id tie-break.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:search-sort",
+      "confidence": "high",
+      "affects": [
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.validation",
+      "kind": "algorithm",
+      "label": "Item validation rule",
+      "value": "Title required, max 120 chars; status enum; tags trimmed and lowercase; invalid forms never save.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:validation",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.export-checksum",
+      "kind": "algorithm",
+      "label": "Export checksum rule",
+      "value": "Export includes schemaVersion and checksum; import verifies both and keeps a backup before replacement.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:export-import",
+      "confidence": "high",
+      "affects": [
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.app-data",
+      "kind": "entity",
+      "label": "AppData entity",
+      "value": "AppData { schemaVersion, items, collections, tags, views, settings } is the single stored document.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:entities",
+      "confidence": "high",
+      "affects": [
+        "data"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.item",
+      "kind": "entity",
+      "label": "Item entity",
+      "value": "Item { id, title, notes, status, tags, createdAt, updatedAt } with unique id and required title.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:entities",
+      "confidence": "high",
+      "affects": [
+        "screens.detail",
+        "screens.form"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.local-first",
+      "kind": "constraint",
+      "label": "Local-first data",
+      "value": "Version one saves on this device in IndexedDB with export/import; no accounts unless the answers ask for them.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:local-first",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.no-placeholder-data",
+      "kind": "constraint",
+      "label": "No placeholder rows",
+      "value": "Empty state explains the first action; no sample rows, fake metrics or placeholder copy ship.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:no-placeholder",
+      "confidence": "high",
+      "affects": [
+        "screens.home",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.timebox-scope",
+      "kind": "constraint",
+      "label": "Timebox scope (one day)",
+      "value": "Five screens, four systems, one item type, local save. Later: accounts, sync, multiplayer, payments, native apps.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "packRule": "generic-web-app:scope",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.home",
+      "kind": "screen",
+      "label": "Screen: Home",
+      "value": "One screen that explains Build A Small in plain words and shows the single primary action. Primary action: Open the main list or create the first item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.list",
+      "kind": "screen",
+      "label": "Screen: Main list",
+      "value": "Browse, search, filter and sort the saved items. Primary action: Select an item or create a new one. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.detail",
+      "kind": "screen",
+      "label": "Screen: Detail",
+      "value": "Show one item with every field, edit and delete with confirmation. Primary action: Edit or delete the item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.form",
+      "kind": "screen",
+      "label": "Screen: Create or edit form",
+      "value": "Create or change an item with inline validation and a visible save state. Primary action: Save the item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.settings",
+      "kind": "screen",
+      "label": "Screen: Settings",
+      "value": "Export data as JSON, import with validation, and reset with confirmation. Primary action: Export, import or reset data. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.empty",
+      "kind": "requirement",
+      "label": "Edge case: Empty data",
+      "value": "First run shows a plain empty state with one create action and no fake sample rows. Test: Fresh storage shows empty state and create form.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-1",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.corrupt-storage",
+      "kind": "requirement",
+      "label": "Edge case: Corrupted storage",
+      "value": "Keep the corrupted copy under a backup key, explain plainly, offer import or fresh start, never silently wipe. Test: Invalid JSON keeps backup key and shows recovery copy.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-2",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.long-text",
+      "kind": "requirement",
+      "label": "Edge case: Very long text",
+      "value": "Long titles and notes wrap and truncate with a full view; no overlap at 375px. Test: 400-character title renders without overflow at 375px.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-3",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.bad-import",
+      "kind": "requirement",
+      "label": "Edge case: Invalid import file",
+      "value": "Import validates schema and checksum before replacing anything and keeps a backup of the prior data. Test: Bad file shows plain error and leaves prior data intact.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-4",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.rapid-clicks",
+      "kind": "requirement",
+      "label": "Edge case: Rapid clicks and double submit",
+      "value": "Save button disables while saving; repeated clicks create one item only. Test: Double click on Save creates one record.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-5",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.keyboard",
+      "kind": "requirement",
+      "label": "Edge case: Keyboard only",
+      "value": "Every action is reachable in logical focus order with a visible focus ring. Test: Keyboard-only script creates and deletes an item.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-6",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "checkpoint.sequence",
+      "kind": "requirement",
+      "label": "Four build checkpoints with verify commands",
+      "value": "Checkpoint 1, working shell: npm run build && npm run test:e2e | Checkpoint 2, rules and data safety: npm test | Checkpoint 3, look and phone layout: npm run test:e2e | Checkpoint 4, final audit: npm test && npm run build && npm run test:e2e",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:checkpoints",
+      "confidence": "high",
+      "affects": [
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "assumption.domain-fallback",
+      "kind": "assumption",
+      "label": "Generic domain fallback (no domain specificity claimed)",
+      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "generic-web-app:fallback",
+      "confidence": "low",
+      "affects": [
+        "scope",
+        "assumptions"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "assumption.shape",
+      "kind": "assumption",
+      "label": "Product shape inferred from answers",
+      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "generic-web-app:fallback",
+      "confidence": "low",
+      "affects": [
+        "scope"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "name.working-title",
+      "label": "Working title (editable assumption)",
+      "value": "Build A Small Browser",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.domain-fallback",
+      "label": "Generic domain fallback (no domain specificity claimed)",
+      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.shape",
+      "label": "Product shape inferred from answers",
+      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    }
+  ],
+  "bans": [
+    {
+      "value": "filler",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "value": "no filler, no placeholder lessons or screens",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    }
+  ],
+  "honesty": {
+    "domainSpecificity": "no domain specificity claimed (generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed)",
+    "redirect": false
+  },
+  "conflicts": [],
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "clarifyingQuestions": [],
+  "architectureHash": "3cb8d5da04c9ef42",
+  "promptHash": "08605594d93d6420"
+}

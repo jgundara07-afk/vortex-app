@@ -17,7 +17,7 @@ export const MUSIC_ANSWERS = {
   idea: 'a local music library for my vinyl rips',
   who: 'Me, a record collector with a few thousand files',
   features: 'Import folders of FLAC and MP3 files, dedupe by audio content, tag albums, show true quality (no fake lossless), play albums gapless with crossfade, build playlists, read lyrics, export notes to my Obsidian vault and expose a read-only MCP endpoint for local agents.',
-  look: 'dark calm late night',
+  look: 'moss studio, calm green-black',
   success: 'My whole collection imports once, duplicates merge by content, and gapless albums have no gaps.',
   antiVision: 'No fake lossless claims, no title-only dedupe, no filler',
   skill: 'Builder',

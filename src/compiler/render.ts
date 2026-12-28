@@ -233,6 +233,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
       ? d.references.map((r) => `- ${r.name}: ${r.role}. Traits known: ${r.traitsKnown ? 'yes, from the user' : 'no, traits unknown'}. Editable assumption: ${r.assumption ?? 'none'}. Do-not-clone rule: ${r.doNotClone}`)
       : ['- No named references in the answers. No invented references.']),
     `Design bans: ${d.bans.join(' ')}`,
+    ...(d.compatConflicts?.length ? ['Compatibility conflicts:', ...d.compatConflicts.map((line) => `- ${line}`)] : []),
     `Screenshot checks: ${d.screenshotChecks.join(' ')}`,
   ];
 
@@ -483,6 +484,8 @@ export function renderDesignMd(graph: VortexGraph): string {
     '## Screenshot checks',
     ...d.screenshotChecks.map((line) => `- ${line}`),
     '',
+    ...(d.compatConflicts?.length ? ['## Compatibility conflicts', ...d.compatConflicts.map((line) => `- ${line}`), ''] : []),
+    ...(d.evalBrief ? ['## Eval brief', `- ${d.evalBrief.id}: ${d.evalBrief.brief}`, `- Expect: ${d.evalBrief.expect}`, ''] : []),
     '## Accessibility',
     ...d.accessibility.map((line) => `- ${line}`),
     '',

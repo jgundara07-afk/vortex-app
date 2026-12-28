@@ -74,8 +74,8 @@
         "screens": 10,
         "systems": 12,
         "lintPass": true,
-        "gates": "26/26",
-        "promptWords": 6484
+        "gates": "27/27",
+        "promptWords": 6825
       },
       "ok": true
     },
@@ -100,8 +100,8 @@
         "screens": 5,
         "systems": 4,
         "lintPass": true,
-        "gates": "26/26",
-        "promptWords": 3417
+        "gates": "27/27",
+        "promptWords": 3680
       },
       "ok": true
     },
@@ -126,8 +126,8 @@
         "screens": 5,
         "systems": 4,
         "lintPass": true,
-        "gates": "26/26",
-        "promptWords": 3415
+        "gates": "27/27",
+        "promptWords": 3756
       },
       "ok": true
     },
@@ -153,7 +153,7 @@
         "systems": 0,
         "lintPass": true,
         "gates": "18/18",
-        "promptWords": 2467
+        "promptWords": 2810
       },
       "ok": true
     }

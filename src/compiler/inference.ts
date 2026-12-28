@@ -19,7 +19,7 @@ import { musicScreensAndScope } from './packs/domain/musicLibrary.ts';
 import { bookingScreensAndScope } from './packs/domain/bookingService.ts';
 import { conflictNodes, detectConflicts, questionsFromConflicts } from './conflicts.ts';
 import { node, slugify, titleCase, type NodeDraft, type PackContext } from './packs/domain/common.ts';
-import { buildDefaultStyle, buildPixel16Bit } from './packs/style/index.ts';
+import { buildStylePack, chooseStylePack } from './packs/style/index.ts';
 import { renderOutputs } from './render.ts';
 
 function firstSignal(signals: Signal[], prefix: string, kind?: Signal['kind']): Signal | undefined {
@@ -146,8 +146,8 @@ function explicitNodes(answers: RawAnswer[], signals: Signal[]): DecisionNode[] 
   return out;
 }
 
-function styleNodes(design: DesignGraph, pixel: boolean): DecisionNode[] {
-  const source = pixel ? 'style-pack' : 'default';
+function styleNodes(design: DesignGraph, styled: boolean): DecisionNode[] {
+  const source = styled ? 'style-pack' : 'default';
   const rule = (id: string) => `${design.packId}:${id}`;
   const hex = design.tokens.map((t) => `${t.name} ${t.hex}`).join(', ');
   return [
@@ -163,13 +163,19 @@ function styleNodes(design: DesignGraph, pixel: boolean): DecisionNode[] {
   ];
 }
 
-function styleExplicitNodes(signals: Signal[], design: DesignGraph): DecisionNode[] {
+function styleExplicitNodes(signals: Signal[], design: DesignGraph, answers: RawAnswer[]): DecisionNode[] {
   const out: DecisionNode[] = [];
   const pixel = firstSignal(signals, 'style:pixel-16bit', 'style');
   if (pixel) {
     out.push(node({ id: 'look.pixel-16bit', kind: 'style', label: 'Explicit pixel 16-bit look', value: 'Simple pixel art at Super Nintendo or Sega Genesis peak: pixel tiles and sprites, limited palette, chunky HUD, pixel display type with readable body, frame-stepped motion, chiptune sound.', source: 'explicit', evidence: pixel.evidence[0], affects: ['design', 'style.pack'], echo: false }));
   }
   const mood = firstSignal(signals, 'mood:happy');
+  if (design.packId !== 'pixel-16bit' && design.packId !== 'default-clean' && !out.some((n) => n.id === `look.${design.packId}`)) {
+    const selection = chooseStylePack(answers);
+    if (selection.packId === design.packId && selection.quote && selection.answerId) {
+      out.push(node({ id: `look.${design.packId}`, kind: 'style', label: `Explicit look: ${design.aestheticName}`, value: `${design.aestheticName}: ${design.traits.join(', ')}.`, source: 'explicit', evidence: { answerId: selection.answerId as RawAnswer['id'], quote: selection.quote }, affects: ['design', 'style.pack'], echo: false }));
+    }
+  }
   if (design.packId === 'pixel-16bit') {
     out.push(node({ id: 'assumption.mood', kind: 'assumption', label: 'Default visual mood (not user intent)', value: 'Visual mood default: an original 16-bit cavern kingdom of deep teal, purple stone, amber light, red banners, glowing crystals and friendly monsters, in the spirit of a late-game Super Mario World world such as Valley of Bowser. This specific mood is a default assumption, not a user answer. Alternatives offered in readback: bright meadow kingdom, sky observatory, undersea grotto. Adapt mood and craft only. Never copy Nintendo characters, sprites, music, logos, maps or level layouts.', source: 'default', evidence: mood?.evidence[0], confidence: 'low', affects: ['design.tokens', 'design.references'], status: 'assumption', dependsOn: ['look.pixel-16bit'] }));
   }
@@ -260,7 +266,8 @@ export function buildGraph(input: CompileInput): VortexGraph {
   architecture.titleSlug = slugify(nameValue);
   architecture.titleProvenance = typedName ? 'explicit' : 'working-title';
 
-  let design: DesignGraph = pixel ? buildPixel16Bit() : buildDefaultStyle(input.picks, input.picks?.cardName);
+  const styleId = classification.stylePackIds[0] ?? 'default-clean';
+  let design: DesignGraph = buildStylePack(styleId, input.picks, input.picks?.cardName);
   const subjectCount = signals.filter((s) => s.kind === 'subject').length;
   const resolved = detectConflicts({ signals, answers, domainPackId: classification.domainPackIds[0], stylePackId: design.packId, shape: classification.shape, timebox, design, subjectCount });
   const conflicts = resolved.conflicts;
@@ -287,17 +294,19 @@ export function buildGraph(input: CompileInput): VortexGraph {
       });
     }
     design.references = refs;
-  } else if (signals.some((s) => s.kind === 'reference' && !/named-example/.test(s.normalized))) {
-    design.references = signals
+  } else {
+    const userRefs = signals
       .filter((s) => s.kind === 'reference' && !/named-example/.test(s.normalized))
       .map((ref) => ({ name: ref.value, role: 'named by the user; traits unknown', traitsKnown: false, assumption: workingAssumptionValue([ref], ref.value), doNotClone: `Never copy ${ref.value} assets, music, logos or layouts.` }));
+    if (design.packId !== 'default-clean') design.references = [...design.references, ...userRefs];
+    else if (userRefs.length) design.references = userRefs;
   }
 
   const allNodes: DecisionNode[] = [
     ...explicitNodes(answers, signals),
     nameNode(answers, nameValue, nameProvenance),
-    ...styleExplicitNodes(signals, design),
-    ...styleNodes(design, pixel),
+    ...styleExplicitNodes(signals, design, answers),
+    ...styleNodes(design, design.packId !== 'default-clean'),
     ...packNodes,
     ...conflictNodes(conflicts),
   ];

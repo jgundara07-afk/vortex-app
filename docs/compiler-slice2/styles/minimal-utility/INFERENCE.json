@@ -1,0 +1,1200 @@
+{
+  "version": 1,
+  "fidelity": {
+    "deterministic": true,
+    "modelLane": "off",
+    "label": "Built from Vortex rules. No model lane ran."
+  },
+  "classification": {
+    "domain": "booking-service",
+    "shape": "workflow",
+    "confidence": "high",
+    "alternatives": [
+      {
+        "id": "booking-service",
+        "score": 3,
+        "confidence": "high",
+        "packShipped": true
+      },
+      {
+        "id": "productivity-tracker",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      }
+    ],
+    "domainPackIds": [
+      "booking-service"
+    ],
+    "stylePackIds": [
+      "minimal-utility"
+    ],
+    "genericFallback": false,
+    "fallbackLabel": "booking-service pack, deterministic, no model lane"
+  },
+  "name": {
+    "value": "Build A Calm Booking",
+    "provenance": "working-title",
+    "slug": "build-a-calm-booking"
+  },
+  "domainPackIds": [
+    "booking-service"
+  ],
+  "stylePackIds": [
+    "minimal-utility"
+  ],
+  "stackRecipeId": "static-web-local",
+  "counts": {
+    "nodes": 56,
+    "nonEchoNodes": 54,
+    "assumptions": 1,
+    "bans": 2,
+    "signals": 8
+  },
+  "signals": [
+    {
+      "id": "sig.1",
+      "kind": "intent",
+      "value": "booking service",
+      "normalized": "domain:booking-service",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "Build a calm booking tool for a small clinic in a minimal utility look with white sheets and one forest green action"
+        }
+      ]
+    },
+    {
+      "id": "sig.2",
+      "kind": "user",
+      "value": "me",
+      "normalized": "user:primary",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me"
+        }
+      ]
+    },
+    {
+      "id": "sig.3",
+      "kind": "style",
+      "value": "minimal utility scandinavian calm",
+      "normalized": "look-cue:minimal utility scandina",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "minimal utility scandinavian calm"
+        }
+      ]
+    },
+    {
+      "id": "sig.4",
+      "kind": "success",
+      "value": "the core task works end to end and survives a reload",
+      "normalized": "success:line",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "the core task works end to end and survives a reload"
+        }
+      ]
+    },
+    {
+      "id": "sig.5",
+      "kind": "ban",
+      "value": "filler",
+      "normalized": "ban:no filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.6",
+      "kind": "ban",
+      "value": "no filler, no placeholder lessons or screens",
+      "normalized": "ban:filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.7",
+      "kind": "skill",
+      "value": "Beginner",
+      "normalized": "skill:beginner",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ]
+    },
+    {
+      "id": "sig.8",
+      "kind": "timebox",
+      "value": "one day",
+      "normalized": "timebox:one day",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent.booking-service",
+      "kind": "intent",
+      "label": "Booking service intent",
+      "value": "A single-shop booking service with timezone-correct availability, a conflict guard and clear policy terms.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "Build a calm booking tool for a small clinic in a minimal utility look with white sheets and one forest green action"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "classification",
+        "core-loop",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.filler",
+      "kind": "ban",
+      "label": "No filler ban",
+      "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "content",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "timebox.primary",
+      "kind": "constraint",
+      "label": "Timebox",
+      "value": "one day",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "skill.level",
+      "kind": "constraint",
+      "label": "Builder skill level",
+      "value": "Beginner",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope",
+        "ux"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "answer.user",
+      "kind": "intent",
+      "label": "Who it is for",
+      "value": "me",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "answer.success",
+      "kind": "intent",
+      "label": "Success as stated",
+      "value": "the core task works end to end and survives a reload",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "the core task works end to end and survives a reload"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "name.working-title",
+      "kind": "assumption",
+      "label": "Working title (editable assumption)",
+      "value": "Build A Calm Booking",
+      "source": "default",
+      "evidence": [],
+      "confidence": "low",
+      "affects": [
+        "title",
+        "screens.title",
+        "share",
+        "slug"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "look.minimal-utility",
+      "kind": "style",
+      "label": "Explicit look: Minimal utility",
+      "value": "Minimal utility: off-white canvas, white sheets with hairline borders, forest green action, Instrument Sans headings, airy list rows, sand highlight.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "minimal utility scandinavian calm"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.pack",
+      "kind": "design",
+      "label": "Style pack",
+      "value": "Minimal utility: Soft Scandinavian calm: an off-white canvas, quiet grey-green ink, one forest accent and precise spacing. Every element earns its place, and nothing decorative competes with the task.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:aesthetic",
+      "confidence": "high",
+      "affects": [
+        "design",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.tokens",
+      "kind": "design",
+      "label": "Palette tokens",
+      "value": "ground #F5F6F3, surface #FFFFFF, ink #1C2320, soft #55605B, accent #2F6F5E, sand #EDE7DB, line #DCE1DD",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:tokens",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.contrast",
+      "kind": "design",
+      "label": "Contrast pairs",
+      "value": "ink on ground 14.77:1; ink on surface 16.02:1; soft on surface 6.54:1; accent on surface 5.91:1; ink on sand 13.01:1",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:contrast",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "accessibility"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.typography",
+      "kind": "design",
+      "label": "Typography roles",
+      "value": "Display: Instrument Sans (SIL Open Font License); Body: Inter (SIL Open Font License); Label: IBM Plex Mono (SIL Open Font License)",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:typography",
+      "confidence": "high",
+      "affects": [
+        "design.typography"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.layout",
+      "kind": "design",
+      "label": "Layout and targets",
+      "value": "Quiet single column or two-column utility layout: max-width 1120px, 24px gutter, 40px section spacing. Cards use radius 10px, 1px line border and no shadow; one primary action per screen, secondary actions are plain text. Lists are airy rows with 12px vertical padding and a right-aligned action or status. Phone stacks cleanly with 20px margins, 16px body text and 48px targets.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:layout",
+      "confidence": "high",
+      "affects": [
+        "design.layout",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.rendering",
+      "kind": "design",
+      "label": "Rendering and material",
+      "value": "Flat surfaces, hairline borders and crisp text; no gradients, no glass, no shadows beyond one 1px inset on inputs. Icons are one 24px line family with 1.5px stroke. Matte paper and soft-touch white panels; one warm sand highlight and one forest accent. Selected states use a sand fill plus an accent left bar, not glow.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:rendering",
+      "confidence": "high",
+      "affects": [
+        "design.material",
+        "design.effects"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.motion",
+      "kind": "design",
+      "label": "Motion",
+      "value": "150 to 220ms fades and 4px slides; no decorative loops. Reduced motion removes the slide and keeps an instant state change.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:motion",
+      "confidence": "high",
+      "affects": [
+        "design.motion"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.sound",
+      "kind": "design",
+      "label": "Sound",
+      "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:sound",
+      "confidence": "high",
+      "affects": [
+        "design.sound"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.bans",
+      "kind": "design",
+      "label": "Style bans",
+      "value": "No gradient buttons, no glassmorphism, no card shadow stacks and no purple. No decorative illustrations, no stock photos of people and no emoji as interface icons. No more than two font families visible on one screen.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "minimal-utility:bans",
+      "confidence": "high",
+      "affects": [
+        "lint",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.availability-engine",
+      "kind": "system",
+      "label": "Availability and slot engine",
+      "value": "Slots from working hours, duration, buffers, blocked time and active bookings, in shop IANA timezone and shown in customer timezone; DST gap skipped and overlap doubled with offsets.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:availability",
+      "confidence": "high",
+      "affects": [
+        "screens.availability",
+        "entities.slot"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.slot-generation",
+      "kind": "algorithm",
+      "label": "Slot generation rule",
+      "value": "Step by duration plus bufferAfter inside each working window; remove blocked and active booking overlaps including bufferBefore; at least 4 hours from now; UTC instants with zone display.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:availability",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.timezone-correctness",
+      "kind": "algorithm",
+      "label": "Timezone correctness rule",
+      "value": "Store UTC ISO instants and IANA zone names; working hours are shop local; display in customer zone and name the shop zone; never trust the device offset.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:timezone",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "screens.confirmation"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.conflict-guard",
+      "kind": "system",
+      "label": "Booking conflict guard",
+      "value": "Overlap rule per staff member with reservation unique key and optimistic version check inside one transaction; UI pre-check is never trusted.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:conflict",
+      "confidence": "high",
+      "affects": [
+        "screens.booking",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.conflict-rule",
+      "kind": "algorithm",
+      "label": "Conflict rule",
+      "value": "Conflict when same staff and [startUtc, endUtc) ranges overlap with an active booking or blocked time; buffers extend occupied range.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:conflict",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.last-seat",
+      "kind": "algorithm",
+      "label": "Last-seat concurrency rule",
+      "value": "Parallel holds: exactly one commits; the other gets 409 with the next three open slots; no overlapping confirmed rows.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:last-seat",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.hold-expiry",
+      "kind": "algorithm",
+      "label": "Hold expiry rule",
+      "value": "Ten-minute hold; expired hold releases the seat only when no verified payment exists; late payment is refunded or offered the next slot.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:last-seat",
+      "confidence": "high",
+      "affects": [
+        "edge.hold-expiry"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.reminder-scheduler",
+      "kind": "system",
+      "label": "Reminder scheduler",
+      "value": "Two idempotent reminders per confirmed booking at 24 hours and 2 hours before in customer timezone; opt-out respected; quiet hours 21:00 to 08:00 shift to 08:00 or skip.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:reminders",
+      "confidence": "high",
+      "affects": [
+        "screens.reminders",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.reminder-schedule",
+      "kind": "algorithm",
+      "label": "Reminder schedule rule",
+      "value": "Key bookingId + window; shift quiet-hours sends to 08:00 local; skip if opt-out or shifted time passes start; never duplicate on repeated confirm.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:reminders",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.cancellation-policy",
+      "kind": "system",
+      "label": "Cancellation policy engine",
+      "value": "Policy version copied to each booking; free cancellation until cut-off, late fee after, no-show fee, refund via provider when due.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:cancellation",
+      "confidence": "high",
+      "affects": [
+        "screens.manage",
+        "screens.policies"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.cancellation-policy",
+      "kind": "algorithm",
+      "label": "Cancellation and refund rule",
+      "value": "hoursBefore = (startUtc - now)/3600000; free at or before cut-off; else late fee; no-show fee; refund = paid - charge.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:cancellation",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.payment-boundary",
+      "kind": "system",
+      "label": "Payment boundary and deposit handoff",
+      "value": "Never collect, transmit or store card numbers, expiry or CVC; provider hosted checkout; store only session id, amount, currency, status; confirmed and refunded only from verified idempotent webhooks.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:payment-boundary",
+      "confidence": "high",
+      "affects": [
+        "screens.handoff",
+        "entities.payment-intent"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.payment-boundary-rule",
+      "kind": "algorithm",
+      "label": "Payment boundary rule",
+      "value": "No card fields anywhere; checkout session stored by id only; webhook signature verified, eventId deduped, status rank pending < paid < refunded; cardNumber key rejected with 400 and never logged.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:payment-boundary",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.admin-agenda",
+      "kind": "system",
+      "label": "Owner agenda",
+      "value": "Day and week view in shop timezone; done and no-show are audit events, never deletes.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:agenda",
+      "confidence": "high",
+      "affects": [
+        "screens.agenda"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.no-card-data",
+      "kind": "constraint",
+      "label": "No card data in the app",
+      "value": "Card data never enters the app; the provider hosted page collects it; the app stores only a session id and status.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:payment-boundary",
+      "confidence": "high",
+      "affects": [
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.timebox-scope",
+      "kind": "constraint",
+      "label": "Timebox scope (one day)",
+      "value": "Full pilot scope: 10 screens, 8 algorithms, reminders, policy versions, owner agenda.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "packRule": "booking-service:scope",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.services",
+      "kind": "screen",
+      "label": "Screen: Services and staff",
+      "value": "List services with duration, buffer, price and the staff who can deliver them. The owner can add, edit or archive each one. Primary action: Pick a service to start a booking. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.availability",
+      "kind": "screen",
+      "label": "Screen: Availability calendar",
+      "value": "Show open slots per staff member for the chosen day and service, rendered in the customer timezone with the shop timezone named. Primary action: Pick an open slot. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.booking",
+      "kind": "screen",
+      "label": "Screen: Booking form",
+      "value": "Collect the customer name, contact for reminders and optional note, then hold the chosen slot with a short expiry while payment (if any) completes. Primary action: Hold the slot and continue. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.payments",
+      "kind": "screen",
+      "label": "Screen: Payment boundary status",
+      "value": "Show the provider checkout status for this booking: pending, paid, failed or refunded. No card data is shown or stored. Primary action: Retry the provider handoff if the checkout failed. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.handoff",
+      "kind": "screen",
+      "label": "Screen: Deposit checkout handoff",
+      "value": "Show the deposit amount and hand off to the payment provider hosted checkout page; this app never sees a card number. Primary action: Continue to the provider hosted checkout. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.confirmation",
+      "kind": "screen",
+      "label": "Screen: Confirmation",
+      "value": "Confirm the booking with date, time, timezone, staff, address and the cancellation policy summary. Primary action: Add to calendar or open the booking link. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.manage",
+      "kind": "screen",
+      "label": "Screen: Manage booking",
+      "value": "Open a booking from its secure link to reschedule or cancel under the policy that applied when it was booked. Primary action: Reschedule or cancel. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.reminders",
+      "kind": "screen",
+      "label": "Screen: Reminders",
+      "value": "Show scheduled reminders for each booking and let the customer opt out or change the contact channel. Primary action: Send a test reminder or change the reminder channel. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.agenda",
+      "kind": "screen",
+      "label": "Screen: Owner agenda",
+      "value": "Day and week agenda for the owner with bookings, blocked time, no-shows and quick actions to mark done or no-show. Primary action: Mark a booking done, no-show or canceled. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.policies",
+      "kind": "screen",
+      "label": "Screen: Cancellation policy editor",
+      "value": "Edit the cancellation window, deposit rule, refund rule and no-show fee as versioned policy text. Primary action: Save a new policy version. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.settings",
+      "kind": "screen",
+      "label": "Screen: Settings",
+      "value": "Working hours, buffers, timezone, staff, provider connection status and data export. Primary action: Save settings or export bookings as JSON. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.last-seat-race",
+      "kind": "requirement",
+      "label": "Edge case: Two customers take the last seat at the same time",
+      "value": "Exactly one request wins. The other gets a 409 conflict, a plain message and the next three open slots. No overlapping confirmed bookings exist after the race. Test: tests/lastSeat.test.ts fires two parallel holds; exactly one succeeds and zero overlap rows exist.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.dst-spring-forward",
+      "kind": "requirement",
+      "label": "Edge case: DST spring forward gap",
+      "value": "A local time that does not exist on the spring-forward day is skipped, never silently shifted into a wrong slot. Test: Europe/London 2026-03-29 01:30 does not appear as a slot; 03:00 and later do.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.dst-fall-back",
+      "kind": "requirement",
+      "label": "Edge case: DST fall back repeated hour",
+      "value": "The repeated local hour yields both UTC instants, each labelled with its offset, so customers do not book the wrong one. Test: Europe/London 2026-10-25 01:30 produces two slots with +01:00 and +00:00 labels.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.customer-timezone",
+      "kind": "requirement",
+      "label": "Edge case: Customer in another timezone",
+      "value": "Slots are stored in UTC and rendered in the customer timezone with the shop timezone named beside them. A customer travelling sees the correct local time. Test: Shop Europe/London, customer America/New_York: 10:00 London shows 05:00 New York in winter.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.double-submit",
+      "kind": "requirement",
+      "label": "Edge case: Double submit and double click",
+      "value": "The confirm button disables while a hold is in flight and the reservation key is unique, so a double click creates one booking. Test: Two rapid submits result in one booking and one 409 or idempotent 200.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.hold-expiry",
+      "kind": "requirement",
+      "label": "Edge case: Hold expires during checkout",
+      "value": "A hold that expires without a verified payment releases the seat and marks the booking expired; a late payment is refunded or offered the next open slot, never silently kept. Test: Expired hold frees the slot; late paid webhook triggers refund or rebook flow.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.duplicate-webhook",
+      "kind": "requirement",
+      "label": "Edge case: Duplicate or out-of-order payment webhooks",
+      "value": "Webhook events are idempotent by event id, and status only moves forward by rank: pending, paid, refunded. A late pending event never overwrites paid. Test: Replaying paid twice and then pending keeps status paid and confirms once.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.card-data-attempt",
+      "kind": "requirement",
+      "label": "Edge case: Card data posted to the app",
+      "value": "The app has no card fields. Any request that includes a card number, expiry or CVC key is rejected with 400 and never logged with the value; the customer is sent to the provider hosted page. Test: Posting cardNumber returns 400 and logs contain no digits of the value.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.reminder-bad-contact",
+      "kind": "requirement",
+      "label": "Edge case: Bad or missing reminder contact",
+      "value": "A booking without email or phone still works; reminder jobs are skipped with a plain status, never blocking confirmation. Test: Booking with no contact confirms with reminders marked skipped.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.quiet-hours",
+      "kind": "requirement",
+      "label": "Edge case: Reminder falls in quiet hours",
+      "value": "A 2-hour reminder that would send at 23:00 local shifts to 08:00 local; if that passes the start time it is skipped with a reason. Test: Booking at 00:30 local: 2-hour reminder moves to 08:00 only if before start, else skipped.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.policy-change",
+      "kind": "requirement",
+      "label": "Edge case: Policy changes after booking",
+      "value": "Each booking stores the policy version it was made under, so later edits never change the terms of an existing booking. Test: Booking under v1 then policy v2 saved: cancel still uses v1 numbers.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.staff-block",
+      "kind": "requirement",
+      "label": "Edge case: Staff blocks time or is sick",
+      "value": "Blocking time removes affected free slots; existing bookings stay and show a conflict flag for the owner to reschedule or cancel under policy. Test: Blocked range hides slots and flags overlapping booking on the agenda.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "booking-service:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "name.working-title",
+      "label": "Working title (editable assumption)",
+      "value": "Build A Calm Booking",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    }
+  ],
+  "bans": [
+    {
+      "value": "filler",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "value": "no filler, no placeholder lessons or screens",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    }
+  ],
+  "honesty": {
+    "domainSpecificity": "domain pack: booking-service",
+    "redirect": false
+  },
+  "conflicts": [],
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "clarifyingQuestions": [],
+  "architectureHash": "76a7c79d4373d39b",
+  "promptHash": "360001416cd7042a"
+}

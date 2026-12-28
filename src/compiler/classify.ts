@@ -4,9 +4,10 @@
 // idea, gets the honest generic-web-app label with "no domain specificity claimed".
 import type { Classification, ClassificationLabel, Confidence, RawAnswer, Signal } from './types.ts';
 import { hasSignal } from './signals.ts';
+import { chooseStylePack } from './packs/style/index.ts';
 
 export const SHIPPED_DOMAIN_PACKS = ['learning-game', 'music-library', 'booking-service', 'generic-web-app'] as const;
-export const SHIPPED_STYLE_PACKS = ['pixel-16bit', 'default-clean'] as const;
+export const SHIPPED_STYLE_PACKS = ['pixel-16bit', 'red-black-beige', 'analog-hardware', 'editorial-paper', 'dark-calm', 'bright-playful', 'brutalist', 'minimal-utility', 'cinematic', 'handmade', 'retro-computer', 'swiss-editorial', 'default-clean'] as const;
 
 const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[] }> = [
   { id: 'learning-game', patterns: [/\bteach|learn|study|study\w*|lesson|tutor|educat\w*|quiz\w*\b/i, /\b(game|playable|arcade|quest|level)\b/i] },
@@ -91,7 +92,7 @@ export function classify(answers: RawAnswer[], signals: Signal[]): Classificatio
       confidence: 'high',
       alternatives: [{ id: 'non-software', score: 3, confidence: 'high', packShipped: false }],
       domainPackIds: ['generic-web-app'],
-      stylePackIds: fallbackStylePack(signals),
+      stylePackIds: fallbackStylePack(signals, answers),
       genericFallback: true,
       fallbackLabel: 'generic-web-app honest fallback (non-software idea): no domain specificity claimed; redirect block, not an app',
     };
@@ -132,12 +133,14 @@ export function classify(answers: RawAnswer[], signals: Signal[]): Classificatio
     confidence: topScore >= 3 ? 'high' : topScore >= 2 ? 'medium' : 'low',
     alternatives,
     domainPackIds,
-    stylePackIds: fallbackStylePack(signals),
+    stylePackIds: fallbackStylePack(signals, answers),
     genericFallback,
     fallbackLabel,
   };
 }
 
-function fallbackStylePack(signals: Signal[]): string[] {
-  return hasSignal(signals, 'style', 'style:pixel-16bit') ? ['pixel-16bit'] : ['default-clean'];
+function fallbackStylePack(signals: Signal[], answers: RawAnswer[]): string[] {
+  if (hasSignal(signals, 'style', 'style:pixel-16bit')) return ['pixel-16bit'];
+  const chosen = chooseStylePack(answers);
+  return [chosen.packId];
 }

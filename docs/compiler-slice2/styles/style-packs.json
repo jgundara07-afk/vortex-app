@@ -1,0 +1,1175 @@
+{
+  "label": "Gate 1 slice 2 turn 2 style packs. Deterministic compiler output only. No model lane ran. Reference records and eval briefs are fixtures, not live lookups.",
+  "count": {
+    "shipped": 12,
+    "pixelPlusSpecs": [
+      "pixel-16bit",
+      "red-black-beige",
+      "analog-hardware",
+      "editorial-paper",
+      "dark-calm",
+      "bright-playful",
+      "brutalist",
+      "minimal-utility",
+      "cinematic",
+      "handmade",
+      "retro-computer",
+      "swiss-editorial"
+    ]
+  },
+  "selectionFixtures": {
+    "negation": "minimal-utility",
+    "ambiguous": "default-clean",
+    "pixelWins": "pixel-16bit",
+    "noCue": "default-clean"
+  },
+  "golden": {
+    "stylePack": "pixel-16bit",
+    "lintPass": true,
+    "gates": "28/28"
+  },
+  "packs": [
+    {
+      "id": "red-black-beige",
+      "name": "Red-black-beige reliquary",
+      "palette": "Reliquary red, black and beige",
+      "fonts": [
+        "Display: Fraunces",
+        "Body: Inter",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "beige-ground",
+          "hex": "#EFE3CE"
+        },
+        {
+          "name": "beige-surface",
+          "hex": "#F7EFDF"
+        },
+        {
+          "name": "ink",
+          "hex": "#171311"
+        },
+        {
+          "name": "soft",
+          "hex": "#4A3B31"
+        },
+        {
+          "name": "red",
+          "hex": "#A11B1B"
+        },
+        {
+          "name": "red-deep",
+          "hex": "#6E1111"
+        },
+        {
+          "name": "line",
+          "hex": "#C8B69A"
+        },
+        {
+          "name": "cream",
+          "hex": "#FFF7E8"
+        }
+      ],
+      "contrastPairs": [
+        "ink on beige-ground 14.55:1",
+        "ink on beige-surface 16.14:1",
+        "soft on beige-surface 9.37:1",
+        "red on beige-surface 6.83:1",
+        "cream on red 7.34:1",
+        "ink on beige-ground 14.55:1"
+      ],
+      "references": [
+        {
+          "name": "Museum reliquary labels and catalogue cards (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any museum label, logo, object photograph or catalogue page."
+        },
+        {
+          "name": "Antique wax seals and stamped archival paper (material)",
+          "role": "style reference record, category material",
+          "doNotClone": "Do not copy any historic seal, coat of arms or stamp design."
+        },
+        {
+          "name": "Editorial exhibition catalogue spreads with wide margins (layout)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any catalogue layout, photograph or text."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 2,
+        "sound": 1,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No purple, no violet, no neon, no gradient meshes and no glassmorphism.",
+        "No rounded pill buttons, no generic SaaS card grid, no stock illustration people.",
+        "Red is never body text on beige and never a large background wash; it stays a seal or accent."
+      ],
+      "compatConflicts": [
+        "Explicit colour ban on red, beige, black or cream: explicit ban wins, the pack token swaps to a neutral safe token and the wording is scrubbed.",
+        "Requests for neon, cyberpunk, high-energy play or dense dashboards: style pack yields to an explicit conflicting look request; use pixel-16bit or bright-playful when the user names that look.",
+        "Booking or commerce domains that ask for a bright transactional palette: domain keeps its functional screens; colour stays reliquary unless the user asks otherwise."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the page is beige paper with black serif display, one red seal at most and visible hairline rules.",
+        "No purple, no glass blur, no gradient, no pill buttons, no card grid.",
+        "Body text is ink or soft on beige and measures 4.5:1 or better; 375 layout keeps body at 16px or larger."
+      ],
+      "evalBrief": {
+        "id": "red-black-beige-music-reliquary",
+        "brief": "Build a private music library with the look of a red, black and beige museum reliquary: albums treated as objects, one red seal action, serif display, quiet catalogue labels.",
+        "expect": "Beige paper ground, ink on beige body pairs, one red accent, Fraunces display, IBM Plex Mono labels, no purple or glass, library identity and playback intact."
+      },
+      "evalRun": {
+        "domainPack": "music-library",
+        "stylePack": "red-black-beige",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 6227
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "analog-hardware",
+      "name": "Analog hardware panel",
+      "palette": "Synth panel charcoal and amber",
+      "fonts": [
+        "Display: Archivo",
+        "Label: JetBrains Mono",
+        "Body: Inter"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#1E1C18"
+        },
+        {
+          "name": "surface",
+          "hex": "#2B2823"
+        },
+        {
+          "name": "raised",
+          "hex": "#36322B"
+        },
+        {
+          "name": "ink",
+          "hex": "#F2E9D8"
+        },
+        {
+          "name": "soft",
+          "hex": "#C0B59F"
+        },
+        {
+          "name": "amber",
+          "hex": "#F0A63A"
+        },
+        {
+          "name": "led",
+          "hex": "#8FD6A8"
+        },
+        {
+          "name": "line",
+          "hex": "#4C463C"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 14.11:1",
+        "ink on surface 12.18:1",
+        "soft on surface 7.24:1",
+        "amber on ground 8.28:1",
+        "ground on amber 8.28:1",
+        "ink on raised 10.57:1"
+      ],
+      "references": [
+        {
+          "name": "1970s-80s analog synthesizer front panels (hardware)",
+          "role": "style reference record, category hardware",
+          "doNotClone": "Do not copy any synthesizer logo, panel layout exactly, knob design or product name."
+        },
+        {
+          "name": "Laboratory bench instruments with backlit readouts (hardware)",
+          "role": "style reference record, category hardware",
+          "doNotClone": "Do not copy any instrument brand, dial artwork or housing."
+        },
+        {
+          "name": "Technical patch-sheet forms with mono labels (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any form layout, logo or text."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 2,
+        "sound": 2,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No neon purple, no glassmorphism, no gradient chrome, no generic SaaS cards.",
+        "No fake knobs that do not change a real value; no decorative meters that lie.",
+        "No all-caps paragraphs; caps only for control legends and short labels."
+      ],
+      "compatConflicts": [
+        "Explicit ban on amber, charcoal or dark backgrounds: explicit ban wins; token swaps to safe neutral and wording is scrubbed.",
+        "Light-only editorial or paper look requests: explicit look wins; choose editorial-paper or red-black-beige instead.",
+        "Learning game with pixel-16bit intent: pixel-16bit wins for game art; analog-hardware applies only to a tool or control surface."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the surface is warm charcoal with amber display wells, mono control legends and hard bevels.",
+        "No purple, no glass, no gradient chrome, no fake controls.",
+        "Every control label meets 4.5:1 on its plate and stays legible at 375 with 48px targets."
+      ],
+      "evalBrief": {
+        "id": "analog-hardware-synth-tool",
+        "brief": "Build a small browser synth patch tool where every knob maps to a real audio parameter, in the look of an analog hardware panel.",
+        "expect": "Charcoal panel, amber display values, mono control legends, keyboard-adjustable knobs, no fake controls, no purple glass."
+      },
+      "evalRun": {
+        "domainPack": "generic-web-app",
+        "stylePack": "analog-hardware",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 3782
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "editorial-paper",
+      "name": "Editorial paper",
+      "palette": "Editorial paper and ink blue",
+      "fonts": [
+        "Display: Fraunces",
+        "Body: Source Serif 4",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#F3EFE5"
+        },
+        {
+          "name": "surface",
+          "hex": "#FFFDF7"
+        },
+        {
+          "name": "ink",
+          "hex": "#171614"
+        },
+        {
+          "name": "soft",
+          "hex": "#55514A"
+        },
+        {
+          "name": "accent",
+          "hex": "#1D4E5F"
+        },
+        {
+          "name": "stamp",
+          "hex": "#8C2F24"
+        },
+        {
+          "name": "line",
+          "hex": "#D9D1C2"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 15.75:1",
+        "ink on surface 17.78:1",
+        "soft on surface 7.76:1",
+        "accent on surface 8.95:1",
+        "stamp on surface 8.11:1"
+      ],
+      "references": [
+        {
+          "name": "Independent literary magazine spreads (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any magazine layout, logo, headline or photograph."
+        },
+        {
+          "name": "Modern newspaper long-form features (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any newspaper page, typeface artwork or image."
+        },
+        {
+          "name": "University press book jackets with a single stamp (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any book cover, seal or illustration."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 2,
+        "sound": 1,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No purple, no neon, no gradients, no glassmorphism and no stock hero illustration.",
+        "No centred body paragraphs, no all-caps body copy, no display serif below 24px.",
+        "No numbered badge soup, no generic SaaS feature-card grid."
+      ],
+      "compatConflicts": [
+        "Explicit ban on cream, beige, blue or paper look: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Dark-mode-only explicit requests: explicit look wins; choose dark-calm or cinematic.",
+        "Game domains needing arcade motion: editorial-paper yields to pixel-16bit when the user names pixel or game art."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the page reads as paper with a serif column, mono kickers and hairline rules.",
+        "No purple, no glass, no gradients, no card grid; body text sits at 4.5:1 or better.",
+        "Article index rows stay aligned at 375 and long titles wrap without overlap."
+      ],
+      "evalBrief": {
+        "id": "editorial-paper-reading-app",
+        "brief": "Build a reading list and notes app that looks like a daylight editorial paper magazine with serif body text and mono metadata.",
+        "expect": "Warm paper, ink body text, Fraunces headline, Source Serif 4 body, hairline index rows, one ink-blue accent, generic-web-app honesty label intact."
+      },
+      "evalRun": {
+        "domainPack": "generic-web-app",
+        "stylePack": "editorial-paper",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 3743
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "dark-calm",
+      "name": "Dark calm",
+      "palette": "Galaxy Night",
+      "fonts": [
+        "Display: Space Grotesk",
+        "Body: system-ui",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#0B0B10"
+        },
+        {
+          "name": "surface",
+          "hex": "#14121F"
+        },
+        {
+          "name": "raised",
+          "hex": "#1C1930"
+        },
+        {
+          "name": "ink",
+          "hex": "#F2F0EA"
+        },
+        {
+          "name": "soft",
+          "hex": "#B7B3C2"
+        },
+        {
+          "name": "accent",
+          "hex": "#A855F7"
+        },
+        {
+          "name": "line",
+          "hex": "#2A2738"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 17.23:1",
+        "ink on surface 16.22:1",
+        "soft on surface 9.01:1",
+        "accent on ground 4.96:1",
+        "ink on raised 14.97:1"
+      ],
+      "references": [
+        {
+          "name": "Late-night studio apps with single-accent dark surfaces (software)",
+          "role": "style reference record, category software",
+          "doNotClone": "Do not copy any app screen, logo or icon set."
+        },
+        {
+          "name": "Observatory night skies reduced to one violet signal (nature)",
+          "role": "style reference record, category nature",
+          "doNotClone": "Do not copy any photograph, star map or artwork."
+        },
+        {
+          "name": "Quiet audio player screens with a persistent mini-player (software)",
+          "role": "style reference record, category software",
+          "doNotClone": "Do not copy any player interface, brand or artwork."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 1,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No glassmorphism, no starfield background, no tactile star depth, no purple gradient mesh.",
+        "No purple-on-purple body text, no neon glow on body copy, no generic dashboard card grid.",
+        "No pill-only controls and no decorative labels smaller than 12px."
+      ],
+      "compatConflicts": [
+        "Explicit ban on purple, dark backgrounds or night look: explicit ban wins; accent swaps to a safe token and wording is scrubbed.",
+        "Explicit bright/paper look requests: explicit look wins; choose bright-playful or editorial-paper.",
+        "Pixel-16bit intent: pixel-16bit wins; dark-calm never adds pixel art or chiptune."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the ground is #0B0B10, panels are #14121F and ink is #F2F0EA with a single #A855F7 accent.",
+        "No glass blur, no starfield, no star depth, no gradient mesh, no stock space photo.",
+        "Body text meets 4.5:1 or better on both ground and surface; Space Grotesk headings and mono labels are visible."
+      ],
+      "evalBrief": {
+        "id": "dark-calm-booking-tool",
+        "brief": "Build a calm booking tool for a small studio in a dark calm night look with one violet accent and quiet panels.",
+        "expect": "Galaxy Night tokens, Space Grotesk headings, IBM Plex Mono labels, one violet accent, matte panels, booking engine and payment boundary intact."
+      },
+      "evalRun": {
+        "domainPack": "booking-service",
+        "stylePack": "dark-calm",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 6552
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "bright-playful",
+      "name": "Bright playful",
+      "palette": "Sunny pop coral and teal",
+      "fonts": [
+        "Display: Nunito",
+        "Body: Nunito",
+        "Label: Archivo"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#FFF6E5"
+        },
+        {
+          "name": "surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "ink",
+          "hex": "#2B1B3D"
+        },
+        {
+          "name": "soft",
+          "hex": "#5C4A70"
+        },
+        {
+          "name": "coral",
+          "hex": "#D6336C"
+        },
+        {
+          "name": "sun",
+          "hex": "#FFC857"
+        },
+        {
+          "name": "teal",
+          "hex": "#0E9F8E"
+        },
+        {
+          "name": "line",
+          "hex": "#F0D9B5"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 14.75:1",
+        "ink on surface 15.83:1",
+        "soft on surface 7.87:1",
+        "coral on surface 4.62:1",
+        "ink on sun 10.29:1",
+        "ink on teal 4.80:1"
+      ],
+      "references": [
+        {
+          "name": "Children’s activity-book spreads with rounded shapes (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any book illustration, character, mascot or logo."
+        },
+        {
+          "name": "Toy packaging panels with sun and sky accents (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any packaging, logo, mascot or product art."
+        },
+        {
+          "name": "Beginner learning apps with one clear action per screen (software)",
+          "role": "style reference record, category software",
+          "doNotClone": "Do not copy any app screen, icon or character."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 2,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No purple SaaS gradients, no glassmorphism, no dark heavy chrome and no anxiety-red error states.",
+        "No stock illustration people, no 3D blobs and no more than two accent colours per screen.",
+        "No all-caps paragraphs and no tiny low-contrast labels on yellow."
+      ],
+      "compatConflicts": [
+        "Explicit ban on pink, coral, yellow or bright colours: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Explicit dark, cinematic or brutalist look: explicit look wins; use the named pack.",
+        "Serious safety-critical domains (payments, medical): playful accents yield to clear neutral status colours; keep the layout but reduce motion and colour count."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the screen is warm cream with white cards, one coral action and a sun badge where relevant.",
+        "No purple gradient, no glass blur, no dark chrome, no stock illustration people.",
+        "All text meets 4.5:1 or better and body stays 16px or larger at 375."
+      ],
+      "evalBrief": {
+        "id": "bright-playful-booking-tool",
+        "brief": "Build a friendly barber booking page for a neighbourhood shop in a bright playful look with rounded cards and one coral action.",
+        "expect": "Warm cream ground, white rounded cards, coral primary button, Nunito type, kind wording, booking engine, reminders and payment boundary intact."
+      },
+      "evalRun": {
+        "domainPack": "booking-service",
+        "stylePack": "bright-playful",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 6609
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "brutalist",
+      "name": "Brutalist poster",
+      "palette": "Concrete, black and signal orange",
+      "fonts": [
+        "Display: Archivo Black",
+        "Body: Archivo",
+        "Label: JetBrains Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#EDE9DF"
+        },
+        {
+          "name": "surface",
+          "hex": "#FAF7EF"
+        },
+        {
+          "name": "ink",
+          "hex": "#0E0E0E"
+        },
+        {
+          "name": "soft",
+          "hex": "#333333"
+        },
+        {
+          "name": "signal",
+          "hex": "#FF3B00"
+        },
+        {
+          "name": "blue",
+          "hex": "#1F3CFF"
+        },
+        {
+          "name": "line",
+          "hex": "#3A3A3A"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 15.92:1",
+        "ink on surface 18.03:1",
+        "soft on surface 11.80:1",
+        "signal on surface 3.34:1",
+        "blue on surface 6.23:1"
+      ],
+      "references": [
+        {
+          "name": "Brutalist architecture posters with exposed grids (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any poster layout, artist work, photograph or logo."
+        },
+        {
+          "name": "Photocopied punk flyers with hard type blocks (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any flyer artwork, band logo or image."
+        },
+        {
+          "name": "Concrete brutalist stairwells and structural seams (architecture)",
+          "role": "style reference record, category architecture",
+          "doNotClone": "Do not copy any building photograph or architect work."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 1,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No rounded cards, no soft drop shadows, no glassmorphism and no gradients.",
+        "No purple, no pastel washes, no stock photography of people, no centred marketing prose.",
+        "Signal orange is never body text and never used for success or calm states."
+      ],
+      "compatConflicts": [
+        "Explicit ban on orange, black or grey: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Requests for calm, luxury or soft friendliness: explicit look wins; choose minimal-utility, cinematic or editorial-paper.",
+        "Pixel-16bit game intent: pixel-16bit wins for game art; brutalist applies to posters, tools and content sites only."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the grid and heavy black rules are visible, headings are oversized and buttons are square.",
+        "No rounded cards, no soft shadows, no glass, no gradients, no purple.",
+        "Body text meets 4.5:1 or better; signal orange is only large or non-text."
+      ],
+      "evalBrief": {
+        "id": "brutalist-poster-tool",
+        "brief": "Build a landing page for a local record fair in a brutalist poster look with exposed grid rules, oversized headlines and one signal orange block.",
+        "expect": "Exposed grid, heavy rules, Archivo Black headlines, square buttons, no rounded corners or shadows, generic-web-app label intact."
+      },
+      "evalRun": {
+        "domainPack": "generic-web-app",
+        "stylePack": "brutalist",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 3730
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "minimal-utility",
+      "name": "Minimal utility",
+      "palette": "Calm utility paper and forest",
+      "fonts": [
+        "Display: Instrument Sans",
+        "Body: Inter",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#F5F6F3"
+        },
+        {
+          "name": "surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "ink",
+          "hex": "#1C2320"
+        },
+        {
+          "name": "soft",
+          "hex": "#55605B"
+        },
+        {
+          "name": "accent",
+          "hex": "#2F6F5E"
+        },
+        {
+          "name": "sand",
+          "hex": "#EDE7DB"
+        },
+        {
+          "name": "line",
+          "hex": "#DCE1DD"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 14.77:1",
+        "ink on surface 16.02:1",
+        "soft on surface 6.54:1",
+        "accent on surface 5.91:1",
+        "ink on sand 13.01:1"
+      ],
+      "references": [
+        {
+          "name": "Scandinavian public-service forms and wayfinding (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any agency form, sign system or logo."
+        },
+        {
+          "name": "Japanese stationery planner layouts (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any planner page, illustration or brand."
+        },
+        {
+          "name": "Calm utility apps with borderless white sheets (software)",
+          "role": "style reference record, category software",
+          "doNotClone": "Do not copy any app screen or icon set."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 1,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No gradient buttons, no glassmorphism, no card shadow stacks and no purple.",
+        "No decorative illustrations, no stock photos of people and no emoji as interface icons.",
+        "No more than two font families visible on one screen."
+      ],
+      "compatConflicts": [
+        "Explicit ban on green, white or grey: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Requests for loud, brutalist, cinematic or playful looks: explicit look wins; use the named pack.",
+        "Dense finance or data dashboards: utility layout holds, but raise density and keep mono numerals; do not add decorative visuals."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the canvas is off-white with white sheets, hairline borders and one forest green action.",
+        "No gradients, no glass, no shadow stacks, no decorative illustration.",
+        "Body text and the accent action both meet 4.5:1 or better; rows remain aligned at 375."
+      ],
+      "evalBrief": {
+        "id": "minimal-utility-booking-tool",
+        "brief": "Build a calm booking tool for a small clinic in a minimal utility look with white sheets and one forest green action.",
+        "expect": "Off-white ground, white hairline cards, forest accent, Instrument Sans headings, sparse screen with one primary action, booking rules intact."
+      },
+      "evalRun": {
+        "domainPack": "booking-service",
+        "stylePack": "minimal-utility",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 6531
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "cinematic",
+      "name": "Cinematic",
+      "palette": "Screening room black and gold",
+      "fonts": [
+        "Display: Instrument Sans",
+        "Body: Inter",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#090A0C"
+        },
+        {
+          "name": "surface",
+          "hex": "#15171C"
+        },
+        {
+          "name": "ink",
+          "hex": "#F5F0E4"
+        },
+        {
+          "name": "soft",
+          "hex": "#BDB6A6"
+        },
+        {
+          "name": "gold",
+          "hex": "#D9B36C"
+        },
+        {
+          "name": "red",
+          "hex": "#B23A2E"
+        },
+        {
+          "name": "line",
+          "hex": "#2B2E35"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 17.42:1",
+        "ink on surface 15.77:1",
+        "soft on surface 8.88:1",
+        "gold on ground 10.01:1",
+        "ink on red 5.22:1"
+      ],
+      "references": [
+        {
+          "name": "Film noir title cards with wide letterbox framing (film)",
+          "role": "style reference record, category film",
+          "doNotClone": "Do not copy any film still, title design, logo or poster."
+        },
+        {
+          "name": "Widescreen cinema colour scripts in deep black and warm gold (film)",
+          "role": "style reference record, category film",
+          "doNotClone": "Do not copy any frame, artwork or screenplay."
+        },
+        {
+          "name": "Dark screening rooms and velvet curtains (architecture)",
+          "role": "style reference record, category architecture",
+          "doNotClone": "Do not copy any photograph or interior design."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 2,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No glassmorphism, no neon purple, no glossy gradients and no shiny chrome.",
+        "No gold body text on black; gold is for titles, accents and primary labels only.",
+        "No floating controls over media, no stock popcorn icons and no auto-playing video with sound."
+      ],
+      "compatConflicts": [
+        "Explicit ban on black, gold or dark look: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Bright playful or editorial paper requests: explicit look wins; use the named pack.",
+        "Learning game or children’s content: cinematic darkness yields; use bright-playful or pixel-16bit unless explicitly requested."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the frame is near-black with a letterboxed media stage, one gold accent and cream body text.",
+        "No glass, no neon purple, no chrome gradients, no controls over faces.",
+        "Body text is ink or soft and meets 4.5:1 or better; accent gold is not body copy, and 375 controls sit in a bottom bar at 48px."
+      ],
+      "evalBrief": {
+        "id": "cinematic-film-night",
+        "brief": "Build a landing page for a neighbourhood film night with a widescreen schedule and poster frame in a cinematic black and warm gold look.",
+        "expect": "Near-black frame, letterboxed media stage, gold accent, Instrument Sans titles, no glass or neon, generic-web-app label intact."
+      },
+      "evalRun": {
+        "domainPack": "generic-web-app",
+        "stylePack": "cinematic",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 3752
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "handmade",
+      "name": "Handmade",
+      "palette": "Craft paper and clay",
+      "fonts": [
+        "Display: Fraunces",
+        "Body: Nunito",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#F2E6D2"
+        },
+        {
+          "name": "surface",
+          "hex": "#FBF3E3"
+        },
+        {
+          "name": "ink",
+          "hex": "#34261B"
+        },
+        {
+          "name": "soft",
+          "hex": "#5C4938"
+        },
+        {
+          "name": "clay",
+          "hex": "#A84F2C"
+        },
+        {
+          "name": "teal",
+          "hex": "#336B5E"
+        },
+        {
+          "name": "line",
+          "hex": "#D8C3A5"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 11.83:1",
+        "ink on surface 13.22:1",
+        "soft on surface 7.72:1",
+        "clay on surface 4.98:1",
+        "ink on ground 11.83:1"
+      ],
+      "references": [
+        {
+          "name": "Ceramic studio order tags and kraft-paper labels (material)",
+          "role": "style reference record, category material",
+          "doNotClone": "Do not copy any studio logo, tag design or photograph."
+        },
+        {
+          "name": "Risograph zine spreads with one warm ink (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any zine layout, illustration or text."
+        },
+        {
+          "name": "Artisan workshop price cards with hard offset shadows (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any shop sign, illustration or logo."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 1,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No glossy plastic, no glassmorphism, no neon and no purple.",
+        "No fake handwriting fonts for body copy, no scribble overload and no stock craft photos.",
+        "No drop shadows with blur above 2px and no more than three rotated elements per screen."
+      ],
+      "compatConflicts": [
+        "Explicit ban on brown, beige, clay or warm colours: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Requests for precise tech, finance or brutalist looks: explicit look wins; use analog-hardware, minimal-utility or brutalist.",
+        "Payment screens: keep the craft frame but never make payment status look like a hand-written receipt; use plain status text with icon."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the screen is warm craft paper with cut-paper cards, clay accent and typed tags.",
+        "No glossy plastic, no glass, no neon or purple, no blurred heavy shadows.",
+        "Body text meets 4.5:1 or better and tilted elements never reduce legibility at 375."
+      ],
+      "evalBrief": {
+        "id": "handmade-ceramics-shop",
+        "brief": "Build a small ceramics shop with product cards and pick-up orders in a warm handmade craft-paper look with clay-red accents.",
+        "expect": "Craft paper ground, cut-paper cards, clay accent, Fraunces display, typed mono tags, readable body, generic-web-app label intact."
+      },
+      "evalRun": {
+        "domainPack": "generic-web-app",
+        "stylePack": "handmade",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 3750
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "retro-computer",
+      "name": "Retro computer",
+      "palette": "Beige desktop and signal blue",
+      "fonts": [
+        "Display: Archivo",
+        "Body: Inter",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#D5CCB4"
+        },
+        {
+          "name": "surface",
+          "hex": "#EEE6D0"
+        },
+        {
+          "name": "raised",
+          "hex": "#F7F1E2"
+        },
+        {
+          "name": "ink",
+          "hex": "#1B1914"
+        },
+        {
+          "name": "soft",
+          "hex": "#494434"
+        },
+        {
+          "name": "accent",
+          "hex": "#1D4FA1"
+        },
+        {
+          "name": "phosphor",
+          "hex": "#2E6B3B"
+        },
+        {
+          "name": "line",
+          "hex": "#9E947C"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 10.98:1",
+        "ink on surface 14.10:1",
+        "soft on surface 7.81:1",
+        "accent on surface 6.28:1",
+        "ink on raised 15.58:1",
+        "surface on accent 6.28:1"
+      ],
+      "references": [
+        {
+          "name": "Early-1990s beige desktop operating system windows (software)",
+          "role": "style reference record, category software",
+          "doNotClone": "Do not copy any operating system UI, logo, icon set or default wallpaper."
+        },
+        {
+          "name": "Beige CRT monitors and keyboard plastic (hardware)",
+          "role": "style reference record, category hardware",
+          "doNotClone": "Do not copy any monitor, keyboard or brand mark."
+        },
+        {
+          "name": "Dot-matrix printed manuals with boxed headers (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any manual text, diagram or logo."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 2,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No glassmorphism, no soft shadows, no gradient chrome, no neon purple and no modern pill buttons.",
+        "No fake terminal text, no fake error dialogs and no scanline or glitch overlay on top of text.",
+        "No more than one modal at a time and no hidden menu actions."
+      ],
+      "compatConflicts": [
+        "Explicit ban on beige, blue or dark text: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Pixel-16bit game intent: pixel-16bit wins when the user means console pixel art; retro-computer is a desktop UI look, not a sprite style.",
+        "Analytics density requests: keep the window frame but allow denser tables; never add fake terminal signatures."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 the screen shows beige panels, blue title bars, beveled 2px borders and crisp mono labels.",
+        "No soft shadows, no glass, no gradient chrome, no scanlines over text.",
+        "Body text meets 4.5:1 or better on beige surfaces; 375 cards stay stacked without horizontal scroll."
+      ],
+      "evalBrief": {
+        "id": "retro-computer-booking-tool",
+        "brief": "Build a small booking desk for a repair shop in a beige 1990s retro computer desktop look with window panels and a blue title bar.",
+        "expect": "Beige desktop, beveled window panels, blue title bars, mono labels, crisp status, booking rules intact, no fake OS chrome."
+      },
+      "evalRun": {
+        "domainPack": "booking-service",
+        "stylePack": "retro-computer",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 6658
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    },
+    {
+      "id": "swiss-editorial",
+      "name": "Swiss editorial",
+      "palette": "Swiss white, black and red",
+      "fonts": [
+        "Display: Archivo",
+        "Body: Inter",
+        "Label: IBM Plex Mono"
+      ],
+      "tokens": [
+        {
+          "name": "ground",
+          "hex": "#F6F4EE"
+        },
+        {
+          "name": "surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "ink",
+          "hex": "#101010"
+        },
+        {
+          "name": "soft",
+          "hex": "#454545"
+        },
+        {
+          "name": "red",
+          "hex": "#D0021B"
+        },
+        {
+          "name": "blue",
+          "hex": "#1453A8"
+        },
+        {
+          "name": "line",
+          "hex": "#D8D5CD"
+        }
+      ],
+      "contrastPairs": [
+        "ink on ground 17.30:1",
+        "ink on surface 19.03:1",
+        "soft on surface 9.59:1",
+        "red on surface 5.67:1",
+        "blue on surface 7.41:1"
+      ],
+      "references": [
+        {
+          "name": "International Typographic Style posters with strict grids (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any poster layout, typeface artwork or photograph."
+        },
+        {
+          "name": "Swiss railway timetables and wayfinding grids (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any timetable, pictogram system or logo."
+        },
+        {
+          "name": "Museum annual reports with grid-led data tables (print)",
+          "role": "style reference record, category print",
+          "doNotClone": "Do not copy any report layout, chart or text."
+        }
+      ],
+      "counts": {
+        "layout": 4,
+        "material": 2,
+        "motion": 2,
+        "effects": 1,
+        "sound": 1,
+        "bans": 3,
+        "compatConflicts": 3,
+        "screenshotChecks": 3
+      },
+      "bans": [
+        "No purple, no gradients, no glassmorphism, no rounded cards and no drop shadows.",
+        "No centred body copy, no decorative stock photography and no more than two accent colours.",
+        "No justified body text with rivers and no all-caps paragraphs."
+      ],
+      "compatConflicts": [
+        "Explicit ban on red, white or black: explicit ban wins; tokens swap and wording is scrubbed.",
+        "Requests for soft, handmade or dark atmospheric looks: explicit look wins; use handmade, cinematic or dark-calm.",
+        "Playful game intent: swiss-editorial yields to pixel-16bit or bright-playful when the user names that look."
+      ],
+      "screenshotChecks": [
+        "At 1440 and 375 text is flush-left on a visible grid with black rules and at most one red signal block.",
+        "No purple, no rounded cards, no shadows, no glass, no gradients.",
+        "Body text and links meet 4.5:1 or better; the grid collapses to one column at 375 without horizontal scroll."
+      ],
+      "evalBrief": {
+        "id": "swiss-editorial-data-page",
+        "brief": "Build a compact public data page with a 12-column Swiss editorial grid, bold left-aligned headlines, one red signal and small mono captions.",
+        "expect": "White paper, flush-left Archivo headlines, visible grid rules, one red accent, square buttons, no shadows or rounded cards."
+      },
+      "evalRun": {
+        "domainPack": "generic-web-app",
+        "stylePack": "swiss-editorial",
+        "gates": "27/27",
+        "lintPass": true,
+        "promptWords": 3725
+      },
+      "fixtureNote": "Reference records and eval brief are fixtures. Deterministic compiler output. No model lane ran."
+    }
+  ]
+}

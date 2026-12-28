@@ -14,7 +14,7 @@ User answers, locked:
 - What do you want to build? a local music library for my vinyl rips
 - Who is it for? Me, a record collector with a few thousand files
 - What are the main things it should do? Import folders of FLAC and MP3 files, dedupe by audio content, tag albums, show true quality (no fake lossless), play albums gapless with crossfade, build playlists, read lyrics, export notes to my Obsidian vault and expose a read-only MCP endpoint for local agents.
-- Look and feel: dark calm late night
+- Look and feel: moss studio, calm green-black
 - Done means: My whole collection imports once, duplicates merge by content, and gapless albums have no gaps.
 - Never: No fake lossless claims, no title-only dedupe, no filler
 - Skill: Builder

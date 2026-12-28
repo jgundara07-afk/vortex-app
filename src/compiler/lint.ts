@@ -4,6 +4,7 @@
 import type { LintCheck, LintResult, RawAnswer, VortexGraph } from './types.ts';
 import { provenanceProblems } from './inference.ts';
 import { ARCHITECTURE_SECTIONS, PROMPT_HEADINGS } from './render.ts';
+import { styleSpecById } from './packs/style/index.ts';
 
 export const ECHO_LIMIT = 0.25;
 export const MIN_NODES = 35;
@@ -170,11 +171,15 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
     add('data-structure', 'Entities have fields and a state machine exists', stateOk, true, `Entities with fields: ${entityLines.length}; state machines: ${stateLines.length}.`);
   }
 
+  const chosenSpec = stylePackIds.length ? styleSpecById(stylePackIds[0]) : undefined;
   if (pixel) {
     const required = ['480 by 270', 'Press Start 2P', '16 by 16', 'hud', '#F2B544', 'pixelated', 'chiptune', 'nunito', 'contrast'];
     const missingStyle = hasAll(promptMd, required);
     const forbidden = hasAny(promptMd, ['Galaxy Night', 'PlayStation', 'Space Grotesk', 'tactile star depth', 'starfield', 'storefront']);
     add('style-obedience', 'Explicit pixel style is translated and banned defaults are absent', missingStyle.length === 0 && forbidden.length === 0, true, missingStyle.length || forbidden.length ? `Missing: ${missingStyle.join(', ') || 'none'}. Forbidden: ${forbidden.join(', ') || 'none'}.` : 'Pixel resolution, tokens, named fonts, tile grid, HUD and chiptune present; no Galaxy Night, PlayStation, Space Grotesk, star-depth or storefront terms.');
+  } else if (chosenSpec) {
+    const missingStyle = hasAll(promptMd, chosenSpec.required);
+    add('style-obedience', `${chosenSpec.name} style is translated: tokens, named type and look rules present`, missingStyle.length === 0, true, missingStyle.length ? `Missing: ${missingStyle.join(', ')}.` : `${chosenSpec.name} pack tokens, named fonts and style rules present in the prompt.`);
   } else {
     const hasTokens = hexes.size >= 4 && /Typography|font/i.test(promptMd);
     add('style-obedience', 'Default style has tokens and named type', hasTokens, true, hasTokens ? 'Tokens and named type present for the labelled default style.' : 'Missing tokens or named type.');
@@ -328,6 +333,13 @@ export function lintCompiled(graph: VortexGraph): LintResult {
     const required = ['480 by 270', 'Press Start 2P', '16 by 16', 'HUD', 'pixelated', 'chiptune'];
     const missing = hasAll(combined, required);
     add('pixel-translation', 'Pixel output contains resolution, tile grid, HUD, pixel type and chiptune', missing.length === 0, true, missing.length ? `Missing: ${missing.join(', ')}` : 'Resolution, tile grid, HUD, pixel type, pixelated rendering and chiptune rules present.');
+  }
+
+  const chosenSpec = styleSpecById(d.packId);
+  if (!pixel && chosenSpec) {
+    const missing = hasAll(combined, chosenSpec.required);
+    const packOk = missing.length === 0 && d.bans.length >= 2 && d.references.length >= 3 && Boolean(d.compatConflicts?.length) && Boolean(d.evalBrief) && d.screenshotChecks.length > 0 && d.compatConflicts!.length >= 2;
+    add('style-translation', `${chosenSpec.name} carries tokens, type, bans, compatibility conflicts, screenshot check and one eval brief`, packOk, true, `${chosenSpec.name}: required prompt terms missing: ${missing.join(', ') || 'none'}; bans ${d.bans.length}; references ${d.references.length}; compatibility conflicts ${d.compatConflicts?.length ?? 0}; screenshot checks ${d.screenshotChecks.length}; eval brief ${d.evalBrief?.id ?? 'missing'}.`);
   }
 
   const timebox = graph.answers.find((x) => x.id === 'time')?.text ?? '';

@@ -113,37 +113,50 @@ Out:
 
 # 4. DESIGN SYSTEM INTEGRATION
 
-Aesthetic: Default clean look from your picks (Galaxy Night). Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.
-Style pack: default-clean style pack (labelled default; no explicit style pack matched, following your picks).
-Palette tokens, exact hex: --ground: #0B0B10 (page ground), --surface: #14121F (panels and cards), --ink: #F2F0EA (primary text), --soft: #B7B3C2 (secondary text), --accent: #A855F7 (primary accent and focus), --line: #2A2738 (borders and dividers).
+Aesthetic: Bright playful. A sunny, friendly surface with rounded shapes, one saturated coral action and soft supporting colours. Encouraging and clear, built so a first-time visitor sees the next action in two seconds.
+Style pack: bright-playful style pack (explicit look intent).
+Palette tokens, exact hex: --ground: #FFF6E5 (warm cream page ground), --surface: #FFFFFF (cards and panels), --ink: #2B1B3D (primary text), --soft: #5C4A70 (secondary text), --coral: #D6336C (primary action and accent), --sun: #FFC857 (reward highlights and badges), --teal: #0E9F8E (secondary accent and success), --line: #F0D9B5 (borders and dividers).
 Contrast pairs, verified:
-- ink on ground 17.23:1: Body text on the page ground; target 4.5:1 or better.
-- ink on surface 16.22:1: Body text inside panels; target 4.5:1 or better.
-- soft on surface 9.01:1: Secondary text; keep at 4.5:1 or better for body-sized text.
-- accent on ground 4.96:1: Accent labels and focus ring; use large or icon weight below 4.5:1.
+- ink on ground 14.75:1: Body text on the warm ground; target 7:1 or better.
+- ink on surface 15.83:1: Body text on white panels; target 7:1 or better.
+- soft on surface 7.87:1: Secondary text; target 4.5:1 or better.
+- coral on surface 4.62:1: Primary action and links; target 4.5:1 or better.
+- ink on sun 10.29:1: Text on reward badges.
+- ink on teal 4.80:1: Dark text on teal chips only if needed; prefer white labels below.
 Typography, named fonts with licences:
-- Display: Space Grotesk (Check the font licence before shipping). Headings and screen titles. Fallback: system-ui.
-- Label: IBM Plex Mono, monospace (Check the font licence before shipping). Labels, numbers and small meta text; never below 12px. Fallback: ui-monospace.
-- Body: system-ui (System font). Body copy at 16px or larger, line height 1.5. Fallback: sans-serif.
+- Display: Nunito (SIL Open Font License). Titles and big friendly numbers; weights 800 and 900, minimum 28px. Fallback: 'Segoe UI', system-ui, sans-serif.
+- Body: Nunito (SIL Open Font License). Body text weight 500 to 700 at 16px or larger, line height 1.5. Fallback: 'Segoe UI', system-ui, sans-serif.
+- Label: Archivo (SIL Open Font License). Buttons, tabs and chips; weight 700, 14px or larger, sentence case. Fallback: system-ui, sans-serif.
 Layout:
-- Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone.
-- One primary action per screen. Panels use radius 8px and a 1px line border.
-- Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.
+- Friendly single column: max-width 1080px, 24px gutter; cards use radius 20px and a 2px line border, never a heavy shadow.
+- One big rounded primary button per screen; secondary actions are text or outline pills.
+- Rewards and progress use sun badges and a simple progress bar; no confetti wall.
+- Phone layout keeps 48px targets, 16px body text and stacks cards with 16px gaps.
 Rendering and material:
-- Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px.
-- Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.
+- Flat bright fills with a 2px ink border on cards and a small offset 3px shadow; no gradients, no glass.
+- Illustration is simple geometric shapes with rounded ends; no stock people, no 3D blobs.
+- Soft-touch rounded cards, sticker-like badges and matte colour blocks. Shadows are hard and short.
+- Hover lifts a card by 2px only; press pushes it back.
 Effects:
-- No decorative effect stack. One accent per screen. Focus ring visible on every control.
+- One sun highlight and one coral action per screen; no glow, no particles beyond a single badge pop.
 Motion:
-- 200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.
+- Springy but short: 160 to 260ms cubic-bezier(.2,.8,.2,1); badge pop scales 1 to 1.06 and back.
+- Reduced motion removes pops and lifts while keeping colour and text state changes.
 Sound:
-- No audio by default. If sound is added later it starts only after a user action, with mute first-class.
+- Optional soft synthesized chime under 200ms on success only, off by default, starts after user action, mute reachable.
+- Never play sound on errors or autoplay.
 Asset pipeline, exact:
-- No raster art required. Any icons use one family and one stroke weight.
+- No external art required. If icons or illustration are added, one family, one stroke weight and one owner licence; no stock people or protected assets.
 References:
-- No named references in the answers. No invented references.
-Design bans: No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.
-Screenshot checks: Screenshots at 1440 and 375 show no overlap, no sideways scroll and readable body text. Palette hex values in the screenshot match the tokens above.
+- Children’s activity-book spreads with rounded shapes (print): style reference record, category print. Traits known: yes, from the user. Editable assumption: Pack reference: adapt the friendly geometry and bright primary colour; do not copy any book or character.. Do-not-clone rule: Do not copy any book illustration, character, mascot or logo.
+- Toy packaging panels with sun and sky accents (print): style reference record, category print. Traits known: yes, from the user. Editable assumption: Pack reference: adapt the cheerful colour blocking and badge shapes; do not copy any package or brand.. Do-not-clone rule: Do not copy any packaging, logo, mascot or product art.
+- Beginner learning apps with one clear action per screen (software): style reference record, category software. Traits known: yes, from the user. Editable assumption: Pack reference: adapt the large friendly primary button and progress badges; do not copy any app.. Do-not-clone rule: Do not copy any app screen, icon or character.
+Design bans: No purple SaaS gradients, no glassmorphism, no dark heavy chrome and no anxiety-red error states. No stock illustration people, no 3D blobs and no more than two accent colours per screen. No all-caps paragraphs and no tiny low-contrast labels on yellow.
+Compatibility conflicts:
+- Explicit ban on pink, coral, yellow or bright colours: explicit ban wins; tokens swap and wording is scrubbed.
+- Explicit dark, cinematic or brutalist look: explicit look wins; use the named pack.
+- Serious safety-critical domains (payments, medical): playful accents yield to clear neutral status colours; keep the layout but reduce motion and colour count.
+Screenshot checks: At 1440 and 375 the screen is warm cream with white cards, one coral action and a sun badge where relevant. No purple gradient, no glass blur, no dark chrome, no stock illustration people. All text meets 4.5:1 or better and body stays 16px or larger at 375.
 
 # 5. DATA, STATE, FILES, COMMANDS
 
@@ -199,9 +212,9 @@ Reference first, adapt never clone.
 - Hard ban ban.filler: No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.
 - Hard ban ban.ads: Never include: ads.
 Domain bans from the style pack:
-- No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy.
-- No generic SaaS filler blocks, fake metrics or cards with no job.
-- The default style is labelled as a default, never presented as the user say-so look.
+- No purple SaaS gradients, no glassmorphism, no dark heavy chrome and no anxiety-red error states.
+- No stock illustration people, no 3D blobs and no more than two accent colours per screen.
+- No all-caps paragraphs and no tiny low-contrast labels on yellow.
 - Built from Vortex rules. No model lane ran. Fixture and stub evidence is labeled. Percentages are reported only as named checks passed over named checks total. No invented stats, users or placeholder content.
 
 # 7. CHECKPOINT SELF-VERIFICATION PIPELINE

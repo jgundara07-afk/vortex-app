@@ -110,7 +110,7 @@
       "evidence": [
         {
           "answerId": "look",
-          "quote": "dark calm late night"
+          "quote": "moss studio, calm green-black"
         }
       ]
     },
@@ -1332,5 +1332,5 @@
   ],
   "clarifyingQuestions": [],
   "architectureHash": "1536b25f2932f864",
-  "promptHash": "552a201c04836f17"
+  "promptHash": "760b3fcc07da68e4"
 }

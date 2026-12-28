@@ -21,7 +21,7 @@
       "generic-web-app"
     ],
     "stylePackIds": [
-      "default-clean"
+      "bright-playful"
     ],
     "genericFallback": true,
     "fallbackLabel": "generic-web-app pack (honest fallback): the commerce-store domain pack is not shipped yet; no domain specificity claimed"
@@ -35,12 +35,12 @@
     "generic-web-app"
   ],
   "stylePackIds": [
-    "default-clean"
+    "bright-playful"
   ],
   "stackRecipeId": "static-web-local",
   "counts": {
-    "nodes": 44,
-    "nonEchoNodes": 42,
+    "nodes": 45,
+    "nonEchoNodes": 43,
     "assumptions": 3,
     "bans": 3,
     "signals": 11
@@ -389,13 +389,34 @@
       "echo": false
     },
     {
+      "id": "look.bright-playful",
+      "kind": "style",
+      "label": "Explicit look: Bright playful",
+      "value": "Bright playful: warm cream ground, coral primary action, sun badges, rounded 20px cards, Nunito type, hard small shadows.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "bright playful, warm"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
       "id": "style.pack",
       "kind": "design",
       "label": "Style pack",
-      "value": "Default clean look from your picks (Galaxy Night): Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.",
-      "source": "default",
+      "value": "Bright playful: A sunny, friendly surface with rounded shapes, one saturated coral action and soft supporting colours. Encouraging and clear, built so a first-time visitor sees the next action in two seconds.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:aesthetic",
+      "packRule": "bright-playful:aesthetic",
       "confidence": "high",
       "affects": [
         "design",
@@ -409,10 +430,10 @@
       "id": "style.tokens",
       "kind": "design",
       "label": "Palette tokens",
-      "value": "ground #0B0B10, surface #14121F, ink #F2F0EA, soft #B7B3C2, accent #A855F7, line #2A2738",
-      "source": "default",
+      "value": "ground #FFF6E5, surface #FFFFFF, ink #2B1B3D, soft #5C4A70, coral #D6336C, sun #FFC857, teal #0E9F8E, line #F0D9B5",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:tokens",
+      "packRule": "bright-playful:tokens",
       "confidence": "high",
       "affects": [
         "design.tokens",
@@ -426,10 +447,10 @@
       "id": "style.contrast",
       "kind": "design",
       "label": "Contrast pairs",
-      "value": "ink on ground 17.23:1; ink on surface 16.22:1; soft on surface 9.01:1; accent on ground 4.96:1",
-      "source": "default",
+      "value": "ink on ground 14.75:1; ink on surface 15.83:1; soft on surface 7.87:1; coral on surface 4.62:1; ink on sun 10.29:1; ink on teal 4.80:1",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:contrast",
+      "packRule": "bright-playful:contrast",
       "confidence": "high",
       "affects": [
         "design.tokens",
@@ -443,10 +464,10 @@
       "id": "style.typography",
       "kind": "design",
       "label": "Typography roles",
-      "value": "Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); Body: system-ui (System font)",
-      "source": "default",
+      "value": "Display: Nunito (SIL Open Font License); Body: Nunito (SIL Open Font License); Label: Archivo (SIL Open Font License)",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:typography",
+      "packRule": "bright-playful:typography",
       "confidence": "high",
       "affects": [
         "design.typography"
@@ -459,10 +480,10 @@
       "id": "style.layout",
       "kind": "design",
       "label": "Layout and targets",
-      "value": "Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone. One primary action per screen. Panels use radius 8px and a 1px line border. Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.",
-      "source": "default",
+      "value": "Friendly single column: max-width 1080px, 24px gutter; cards use radius 20px and a 2px line border, never a heavy shadow. One big rounded primary button per screen; secondary actions are text or outline pills. Rewards and progress use sun badges and a simple progress bar; no confetti wall. Phone layout keeps 48px targets, 16px body text and stacks cards with 16px gaps.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:layout",
+      "packRule": "bright-playful:layout",
       "confidence": "high",
       "affects": [
         "design.layout",
@@ -476,10 +497,10 @@
       "id": "style.rendering",
       "kind": "design",
       "label": "Rendering and material",
-      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
-      "source": "default",
+      "value": "Flat bright fills with a 2px ink border on cards and a small offset 3px shadow; no gradients, no glass. Illustration is simple geometric shapes with rounded ends; no stock people, no 3D blobs. Soft-touch rounded cards, sticker-like badges and matte colour blocks. Shadows are hard and short. Hover lifts a card by 2px only; press pushes it back.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:rendering",
+      "packRule": "bright-playful:rendering",
       "confidence": "high",
       "affects": [
         "design.material",
@@ -493,10 +514,10 @@
       "id": "style.motion",
       "kind": "design",
       "label": "Motion",
-      "value": "200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.",
-      "source": "default",
+      "value": "Springy but short: 160 to 260ms cubic-bezier(.2,.8,.2,1); badge pop scales 1 to 1.06 and back. Reduced motion removes pops and lifts while keeping colour and text state changes.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:motion",
+      "packRule": "bright-playful:motion",
       "confidence": "high",
       "affects": [
         "design.motion"
@@ -509,10 +530,10 @@
       "id": "style.sound",
       "kind": "design",
       "label": "Sound",
-      "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
-      "source": "default",
+      "value": "Optional soft synthesized chime under 200ms on success only, off by default, starts after user action, mute reachable. Never play sound on errors or autoplay.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:sound",
+      "packRule": "bright-playful:sound",
       "confidence": "high",
       "affects": [
         "design.sound"
@@ -525,10 +546,10 @@
       "id": "style.bans",
       "kind": "design",
       "label": "Style bans",
-      "value": "No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.",
-      "source": "default",
+      "value": "No purple SaaS gradients, no glassmorphism, no dark heavy chrome and no anxiety-red error states. No stock illustration people, no 3D blobs and no more than two accent colours per screen. No all-caps paragraphs and no tiny low-contrast labels on yellow.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:bans",
+      "packRule": "bright-playful:bans",
       "confidence": "high",
       "affects": [
         "lint",
@@ -1050,6 +1071,6 @@
     "taste"
   ],
   "clarifyingQuestions": [],
-  "architectureHash": "3c9aeaf99d82e6a6",
-  "promptHash": "1817f809e51bac0e"
+  "architectureHash": "7038bf5810d45cff",
+  "promptHash": "34511d30df4debcc"
 }

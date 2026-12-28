@@ -1,0 +1,20 @@
+PASS style/count: 12 shipped: pixel-16bit + 11 deep packs (red-black-beige, analog-hardware, editorial-paper, dark-calm, bright-playful, brutalist, minimal-utility, cinematic, handmade, retro-computer, swiss-editorial)
+PASS style/red-black-beige-present: Red-black-beige reliquary: palette Reliquary red, black and beige
+PASS style/pixel-16bit: pixel pack unchanged: Cavern Kingdom (pixel-16bit, limited), Press Start 2P
+PASS style/dark-calm-galaxy-tokens: dark-calm keeps Galaxy Night tokens: ground #0B0B10, ink #F2F0EA, accent #A855F7, Space Grotesk
+PASS style/red-black-beige: cue="red, black and beige museum reliquary" -> pack red-black-beige; tokens=8; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=red-black-beige-music-reliquary; gates=27/27
+PASS style/analog-hardware: cue="analog synth panel with knobs" -> pack analog-hardware; tokens=8; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=analog-hardware-synth-tool; gates=27/27
+PASS style/editorial-paper: cue="editorial paper magazine look" -> pack editorial-paper; tokens=7; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=editorial-paper-reading-app; gates=27/27
+PASS style/dark-calm: cue="dark calm night look" -> pack dark-calm; tokens=7; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=dark-calm-booking-tool; gates=27/27
+PASS style/bright-playful: cue="bright playful and cheerful" -> pack bright-playful; tokens=8; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=bright-playful-booking-tool; gates=27/27
+PASS style/brutalist: cue="brutalist poster with raw concrete" -> pack brutalist; tokens=7; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=brutalist-poster-tool; gates=27/27
+PASS style/minimal-utility: cue="minimal utility scandinavian calm" -> pack minimal-utility; tokens=7; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=minimal-utility-booking-tool; gates=27/27
+PASS style/cinematic: cue="cinematic widescreen film noir" -> pack cinematic; tokens=7; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=cinematic-film-night; gates=27/27
+PASS style/handmade: cue="handmade craft paper workshop" -> pack handmade; tokens=7; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=handmade-ceramics-shop; gates=27/27
+PASS style/retro-computer: cue="retro computer beige desktop" -> pack retro-computer; tokens=8; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=retro-computer-booking-tool; gates=27/27
+PASS style/swiss-editorial: cue="swiss editorial grid poster" -> pack swiss-editorial; tokens=7; body contrast pairs ok; refs=3; bans=3; compat=3; checks=3; eval=swiss-editorial-data-page; gates=27/27
+PASS style/negation: "not brutalist, calm minimal utility" -> minimal-utility
+PASS style/ambiguous-default: unknown look -> default-clean, 1 clarifying question
+PASS style/pixel-wins: explicit pixel intent beats cinematic words -> pixel-16bit
+PASS style/no-cue-default: no style cue -> default-clean
+PASS golden/after-style-packs: style=pixel-16bit; 28/28 gates; blocking: none

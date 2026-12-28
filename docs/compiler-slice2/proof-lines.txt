@@ -34,13 +34,13 @@ PASS conflict/ambiguous-look:unresolved-one-question: 1 question(s): What look s
 PASS conflict/questions-cap: 6 unresolved synthetic conflicts -> 3 questions (cap 3)
 PASS heldout/heldout-music-vinyl: domain=music-library shape=player packs=music-library generic=false gates=26/26
 PASS heldout/heldout-booking-barber: domain=booking-service shape=workflow packs=booking-service generic=false gates=26/26
-PASS heldout/heldout-learning-revise: domain=learning-game shape=game packs=learning-game generic=false gates=26/26
-PASS heldout/heldout-generic-reading: domain=productivity-tracker shape=tracker packs=generic-web-app generic=true gates=26/26
-PASS heldout/heldout-generic-ceramics: domain=commerce-store shape=storefront packs=generic-web-app generic=true gates=26/26
+PASS heldout/heldout-learning-revise: domain=learning-game shape=game packs=learning-game generic=false gates=27/27
+PASS heldout/heldout-generic-reading: domain=productivity-tracker shape=tracker packs=generic-web-app generic=true gates=27/27
+PASS heldout/heldout-generic-ceramics: domain=commerce-store shape=storefront packs=generic-web-app generic=true gates=27/27
 PASS heldout/heldout-non-software-cinema: domain=non-software shape=non-software packs=generic-web-app generic=true gates=18/18
 PASS heldout/counts: 6 fixtures mapped to an expected pack and shape: 3 to shipped packs, 3 on the honest generic path
 PASS music/pack: domain=music-library shape=player; 26/26 gates; screens=10; systems=8
 PASS music/no-galaxy-brand: palette=Moss Studio; Galaxy Night/Space Grotesk absent from prompt
 PASS booking/pack: domain=booking-service shape=workflow; 26/26 gates; screens=11; systems=8
 PASS non-software/redirect: shape=non-software; screens=0; systems=0; redirect plan rows=5; 18/18 gates
-PASS unshipped/ceramics-generic: domain=commerce-store; shape=storefront; packs=generic-web-app; 26/26 gates
+PASS unshipped/ceramics-generic: domain=commerce-store; shape=storefront; packs=generic-web-app; 27/27 gates

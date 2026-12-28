@@ -101,37 +101,48 @@ Out:
 
 # 4. DESIGN SYSTEM INTEGRATION
 
-Aesthetic: Default clean look from your picks (Galaxy Night). Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.
-Style pack: default-clean style pack (labelled default; no explicit style pack matched, following your picks).
-Palette tokens, exact hex: --ground: #0B0B10 (page ground), --surface: #14121F (panels and cards), --ink: #F2F0EA (primary text), --soft: #B7B3C2 (secondary text), --accent: #A855F7 (primary accent and focus), --line: #2A2738 (borders and dividers).
+Aesthetic: Handmade craft paper. Warm craft paper, clay-red ink and slightly imperfect edges: an honest workshop table with serif display and soft pencil notes. Tactile without kitsch, with measured spacing and readable body text.
+Style pack: handmade style pack (explicit look intent).
+Palette tokens, exact hex: --ground: #F2E6D2 (craft paper ground), --surface: #FBF3E3 (cut paper cards), --ink: #34261B (warm dark brown text), --soft: #5C4938 (pencil notes and secondary text), --clay: #A84F2C (clay accent and primary action), --teal: #336B5E (secondary accent and success), --line: #D8C3A5 (cut and torn edges).
 Contrast pairs, verified:
-- ink on ground 17.23:1: Body text on the page ground; target 4.5:1 or better.
-- ink on surface 16.22:1: Body text inside panels; target 4.5:1 or better.
-- soft on surface 9.01:1: Secondary text; keep at 4.5:1 or better for body-sized text.
-- accent on ground 4.96:1: Accent labels and focus ring; use large or icon weight below 4.5:1.
+- ink on ground 11.83:1: Body text on craft paper; target 7:1 or better.
+- ink on surface 13.22:1: Body text on cut paper cards; target 7:1 or better.
+- soft on surface 7.72:1: Secondary notes; target 4.5:1 or better.
+- clay on surface 4.98:1: Accent labels and primary action; target 4.5:1 or better.
+- ink on ground 11.83:1: Display and rules.
 Typography, named fonts with licences:
-- Display: Space Grotesk (Check the font licence before shipping). Headings and screen titles. Fallback: system-ui.
-- Label: IBM Plex Mono, monospace (Check the font licence before shipping). Labels, numbers and small meta text; never below 12px. Fallback: ui-monospace.
-- Body: system-ui (System font). Body copy at 16px or larger, line height 1.5. Fallback: sans-serif.
+- Display: Fraunces (SIL Open Font License). Workshop titles and item names; weights 600 to 700, soft-serif optical size, minimum 28px. Fallback: Georgia, 'Times New Roman', serif.
+- Body: Nunito (SIL Open Font License). Body copy at 16px or larger, line height 1.55, weight 500. Fallback: 'Segoe UI', system-ui, sans-serif.
+- Label: IBM Plex Mono (SIL Open Font License). Batch numbers, prices and dates at 12px or larger; looks like a typed tag. Fallback: ui-monospace, monospace.
 Layout:
-- Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone.
-- One primary action per screen. Panels use radius 8px and a 1px line border.
-- Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.
+- Workshop table layout: max-width 1120px, 16 to 24px gaps, cards on a 4px or 8px spacing scale with slight 1deg alternating tilt on tags only.
+- Cards look like cut paper with 2px line borders and a short hard offset shadow; never more than one torn-edge element per screen.
+- One clay primary action per screen; secondary actions are plain ink text with an underline.
+- Phone stacks cards in one column with 20px margins and keeps tags level for readability.
 Rendering and material:
-- Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px.
-- Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.
+- Warm paper grain at 3 percent on the ground only; CSS borders slightly uneven via 2px line and offset shadow, not blur.
+- No photo collage or sticker spam; illustrations are single-colour line drawings if used.
+- Uncoated craft paper, clay-red ink, a teal stamp and masking-tape tags. Depth is a 3px hard offset, never a soft blur.
+- Pressed buttons sink 1px and lose the offset.
 Effects:
-- No decorative effect stack. One accent per screen. Focus ring visible on every control.
+- One torn-paper divider and one teal stamp at most per screen; paper grain and hard offset shadows are the only texture.
 Motion:
-- 200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.
+- Gentle 180 to 260ms fades and 4px settles; a tag can rotate 1deg on hover and settle back.
+- Reduced motion removes tilt and settle while keeping state changes.
 Sound:
 - No audio by default. If sound is added later it starts only after a user action, with mute first-class.
 Asset pipeline, exact:
-- No raster art required. Any icons use one family and one stroke weight.
+- No external art required. If icons or illustration are added, one family, one stroke weight and one owner licence; no stock people or protected assets.
 References:
-- No named references in the answers. No invented references.
-Design bans: No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.
-Screenshot checks: Screenshots at 1440 and 375 show no overlap, no sideways scroll and readable body text. Palette hex values in the screenshot match the tokens above.
+- Ceramic studio order tags and kraft-paper labels (material): style reference record, category material. Traits known: yes, from the user. Editable assumption: Pack reference: adapt the tag shape, typed labels and clay ink; do not copy any studio brand.. Do-not-clone rule: Do not copy any studio logo, tag design or photograph.
+- Risograph zine spreads with one warm ink (print): style reference record, category print. Traits known: yes, from the user. Editable assumption: Pack reference: adapt the warm paper and single clay accent; do not copy any zine.. Do-not-clone rule: Do not copy any zine layout, illustration or text.
+- Artisan workshop price cards with hard offset shadows (print): style reference record, category print. Traits known: yes, from the user. Editable assumption: Pack reference: adapt the cut-paper card and offset edge; do not copy any card.. Do-not-clone rule: Do not copy any shop sign, illustration or logo.
+Design bans: No glossy plastic, no glassmorphism, no neon and no purple. No fake handwriting fonts for body copy, no scribble overload and no stock craft photos. No drop shadows with blur above 2px and no more than three rotated elements per screen.
+Compatibility conflicts:
+- Explicit ban on brown, beige, clay or warm colours: explicit ban wins; tokens swap and wording is scrubbed.
+- Requests for precise tech, finance or brutalist looks: explicit look wins; use analog-hardware, minimal-utility or brutalist.
+- Payment screens: keep the craft frame but never make payment status look like a hand-written receipt; use plain status text with icon.
+Screenshot checks: At 1440 and 375 the screen is warm craft paper with cut-paper cards, clay accent and typed tags. No glossy plastic, no glass, no neon or purple, no blurred heavy shadows. Body text meets 4.5:1 or better and tilted elements never reduce legibility at 375.
 
 # 5. DATA, STATE, FILES, COMMANDS
 
@@ -156,9 +167,9 @@ Reference first, adapt never clone.
 - Hard ban ban.filler: No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.
 - Hard ban ban.apps: Never include: apps.
 Domain bans from the style pack:
-- No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy.
-- No generic SaaS filler blocks, fake metrics or cards with no job.
-- The default style is labelled as a default, never presented as the user say-so look.
+- No glossy plastic, no glassmorphism, no neon and no purple.
+- No fake handwriting fonts for body copy, no scribble overload and no stock craft photos.
+- No drop shadows with blur above 2px and no more than three rotated elements per screen.
 - Built from Vortex rules. No model lane ran. Fixture and stub evidence is labeled. Percentages are reported only as named checks passed over named checks total. No invented stats, users or placeholder content.
 
 # 7. CHECKPOINT SELF-VERIFICATION PIPELINE

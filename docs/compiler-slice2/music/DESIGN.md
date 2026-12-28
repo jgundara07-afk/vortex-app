@@ -98,7 +98,7 @@ Idea: a local music library for my vinyl rips
 - What do you want to build? a local music library for my vinyl rips
 - Who is it for? Me, a record collector with a few thousand files
 - What are the main things it should do? Import folders of FLAC and MP3 files, dedupe by audio content, tag albums, show true quality (no fake lossless), play albums gapless with crossfade, build playlists, read lyrics, export notes to my Obsidian vault and expose a read-only MCP endpoint for local agents.
-- What should it look and feel like? dark calm late night
+- What should it look and feel like? moss studio, calm green-black
 - What would make this successful? My whole collection imports once, duplicates merge by content, and gapless albums have no gaps.
 - What should this absolutely not be? No fake lossless claims, no title-only dedupe, no filler
 - How technical are you? Beginner, Builder, Pro. Builder

@@ -1,0 +1,975 @@
+{
+  "version": 1,
+  "fidelity": {
+    "deterministic": true,
+    "modelLane": "off",
+    "label": "Built from Vortex rules. No model lane ran."
+  },
+  "classification": {
+    "domain": "portfolio-content",
+    "shape": "crud-app",
+    "confidence": "low",
+    "alternatives": [
+      {
+        "id": "portfolio-content",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      },
+      {
+        "id": "productivity-tracker",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      }
+    ],
+    "domainPackIds": [
+      "generic-web-app"
+    ],
+    "stylePackIds": [
+      "cinematic"
+    ],
+    "genericFallback": true,
+    "fallbackLabel": "generic-web-app pack (honest fallback): the portfolio-content domain pack is not shipped yet; no domain specificity claimed"
+  },
+  "name": {
+    "value": "Build A Landing Page",
+    "provenance": "working-title",
+    "slug": "build-a-landing-page"
+  },
+  "domainPackIds": [
+    "generic-web-app"
+  ],
+  "stylePackIds": [
+    "cinematic"
+  ],
+  "stackRecipeId": "static-web-local",
+  "counts": {
+    "nodes": 43,
+    "nonEchoNodes": 41,
+    "assumptions": 3,
+    "bans": 2,
+    "signals": 7
+  },
+  "signals": [
+    {
+      "id": "sig.1",
+      "kind": "intent",
+      "value": "portfolio or content site",
+      "normalized": "domain:portfolio-content",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "Build a landing page for a neighbourhood film night with a widescreen schedule and poster frame in a cinematic black and warm gold look"
+        }
+      ]
+    },
+    {
+      "id": "sig.2",
+      "kind": "user",
+      "value": "me",
+      "normalized": "user:primary",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me"
+        }
+      ]
+    },
+    {
+      "id": "sig.3",
+      "kind": "success",
+      "value": "the core task works end to end and survives a reload",
+      "normalized": "success:line",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "the core task works end to end and survives a reload"
+        }
+      ]
+    },
+    {
+      "id": "sig.4",
+      "kind": "ban",
+      "value": "filler",
+      "normalized": "ban:no filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.5",
+      "kind": "ban",
+      "value": "no filler, no placeholder lessons or screens",
+      "normalized": "ban:filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.6",
+      "kind": "skill",
+      "value": "Beginner",
+      "normalized": "skill:beginner",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ]
+    },
+    {
+      "id": "sig.7",
+      "kind": "timebox",
+      "value": "one day",
+      "normalized": "timebox:one day",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent.primary",
+      "kind": "intent",
+      "label": "Primary intent",
+      "value": "Build a landing page for a neighbourhood film night with a widescreen schedule and poster frame in a cinematic black and warm gold look.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "Build a landing page for a neighbourhood film night with a widescreen schedule and poster frame in a cinematic black and warm gold look."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "classification",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.filler",
+      "kind": "ban",
+      "label": "No filler ban",
+      "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "content",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "timebox.primary",
+      "kind": "constraint",
+      "label": "Timebox",
+      "value": "one day",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "skill.level",
+      "kind": "constraint",
+      "label": "Builder skill level",
+      "value": "Beginner",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope",
+        "ux"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "answer.user",
+      "kind": "intent",
+      "label": "Who it is for",
+      "value": "me",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "me"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "answer.success",
+      "kind": "intent",
+      "label": "Success as stated",
+      "value": "the core task works end to end and survives a reload",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "the core task works end to end and survives a reload"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "name.working-title",
+      "kind": "assumption",
+      "label": "Working title (editable assumption)",
+      "value": "Build A Landing Page",
+      "source": "default",
+      "evidence": [],
+      "confidence": "low",
+      "affects": [
+        "title",
+        "screens.title",
+        "share",
+        "slug"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "look.cinematic",
+      "kind": "style",
+      "label": "Explicit look: Cinematic widescreen",
+      "value": "Cinematic widescreen: near-black frame, letterboxed media stage, warm gold accent, Instrument Sans titles, mono credits, subtle grain on media.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "cinematic widescreen film noir"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.pack",
+      "kind": "design",
+      "label": "Style pack",
+      "value": "Cinematic widescreen: A dark screening room with warm gold light: near-black frame, generous letterboxed media, one gold title and muted cream text. Calm and atmospheric, built for stories, reels and moments worth pausing.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:aesthetic",
+      "confidence": "high",
+      "affects": [
+        "design",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.tokens",
+      "kind": "design",
+      "label": "Palette tokens",
+      "value": "ground #090A0C, surface #15171C, ink #F5F0E4, soft #BDB6A6, gold #D9B36C, red #B23A2E, line #2B2E35",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:tokens",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.contrast",
+      "kind": "design",
+      "label": "Contrast pairs",
+      "value": "ink on ground 17.42:1; ink on surface 15.77:1; soft on surface 8.88:1; gold on ground 10.01:1; ink on red 5.22:1",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:contrast",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "accessibility"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.typography",
+      "kind": "design",
+      "label": "Typography roles",
+      "value": "Display: Instrument Sans (SIL Open Font License); Body: Inter (SIL Open Font License); Label: IBM Plex Mono (SIL Open Font License)",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:typography",
+      "confidence": "high",
+      "affects": [
+        "design.typography"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.layout",
+      "kind": "design",
+      "label": "Layout and targets",
+      "value": "Letterboxed stage: media sits in a 16:9 or 2.39:1 frame with black bars; max-width 1280px and 32px side margins. Title card and one primary action sit below the frame; no controls float over faces or key media. Credits and metadata use a quiet two-column block on desktop and stack on phone. Phone uses a 16:9 frame, keeps captions at 16px and puts controls in a bottom bar with 48px targets.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:layout",
+      "confidence": "high",
+      "affects": [
+        "design.layout",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.rendering",
+      "kind": "design",
+      "label": "Rendering and material",
+      "value": "Flat black frame, 1px subtle borders and a soft vignette only on media edges; no heavy glow, no glass panels. Images get a consistent warm grade frame; no unrequested colour filters on user photos beyond a subtle border. Matte black velvet surfaces, warm gold foil titles and subtle film grain at 2 percent on media only. Buttons are quiet outlines with a gold primary; no shiny chrome or gradient fills.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:rendering",
+      "confidence": "high",
+      "affects": [
+        "design.material",
+        "design.effects"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.motion",
+      "kind": "design",
+      "label": "Motion",
+      "value": "Slow confident reveals: 300 to 450ms cubic-bezier(.2,.8,.2,1); title fades in, media crossfades 300ms. Reduced motion removes crossfades and reveals; content appears immediately.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:motion",
+      "confidence": "high",
+      "affects": [
+        "design.motion"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.sound",
+      "kind": "design",
+      "label": "Sound",
+      "value": "Optional low ambient tone or reel click, off by default, starts after user action, mute first-class. Never autoplay sound or use it as the only feedback.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:sound",
+      "confidence": "high",
+      "affects": [
+        "design.sound"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.bans",
+      "kind": "design",
+      "label": "Style bans",
+      "value": "No glassmorphism, no neon purple, no glossy gradients and no shiny chrome. No gold body text on black; gold is for titles, accents and primary labels only. No floating controls over media, no stock popcorn icons and no auto-playing video with sound.",
+      "source": "style-pack",
+      "evidence": [],
+      "packRule": "cinematic:bans",
+      "confidence": "high",
+      "affects": [
+        "lint",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.data-store",
+      "kind": "system",
+      "label": "Local data store",
+      "value": "Load, validate, save and migrate the local document with schemaVersion; every write saves after the action.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:data-store",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "screens.home"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.search-filter",
+      "kind": "system",
+      "label": "Search, filter and sort",
+      "value": "Text and tag filter with sort by title or updatedAt and deterministic tie-break by id.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:search-sort",
+      "confidence": "high",
+      "affects": [
+        "screens.list"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.validation",
+      "kind": "system",
+      "label": "Validation and recovery",
+      "value": "Inline validation with plain messages; imported JSON validated before replace; corrupted data kept under a backup key.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:validation",
+      "confidence": "high",
+      "affects": [
+        "screens.form",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.export-import",
+      "kind": "system",
+      "label": "Export and import",
+      "value": "One JSON file with schema version and checksum; import validates and backs up before replacing.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:export-import",
+      "confidence": "high",
+      "affects": [
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.search-sort",
+      "kind": "algorithm",
+      "label": "Deterministic search and sort",
+      "value": "Case-insensitive filter on title, notes and tags; sort by chosen key with id tie-break.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:search-sort",
+      "confidence": "high",
+      "affects": [
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.validation",
+      "kind": "algorithm",
+      "label": "Item validation rule",
+      "value": "Title required, max 120 chars; status enum; tags trimmed and lowercase; invalid forms never save.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:validation",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.export-checksum",
+      "kind": "algorithm",
+      "label": "Export checksum rule",
+      "value": "Export includes schemaVersion and checksum; import verifies both and keeps a backup before replacement.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:export-import",
+      "confidence": "high",
+      "affects": [
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.app-data",
+      "kind": "entity",
+      "label": "AppData entity",
+      "value": "AppData { schemaVersion, items, collections, tags, views, settings } is the single stored document.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:entities",
+      "confidence": "high",
+      "affects": [
+        "data"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "entity.item",
+      "kind": "entity",
+      "label": "Item entity",
+      "value": "Item { id, title, notes, status, tags, createdAt, updatedAt } with unique id and required title.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:entities",
+      "confidence": "high",
+      "affects": [
+        "screens.detail",
+        "screens.form"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.local-first",
+      "kind": "constraint",
+      "label": "Local-first data",
+      "value": "Version one saves on this device in IndexedDB with export/import; no accounts unless the answers ask for them.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:local-first",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.no-placeholder-data",
+      "kind": "constraint",
+      "label": "No placeholder rows",
+      "value": "Empty state explains the first action; no sample rows, fake metrics or placeholder copy ship.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:no-placeholder",
+      "confidence": "high",
+      "affects": [
+        "screens.home",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.timebox-scope",
+      "kind": "constraint",
+      "label": "Timebox scope (one day)",
+      "value": "Five screens, four systems, one item type, local save. Later: accounts, sync, multiplayer, payments, native apps.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "packRule": "generic-web-app:scope",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.home",
+      "kind": "screen",
+      "label": "Screen: Home",
+      "value": "One screen that explains Build A Landing in plain words and shows the single primary action. Primary action: Open the main list or create the first item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.list",
+      "kind": "screen",
+      "label": "Screen: Main list",
+      "value": "Browse, search, filter and sort the saved items. Primary action: Select an item or create a new one. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.detail",
+      "kind": "screen",
+      "label": "Screen: Detail",
+      "value": "Show one item with every field, edit and delete with confirmation. Primary action: Edit or delete the item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.form",
+      "kind": "screen",
+      "label": "Screen: Create or edit form",
+      "value": "Create or change an item with inline validation and a visible save state. Primary action: Save the item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.settings",
+      "kind": "screen",
+      "label": "Screen: Settings",
+      "value": "Export data as JSON, import with validation, and reset with confirmation. Primary action: Export, import or reset data. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.empty",
+      "kind": "requirement",
+      "label": "Edge case: Empty data",
+      "value": "First run shows a plain empty state with one create action and no fake sample rows. Test: Fresh storage shows empty state and create form.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-1",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.corrupt-storage",
+      "kind": "requirement",
+      "label": "Edge case: Corrupted storage",
+      "value": "Keep the corrupted copy under a backup key, explain plainly, offer import or fresh start, never silently wipe. Test: Invalid JSON keeps backup key and shows recovery copy.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-2",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.long-text",
+      "kind": "requirement",
+      "label": "Edge case: Very long text",
+      "value": "Long titles and notes wrap and truncate with a full view; no overlap at 375px. Test: 400-character title renders without overflow at 375px.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-3",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.bad-import",
+      "kind": "requirement",
+      "label": "Edge case: Invalid import file",
+      "value": "Import validates schema and checksum before replacing anything and keeps a backup of the prior data. Test: Bad file shows plain error and leaves prior data intact.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-4",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.rapid-clicks",
+      "kind": "requirement",
+      "label": "Edge case: Rapid clicks and double submit",
+      "value": "Save button disables while saving; repeated clicks create one item only. Test: Double click on Save creates one record.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-5",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.keyboard",
+      "kind": "requirement",
+      "label": "Edge case: Keyboard only",
+      "value": "Every action is reachable in logical focus order with a visible focus ring. Test: Keyboard-only script creates and deletes an item.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:edge-6",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "checkpoint.sequence",
+      "kind": "requirement",
+      "label": "Four build checkpoints with verify commands",
+      "value": "Checkpoint 1, working shell: npm run build && npm run test:e2e | Checkpoint 2, rules and data safety: npm test | Checkpoint 3, look and phone layout: npm run test:e2e | Checkpoint 4, final audit: npm test && npm run build && npm run test:e2e",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "generic-web-app:checkpoints",
+      "confidence": "high",
+      "affects": [
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "assumption.domain-fallback",
+      "kind": "assumption",
+      "label": "Generic domain fallback (no domain specificity claimed)",
+      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "generic-web-app:fallback",
+      "confidence": "low",
+      "affects": [
+        "scope",
+        "assumptions"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "assumption.shape",
+      "kind": "assumption",
+      "label": "Product shape inferred from answers",
+      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "generic-web-app:fallback",
+      "confidence": "low",
+      "affects": [
+        "scope"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "name.working-title",
+      "label": "Working title (editable assumption)",
+      "value": "Build A Landing Page",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.domain-fallback",
+      "label": "Generic domain fallback (no domain specificity claimed)",
+      "value": "No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    },
+    {
+      "id": "assumption.shape",
+      "label": "Product shape inferred from answers",
+      "value": "Product shape inferred as a small web app; editable in readback. No domain specificity claimed.",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    }
+  ],
+  "bans": [
+    {
+      "value": "filler",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "value": "no filler, no placeholder lessons or screens",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    }
+  ],
+  "honesty": {
+    "domainSpecificity": "no domain specificity claimed (generic-web-app pack (honest fallback): the portfolio-content domain pack is not shipped yet; no domain specificity claimed)",
+    "redirect": false
+  },
+  "conflicts": [],
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "clarifyingQuestions": [],
+  "architectureHash": "2250a7422133a871",
+  "promptHash": "d123a2728691897b"
+}

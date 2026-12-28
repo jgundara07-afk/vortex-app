@@ -34,6 +34,7 @@ export { PACK_ID as MUSIC_LIBRARY_PACK_ID, musicScreensAndScope } from './packs/
 export { PACK_ID as BOOKING_SERVICE_PACK_ID, bookingScreensAndScope } from './packs/domain/bookingService.ts';
 export { buildPixel16Bit, pixelContrastPairs, contrastPrecise, ratioText } from './packs/style/pixel16bit.ts';
 export { buildDefaultStyle } from './packs/style/defaultStyle.ts';
+export { buildStylePack, SHIPPED_STYLE_PACK_IDS, STYLE_SPECS, styleSpecById, chooseStylePack } from './packs/style/index.ts';
 
 export interface CompileResult {
   graph: VortexGraph;

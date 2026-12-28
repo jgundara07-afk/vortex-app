@@ -21,7 +21,7 @@
       "generic-web-app"
     ],
     "stylePackIds": [
-      "default-clean"
+      "handmade"
     ],
     "genericFallback": true,
     "fallbackLabel": "generic-web-app honest fallback (non-software idea): no domain specificity claimed; redirect block, not an app"
@@ -35,12 +35,12 @@
     "generic-web-app"
   ],
   "stylePackIds": [
-    "default-clean"
+    "handmade"
   ],
   "stackRecipeId": "static-web-local",
   "counts": {
-    "nodes": 27,
-    "nonEchoNodes": 25,
+    "nodes": 28,
+    "nonEchoNodes": 26,
     "assumptions": 2,
     "bans": 1,
     "signals": 7
@@ -312,13 +312,34 @@
       "echo": false
     },
     {
+      "id": "look.handmade",
+      "kind": "style",
+      "label": "Explicit look: Handmade craft paper",
+      "value": "Handmade craft paper: craft paper ground, clay red accent, cut-paper cards, hard offset shadows, Fraunces display, typed mono tags.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "handmade, warm"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design",
+        "style.pack"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
       "id": "style.pack",
       "kind": "design",
       "label": "Style pack",
-      "value": "Default clean look from your picks (Galaxy Night): Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.",
-      "source": "default",
+      "value": "Handmade craft paper: Warm craft paper, clay-red ink and slightly imperfect edges: an honest workshop table with serif display and soft pencil notes. Tactile without kitsch, with measured spacing and readable body text.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:aesthetic",
+      "packRule": "handmade:aesthetic",
       "confidence": "high",
       "affects": [
         "design",
@@ -332,10 +353,10 @@
       "id": "style.tokens",
       "kind": "design",
       "label": "Palette tokens",
-      "value": "ground #0B0B10, surface #14121F, ink #F2F0EA, soft #B7B3C2, accent #A855F7, line #2A2738",
-      "source": "default",
+      "value": "ground #F2E6D2, surface #FBF3E3, ink #34261B, soft #5C4938, clay #A84F2C, teal #336B5E, line #D8C3A5",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:tokens",
+      "packRule": "handmade:tokens",
       "confidence": "high",
       "affects": [
         "design.tokens",
@@ -349,10 +370,10 @@
       "id": "style.contrast",
       "kind": "design",
       "label": "Contrast pairs",
-      "value": "ink on ground 17.23:1; ink on surface 16.22:1; soft on surface 9.01:1; accent on ground 4.96:1",
-      "source": "default",
+      "value": "ink on ground 11.83:1; ink on surface 13.22:1; soft on surface 7.72:1; clay on surface 4.98:1; ink on ground 11.83:1",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:contrast",
+      "packRule": "handmade:contrast",
       "confidence": "high",
       "affects": [
         "design.tokens",
@@ -366,10 +387,10 @@
       "id": "style.typography",
       "kind": "design",
       "label": "Typography roles",
-      "value": "Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); Body: system-ui (System font)",
-      "source": "default",
+      "value": "Display: Fraunces (SIL Open Font License); Body: Nunito (SIL Open Font License); Label: IBM Plex Mono (SIL Open Font License)",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:typography",
+      "packRule": "handmade:typography",
       "confidence": "high",
       "affects": [
         "design.typography"
@@ -382,10 +403,10 @@
       "id": "style.layout",
       "kind": "design",
       "label": "Layout and targets",
-      "value": "Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone. One primary action per screen. Panels use radius 8px and a 1px line border. Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.",
-      "source": "default",
+      "value": "Workshop table layout: max-width 1120px, 16 to 24px gaps, cards on a 4px or 8px spacing scale with slight 1deg alternating tilt on tags only. Cards look like cut paper with 2px line borders and a short hard offset shadow; never more than one torn-edge element per screen. One clay primary action per screen; secondary actions are plain ink text with an underline. Phone stacks cards in one column with 20px margins and keeps tags level for readability.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:layout",
+      "packRule": "handmade:layout",
       "confidence": "high",
       "affects": [
         "design.layout",
@@ -399,10 +420,10 @@
       "id": "style.rendering",
       "kind": "design",
       "label": "Rendering and material",
-      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
-      "source": "default",
+      "value": "Warm paper grain at 3 percent on the ground only; CSS borders slightly uneven via 2px line and offset shadow, not blur. No photo collage or sticker spam; illustrations are single-colour line drawings if used. Uncoated craft paper, clay-red ink, a teal stamp and masking-tape tags. Depth is a 3px hard offset, never a soft blur. Pressed buttons sink 1px and lose the offset.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:rendering",
+      "packRule": "handmade:rendering",
       "confidence": "high",
       "affects": [
         "design.material",
@@ -416,10 +437,10 @@
       "id": "style.motion",
       "kind": "design",
       "label": "Motion",
-      "value": "200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.",
-      "source": "default",
+      "value": "Gentle 180 to 260ms fades and 4px settles; a tag can rotate 1deg on hover and settle back. Reduced motion removes tilt and settle while keeping state changes.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:motion",
+      "packRule": "handmade:motion",
       "confidence": "high",
       "affects": [
         "design.motion"
@@ -433,9 +454,9 @@
       "kind": "design",
       "label": "Sound",
       "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
-      "source": "default",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:sound",
+      "packRule": "handmade:sound",
       "confidence": "high",
       "affects": [
         "design.sound"
@@ -448,10 +469,10 @@
       "id": "style.bans",
       "kind": "design",
       "label": "Style bans",
-      "value": "No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.",
-      "source": "default",
+      "value": "No glossy plastic, no glassmorphism, no neon and no purple. No fake handwriting fonts for body copy, no scribble overload and no stock craft photos. No drop shadows with blur above 2px and no more than three rotated elements per screen.",
+      "source": "style-pack",
       "evidence": [],
-      "packRule": "default-clean:bans",
+      "packRule": "handmade:bans",
       "confidence": "high",
       "affects": [
         "lint",
@@ -673,6 +694,6 @@
     "taste"
   ],
   "clarifyingQuestions": [],
-  "architectureHash": "7a20696d0bd2ac88",
-  "promptHash": "84101f09281b378d"
+  "architectureHash": "e3733f65bca80565",
+  "promptHash": "2040c1cc7d2edf7d"
 }
