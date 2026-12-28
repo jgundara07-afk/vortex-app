@@ -45,3 +45,18 @@ Status starts as "planned". Checkpoint status is recorded in `DELTA-TURN-A-CHECK
 | S2-M-08..S2-M-10 | Deferred as disclosed | Section 16 schema (D2-05), references (Slice 3), typography/compiler (Slice 6) not started; ranking fixtures added now |
 | S2-M-11 | Done | Pre-code docs present and committed in implementation commit |
 | S2-M-12 | Deferred full simulations; new probe coverage added | New tests cover rendered-trait failure and non-colour direction bans; seven full simulations remain later work |
+
+## R2 repair pass status (added 2026-12-28)
+
+R2 rows are tracked in `DELTA-TURN-A-R2-TRACEABILITY.md` and `DELTA-TURN-A-R2-CHECKPOINT.md`. Starting checkpoint `26c5de3b`; pre-code R2 matrix/screenshots `7bfad12`; implementation `ee324d5`; verifier repair `345bb38`.
+
+| Row | Status | Named denominator | Evidence |
+|---|---|---|---|
+| R2-01 | Partial — content 6/6, pre-code timing of expanded fields disclosed | 6/6 rows; 1/1 pre-code matrix commit `7bfad12`; 0/1 pre-code timing for expanded per-row fields | `DELTA-TURN-A-R2-COMPREHENSION.md`, `DELTA-TURN-A-R2-UNKNOWNS.md` |
+| R2-02 | Pass | 34/34 rows (22 S2 + 12 D2); 1/1 counterexample; 2 live flows rerun by verifier; 50 preview checks + 76 PNGs recorded-only | `BLIND-VERIFIER-SLICE2.md` R2 report |
+| R2-03 | Pass | 50/50 rendered assertions; 500/500; 5/5 tree mutations; 5/5 token mutations; 50 -> 49 manifest drop; 10x2 distinct captures | `aestheticPreviewTree.ts`, `aestheticPreviewGate.ts`, `tests/delta-turn-a-r2.test.ts` |
+| R2-04 | Pass | 25/25 briefs (7 named + 11 held-out + 7 adversarial); 73/73 rows; 0/73 leaked; 3/3 direction cards with score/margin/weights | `slice2.ts`, `directions.ts`, `render.ts`, `Slice2App.tsx`, tests |
+| R2-05 | Pass | 9/9 locked axes; 5/5 agreement outputs; 1/1 conflict/revert; 1/1 leakage mutation | `libraryCompile.ts`, `inference.ts`, `render.ts`, tests |
+| R2-06 | Pass | 8/8 pairs differ; 50/50 taste baselines; 10/10 distinct at 1440 and 375; 76/76 oracle PNGs; 0/50 Jatin rulings | `docs/shots/design-library-r2/`, `delta-a-r2-screenshots.json`, `TASTE-BASELINES.md`, oracle script |
+
+Verification: R2 focused 10/10; full suite 488/488 across 48 files; `npm run typecheck` exit 0; R2 oracle PASS 76 PNGs, 0 failures at implementation commit `345bb380be4e962a0529336b4bf0631cdbc2766d`. R2-01 partial is a disclosed timing limit; no history rewrite was done. Slice 3 references (D2-06) start next turn with rights ledger first.

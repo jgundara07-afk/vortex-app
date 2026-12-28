@@ -143,3 +143,47 @@ The pre-repair table stays 22 rows; changes after repair:
 ### Turn A verdict and section 16
 
 D2-01 (fresh 22-row table + strongest counterexample + post-repair addendum), D2-11 (section-cited pre-code docs and 12 missed Slice 2 rows), D2-02 (50 named trait specs, rendered-tree gate, 50/50 live checks, 20 spot PNGs), and D2-08 (19 briefs, zero leakage, library ranker More/Less weights, direction reasons in cards and `INFERENCE.json`, non-colour ban test) are satisfied for declared turn A scope with the disclosed limits above. Section 16 respected: no new field/function requires a canonical `aestheticId`; ranking rows carry none; novel briefs are flagged `novelComposition`/`closestStartingPoint`; existing `DesignGraph.aestheticId` remains deferred to D2-05/Slice 5. **Accept delta turn A with disclosed limits; do not mark S2-21 or the CSS-gate limitation as closed.**
+
+## R2 independent verifier report (34 rows: 22 Slice 2 + 12 D2)
+
+Date: 2026-12-28. Verifier: separate auditor agent, edited nothing. Tree inspected: `main` at `ee324d5d75473c36571164d13c2a66414253dfd8`, clean. Sources: attached repair review (`DELTA-REVIEW-DESIGN-SLICE2-REPAIR.md`), delta §§13-16, wrong-list P0 56-59, repository source, docs, tests and live preview browser.
+
+### Checks run independently
+
+- `npm run typecheck` — exit 0.
+- Focused tests: `npx vitest run tests/delta-turn-a-r2.test.ts tests/delta-turn-a.test.ts tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts` — 54/54 passed.
+- `npm test` — 488/488 passed across 48 files.
+- `node scripts/design-library-r2-oracle.mjs` — PASS, 76 PNGs, 0 failures.
+- Live preview browser at 1440: Look direction cards 3/3 have score, runner-up margin, weight text and More/Less; clicking More changed `dark-calm` score 4.5 -> 5.5 and weight text to `+1 dark-calm`; no horizontal overflow. Aesthetics Pixel Arcade computed root background-size `8px 8px` and sprite backgrounds/shadows present.
+- `validateSlice2Catalog()`: pass true, 289/289 options across 10/10 categories, 0 quality-gate failures; counts aesthetics 50, typography 40, layouts 30, materials 40, motion 35, effects 30, sound 15, copyVoices 12, accessibility 12, libraries 25.
+- `SLICE2_EVAL_BRIEFS`: 25 briefs, 73 ranked rows, 0 leaked, 0 failures.
+- Locked-axis compile probe: outputs contain all selection ids/names; `INFERENCE.json` lacked `tokens`; effect recipe `4px 4px 0` absent from `ARCHITECTURE.md` and `INFERENCE.json` at inspection commit.
+
+### 34-row classification at ee324d5 (pre-repair pass)
+
+Slice 2: 20 pass (disclosed limits where noted), 2 partial, 0 fail.
+- S2-01 PASS 50/50; S2-02 PASS 40/40; S2-03 PASS 30/30; S2-04 PASS 40/40; S2-05 PASS with disclosed proxy-keyframe limit 35/35; S2-06 PASS 30/30; S2-07 PASS with disclosed inaudible headless sound 15/15; S2-08 PASS 12/12; S2-09 PASS 12/12; S2-10 PASS 25/25 with legacy 0/87 not counted; S2-11 PASS 0 duplicate/0 near-duplicate of 289; S2-12 PARTIAL 50/50 tree assertions but stylesheet-resolved sprite fill/shadow bypassable live; S2-13 PASS 10/10 categories 289/679; S2-14 PASS with disclosed token-agreement limit 9/9 locked axes; S2-15 PASS 40/40 system fallback with OFL payload deferred; S2-16 PASS with disclosed proxy-keyframe limit; S2-17 PASS 0/100 palettes deliberate 13 raw; S2-18 PASS search/filter/browser; S2-19 PASS 25 briefs/73 rows/0 leaks, More/Less live; S2-20 PASS for packet but committed R2 metadata stale at inspection (see D2-10); S2-21 PARTIAL fail-first weakness and R2 matrix fields added after code; S2-22 PASS for Slice 2 checkpoint only.
+
+D2: 1 pass, 5 partial, 6 scheduled, 0 fail.
+- D2-01 PARTIAL pending append (this report); D2-02 PARTIAL sprite CSS bypass; D2-03 SCHEDULED 1/10 archetypes; D2-04 SCHEDULED 0/12 flow controls; D2-05 SCHEDULED 0/7 section 16.5 fixtures; D2-06 SCHEDULED 0/200 image-backed references, 0 rights ledger; D2-07 SCHEDULED 0/40 real OFL payloads; D2-08 PASS with disclosed closest-starting-point limit on novel brief; D2-09 SCHEDULED palettes 0/100, components 0/60, imagery 0/30; D2-10 PARTIAL 8/8 pairs and 50/50 baselines pass but committed metadata named 7bfad12, docs/verifier append absent; D2-11 PARTIAL 6/6 matrix cites delta but per-row fields and unknowns ledger retrofitted after code; D2-12 PARTIAL 9/9 locked axes but `INFERENCE.json` tokens missing/tautological test, effect recipe absent from ARCHITECTURE and INFERENCE, leakage mutation only promptMd, hybrid/reference/custom 0/2 deferred.
+
+Tally at ee324d5: 21 pass, 7 partial, 6 scheduled = 34/34 rows classified.
+
+### Strongest counterexample at ee324d5
+
+R2-03/D2-02 style-resolved pixel layer: `.dl-ae-sprite` fill/shadow was CSS-only in `slice2.css`; overriding it live to `background: transparent; box-shadow: none` made sprite pixels vanish while `validateSlice2Catalog()` stayed pass 289/289.
+
+### Slice 3 eligibility
+
+At ee324d5: only D2-08 ranking and aesthetics/taste inputs may feed Slice 3; R2-03/D2-02, R2-05/D2-12, R2-01/D2-11, R2-06/D2-10, R2-02/D2-01 required repair before treating R2 as closed. D2-06 itself remains scheduled 0/200 image-backed; rights ledger first; exportable and inspiration-only denominators separate; commercial screenshots/game art/posters/album art inspiration-only unless rights clearly allow export; legacy 87 only after rights/preview/trait checks.
+
+### Browser limitation statement
+
+Verifier reran two live preview-browser flows over CDP against Vite port 3006 (Look More/Less and Pixel computed-style probe). It did not rerun all 50 preview checks, sound/motion playback or full 1440/375 sweeps, and did not open all 76 PNGs; 50/50 computed styles and screenshot oracle are recorded-only. Local Playwright Chromium cannot launch because OS library `libglib-2.0.so.0` is missing.
+
+### Builder follow-up after verifier pass (commit 345bb380)
+
+- R2-03 counterexample closed: sprite fill and box-shadow are now inline in `aestheticPreviewTree.ts`; gate requires `background` and `boxShadow` on all 3 sprites; mutation test deletes sprite `boxShadow` and fails `rendered-style`.
+- R2-05 agreement strengthened: `INFERENCE.json` now includes `tokens`, `typography`, `layout`, `material`, `effects`, `motion`, `sound`, `accessibility`; `ARCHITECTURE.md` now includes effects and accessibility; tests assert exact token equality and effect recipe presence across outputs.
+- R2-06 refreshed: oracle re-run at commit `345bb380be4e962a0529336b4bf0631cdbc2766d`, PASS 76/76, 0 failures; metadata afterCommit updated to that code commit.
+- R2-01 remains disclosed timing limit: matrix had 6/6 rows and delta citations before code (`7bfad12`), but per-row outcome/scope/unknowns/assumption columns and the unknowns ledger were completed after code (`ee324d5`). Content is complete; pre-code timing of those expanded fields is not claimed.
