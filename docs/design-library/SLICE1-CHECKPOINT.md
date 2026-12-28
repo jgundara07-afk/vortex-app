@@ -37,7 +37,7 @@ Date: 2026-12-28. Inspected starting commit: `dc4e163ec4c0fdaca9c7524540bb0067d0
 | Library cards | 16 disconnected taste cards | 25 | 0 integrated; migration evidence only |
 | Legacy migration ledger | 87 accounted | 87 | 0 integrated, 0 ready |
 | Closing questions | 10 | 10 | pass |
-| Traceability rows | 23 pass, 1 partial field set with deferred filtering, 1 deferred integration | 25 | see below |
+| Traceability rows | 22 pass, 1 partial field set (S1-20), 2 deferred (S1-17, S1-18) | 25 | see below |
 
 ### Contract change before implementation finished
 
