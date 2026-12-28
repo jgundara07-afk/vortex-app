@@ -209,14 +209,34 @@ export function topCardsFor(idea: string): { category: Category; top3: RankedCar
   return { category, top3: relevant.slice(0, 3), all };
 }
 
-export function defaultPicks(idea: string): DesignPicks {
+/**
+ * Default look picks from the ask itself. The person's words win over saved taste:
+ * a light or paper ask never gets the dark purple default, and an explicit colour, type or paper cue is followed.
+ */
+export function defaultPicks(idea: string, look = ''): DesignPicks {
   const { category, top3 } = topCardsFor(idea);
-  const fontId = category === 'music' ? 'space-grotesk' : category === 'booking' ? 'archivo' : 'instrument';
+  const intent = `${idea} ${look}`.toLowerCase();
+  const noDark = /\b(no dark|not dark|no purple|light mode only|light only)\b/.test(intent);
+  const dark = /\b(dark|night|black|galaxy|midnight|space)\b/.test(intent) && !noDark;
+  const light = !dark && (/\b(light|bright|daylight|paper|white|airy|cream|warm)\b/.test(intent) || noDark);
+  let paletteId = 'galaxy-night';
+  if (light) {
+    if (/\b(teal|paper[- ]and[- ]ink|paper ink|stamp|daylight)\b/.test(intent)) paletteId = 'paper-ink';
+    else if (/\b(warm|cream|amber|orange)\b/.test(intent)) paletteId = 'warm-ledger';
+    else if (/\b(blue|cyan|sky|signal)\b/.test(intent)) paletteId = 'signal-blue';
+    else if (/\b(green|moss|lime|leaf)\b/.test(intent)) paletteId = 'moss-studio';
+    else paletteId = 'paper-ink';
+  } else if (/\b(blue|cyan|sky|signal)\b/.test(intent)) paletteId = 'signal-blue';
+  else if (/\b(green|moss|lime|leaf)\b/.test(intent)) paletteId = 'moss-studio';
+  let fontId = category === 'music' ? 'space-grotesk' : category === 'booking' ? 'archivo' : 'instrument';
+  if (/\barchivo\b/.test(intent)) fontId = 'archivo';
+  else if (/\b(fraunces|serif|editorial)\b/.test(intent)) fontId = 'fraunces';
+  const paper = light || /\bpaper\b/.test(intent);
   return {
     cardId: top3[0]?.card.id ?? 'raycast',
     fontId,
-    paletteId: 'galaxy-night',
-    materialId: category === 'booking' ? 'paper-ledger' : 'solid-panels',
+    paletteId,
+    materialId: category === 'booking' || paper ? 'paper-ledger' : 'solid-panels',
     compositionId: 'column',
     motionId: 'standard',
     tasteIds: ['unslop', 'impeccable', 'dimensional-drawing'],

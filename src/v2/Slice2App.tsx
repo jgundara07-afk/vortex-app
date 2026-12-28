@@ -152,14 +152,15 @@ function defaultsForIdea(idea: string): Answers {
 }
 
 /** Assumptions read from this idea and these answers. No stored sample text. */
-function assumptionsFor(idea: string, answers: Answers): Array<{ id: string; label: string; value: string }> {
+export function assumptionsFor(idea: string, answers: Answers): Array<{ id: string; label: string; value: string }> {
   const text = `${idea} ${answers.look} ${answers.specifics}`.toLowerCase();
   const platform = /phone|mobile|ios|android|iphone/.test(text)
     ? 'Phone first, then desktop.'
     : /windows|desktop|mac|pc|laptop/.test(text)
       ? 'Desktop window first.'
       : 'Works in a browser on desktop and phone.';
-  const data = /local|private|offline|own files|my files/.test(text)
+  // Only a real privacy or local-files cue counts. "A small local shop" is about place, not local files.
+  const data = /\b(local files?|local audio|local music|local data|offline|own files|my files|private|on my (?:device|computer|machine)|no server|no cloud)\b/.test(text)
     ? 'Files stay on your device. Nothing is sent to a server.'
     : 'Data is saved on this device to start.';
   const firsts = answers.features.split(/[,\n;]+/).map((part) => part.trim()).filter(Boolean).slice(0, 2).join(' and ');
@@ -195,6 +196,35 @@ function PalettePreview({ picks }: { picks: DesignPicks }) {
   );
 }
 
+/** True when the ask is a change to an app that already exists. */
+export function deltaAskOf(idea: string, specifics = ''): boolean {
+  return /\b(delta|existing|add to|extend|update the|change the existing|in the existing)\b/i.test(`${idea} ${specifics}`);
+}
+
+/** Plan line and next steps for the build prompt. Delta asks keep the existing app and data. */
+export function planWording(
+  parts: { build: string; features: string; done: string },
+  notLine: string,
+  isDelta: boolean,
+): { plan: string; steps: string[] } {
+  const never = trimSentence(notLine, 'no filler');
+  const plan = isDelta
+    ? `Add this change to the existing app: ${parts.build}. Core actions: ${parts.features}. Done means ${parts.done}. Never: ${never}.`
+    : `Build the first working screen for ${parts.build}. Core actions: ${parts.features}. Done means ${parts.done}. Never: ${never}.`;
+  const steps = isDelta
+    ? [
+        'Open the existing app and check the changed screen on desktop and phone widths.',
+        'Keep the existing content and data. Change only what this ask names.',
+        'Run the main action end to end and fix what fails.',
+      ]
+    : [
+        'Open the first screen in index.html and check it on desktop and phone widths.',
+        'Use your real content from the answers. Add no placeholder text.',
+        'Run the primary action end to end and fix what fails.',
+      ];
+  return { plan, steps };
+}
+
 export default function Slice2App() {
   const context = useMemo(() => readDesktopContext(), []);
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
@@ -221,6 +251,7 @@ export default function Slice2App() {
   const [acceptedClarity, setAcceptedClarity] = useState<Record<string, boolean>>({ clear: false, vague: false, missing: false });
   const [picks, setPicks] = useState<DesignPicks>(() => defaultPicks(urlIdea || (demo ? SAMPLE_IDEA : initialIdeaFromLaunch() || SAMPLE_IDEA)));
   const [seeAll, setSeeAll] = useState(false);
+  const picksTouched = useRef(false);
   const [undoPick, setUndoPick] = useState<DesignPicks | null>(null);
   const ideaRef = useRef<HTMLTextAreaElement | null>(null);
   const [savedPath, setSavedPath] = useState('');
@@ -359,7 +390,8 @@ export default function Slice2App() {
     setIdeaError('');
     setAnswers(defaultsForIdea(''));
     setClarity(clarityBoard(defaultsForIdea('')));
-    setPicks(defaultPicks(SAMPLE_IDEA));
+    picksTouched.current = false;
+    setPicks(defaultPicks(''));
     setAssumptionEdits({});
     setQIndex(0);
     setPendingDump(null);
@@ -374,6 +406,7 @@ export default function Slice2App() {
     setAnswers(baseAnswers);
     setClarity(clarityBoard(baseAnswers));
     setAcceptedClarity({ clear: false, vague: false, missing: false });
+    picksTouched.current = true;
     setPicks({ ...defaultPicks(project.idea), ...project.picks });
     setAssumptionEdits({});
     setUndoPick(null);
@@ -411,6 +444,7 @@ export default function Slice2App() {
 
   function pick(patch: Partial<DesignPicks>) {
     setUndoPick(picks);
+    picksTouched.current = true;
     setPicks((prev) => ({ ...prev, ...patch }));
   }
 
@@ -424,6 +458,9 @@ export default function Slice2App() {
     }
     setIdeaError('');
     setIdea(value);
+    // Fresh recommendations follow this ask, not the sample idea or a past look.
+    picksTouched.current = false;
+    setPicks(defaultPicks(value));
     const nextAnswers: Answers = demo ? { ...SAMPLE_ANSWERS, idea: value } : defaultsForIdea(value);
     setAnswers(nextAnswers);
     setClarity(clarityBoard(nextAnswers));
@@ -469,12 +506,9 @@ export default function Slice2App() {
   const doneLine = readbackParts.done.replace(/^done when\s+/i, '');
   const featuresLine = effectiveAnswers.features.trim() ? readbackParts.features : 'Not set yet';
   const readbackText = `You want to build ${readbackParts.build} for ${readbackParts.who}. It should ${readbackParts.features}. You want it to feel like ${readbackParts.look}. Done means ${readbackParts.done}.`;
-  const buildPlanText = `Build the first working screen for ${readbackParts.build}. Core actions: ${readbackParts.features}. Done means ${readbackParts.done}. Never: ${trimSentence(effectiveAnswers.not, 'no filler')}.`;
-  const buildNextSteps = [
-    'Open index.html and check the first screen on desktop and phone widths.',
-    'Replace the sample content with your real data.',
-    'Run the primary action end to end and fix what fails.',
-  ];
+  // A delta on an existing app gets delta words. A new app gets first-screen words. No sample content is claimed.
+  const deltaAsk = deltaAskOf(activeIdea, effectiveAnswers.specifics);
+  const { plan: buildPlanText, steps: buildNextSteps } = planWording(readbackParts, effectiveAnswers.not, deltaAsk);
   const folder = context?.cwd || (demo ? 'C:\\Users\\jatin\\Projects\\galaxy-music' : '');
 
   const plainRows = (doctorRaw ?? []).map((row) => plainDoctorRow(row));
@@ -741,7 +775,7 @@ export default function Slice2App() {
                 </details>
 
                 <div className="s0-actions">
-                  <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('look')}>Looks right</button>
+                  <button type="button" className="s0-btn s0-btn--primary" onClick={() => { if (!picksTouched.current) setPicks(defaultPicks(activeIdea, answers.look)); go('look'); }}>Looks right</button>
                   <button type="button" className="s0-btn s0-btn--text" onClick={() => { setQIndex(0); go('question'); }}>Change answers</button>
                 </div>
               </section>
