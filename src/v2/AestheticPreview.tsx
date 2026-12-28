@@ -44,7 +44,7 @@ export default function AestheticPreview({ option }: { option: DesignOption }) {
   return createElement(tree.tag, {
     key: option.id,
     className: tree.className,
-    style,
+    style: { ...style, ...(tree.style as CSSProperties | undefined) },
     ...tree.attrs,
   }, ...(tree.children ?? []).map((child, index) => renderNode(child, index)));
 }

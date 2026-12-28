@@ -641,7 +641,7 @@ export default function DesignLibraryPanel({
         <div className="dl-brief" data-testid="brief-ranking" data-brief-id={brief.id}>
           <div className="dl-brief__head">
             <label className="dl-select">
-              <span className="s0-meta">Brief ranker · 7 named + 8 held-out + 4 adversarial</span>
+              <span className="s0-meta">Brief ranker · {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'named').length} named + {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'held-out').length} held-out + {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'adversarial').length} adversarial</span>
               <select value={briefId} onChange={(event) => changeBrief(event.target.value)}>
                 {(['named', 'held-out', 'adversarial'] as const).map((group) => (
                   <optgroup key={group} label={group === 'named' ? 'Named briefs' : group === 'held-out' ? 'Held-out paraphrases' : 'Adversarial briefs'}>

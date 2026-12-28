@@ -274,6 +274,7 @@ export default function Slice2App() {
   const [dumpFills, setDumpFills] = useState<DumpFill[]>([]);
   const [dumpCaptures, setDumpCaptures] = useState<DumpCapture[]>([]);
   const [styleOverride, setStyleOverride] = useState<string | null>(null);
+  const [directionWeights, setDirectionWeights] = useState<Record<string, number>>({});
   const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
   const [paletteMode, setPaletteMode] = useState<'none' | 'custom-hex' | 'describe' | 'extract'>('none');
   const [paletteText, setPaletteText] = useState('');
@@ -296,8 +297,9 @@ export default function Slice2App() {
     () => ({
       ...compileInputFromLegacy(activeIdea, effectiveAnswers, picks, { value: answers.name, status: nameStatus }),
       librarySelections,
+      rankingWeights: directionWeights,
     }),
-    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections],
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, directionWeights],
   );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
@@ -1217,8 +1219,15 @@ export default function Slice2App() {
                             <p><strong>Signals fired:</strong> <span data-direction-signals>{direction.ranking.signals.join(' · ')}</span></p>
                             <p><strong>Traits matched:</strong> <span data-direction-traits>{direction.ranking.traitsMatched.join(' · ')}</span></p>
                             <p><strong>Ban filtering:</strong> <span data-direction-bans>[{direction.ranking.banFiltering.terms.join(', ') || 'none'}] removed {direction.ranking.banFiltering.excluded.length} pack(s) · leaked {direction.ranking.banFiltering.leaked.length}</span></p>
+                            <p><strong>Score:</strong> <span data-direction-score>{direction.ranking.score}</span> · <strong>Runner-up margin:</strong> <span data-direction-margin>{direction.ranking.runnerUp?.margin ?? 0}</span></p>
                             <p><strong>Weight changes:</strong> <span data-direction-weights>{direction.ranking.weightChanges.length ? direction.ranking.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none (library ranker weights are local and not passed to Gate 2)'}</span></p>
                             {direction.ranking.runnerUp && <p><strong>Why over runner-up:</strong> <span data-direction-runner>{direction.ranking.runnerUp.difference}</span></p>}
+                            <div className="s2-direction__weights" data-direction-weight-controls>
+                              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-direction-more onClick={() => setDirectionWeights((prev) => ({ ...prev, [direction.stylePackId]: Number(prev[direction.stylePackId] ?? 0) + 1 }))}>More like this</button>
+                              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-direction-less onClick={() => setDirectionWeights((prev) => { const next = { ...prev }; const value = Number(prev[direction.stylePackId] ?? 0) - 1; next[direction.stylePackId] = value; return next; })}>Less like this</button>
+                              {direction.ranking.weightChanges.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-direction-weights-reset onClick={() => setDirectionWeights({})}>Reset weights</button>}
+                              <span className="s2-direction__weight-note">Weights are local to direction cards. More or Less reranks the three directions without resetting your locks.</span>
+                            </div>
                           </div>
                           {on ? (
                             <span className="s0-picked"><Check size={15} strokeWidth={2} aria-hidden="true" /> Picked</span>

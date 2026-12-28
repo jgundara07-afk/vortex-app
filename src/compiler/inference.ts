@@ -25,7 +25,7 @@ import { renderOutputs } from './render.ts';
 import { applyScalingToArchitecture, applyScalingToNodes, buildScalingPlan } from './scaling.ts';
 import { applyPaletteInput } from './palette.ts';
 import { lockedPaletteChoice, transformSpecifics, type SpecificKind } from '../designLibrary/closing.ts';
-import { typographySpecimen } from '../designLibrary/slice2.ts';
+import { applyLockedLibrarySelections } from './libraryCompile.ts';
 
 function firstSignal(signals: Signal[], prefix: string, kind?: Signal['kind']): Signal | undefined {
   return signals.find((s) => s.normalized.startsWith(prefix) && (!kind || s.kind === kind));
@@ -408,23 +408,15 @@ export function buildGraph(input: CompileInput): VortexGraph {
       aestheticSummary: `Default-clean layout and motion with the brief's own palette input (${design.paletteName}) and typography (${fontNames}). No shipped style pack matched; this is a labelled default, not a claimed style pack match.`,
     };
   }
-  // A locked library typography pick replaces the default or brief typography roles.
-  const lockedType = [...librarySelections].reverse().find((item) => item.locked && item.category === 'typography');
-  if (lockedType) {
-    const specimen = typographySpecimen(lockedType.id);
-    if (specimen) {
-      design = {
-        ...design,
-        typography: [
-          { role: 'Display', font: specimen.displayFont, licence: specimen.licence, usage: `Display headings at ${specimen.displaySizePx}px/1.08 with letter-spacing ${specimen.letterSpacing}.`, fallback: specimen.displayStack },
-          { role: 'Body', font: specimen.bodyFont, licence: specimen.licence, usage: `Body copy at ${specimen.bodySizePx}px/${specimen.lineHeight}; numeric: ${specimen.numeric}.`, fallback: specimen.bodyStack },
-          { role: 'Label', font: specimen.labelFont, licence: specimen.licence, usage: `Labels and counts at ${specimen.labelSizePx}px/1.2 with letter-spacing ${specimen.letterSpacing}.`, fallback: specimen.labelStack },
-        ],
-      };
-      explicitTypographyNode = null;
-    }
+  // Locked library picks replace their default role, merge by a named rule, or record a
+  // conflict in readback. Typography is the model; all nine locked axes use the same path.
+  const lockedResult = applyLockedLibrarySelections(design, librarySelections);
+  if (lockedResult.applied.length || lockedResult.conflicts.length) {
+    design = { ...lockedResult.design, conflicts: [...conflicts, ...lockedResult.conflicts] };
+    if (lockedResult.applied.some((item) => item.category === 'typography')) explicitTypographyNode = null;
   }
-  const clarifyingQuestions = questionsFromConflicts(conflicts);
+  const allConflicts = [...conflicts, ...lockedResult.conflicts];
+  const clarifyingQuestions = questionsFromConflicts(allConflicts);
   if (pixel) {
     // References and mood traits are attached by the reference step, not invented by the style pack.
     const refs = signals
@@ -534,7 +526,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
     nodes,
     assumptions: nodes.filter((item) => item.status === 'assumption' || item.kind === 'assumption'),
     bans: signals.filter((s) => s.kind === 'ban'),
-    conflicts,
+    conflicts: allConflicts,
     clarifyingQuestions,
     scaling,
     outputs: null as never,

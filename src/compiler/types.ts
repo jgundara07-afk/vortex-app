@@ -298,6 +298,25 @@ export interface DesignLibrarySelection {
   locked: boolean;
 }
 
+export interface LockedAxisApplication {
+  category: string;
+  id: string;
+  name: string;
+  mode: 'replace' | 'merge' | 'conflict';
+  rule: string;
+}
+
+export interface LockedCopyVoice {
+  id: string;
+  name: string;
+  headline: string;
+  button: string;
+  error: string;
+  maxWords: number;
+  rules: string;
+  source: 'locked-library';
+}
+
 export interface DesignGraph {
   packId: string;
   packVersion: number;
@@ -340,6 +359,10 @@ export interface DesignGraph {
   previewAsset: DesignPreviewAsset | null;
   /** Slice 2 compiled library selections; empty when none were chosen. */
   librarySelections?: DesignLibrarySelection[];
+  /** Locked axes applied by replacement or a named merge rule; conflicts stay visible in readback. */
+  lockedAxes?: LockedAxisApplication[];
+  /** Locked copy voice replacing the default copy stance. */
+  copyVoice?: LockedCopyVoice;
   picks: {
     cardId: string;
     cardName: string;
@@ -508,6 +531,8 @@ export interface CompileInput {
   paletteInput?: { mode: 'custom-hex' | 'describe' | 'extract'; value: string | number[]; imageName?: string };
   /** Slice 2 design-library options chosen or locked in the browser. */
   librarySelections?: DesignLibrarySelection[];
+  /** More/Less weights for Gate 2 directions, keyed by style-pack id. */
+  rankingWeights?: Record<string, number>;
 }
 
 export interface LintCheck {

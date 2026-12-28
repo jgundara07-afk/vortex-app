@@ -30,6 +30,7 @@ export interface DirectionRankingReason {
     leaked: string[];
   };
   weightChanges: Array<{ trait: string; delta: number }>;
+  score: number;
   runnerUp: DirectionRunnerUp | null;
   summary: string;
 }
@@ -254,7 +255,7 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
       tradeoff: TRADEOFFS[id] ?? design.compatConflicts?.[0] ?? 'No trade-off recorded.',
       recommended: false,
       reason: '',
-      ranking: { signals, traitsMatched, banFiltering: { terms: allBans, applied: allBans.length > 0, excluded: blocked, leaked: leaksFor(id) }, weightChanges: [], runnerUp: null, summary: '' },
+      ranking: { signals, traitsMatched, banFiltering: { terms: allBans, applied: allBans.length > 0, excluded: blocked, leaked: leaksFor(id) }, weightChanges: [], score: 0, runnerUp: null, summary: '' },
       priority: index + 1,
     };
   });
@@ -267,7 +268,16 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
       ? `Matches the look you asked for ("${explicitLook.slice(0, 90)}") and keeps the one-day scope.`
       : `Default fit for ${graph.domainPackIds[0]} in ${shape} shape: ${preferred.tradeoff.split(',')[0]}.`;
   }
-  const facts = new Map(directions.map((direction) => [direction.id, packFacts(direction.stylePackId, briefWords, cueWords, direction.recommended)]));
+  const weightMap = graph.sourceInput.rankingWeights ?? {};
+  const weightFor = (stylePackId: string) => {
+    const value = Number(weightMap[stylePackId] ?? 0);
+    return Number.isFinite(value) ? value : 0;
+  };
+  const facts = new Map(directions.map((direction) => {
+    const base = packFacts(direction.stylePackId, briefWords, cueWords, direction.recommended);
+    const delta = weightFor(direction.stylePackId);
+    return [direction.id, { ...base, score: Number((base.score + delta).toFixed(2)), weightChanges: delta ? [{ trait: direction.stylePackId, delta }] : [] }];
+  }));
   directions.forEach((direction) => {
     const own = facts.get(direction.id)!;
     const otherEntry = directions
@@ -288,13 +298,17 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
         }
       : null;
     const leaked = leaksFor(direction.stylePackId);
+    const weightsText = own.weightChanges.length
+      ? own.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ')
+      : 'none (library ranker weights are local and not passed to Gate 2)';
     direction.ranking = {
       signals,
       traitsMatched: own.traitsMatched,
       banFiltering: { terms: allBans, applied: allBans.length > 0, excluded: blocked, leaked },
-      weightChanges: [],
+      weightChanges: own.weightChanges,
+      score: own.score,
       runnerUp,
-      summary: `${direction.name} matches traits ${own.traitsMatched.slice(0, 4).join(', ')}. Signals: ${signals.slice(0, 3).join('; ')}. Ban filtering: [${allBans.join(', ') || 'none'}] removed ${blocked.length} pack(s) · leaked ${leaked.length}. More / Less weights: none (library ranker weights are local and not passed to Gate 2). Runner-up: ${runnerUp ? runnerUp.difference : 'none'}`,
+      summary: `${direction.name} matches traits ${own.traitsMatched.slice(0, 4).join(', ')}. Signals: ${signals.slice(0, 3).join('; ')}. Ban filtering: [${allBans.join(', ') || 'none'}] removed ${blocked.length} pack(s) · leaked ${leaked.length}. More / Less weights: ${weightsText}. Score: ${own.score}. Runner-up: ${runnerUp ? runnerUp.difference : 'none'}`,
     };
   });
   return { directions };

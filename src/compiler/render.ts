@@ -269,6 +269,10 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     ...(d.librarySelections?.length
       ? [`Library selections (compiled, ${d.librarySelections.length}): ${d.librarySelections.map((item) => `${item.name} [${item.category}${item.locked ? ', locked' : ', selected'}; ${item.id}]: ${item.trait}`).join('; ')}.`]
       : []),
+    ...(d.lockedAxes?.length
+      ? [`Locked axes (${d.lockedAxes.length}): ${d.lockedAxes.map((item) => `${item.category}=${item.name} [${item.id}; ${item.mode}; ${item.rule}]`).join('; ')}.`]
+      : []),
+    ...(d.copyVoice ? [`Copy voice (locked): ${d.copyVoice.name} [${d.copyVoice.id}] — headline "${d.copyVoice.headline}"; button "${d.copyVoice.button}"; error "${d.copyVoice.error}"; max ${d.copyVoice.maxWords} words; ${d.copyVoice.rules}`] : []),
     `Design bans: ${d.bans.join(' ')}`,
     ...(d.compatConflicts?.length ? ['Compatibility conflicts:', ...d.compatConflicts.map((line) => `- ${line}`)] : []),
     `Screenshot checks: ${d.screenshotChecks.join(' ')}`,
@@ -518,6 +522,12 @@ export function renderDesignMd(graph: VortexGraph): string {
     ...(d.librarySelections?.length
       ? ['## Library selections', ...d.librarySelections.map((item) => `- ${item.name} (${item.id}, ${item.category}, ${item.locked ? 'locked' : 'selected'}): ${item.trait}`), '']
       : []),
+    ...(d.lockedAxes?.length
+      ? ['## Locked axes', ...d.lockedAxes.map((item) => `- ${item.category}: ${item.name} (${item.id}) — ${item.mode} via ${item.rule}`), '']
+      : []),
+    ...(d.copyVoice
+      ? ['## Copy voice', `- ${d.copyVoice.name} (${d.copyVoice.id}, locked): headline "${d.copyVoice.headline}"; button "${d.copyVoice.button}"; error "${d.copyVoice.error}"; max words ${d.copyVoice.maxWords}. Rules: ${d.copyVoice.rules}`, '']
+      : []),
     '## Asset pipeline',
     ...d.assetPipeline.map((line) => `- ${line}`),
     '',
@@ -544,8 +554,9 @@ export function renderDesignMd(graph: VortexGraph): string {
     sections.push('## Design picks resolved by the style pack', `- Base: ${d.picks.cardName}`, `- Colour: ${d.picks.paletteName}`, `- Type: ${d.picks.fontPairing}`, `- Material: ${d.picks.materialName}`, '');
   } else if (explicitPalette || explicitType) {
     sections.push('## Design picks resolved by the brief', `- Palette: ${d.paletteName} (see Palette tokens and provenance).`, `- Type: ${[...new Set(d.typography.map((t) => t.font))].join(' + ')} (see Typography).`, '- Layout, material and motion: labelled default-clean rules.', '');
-  } else {
+  } else if (!d.lockedAxes?.length) {
     // Legacy picks section renderer, used only when the default style follows the picks.
+    // Locked axes replace those roles, so the legacy picks block must not contradict them.
     const idea = graph.answers.find((a) => a.id === 'build')?.text || 'a new app idea';
     const picks = defaultPicks(idea);
     const legacy = buildDesignMd(idea, picks, {
@@ -648,6 +659,10 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     ...(d.librarySelections?.length
       ? [`Compiled library selections: ${d.librarySelections.map((item) => `${item.name} (${item.id}${item.locked ? ', locked' : ', selected'})`).join('; ')}`]
       : []),
+    ...(d.lockedAxes?.length
+      ? [`Locked axes: ${d.lockedAxes.map((item) => `${item.category}=${item.name} (${item.id}; ${item.mode}; ${item.rule})`).join('; ')}`]
+      : []),
+    ...(d.copyVoice ? [`Copy voice: ${d.copyVoice.name} (${d.copyVoice.id}) — "${d.copyVoice.headline}" / "${d.copyVoice.button}" / "${d.copyVoice.error}"`] : []),
     cite(['style.pack', 'style.tokens', 'look.pixel-16bit', 'style.motion', 'style.sound']),
     '',
     '## 12. Stack and libraries',
@@ -745,8 +760,11 @@ export interface InferenceJson {
   scaling: ScalingPlan;
   conflicts: Array<{ id: string; topic: string; winner: string; loser: string; resolution: string; resolved: boolean; question?: string }>;
   precedenceOrder: string[];
-  clarifyingQuestions: string[];
-  ranking: {
+      clarifyingQuestions: string[];
+    librarySelections?: VortexGraph['design']['librarySelections'];
+    lockedAxes?: VortexGraph['design']['lockedAxes'];
+    copyVoice?: VortexGraph['design']['copyVoice'];
+    ranking: {
     brief: string;
     weights: Array<{ trait: string; delta: number }>;
     directions: Array<{ id: string; name: string; stylePackId: string; recommended: boolean } & DirectionRankingReason>;
@@ -782,9 +800,13 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
   const brief = briefParts.join('. ').trim() || graph.name.value;
   const bans = rankingBanTerms(graph);
   const ranked = rankAesthetics(brief, { bans, limit: 3 });
+  const weights = Object.entries(graph.sourceInput.rankingWeights ?? {})
+    .map(([trait, delta]) => ({ trait, delta: Number(delta) }))
+    .filter((item) => Number.isFinite(item.delta) && item.delta !== 0)
+    .sort((a, b) => a.trait.localeCompare(b.trait));
   const ranking: InferenceJson['ranking'] = {
     brief,
-    weights: [],
+    weights,
     directions: directionResult.directions.map((direction) => ({
       id: direction.id,
       name: direction.name,
@@ -855,6 +877,9 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
     conflicts: graph.conflicts,
     precedenceOrder: ['safety-legal', 'explicit-ban', 'explicit-want', 'timebox', 'domain-pack', 'style-pack', 'model', 'taste'],
     clarifyingQuestions: graph.clarifyingQuestions,
+    ...(graph.design.librarySelections?.length ? { librarySelections: graph.design.librarySelections } : {}),
+    ...(graph.design.lockedAxes?.length ? { lockedAxes: graph.design.lockedAxes } : {}),
+    ...(graph.design.copyVoice ? { copyVoice: graph.design.copyVoice } : {}),
     ranking,
     architectureHash: graph.outputs?.architectureHash ?? '',
     promptHash: graph.outputs?.promptHash ?? '',

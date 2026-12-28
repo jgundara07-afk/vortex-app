@@ -124,6 +124,50 @@ export function aestheticTraitSpec(id: string): AestheticTraitSpec | undefined {
   return AESTHETIC_TRAIT_SPECS[key];
 }
 
+export const LAYOUT_TYPE_STANCE: Record<AestheticLayoutKind, string> = {
+  pixel: 'chunky pixel display over small mono HUD labels',
+  editorial: 'serif display headline over compact newspaper columns',
+  brutalist: 'oversized raw sans headline over exposed block labels',
+  hardware: 'condensed hardware legend over printed module labels',
+  print: 'bold print display over small stamped captions',
+  poster: 'oversized poster title over compact signal labels',
+  terminal: 'monospace command lines with square status labels',
+  gloss: 'clean geometric display over translucent pane labels',
+  organic: 'soft serif captions over botanical plate labels',
+  geometric: 'symmetrical deco display over thin line labels',
+  atmospheric: 'quiet spaced caps over instrument readouts',
+  retro: 'beveled window title over grey menu labels',
+  illustration: 'rounded storybook display over playful labels',
+  dashboard: 'compact tabular sans with monospace figures',
+  civic: 'bold wayfinding sans over coded zone labels',
+  map: 'engraved map labels over compass captions',
+  craft: 'warm handmade display over stitched tags',
+  minimal: 'plain system sans with small caps labels',
+  luxury: 'high-contrast didone display over spaced labels',
+};
+
+export const LAYOUT_MATERIAL: Record<AestheticLayoutKind, string> = {
+  pixel: 'crisp pixel tiles and flat sprite inks',
+  editorial: 'ink on newsprint with hairline rules',
+  brutalist: 'raw flat ink and heavy exposed borders',
+  hardware: 'brushed metal panel with knurled knobs and printed legends',
+  print: 'paper grain with layered ink and stamped marks',
+  poster: 'flat paper ink with signal red and stamped seal',
+  terminal: 'phosphor scanlines on dark glass',
+  gloss: 'frosted translucent panes with rim light',
+  organic: 'soft paper grain with botanical leaf shapes',
+  geometric: 'metallic line work on flat ground',
+  atmospheric: 'deep star-field with radial glow and orbit ring',
+  retro: 'beige plastic window chrome with bevel buttons',
+  illustration: 'crayon paper texture with rounded storybook shapes',
+  dashboard: 'dense ruled rows with flat tabular panels',
+  civic: 'high-contrast flat zones with pictogram signage',
+  map: 'technical paper grid with contour lines',
+  craft: 'handmade stitched patch with woven motifs',
+  minimal: 'quiet flat surfaces with hairline rules',
+  luxury: 'wide margins with restrained gold line',
+};
+
 const LAYOUT_TOKENS: Record<AestheticLayoutKind, string[]> = {
   pixel: ['preview-grid-step: 8', 'preview-palette-limit: 5', 'preview-integer-scale: true', 'preview-sprites: 3'],
   editorial: ['preview-columns: 3', 'preview-type-hierarchy: serif-display-over-body', 'preview-hairline-rules: true'],
@@ -153,6 +197,9 @@ export function aestheticTraitTokens(id: string): string[] {
   return [
     `preview-layout: ${value.layout}`,
     `preview-traits: ${value.requiredTraits.join(', ')}`,
+    'preview-palette-limit: 5',
+    `preview-type-stance: ${LAYOUT_TYPE_STANCE[value.layout]}`,
+    `preview-material-treatment: ${LAYOUT_MATERIAL[value.layout]}`,
     ...LAYOUT_TOKENS[value.layout],
   ];
 }
@@ -186,6 +233,18 @@ export function aestheticTraitAssertions(option: DesignOption): AestheticTraitAs
   const add = (id: string, label: string, pass: boolean) => {
     if (!assertions.some((item) => item.id === id)) assertions.push({ id, label, pass });
   };
+
+  const paletteKeys = ['preview-bg', 'preview-ink', 'preview-soft', 'preview-accent', 'preview-line'];
+  const paletteValues = paletteKeys.map((key) => token(option, key));
+  const paletteLimit = numberToken(option, 'preview-palette-limit');
+  add('palette-roles', 'All five palette roles are valid six-digit hex colours', paletteValues.every((value) => /^#[0-9A-Fa-f]{6}$/.test(value)));
+  add('palette-limit', 'Palette lists 2 to 6 colours and stays within the declared limit', paletteLimit >= 2 && paletteLimit <= 6 && paletteValues.filter((value) => /^#[0-9A-Fa-f]{6}$/.test(value)).length <= paletteLimit);
+  add('type-stance', 'The preview declares the layout type stance', token(option, 'preview-type-stance') === LAYOUT_TYPE_STANCE[specValue.layout]);
+  add('material-treatment', 'The preview declares its texture and layout material treatment', token(option, 'texture').length > 0 && token(option, 'preview-material-treatment') === LAYOUT_MATERIAL[specValue.layout]);
+  const forbidden = (option.conflicts?.bans ?? []).map((ban) => ban.trim().toLowerCase()).filter(Boolean);
+  const haystack = `${option.name} ${option.distinctTrait} ${option.tokens.join(' ')}`.toLowerCase();
+  const hit = forbidden.find((ban) => new RegExp(`\\b${ban.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(haystack));
+  add('forbidden-trait', 'Preview carries none of its forbidden traits', !hit);
 
   if (specValue.layout === 'pixel') {
     const step = numberToken(option, 'preview-grid-step');

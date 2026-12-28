@@ -120,13 +120,13 @@ describe('Delta turn A / D2-02: aesthetic preview trait fidelity', () => {
 });
 
 describe('Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs', () => {
-  it('declares 7 named, 8 held-out and 4 adversarial briefs with stable ids', () => {
+  it('declares 7 named, 11 held-out and 7 adversarial briefs with stable ids', () => {
     expect(SLICE2_BRIEFS).toHaveLength(7);
-    expect(SLICE2_HELD_OUT_BRIEFS).toHaveLength(8);
-    expect(SLICE2_ADVERSARIAL_BRIEFS).toHaveLength(4);
-    expect(SLICE2_EVAL_BRIEFS).toHaveLength(19);
+    expect(SLICE2_HELD_OUT_BRIEFS).toHaveLength(11);
+    expect(SLICE2_ADVERSARIAL_BRIEFS).toHaveLength(7);
+    expect(SLICE2_EVAL_BRIEFS).toHaveLength(25);
     const ids = new Set(SLICE2_EVAL_BRIEFS.map((brief) => brief.id));
-    expect(ids.size).toBe(19);
+    expect(ids.size).toBe(25);
     for (const brief of SLICE2_HELD_OUT_BRIEFS) {
       expect(brief.group, brief.id).toBe('held-out');
       expect(brief.expectedTop, brief.id).toMatch(/^aesthetics:/);

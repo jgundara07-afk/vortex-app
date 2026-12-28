@@ -1,0 +1,1841 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app
+
+ ❯ tests/delta-turn-a-r2.test.ts (9 tests | 8 failed) 327ms
+   × R2-03 resolved-style preview trait gate > asserts resolved style and palette/type/material/forbidden traits for all 50 aesthetics 14ms
+     → aesthetics:pixel-arcade missing rendered-style: expected [ 'rendered-layout', …(3) ] to include 'rendered-style'
+   × R2-03 resolved-style preview trait gate > fails when resolved style is removed from the preview tree: pixel grid, editorial columns, brutalist border, hardware panel 2ms
+     → aesthetics:pixel-arcade: : expected '' to match /rendered-style/
+   × R2-03 resolved-style preview trait gate > fails palette role, palette limit, type stance, material treatment and forbidden-trait checks when mutated 2ms
+     → expected 'aesthetics needs a valid preview-acce…' to match /palette-roles/
+   × R2-04 ranking proof > has at least 21 fixtures: 7 named plus at least 14 held-out or adversarial briefs 5ms
+     → expected 12 to be greater than or equal to 14
+   × R2-04 ranking proof > shows direction score, runner-up margin and More/Less weight changes in cards and INFERENCE.json 89ms
+     → Minimal utility: expected false to be true // Object.is equality
+   × R2-05 locked axes compile by replacement or named merge, never silent append > applies a locked pick in every Slice 2 category by replace or named merge with no silent append 49ms
+     → expected [] to deeply equal [ 'accessibility', 'copyVoices', …(7) ]
+   × R2-05 locked axes compile by replacement or named merge, never silent append > compiler outputs agree on preset origin, locked axes and selected ids; unselected options do not leak 48ms
+     → INFERENCE.json typography:editorial-georgia: expected '{\n  "version": 1,\n  "fidelity": {\n…' to contain 'typography:editorial-georgia'
+   × R2-05 locked axes compile by replacement or named merge, never silent append > records a locked-axis conflict in readback with revert path when two picks fight for the same axis 49ms
+     → expected 0 to be greater than 0
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-03 resolved-style preview trait gate > asserts resolved style and palette/type/material/forbidden traits for all 50 aesthetics
+AssertionError: aesthetics:pixel-arcade missing rendered-style: expected [ 'rendered-layout', …(3) ] to include 'rendered-style'
+ ❯ tests/delta-turn-a-r2.test.ts:49:57
+     47|       const ids = rendered.map((assertion) => assertion.id);
+     48|       for (const required of ['rendered-style', 'palette-roles', 'pale…
+     49|         expect(ids, `${option.id} missing ${required}`).toContain(requ…
+       |                                                         ^
+     50|       }
+     51|       expect(rendered.filter((assertion) => !assertion.pass), option.i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-03 resolved-style preview trait gate > fails when resolved style is removed from the preview tree: pixel grid, editorial columns, brutalist border, hardware panel
+AssertionError: aesthetics:pixel-arcade: : expected '' to match /rendered-style/
+
+- Expected: 
+/rendered-style/
+
++ Received: 
+""
+
+ ❯ tests/delta-turn-a-r2.test.ts:79:46
+     77|       mutate(tree);
+     78|       const failures = failedRenderedAestheticTraitAssertions(option, …
+     79|       expect(failures, `${id}: ${failures}`).toMatch(pattern);
+       |                                              ^
+     80|     }
+     81|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-03 resolved-style preview trait gate > fails palette role, palette limit, type stance, material treatment and forbidden-trait checks when mutated
+AssertionError: expected 'aesthetics needs a valid preview-acce…' to match /palette-roles/
+
+- Expected: 
+/palette-roles/
+
++ Received: 
+"aesthetics needs a valid preview-accent preview palette token"
+
+ ❯ tests/delta-turn-a-r2.test.ts:86:54
+     84|     const pixel = optionById('aesthetics:pixel-arcade');
+     85|     const noAccent: DesignOption = { ...pixel, tokens: pixel.tokens.fi…
+     86|     expect(slice2RuleFailures(noAccent).join(' | ')).toMatch(/palette-…
+       |                                                      ^
+     87|     const badLimit: DesignOption = { ...pixel, tokens: pixel.tokens.ma…
+     88|     expect(slice2RuleFailures(badLimit).join(' | ')).toMatch(/palette-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-04 ranking proof > has at least 21 fixtures: 7 named plus at least 14 held-out or adversarial briefs
+AssertionError: expected 12 to be greater than or equal to 14
+ ❯ tests/delta-turn-a-r2.test.ts:101:78
+     99|   it('has at least 21 fixtures: 7 named plus at least 14 held-out or a…
+    100|     expect(SLICE2_BRIEFS).toHaveLength(7);
+    101|     expect(SLICE2_HELD_OUT_BRIEFS.length + SLICE2_ADVERSARIAL_BRIEFS.l…
+       |                                                                              ^
+    102|     expect(SLICE2_EVAL_BRIEFS.length).toBeGreaterThanOrEqual(21);
+    103|     const ids = new Set(SLICE2_EVAL_BRIEFS.map((brief) => brief.id));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-04 ranking proof > shows direction score, runner-up margin and More/Less weight changes in cards and INFERENCE.json
+AssertionError: Minimal utility: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/delta-turn-a-r2.test.ts:133:64
+    131|     expect(baseDirections).toHaveLength(3);
+    132|     for (const direction of baseDirections) {
+    133|       expect(Number.isFinite(direction.score), direction.name).toBe(tr…
+       |                                                                ^
+    134|       expect(direction.runnerUp?.margin, direction.name).toBeTypeOf('n…
+    135|       expect(Array.isArray(direction.weightChanges), direction.name).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-05 locked axes compile by replacement or named merge, never silent append > applies a locked pick in every Slice 2 category by replace or named merge with no silent append
+AssertionError: expected [] to deeply equal [ 'accessibility', 'copyVoices', …(7) ]
+
+- Expected
++ Received
+
+- Array [
+-   "accessibility",
+-   "copyVoices",
+-   "effects",
+-   "layouts",
+-   "libraries",
+-   "materials",
+-   "motion",
+-   "sound",
+-   "typography",
+- ]
++ Array []
+
+ ❯ tests/delta-turn-a-r2.test.ts:171:64
+    169|     });
+    170|     const result = applyLockedLibrarySelections(baseGraph.design, sele…
+    171|     expect(result.applied.map((item) => item.category).sort()).toEqual…
+       |                                                                ^
+    172|     for (const item of result.applied) {
+    173|       expect(['replace', 'merge', 'conflict'], item.category).toContai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-05 locked axes compile by replacement or named merge, never silent append > compiler outputs agree on preset origin, locked axes and selected ids; unselected options do not leak
+AssertionError: INFERENCE.json typography:editorial-georgia: expected '{\n  "version": 1,\n  "fidelity": {\n…' to contain 'typography:editorial-georgia'
+
+- Expected
++ Received
+
+- typography:editorial-georgia
++ {
++   "version": 1,
++   "fidelity": {
++     "deterministic": true,
++     "modelLane": "off",
++     "label": "Built from Vortex rules. No model lane ran."
++   },
++   "classification": {
++     "domain": "booking-service",
++     "shape": "workflow",
++     "confidence": "high",
++     "alternatives": [
++       {
++         "id": "booking-service",
++         "score": 3,
++         "confidence": "high",
++         "packShipped": true
++       }
++     ],
++     "domainPackIds": [
++       "booking-service"
++     ],
++     "stylePackIds": [
++       "default-clean"
++     ],
++     "genericFallback": false,
++     "fallbackLabel": "booking-service pack, deterministic, no model lane"
++   },
++   "name": {
++     "value": "Chair & Comb",
++     "provenance": "explicit",
++     "slug": "chair-comb"
++   },
++   "domainPackIds": [
++     "booking-service"
++   ],
++   "stylePackIds": [
++     "default-clean"
++   ],
++   "stackRecipeId": "static-web-local",
++   "counts": {
++     "nodes": 58,
++     "nonEchoNodes": 56,
++     "assumptions": 0,
++     "bans": 2,
++     "signals": 12
++   },
++   "signals": [
++     {
++       "id": "sig.1",
++       "kind": "intent",
++       "value": "booking service",
++       "normalized": "domain:booking-service",
++       "hardness": "soft",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "build",
++           "quote": "a calm booking app for a barber shop with open times"
++         }
++       ]
++     },
++     {
++       "id": "sig.2",
++       "kind": "intent",
++       "value": "online store",
++       "normalized": "domain:commerce-store",
++       "hardness": "soft",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "build",
++           "quote": "a calm booking app for a barber shop with open times"
++         }
++       ]
++     },
++     {
++       "id": "sig.3",
++       "kind": "user",
++       "value": "People booking beard trims at one barber shop",
++       "normalized": "user:primary",
++       "hardness": "soft",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "who",
++           "quote": "People booking beard trims at one barber shop"
++         }
++       ]
++     },
++     {
++       "id": "sig.4",
++       "kind": "style",
++       "value": "happy and friendly, not scary or dark horror",
++       "normalized": "mood:happy",
++       "hardness": "soft",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "look",
++           "quote": "calm, warm paper, no neon"
++         }
++       ]
++     },
++     {
++       "id": "sig.5",
++       "kind": "style",
++       "value": "calm, warm paper, no neon",
++       "normalized": "look-cue:calm, warm paper, no neo",
++       "hardness": "soft",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "look",
++           "quote": "calm, warm paper, no neon"
++         }
++       ]
++     },
++     {
++       "id": "sig.6",
++       "kind": "success",
++       "value": "A booking takes under a minute",
++       "normalized": "success:line",
++       "hardness": "soft",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "success",
++           "quote": "A booking takes under a minute"
++         }
++       ]
++     },
++     {
++       "id": "sig.7",
++       "kind": "ban",
++       "value": "neon",
++       "normalized": "ban:no neon",
++       "hardness": "hard",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "antiVision",
++           "quote": "No neon, no clutter"
++         }
++       ]
++     },
++     {
++       "id": "sig.8",
++       "kind": "ban",
++       "value": "clutter",
++       "normalized": "ban:no clutter",
++       "hardness": "hard",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "antiVision",
++           "quote": "No neon, no clutter"
++         }
++       ]
++     },
++     {
++       "id": "sig.9",
++       "kind": "skill",
++       "value": "Beginner",
++       "normalized": "skill:beginner",
++       "hardness": "hard",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "skill",
++           "quote": "Beginner"
++         }
++       ]
++     },
++     {
++       "id": "sig.10",
++       "kind": "timebox",
++       "value": "one day",
++       "normalized": "timebox:one day",
++       "hardness": "hard",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "time",
++           "quote": "one day"
++         }
++       ]
++     },
++     {
++       "id": "sig.11",
++       "kind": "name",
++       "value": "Chair & Comb",
++       "normalized": "name:chair & comb",
++       "hardness": "hard",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "name",
++           "quote": "Chair & Comb"
++         }
++       ]
++     },
++     {
++       "id": "sig.12",
++       "kind": "specific",
++       "value": "Nothing else.",
++       "normalized": "specific:nothing else.",
++       "hardness": "soft",
++       "confidence": "high",
++       "evidence": [
++         {
++           "answerId": "anythingElseSpecific",
++           "quote": "Nothing else"
++         }
++       ]
++     }
++   ],
++   "nodes": [
++     {
++       "id": "intent.booking-service",
++       "kind": "intent",
++       "label": "Booking service intent",
++       "value": "A single-shop booking service with timezone-correct availability, a conflict guard and clear policy terms.",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "build",
++           "quote": "a calm booking app for a barber shop with open times"
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "classification",
++         "core-loop",
++         "screens"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "ban.filler",
++       "kind": "ban",
++       "label": "No filler ban",
++       "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "antiVision",
++           "quote": "No neon, no clutter."
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "content",
++         "anti-slop",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "ban.neon",
++       "kind": "ban",
++       "label": "User ban: neon",
++       "value": "Never include: neon.",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "antiVision",
++           "quote": "No neon, no clutter"
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "anti-slop",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "ban.clutter",
++       "kind": "ban",
++       "label": "User ban: clutter",
++       "value": "Never include: clutter.",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "antiVision",
++           "quote": "No neon, no clutter"
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "anti-slop",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "timebox.primary",
++       "kind": "constraint",
++       "label": "Timebox",
++       "value": "one day",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "time",
++           "quote": "one day"
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "scope",
++         "checkpoints"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "skill.level",
++       "kind": "constraint",
++       "label": "Builder skill level",
++       "value": "Beginner",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "skill",
++           "quote": "Beginner"
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "stack",
++         "scope",
++         "ux"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "answer.user",
++       "kind": "intent",
++       "label": "Who it is for",
++       "value": "People booking beard trims at one barber shop",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "who",
++           "quote": "People booking beard trims at one barber shop"
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "phase0"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": true
++     },
++     {
++       "id": "answer.success",
++       "kind": "intent",
++       "label": "Success as stated",
++       "value": "A booking takes under a minute.",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "success",
++           "quote": "A booking takes under a minute."
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "phase0"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": true
++     },
++     {
++       "id": "name.primary",
++       "kind": "constraint",
++       "label": "Product name",
++       "value": "Chair & Comb",
++       "source": "explicit",
++       "evidence": [
++         {
++           "answerId": "name",
++           "quote": "Chair & Comb"
++         }
++       ],
++       "confidence": "high",
++       "affects": [
++         "title",
++         "screens.title",
++         "share",
++         "slug"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.pack",
++       "kind": "design",
++       "label": "Style pack",
++       "value": "Default clean look from your picks (Galaxy Night): Galaxy Night palette with Space Grotesk + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:aesthetic",
++       "confidence": "high",
++       "affects": [
++         "design",
++         "screens"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.tokens",
++       "kind": "design",
++       "label": "Palette tokens",
++       "value": "ground #0B0B10, surface #14121F, ink #F2F0EA, soft #B7B3C2, accent #A855F7, line #2A2738",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:tokens",
++       "confidence": "high",
++       "affects": [
++         "design.tokens",
++         "screens"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.contrast",
++       "kind": "design",
++       "label": "Contrast pairs",
++       "value": "ink on ground 17.23:1; ink on surface 16.22:1; soft on surface 9.01:1; accent on ground 4.96:1",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:contrast",
++       "confidence": "high",
++       "affects": [
++         "design.tokens",
++         "accessibility"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.typography",
++       "kind": "design",
++       "label": "Typography roles",
++       "value": "Display: Georgia (System fonts under OS licence; no bundled font files); Body: Arial (System fonts under OS licence; no bundled font files); Label: Courier New (System fonts under OS licence; no bundled font files)",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:typography",
++       "confidence": "high",
++       "affects": [
++         "design.typography"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.layout",
++       "kind": "design",
++       "label": "Layout and targets",
++       "value": "Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone. One primary action per screen. Panels use radius 8px and a 1px line border. Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:layout",
++       "confidence": "high",
++       "affects": [
++         "design.layout",
++         "screens"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.rendering",
++       "kind": "design",
++       "label": "Rendering and material",
++       "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:rendering",
++       "confidence": "high",
++       "affects": [
++         "design.material",
++         "design.effects"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.motion",
++       "kind": "design",
++       "label": "Motion",
++       "value": "200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:motion",
++       "confidence": "high",
++       "affects": [
++         "design.motion"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.sound",
++       "kind": "design",
++       "label": "Sound",
++       "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:sound",
++       "confidence": "high",
++       "affects": [
++         "design.sound"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "style.bans",
++       "kind": "design",
++       "label": "Style bans",
++       "value": "No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.",
++       "source": "default",
++       "evidence": [],
++       "packRule": "default-clean:bans",
++       "confidence": "high",
++       "affects": [
++         "lint",
++         "anti-slop"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "scaling.label",
++       "kind": "constraint",
++       "label": "Scaling label",
++       "value": "single-user: no accounts, shared access, realtime or uploads cue; default local single-user app",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:scaling",
++       "confidence": "high",
++       "affects": [
++         "stack",
++         "data-storage",
++         "edge-cases",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "system.availability-engine",
++       "kind": "system",
++       "label": "Availability and slot engine",
++       "value": "Slots from working hours, duration, buffers, blocked time and active bookings, in shop IANA timezone and shown in customer timezone; DST gap skipped and overlap doubled with offsets.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:availability",
++       "confidence": "high",
++       "affects": [
++         "screens.availability",
++         "entities.slot"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.slot-generation",
++       "kind": "algorithm",
++       "label": "Slot generation rule",
++       "value": "Step by duration plus bufferAfter inside each working window; remove blocked and active booking overlaps including bufferBefore; at least 4 hours from now; UTC instants with zone display.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:availability",
++       "confidence": "high",
++       "affects": [
++         "tests",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.timezone-correctness",
++       "kind": "algorithm",
++       "label": "Timezone correctness rule",
++       "value": "Store UTC ISO instants and IANA zone names; working hours are shop local; display in customer zone and name the shop zone; never trust the device offset.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:timezone",
++       "confidence": "high",
++       "affects": [
++         "tests",
++         "screens.confirmation"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "system.conflict-guard",
++       "kind": "system",
++       "label": "Booking conflict guard",
++       "value": "Overlap rule per staff member with reservation unique key and optimistic version check inside one transaction; UI pre-check is never trusted.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:conflict",
++       "confidence": "high",
++       "affects": [
++         "screens.booking",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.conflict-rule",
++       "kind": "algorithm",
++       "label": "Conflict rule",
++       "value": "Conflict when same staff and [startUtc, endUtc) ranges overlap with an active booking or blocked time; buffers extend occupied range.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:conflict",
++       "confidence": "high",
++       "affects": [
++         "tests",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.last-seat",
++       "kind": "algorithm",
++       "label": "Last-seat concurrency rule",
++       "value": "Parallel holds: exactly one commits; the other gets 409 with the next three open slots; no overlapping confirmed rows.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:last-seat",
++       "confidence": "high",
++       "affects": [
++         "tests",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.hold-expiry",
++       "kind": "algorithm",
++       "label": "Hold expiry rule",
++       "value": "Ten-minute hold; expired hold releases the seat only when no verified payment exists; late payment is refunded or offered the next slot.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:last-seat",
++       "confidence": "high",
++       "affects": [
++         "edge.hold-expiry"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "system.reminder-scheduler",
++       "kind": "system",
++       "label": "Reminder scheduler",
++       "value": "Two idempotent reminders per confirmed booking at 24 hours and 2 hours before in customer timezone; opt-out respected; quiet hours 21:00 to 08:00 shift to 08:00 or skip.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:reminders",
++       "confidence": "high",
++       "affects": [
++         "screens.reminders",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.reminder-schedule",
++       "kind": "algorithm",
++       "label": "Reminder schedule rule",
++       "value": "Key bookingId + window; shift quiet-hours sends to 08:00 local; skip if opt-out or shifted time passes start; never duplicate on repeated confirm.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:reminders",
++       "confidence": "high",
++       "affects": [
++         "tests",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "system.cancellation-policy",
++       "kind": "system",
++       "label": "Cancellation policy engine",
++       "value": "Policy version copied to each booking; free cancellation until cut-off, late fee after, no-show fee, refund via provider when due.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:cancellation",
++       "confidence": "high",
++       "affects": [
++         "screens.manage",
++         "screens.policies"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.cancellation-policy",
++       "kind": "algorithm",
++       "label": "Cancellation and refund rule",
++       "value": "hoursBefore = (startUtc - now)/3600000; free at or before cut-off; else late fee; no-show fee; refund = paid - charge.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:cancellation",
++       "confidence": "high",
++       "affects": [
++         "tests",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "system.payment-boundary",
++       "kind": "system",
++       "label": "Payment boundary and deposit handoff",
++       "value": "Never collect, transmit or store card numbers, expiry or CVC; provider hosted checkout; store only session id, amount, currency, status; confirmed and refunded only from verified idempotent webhooks.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:payment-boundary",
++       "confidence": "high",
++       "affects": [
++         "screens.handoff",
++         "entities.payment-intent"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "algorithm.payment-boundary-rule",
++       "kind": "algorithm",
++       "label": "Payment boundary rule",
++       "value": "No card fields anywhere; checkout session stored by id only; webhook signature verified, eventId deduped, status rank pending < paid < refunded; cardNumber key rejected with 400 and never logged.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:payment-boundary",
++       "confidence": "high",
++       "affects": [
++         "tests",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "system.admin-agenda",
++       "kind": "system",
++       "label": "Owner agenda",
++       "value": "Day and week view in shop timezone; done and no-show are audit events, never deletes.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:agenda",
++       "confidence": "high",
++       "affects": [
++         "screens.agenda"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "constraint.no-card-data",
++       "kind": "constraint",
++       "label": "No card data in the app",
++       "value": "Card data never enters the app; the provider hosted page collects it; the app stores only a session id and status.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:payment-boundary",
++       "confidence": "high",
++       "affects": [
++         "anti-slop",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "constraint.timebox-scope",
++       "kind": "constraint",
++       "label": "Timebox scope (one day)",
++       "value": "Full pilot scope: 10 screens, 8 algorithms, reminders, policy versions, owner agenda.",
++       "source": "domain-pack",
++       "evidence": [
++         {
++           "answerId": "time",
++           "quote": "one day"
++         }
++       ],
++       "packRule": "booking-service:scope",
++       "confidence": "high",
++       "affects": [
++         "scope",
++         "checkpoints"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.services",
++       "kind": "screen",
++       "label": "Screen: Services and staff",
++       "value": "List services with duration, buffer, price and the staff who can deliver them. The owner can add, edit or archive each one. Primary action: Pick a service to start a booking. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.availability",
++       "kind": "screen",
++       "label": "Screen: Availability calendar",
++       "value": "Show open slots per staff member for the chosen day and service, rendered in the customer timezone with the shop timezone named. Primary action: Pick an open slot. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.booking",
++       "kind": "screen",
++       "label": "Screen: Booking form",
++       "value": "Collect the customer name, contact for reminders and optional note, then hold the chosen slot with a short expiry while payment (if any) completes. Primary action: Hold the slot and continue. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.payments",
++       "kind": "screen",
++       "label": "Screen: Payment boundary status",
++       "value": "Show the provider checkout status for this booking: pending, paid, failed or refunded. No card data is shown or stored. Primary action: Retry the provider handoff if the checkout failed. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.handoff",
++       "kind": "screen",
++       "label": "Screen: Deposit checkout handoff",
++       "value": "Show the deposit amount and hand off to the payment provider hosted checkout page; this app never sees a card number. Primary action: Continue to the provider hosted checkout. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.confirmation",
++       "kind": "screen",
++       "label": "Screen: Confirmation",
++       "value": "Confirm the booking with date, time, timezone, staff, address and the cancellation policy summary. Primary action: Add to calendar or open the booking link. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.manage",
++       "kind": "screen",
++       "label": "Screen: Manage booking",
++       "value": "Open a booking from its secure link to reschedule or cancel under the policy that applied when it was booked. Primary action: Reschedule or cancel. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.reminders",
++       "kind": "screen",
++       "label": "Screen: Reminders",
++       "value": "Show scheduled reminders for each booking and let the customer opt out or change the contact channel. Primary action: Send a test reminder or change the reminder channel. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.agenda",
++       "kind": "screen",
++       "label": "Screen: Owner agenda",
++       "value": "Day and week agenda for the owner with bookings, blocked time, no-shows and quick actions to mark done or no-show. Primary action: Mark a booking done, no-show or canceled. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.policies",
++       "kind": "screen",
++       "label": "Screen: Cancellation policy editor",
++       "value": "Edit the cancellation window, deposit rule, refund rule and no-show fee as versioned policy text. Primary action: Save a new policy version. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "screen.settings",
++       "kind": "screen",
++       "label": "Screen: Settings",
++       "value": "Working hours, buffers, timezone, staff, provider connection status and data export. Primary action: Save settings or export bookings as JSON. States: empty, loading, error, success.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:screens",
++       "confidence": "high",
++       "affects": [
++         "screens",
++         "acceptance"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.last-seat-race",
++       "kind": "requirement",
++       "label": "Edge case: Two customers take the last seat at the same time",
++       "value": "Exactly one request wins. The other gets a 409 conflict, a plain message and the next three open slots. No overlapping confirmed bookings exist after the race. Test: tests/lastSeat.test.ts fires two parallel holds; exactly one succeeds and zero overlap rows exist.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.dst-spring-forward",
++       "kind": "requirement",
++       "label": "Edge case: DST spring forward gap",
++       "value": "A local time that does not exist on the spring-forward day is skipped, never silently shifted into a wrong slot. Test: Europe/London 2026-03-29 01:30 does not appear as a slot; 03:00 and later do.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.dst-fall-back",
++       "kind": "requirement",
++       "label": "Edge case: DST fall back repeated hour",
++       "value": "The repeated local hour yields both UTC instants, each labelled with its offset, so customers do not book the wrong one. Test: Europe/London 2026-10-25 01:30 produces two slots with +01:00 and +00:00 labels.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.customer-timezone",
++       "kind": "requirement",
++       "label": "Edge case: Customer in another timezone",
++       "value": "Slots are stored in UTC and rendered in the customer timezone with the shop timezone named beside them. A customer travelling sees the correct local time. Test: Shop Europe/London, customer America/New_York: 10:00 London shows 05:00 New York in winter.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.double-submit",
++       "kind": "requirement",
++       "label": "Edge case: Double submit and double click",
++       "value": "The confirm button disables while a hold is in flight and the reservation key is unique, so a double click creates one booking. Test: Two rapid submits result in one booking and one 409 or idempotent 200.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.hold-expiry",
++       "kind": "requirement",
++       "label": "Edge case: Hold expires during checkout",
++       "value": "A hold that expires without a verified payment releases the seat and marks the booking expired; a late payment is refunded or offered the next open slot, never silently kept. Test: Expired hold frees the slot; late paid webhook triggers refund or rebook flow.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.duplicate-webhook",
++       "kind": "requirement",
++       "label": "Edge case: Duplicate or out-of-order payment webhooks",
++       "value": "Webhook events are idempotent by event id, and status only moves forward by rank: pending, paid, refunded. A late pending event never overwrites paid. Test: Replaying paid twice and then pending keeps status paid and confirms once.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.card-data-attempt",
++       "kind": "requirement",
++       "label": "Edge case: Card data posted to the app",
++       "value": "The app has no card fields. Any request that includes a card number, expiry or CVC key is rejected with 400 and never logged with the value; the customer is sent to the provider hosted page. Test: Posting cardNumber returns 400 and logs contain no digits of the value.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.reminder-bad-contact",
++       "kind": "requirement",
++       "label": "Edge case: Bad or missing reminder contact",
++       "value": "A booking without email or phone still works; reminder jobs are skipped with a plain status, never blocking confirmation. Test: Booking with no contact confirms with reminders marked skipped.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.quiet-hours",
++       "kind": "requirement",
++       "label": "Edge case: Reminder falls in quiet hours",
++       "value": "A 2-hour reminder that would send at 23:00 local shifts to 08:00 local; if that passes the start time it is skipped with a reason. Test: Booking at 00:30 local: 2-hour reminder moves to 08:00 only if before start, else skipped.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.policy-change",
++       "kind": "requirement",
++       "label": "Edge case: Policy changes after booking",
++       "value": "Each booking stores the policy version it was made under, so later edits never change the terms of an existing booking. Test: Booking under v1 then policy v2 saved: cancel still uses v1 numbers.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     },
++     {
++       "id": "edge.staff-block",
++       "kind": "requirement",
++       "label": "Edge case: Staff blocks time or is sick",
++       "value": "Blocking time removes affected free slots; existing bookings stay and show a conflict flag for the owner to reschedule or cancel under policy. Test: Blocked range hides slots and flags overlapping booking on the agenda.",
++       "source": "domain-pack",
++       "evidence": [],
++       "packRule": "booking-service:edge-cases",
++       "confidence": "high",
++       "affects": [
++         "acceptance",
++         "tests"
++       ],
++       "editable": false,
++       "status": "accepted",
++       "echo": false
++     }
++   ],
++   "assumptions": [],
++   "bans": [
++     {
++       "value": "neon",
++       "evidence": [
++         {
++           "answerId": "antiVision",
++           "quote": "No neon, no clutter"
++         }
++       ]
++     },
++     {
++       "value": "clutter",
++       "evidence": [
++         {
++           "answerId": "antiVision",
++           "quote": "No neon, no clutter"
++         }
++       ]
++     }
++   ],
++   "honesty": {
++     "domainSpecificity": "domain pack: booking-service",
++     "redirect": false
++   },
++   "scaling": {
++     "label": "single-user",
++     "reason": "no accounts, shared access, realtime or uploads cue; default local single-user app",
++     "asks": [
++       {
++         "id": "concurrent",
++         "question": "How many concurrent users?",
++         "assumed": "1 (one local user on one device)"
++       },
++       {
++         "id": "ratio",
++         "question": "What is the read/write ratio?",
++         "assumed": "Local reads and saves; no network ratio needed."
++       },
++       {
++         "id": "realtime",
++         "question": "Are realtime needs present?",
++         "assumed": "No realtime; changes show on this device immediately."
++       },
++       {
++         "id": "uploads",
++         "question": "Are there uploads?",
++         "assumed": "No uploads beyond local import files."
++       },
++       {
++         "id": "auth",
++         "question": "What auth and tenancy model?",
++         "assumed": "No login and one tenant: the person at this device."
++       },
++       {
++         "id": "data",
++         "question": "How much data per user?",
++         "assumed": "One local data set; stays on this device."
++       }
++     ],
++     "cache": [
++       "Cache: none shared; one in-memory memo with a 60 second TTL, invalidated on the next local save. Key pattern local:{entity}:{id}."
++     ],
++     "jobs": [
++       "Background jobs: none queued; import, export and backup run inline with a retry prompt on the next open. No worker process."
++     ],
++     "indexes": [
++       "Indexes: SQLite primary keys plus the lookup indexes needed by the local list and search: (updated_at) and any unique natural key."
++     ],
++     "pagination": [
++       "Pagination: local list pages of 50 rows in memory; no cursor API needed."
++     ],
++     "rateLimits": [
++       "Rate limits: none for one local user; button-level guard stops double submits."
++     ],
++     "pooling": "Connection pooling: one SQLite connection in the local process, closed on exit; no server pool.",
++     "statelessApi": "Stateless API: not applicable; the app runs locally with no server API.",
++     "objectStorage": "Object storage: none; local files and local exports only.",
++     "observability": [
++       "Observability: local error log in the app folder and one status line on the settings screen; no metrics server."
++     ],
++     "loadTests": [
++       "Load test: 1 local user with 10,000 rows; first list render under 100ms, save under 50ms; record the result in the build report."
++     ],
++     "costCaps": [
++       "Cost cap: $0 per month hosting; no paid services and no cloud spend."
++     ],
++     "edgeCases": [
++       {
++         "id": "scale-single-user-label",
++         "title": "Single-user label",
++         "detail": "This is a single-user local app. It never claims accounts, shared teams, a cache server or a queue.",
++         "test": "Prompt and INFERENCE.json contain single-user and do not claim multi-user scaling."
++       },
++       {
++         "id": "scale-local-store",
++         "title": "Local store limit",
++         "detail": "SQLite or the local browser store is the only store; a second writer on the same file is refused with a plain message.",
++         "test": "Two local windows writing at once keep the last complete save and show a conflict note."
++       }
++     ]
++   },
++   "conflicts": [],
++   "precedenceOrder": [
++     "safety-legal",
++     "explicit-ban",
++     "explicit-want",
++     "timebox",
++     "domain-pack",
++     "style-pack",
++     "model",
++     "taste"
++   ],
++   "clarifyingQuestions": [],
++   "ranking": {
++     "brief": "a calm booking app for a barber shop with open times. calm, warm paper, no neon. No neon, no clutter.",
++     "weights": [],
++     "directions": [
++       {
++         "id": "minimal-utility-1",
++         "name": "Minimal utility",
++         "stylePackId": "minimal-utility",
++         "recommended": true,
++         "signals": [
++           "ban: neon",
++           "ban: clutter",
++           "cue: calm",
++           "cue: warm",
++           "cue: paper"
++         ],
++         "traitsMatched": [
++           "Minimal utility",
++           "white sheets with hairline borders"
++         ],
++         "banFiltering": {
++           "terms": [
++             "neon",
++             "clutter"
++           ],
++           "applied": true,
++           "excluded": [],
++           "leaked": []
++         },
++         "weightChanges": [],
++         "runnerUp": {
++           "stylePackId": "handmade",
++           "name": "Handmade craft paper",
++           "score": 2.5,
++           "margin": 0.5,
++           "difference": "Minimal utility leads Handmade craft paper by 0.5 because it matches Minimal utility, white sheets with hairline borders and 3 brief cue(s), while Handmade craft paper matches 2 cue(s)."
++         },
++         "summary": "Minimal utility matches traits Minimal utility, white sheets with hairline borders. Signals: ban: neon; ban: clutter; cue: calm. Ban filtering: [neon, clutter] removed 0 pack(s) · leaked 0. More / Less weights: none (library ranker weights are local and not passed to Gate 2). Runner-up: Minimal utility leads Handmade craft paper by 0.5 because it matches Minimal utility, white sheets with hairline borders and 3 brief cue(s), while Handmade craft paper matches 2 cue(s)."
++       },
++       {
++         "id": "handmade-2",
++         "name": "Handmade craft paper",
++         "stylePackId": "handmade",
++         "recommended": false,
++         "signals": [
++           "ban: neon",
++           "ban: clutter",
++           "cue: calm",
++           "cue: warm",
++           "cue: paper"
++         ],
++         "traitsMatched": [
++           "Handmade craft paper",
++           "craft paper ground",
++           "cut-paper cards"
++         ],
++         "banFiltering": {
++           "terms": [
++             "neon",
++             "clutter"
++           ],
++           "applied": true,
++           "excluded": [],
++           "leaked": []
++         },
++         "weightChanges": [],
++         "runnerUp": {
++           "stylePackId": "minimal-utility",
++           "name": "Minimal utility",
++           "score": 3,
++           "margin": -0.5,
++           "difference": "Handmade craft paper trails Minimal utility by 0.5 because Minimal utility matches more brief signals and traits."
++         },
++         "summary": "Handmade craft paper matches traits Handmade craft paper, craft paper ground, cut-paper cards. Signals: ban: neon; ban: clutter; cue: calm. Ban filtering: [neon, clutter] removed 0 pack(s) · leaked 0. More / Less weights: none (library ranker weights are local and not passed to Gate 2). Runner-up: Handmade craft paper trails Minimal utility by 0.5 because Minimal utility matches more brief signals and traits."
++       },
++       {
++         "id": "bright-playful-3",
++         "name": "Bright playful",
++         "stylePackId": "bright-playful",
++         "recommended": false,
++         "signals": [
++           "ban: neon",
++           "ban: clutter",
++           "cue: calm",
++           "cue: warm",
++           "cue: paper"
++         ],
++         "traitsMatched": [
++           "Bright playful",
++           "warm cream ground"
++         ],
++         "banFiltering": {
++           "terms": [
++             "neon",
++             "clutter"
++           ],
++           "applied": true,
++           "excluded": [],
++           "leaked": []
++         },
++         "weightChanges": [],
++         "runnerUp": {
++           "stylePackId": "minimal-utility",
++           "name": "Minimal utility",
++           "score": 3,
++           "margin": -1.25,
++           "difference": "Bright playful trails Minimal utility by 1.25 because Minimal utility matches more brief signals and traits."
++         },
++         "summary": "Bright playful matches traits Bright playful, warm cream ground. Signals: ban: neon; ban: clutter; cue: calm. Ban filtering: [neon, clutter] removed 0 pack(s) · leaked 0. More / Less weights: none (library ranker weights are local and not passed to Gate 2). Runner-up: Bright playful trails Minimal utility by 1.25 because Minimal utility matches more brief signals and traits."
++       }
++     ],
++     "aestheticRanking": {
++       "brief": "a calm booking app for a barber shop with open times. calm, warm paper, no neon. No neon, no clutter.",
++       "bans": [
++         "neon",
++         "clutter"
++       ],
++       "novelComposition": false,
++       "excludedCount": 1,
++       "banLeakage": 0,
++       "top": [
++         {
++           "id": "aesthetics:calm-booking",
++           "name": "Calm Booking",
++           "score": 9,
++           "signalsFired": [
++             "cue:calm",
++             "cue:booking",
++             "cue:barber",
++             "cue:warm paper",
++             "trait word:calm",
++             "trait word:booking",
++             "trait word:barber",
++             "trait word:shop",
++             "trait word:warm",
++             "trait word:paper"
++           ],
++           "traitsMatched": [
++             "calm",
++             "booking",
++             "barber",
++             "warm paper",
++             "shop",
++             "warm",
++             "paper"
++           ],
++           "closestStartingPoint": false,
++           "reason": {
++             "signals": [
++               "cue:calm",
++               "cue:booking",
++               "cue:barber",
++               "cue:warm paper",
++               "trait word:calm",
++               "trait word:booking",
++               "trait word:barber",
++               "trait word:shop",
++               "trait word:warm",
++               "trait word:paper"
++             ],
++             "traitsMatched": [
++               "calm",
++               "booking",
++               "barber",
++               "warm paper",
++               "shop",
++               "warm",
++               "paper"
++             ],
++             "banFiltering": {
++               "terms": [
++                 "neon",
++                 "clutter"
++               ],
++               "applied": true,
++               "excludedCount": 1,
++               "excluded": [
++                 {
++                   "id": "aesthetics:neon-arcade",
++                   "name": "Neon Arcade",
++                   "term": "neon"
++                 }
++               ],
++               "leaked": []
++             },
++             "weightChanges": [],
++             "runnerUp": {
++               "id": "aesthetics:paper-ledger",
++               "name": "Paper Ledger",
++               "score": 3.5,
++               "margin": 5.5,
++               "difference": "Calm Booking scores 9 over Paper Ledger 3.5 because it matches calm, booking, barber, warm paper."
++             },
++             "novelComposition": false,
++             "closestStartingPoint": false,
++             "summary": "Calm Booking scores 9. Signals: cue:calm, cue:booking, cue:barber, cue:warm paper, trait word:calm, trait word:booking, trait word:barber, trait word:shop, trait word:warm, trait word:paper. Traits matched: calm, booking, barber, warm paper, shop, warm, paper. Ban filtering: removed 1 option(s) for [neon, clutter]. More / Less weights: none. Ahead of Paper Ledger by 5.5."
++           }
++         },
++         {
++           "id": "aesthetics:paper-ledger",
++           "name": "Paper Ledger",
++           "score": 3.5,
++           "signalsFired": [
++             "cue:paper",
++             "cue:booking",
++             "cue:barber",
++             "trait word:paper"
++           ],
++           "traitsMatched": [
++             "paper",
++             "booking",
++             "barber"
++           ],
++           "closestStartingPoint": false,
++           "reason": {
++             "signals": [
++               "cue:paper",
++               "cue:booking",
++               "cue:barber",
++               "trait word:paper"
++             ],
++             "traitsMatched": [
++               "paper",
++               "booking",
++               "barber"
++             ],
++             "banFiltering": {
++               "terms": [
++                 "neon",
++                 "clutter"
++               ],
++               "applied": true,
++               "excludedCount": 1,
++               "excluded": [
++                 {
++                   "id": "aesthetics:neon-arcade",
++                   "name": "Neon Arcade",
++                   "term": "neon"
++                 }
++               ],
++               "leaked": []
++             },
++             "weightChanges": [],
++             "runnerUp": {
++               "id": "aesthetics:healthcare-clear",
++               "name": "Healthcare Clear",
++               "score": 1.5,
++               "margin": 2,
++               "difference": "Paper Ledger scores 3.5 over Healthcare Clear 1.5 because it matches paper, booking, barber."
++             },
++             "novelComposition": false,
++             "closestStartingPoint": false,
++             "summary": "Paper Ledger scores 3.5. Signals: cue:paper, cue:booking, cue:barber, trait word:paper. Traits matched: paper, booking, barber. Ban filtering: removed 1 option(s) for [neon, clutter]. More / Less weights: none. Ahead of Healthcare Clear by 2."
++           }
++         },
++         {
++           "id": "aesthetics:healthcare-clear",
++           "name": "Healthcare Clear",
++           "score": 1.5,
++           "signalsFired": [
++             "cue:booking",
++             "trait word:calm"
++           ],
++           "traitsMatched": [
++             "booking",
++             "calm"
++           ],
++           "closestStartingPoint": false,
++           "reason": {
++             "signals": [
++               "cue:booking",
++               "trait word:calm"
++             ],
++             "traitsMatched": [
++               "booking",
++               "calm"
++             ],
++             "banFiltering": {
++               "terms": [
++                 "neon",
++                 "clutter"
++               ],
++               "applied": true,
++               "excludedCount": 1,
++               "excluded": [
++                 {
++                   "id": "aesthetics:neon-arcade",
++                   "name": "Neon Arcade",
++                   "term": "neon"
++                 }
++               ],
++               "leaked": []
++             },
++             "weightChanges": [],
++             "runnerUp": {
++               "id": "aesthetics:paper-ledger",
++               "name": "Paper Ledger",
++               "score": 3.5,
++               "margin": -2,
++               "difference": "Healthcare Clear trails Paper Ledger by 2 because Paper Ledger matches paper, booking, barber."
++             },
++             "novelComposition": false,
++             "closestStartingPoint": false,
++             "summary": "Healthcare Clear scores 1.5. Signals: cue:booking, trait word:calm. Traits matched: booking, calm. Ban filtering: removed 1 option(s) for [neon, clutter]. More / Less weights: none. Behind Paper Ledger by 2."
++           }
++         }
++       ]
++     }
++   },
++   "architectureHash": "77e3e135d5f5ff6c",
++   "promptHash": "e90a354b31552b1c"
++ }
++
+
+ ❯ tests/delta-turn-a-r2.test.ts:203:63
+    201|       expect(architectureMd, `ARCHITECTURE.md ${selection.id}`).toCont…
+    202|       expect(promptMd, `VORTEX-PROMPT.md ${selection.id}`).toContain(s…
+    203|       expect(inferenceText, `INFERENCE.json ${selection.id}`).toContai…
+       |                                                               ^
+    204|     }
+    205|     expect(JSON.stringify(inference.tokens ?? graph.design.tokens), 't…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/delta-turn-a-r2.test.ts > R2-05 locked axes compile by replacement or named merge, never silent append > records a locked-axis conflict in readback with revert path when two picks fight for the same axis
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/delta-turn-a-r2.test.ts:224:37
+    222|       { id: second.id, name: second.name, category: 'layouts', trait: …
+    223|     ]);
+    224|     expect(result.conflicts.length).toBeGreaterThan(0);
+       |                                     ^
+    225|     expect(result.conflicts[0].resolution).toMatch(/revert|winner|repl…
+    226|     expect(result.applied.some((item) => item.mode === 'conflict')).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 1 passed (9)
+   Start at  21:11:57
+   Duration  2.03s (transform 976ms, setup 0ms, collect 1.23s, tests 327ms, environment 0ms, prepare 114ms)
+

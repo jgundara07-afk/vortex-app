@@ -63,6 +63,9 @@ export const SLICE2_HELD_OUT_BRIEFS: Slice2Brief[] = [
   { id: 'heldout-broker-screen', label: 'Held-out: broker screen', group: 'held-out', brief: 'a broker screen packed with ruled rows, small status marks and clear figures', bans: ['cartoon', 'playful'], expectedTop: 'aesthetics:finance-terminal' },
   { id: 'heldout-bedtime-tale', label: 'Held-out: bedtime tale', group: 'held-out', brief: 'a bedtime tale for little ones with wax sketches and generous open pages', bans: ['photoreal', 'corporate'], expectedTop: 'aesthetics:picture-book' },
   { id: 'heldout-drafting-sheet', label: 'Held-out: drafting sheet', group: 'held-out', brief: 'an engineering drawing sheet with pale blue drafting lines, tick marks and a visible graph-paper grid', bans: ['neon', 'playful'], expectedTop: 'aesthetics:blueprint' },
+  { id: 'heldout-transit-directory', label: 'Held-out: transit directory', group: 'held-out', brief: 'an airport transit directory with bold signage arrows, pictograms and colour-coded zones', bans: ['pastel', 'glass'], expectedTop: 'aesthetics:civic-wayfinding' },
+  { id: 'heldout-strobe-listing', label: 'Held-out: strobe listing', group: 'held-out', brief: 'a nightclub event listing with strobe cuts and hot spotlights in dark rooms', bans: ['calm', 'pastel'], expectedTop: 'aesthetics:nightclub-strobe' },
+  { id: 'heldout-riso-poster', label: 'Held-out: riso poster', group: 'held-out', brief: 'a small-batch risograph print poster with one ink and slight overprint offsets', bans: ['glossy', 'neon'], expectedTop: 'aesthetics:mono-print' },
 ];
 
 // Adversarial briefs: contradiction, ban-heavy, reference-led without an aesthetic name, and a novel hybrid.
@@ -71,6 +74,9 @@ export const SLICE2_ADVERSARIAL_BRIEFS: Slice2Brief[] = [
   { id: 'adversarial-ban-heavy', label: 'Adversarial: ban-heavy', group: 'adversarial', brief: 'a photoreal glass neon purple pastel playful finance dashboard', bans: ['photoreal', 'glass', 'neon', 'purple', 'pastel', 'playful'], expectedTop: 'aesthetics:finance-terminal' },
   { id: 'adversarial-reference-led', label: 'Adversarial: reference-led', group: 'adversarial', brief: 'like my favourite old train timetable and a vintage atlas, for a calm barber booking app', bans: ['neon', 'clutter'], expectedTop: 'aesthetics:calm-booking' },
   { id: 'adversarial-novel-composition', label: 'Adversarial: novel hybrid', group: 'adversarial', brief: 'a custom hybrid of botanical apothecary, Swiss editorial grid and analog synth panel: 60 percent botanical, 25 percent Swiss, 15 percent analog; glass garden for color only', bans: ['neon', 'pastel'] },
+  { id: 'adversarial-reference-led-signs', label: 'Adversarial: reference-led signs', group: 'adversarial', brief: 'like the airport transit signs I saw last week, for a small workshop tool, no style name', bans: ['pastel', 'glass'] },
+  { id: 'adversarial-ban-heavy-finance', label: 'Adversarial: ban-heavy finance', group: 'adversarial', brief: 'a playful cartoon candy neon finance dashboard with clear tables', bans: ['playful', 'cartoon', 'candy', 'neon'], expectedTop: 'aesthetics:finance-terminal' },
+  { id: 'adversarial-contradictory-2', label: 'Adversarial: contradictory botanical raw terminal', group: 'adversarial', brief: 'a soft botanical garden plate with brutalist raw thick borders and dark terminal data', bans: ['photoreal', 'gloss'] },
 ];
 
 export const SLICE2_EVAL_BRIEFS: Slice2Brief[] = [
@@ -604,8 +610,7 @@ export function slice2RuleFailures(option: DesignOption): string[] {
 }
 
 /** Validate the Slice 2 catalog against the generic gate, category rules and exact counts. */
-export function validateSlice2Catalog(): Slice2CatalogValidation {
-  const options = buildSlice2Options();
+export function validateSlice2Catalog(options: DesignOption[] = buildSlice2Options()): Slice2CatalogValidation {
   const base = validateOptionCatalog(options);
   const ruleFailures = options
     .map((option) => ({ id: option.id, failures: slice2RuleFailures(option) }))

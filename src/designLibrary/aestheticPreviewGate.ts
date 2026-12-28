@@ -3,7 +3,7 @@
 // so a blank or degraded preview tree fails the option. Built from Vortex rules. No model lane ran.
 import type { DesignOption } from './schema.ts';
 import type { AestheticTraitAssertion } from './aestheticTraits.ts';
-import { aestheticTraitSpec, LAYOUT_SUPPORTED_TRAITS } from './aestheticTraits.ts';
+import { aestheticTraitAssertions, aestheticTraitSpec, LAYOUT_SUPPORTED_TRAITS } from './aestheticTraits.ts';
 import { aestheticPreviewTree, type PreviewNode } from './aestheticPreviewTree.ts';
 import { SLICE2_ARCHETYPE_CONTENT } from './slice2Constants.ts';
 
@@ -27,6 +27,71 @@ function traitCount(nodes: PreviewNode[], trait: string): number {
 
 function hasText(nodes: PreviewNode[], text: string): boolean {
   return nodes.some((node) => (node.children ?? []).some((child) => typeof child === 'string' && child.includes(text)));
+}
+
+function styleOf(node: PreviewNode, key: string): string {
+  return String(node.style?.[key] ?? '');
+}
+
+/** Resolved inline style checks on the preview tree; deleting a critical style fails the gate. */
+function resolvedStylePass(layout: string, tree: PreviewNode, nodes: PreviewNode[]): { id: string; label: string; pass: boolean } {
+  const check = (label: string, pass: boolean) => ({ id: 'rendered-style', label, pass });
+  switch (layout) {
+    case 'pixel': {
+      const sprites = nodes.filter((node) => (node.className ?? '').split(/\s+/).includes('dl-ae-sprite'));
+      const gridOk = styleOf(tree, 'backgroundSize').includes('8px') && styleOf(tree, 'imageRendering') === 'pixelated' && styleOf(tree, 'borderRadius') === '0';
+      const spriteOk = sprites.length >= 3 && sprites.every((sprite) => /^(8|16|24|32)px$/.test(styleOf(sprite, 'width')) && styleOf(sprite, 'width') === styleOf(sprite, 'height'));
+      return check('Pixel preview resolves an 8px grid, pixelated rendering, square corners and integer-scaled sprites', gridOk && spriteOk);
+    }
+    case 'editorial': {
+      const columns = nodes.find((node) => (node.className ?? '').split(/\s+/).includes('dl-ae-columns'));
+      const headline = nodes.find((node) => (node.className ?? '').split(/\s+/).includes('dl-ae-editorial__headline'));
+      const paragraphs = nodes.filter((node) => node.tag === 'p');
+      const columnsOk = Boolean(columns) && styleOf(columns!, 'display') === 'grid' && /repeat\(3|\b3\b/.test(styleOf(columns!, 'gridTemplateColumns'));
+      const headSize = parseFloat(styleOf(headline ?? tree, 'fontSize')) || 0;
+      const bodySize = Math.max(...paragraphs.map((p) => parseFloat(styleOf(p, 'fontSize')) || 0), 0);
+      return check('Editorial preview resolves three grid columns and a display headline at least twice body size', columnsOk && headSize >= bodySize * 2 && styleOf(tree, 'fontFamily').includes('serif'));
+    }
+    case 'brutalist': {
+      const raw = nodes.filter((node) => node.dataTrait === 'raw-blocks');
+      const rawOk = raw.length >= 3 && raw.every((node) => styleOf(node, 'border').includes('3px') && styleOf(node, 'borderRadius') === '0');
+      return check('Brutalist preview resolves 3px raw block borders and zero corner radius', rawOk && styleOf(tree, 'borderRadius') === '0');
+    }
+    case 'hardware': {
+      const knobs = nodes.filter((node) => (node.className ?? '').split(/\s+/).includes('dl-ae-knob'));
+      return check('Hardware preview resolves a brushed panel ground and round knobs', styleOf(tree, 'backgroundImage').includes('repeating-linear-gradient') && knobs.length >= 3 && knobs.every((knob) => styleOf(knob, 'borderRadius') === '50%'));
+    }
+    case 'terminal':
+      return check('Terminal preview resolves scanlines and monospace data type', styleOf(tree, 'backgroundImage').includes('repeating-linear-gradient') && styleOf(tree, 'fontFamily').includes('monospace'));
+    case 'dashboard':
+      return check('Dashboard preview resolves dense monospace tabular type', styleOf(tree, 'fontFamily').includes('monospace') && nodes.filter((node) => node.tag === 'div').length >= 6);
+    case 'gloss':
+      return check('Gloss preview resolves a deep gradient ground', styleOf(tree, 'backgroundImage').includes('gradient'));
+    case 'minimal':
+    case 'luxury':
+    case 'illustration':
+      return check(`${layout} preview resolves its type family stance`, styleOf(tree, 'fontFamily').length > 0);
+    case 'poster':
+      return check('Poster preview resolves flat paper ground and a signal band', styleOf(tree, 'backgroundImage').includes('linear-gradient') && nodes.some((node) => (node.className ?? '').split(/\s+/).includes('dl-ae-poster__band') && styleOf(node, 'transform').includes('rotate')));
+    case 'print':
+      return check('Print preview resolves a paper grain and multiply ink layers', styleOf(tree, 'backgroundImage').includes('repeating-linear-gradient') && nodes.filter((node) => styleOf(node, 'mixBlendMode') === 'multiply').length >= 2);
+    case 'retro':
+      return check('Retro preview resolves beige plastic ground and a blue title bar', styleOf(tree, 'backgroundImage').includes('linear-gradient') && nodes.some((node) => (node.className ?? '').split(/\s+/).includes('dl-ae-retro__bar') && styleOf(node, 'background').includes('linear-gradient')));
+    case 'organic':
+      return check('Organic preview resolves a botanical ground', styleOf(tree, 'backgroundImage').includes('radial-gradient'));
+    case 'map':
+      return check('Map preview resolves drafting grid lines', styleOf(tree, 'backgroundImage').includes('linear-gradient'));
+    case 'civic':
+      return check('Civic preview resolves hazard stripe ground', styleOf(tree, 'backgroundImage').includes('repeating-linear-gradient'));
+    case 'craft':
+      return check('Craft preview resolves woven texture ground', styleOf(tree, 'backgroundImage').includes('repeating-linear-gradient'));
+    case 'atmospheric':
+      return check('Atmospheric preview resolves a radial star glow and round orbit', styleOf(tree, 'backgroundImage').includes('radial-gradient') && nodes.some((node) => styleOf(node, 'borderRadius') === '50%'));
+    case 'geometric':
+      return check('Geometric preview resolves a fan motif and metallic line', styleOf(tree, 'backgroundImage').includes('linear-gradient') && nodes.some((node) => styleOf(node, 'borderTop').includes('2px')));
+    default:
+      return check('Resolved style check exists for this layout', false);
+  }
 }
 
 /** Structural checks on the preview tree for each layout's defining traits. */
@@ -88,11 +153,14 @@ export function renderedAestheticTraitAssertions(option: DesignOption, tree: Pre
   const supported = LAYOUT_SUPPORTED_TRAITS[spec.layout];
   const text = textOf(tree);
   const contentOk = text.includes(SLICE2_ARCHETYPE_CONTENT.brand) && text.includes(SLICE2_ARCHETYPE_CONTENT.service) && text.includes(SLICE2_ARCHETYPE_CONTENT.action);
+  const tokenAssertions = aestheticTraitAssertions(option).filter((assertion) => ['palette-roles', 'palette-limit', 'type-stance', 'material-treatment', 'forbidden-trait'].includes(assertion.id));
   return [
     { id: 'rendered-layout', label: `Rendered root declares layout ${spec.layout}`, pass: tree.attrs?.['data-aesthetic-layout'] === spec.layout && (tree.className ?? '').split(/\s+/).includes(`dl-ae--${spec.layout}`) },
     { id: 'rendered-traits', label: `Rendered root declares all required traits for ${spec.layout}`, pass: spec.requiredTraits.every((trait) => declared.includes(trait) && supported.includes(trait)) },
     { id: 'rendered-content', label: 'Rendered preview carries the shared calm-booking brand, service and action', pass: contentOk && hasText(nodes, SLICE2_ARCHETYPE_CONTENT.service) },
     layoutRenderPass(spec.layout, tree, nodes),
+    resolvedStylePass(spec.layout, tree, nodes),
+    ...tokenAssertions,
   ];
 }
 
