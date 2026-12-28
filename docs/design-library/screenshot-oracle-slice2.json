@@ -1,0 +1,324 @@
+{
+  "label": "Built from Vortex rules. No model lane ran.",
+  "generatedBy": "scripts/design-library-slice2-oracle.mjs",
+  "generatedAt": "2026-12-28T19:42:50.254Z",
+  "baseCommit": "52bef49fabdd4adfd5067ff068b676258a0fa1a3",
+  "captureSurface": "live Vite dev server through the preview browser, CDP screenshots at emulated 1440x900 and 375x812; working tree after Slice 2 changes",
+  "fixtureBrief": "a calm booking app for a barber shop",
+  "route": "/?screen=library&tab=aesthetics&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+  "checks": {
+    "pngHeader": true,
+    "nonBlankPixels": true,
+    "distinctSha256": true,
+    "distinctPerceptualHash": true,
+    "exactViewportDimensions": true,
+    "metadataRecorded": true
+  },
+  "relatedEvidence": {
+    "userSimulation": "docs/design-library/USER-SIMULATION-SLICE2.md",
+    "simulationJson": "docs/design-library/slice2-simulation.json",
+    "tests": "tests/design-library-slice2.test.ts and tests/design-library-slice2.property.test.ts"
+  },
+  "limitations": [
+    "This script validates PNG artifacts only: dimensions, non-blank luminance variance, SHA-256, dHash and metadata. It does not re-run the browser or measure horizontal overflow.",
+    "Browser controls, overflow and state checks are recorded in USER-SIMULATION-SLICE2.md and slice2-simulation.json from preview-browser runs; graph-match checks are in the test suite.",
+    "Pixel-level text clipping is not detected automatically; visual review was manual.",
+    "No before screenshots exist for Slice 2 because the library screen did not exist at the base commit; the look-entry before state is in the code diff."
+  ],
+  "pass": true,
+  "failures": [],
+  "rows": [
+    {
+      "name": "after-1440-aesthetics.png",
+      "surface": "aesthetic-browser",
+      "viewport": "1440x900",
+      "actions": "Open library on the Aesthetics tab with 9 visible cards",
+      "requirements": [
+        "S2-01",
+        "S2-18",
+        "S2-19",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=aesthetics&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 165977,
+      "sha256": "e1489a95dcfa7992285b9617d7f71e786e627d1730c5a0401c9163214c7bf161",
+      "perceptualHash": "811d35332b2f3333",
+      "meanLuminance": 27.67,
+      "luminanceStdDev": 35.91
+    },
+    {
+      "name": "after-375-aesthetics.png",
+      "surface": "aesthetic-browser",
+      "viewport": "375x812",
+      "actions": "Scroll to the Aesthetics section; first two cards visible",
+      "requirements": [
+        "S2-01",
+        "S2-18",
+        "S2-19",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=aesthetics&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 77577,
+      "sha256": "f37a32a2e0cff78307717eaa573d435d70c526e55ada5f970d8135c148b353d7",
+      "perceptualHash": "1634301e2e2c2b07",
+      "meanLuminance": 45.7,
+      "luminanceStdDev": 53.43
+    },
+    {
+      "name": "after-1440-typography.png",
+      "surface": "typography-specimens",
+      "viewport": "1440x900",
+      "actions": "Open library on the Typography tab with display/body/label specimens",
+      "requirements": [
+        "S2-02",
+        "S2-15",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=typography&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 172797,
+      "sha256": "4a3f775fb356a68fd467aadecb58de817bec81693ff827889e0772fe04014723",
+      "perceptualHash": "811d15332b131b1b",
+      "meanLuminance": 43.34,
+      "luminanceStdDev": 63.16
+    },
+    {
+      "name": "after-375-typography.png",
+      "surface": "typography-specimens",
+      "viewport": "375x812",
+      "actions": "Scroll to the Typography section; specimens visible",
+      "requirements": [
+        "S2-02",
+        "S2-15",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=typography&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 88937,
+      "sha256": "f0ffc2adec1a24177b11ef6bdeaec5fdc8214ea9c805304613f75bb897653562",
+      "perceptualHash": "2b5e12030f162e34",
+      "meanLuminance": 68.55,
+      "luminanceStdDev": 77.51
+    },
+    {
+      "name": "after-1440-layouts.png",
+      "surface": "layout-patterns",
+      "viewport": "1440x900",
+      "actions": "Open library on the Layouts tab",
+      "requirements": [
+        "S2-03",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=layouts&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 171765,
+      "sha256": "ff43d62c2f511d23996322e28c7ec218adaf0b7ec422bda64050c10576fa07b7",
+      "perceptualHash": "811d15332b131323",
+      "meanLuminance": 32.04,
+      "luminanceStdDev": 42.27
+    },
+    {
+      "name": "after-375-layouts.png",
+      "surface": "layout-patterns",
+      "viewport": "375x812",
+      "actions": "Scroll to the Layouts section; preview cards visible",
+      "requirements": [
+        "S2-03",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=layouts&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 79652,
+      "sha256": "38e589180033c4062a157c33aa65e42501e55cac95544913d6fac9d551c1812f",
+      "perceptualHash": "2b3a0f1e2a680f17",
+      "meanLuminance": 57.34,
+      "luminanceStdDev": 63.65
+    },
+    {
+      "name": "after-1440-picker.png",
+      "surface": "material-effects-picker",
+      "viewport": "1440x900",
+      "actions": "Open library mixed material/effects picker",
+      "requirements": [
+        "S2-04",
+        "S2-06",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=picker&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 202304,
+      "sha256": "d946b08a0b86bce722ae74af5cc711ad33f3bccdf0100ed43aa9b12684078296",
+      "perceptualHash": "811d153329131313",
+      "meanLuminance": 29.39,
+      "luminanceStdDev": 38.68
+    },
+    {
+      "name": "after-375-picker.png",
+      "surface": "material-effects-picker",
+      "viewport": "375x812",
+      "actions": "Scroll to the Materials section in the mixed picker",
+      "requirements": [
+        "S2-04",
+        "S2-06",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=picker&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 110157,
+      "sha256": "4b9f8f1cc7b669bcb75613efafb985c0fca0b2d599af137be230fce1bf9bf889",
+      "perceptualHash": "6b72372f2e3e373e",
+      "meanLuminance": 50.47,
+      "luminanceStdDev": 51.58
+    },
+    {
+      "name": "after-1440-motion.png",
+      "surface": "motion-preview",
+      "viewport": "1440x900",
+      "actions": "Open Motion tab with stage playing Slide Up and reduced-motion control visible",
+      "requirements": [
+        "S2-05",
+        "S2-16",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=motion&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 156901,
+      "sha256": "f80b8a63a3fa9359912450dd8a4b9f16d361313c73821df2b22980e37ed25dc4",
+      "perceptualHash": "811d35333b131717",
+      "meanLuminance": 25.47,
+      "luminanceStdDev": 32.87
+    },
+    {
+      "name": "after-375-motion.png",
+      "surface": "motion-preview",
+      "viewport": "375x812",
+      "actions": "Scroll to the motion stage; play/pause and reduced controls visible",
+      "requirements": [
+        "S2-05",
+        "S2-16",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=motion&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 82473,
+      "sha256": "e209fab735be05d55fe96220faab8b32eeaef243990f402ca5f778a964a0d70e",
+      "perceptualHash": "2b3a3a033728323e",
+      "meanLuminance": 50.8,
+      "luminanceStdDev": 60.15
+    },
+    {
+      "name": "after-1440-axes.png",
+      "surface": "sound-copy-accessibility-axes",
+      "viewport": "1440x900",
+      "actions": "Open mixed axes picker with Sound, Copy voices and Accessibility sections",
+      "requirements": [
+        "S2-07",
+        "S2-08",
+        "S2-09",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=axes&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 171852,
+      "sha256": "52e287ec4137334ac80d6a39292dc6b261cf5b47aecb48cec5cc82f179ff53ec",
+      "perceptualHash": "811d2d332927072f",
+      "meanLuminance": 24.45,
+      "luminanceStdDev": 25.23
+    },
+    {
+      "name": "after-375-axes.png",
+      "surface": "sound-copy-accessibility-axes",
+      "viewport": "375x812",
+      "actions": "Scroll to the Sound section in the mixed axes picker",
+      "requirements": [
+        "S2-07",
+        "S2-08",
+        "S2-09",
+        "S2-20"
+      ],
+      "route": "/?screen=library&tab=axes&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 68189,
+      "sha256": "6f3204c7791f112ed5922aeb8ecbeb7f854d045d739abe29358da1b1085b0928",
+      "perceptualHash": "2b734c6868343833",
+      "meanLuminance": 28.41,
+      "luminanceStdDev": 20.39
+    },
+    {
+      "name": "after-1440-look-entry.png",
+      "surface": "look-entry",
+      "viewport": "1440x900",
+      "actions": "Open the Look screen with the Open design library button",
+      "requirements": [
+        "S2-20"
+      ],
+      "route": "/?screen=look&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 199282,
+      "sha256": "a8840899d3ccda7a9b85cd37db43c0b1f0b8bc7e8ef3c1f6c46af423f1eb230b",
+      "perceptualHash": "811b012b0b1b1319",
+      "meanLuminance": 24.34,
+      "luminanceStdDev": 15.9
+    },
+    {
+      "name": "after-375-look-entry.png",
+      "surface": "look-entry",
+      "viewport": "375x812",
+      "actions": "Scroll to the Look direction cards with the Open design library button",
+      "requirements": [
+        "S2-20"
+      ],
+      "route": "/?screen=look&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
+      "fixtureBrief": "a calm booking app for a barber shop",
+      "isPng": true,
+      "width": 375,
+      "height": 812,
+      "bytes": 69620,
+      "sha256": "4fb664cadb6de5b103ee764ef6dd2ee625b9e0a7dfbaab31453ed55d7263a28a",
+      "perceptualHash": "564e525c1f0d3737",
+      "meanLuminance": 33.09,
+      "luminanceStdDev": 22.6
+    }
+  ]
+}

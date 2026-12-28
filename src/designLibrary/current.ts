@@ -4,6 +4,7 @@ import type { DesignGraph } from '../compiler/types.ts';
 import { SHIPPED_STYLE_PACK_IDS, buildStylePack } from '../compiler/packs/style/index.ts';
 import { TASTE_CARDS } from '../v2/designEngine.ts';
 import type { CategoryId, DesignOption, OptionCompatibility, OptionConflicts, OptionPerformance } from './schema.ts';
+import { buildSlice2Options } from './slice2.ts';
 
 const NONE_PREVIEW = {
   kind: 'none' as const,
@@ -96,8 +97,8 @@ function baseOption(
   };
 }
 
-/** Generate every current bundled record from the live style packs and legacy taste cards. */
-export function buildCurrentOptions(): DesignOption[] {
+/** Generate the legacy raw records from style packs and legacy taste cards (pre-Slice 2 truth). */
+function buildLegacyBundledOptions(): DesignOption[] {
   const options: DesignOption[] = [];
   const designs = SHIPPED_STYLE_PACK_IDS.map((id) => ({ id, design: buildStylePack(id) }));
 
@@ -304,4 +305,20 @@ export function buildCurrentOptions(): DesignOption[] {
   }
 
   return options;
+}
+
+/** Legacy raw records that Slice 2 has not replaced: palettes, reference text fixtures, components and imagery. */
+export function buildLegacyRemainderOptions(): DesignOption[] {
+  const keep = new Set<CategoryId>(['palettes', 'references', 'components', 'imagery']);
+  return buildLegacyBundledOptions().filter((option) => keep.has(option.category));
+}
+
+/** Current records after Slice 2: 289 quality-gated canonical options plus 49 legacy raw records. */
+export function buildAllCurrentOptions(): DesignOption[] {
+  return [...buildSlice2Options(), ...buildLegacyRemainderOptions()];
+}
+
+/** Backward-compatible name for the current truth list. */
+export function buildCurrentOptions(): DesignOption[] {
+  return buildAllCurrentOptions();
 }

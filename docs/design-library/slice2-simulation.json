@@ -1,0 +1,345 @@
+{
+  "label": "Built from Vortex rules. No model lane ran.",
+  "generatedBy": "preview browser Playwright session captured via CDP; local Chromium could not launch in this VM because libglib-2.0.so.0 and other OS libraries are absent",
+  "generatedAt": "2026-12-28T19:42:49.755Z",
+  "fixtureBrief": "a calm booking app for a barber shop",
+  "checks": [
+    {
+      "id": "tabs-twelve",
+      "pass": true,
+      "detail": "tabs=12"
+    },
+    {
+      "id": "aesthetics-search",
+      "pass": true,
+      "detail": "query pixel matched 2 options: Pixel Arcade and Retro Computer (pixel icons); count \"2 options · showing 1–2\"; card names checked in preview browser"
+    },
+    {
+      "id": "brief-ranking-seven",
+      "pass": true,
+      "detail": "Pixel Arcade / Red Black Beige / Analog Synth Hardware / Calm Booking / Editorial Broadsheet / Finance Terminal / Picture Book Storybook"
+    },
+    {
+      "id": "brief-ranking-no-ban-leak",
+      "pass": true,
+      "detail": "no banned direction in Top 3 lines"
+    },
+    {
+      "id": "layouts-mood-filter",
+      "pass": true,
+      "detail": "bold: 2/6; 2 options · showing 1–2"
+    },
+    {
+      "id": "select-option",
+      "pass": true,
+      "detail": "1 selected, 0 locked"
+    },
+    {
+      "id": "lock-option",
+      "pass": true,
+      "detail": "1 selected, 1 locked"
+    },
+    {
+      "id": "locked-select-disabled",
+      "pass": true,
+      "detail": "select button disabled when locked"
+    },
+    {
+      "id": "compiled-selection-shows-in-plan",
+      "pass": true,
+      "detail": "Library\nPixel Arcade (locked)"
+    },
+    {
+      "id": "clear-selections",
+      "pass": true,
+      "detail": "0 selected, 0 locked"
+    },
+    {
+      "id": "layouts-performance-filter",
+      "pass": true,
+      "detail": "performance=low narrowed layouts from 30 to 24 options; visible badges all low; count \"24 options · showing 1–6\""
+    },
+    {
+      "id": "motion-playing-default",
+      "pass": true,
+      "detail": "state=playing"
+    },
+    {
+      "id": "motion-pause",
+      "pass": true,
+      "detail": "state=paused; Paused: final frame. Static fallback stays available: Card sits 16px lower, fully visible."
+    },
+    {
+      "id": "motion-reduced-static",
+      "pass": true,
+      "detail": "Reduced motion static equivalent: Card sits 16px lower, fully visible. Card rests in its final slot with no offset.; animation=none"
+    },
+    {
+      "id": "motion-preview-list",
+      "pass": true,
+      "detail": "preview buttons=6"
+    },
+    {
+      "id": "motion-preview-select",
+      "pass": true,
+      "detail": "quick-fade selected and playing"
+    },
+    {
+      "id": "typography-specimen-info",
+      "pass": true,
+      "detail": "licence, 0 KB loading cost, neighbor shown"
+    },
+    {
+      "id": "typography-display-size",
+      "pass": true,
+      "detail": "display px=46; fonts={\"display\":\"Georgia, \\\"Times New Roman\\\", serif\",\"body\":\"Arial, Helvetica, sans-serif\",\"label\":\"\\\"Courier New\\\", \\\"Courier New\\\", monospace\"}"
+    },
+    {
+      "id": "picker-sections",
+      "pass": true,
+      "detail": "materials 40/40 (6 preview), effects 30/30 (6 preview)"
+    },
+    {
+      "id": "axes-sections",
+      "pass": true,
+      "detail": "sound 15/15, copy 12/12, accessibility 12/12"
+    },
+    {
+      "id": "sound-sample-control",
+      "pass": true,
+      "detail": "Playing sine at 880Hz for 40ms."
+    },
+    {
+      "id": "sound-silent-disabled",
+      "pass": true,
+      "detail": "silent default play button disabled"
+    }
+  ],
+  "overflow": [
+    {
+      "file": "after-1440-aesthetics.png",
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-1440-typography.png",
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-1440-layouts.png",
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-1440-picker.png",
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-1440-motion.png",
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-1440-axes.png",
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-1440-look-entry.png",
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-375-aesthetics.png",
+      "viewport": "375x812",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-375-typography.png",
+      "viewport": "375x812",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-375-layouts.png",
+      "viewport": "375x812",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-375-picker.png",
+      "viewport": "375x812",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-375-motion.png",
+      "viewport": "375x812",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-375-axes.png",
+      "viewport": "375x812",
+      "horizontalOverflow": false
+    },
+    {
+      "file": "after-375-look-entry.png",
+      "viewport": "375x812",
+      "horizontalOverflow": false
+    }
+  ],
+  "pass": true,
+  "files": [
+    {
+      "file": "after-1440-aesthetics.png",
+      "viewport": "1440x900",
+      "surface": "aesthetics",
+      "route": "?screen=library&tab=aesthetics&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-01",
+        "S2-18",
+        "S2-19",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-1440-typography.png",
+      "viewport": "1440x900",
+      "surface": "typography",
+      "route": "?screen=library&tab=typography&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-02",
+        "S2-15",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-1440-layouts.png",
+      "viewport": "1440x900",
+      "surface": "layouts",
+      "route": "?screen=library&tab=layouts&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-03",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-1440-picker.png",
+      "viewport": "1440x900",
+      "surface": "picker",
+      "route": "?screen=library&tab=picker&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-04",
+        "S2-06",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-1440-motion.png",
+      "viewport": "1440x900",
+      "surface": "motion",
+      "route": "?screen=library&tab=motion&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-05",
+        "S2-16",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-1440-axes.png",
+      "viewport": "1440x900",
+      "surface": "axes",
+      "route": "?screen=library&tab=axes&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-07",
+        "S2-08",
+        "S2-09",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-1440-look-entry.png",
+      "viewport": "1440x900",
+      "surface": "look-entry",
+      "route": "?screen=look&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-375-aesthetics.png",
+      "viewport": "375x812",
+      "surface": "aesthetics",
+      "route": "?screen=library&tab=aesthetics&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-01",
+        "S2-18",
+        "S2-19",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-375-typography.png",
+      "viewport": "375x812",
+      "surface": "typography",
+      "route": "?screen=library&tab=typography&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-02",
+        "S2-15",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-375-layouts.png",
+      "viewport": "375x812",
+      "surface": "layouts",
+      "route": "?screen=library&tab=layouts&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-03",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-375-picker.png",
+      "viewport": "375x812",
+      "surface": "picker",
+      "route": "?screen=library&tab=picker&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-04",
+        "S2-06",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-375-motion.png",
+      "viewport": "375x812",
+      "surface": "motion",
+      "route": "?screen=library&tab=motion&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-05",
+        "S2-16",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-375-axes.png",
+      "viewport": "375x812",
+      "surface": "axes",
+      "route": "?screen=library&tab=axes&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-07",
+        "S2-08",
+        "S2-09",
+        "S2-20"
+      ]
+    },
+    {
+      "file": "after-375-look-entry.png",
+      "viewport": "375x812",
+      "surface": "look-entry",
+      "route": "?screen=look&idea=a calm booking app for a barber shop&demo=1",
+      "requirements": [
+        "S2-20"
+      ]
+    }
+  ]
+}

@@ -264,6 +264,9 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     ...(d.references.length
       ? d.references.map((r) => `- ${r.name}: ${r.role}. Traits known: ${r.traitsKnown ? 'yes, from the user' : 'no, traits unknown'}. Editable assumption: ${r.assumption ?? 'none'}. Do-not-clone rule: ${r.doNotClone}`)
       : ['- No named references in the answers. No invented references.']),
+    ...(d.librarySelections?.length
+      ? [`Library selections (compiled, ${d.librarySelections.length}): ${d.librarySelections.map((item) => `${item.name} [${item.category}${item.locked ? ', locked' : ', selected'}; ${item.id}]: ${item.trait}`).join('; ')}.`]
+      : []),
     `Design bans: ${d.bans.join(' ')}`,
     ...(d.compatConflicts?.length ? ['Compatibility conflicts:', ...d.compatConflicts.map((line) => `- ${line}`)] : []),
     `Screenshot checks: ${d.screenshotChecks.join(' ')}`,
@@ -510,6 +513,9 @@ export function renderDesignMd(graph: VortexGraph): string {
     '## Sound',
     ...d.sound.map((line) => `- ${line}`),
     '',
+    ...(d.librarySelections?.length
+      ? ['## Library selections', ...d.librarySelections.map((item) => `- ${item.name} (${item.id}, ${item.category}, ${item.locked ? 'locked' : 'selected'}): ${item.trait}`), '']
+      : []),
     '## Asset pipeline',
     ...d.assetPipeline.map((line) => `- ${line}`),
     '',
@@ -637,6 +643,9 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     `Layout: ${d.layout.join(' ')}`,
     `Material and motion: ${[...d.material, ...d.motion].join(' ')}`,
     `Sound: ${d.sound.join(' ')}`,
+    ...(d.librarySelections?.length
+      ? [`Compiled library selections: ${d.librarySelections.map((item) => `${item.name} (${item.id}${item.locked ? ', locked' : ', selected'})`).join('; ')}`]
+      : []),
     cite(['style.pack', 'style.tokens', 'look.pixel-16bit', 'style.motion', 'style.sound']),
     '',
     '## 12. Stack and libraries',

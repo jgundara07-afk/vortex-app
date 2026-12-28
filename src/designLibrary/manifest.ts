@@ -1,6 +1,6 @@
 // Data-generated count manifest for the design library. Current counts are truth, not completion.
 import { CATEGORY_REGISTRY, PILOT_TOTAL } from './registry.ts';
-import { buildCurrentOptions } from './current.ts';
+import { buildAllCurrentOptions } from './current.ts';
 import { buildMigrationPlan } from './migration.ts';
 import { validateOptionCatalog, type CategoryId } from './schema.ts';
 
@@ -70,7 +70,7 @@ export function completionFailures(manifest: CountManifest): string[] {
 }
 
 export function buildCountManifest(options: { completionMode?: boolean } = {}): CountManifest {
-  const currentOptions = buildCurrentOptions();
+  const currentOptions = buildAllCurrentOptions();
   const catalog = validateOptionCatalog(currentOptions);
   const migration = buildMigrationPlan();
   const mode: CountManifest['mode'] = options.completionMode ? 'completion' : 'snapshot';
@@ -115,6 +115,8 @@ export function buildCountManifest(options: { completionMode?: boolean } = {}): 
     generatedFrom: [
       'src/designLibrary/registry.ts',
       'src/designLibrary/current.ts',
+      'src/designLibrary/slice2.ts',
+      'src/designLibrary/slice2Data.ts',
       'src/compiler/packs/style/*',
       'src/v2/library.generated.ts',
       'src/v2/designEngine.ts',

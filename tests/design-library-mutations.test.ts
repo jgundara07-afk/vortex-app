@@ -88,7 +88,9 @@ const mutations: Array<{ id: string; caught: () => boolean }> = [
     caught: () => {
       const plan = buildMigrationPlan();
       const manifest = buildCountManifest();
-      return plan.summary.integrated === 0 && manifest.summary.integratedTotal === 0 && manifest.categories.every((c) => c.integrated === 0);
+      const libraries = manifest.categories.find((category) => category.id === 'libraries')!;
+      // Legacy cards stay at 0 integrated; the 25 integrated library cards are the new quality-gated Slice 2 cards.
+      return plan.summary.integrated === 0 && libraries.currentBreakdown.legacyDisconnected === 16 && libraries.currentBreakdown.integrated === 25 && libraries.qualityGated === 25;
     },
   },
   {

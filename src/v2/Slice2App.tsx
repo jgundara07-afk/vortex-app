@@ -33,7 +33,9 @@ import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
 import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections, proAxesFor } from '../compiler/index.ts';
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
-import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics } from '../designLibrary/index.ts';
+import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption } from '../designLibrary/index.ts';
+import type { DesignLibrarySelection } from '../compiler/types.ts';
+import DesignLibraryPanel from './DesignLibraryPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 
@@ -42,10 +44,10 @@ const DUMP_IDS: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 
 
 type Screen =
   | 'home' | 'settings'
-  | 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'font' | 'colour' | 'material' | 'taste'
+  | 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'library' | 'font' | 'colour' | 'material' | 'taste'
   | 'plan' | 'build' | 'progress' | 'stopped' | 'checkpoint' | 'sendback' | 'undo' | 'history' | 'export' | 'finished'
   | 'design' | 'ending' | 'nextmoves' | 'dump' | 'parts' | 'delta' | 'sent' | 'editcheckpoint' | 'editundo' | 'edithistory';
-const SCREENS: Screen[] = ['home', 'settings', 'idea', 'question', 'readback', 'clarity', 'look', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
+const SCREENS: Screen[] = ['home', 'settings', 'idea', 'question', 'readback', 'clarity', 'look', 'library', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 const BUILD_SCREENS: Screen[] = ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design'];
 const SLICE4_SCREENS: Screen[] = ['ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 
@@ -59,13 +61,13 @@ const STEP_GROUPS: Array<{ label: string; screens: Screen[]; go: Screen }> = [
   { label: 'Idea', screens: ['idea'], go: 'idea' },
   { label: 'Questions', screens: ['question'], go: 'question' },
   { label: 'Review', screens: ['readback'], go: 'readback' },
-  { label: 'Design', screens: ['look'], go: 'look' },
+  { label: 'Design', screens: ['look', 'library'], go: 'look' },
   { label: 'Plan', screens: ['plan'], go: 'plan' },
   { label: 'Build', screens: ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'], go: 'build' },
 ];
 
 const BACK_MAP: Partial<Record<Screen, Screen>> = {
-  question: 'idea', readback: 'question', look: 'readback', plan: 'look', build: 'plan',
+  question: 'idea', readback: 'question', look: 'readback', library: 'look', plan: 'look', build: 'plan',
   progress: 'build', stopped: 'build', checkpoint: 'build', sendback: 'checkpoint', undo: 'checkpoint',
   history: 'checkpoint', export: 'history', finished: 'checkpoint', design: 'plan',
   ending: 'finished', nextmoves: 'ending', dump: 'ending', parts: 'dump', delta: 'parts', sent: 'delta',
@@ -272,6 +274,7 @@ export default function Slice2App() {
   const [dumpFills, setDumpFills] = useState<DumpFill[]>([]);
   const [dumpCaptures, setDumpCaptures] = useState<DumpCapture[]>([]);
   const [styleOverride, setStyleOverride] = useState<string | null>(null);
+  const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
   const [paletteMode, setPaletteMode] = useState<'none' | 'custom-hex' | 'describe' | 'extract'>('none');
   const [paletteText, setPaletteText] = useState('');
   const [palettePixels, setPalettePixels] = useState<number[] | null>(null);
@@ -290,8 +293,11 @@ export default function Slice2App() {
   // One compiler for plan, design file, build prompt and export. No parallel thin path.
   const [compilerEdits, setCompilerEdits] = useState<Record<string, string>>({});
   const compilerInput = useMemo(
-    () => compileInputFromLegacy(activeIdea, effectiveAnswers, picks, { value: answers.name, status: nameStatus }),
-    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus],
+    () => ({
+      ...compileInputFromLegacy(activeIdea, effectiveAnswers, picks, { value: answers.name, status: nameStatus }),
+      librarySelections,
+    }),
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections],
   );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
@@ -479,6 +485,23 @@ export default function Slice2App() {
     setDoctorRaw(null);
     setScreen('settings');
     window.scrollTo(0, 0);
+  }
+
+  function toggleLibrarySelect(option: DesignOption) {
+    setLibrarySelections((prev) => {
+      const existing = prev.find((item) => item.id === option.id);
+      if (!existing) return [...prev, { id: option.id, name: option.name, category: option.category, trait: option.distinctTrait, locked: false }];
+      if (existing.locked) return prev;
+      return prev.filter((item) => item.id !== option.id);
+    });
+  }
+
+  function toggleLibraryLock(option: DesignOption) {
+    setLibrarySelections((prev) => {
+      const existing = prev.find((item) => item.id === option.id);
+      if (existing) return prev.map((item) => (item.id === option.id ? { ...item, locked: !item.locked } : item));
+      return [...prev, { id: option.id, name: option.name, category: option.category, trait: option.distinctTrait, locked: true }];
+    });
   }
 
   function startNewIdea() {
@@ -1168,6 +1191,7 @@ export default function Slice2App() {
                   <div className="s0-look-side">
                     <PalettePreview picks={picks} />
                     <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('plan')}>Use this direction</button>
+                    <button type="button" className="s0-btn s0-btn--ghost" data-testid="open-library" onClick={() => go('library')}>Open design library</button>
                   </div>
                 </div>
                 <div className="s0-styles s2-directions" data-testid="direction-cards">
@@ -1298,6 +1322,16 @@ export default function Slice2App() {
               </section>
             )}
 
+            {screen === 'library' && (
+              <DesignLibraryPanel
+                initialTab={params.get('tab') ?? undefined}
+                selections={librarySelections}
+                onToggleSelect={toggleLibrarySelect}
+                onToggleLock={toggleLibraryLock}
+                onClearSelections={() => setLibrarySelections([])}
+              />
+            )}
+
             {screen === 'plan' && (
               <section className="s0-card">
                 <div className="s0-title-row">
@@ -1324,6 +1358,9 @@ export default function Slice2App() {
                       <div><dt>Colour</dt><dd>{compiled.graph.design.paletteName}</dd></div>
                       <div><dt>Type</dt><dd>{compiled.graph.design.typography[0]?.font ?? activeFont.pairing}</dd></div>
                       <div><dt>Feel</dt><dd>{compiled.graph.design.packId === 'pixel-16bit' ? 'Pixel art, procedural tiles' : activeMaterial.name}</dd></div>
+                      {compiled.graph.design.librarySelections && compiled.graph.design.librarySelections.length > 0 && (
+                        <div data-testid="plan-library-picks"><dt>Library</dt><dd>{compiled.graph.design.librarySelections.map((item) => `${item.name}${item.locked ? ' (locked)' : ''}`).join(', ')}</dd></div>
+                      )}
                     </dl>
                     {answers.not.trim() && (
                       <p className="s0-note"><strong>Never:</strong> {trimSentence(answers.not, 'no filler')}</p>

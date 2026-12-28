@@ -289,6 +289,15 @@ export interface DesignPreviewAsset {
   alt: string;
 }
 
+/** A library option the user selected or locked in the design-library browser. */
+export interface DesignLibrarySelection {
+  id: string;
+  name: string;
+  category: string;
+  trait: string;
+  locked: boolean;
+}
+
 export interface DesignGraph {
   packId: string;
   packVersion: number;
@@ -329,6 +338,8 @@ export interface DesignGraph {
   provenance: DesignProvenanceEntry[];
   conflicts: ConflictRecord[];
   previewAsset: DesignPreviewAsset | null;
+  /** Slice 2 compiled library selections; empty when none were chosen. */
+  librarySelections?: DesignLibrarySelection[];
   picks: {
     cardId: string;
     cardName: string;
@@ -495,6 +506,8 @@ export interface CompileInput {
   stylePackId?: string;
   /** Palette given one of three ways: custom hex, described words, or pixels extracted from an image. */
   paletteInput?: { mode: 'custom-hex' | 'describe' | 'extract'; value: string | number[]; imageName?: string };
+  /** Slice 2 design-library options chosen or locked in the browser. */
+  librarySelections?: DesignLibrarySelection[];
 }
 
 export interface LintCheck {

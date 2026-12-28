@@ -5,3 +5,4 @@ export * from './current.ts';
 export * from './manifest.ts';
 export * from './migration.ts';
 export * from './closing.ts';
+export * from './slice2.ts';

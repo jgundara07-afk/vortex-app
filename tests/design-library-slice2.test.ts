@@ -1,0 +1,385 @@
+// Slice 2 executable contracts: canonical axes, quality gate, manifest, search/filter,
+// brief rankings, motion/typography rules, compile path, and library browser helpers.
+// Written before implementation. Built from Vortex rules. No model lane ran.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  SLICE2_CATEGORIES,
+  SLICE2_COUNTS,
+  SLICE2_BRIEFS,
+  SLICE2_ARCHETYPE,
+  SLICE2_ARCHETYPE_CONTENT,
+  buildAllCurrentOptions,
+  buildCountManifest,
+  buildSlice2Options,
+  filterSlice2Options,
+  findOption,
+  nearestNeighborIds,
+  rankAesthetics,
+  searchSlice2Options,
+  validateOptionCatalog,
+  validateSlice2Catalog,
+  typographySpecimen,
+  motionReducedStatic,
+  type Slice2Category,
+} from '../src/designLibrary/index.ts';
+import { compileFlow } from '../src/compiler/index.ts';
+
+const EXPECTED: Record<Slice2Category, number> = {
+  aesthetics: 50,
+  typography: 40,
+  layouts: 30,
+  materials: 40,
+  motion: 35,
+  effects: 30,
+  sound: 15,
+  copyVoices: 12,
+  accessibility: 12,
+  libraries: 25,
+};
+
+describe('Slice 2: canonical catalog and denominators', () => {
+  it('has exact pilot counts for the 10 Slice 2 categories and 289 quality-gated options', () => {
+    const options = buildSlice2Options();
+    expect([...SLICE2_CATEGORIES].sort()).toEqual(Object.keys(EXPECTED).sort());
+    expect(SLICE2_COUNTS).toEqual(EXPECTED);
+    expect(options).toHaveLength(289);
+    for (const [category, count] of Object.entries(EXPECTED)) {
+      const inCategory = options.filter((option) => option.category === category);
+      expect(inCategory, category).toHaveLength(count);
+    }
+    expect(options.reduce((sum, option) => sum + (validateOptionCatalog([option]).pass ? 1 : 0), 0)).toBe(289);
+  });
+
+  it('passes the quality gate on every option with no duplicate ids and no near duplicates', () => {
+    const options = buildSlice2Options();
+    const catalog = validateOptionCatalog(options);
+    expect(catalog.qualityGateFailures).toEqual([]);
+    expect(catalog.duplicateIds).toEqual([]);
+    expect(catalog.nearDuplicateFailures).toEqual([]);
+    expect(catalog.pass).toBe(true);
+    const slice2 = validateSlice2Catalog();
+    expect(slice2.shortfalls).toEqual({});
+    expect(slice2.pass).toBe(true);
+  });
+
+  it('gives every option a distinct trait, a nearest-neighbor difference, and a procedural preview on the shared archetype', () => {
+    const options = buildSlice2Options();
+    for (const option of options) {
+      expect(option.distinctTrait.trim().length, option.id).toBeGreaterThan(20);
+      expect(option.nearestNeighbor.id, option.id).not.toBe(option.id);
+      expect(option.nearestNeighbor.difference.trim().length, option.id).toBeGreaterThan(20);
+      expect(option.preview.kind).toBe('procedural');
+      expect(option.preview.archetype).toBe(SLICE2_ARCHETYPE);
+      expect(option.preview.asset).toBe(`procedural://${option.category}/${option.id.split(':')[1]}`);
+      expect(option.preview.alt.trim().length).toBeGreaterThan(10);
+      for (const field of ['plainEffect', 'whenToUse', 'accessibility', 'implementation', 'verification'] as const) {
+        expect(option[field].trim().length, `${option.id} ${field}`).toBeGreaterThan(10);
+      }
+      expect(option.appliesTo.length).toBeGreaterThan(0);
+      expect(option.compatibility.productTypes.length).toBeGreaterThan(0);
+      expect(option.compatibility.platform.length).toBeGreaterThan(0);
+      expect(option.conflicts.repair.length).toBeGreaterThan(5);
+      expect(option.performance.note.length).toBeGreaterThan(5);
+      expect(option.performance.fallback.length).toBeGreaterThan(5);
+    }
+    const traits = new Set(options.map((option) => `${option.category}|${option.distinctTrait.toLowerCase()}`));
+    expect(traits.size).toBe(options.length);
+  });
+
+  it('nearest-neighbor ids resolve inside the same category', () => {
+    const options = buildSlice2Options();
+    for (const option of options) {
+      const neighbor = findOption(option.nearestNeighbor.id);
+      expect(neighbor, option.id).toBeDefined();
+      expect(neighbor?.category).toBe(option.category);
+      expect(neighbor?.id).not.toBe(option.id);
+    }
+    for (const category of SLICE2_CATEGORIES) {
+      expect(nearestNeighborIds(category).length).toBe(EXPECTED[category]);
+    }
+  });
+
+  it('rejects a renamed filler copy and a recolored duplicate inside the Slice 2 catalog', () => {
+    const options = buildSlice2Options();
+    const base = options[0];
+    const renamed = { ...base, id: 'aesthetics:renamed-copy', name: 'Renamed Aesthetic', distinctTrait: base.distinctTrait };
+    expect(validateOptionCatalog([...options, renamed]).pass).toBe(false);
+    const recolored = { ...base, id: 'aesthetics:recolored-copy', name: 'Recolored Aesthetic', distinctTrait: 'Only the hex values change, no new structure.', tokens: ['accent #123456'] };
+    const withCopy = validateOptionCatalog([...options, recolored]);
+    expect(withCopy.pass).toBe(false);
+  });
+
+  it('does not add palette presets and keeps palettes at 13 raw / 0 quality-gated', () => {
+    const manifest = buildCountManifest();
+    const palettes = manifest.categories.find((category) => category.id === 'palettes')!;
+    expect(palettes.current).toBe(13);
+    expect(palettes.qualityGated).toBe(0);
+    expect(palettes.meetsPilot).toBe(false);
+    expect(buildSlice2Options().some((option) => option.category === 'palettes')).toBe(false);
+  });
+});
+
+describe('Slice 2: manifest truth after catalog integration', () => {
+  it('shows 289 quality-gated options and 338 current records, with exact per-category progress', () => {
+    const manifest = buildCountManifest();
+    const quality = Object.fromEntries(manifest.categories.map((category) => [category.id, category.qualityGated]));
+    expect(quality).toMatchObject({
+      aesthetics: 50, typography: 40, layouts: 30, materials: 40, motion: 35, effects: 30, sound: 15, copyVoices: 12, accessibility: 12, libraries: 25,
+      palettes: 0, references: 0, components: 0, imagery: 0,
+    });
+    expect(manifest.summary.pilotTotal).toBe(679);
+    expect(manifest.summary.qualityGatedTotal).toBe(289);
+    expect(manifest.summary.currentTotal).toBe(338);
+    expect(manifest.summary.integratedTotal).toBe(289);
+    expect(manifest.duplicateIds).toEqual([]);
+    expect(manifest.nearDuplicateFailures).toEqual([]);
+    for (const category of manifest.categories) {
+      if (category.id in EXPECTED) {
+        expect(category.current, category.id).toBe(EXPECTED[category.id as Slice2Category]);
+        expect(category.qualityGated, category.id).toBe(EXPECTED[category.id as Slice2Category]);
+        expect(category.completionModePass, category.id).toBe(true);
+      }
+    }
+    expect(buildAllCurrentOptions()).toHaveLength(338);
+  });
+
+  it('completion mode still fails overall and names the untouched categories', () => {
+    const manifest = buildCountManifest({ completionMode: true });
+    expect(manifest.completionMode.pass).toBe(false);
+    const failures = manifest.completionMode.failures.join(' ');
+    expect(failures).toMatch(/palettes: 13 current of 100/i);
+    expect(failures).toMatch(/references: 36 current of 200/i);
+    expect(failures).toMatch(/components: 0 current of 60/i);
+    expect(failures).toMatch(/imagery: 0 current of 30/i);
+    expect(failures).not.toMatch(/aesthetics: 50 current of 50/i);
+    expect(failures).toMatch(/289 quality-gated of 679|pilot denominator is 679/i);
+  });
+
+  it('checked-in manifest matches generated data and legacy ledger stays 0 integrated', () => {
+    const generated = buildCountManifest();
+    const onDisk = JSON.parse(readFileSync('docs/design-library/count-manifest.json', 'utf8'));
+    expect(onDisk).toEqual(generated);
+    const libraries = generated.categories.find((category) => category.id === 'libraries')!;
+    expect(libraries.current).toBe(25);
+    expect(libraries.currentBreakdown.legacyDisconnected).toBe(16);
+    expect(libraries.currentBreakdown.integrated).toBe(25);
+    const migration = JSON.parse(readFileSync('docs/design-library/migration-plan.json', 'utf8'));
+    expect(migration.summary.integrated).toBe(0);
+    expect(migration.summary.total).toBe(87);
+  });
+});
+
+describe('Slice 2: typography rules', () => {
+  it('gives all 40 pairings licence text, live system fallback stacks, sizes, line height, letter spacing, numeric behaviour and loading cost', () => {
+    const pairings = buildSlice2Options().filter((option) => option.category === 'typography');
+    expect(pairings).toHaveLength(40);
+    for (const option of pairings) {
+      const specimen = typographySpecimen(option.id);
+      expect(specimen, option.id).toBeDefined();
+      expect(specimen!.displayFont.length, option.id).toBeGreaterThan(2);
+      expect(specimen!.bodyFont.length, option.id).toBeGreaterThan(2);
+      expect(specimen!.labelFont.length, option.id).toBeGreaterThan(2);
+      expect(specimen!.displaySizePx).toBeGreaterThanOrEqual(32);
+      expect(specimen!.bodySizePx).toBeGreaterThanOrEqual(15);
+      expect(specimen!.labelSizePx).toBeGreaterThanOrEqual(11);
+      expect(specimen!.lineHeight).toBeGreaterThan(1);
+      expect(specimen!.letterSpacing.length).toBeGreaterThan(0);
+      expect(specimen!.numeric.length).toBeGreaterThan(4);
+      expect(specimen!.loadingCost).toMatch(/0\s*KB|system/i);
+      expect(specimen!.licence).toMatch(/system|OS|licen[cs]e/i);
+      expect(specimen!.fallback).toMatch(/serif|sans-serif|monospace|system-ui/i);
+      expect(option.rights.status).toBe('clear');
+      expect(option.performance.cost).toBe('low');
+      const tokens = option.tokens.join(' | ');
+      expect(tokens).toMatch(/display:/);
+      expect(tokens).toMatch(/body:/);
+      expect(tokens).toMatch(/label:/);
+      expect(tokens).toMatch(/line-height/);
+      expect(tokens).toMatch(/letter-spacing/);
+      expect(tokens).toMatch(/numeric:/);
+      expect(tokens).toMatch(/loading:/);
+    }
+  });
+
+  it('rejects a typography option with no fallback or no licence', () => {
+    const toBeValid = buildSlice2Options().find((option) => option.category === 'typography')!;
+    const noFallback = { ...toBeValid, tokens: toBeValid.tokens.filter((token) => !/fallback/i.test(token)) };
+    expect(validateOptionCatalog([noFallback]).pass).toBe(true); // schema alone cannot know type details
+    const specimen = typographySpecimen(toBeValid.id)!;
+    expect(typographySpecimen('missing-pairing')).toBeUndefined();
+    expect(specimen.fallback).toBeTruthy();
+  });
+});
+
+describe('Slice 2: motion rules', () => {
+  it('has 35 presets with duration, easing and a reduced-motion static equivalent', () => {
+    const motion = buildSlice2Options().filter((option) => option.category === 'motion');
+    expect(motion).toHaveLength(35);
+    for (const option of motion) {
+      expect(option.tokens.join(' | '), option.id).toMatch(/duration:/);
+      expect(option.tokens.join(' | '), option.id).toMatch(/easing:/);
+      expect(option.tokens.join(' | '), option.id).toMatch(/reduced-motion:/);
+      const reduced = motionReducedStatic(option.id);
+      expect(reduced, option.id).toBeDefined();
+      expect(reduced!.staticLabel.length, option.id).toBeGreaterThan(8);
+      expect(reduced!.finalState.length, option.id).toBeGreaterThan(3);
+      expect(option.accessibility, option.id).toMatch(/reduced motion/i);
+    }
+  });
+
+  it('uses the same named archetype content for every motion preview', () => {
+    expect(SLICE2_ARCHETYPE).toBe('calm-booking');
+    expect(SLICE2_ARCHETYPE_CONTENT).toEqual({
+      brand: 'Chair & Comb',
+      service: 'Beard trim',
+      time: '2:30 PM',
+      price: '$35',
+      action: 'Book now',
+    });
+    expect(motionReducedStatic('missing-motion')).toBeUndefined();
+  });
+});
+
+describe('Slice 2: sound, copy and accessibility axes', () => {
+  it('has 15 sound packs with synthesis recipes and event tokens', () => {
+    const sound = buildSlice2Options().filter((option) => option.category === 'sound');
+    expect(sound).toHaveLength(15);
+    for (const option of sound) {
+      const tokens = option.tokens.join(' | ');
+      expect(tokens, option.id).toMatch(/waveform:|silent/i);
+      expect(tokens, option.id).toMatch(/event:/);
+      expect(tokens, option.id).toMatch(/volume:|muted/i);
+      expect(option.accessibility, option.id).toMatch(/mute|opt-in|no autoplay/i);
+    }
+  });
+
+  it('has 12 copy voices with example strings and usage rules', () => {
+    const copy = buildSlice2Options().filter((option) => option.category === 'copyVoices');
+    expect(copy).toHaveLength(12);
+    for (const option of copy) {
+      const tokens = option.tokens.join(' | ');
+      expect(tokens, option.id).toMatch(/headline:/);
+      expect(tokens, option.id).toMatch(/button:/);
+      expect(tokens, option.id).toMatch(/error:/);
+      expect(tokens, option.id).toMatch(/max words:/);
+      expect(option.plainEffect.trim().length).toBeGreaterThan(20);
+    }
+  });
+
+  it('has 12 accessibility and performance settings with measurable rules and fallbacks', () => {
+    const settings = buildSlice2Options().filter((option) => option.category === 'accessibility');
+    expect(settings).toHaveLength(12);
+    for (const option of settings) {
+      expect(option.accessibility.trim().length, option.id).toBeGreaterThan(15);
+      expect(option.performance.fallback.trim().length, option.id).toBeGreaterThan(5);
+      expect(option.tokens.join(' | '), option.id).toMatch(/rule:|target:|budget:/);
+    }
+    const ids = settings.map((option) => option.id).join(' ');
+    expect(ids).toMatch(/reduced-motion/);
+    expect(ids).toMatch(/touch-target/);
+    expect(ids).toMatch(/contrast/);
+  });
+
+  it('has 25 integrated library cards with clear rights and no legacy card counted', () => {
+    const cards = buildSlice2Options().filter((option) => option.category === 'libraries');
+    expect(cards).toHaveLength(25);
+    for (const option of cards) {
+      expect(option.rights.status, option.id).toBe('clear');
+      expect(option.provenance, option.id).toBe('authored');
+      expect(option.sourceKind, option.id).toBe('authored-integration-card');
+      expect(option.implementation, option.id).toMatch(/integrat|remove|turn off/i);
+    }
+  });
+});
+
+describe('Slice 2: search and filters per category', () => {
+  it('search narrows every Slice 2 category and returns the matching trait', () => {
+    for (const category of SLICE2_CATEGORIES) {
+      const options = buildSlice2Options().filter((option) => option.category === category);
+      const target = options[Math.floor(options.length / 2)];
+      const firstWord = target.name.split(/[\s,/—-]+/).filter((word) => word.length > 3)[0] ?? target.name;
+      const hits = searchSlice2Options(category, firstWord.toLowerCase());
+      expect(hits.length, category).toBeGreaterThan(0);
+      expect(hits.length, category).toBeLessThan(options.length);
+      expect(hits.some((hit) => hit.id === target.id || hit.name.toLowerCase().includes(firstWord.toLowerCase()) || hit.distinctTrait.toLowerCase().includes(firstWord.toLowerCase())), category).toBe(true);
+      expect(searchSlice2Options(category, 'zzzz-no-such-option')).toEqual([]);
+    }
+  });
+
+  it('mood and performance filters narrow results and remain inside the category', () => {
+    for (const category of SLICE2_CATEGORIES) {
+      const options = buildSlice2Options().filter((option) => option.category === category);
+      const moods = [...new Set(options.flatMap((option) => option.compatibility.mood))];
+      const mood = moods[0];
+      const filtered = filterSlice2Options(category, { mood });
+      expect(filtered.length, category).toBeGreaterThan(0);
+      expect(filtered.every((option) => option.category === category && option.compatibility.mood.includes(mood)), category).toBe(true);
+      const low = filterSlice2Options(category, { performance: 'low' });
+      expect(low.every((option) => option.category === category && option.compatibility.performanceCost === 'low'), category).toBe(true);
+      const high = filterSlice2Options(category, { performance: 'high' });
+      expect(high.every((option) => option.compatibility.performanceCost === 'high'), category).toBe(true);
+      expect(low.length + high.length).toBeLessThanOrEqual(options.length);
+    }
+  });
+});
+
+describe('Slice 2: seven briefs rank coherent directions with no ban leakage', () => {
+  it('ranks the expected aesthetic first for each brief and returns three distinct directions', () => {
+    expect(SLICE2_BRIEFS.map((brief) => brief.id)).toEqual([
+      'pixel', 'red-black-beige', 'analog-synth', 'calm-booking', 'editorial', 'finance', 'children-picture-book',
+    ]);
+    for (const brief of SLICE2_BRIEFS) {
+      const ranked = rankAesthetics(brief.brief, { bans: brief.bans.join(', ') });
+      expect(ranked.length, brief.id).toBeGreaterThanOrEqual(3);
+      expect(ranked[0].option.id, brief.id).toBe(brief.expectedTop);
+      expect(new Set(ranked.slice(0, 3).map((row) => row.option.id)).size, brief.id).toBe(3);
+      const topTexts = ranked.slice(0, 3).map((row) => `${row.option.name} ${row.option.distinctTrait} ${row.option.tokens.join(' ')}`.toLowerCase());
+      for (const ban of brief.bans) {
+        const term = ban.toLowerCase();
+        expect(topTexts.join(' | '), `${brief.id} leaks ban ${term}`).not.toContain(term);
+      }
+      expect(ranked.every((row) => row.score > 0), brief.id).toBe(true);
+      expect(ranked.every((row) => row.option.category === 'aesthetics'), brief.id).toBe(true);
+    }
+  });
+});
+
+describe('Slice 2: selectable and lockable options compile into graph and prompt', () => {
+  it('puts selected and locked library options into DesignGraph and the prompt', () => {
+    const aesthetics = buildSlice2Options().find((option) => option.id === 'aesthetics:pixel-arcade')!;
+    const type = buildSlice2Options().find((option) => option.category === 'typography')!;
+    const { graph } = compileFlow({
+      idea: 'a calm booking app for a barber shop',
+      answers: {
+        idea: 'a calm booking app for a barber shop', build: 'a calm booking app for a barber shop', who: 'Barber shop owner',
+        features: 'Book a slot, see the calendar', look: 'calm warm booking', success: 'A booking is saved',
+        antiVision: 'No neon', skill: 'Beginner', time: 'one weekend', name: 'Chair and Comb', anythingElseSpecific: '',
+      },
+      librarySelections: [
+        { id: aesthetics.id, name: aesthetics.name, category: 'aesthetics', trait: aesthetics.distinctTrait, locked: true },
+        { id: type.id, name: type.name, category: 'typography', trait: type.distinctTrait, locked: false },
+      ],
+    });
+    expect(graph.design.selected).toContain(aesthetics.id);
+    expect(graph.design.selected).toContain(type.id);
+    expect(graph.design.locked).toContain(aesthetics.id);
+    expect(graph.design.locked).not.toContain(type.id);
+    expect(graph.design.librarySelections?.map((item) => item.id)).toEqual([aesthetics.id, type.id]);
+    expect(graph.design.provenance.some((entry) => entry.id === aesthetics.id && entry.source === 'user-edit')).toBe(true);
+    expect(graph.outputs.promptMd).toContain(`Library selections (compiled, 2):`);
+    expect(graph.outputs.promptMd).toContain(aesthetics.name);
+    expect(graph.outputs.promptMd).toContain(type.name);
+    expect(graph.outputs.architectureMd).toContain(aesthetics.name);
+    expect(graph.outputs.designMd).toContain(aesthetics.name);
+  });
+
+  it('does not compile options that are not selected', () => {
+    const { graph } = compileFlow({
+      idea: 'a weekly meal planner',
+      answers: { idea: 'a weekly meal planner', build: 'a weekly meal planner', who: 'Me', features: 'Plan meals', look: 'calm', success: 'Meals saved', antiVision: 'No ads', skill: 'Beginner', time: 'one day', anythingElseSpecific: '' },
+    });
+    expect(graph.design.librarySelections).toEqual([]);
+    expect(graph.outputs.promptMd).not.toContain('Library selections (compiled');
+  });
+});

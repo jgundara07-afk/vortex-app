@@ -351,6 +351,27 @@ export function buildGraph(input: CompileInput): VortexGraph {
       ],
     };
   }
+  // Slice 2: selected and locked library options compile into state, provenance and prompt.
+  const librarySelections = (input.librarySelections ?? [])
+    .filter((item) => item && typeof item.id === 'string' && item.id.trim() && typeof item.name === 'string' && item.name.trim() && typeof item.trait === 'string' && item.trait.trim())
+    .slice(0, 24)
+    .map((item) => ({
+      id: item.id.trim(),
+      name: item.name.trim(),
+      category: typeof item.category === 'string' ? item.category : 'library',
+      trait: item.trait.trim(),
+      locked: Boolean(item.locked),
+    }));
+  design = {
+    ...design,
+    selected: [...new Set([...design.selected, ...librarySelections.map((item) => item.id)])],
+    locked: [...new Set([...design.locked, ...librarySelections.filter((item) => item.locked).map((item) => item.id)])],
+    provenance: [
+      ...design.provenance,
+      ...librarySelections.map((item) => ({ id: item.id, label: item.category, source: 'user-edit' as const, detail: item.name })),
+    ],
+    librarySelections,
+  };
   // Explicit typography from the brief wins over the labelled default style. Deep style
   // packs keep their own named type; this covers a brief that names its fonts directly.
   let explicitTypographyNode: DecisionNode | null = null;

@@ -1,0 +1,31 @@
+# Slice 2 coverage report
+
+Built from Vortex rules. No model lane ran.
+
+Command: npx vitest run --coverage --coverage.reporter=text --coverage.include=src/designLibrary/** --coverage.include=src/compiler/designState.ts --coverage.include=src/compiler/render.ts --coverage.include=src/compiler/readback.ts --coverage.include=src/compiler/inference.ts --coverage.include=src/compiler/lint.ts tests/design-library-slice2.test.ts tests/design-library-slice2.property.test.ts tests/design-library-slice1.test.ts tests/design-library-mutations.test.ts
+
+Provider @vitest/coverage-v8@2.1.9 was installed with --no-save --no-package-lock for this run only; package.json and package-lock were not changed by it.
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   91.08 |    73.89 |      96 |   91.08 |                   
+ compiler          |   84.48 |     71.5 |    92.3 |   84.48 |                   
+  designState.ts   |     100 |      100 |     100 |     100 |                   
+  inference.ts     |    72.6 |    68.54 |   88.23 |    72.6 | ...79-485,536-541 
+  lint.ts          |   80.33 |    55.76 |     100 |   80.33 | ...75-379,392-396 
+  readback.ts      |   83.72 |    56.41 |   66.66 |   83.72 | ...45-146,156-162 
+  render.ts        |   92.96 |    82.12 |      95 |   92.96 | ...28,460-461,544 
+ designLibrary     |    97.8 |    77.16 |   98.63 |    97.8 |                   
+  closing.ts       |    92.9 |    76.61 |     100 |    92.9 | ...24-231,259-260 
+  current.ts       |     100 |    80.32 |     100 |     100 | ...04,235-250,267 
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  manifest.ts      |   94.62 |    87.87 |     100 |   94.62 | 54-56,58-59       
+  migration.ts     |     100 |    78.37 |     100 |     100 | 69-77,106,110-117 
+  registry.ts      |      90 |      100 |       0 |      90 | 33-34             
+  schema.ts        |   94.73 |       64 |     100 |   94.73 | ...44,314,316-317 
+  slice2.ts        |     100 |    84.56 |     100 |     100 | ...34,677,707,710 
+  ...2Constants.ts |     100 |      100 |     100 |     100 |                   
+  slice2Data.ts    |     100 |    61.53 |     100 |     100 | ...37,359,381,416 
+-------------------|---------|----------|---------|---------|-------------------

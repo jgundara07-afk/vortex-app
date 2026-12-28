@@ -1,0 +1,353 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app
+
+ ❯ tests/design-library-slice2.test.ts (22 tests | 21 failed) 1176ms
+   × Slice 2: canonical catalog and denominators > has exact pilot counts for the 10 Slice 2 categories and 289 quality-gated options 19ms
+     → buildSlice2Options is not a function
+   × Slice 2: canonical catalog and denominators > passes the quality gate on every option with no duplicate ids and no near duplicates 1ms
+     → buildSlice2Options is not a function
+   × Slice 2: canonical catalog and denominators > gives every option a distinct trait, a nearest-neighbor difference, and a procedural preview on the shared archetype 2ms
+     → buildSlice2Options is not a function
+   × Slice 2: canonical catalog and denominators > nearest-neighbor ids resolve inside the same category 1ms
+     → buildSlice2Options is not a function
+   × Slice 2: canonical catalog and denominators > rejects a renamed filler copy and a recolored duplicate inside the Slice 2 catalog 1ms
+     → buildSlice2Options is not a function
+   × Slice 2: canonical catalog and denominators > does not add palette presets and keeps palettes at 13 raw / 0 quality-gated 56ms
+     → buildSlice2Options is not a function
+   × Slice 2: manifest truth after catalog integration > shows 289 quality-gated options and 338 current records, with exact per-category progress 28ms
+     → expected { aesthetics: +0, palettes: +0, …(12) } to match object { aesthetics: 50, …(13) }
+   × Slice 2: manifest truth after catalog integration > checked-in manifest matches generated data and legacy ledger stays 0 integrated 272ms
+     → expected 16 to be 25 // Object.is equality
+   × Slice 2: typography rules > gives all 40 pairings licence text, live system fallback stacks, sizes, line height, letter spacing, numeric behaviour and loading cost 3ms
+     → buildSlice2Options is not a function
+   × Slice 2: typography rules > rejects a typography option with no fallback or no licence 2ms
+     → buildSlice2Options is not a function
+   × Slice 2: motion rules > has 35 presets with duration, easing and a reduced-motion static equivalent 2ms
+     → buildSlice2Options is not a function
+   × Slice 2: motion rules > uses the same named archetype content for every motion preview 1ms
+     → expected undefined to be 'calm-booking' // Object.is equality
+   × Slice 2: sound, copy and accessibility axes > has 15 sound packs with synthesis recipes and event tokens 5ms
+     → buildSlice2Options is not a function
+   × Slice 2: sound, copy and accessibility axes > has 12 copy voices with example strings and usage rules 3ms
+     → buildSlice2Options is not a function
+   × Slice 2: sound, copy and accessibility axes > has 12 accessibility and performance settings with measurable rules and fallbacks 28ms
+     → buildSlice2Options is not a function
+   × Slice 2: sound, copy and accessibility axes > has 25 integrated library cards with clear rights and no legacy card counted 11ms
+     → buildSlice2Options is not a function
+   × Slice 2: search and filters per category > search narrows every Slice 2 category and returns the matching trait 9ms
+     → SLICE2_CATEGORIES is not iterable
+   × Slice 2: search and filters per category > mood and performance filters narrow results and remain inside the category 11ms
+     → SLICE2_CATEGORIES is not iterable
+   × Slice 2: seven briefs rank coherent directions with no ban leakage > ranks the expected aesthetic first for each brief and returns three distinct directions 9ms
+     → Cannot read properties of undefined (reading 'map')
+   × Slice 2: selectable and lockable options compile into graph and prompt > puts selected and locked library options into DesignGraph and the prompt 92ms
+     → buildSlice2Options is not a function
+   × Slice 2: selectable and lockable options compile into graph and prompt > does not compile options that are not selected 593ms
+     → expected undefined to deeply equal []
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: canonical catalog and denominators > has exact pilot counts for the 10 Slice 2 categories and 289 quality-gated options
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:43:21
+     41| describe('Slice 2: canonical catalog and denominators', () => {
+     42|   it('has exact pilot counts for the 10 Slice 2 categories and 289 qua…
+     43|     const options = buildSlice2Options();
+       |                     ^
+     44|     expect([...SLICE2_CATEGORIES].sort()).toEqual(Object.keys(EXPECTED…
+     45|     expect(SLICE2_COUNTS).toEqual(EXPECTED);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: canonical catalog and denominators > passes the quality gate on every option with no duplicate ids and no near duplicates
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:55:21
+     53| 
+     54|   it('passes the quality gate on every option with no duplicate ids an…
+     55|     const options = buildSlice2Options();
+       |                     ^
+     56|     const catalog = validateOptionCatalog(options);
+     57|     expect(catalog.qualityGateFailures).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: canonical catalog and denominators > gives every option a distinct trait, a nearest-neighbor difference, and a procedural preview on the shared archetype
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:67:21
+     65| 
+     66|   it('gives every option a distinct trait, a nearest-neighbor differen…
+     67|     const options = buildSlice2Options();
+       |                     ^
+     68|     for (const option of options) {
+     69|       expect(option.distinctTrait.trim().length, option.id).toBeGreate…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: canonical catalog and denominators > nearest-neighbor ids resolve inside the same category
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:91:21
+     89| 
+     90|   it('nearest-neighbor ids resolve inside the same category', () => {
+     91|     const options = buildSlice2Options();
+       |                     ^
+     92|     for (const option of options) {
+     93|       const neighbor = findOption(option.nearestNeighbor.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: canonical catalog and denominators > rejects a renamed filler copy and a recolored duplicate inside the Slice 2 catalog
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:104:21
+    102| 
+    103|   it('rejects a renamed filler copy and a recolored duplicate inside t…
+    104|     const options = buildSlice2Options();
+       |                     ^
+    105|     const base = options[0];
+    106|     const renamed = { ...base, id: 'aesthetics:renamed-copy', name: 'R…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: canonical catalog and denominators > does not add palette presets and keeps palettes at 13 raw / 0 quality-gated
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:119:12
+    117|     expect(palettes.qualityGated).toBe(0);
+    118|     expect(palettes.meetsPilot).toBe(false);
+    119|     expect(buildSlice2Options().some((option) => option.category === '…
+       |            ^
+    120|   });
+    121| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: manifest truth after catalog integration > shows 289 quality-gated options and 338 current records, with exact per-category progress
+AssertionError: expected { aesthetics: +0, palettes: +0, …(12) } to match object { aesthetics: 50, …(13) }
+
+- Expected
++ Received
+
+  Object {
+-   "accessibility": 12,
+-   "aesthetics": 50,
++   "accessibility": 0,
++   "aesthetics": 0,
+    "components": 0,
+-   "copyVoices": 12,
+-   "effects": 30,
++   "copyVoices": 0,
++   "effects": 0,
+    "imagery": 0,
+-   "layouts": 30,
+-   "libraries": 25,
+-   "materials": 40,
+-   "motion": 35,
++   "layouts": 0,
++   "libraries": 0,
++   "materials": 0,
++   "motion": 0,
+    "palettes": 0,
+    "references": 0,
+-   "sound": 15,
+-   "typography": 40,
++   "sound": 0,
++   "typography": 0,
+  }
+
+ ❯ tests/design-library-slice2.test.ts:127:21
+    125|     const manifest = buildCountManifest();
+    126|     const quality = Object.fromEntries(manifest.categories.map((catego…
+    127|     expect(quality).toMatchObject({
+       |                     ^
+    128|       aesthetics: 50, typography: 40, layouts: 30, materials: 40, moti…
+    129|       palettes: 0, references: 0, components: 0, imagery: 0,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: manifest truth after catalog integration > checked-in manifest matches generated data and legacy ledger stays 0 integrated
+AssertionError: expected 16 to be 25 // Object.is equality
+
+- Expected
++ Received
+
+- 25
++ 16
+
+ ❯ tests/design-library-slice2.test.ts:164:31
+    162|     expect(onDisk).toEqual(generated);
+    163|     const libraries = generated.categories.find((category) => category…
+    164|     expect(libraries.current).toBe(25);
+       |                               ^
+    165|     expect(libraries.currentBreakdown.legacyDisconnected).toBe(16);
+    166|     expect(libraries.currentBreakdown.integrated).toBe(25);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: typography rules > gives all 40 pairings licence text, live system fallback stacks, sizes, line height, letter spacing, numeric behaviour and loading cost
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:175:22
+    173| describe('Slice 2: typography rules', () => {
+    174|   it('gives all 40 pairings licence text, live system fallback stacks,…
+    175|     const pairings = buildSlice2Options().filter((option) => option.ca…
+       |                      ^
+    176|     expect(pairings).toHaveLength(40);
+    177|     for (const option of pairings) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: typography rules > rejects a typography option with no fallback or no licence
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:206:23
+    204| 
+    205|   it('rejects a typography option with no fallback or no licence', () …
+    206|     const toBeValid = buildSlice2Options().find((option) => option.cat…
+       |                       ^
+    207|     const noFallback = { ...toBeValid, tokens: toBeValid.tokens.filter…
+    208|     expect(validateOptionCatalog([noFallback]).pass).toBe(true); // sc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: motion rules > has 35 presets with duration, easing and a reduced-motion static equivalent
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:217:20
+    215| describe('Slice 2: motion rules', () => {
+    216|   it('has 35 presets with duration, easing and a reduced-motion static…
+    217|     const motion = buildSlice2Options().filter((option) => option.cate…
+       |                    ^
+    218|     expect(motion).toHaveLength(35);
+    219|     for (const option of motion) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: motion rules > uses the same named archetype content for every motion preview
+AssertionError: expected undefined to be 'calm-booking' // Object.is equality
+
+- Expected: 
+"calm-booking"
+
++ Received: 
+undefined
+
+ ❯ tests/design-library-slice2.test.ts:232:30
+    230| 
+    231|   it('uses the same named archetype content for every motion preview',…
+    232|     expect(SLICE2_ARCHETYPE).toBe('calm-booking');
+       |                              ^
+    233|     expect(SLICE2_ARCHETYPE_CONTENT).toEqual({
+    234|       brand: 'Chair & Comb',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: sound, copy and accessibility axes > has 15 sound packs with synthesis recipes and event tokens
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:246:19
+    244| describe('Slice 2: sound, copy and accessibility axes', () => {
+    245|   it('has 15 sound packs with synthesis recipes and event tokens', () …
+    246|     const sound = buildSlice2Options().filter((option) => option.categ…
+       |                   ^
+    247|     expect(sound).toHaveLength(15);
+    248|     for (const option of sound) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: sound, copy and accessibility axes > has 12 copy voices with example strings and usage rules
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:258:18
+    256| 
+    257|   it('has 12 copy voices with example strings and usage rules', () => {
+    258|     const copy = buildSlice2Options().filter((option) => option.catego…
+       |                  ^
+    259|     expect(copy).toHaveLength(12);
+    260|     for (const option of copy) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: sound, copy and accessibility axes > has 12 accessibility and performance settings with measurable rules and fallbacks
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:271:22
+    269| 
+    270|   it('has 12 accessibility and performance settings with measurable ru…
+    271|     const settings = buildSlice2Options().filter((option) => option.ca…
+       |                      ^
+    272|     expect(settings).toHaveLength(12);
+    273|     for (const option of settings) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: sound, copy and accessibility axes > has 25 integrated library cards with clear rights and no legacy card counted
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:285:19
+    283| 
+    284|   it('has 25 integrated library cards with clear rights and no legacy …
+    285|     const cards = buildSlice2Options().filter((option) => option.categ…
+       |                   ^
+    286|     expect(cards).toHaveLength(25);
+    287|     for (const option of cards) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: search and filters per category > search narrows every Slice 2 category and returns the matching trait
+TypeError: SLICE2_CATEGORIES is not iterable
+ ❯ tests/design-library-slice2.test.ts:298:28
+    296| describe('Slice 2: search and filters per category', () => {
+    297|   it('search narrows every Slice 2 category and returns the matching t…
+    298|     for (const category of SLICE2_CATEGORIES) {
+       |                            ^
+    299|       const options = buildSlice2Options().filter((option) => option.c…
+    300|       const target = options[Math.floor(options.length / 2)];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: search and filters per category > mood and performance filters narrow results and remain inside the category
+TypeError: SLICE2_CATEGORIES is not iterable
+ ❯ tests/design-library-slice2.test.ts:311:28
+    309| 
+    310|   it('mood and performance filters narrow results and remain inside th…
+    311|     for (const category of SLICE2_CATEGORIES) {
+       |                            ^
+    312|       const options = buildSlice2Options().filter((option) => option.c…
+    313|       const moods = [...new Set(options.flatMap((option) => option.com…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: seven briefs rank coherent directions with no ban leakage > ranks the expected aesthetic first for each brief and returns three distinct directions
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ tests/design-library-slice2.test.ts:329:26
+    327| describe('Slice 2: seven briefs rank coherent directions with no ban l…
+    328|   it('ranks the expected aesthetic first for each brief and returns th…
+    329|     expect(SLICE2_BRIEFS.map((brief) => brief.id)).toEqual([
+       |                          ^
+    330|       'pixel', 'red-black-beige', 'analog-synth', 'calm-booking', 'edi…
+    331|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: selectable and lockable options compile into graph and prompt > puts selected and locked library options into DesignGraph and the prompt
+TypeError: buildSlice2Options is not a function
+ ❯ tests/design-library-slice2.test.ts:350:24
+    348| describe('Slice 2: selectable and lockable options compile into graph …
+    349|   it('puts selected and locked library options into DesignGraph and th…
+    350|     const aesthetics = buildSlice2Options().find((option) => option.id…
+       |                        ^
+    351|     const type = buildSlice2Options().find((option) => option.category…
+    352|     const { graph } = compileFlow({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/21]⎯
+
+ FAIL  tests/design-library-slice2.test.ts > Slice 2: selectable and lockable options compile into graph and prompt > does not compile options that are not selected
+AssertionError: expected undefined to deeply equal []
+
+- Expected: 
+Array []
+
++ Received: 
+undefined
+
+ ❯ tests/design-library-slice2.test.ts:382:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/21]⎯
+
+ Test Files  1 failed (1)
+      Tests  21 failed | 1 passed (22)
+   Start at  19:16:09
+   Duration  3.51s (transform 1.33s, setup 0ms, collect 1.73s, tests 1.18s, environment 0ms, prepare 151ms)
+

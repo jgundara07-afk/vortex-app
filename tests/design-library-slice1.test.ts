@@ -73,27 +73,28 @@ describe('Slice 1: count manifest generated from data', () => {
   it('shows current versus pilot for every category and matches live bundled data', () => {
     const manifest = buildCountManifest();
     expect(manifest.categories).toHaveLength(14);
+    // Slice 2 adds 289 quality-gated options; the untouched legacy remainder is 49 records.
     const current = Object.fromEntries(manifest.categories.map((c) => [c.id, c.current]));
     expect(current).toEqual({
-      aesthetics: 13,
+      aesthetics: 50,
       palettes: 13,
       references: 36,
-      typography: 13,
-      layouts: 13,
+      typography: 40,
+      layouts: 30,
       components: 0,
       imagery: 0,
-      materials: 13,
-      motion: 13,
-      effects: 13,
-      sound: 5,
-      copyVoices: 0,
-      accessibility: 1,
-      libraries: 16,
+      materials: 40,
+      motion: 35,
+      effects: 30,
+      sound: 15,
+      copyVoices: 12,
+      accessibility: 12,
+      libraries: 25,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.currentTotal).toBe(149);
-    expect(manifest.summary.qualityGatedTotal).toBe(0);
-    expect(manifest.summary.integratedTotal).toBe(0);
+    expect(manifest.summary.currentTotal).toBe(338);
+    expect(manifest.summary.qualityGatedTotal).toBe(289);
+    expect(manifest.summary.integratedTotal).toBe(289);
     const refs = manifest.categories.find((c) => c.id === 'references')!;
     expect(refs.currentBreakdown.textFixtures).toBe(36);
     expect(refs.currentBreakdown.imageBacked).toBe(0);
@@ -102,7 +103,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(refs.currentBreakdown.legacyDisconnected).toBe(71);
     const libraries = manifest.categories.find((c) => c.id === 'libraries')!;
     expect(libraries.currentBreakdown.legacyDisconnected).toBe(16);
-    expect(libraries.currentBreakdown.integrated).toBe(0);
+    expect(libraries.currentBreakdown.integrated).toBe(25);
     for (const category of manifest.categories) {
       expect(category.shortfall).toBe(Math.max(0, category.pilot - category.current));
       expect(category.qualityGateShortfall).toBe(Math.max(0, category.pilot - category.qualityGated));
@@ -115,10 +116,11 @@ describe('Slice 1: count manifest generated from data', () => {
     const manifest = buildCountManifest({ completionMode: true });
     expect(manifest.mode).toBe('completion');
     expect(manifest.completionMode.pass).toBe(false);
-    expect(manifest.completionMode.failures.length).toBeGreaterThanOrEqual(14);
-    expect(manifest.completionMode.failures.join(' ')).toMatch(/aesthetics: 13.*50/i);
+    expect(manifest.completionMode.failures.length).toBeGreaterThanOrEqual(8);
+    expect(manifest.completionMode.failures.join(' ')).toMatch(/palettes: 13 current of 100/i);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/components: 0.*60/i);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/references: 0 quality-gated.*200/i);
+    expect(manifest.completionMode.failures.join(' ')).not.toMatch(/aesthetics: 50 current of 50/i);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/679/);
   });
 
@@ -129,7 +131,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(generated.duplicateIds).toEqual([]);
     expect(generated.nearDuplicateFailures).toEqual([]);
     const options = buildCurrentOptions();
-    expect(options).toHaveLength(149);
+    expect(options).toHaveLength(338);
     expect(new Set(options.map((o) => o.id)).size).toBe(options.length);
   });
 });
