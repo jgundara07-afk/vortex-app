@@ -1,0 +1,110 @@
+{
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "maxQuestions": 3,
+  "fixtures": {
+    "learning-game-sharing": [
+      {
+        "id": "scope-vs-timebox",
+        "topic": "Full domain pack scope versus one day timebox",
+        "winner": "timebox",
+        "loser": "domain-pack",
+        "resolution": "Timebox wins: one day keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.",
+        "resolved": true,
+        "evidence": "one day"
+      }
+    ],
+    "booking-payments": [
+      {
+        "id": "payments-want-vs-safety-legal",
+        "topic": "Explicit want for card payments versus the payment boundary",
+        "winner": "safety-legal",
+        "loser": "explicit-want",
+        "resolution": "Safety and legal boundary wins: this app never takes or stores card numbers, expiry dates or CVC. Deposits hand off to a provider hosted checkout page; the app stores only session id, amount, currency and status.",
+        "resolved": true,
+        "evidence": "Book a chair with a barber, see open slots, take a deposit and card payments, send reminder texts, cancel or reschedule,"
+      }
+    ],
+    "ban-payments-vs-booking": [
+      {
+        "id": "ban-payments-vs-booking-pack",
+        "topic": "Explicit ban on payments versus booking-service deposit handoff",
+        "winner": "explicit-ban",
+        "loser": "domain-pack",
+        "resolution": "Explicit ban wins: payment provider, checkout screen, card fields and payment records are removed from the booking pack; price is information only.",
+        "resolved": true,
+        "evidence": "No payments, no double bookings"
+      },
+      {
+        "id": "scope-vs-timebox",
+        "topic": "Full domain pack scope versus one hour timebox",
+        "winner": "timebox",
+        "loser": "domain-pack",
+        "resolution": "Timebox wins: one hour keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.",
+        "resolved": true,
+        "evidence": "one hour"
+      }
+    ],
+    "ban-purple-vs-pixel-style": [
+      {
+        "id": "ban-color-purple",
+        "topic": "Explicit ban on purple versus style pack token purple-rock",
+        "winner": "explicit-ban",
+        "loser": "style-pack",
+        "resolution": "Explicit ban wins: token purple-rock now uses the safe token #241B33, and purple wording is removed from the design rules.",
+        "resolved": true,
+        "evidence": "no filler, no purple"
+      }
+    ],
+    "scope-vs-time": [
+      {
+        "id": "payments-want-vs-safety-legal",
+        "topic": "Explicit want for card payments versus the payment boundary",
+        "winner": "safety-legal",
+        "loser": "explicit-want",
+        "resolution": "Safety and legal boundary wins: this app never takes or stores card numbers, expiry dates or CVC. Deposits hand off to a provider hosted checkout page; the app stores only session id, amount, currency and status.",
+        "resolved": true,
+        "evidence": "Book a chair, see open slots, reminders, cancel, no-shows, policies, payments, staff accounts."
+      },
+      {
+        "id": "scope-vs-timebox",
+        "topic": "Full domain pack scope versus one hour timebox",
+        "winner": "timebox",
+        "loser": "domain-pack",
+        "resolution": "Timebox wins: one hour keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.",
+        "resolved": true,
+        "evidence": "one hour"
+      }
+    ],
+    "ambiguous-look": [
+      {
+        "id": "style-ambiguity",
+        "topic": "Look and feel is explicitly uncertain",
+        "winner": "explicit-want",
+        "loser": "taste",
+        "resolution": "Not resolved by precedence: the person said the look is open, so Vortex keeps the labelled default style and asks one clarifying question, capped by the three-question budget.",
+        "resolved": false,
+        "question": "What look should it have: dark and calm, bright and playful, editorial paper, or something else?",
+        "evidence": "not sure, whatever works"
+      }
+    ]
+  },
+  "questions": {
+    "ambiguous": [
+      "What look should it have: dark and calm, bright and playful, editorial paper, or something else?"
+    ],
+    "syntheticCap": [
+      "Question 1?",
+      "Question 2?",
+      "Question 3?"
+    ]
+  }
+}

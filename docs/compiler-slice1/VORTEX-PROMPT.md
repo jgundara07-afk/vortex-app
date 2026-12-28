@@ -42,7 +42,7 @@ Problem: Studying hard subjects feels heavy before it begins. Existing tools tur
 
 Users: Primary: A student who has a hard time starting and sustaining hard study sessions, plus other students like them. Secondary: Friends who open a shared quest link and learn the same topic with no install and no account.
 
-Goal: Open the game, choose a world, play one short quest, understand one idea better, earn visible rewards and want one more quest. 
+Goal: Open the game, choose a world, play one short quest, understand one idea better, earn visible rewards and want one more quest.
 
 Success: Done means the measurable checks below pass: Start a run from Title in under three clicks. Complete one Data Science correlation-versus-causation quest in under seven minutes; victory recap explains the concept in plain language. No reward, mastery or lifetime total ever decreases in any test or play path; always-wrong player stays under mastery 0.3 with zero relics. A wrong answer gives a kind hint, effort reward and smaller step; hints are free; no subtraction anywhere.
 
@@ -152,6 +152,11 @@ Question schema and types: Every shipped question is reviewed or golden before r
 8. Victory: Show the concept learned, plain recap, rewards, relic if earned, map progress, Next Quest, Replay and Share. Primary action: Next Quest, Replay or Share. Behaviour: Screenshot-worthy composition. States: empty, loading, error, success.
 9. Collection: Show relics, mastered concepts, decorations, subject progress and titles as proof of learning, not a stats wall. Primary action: Inspect one relic or mastered concept. Behaviour: Titles and relics only from earned evidence. States: empty, loading, error, success.
 10. Settings: Control music volume, effects volume, reduced motion, text size (100, 125, 150 percent), high contrast, colorblind-safe markers, reset progress with confirmation, export and import save. Primary action: Change one setting or export/import save. Behaviour: Import validates schema before replacing anything and keeps a backup. States: empty, loading, error, success.
+
+### Conflict resolution and clarifying questions
+Precedence order, highest first: safety and legal, explicit bans, explicit wants, timebox, domain pack, style pack, model, taste. Unresolved high-impact conflicts become at most three questions.
+- Full domain pack scope versus one day timebox: timebox beats domain-pack. Timebox wins: one day keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.
+Clarifying questions from this compile (0, maximum 3): none.
 
 # 4. DESIGN SYSTEM INTEGRATION
 

@@ -7,7 +7,8 @@ import { lintCompiled } from './lint.ts';
 
 export * from './types.ts';
 export { extractSignals, normalizeAnswers, BLANK_DEFAULTS, QUESTION_LABELS, quoteIsGrounded } from './signals.ts';
-export { classify, SHIPPED_DOMAIN_PACKS, SHIPPED_STYLE_PACKS } from './classify.ts';
+export { classify, SHIPPED_DOMAIN_PACKS, SHIPPED_STYLE_PACKS, isNonSoftware } from './classify.ts';
+export { PRECEDENCE_ORDER, beats, precedenceRank, questionsFromConflicts, MAX_CLARIFYING_QUESTIONS } from './conflicts.ts';
 export { buildGraph, editAssumption, finalizeGraph, provenanceProblems } from './inference.ts';
 export {
   renderOutputs,
@@ -28,7 +29,9 @@ export {
 } from './render.ts';
 export { lintCompiled, lintPromptText, measureEcho, ECHO_LIMIT } from './lint.ts';
 export { buildSubjects, PACK_ID as LEARNING_GAME_PACK_ID } from './packs/domain/learningGame.ts';
-export { PACK_ID as GENERIC_WEB_APP_PACK_ID } from './packs/domain/genericWebApp.ts';
+export { PACK_ID as GENERIC_WEB_APP_PACK_ID, redirectPlan } from './packs/domain/genericWebApp.ts';
+export { PACK_ID as MUSIC_LIBRARY_PACK_ID, musicScreensAndScope } from './packs/domain/musicLibrary.ts';
+export { PACK_ID as BOOKING_SERVICE_PACK_ID, bookingScreensAndScope } from './packs/domain/bookingService.ts';
 export { buildPixel16Bit, pixelContrastPairs, contrastPrecise, ratioText } from './packs/style/pixel16bit.ts';
 export { buildDefaultStyle } from './packs/style/defaultStyle.ts';
 

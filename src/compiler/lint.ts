@@ -115,6 +115,8 @@ export interface TextGateOptions {
   additive?: boolean;
   noFiller?: boolean;
   name?: string;
+  /** Non-software redirect: no fake app, so app-specific gates are replaced by redirect gates. */
+  redirect?: boolean;
 }
 
 /** Text gates that work on any prompt string, including adversarial fixtures. */
@@ -151,13 +153,22 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
   const ratios = promptMd.match(/\b\d+(?:\.\d+)?:1\b/g) ?? [];
   const sizes = promptMd.match(/\b\d+(?:\.\d+)?\s?(?:px|ms)\b/g) ?? [];
   const commands = promptMd.match(/`(?:npm|node|npx) [^`]+`/g) ?? [];
-  const coherent = hexes.size >= 6 && ratios.length >= 3 && sizes.length >= 4 && commands.length >= 3;
-  add('specificity-coherence', 'Design, data and command specifics are coherent', coherent, true, `Hex tokens: ${hexes.size}; contrast ratios: ${ratios.length}; px/ms values: ${sizes.length}; exact commands: ${commands.length}.`);
-
   const entityLines = promptMd.split('\n').filter((line) => /^- [A-Z][A-Za-z]+ \{ .+: .+ \}/.test(line));
   const stateLines = promptMd.split('\n').filter((line) => /states .+Transitions:/.test(line));
-  const stateOk = entityLines.length >= 4 && stateLines.length >= 1;
-  add('data-structure', 'Entities have fields and a state machine exists', stateOk, true, `Entities with fields: ${entityLines.length}; state machines: ${stateLines.length}.`);
+
+  if (options.redirect) {
+    const redirectWords = words(promptMd).length;
+    const hasRedirect = /redirect block/i.test(promptMd) && /not a software idea/i.test(promptMd) && /not pretend to build an app/i.test(promptMd);
+    const noSpecificity = /no domain specificity claimed/i.test(promptMd);
+    add('redirect-block', 'Non-software redirect block is present with no domain specificity claim', hasRedirect && noSpecificity && redirectWords >= 150, true, `Redirect block and "no domain specificity claimed" present in ${redirectWords} words: ${hasRedirect && noSpecificity ? 'yes' : 'no'}.`);
+    const fakeApp = /five screens|app shell with|bookings? appear|track library is|screens: [1-9]|5 screens/i.test(promptMd);
+    add('no-fake-app', 'Non-software idea never produces a fake app claim', !fakeApp, true, fakeApp ? 'Prompt claims app screens or app systems for a non-software idea.' : 'No app screens, app systems or app-shell claims in the prompt.');
+  } else {
+    const coherent = hexes.size >= 6 && ratios.length >= 3 && sizes.length >= 4 && commands.length >= 3;
+    add('specificity-coherence', 'Design, data and command specifics are coherent', coherent, true, `Hex tokens: ${hexes.size}; contrast ratios: ${ratios.length}; px/ms values: ${sizes.length}; exact commands: ${commands.length}.`);
+    const stateOk = entityLines.length >= 4 && stateLines.length >= 1;
+    add('data-structure', 'Entities have fields and a state machine exists', stateOk, true, `Entities with fields: ${entityLines.length}; state machines: ${stateLines.length}.`);
+  }
 
   if (pixel) {
     const required = ['480 by 270', 'Press Start 2P', '16 by 16', 'hud', '#F2B544', 'pixelated', 'chiptune', 'nunito', 'contrast'];
@@ -213,6 +224,7 @@ export function lintPromptText(promptMd: string, answers: RawAnswer[], options: 
 export function lintCompiled(graph: VortexGraph): LintResult {
   const a = graph.architecture;
   const d = graph.design;
+  const redirect = graph.classification.shape === 'non-software' || Boolean(a.redirect?.length);
   const promptMd = graph.outputs.promptMd;
   const designMd = graph.outputs.designMd;
   const architectureMd = graph.outputs.architectureMd;
@@ -224,11 +236,51 @@ export function lintCompiled(graph: VortexGraph): LintResult {
   const textLint = lintPromptText(promptMd, graph.answers, {
     stylePackIds: graph.stylePackIds,
     additive: graph.signals.some((s) => s.normalized === 'reward:additive-only'),
+    redirect,
   });
   checks.push(...textLint.checks);
 
   const archMissing = ARCHITECTURE_SECTIONS.filter((section) => !architectureMd.includes(section));
   add('architecture-sections', 'All 23 architecture sections present', archMissing.length === 0, true, archMissing.length ? `Missing: ${archMissing.join(', ')}` : '23 of 23 sections present.');
+
+  if (redirect) {
+    // Non-software redirect: no fake app. Screens and systems must stay empty, plan sections must exist.
+    const emptyApp = a.screens.length === 0 && a.systems.length === 0;
+    add('redirect-no-fake-app', 'Redirect keeps zero app screens and zero app systems', emptyApp, true, `${a.screens.length} screens, ${a.systems.length} systems; redirect lines: ${a.redirect?.length ?? 0}.`);
+    const planOk = a.entities.length >= 4 && a.edgeCases.length >= 2 && a.acceptance.length >= 6;
+    add('redirect-plan', 'Real-world plan has fields, edge cases and acceptance checks', planOk, true, `${a.entities.length} plan sections, ${a.edgeCases.length} edge cases, ${a.acceptance.length} checks.`);
+    const nonEchoRedirect = graph.nodes.filter((n) => !n.echo).length;
+    add('inference-depth', 'Redirect graph has at least 10 decision nodes and 6 non-echo inference nodes', graph.nodes.length >= 10 && nonEchoRedirect >= 6, true, `${graph.nodes.length} decision nodes; ${nonEchoRedirect} non-echo inference nodes; ${graph.assumptions.length} assumptions.`);
+    const provRedirect = provenanceProblems(graph.nodes, graph.answers);
+    add('provenance-labels', 'Every node has a source, explicit quotes are exact, derived nodes cite a pack rule', provRedirect.length === 0, true, provRedirect.length ? provRedirect.slice(0, 4).join(' | ') : 'All nodes labelled; explicit quotes are exact substrings; pack nodes cite pack rules.');
+    const honestRedirect = graph.classification.genericFallback && /no domain specificity claimed/i.test(graph.outputs.inferenceJson) && /no domain specificity claimed/i.test(promptMd);
+    add('honest-generic-label', 'Non-software redirect says no domain specificity claimed in prompt and INFERENCE.json', honestRedirect, true, honestRedirect ? 'Exact phrase present in prompt and INFERENCE.json.' : 'Missing "no domain specificity claimed" in prompt or INFERENCE.json.');
+    add('style-pack-label', 'Style pack is labelled honestly', Boolean(d.packId && d.fallbackLabel), true, `${d.packId}: ${d.fallbackLabel}.`);
+    const echoRedirect = measureEcho(promptMd, graph.answers);
+    const failedRedirect = checks.filter((c) => !c.pass);
+    const blockingRedirect = failedRedirect.filter((c) => c.blocking).map((c) => c.id);
+    return {
+      pass: blockingRedirect.length === 0,
+      checks,
+      passed: checks.length - failedRedirect.length,
+      total: checks.length,
+      blockingFailures: blockingRedirect,
+      metrics: {
+        architectureWords: words(architectureMd).length,
+        promptWords: words(promptMd).length,
+        sections: ARCHITECTURE_SECTIONS.filter((section) => architectureMd.includes(section)).length,
+        inferenceNodes: graph.nodes.length,
+        nonEchoNodes: nonEchoRedirect,
+        echoRatio: echoRedirect.ratio,
+        tokenCount: d.tokens.length,
+        screens: a.screens.length,
+        entities: a.entities.length,
+        systems: a.systems.length,
+        acceptance: a.acceptance.length,
+        automatedCommands: a.stack.commands.filter((c) => /npm|node|npx/.test(c.command)).length,
+      },
+    };
+  }
 
   const screensOk = a.screens.length >= MIN_SCREENS && a.screens.every((s) => s.primaryAction.trim().length > 3 && s.states.length >= 4);
   add('screens', `At least ${MIN_SCREENS} screens, each with a primary action and four states`, screensOk, true, `${a.screens.length} screens; all have primary actions and empty/loading/error/success states: ${screensOk ? 'yes' : 'no'}.`);
@@ -247,6 +299,9 @@ export function lintCompiled(graph: VortexGraph): LintResult {
 
   const provProblems = provenanceProblems(graph.nodes, graph.answers);
   add('provenance-labels', 'Every node has a source, explicit quotes are exact, derived nodes cite a pack rule', provProblems.length === 0, true, provProblems.length ? provProblems.slice(0, 4).join(' | ') : 'All nodes labelled; explicit quotes are exact substrings; pack nodes cite pack rules.');
+
+  add('honest-generic-label', 'Generic fallback says no domain specificity claimed in prompt and INFERENCE.json', graph.classification.genericFallback ? /no domain specificity claimed/i.test(promptMd) && /no domain specificity claimed/i.test(graph.outputs.inferenceJson) : true, true, graph.classification.genericFallback ? (/no domain specificity claimed/i.test(promptMd) && /no domain specificity claimed/i.test(graph.outputs.inferenceJson) ? 'Exact phrase present in prompt and INFERENCE.json.' : 'Missing "no domain specificity claimed" in prompt or INFERENCE.json.') : 'Domain pack shipped; generic label not needed.');
+  add('clarifying-budget', 'Unresolved conflicts produce at most three clarifying questions', graph.clarifyingQuestions.length <= 3, true, `${graph.clarifyingQuestions.length} clarifying question(s); ${graph.conflicts.length} conflict record(s), ${graph.conflicts.filter((c) => !c.resolved).length} unresolved.`);
 
   // Explicit signal coverage: every hard signal reaches a node or is parked with a reason.
   const uncovered: string[] = [];

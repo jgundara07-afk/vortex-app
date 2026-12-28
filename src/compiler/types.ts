@@ -192,6 +192,18 @@ export interface Journey {
   failure: string;
 }
 
+export interface ConflictRecord {
+  id: string;
+  topic: string;
+  /** Winning side, in the fixed precedence order. */
+  winner: string;
+  loser: string;
+  resolution: string;
+  resolved: boolean;
+  question?: string;
+  evidence?: string;
+}
+
 export interface ArchitectureGraph {
   productName: string;
   titleProvenance: 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped';
@@ -224,6 +236,8 @@ export interface ArchitectureGraph {
   antiSlop: string[];
   roles: string[];
   scopeCap: string[];
+  /** Present when the brief is not a software idea: a redirect block, never a fake app. */
+  redirect?: string[];
 }
 
 export interface PaletteToken {
@@ -277,6 +291,10 @@ export interface DesignGraph {
   references: ReferenceSpec[];
   traits: string[];
   screenshotChecks: string[];
+  /** Known clashes with other packs or domains and which side yields. */
+  compatConflicts?: string[];
+  /** One reproducible eval brief for this style pack. */
+  evalBrief?: { id: string; brief: string; expect: string };
   picks: {
     cardId: string;
     cardName: string;
@@ -291,6 +309,7 @@ export interface PromptGraph {
   title: string;
   role: string;
   roleDetail: string;
+  redirect?: string[];
   phase0: {
     workspaceRule: string;
     knowns: string[];
@@ -371,6 +390,8 @@ export interface VortexGraph {
   nodes: DecisionNode[];
   assumptions: DecisionNode[];
   bans: Signal[];
+  conflicts: ConflictRecord[];
+  clarifyingQuestions: string[];
   outputs: CompiledOutputs;
 }
 

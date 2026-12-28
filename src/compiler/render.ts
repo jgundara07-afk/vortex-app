@@ -90,6 +90,9 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
   const d = graph.design;
   const answers = graph.answers;
   const isLearning = graph.domainPackIds[0] === 'learning-game';
+  const isMusic = graph.domainPackIds[0] === 'music-library';
+  const isBooking = graph.domainPackIds[0] === 'booking-service';
+  const isRedirect = Boolean(a.redirect?.length);
   const name = graph.name.value;
   const nameLabel = graph.name.provenance === 'working-title' ? `${name} (working title, editable assumption because the user skipped the name question)` : graph.name.provenance === 'explicit' ? name : `${name} (accepted suggestion)`;
 
@@ -107,19 +110,42 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     return `- Optional specifics: ${text || 'Nothing else.'}`;
   });
 
-  const inferredDefaults = isLearning
+  const domainDefaultLines: string[] = isMusic
+    ? [
+        'Dedupe is by audio content fingerprint (SHA-256 of the first 1 MiB, last 1 MiB and byte length), never by title alone.',
+        'Quality claims come from measured header data: lossless only for measured lossless codec with bit depth 16 or more, lossy with measured codec and bitrate, otherwise unknown with a reason.',
+        'Gapless album playback schedules on one AudioContext timeline; crossfade uses an equal-power curve clamped to half the shorter track.',
+        'The library index lives locally in IndexedDB; audio bytes stay in the user folder; vault export and the read-only MCP endpoint are off by default.',
+      ]
+    : isBooking
+      ? [
+          'All instants are stored in UTC with IANA timezone names; working hours are shop local time; customer times show the customer timezone and name the shop timezone.',
+          'A slot is free only when no active booking or blocked time overlaps for that staff member; the conflict guard is a transaction with a unique reservation key, never a UI pre-check.',
+          'Each booking stores the policy version it was made under; later policy edits never change existing bookings.',
+          graph.bans.some((b) => /\b(payments?|cards?|checkout|stripe|deposits?)\b/i.test(b.value))
+            ? 'Payments are banned by an explicit user ban: no payment provider, no checkout page, no card fields.'
+            : 'Card data never enters the app: deposits hand off to a provider hosted checkout; only session id, amount, currency and status are stored.',
+        ]
+      : [
+          'Data saves on this device after every action. No accounts unless the answers ask for them.',
+          'Each screen has empty, loading, error and success states; empty states explain the first action.',
+          'One shell switches the five screen states; no separate build per screen.',
+          'Import validates schema and checksum before replacing data and keeps a backup.',
+        ];
+  const inferredDefaults = isRedirect
+    ? [
+        'No app is built: screens, systems and software stack stay empty.',
+        'The plan is a real-world checklist with owners, dates, budget lines and risks.',
+        'A small software companion is offered only as Option B and only if the person asks for it.',
+      ]
+    : isLearning
     ? [
         'Session contract: one quest is 3 to 7 minutes, built from micro-steps of 30 to 90 seconds. The player can stop after any question and resume at the exact question with rewards already earned preserved.',
         'No accounts in version one. Progress is local. Sharing uses an encoded URL seed, never private progress.',
         'Every question teaches before it tests. The player leaves each quest knowing one useful thing even if every first attempt was wrong.',
         'Difficulty adapts by shrinking the next step, never by punishing. Struggle produces a smaller, more visual, more guided question. Fast success adds exactly one new variable.',
       ]
-    : [
-        'Data saves on this device after every action. No accounts unless the answers ask for them.',
-        'Each screen has empty, loading, error and success states; empty states explain the first action.',
-        'One shell switches the five screen states; no separate build per screen.',
-        'Import validates schema and checksum before replacing data and keeps a backup.',
-      ];
+    : domainDefaultLines;
 
   const assumptionLines = graph.assumptions.map((item) => `- ${item.label} (${sourceLabel(item)}${item.packRule ? `, rule ${item.packRule}` : ''}): ${item.value}`);
 
@@ -150,13 +176,34 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
       '### Game worlds and screens',
       ...a.screens.map((s, i) => `${i + 1}. ${s.name}: ${s.purpose} Primary action: ${s.primaryAction} Behaviour: ${s.behavior.replace(/working-title logo/g, `${name} logo`)} States: ${s.states.join(', ')}.`),
     );
+  } else if (isRedirect) {
+    featureMatrix.push(
+      '### Redirect: not a software idea',
+      ...(a.redirect ?? []).map((line) => `- ${line}`),
+      '### Real-world plan fields',
+      ...a.entities.map((e) => `- ${e.name} (written plan section, not a database table): ${e.fields.map((f) => `${f.name}: ${f.type}`).join('; ')}`),
+      ...a.systems.map((sys) => `- ${sys.name}: ${sys.responsibility}`),
+      ...a.algorithms.map((alg) => `- ${alg.id}: ${alg.rule}`),
+      ...a.scopeCap.map((line) => `- ${line}`),
+      '### No fake app',
+      '- App screens: 0. App systems: 0. Accounts: none. Software stack: none. No invented users, reviews or statistics.',
+    );
   } else {
     featureMatrix.push(
-      '### Feature matrix',
+      isBooking ? '### Booking engine, exact' : isMusic ? '### Music library, exact' : '### Feature matrix',
       ...a.screens.map((s, i) => `${i + 1}. ${s.name}: ${s.purpose} Primary action: ${s.primaryAction} Behaviour: ${s.behavior} States: ${s.states.join(', ')}.`),
       ...a.systems.map((sys) => `- ${sys.name}: ${sys.responsibility}`),
       ...a.algorithms.map((alg) => `- ${alg.id}: ${alg.rule} Formula: ${alg.formula}`),
       ...a.scopeCap.map((line) => `- ${line}`),
+    );
+  }
+  if (graph.conflicts.length > 0) {
+    featureMatrix.push(
+      '',
+      '### Conflict resolution and clarifying questions',
+      'Precedence order, highest first: safety and legal, explicit bans, explicit wants, timebox, domain pack, style pack, model, taste. Unresolved high-impact conflicts become at most three questions.',
+      ...graph.conflicts.map((c) => `- ${c.topic}: ${c.winner} beats ${c.loser}. ${c.resolution}${c.question ? ` Question: ${c.question}` : ''}`),
+      `Clarifying questions from this compile (${graph.clarifyingQuestions.length}, maximum 3): ${graph.clarifyingQuestions.length ? graph.clarifyingQuestions.join(' | ') : 'none.'}`,
     );
   }
 
@@ -219,11 +266,17 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
 
   const acceptance = [
     ...a.acceptance.map((item) => `- [${item.id}] ${item.check} Verify: \`${item.command}\` Expected: ${item.expected}`),
-    ...(isLearning
+    ...(isRedirect
+      ? ['End-to-end journey: the plan shows the redirect block first, keeps zero app screens and zero app systems, gives one written plan with a first action, and lists a software companion only as a conditional option the person must ask for. No fake app, no invented users and no invented numbers appear in any output.']
+      : isLearning
       ? [
           'End-to-end journey: A new player opens the game, chooses Data Caverns, completes a correlation-versus-causation quest in under seven minutes, earns crystals and progress toward a relic, explains the concept from the victory recap, shares the quest link, and a friend opens the same initial quest on a phone. The player then starts an AI Engineering quest, answers wrong, receives a kind hint and effort reward with no subtraction anywhere, retries successfully, closes the browser mid-quest, reopens it, and resumes at the exact question. A simulated always-wrong player earns effort rewards and assisted progress but stays under mastery 0.3 with zero relics. Consulting Guildhall is playable as a labeled starter pack when it ships as starter scope. No reward, mastery, or lifetime total ever decreases in any test or play path.',
         ]
-      : ['End-to-end journey: A new user opens the app, creates the first item from the empty state, edits it, finds it with search or sort, reloads the page and still sees it, exports the data, imports it elsewhere, and an invalid import keeps the prior data with a plain error.']),
+      : isMusic
+        ? ['End-to-end journey: the owner imports a folder with two files that share a title and one fake .flac that is really MP3; the library shows two tracks, the fake file is marked lossy with the reason, and a second import adds nothing. The owner plays an album in gapless mode and then with a 4 second crossfade, reloads and sees the same queue, opens provenance for an untagged track, exports to the vault folder, and a local agent lists albums read-only through MCP while write requests are rejected. A corrupt backup leaves the library index unchanged.']
+        : isBooking
+          ? ['End-to-end journey: the owner sets services, staff, working hours and a 24 hour cancellation policy; a customer books a slot in their own timezone with the shop timezone named, and two parallel attempts for the last seat produce one booking and one 409 with the next three open slots. The customer cancels inside the free window and then after it and sees the exact charge; reminders queue once at 24 hours and 2 hours and respect quiet hours; the owner marks one booking done and one no-show; no card number, expiry or CVC ever appears in the app or its logs.']
+          : ['End-to-end journey: A new user opens the app, creates the first item from the empty state, edits it, finds it with search or sort, reloads the page and still sees it, exports the data, imports it elsewhere, and an invalid import keeps the prior data with a plain error.']),
   ];
   const report = [
     'At the end of each checkpoint, stop and wait for approval before the next checkpoint.',
@@ -231,7 +284,9 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     'Stop at the checkpoint and wait for approval. Never report a percentage without the named checks behind it.',
   ];
 
-  const roleDetail = isLearning
+  const roleDetail = isRedirect
+    ? 'This is not a software idea. Do not build an app, do not invent screens, users, statistics or domain rules. Give the redirect block first, then the real-world plan and checklist. No domain specificity claimed.'
+    : isLearning
     ? 'Experience bar: a beginner opens it, understands the next action in under 10 seconds, finishes one quest in 3 to 7 minutes, can explain the concept afterward in plain language, and wants one more quest. If a choice does not serve that bar, cut it. Zero placeholders, zero TODOs, full error handling and honest labels for fixtures and stubs. Every screen has empty, loading, error and success states. A wrong answer becomes a hint, a smaller step, or another route forward. Hints are free. Effort is rewarded. Mastery and rewards only ever increase.'
     : 'Quality bar: the main job works end to end at 1440 and 375, saved data survives reload and export/import, and every error shows a plain recovery message. Zero placeholders, zero TODOs, full error handling and honest labels for fixtures and stubs. Every screen has empty, loading, error and success states.';
 
@@ -239,6 +294,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     title: `FULL VORTEX PROMPT: ${name}`,
     role: `You are the builder of ${nameLabel}: ${a.thesis}`,
     roleDetail: `Roles on this build: ${a.roles.join(', ')}. ${roleDetail}`,
+    redirect: a.redirect,
     phase0: {
       workspaceRule: 'Inspect the workspace first. If a non-empty project exists, preserve it, reuse its stack where compatible, and never overwrite files without listing them. Do not stop to ask questions: every item below is either a user answer, an inferred default, or a labeled editable assumption. Ask at most three questions only if an answer would change architecture, legality, cost, safety, or main usability. The user is a beginner and must never receive homework such as supplying tokens, assets, or a content corpus. This plan is built from deterministic Vortex rules; no model lane ran.',
       knowns,
@@ -249,7 +305,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     prd: {
       problem: a.problem,
       users: `Primary: ${a.usersPrimary} Secondary: ${a.usersSecondary}`,
-      goal: `${a.corePromise} ${graph.classification.genericFallback ? `Domain note: ${graph.classification.fallbackLabel}.` : ''}`,
+      goal: `${a.corePromise} ${graph.classification.genericFallback ? `Domain note: ${graph.classification.fallbackLabel}. No domain specificity claimed.` : ''}`.trim(),
       success: `Done means the measurable checks below pass: ${a.acceptance.slice(0, 4).map((x) => x.check).join(' ')}`.trim(),
       antiVision: [...a.scope.never, ...graph.bans.map((b) => b.value)].join('; '),
       journeys,
@@ -280,6 +336,7 @@ export function renderPromptText(prompt: PromptGraph): string {
     '',
     prompt.roleDetail,
     '',
+    ...(prompt.redirect?.length ? ['REDIRECT BLOCK:', ...prompt.redirect.map((line) => `- ${line}`), ''] : []),
     `# PHASE 0: GATEKEEPER / ASSUMPTIONS`,
     '',
     prompt.phase0.workspaceRule,
@@ -376,7 +433,6 @@ function typeBlock(roles: TypeRole[]): string {
 
 export function renderDesignMd(graph: VortexGraph): string {
   const d = graph.design;
-  const pixel = d.packId === 'pixel-16bit';
   const sections: string[] = [
     '# Vortex design',
     '',
@@ -431,7 +487,7 @@ export function renderDesignMd(graph: VortexGraph): string {
     ...d.accessibility.map((line) => `- ${line}`),
     '',
   ];
-  if (pixel) {
+  if (d.packId !== 'default-clean') {
     sections.push('## Design picks resolved by the style pack', `- Base: ${d.picks.cardName}`, `- Colour: ${d.picks.paletteName}`, `- Type: ${d.picks.fontPairing}`, `- Material: ${d.picks.materialName}`, '');
   } else {
     // Legacy picks section renderer, used only when the default style follows the picks.
@@ -473,6 +529,7 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     '## 1. Product thesis and audience',
     `${a.thesis} ${cite(['intent.learning-game', 'intent.primary', 'answer.user'])}`,
     '',
+    ...(a.redirect?.length ? ['Redirect block:', ...a.redirect.map((line) => `- ${line}`), ''] : []),
     `Primary audience: ${a.usersPrimary} Secondary: ${a.usersSecondary}`,
     '',
     '## 2. Core loop',
@@ -573,6 +630,12 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     'Assumptions:',
     ...graph.assumptions.map((item) => `- ${item.id} (${item.label}, ${sourceLabel(item)}): ${item.value}`),
     '',
+    'Conflict resolutions:',
+    ...(graph.conflicts.length ? graph.conflicts.map((c) => `- ${c.id}: ${c.topic}. Winner ${c.winner} over ${c.loser}. ${c.resolution}${c.question ? ` Question: ${c.question}` : ''}`) : ['- None. Precedence order: safety and legal, explicit bans, explicit wants, timebox, domain pack, style pack, model, taste.']),
+    '',
+    'Clarifying questions from this compile:',
+    ...(graph.clarifyingQuestions.length ? graph.clarifyingQuestions.map((q) => `- ${q}`) : ['- None.']),
+    '',
     '## 22. Anti-slop and domain bans',
     ...a.antiSlop.map((x) => `- ${x}`),
     ...d.bans.map((x) => `- Style ban: ${x}`),
@@ -614,6 +677,10 @@ export interface InferenceJson {
   }>;
   assumptions: Array<{ id: string; label: string; value: string; source: string; confidence: string; editable: boolean }>;
   bans: Array<{ value: string; evidence: Array<{ answerId: string; quote: string }> }>;
+  honesty: { domainSpecificity: string; redirect: boolean };
+  conflicts: Array<{ id: string; topic: string; winner: string; loser: string; resolution: string; resolved: boolean; question?: string }>;
+  precedenceOrder: string[];
+  clarifyingQuestions: string[];
   architectureHash: string;
   promptHash: string;
 }
@@ -653,6 +720,15 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
     })),
     assumptions: graph.assumptions.map((n) => ({ id: n.id, label: n.label, value: n.value, source: n.source, confidence: n.confidence, editable: n.editable })),
     bans: graph.bans.map((b) => ({ value: b.value, evidence: b.evidence })),
+    honesty: {
+      domainSpecificity: graph.classification.genericFallback
+        ? `no domain specificity claimed (${graph.classification.fallbackLabel})`
+        : `domain pack: ${graph.domainPackIds.join(', ')}`,
+      redirect: Boolean(graph.architecture.redirect?.length),
+    },
+    conflicts: graph.conflicts,
+    precedenceOrder: ['safety-legal', 'explicit-ban', 'explicit-want', 'timebox', 'domain-pack', 'style-pack', 'model', 'taste'],
+    clarifyingQuestions: graph.clarifyingQuestions,
     architectureHash: graph.outputs?.architectureHash ?? '',
     promptHash: graph.outputs?.promptHash ?? '',
   };

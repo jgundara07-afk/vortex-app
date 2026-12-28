@@ -1,22 +1,23 @@
 // Multi-label domain and product-shape classification (delta 3.2 and 13).
-// Domain outranks taste and the generic catalogue. A domain without a shipped pack
-// gets the honest generic fallback label, never fake domain specificity.
+// Domain outranks taste and the generic catalogue. Only the pilot packs are shipped:
+// learning-game, music-library, booking-service. Any other domain, and any non-software
+// idea, gets the honest generic-web-app label with "no domain specificity claimed".
 import type { Classification, ClassificationLabel, Confidence, RawAnswer, Signal } from './types.ts';
 import { hasSignal } from './signals.ts';
 
-export const SHIPPED_DOMAIN_PACKS = ['learning-game', 'generic-web-app'] as const;
+export const SHIPPED_DOMAIN_PACKS = ['learning-game', 'music-library', 'booking-service', 'generic-web-app'] as const;
 export const SHIPPED_STYLE_PACKS = ['pixel-16bit', 'default-clean'] as const;
 
 const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[] }> = [
   { id: 'learning-game', patterns: [/\bteach|learn|study|study\w*|lesson|tutor|educat\w*|quiz\w*\b/i, /\b(game|playable|arcade|quest|level)\b/i] },
-  { id: 'music-library', patterns: [/\b(music library|playlist|album|songs?|mp3|lossless|audio files?|play counts?)\b/i], negatives: [/\bteach|learning game\b/i] },
-  { id: 'booking-service', patterns: [/\b(book(?:ing)?|appointment|salon|barber|reservation|availability|no-show)\b/i] },
-  { id: 'commerce-store', patterns: [/\b(store|shop|commerce|checkout|cart|sell|ceramics|products?)\b/i] },
+  { id: 'music-library', patterns: [/\b(music library|playlist|albums?|songs?|mp3|flac|lossless|audio files?|audio tracks?|vinyl rips?|play counts?|mini-player|gapless|crossfade)\b/i], negatives: [/\bteach|learning game\b|music theory\b/i] },
+  { id: 'booking-service', patterns: [/\b(book(?:ing)?|appointment|salon|barber|reservation|availability|no-show|chairs?|slots?|deposit)\b/i], negatives: [/\bteach|learning game\b/i] },
+  { id: 'commerce-store', patterns: [/\b(store|shop|commerce|checkout|cart|sell|ceramics|products?)\b/i], negatives: [/\bbooking|appointment|barber|salon|reservation\b/i] },
   { id: 'dashboard-analytics', patterns: [/\b(dashboard|analytics|metrics|chart|sales report|kpi)\b/i] },
   { id: 'social-community', patterns: [/\b(social app|community|forum|feed|book club|friends feed)\b/i] },
   { id: 'creative-editor', patterns: [/\b(editor|drawing|cad|photo editor|design tool|paint)\b/i] },
-  { id: 'productivity-tracker', patterns: [/\b(todo|to-do|task|notes?|habit|tracker|planner|journal)\b/i] },
-  { id: 'media-player', patterns: [/\b(player|video player|podcast|streaming)\b/i] },
+  { id: 'productivity-tracker', patterns: [/\b(todo|to-do|tasks?|notes?|habit|tracker|planner|journal|reading list|book list)\b/i] },
+  { id: 'media-player', patterns: [/\b(player|video player|podcast|streaming)\b/i], negatives: [/\bmusic library|flac|tracks?\b/i] },
   { id: 'developer-tool', patterns: [/\b(cli|developer tool|api client|dev tool|compiler|debugger)\b/i] },
   { id: 'portfolio-content', patterns: [/\b(portfolio|landing page|website|blog|magazine)\b/i] },
   { id: 'simulation', patterns: [/\b(simulation|simulator|sandbox|physics)\b/i] },
@@ -27,17 +28,33 @@ const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[]
 
 const SHAPE_RULES: Array<{ id: string; patterns: RegExp[] }> = [
   { id: 'game', patterns: [/\b(video game|game|playable|arcade|quest)\b/i] },
-  { id: 'player', patterns: [/\b(player|play music|play tracks|playlist)\b/i] },
+  { id: 'player', patterns: [/\b(player|play music|play tracks|playlist|playback)\b/i] },
   { id: 'storefront', patterns: [/\b(store|shop|checkout|cart|products?)\b/i] },
   { id: 'dashboard', patterns: [/\b(dashboard|analytics|metrics|report)\b/i] },
   { id: 'editor', patterns: [/\b(editor|drawing|paint|design tool)\b/i] },
   { id: 'feed', patterns: [/\b(feed|social|community|forum)\b/i] },
-  { id: 'tracker', patterns: [/\b(tracker|todo|to-do|habit|planner|budget|fitness)\b/i] },
-  { id: 'workflow', patterns: [/\b(booking|schedule|workflow|approval|pipeline)\b/i] },
+  { id: 'tracker', patterns: [/\b(tracker|todo|to-do|habit|planner|budget|fitness|reading list)\b/i] },
+  { id: 'workflow', patterns: [/\b(booking|schedule|workflow|approval|pipeline|appointment)\b/i] },
   { id: 'generator', patterns: [/\b(generator|generate|writer|summarizer)\b/i] },
   { id: 'companion', patterns: [/\b(companion|coach|assistant|buddy)\b/i] },
   { id: 'crud-app', patterns: [/\b(manage|catalog|catalogue|list|records?|crud)\b/i] },
 ];
+
+// Software artifact words. A brief without any of these, and with a real-world activity
+// or place, is a non-software idea and gets a redirect block, never a fake app.
+const SOFTWARE_WORDS = /\b(app|application|website|web app|web site|site|platform|tool|game|software|system|dashboard|tracker|editor|player|reader|bot|portal|saas|cli|api|service booking|booking system|booking page|online|digital|database|program)\b/i;
+const NON_SOFTWARE_CUES: RegExp[] = [
+  /\b(open|start|run|launch|plan|organi[sz]e|host)\s+(a|an|my|our|the)\s+(cinema|film club|film night|cinema night|caf[eé]|restaurant|bakery|bookshop|bookstore|community garden|street party|market stall|supper club|reading group|walking group|repair caf[eé])\b/i,
+  /\b(non[- ]software|not (?:a )?software|physical (?:business|product|event)|real[- ]world event)\b/i,
+  /\b(plant care|watering rota|watering schedule|street party|neighbourhood cinema|neighborhood cinema|community garden|supper club)\b/i,
+];
+
+export function isNonSoftware(fullText: string): boolean {
+  const text = fullText.replace(/\s+/g, ' ').trim();
+  if (!text) return false;
+  if (SOFTWARE_WORDS.test(text)) return false;
+  return NON_SOFTWARE_CUES.some((pattern) => pattern.test(text));
+}
 
 function scoreOf(rules: RegExp[], text: string, negatives?: RegExp[]): number {
   let score = 0;
@@ -52,39 +69,58 @@ function tier(score: number): Confidence {
   return 'low';
 }
 
+function boost(labels: ClassificationLabel[], id: string, score: number, packShipped: boolean): void {
+  const existing = labels.find((label) => label.id === id);
+  if (existing) {
+    existing.score = Math.max(existing.score, score);
+    existing.confidence = score >= 3 ? 'high' : score === 2 ? 'medium' : 'low';
+  } else {
+    labels.push({ id, score, confidence: score >= 3 ? 'high' : score === 2 ? 'medium' : 'low', packShipped });
+  }
+}
+
 export function classify(answers: RawAnswer[], signals: Signal[]): Classification {
   const fullText = answers.filter((a) => a.id !== 'name').map((a) => a.text).join('. ');
+  const nonSoftware = isNonSoftware(fullText);
+  const shapeLabels = SHAPE_RULES.map((rule) => ({ id: rule.id, score: scoreOf(rule.patterns, fullText) })).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+
+  if (nonSoftware) {
+    return {
+      domain: 'non-software',
+      shape: 'non-software',
+      confidence: 'high',
+      alternatives: [{ id: 'non-software', score: 3, confidence: 'high', packShipped: false }],
+      domainPackIds: ['generic-web-app'],
+      stylePackIds: fallbackStylePack(signals),
+      genericFallback: true,
+      fallbackLabel: 'generic-web-app honest fallback (non-software idea): no domain specificity claimed; redirect block, not an app',
+    };
+  }
+
   const labels: ClassificationLabel[] = [];
   for (const rule of DOMAIN_RULES) {
     const score = scoreOf(rule.patterns, fullText, rule.negatives);
     if (score > 0) labels.push({ id: rule.id, score, confidence: tier(score), packShipped: (SHIPPED_DOMAIN_PACKS as readonly string[]).includes(rule.id) });
   }
   const learningCue = hasSignal(signals, 'intent', 'domain:learning') && hasSignal(signals, 'intent', 'product-shape:game');
-  if (learningCue) {
-    const existing = labels.find((label) => label.id === 'learning-game');
-    if (existing) {
-      existing.score = Math.max(existing.score, 3);
-      existing.confidence = 'high';
-    } else {
-      labels.push({ id: 'learning-game', score: 3, confidence: 'high', packShipped: true });
-    }
-  }
+  if (learningCue && !hasSignal(signals, 'intent', 'domain:music-library')) boost(labels, 'learning-game', 3, true);
+  if (hasSignal(signals, 'intent', 'domain:music-library')) boost(labels, 'music-library', 3, true);
+  if (hasSignal(signals, 'intent', 'domain:booking-service')) boost(labels, 'booking-service', 3, true);
+
   labels.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
   const top = labels[0];
   const domain = top?.id ?? 'generic-web-app';
   const topScore = top?.score ?? 0;
 
-  const shapeLabels = SHAPE_RULES.map((rule) => ({ id: rule.id, score: scoreOf(rule.patterns, fullText) })).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-  const learningShape = domain === 'learning-game' ? 'game' : shapeLabels[0]?.id ?? 'crud-app';
-
-  const stylePixel = hasSignal(signals, 'style', 'style:pixel-16bit');
-  const stylePackIds = stylePixel ? ['pixel-16bit'] : ['default-clean'];
+  const DOMAIN_SHAPE: Record<string, string> = { 'learning-game': 'game', 'music-library': 'player', 'booking-service': 'workflow', 'commerce-store': 'storefront', 'productivity-tracker': 'tracker', 'dashboard-analytics': 'dashboard', 'creative-editor': 'editor', 'social-community': 'feed', 'portfolio-content': 'crud-app', 'media-player': 'player', 'chat-ai-tool': 'companion', 'developer-tool': 'workflow' };
+  let shape = shapeLabels[0]?.id ?? 'crud-app';
+  if (DOMAIN_SHAPE[domain]) shape = DOMAIN_SHAPE[domain];
 
   const shippedTop = top && top.packShipped ? top.id : null;
   const domainPackIds = [shippedTop ?? 'generic-web-app'];
   const genericFallback = shippedTop === null;
   const fallbackLabel = genericFallback
-    ? `generic-web-app pack (honest fallback): ${domain === 'generic-web-app' ? 'no specific domain pack matched' : `the ${domain} domain pack is not shipped yet`}`
+    ? `generic-web-app pack (honest fallback): ${domain === 'generic-web-app' ? 'no specific domain pack matched' : `the ${domain} domain pack is not shipped yet`}; no domain specificity claimed`
     : `${domainPackIds[0]} pack, deterministic, no model lane`;
 
   const alternatives: ClassificationLabel[] = labels.slice(0, 4).map((label) => ({ ...label }));
@@ -92,12 +128,16 @@ export function classify(answers: RawAnswer[], signals: Signal[]): Classificatio
 
   return {
     domain,
-    shape: learningShape,
+    shape,
     confidence: topScore >= 3 ? 'high' : topScore >= 2 ? 'medium' : 'low',
     alternatives,
     domainPackIds,
-    stylePackIds,
+    stylePackIds: fallbackStylePack(signals),
     genericFallback,
     fallbackLabel,
   };
+}
+
+function fallbackStylePack(signals: Signal[]): string[] {
+  return hasSignal(signals, 'style', 'style:pixel-16bit') ? ['pixel-16bit'] : ['default-clean'];
 }

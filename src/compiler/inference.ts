@@ -13,8 +13,11 @@ import type {
 } from './types.ts';
 import { BLANK_DEFAULTS, extractSignals, normalizeAnswers, quoteIsGrounded } from './signals.ts';
 import { classify } from './classify.ts';
-import { genericScreensAndScope } from './packs/domain/genericWebApp.ts';
+import { genericScreensAndScope, redirectPlan } from './packs/domain/genericWebApp.ts';
 import { learningGameScreensAndScope } from './packs/domain/learningGame.ts';
+import { musicScreensAndScope } from './packs/domain/musicLibrary.ts';
+import { bookingScreensAndScope } from './packs/domain/bookingService.ts';
+import { conflictNodes, detectConflicts, questionsFromConflicts } from './conflicts.ts';
 import { node, slugify, titleCase, type NodeDraft, type PackContext } from './packs/domain/common.ts';
 import { buildDefaultStyle, buildPixel16Bit } from './packs/style/index.ts';
 import { renderOutputs } from './render.ts';
@@ -63,6 +66,8 @@ function buildContext(answers: RawAnswer[], signals: Signal[], timebox: string, 
     responsiveBrowser: Boolean(firstSignal(signals, 'platform:browser-responsive')),
     pixel: Boolean(firstSignal(signals, 'style:pixel-16bit', 'style')),
     workingTitle,
+    banPayments: signals.some((s) => s.kind === 'ban' && /\b(payments?|cards?|checkout|stripe|deposits?)\b/i.test(s.value)),
+    shortTimebox: /one hour|1 hour|an hour/i.test(timebox),
   };
 }
 
@@ -76,6 +81,10 @@ function explicitNodes(answers: RawAnswer[], signals: Signal[]): DecisionNode[] 
 
   if (firstSignal(signals, 'product-shape:game', 'intent') || firstSignal(signals, 'domain:learning', 'intent')) {
     add({ id: 'intent.learning-game', kind: 'intent', label: 'Learning game intent', value: 'A video game that teaches hard subjects easily and keeps study fun and low-friction.', source: 'explicit', evidence: buildQuote, confidence: 'high', affects: ['classification', 'core-loop', 'screens'] });
+  } else if (firstSignal(signals, 'domain:music-library', 'intent')) {
+    add({ id: 'intent.music-library', kind: 'intent', label: 'Music library intent', value: 'A local-first music library built from the person\'s own audio files: honest metadata, fingerprint dedupe, quality truth and gapless playback.', source: 'explicit', evidence: firstSignal(signals, 'domain:music-library', 'intent')!.evidence[0], confidence: 'high', affects: ['classification', 'core-loop', 'screens'] });
+  } else if (firstSignal(signals, 'domain:booking-service', 'intent')) {
+    add({ id: 'intent.booking-service', kind: 'intent', label: 'Booking service intent', value: 'A single-shop booking service with timezone-correct availability, a conflict guard and clear policy terms.', source: 'explicit', evidence: firstSignal(signals, 'domain:booking-service', 'intent')!.evidence[0], confidence: 'high', affects: ['classification', 'core-loop', 'screens'] });
   } else {
     add({ id: 'intent.primary', kind: 'intent', label: 'Primary intent', value: answerText(answers, 'build') || BLANK_DEFAULTS.build, source: answerText(answers, 'build') ? 'explicit' : 'default', evidence: { answerId: 'build', quote: answerText(answers, 'build') || BLANK_DEFAULTS.build }, confidence: answerText(answers, 'build') ? 'high' : 'low', affects: ['classification', 'screens'], status: answerText(answers, 'build') ? 'accepted' : 'assumption' });
   }
@@ -94,6 +103,16 @@ function explicitNodes(answers: RawAnswer[], signals: Signal[]): DecisionNode[] 
   const segments = firstSignal(signals, 'session:short-segments');
   if (segments) {
     add({ id: 'session.short-segments', kind: 'requirement', label: 'Small study segments', value: 'One quest is 3 to 7 minutes, built from 30 to 90 second micro-steps. The player can stop after any question and resume at the exact question with rewards preserved.', source: 'explicit', evidence: segments.evidence[0], confidence: 'high', affects: ['core-loop', 'save', 'edge-cases', 'acceptance'] });
+  }
+  const paymentBan = signals.find((s) => s.kind === 'ban' && /\b(payments?|cards?|checkout|stripe|deposits?)\b/i.test(s.value));
+  if (paymentBan) {
+    add({ id: 'ban.payments', kind: 'ban', label: 'No payments ban', value: 'No payments: no payment provider, no checkout, no card fields and no payment records. Price is information only.', source: 'explicit', evidence: paymentBan.evidence[0], confidence: 'high', affects: ['scope', 'screens', 'tests'] });
+  }
+  for (const ban of signals.filter((s) => s.kind === 'ban' && !/\b(payments?|cards?|checkout|stripe|deposits?)\b/i.test(s.value))) {
+    const id = `ban.${slugify(ban.value).slice(0, 32)}`;
+    if (ban.normalized === 'ban:punishment' || ban.normalized === 'ban:filler') continue;
+    if (out.some((item) => item.id === id)) continue;
+    add({ id, kind: 'ban', label: `User ban: ${ban.value.slice(0, 60)}`, value: `Never include: ${ban.value}.`, source: 'explicit', evidence: ban.evidence[0], confidence: 'high', affects: ['anti-slop', 'tests'] });
   }
   const share = firstSignal(signals, 'sharing:seed-link');
   if (share) {
@@ -213,13 +232,25 @@ export function buildGraph(input: CompileInput): VortexGraph {
 
   let architecture: ArchitectureGraph;
   let packNodes: DecisionNode[];
-  if (classification.domainPackIds[0] === 'learning-game') {
+  const ideaText = answerText(answers, 'build') || BLANK_DEFAULTS.build;
+  if (classification.shape === 'non-software') {
+    const built = redirectPlan(buildCtx, ideaText);
+    architecture = built.architecture;
+    packNodes = built.draftNodes;
+  } else if (classification.domainPackIds[0] === 'learning-game') {
     const built = learningGameScreensAndScope(buildCtx);
     architecture = built.architecture;
     packNodes = built.draftNodes;
+  } else if (classification.domainPackIds[0] === 'music-library') {
+    const built = musicScreensAndScope(buildCtx, ideaText);
+    architecture = built.architecture;
+    packNodes = built.draftNodes;
+  } else if (classification.domainPackIds[0] === 'booking-service') {
+    const built = bookingScreensAndScope(buildCtx, ideaText);
+    architecture = built.architecture;
+    packNodes = built.draftNodes;
   } else {
-    const idea = answerText(answers, 'build') || BLANK_DEFAULTS.build;
-    const built = genericScreensAndScope(buildCtx, idea);
+    const built = genericScreensAndScope(buildCtx, ideaText);
     architecture = built.architecture;
     if (input.picks?.cardName) architecture.thesis = `${architecture.thesis}`;
     architecture = { ...architecture, productName: nameValue, titleSlug: slugify(nameValue), thesis: architecture.thesis.replace(/^[^:]+:/, `${nameValue}:`) };
@@ -229,7 +260,12 @@ export function buildGraph(input: CompileInput): VortexGraph {
   architecture.titleSlug = slugify(nameValue);
   architecture.titleProvenance = typedName ? 'explicit' : 'working-title';
 
-  const design: DesignGraph = pixel ? buildPixel16Bit() : buildDefaultStyle(input.picks, input.picks?.cardName);
+  let design: DesignGraph = pixel ? buildPixel16Bit() : buildDefaultStyle(input.picks, input.picks?.cardName);
+  const subjectCount = signals.filter((s) => s.kind === 'subject').length;
+  const resolved = detectConflicts({ signals, answers, domainPackId: classification.domainPackIds[0], stylePackId: design.packId, shape: classification.shape, timebox, design, subjectCount });
+  const conflicts = resolved.conflicts;
+  design = resolved.design;
+  const clarifyingQuestions = questionsFromConflicts(conflicts);
   if (pixel) {
     // References and mood traits are attached by the reference step, not invented by the style pack.
     const refs = signals
@@ -263,6 +299,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
     ...styleExplicitNodes(signals, design),
     ...styleNodes(design, pixel),
     ...packNodes,
+    ...conflictNodes(conflicts),
   ];
 
   // Remove the empty-quote evidence on default-assumption nodes: defaults do not claim a quote.
@@ -326,6 +363,8 @@ export function buildGraph(input: CompileInput): VortexGraph {
     nodes,
     assumptions: nodes.filter((item) => item.status === 'assumption' || item.kind === 'assumption'),
     bans: signals.filter((s) => s.kind === 'ban'),
+    conflicts,
+    clarifyingQuestions,
     outputs: null as never,
   };
   return graph;

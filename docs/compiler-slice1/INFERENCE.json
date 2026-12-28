@@ -39,8 +39,8 @@
   ],
   "stackRecipeId": "static-web-local-game",
   "counts": {
-    "nodes": 73,
-    "nonEchoNodes": 71,
+    "nodes": 74,
+    "nonEchoNodes": 72,
     "assumptions": 4,
     "bans": 3,
     "signals": 27
@@ -1800,6 +1800,23 @@
       "editable": false,
       "status": "accepted",
       "echo": false
+    },
+    {
+      "id": "conflict.scope-vs-timebox",
+      "kind": "constraint",
+      "label": "Conflict: Full domain pack scope versus one day timebox",
+      "value": "timebox beats domain-pack: Timebox wins: one day keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "conflict:timebox>domain-pack",
+      "confidence": "high",
+      "affects": [
+        "conflicts",
+        "scope"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
     }
   ],
   "assumptions": [
@@ -1865,6 +1882,32 @@
       ]
     }
   ],
-  "architectureHash": "5844c6638ce9e2e7",
-  "promptHash": "a3b81c84d06d3075"
+  "honesty": {
+    "domainSpecificity": "domain pack: learning-game",
+    "redirect": false
+  },
+  "conflicts": [
+    {
+      "id": "scope-vs-timebox",
+      "topic": "Full domain pack scope versus one day timebox",
+      "winner": "timebox",
+      "loser": "domain-pack",
+      "resolution": "Timebox wins: one day keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.",
+      "resolved": true,
+      "evidence": "one day"
+    }
+  ],
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "clarifyingQuestions": [],
+  "architectureHash": "6b43f6818b28876f",
+  "promptHash": "c64c98f486013b6d"
 }

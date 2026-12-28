@@ -29,8 +29,8 @@
     "stylePackIds": [
       "pixel-16bit"
     ],
-    "nodeCount": 73,
-    "nonEchoNodes": 73,
+    "nodeCount": 74,
+    "nonEchoNodes": 74,
     "echoNodeIds": [],
     "assumptions": [
       {
@@ -92,7 +92,7 @@
           "label": "Echo ratio under 25 percent with no verbatim answer run or repeated padding",
           "pass": true,
           "blocking": true,
-          "detail": "Echo ratio 0.0 percent (0/6963 five-word sequences reused)."
+          "detail": "Echo ratio 0.0 percent (0/7047 five-word sequences reused)."
         },
         {
           "id": "placeholder-free",
@@ -183,7 +183,7 @@
           "label": "At least 35 decision nodes and 20 non-echo inference nodes",
           "pass": true,
           "blocking": true,
-          "detail": "73 decision nodes; 71 non-echo inference nodes; 4 assumptions."
+          "detail": "74 decision nodes; 72 non-echo inference nodes; 4 assumptions."
         },
         {
           "id": "provenance-labels",
@@ -191,6 +191,20 @@
           "pass": true,
           "blocking": true,
           "detail": "All nodes labelled; explicit quotes are exact substrings; pack nodes cite pack rules."
+        },
+        {
+          "id": "honest-generic-label",
+          "label": "Generic fallback says no domain specificity claimed in prompt and INFERENCE.json",
+          "pass": true,
+          "blocking": true,
+          "detail": "Domain pack shipped; generic label not needed."
+        },
+        {
+          "id": "clarifying-budget",
+          "label": "Unresolved conflicts produce at most three clarifying questions",
+          "pass": true,
+          "blocking": true,
+          "detail": "0 clarifying question(s); 1 conflict record(s), 0 unresolved."
         },
         {
           "id": "explicit-coverage",
@@ -251,9 +265,9 @@
       ]
     },
     "faithfulLabel": "Built from Vortex rules. No model lane ran.",
-    "architectureHash": "5844c6638ce9e2e7",
-    "promptHash": "a3b81c84d06d3075",
-    "promptWords": 7581,
+    "architectureHash": "6b43f6818b28876f",
+    "promptHash": "c64c98f486013b6d",
+    "promptWords": 7665,
     "echo": {
       "ratio": 0,
       "verbatimRun": "",
@@ -261,10 +275,10 @@
     },
     "bannedInPrompt": [],
     "words": {
-      "architecture": 6705,
+      "architecture": 6774,
       "design": 1624,
-      "prompt": 7582,
-      "inferenceJson": 60574
+      "prompt": 7666,
+      "inferenceJson": 61944
     }
   },
   "gamedPrompt": {
@@ -278,8 +292,8 @@
   },
   "blankBeginner": {
     "lintPass": true,
-    "checksPassed": 24,
-    "checksTotal": 24,
+    "checksPassed": 26,
+    "checksTotal": 26,
     "blockingFailures": [],
     "assumptions": [
       {

@@ -1,0 +1,25 @@
+Golden heading coverage: 13/13 headings carry non-trivial content. Gaps:
+- no standalone "# ROLE AND MISSION" heading (folded into "# ROLE AND MISSION-CRITICAL DIRECTIVE")
+- no standalone "# PHASE 0: KNOWNS, INFERRED DEFAULTS, EDITABLE ASSUMPTIONS" heading (folded into "# PHASE 0: GATEKEEPER / ASSUMPTIONS")
+- no standalone "# ONE-DAY SCOPE CAP" heading (folded into "# 3. COMPLETE FEATURE MATRIX")
+- no standalone "# PRODUCT REQUIREMENTS" heading (folded into "# PRD")
+- no standalone "# LEARNING ARCHITECTURE" heading (folded into "# 3. COMPLETE FEATURE MATRIX")
+- no standalone "# GAME WORLDS AND SCREENS" heading (folded into "# 3. COMPLETE FEATURE MATRIX")
+- no standalone "# VISUAL DESIGN SYSTEM" heading (folded into "# 4. DESIGN SYSTEM INTEGRATION")
+- no standalone "# ASSET PIPELINE, EXACT" heading (folded into "# 4. DESIGN SYSTEM INTEGRATION")
+- no standalone "# TECHNICAL ARCHITECTURE" heading (folded into "# 5. DATA, STATE, FILES, COMMANDS")
+- no standalone "# HARD EDGE CASES" heading (folded into "# 2. HARD ENGINEERING EDGE CASES")
+- no standalone "# BUILD CHECKPOINTS" heading (folded into "# 7. CHECKPOINT SELF-VERIFICATION PIPELINE")
+- no standalone "# ANTI-SLOP RULES" heading (folded into "# 6. ANTI-SLOP AND QUALITY BAR")
+- no standalone "# ACCEPTANCE TEST" heading (folded into "# ACCEPTANCE TEST AND REPORT")
+- no literal hash match: the binding canonical 11-heading skeleton stays; golden wording is rewritten from graph nodes
+- golden non-prompt parts not produced: Source answers, Provenance rulings, Golden flow order and acceptance, Programming breakdown traceability table
+Mapped: # ROLE AND MISSION -> # ROLE AND MISSION-CRITICAL DIRECTIVE | # PHASE 0: KNOWNS, INFERRED DEFAULTS, EDITABLE ASSUMPTIONS -> # PHASE 0: GATEKEEPER / ASSUMPTIONS | # ONE-DAY SCOPE CAP -> # 3. COMPLETE FEATURE MATRIX (### Scope cap, counted) | # PRODUCT REQUIREMENTS -> # PRD | # LEARNING ARCHITECTURE -> # 3. COMPLETE FEATURE MATRIX (### Learning architecture, exact) | # GAME WORLDS AND SCREENS -> # 3. COMPLETE FEATURE MATRIX (### Game worlds and screens) | # VISUAL DESIGN SYSTEM -> # 4. DESIGN SYSTEM INTEGRATION | # ASSET PIPELINE, EXACT -> # 4. DESIGN SYSTEM INTEGRATION (Asset pipeline, exact) | # TECHNICAL ARCHITECTURE -> # 5. DATA, STATE, FILES, COMMANDS (File tree:) | # HARD EDGE CASES -> # 2. HARD ENGINEERING EDGE CASES | # BUILD CHECKPOINTS -> # 7. CHECKPOINT SELF-VERIFICATION PIPELINE | # ANTI-SLOP RULES -> # 6. ANTI-SLOP AND QUALITY BAR | # ACCEPTANCE TEST -> # ACCEPTANCE TEST AND REPORT
+
+ ✓ tests/compiler-slice2.test.ts > Gate 1 slice 2: golden heading coverage (semantic coverage, not a hash match) > maps every golden heading to the emitted section that carries it and asserts non-trivial content
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 21 skipped (22)
+   Start at  08:51:31
+   Duration  580ms (transform 233ms, setup 0ms, collect 289ms, tests 79ms, environment 0ms, prepare 81ms)
+

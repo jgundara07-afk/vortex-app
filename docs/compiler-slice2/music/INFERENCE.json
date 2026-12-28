@@ -1,0 +1,1336 @@
+{
+  "version": 1,
+  "fidelity": {
+    "deterministic": true,
+    "modelLane": "off",
+    "label": "Built from Vortex rules. No model lane ran."
+  },
+  "classification": {
+    "domain": "music-library",
+    "shape": "player",
+    "confidence": "high",
+    "alternatives": [
+      {
+        "id": "music-library",
+        "score": 3,
+        "confidence": "high",
+        "packShipped": true
+      },
+      {
+        "id": "chat-ai-tool",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      },
+      {
+        "id": "productivity-tracker",
+        "score": 1,
+        "confidence": "medium",
+        "packShipped": false
+      }
+    ],
+    "domainPackIds": [
+      "music-library"
+    ],
+    "stylePackIds": [
+      "default-clean"
+    ],
+    "genericFallback": false,
+    "fallbackLabel": "music-library pack, deterministic, no model lane"
+  },
+  "name": {
+    "value": "Local Music Library For",
+    "provenance": "working-title",
+    "slug": "local-music-library-for"
+  },
+  "domainPackIds": [
+    "music-library"
+  ],
+  "stylePackIds": [
+    "default-clean"
+  ],
+  "stackRecipeId": "static-web-local",
+  "counts": {
+    "nodes": 59,
+    "nonEchoNodes": 57,
+    "assumptions": 1,
+    "bans": 4,
+    "signals": 12
+  },
+  "signals": [
+    {
+      "id": "sig.1",
+      "kind": "intent",
+      "value": "music library",
+      "normalized": "domain:music-library",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a local music library for my vinyl rips"
+        }
+      ]
+    },
+    {
+      "id": "sig.2",
+      "kind": "user",
+      "value": "Me, a record collector with a few thousand files",
+      "normalized": "user:primary",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "Me, a record collector with a few thousand files"
+        }
+      ]
+    },
+    {
+      "id": "sig.3",
+      "kind": "intent",
+      "value": "productivity tracker",
+      "normalized": "domain:productivity-tracker",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "features",
+          "quote": "Import folders of FLAC and MP3 files, dedupe by audio content, tag albums, show true quality (no fake lossless), play albums gapless with crossfade, build playlists, read lyrics, export notes to my Obsidian vault and expose a read-only MCP endpoint for local agents"
+        }
+      ]
+    },
+    {
+      "id": "sig.4",
+      "kind": "style",
+      "value": "dark calm surface with one accent",
+      "normalized": "style:dark-calm",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "dark calm late night"
+        }
+      ]
+    },
+    {
+      "id": "sig.5",
+      "kind": "success",
+      "value": "My whole collection imports once, duplicates merge by content, and gapless albums have no gaps",
+      "normalized": "success:line",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "My whole collection imports once, duplicates merge by content, and gapless albums have no gaps"
+        }
+      ]
+    },
+    {
+      "id": "sig.6",
+      "kind": "ban",
+      "value": "fake lossless claims",
+      "normalized": "ban:no fake lossless claims",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.7",
+      "kind": "ban",
+      "value": "title-only dedupe",
+      "normalized": "ban:no title-only dedupe",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.8",
+      "kind": "ban",
+      "value": "filler",
+      "normalized": "ban:no filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.9",
+      "kind": "ban",
+      "value": "no filler, no placeholder lessons or screens",
+      "normalized": "ban:filler",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    },
+    {
+      "id": "sig.10",
+      "kind": "skill",
+      "value": "Builder",
+      "normalized": "skill:builder",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Builder"
+        }
+      ]
+    },
+    {
+      "id": "sig.11",
+      "kind": "timebox",
+      "value": "one day",
+      "normalized": "timebox:one day",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ]
+    },
+    {
+      "id": "sig.12",
+      "kind": "data",
+      "value": "data saved on this device to start, no accounts in version one",
+      "normalized": "data:local-save",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "data saved on this device"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent.music-library",
+      "kind": "intent",
+      "label": "Music library intent",
+      "value": "A local-first music library built from the person's own audio files: honest metadata, fingerprint dedupe, quality truth and gapless playback.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a local music library for my vinyl rips"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "classification",
+        "core-loop",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.filler",
+      "kind": "ban",
+      "label": "No filler ban",
+      "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "content",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.fake-lossless-claims",
+      "kind": "ban",
+      "label": "User ban: fake lossless claims",
+      "value": "Never include: fake lossless claims.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.title-only-dedupe",
+      "kind": "ban",
+      "label": "User ban: title-only dedupe",
+      "value": "Never include: title-only dedupe.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "data.local-save",
+      "kind": "constraint",
+      "label": "Device-local data",
+      "value": "Data saved on this device to start; no accounts in version one; export/import available.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "anythingElseSpecific",
+          "quote": "data saved on this device"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "save"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "timebox.primary",
+      "kind": "constraint",
+      "label": "Timebox",
+      "value": "one day",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "skill.level",
+      "kind": "constraint",
+      "label": "Builder skill level",
+      "value": "Builder",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Builder"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope",
+        "ux"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "answer.user",
+      "kind": "intent",
+      "label": "Who it is for",
+      "value": "Me, a record collector with a few thousand files",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "Me, a record collector with a few thousand files"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "answer.success",
+      "kind": "intent",
+      "label": "Success as stated",
+      "value": "My whole collection imports once, duplicates merge by content, and gapless albums have no gaps.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "My whole collection imports once, duplicates merge by content, and gapless albums have no gaps."
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "name.working-title",
+      "kind": "assumption",
+      "label": "Working title (editable assumption)",
+      "value": "Local Music Library For",
+      "source": "default",
+      "evidence": [],
+      "confidence": "low",
+      "affects": [
+        "title",
+        "screens.title",
+        "share",
+        "slug"
+      ],
+      "editable": true,
+      "status": "assumption",
+      "echo": false
+    },
+    {
+      "id": "style.pack",
+      "kind": "design",
+      "label": "Style pack",
+      "value": "Default clean look from your picks (Moss Studio): Moss Studio palette with Archivo + IBM Plex Mono type and solid panels. This is the labelled default style because the look answer did not name a shipped style pack.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:aesthetic",
+      "confidence": "high",
+      "affects": [
+        "design",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.tokens",
+      "kind": "design",
+      "label": "Palette tokens",
+      "value": "ground #0F1511, surface #18211B, ink #EDF3EE, soft #B5C4B8, accent #84CC16, line #2B3B31",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:tokens",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.contrast",
+      "kind": "design",
+      "label": "Contrast pairs",
+      "value": "ink on ground 16.43:1; ink on surface 14.66:1; soft on surface 9.08:1; accent on ground 9.36:1",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:contrast",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "accessibility"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.typography",
+      "kind": "design",
+      "label": "Typography roles",
+      "value": "Display: Archivo (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); Body: system-ui (System font)",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:typography",
+      "confidence": "high",
+      "affects": [
+        "design.typography"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.layout",
+      "kind": "design",
+      "label": "Layout and targets",
+      "value": "Readable single flow at 1440 and 375: max-width 1120px, 24px gutter, 32px page padding on phone. One primary action per screen. Panels use radius 8px and a 1px line border. Spacing scale 4, 8, 12, 16, 24, 32px. Body text at least 16px on phone. Touch targets at least 44px.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:layout",
+      "confidence": "high",
+      "affects": [
+        "design.layout",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.rendering",
+      "kind": "design",
+      "label": "Rendering and material",
+      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Material: solid muted panels with a 1px #2B3B31 line and radius 8px. No glass blur or generic glow.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:rendering",
+      "confidence": "high",
+      "affects": [
+        "design.material",
+        "design.effects"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.motion",
+      "kind": "design",
+      "label": "Motion",
+      "value": "200 to 300ms state changes with cubic-bezier(.2,.8,.2,1). Reduced motion removes movement and keeps every state change.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:motion",
+      "confidence": "high",
+      "affects": [
+        "design.motion"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.sound",
+      "kind": "design",
+      "label": "Sound",
+      "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:sound",
+      "confidence": "high",
+      "affects": [
+        "design.sound"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.bans",
+      "kind": "design",
+      "label": "Style bans",
+      "value": "No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:bans",
+      "confidence": "high",
+      "affects": [
+        "lint",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.library-store",
+      "kind": "system",
+      "label": "Library store keyed by fingerprint",
+      "value": "Canonical index keyed by fingerprint; tracks, sources, provenance, playlists and queue persist locally.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:library-identity",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "screens.library"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.import-dedupe",
+      "kind": "system",
+      "label": "Import and fingerprint dedupe",
+      "value": "Probe, fingerprint, then add, merge or skip. Same title with different bytes stays separate; same bytes merge sources and never duplicate.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:import-dedupe",
+      "confidence": "high",
+      "affects": [
+        "screens.import",
+        "entities.track"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.track-fingerprint",
+      "kind": "algorithm",
+      "label": "Track fingerprint rule",
+      "value": "SHA-256 over first 1 MiB, last 1 MiB and byte length; identity is never the title.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:fingerprint",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.import-dedupe",
+      "kind": "algorithm",
+      "label": "Import dedupe rule",
+      "value": "Fingerprint exists: merge a SourceFile; else add a track. Batch errors never stop the batch; re-import is idempotent.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:import-dedupe",
+      "confidence": "high",
+      "affects": [
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.playback",
+      "kind": "system",
+      "label": "Web Audio playback engine",
+      "value": "Single AudioContext player with sample-accurate gapless scheduling and equal-power crossfade ramps; audio starts after a user action.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:playback",
+      "confidence": "high",
+      "affects": [
+        "screens.player",
+        "screens.queue"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.gapless-plan",
+      "kind": "algorithm",
+      "label": "Gapless schedule rule",
+      "value": "Next track starts at current start plus samples minus encoder delay and padding; no inserted silence; mismatched sample rates use boundary mode.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:gapless",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.crossfade-gain",
+      "kind": "algorithm",
+      "label": "Crossfade equal-power rule",
+      "value": "C clamped to half the shorter track; out gain cos(t*pi/2), in gain sin(t*pi/2), t from 0 to 1; C = 0 means gapless boundary.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:crossfade",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.metadata-provenance",
+      "kind": "system",
+      "label": "Metadata provenance",
+      "value": "Each metadata field stores embedded-tag, file-name, folder-name, user-edit or unknown plus conflicting alternatives.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:provenance",
+      "confidence": "high",
+      "affects": [
+        "screens.provenance",
+        "entities.field-provenance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.quality-truth",
+      "kind": "system",
+      "label": "Quality truth",
+      "value": "Lossless only from measured lossless codec with bit depth 16 or more; lossy with measured codec and bitrate; otherwise unknown with reason. Never from file extension.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:quality-truth",
+      "confidence": "high",
+      "affects": [
+        "screens.track",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.quality-truth",
+      "kind": "algorithm",
+      "label": "Quality truth rule",
+      "value": "lossless = probeOk && codec in [flac, alac, wav, aiff] && bitDepth >= 16; lossy = probeOk && lossy codec; else unknown.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:quality-truth",
+      "confidence": "high",
+      "affects": [
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.lyrics",
+      "kind": "system",
+      "label": "Lyrics reader",
+      "value": "Embedded lyrics or sidecar .lrc with timestamp parsing; plain text when untimed; no invented lyrics.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:lyrics",
+      "confidence": "high",
+      "affects": [
+        "screens.lyrics"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.lyrics-sync",
+      "kind": "algorithm",
+      "label": "Lyrics sync rule",
+      "value": "Parse [mm:ss.xx] lines sorted by start time; highlight the last line at or before the current position.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:lyrics",
+      "confidence": "high",
+      "affects": [
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.vault-mcp",
+      "kind": "system",
+      "label": "Vault and read-only MCP bridge",
+      "value": "Local Markdown note export and optional local MCP resource server; off by default, token-gated, read-only, token never logged or shown.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:vault-mcp",
+      "confidence": "high",
+      "affects": [
+        "screens.vault",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.mcp-boundary",
+      "kind": "algorithm",
+      "label": "MCP access rule",
+      "value": "Missing or wrong token returns 401; write requests return 405; server binds to localhost only and is disabled unless settings.mcpEnabled is true.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:vault-mcp",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.backup-restore",
+      "kind": "system",
+      "label": "Backup and restore",
+      "value": "One JSON index file with schemaVersion and checksum; validate before replace and keep the prior index as backup.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:backup",
+      "confidence": "high",
+      "affects": [
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.no-fake-lossless",
+      "kind": "constraint",
+      "label": "No fake lossless claims",
+      "value": "A lossless label requires measured lossless codec and bit depth; extension or tag claims alone never qualify.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:quality-truth",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.local-first",
+      "kind": "constraint",
+      "label": "Local-first library",
+      "value": "Audio stays in the user folder; the index and fingerprints live in IndexedDB; no accounts or cloud in version one.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:local-first",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.timebox-scope",
+      "kind": "constraint",
+      "label": "Timebox scope (one day)",
+      "value": "Full pilot scope: 10 screens, 7 algorithms, local index, optional vault and MCP.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "packRule": "music-library:scope",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.library",
+      "kind": "screen",
+      "label": "Screen: Library",
+      "value": "Browse every track, album and artist with a fast search box, sort menu and cover grid that stays readable with thousands of tracks. Primary action: Play a track or open an album. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.import",
+      "kind": "screen",
+      "label": "Screen: Import",
+      "value": "Add folders or files, show a live import report with added, deduped, skipped and failed counts. Primary action: Choose files and start the import. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.track",
+      "kind": "screen",
+      "label": "Screen: Track detail",
+      "value": "Show one track with every metadata field, its quality truth badge, its provenance list and every file that maps to it. Primary action: Play the track, edit tags or open the source file location. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.player",
+      "kind": "screen",
+      "label": "Screen: Now playing",
+      "value": "Mini-player and full player with cover, title, artist, scrub bar, queue preview, gapless indicator and crossfade control. Primary action: Play, pause, seek, skip or change volume. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.queue",
+      "kind": "screen",
+      "label": "Screen: Queue",
+      "value": "Show what plays next, reorder items and toggle gapless album mode or crossfade seconds. Primary action: Reorder, remove or jump to an item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.playlists",
+      "kind": "screen",
+      "label": "Screen: Playlists",
+      "value": "Create, rename and order playlists; add tracks from the library or the queue. Primary action: Create a playlist or add a track to one. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.provenance",
+      "kind": "screen",
+      "label": "Screen: Provenance",
+      "value": "List where each metadata field and quality claim came from: embedded tag, file name, folder name, user edit or unknown. Primary action: Inspect one track or filter all tracks with missing or conflicting tags. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.lyrics",
+      "kind": "screen",
+      "label": "Screen: Lyrics",
+      "value": "Show embedded plain lyrics or a sidecar .lrc file synced line by line when timestamps exist. Primary action: Toggle lyrics and follow the current line. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.vault",
+      "kind": "screen",
+      "label": "Screen: Vault and MCP",
+      "value": "Export listening notes as Markdown into the local vault folder and expose a read-only MCP endpoint for agents. Primary action: Enable the read-only MCP endpoint or export notes. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.settings",
+      "kind": "screen",
+      "label": "Screen: Settings",
+      "value": "Audio output, crossfade seconds, gapless mode, scan folders, backup and restore the library database. Primary action: Change a setting or back up the library index. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.same-title-different-audio",
+      "kind": "requirement",
+      "label": "Edge case: Same title, different recording",
+      "value": "Two files called \"Intro\" with different audio have different fingerprints, so both stay as separate tracks. Title alone never dedupes. Test: Two files with equal title and different bytes produce two Track records.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.same-audio-two-paths",
+      "kind": "requirement",
+      "label": "Edge case: Same audio in two folders",
+      "value": "Equal fingerprints merge into one Track with two SourceFile entries; the library count stays one and both paths are listed. Test: Importing the same bytes from two paths gives added 1 then merged 1, tracks length 1.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.mislabeled-lossless",
+      "kind": "requirement",
+      "label": "Edge case: Lossless extension, lossy content",
+      "value": "A .flac file whose header is MP3 is reported as lossy with codec mp3 and bitrate, never as lossless. Unknown headers report unknown, never a guess. Test: qualityTruth returns lossy for a fake .flac with MP3 header.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.unknown-header",
+      "kind": "requirement",
+      "label": "Edge case: Unreadable header",
+      "value": "Probe failure records a plain per-file error, skips the file and keeps importing the batch. Test: Zero-byte file lands in failed count with reason and does not stop the batch.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.missing-tags",
+      "kind": "requirement",
+      "label": "Edge case: Missing metadata",
+      "value": "Title falls back to file name, artist to \"Unknown artist\"; provenance marks both as file-name or unknown, never invented. Test: Untagged file gets file-name provenance for title and unknown for artist.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.missing-file-rescan",
+      "kind": "requirement",
+      "label": "Edge case: File moved or deleted",
+      "value": "A rescan marks a SourceFile missing but never deletes the Track or its provenance; the user can relink or remove it. Test: Rescan after deleting one of two sources keeps the Track and flags one source missing.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.crossfade-longer-than-track",
+      "kind": "requirement",
+      "label": "Edge case: Crossfade longer than half the shorter track",
+      "value": "Crossfade clamps to half the shorter track duration so tracks never both end in silence or overlap past the boundary. Test: crossfadeSeconds 12 on two 6 second tracks clamps to 3 seconds.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.gapless-mismatched-rates",
+      "kind": "requirement",
+      "label": "Edge case: Gapless tracks with different sample rates",
+      "value": "Different sample rates cannot share one exact sample timeline; the player adds a 0 ms resample boundary instead of false gapless and marks the boundary in the queue. Test: Mixed 44.1 kHz and 48 kHz album uses boundary mode and shows the boundary note.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.interrupted-import",
+      "kind": "requirement",
+      "label": "Edge case: Import interrupted mid-batch",
+      "value": "Committed batches stay saved; the interrupted batch shows its partial counts and can be resumed without duplicating (fingerprint idempotence). Test: Stopping after 25 of 50 files then resuming adds exactly the remaining 25.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.huge-library",
+      "kind": "requirement",
+      "label": "Edge case: Very large library",
+      "value": "Library list renders 100 rows per page and search runs against an index; 10,000 tracks stay usable with no full re-render. Test: Search on 10,000 synthetic records returns under 50 ms in the unit test.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.mcp-token-leak",
+      "kind": "requirement",
+      "label": "Edge case: MCP token exposure",
+      "value": "The MCP token is never logged, never placed in a URL and never rendered; MCP is off by default and local-only. Test: Prompt, console log capture and DOM contain no token value.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.corrupt-backup",
+      "kind": "requirement",
+      "label": "Edge case: Corrupted backup file",
+      "value": "Restore validates schemaVersion and checksum before replacing the index and keeps the previous index as a backup. Test: Bad checksum shows a plain error and leaves the index unchanged.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "name.working-title",
+      "label": "Working title (editable assumption)",
+      "value": "Local Music Library For",
+      "source": "default",
+      "confidence": "low",
+      "editable": true
+    }
+  ],
+  "bans": [
+    {
+      "value": "fake lossless claims",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ]
+    },
+    {
+      "value": "title-only dedupe",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ]
+    },
+    {
+      "value": "filler",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No fake lossless claims, no title-only dedupe, no filler"
+        }
+      ]
+    },
+    {
+      "value": "no filler, no placeholder lessons or screens",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "no filler"
+        }
+      ]
+    }
+  ],
+  "honesty": {
+    "domainSpecificity": "domain pack: music-library",
+    "redirect": false
+  },
+  "conflicts": [],
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "clarifyingQuestions": [],
+  "architectureHash": "1536b25f2932f864",
+  "promptHash": "552a201c04836f17"
+}

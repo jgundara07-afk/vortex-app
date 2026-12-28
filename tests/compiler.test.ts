@@ -348,20 +348,23 @@ describe('Gate 1 slice 1: blank beginner answers, generic fallback and scope', (
     expect(blankIdea.lint.checks.find((c) => c.id === 'style-pack-label')?.detail).toMatch(/default-clean/);
   });
 
-  it('a music library idea gets the honest generic fallback label, not fake music systems', () => {
-    const galaxy = compileFlow({
-      idea: 'a private galaxy music library',
-      answers: { idea: 'a private galaxy music library', who: 'Me first', features: 'Import local audio, make playlists', look: 'Dark calm galaxy', success: 'Ten albums round-trip', not: 'No ads', skill: 'Builder', time: 'one day', specifics: 'Windows desktop first.' },
+  it('an unshipped domain idea gets the honest generic fallback label and no domain specificity claim', () => {
+    const ceramics = compileFlow({
+      idea: 'a shop that sells handmade ceramics',
+      answers: { idea: 'a shop that sells handmade ceramics', who: 'Me first', features: 'Show products with a cart and pick-up', look: 'Warm and clean', success: 'Ten orders round-trip', not: 'No ads', skill: 'Builder', time: 'one day', specifics: 'Phone first.' },
     });
-    expect(galaxy.graph.classification.domain).toBe('music-library');
-    expect(galaxy.graph.domainPackIds).toEqual(['generic-web-app']);
-    expect(galaxy.graph.classification.genericFallback).toBe(true);
-    expect(galaxy.graph.classification.fallbackLabel).toMatch(/music-library domain pack is not shipped yet/);
-    expect(galaxy.graph.assumptions.some((a) => a.id === 'assumption.music-library-domain')).toBe(true);
-    expect(galaxy.lint.pass).toBe(true);
+    expect(ceramics.graph.classification.domain).toBe('commerce-store');
+    expect(ceramics.graph.domainPackIds).toEqual(['generic-web-app']);
+    expect(ceramics.graph.classification.genericFallback).toBe(true);
+    expect(ceramics.graph.classification.fallbackLabel).toMatch(/commerce-store domain pack is not shipped yet/);
+    expect(ceramics.graph.classification.fallbackLabel).toContain('no domain specificity claimed');
+    expect(ceramics.graph.outputs.promptMd.toLowerCase()).toContain('no domain specificity claimed');
+    expect(ceramics.graph.outputs.inferenceJson.toLowerCase()).toContain('no domain specificity claimed');
+    expect(ceramics.graph.assumptions.some((a) => a.id === 'assumption.domain-fallback')).toBe(true);
+    expect(ceramics.lint.pass).toBe(true);
     // Old thin strings are gone from the prompt contract.
-    expect(galaxy.graph.outputs.promptMd).toContain('# 1. STRICT TECH STACK & DEPENDENCIES');
-    expect(galaxy.graph.outputs.promptMd).not.toContain('## The nine answers');
+    expect(ceramics.graph.outputs.promptMd).toContain('# 1. STRICT TECH STACK & DEPENDENCIES');
+    expect(ceramics.graph.outputs.promptMd).not.toContain('## The nine answers');
   });
 
   it('rejects blank and gibberish ideas (binding delta 20.12.18) and keeps blank answers passing', () => {

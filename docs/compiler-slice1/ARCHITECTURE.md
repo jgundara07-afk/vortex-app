@@ -297,6 +297,12 @@ Assumptions:
 - assumption.mood (Default visual mood (not user intent), default / assumption): Visual mood default: an original 16-bit cavern kingdom of deep teal, purple stone, amber light, red banners, glowing crystals and friendly monsters, in the spirit of a late-game Super Mario World world such as Valley of Bowser. This specific mood is a default assumption, not a user answer. Alternatives offered in readback: bright meadow kingdom, sky observatory, undersea grotto. Adapt mood and craft only. Never copy Nintendo characters, sprites, music, logos, maps or level layouts.
 - assumption.consulting-starter (Consulting starter pack under timebox cap, domain-pack / assumption): Consulting ships as a playable starter pack (4 concepts, 8 questions) under the one-day cap. One-tap restore promotes it to a full pack with content changes only.
 
+Conflict resolutions:
+- scope-vs-timebox: Full domain pack scope versus one day timebox. Winner timebox over domain-pack. Timebox wins: one day keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.
+
+Clarifying questions from this compile:
+- None.
+
 ## 22. Anti-slop and domain bans
 - Reference first, adapt never clone. Tokens are law: exact hex, named fonts, spacing scale, radius and motion timings.
 - One focal point per screen. Real learning content only, reviewed before shipping. No placeholder lessons, invented statistics or fake progress.
@@ -307,7 +313,7 @@ Assumptions:
 - Style ban: No copied Nintendo characters, sprites, music, logos, maps or level layouts.
 
 ## 23. Inference provenance summary
-Decision nodes: 73. Non-echo inference nodes: 71. Assumptions: 4. Bans: 3.
+Decision nodes: 74. Non-echo inference nodes: 72. Assumptions: 4. Bans: 3.
 - intent.learning-game [intent] (explicit, high): Learning game intent
 - reward.additive-only [mechanic] (explicit, high): Additive-only rewards
 - ban.punishment [ban] (explicit, high): No punishment ban
@@ -381,3 +387,4 @@ Decision nodes: 73. Non-echo inference nodes: 71. Assumptions: 4. Bans: 3.
 - test.no-subtraction [requirement] (domain-pack, learning-game:test-no-subtraction, high): No-subtraction negative test
 - requirement.share-no-account [requirement] (domain-pack, learning-game:share-no-account, high): Share without accounts
 - checkpoint.sequence [requirement] (domain-pack, learning-game:checkpoints, high): Six build checkpoints with verify commands
+- conflict.scope-vs-timebox [constraint] (domain-pack, conflict:timebox>domain-pack, high): Conflict: Full domain pack scope versus one day timebox

@@ -299,6 +299,12 @@ Assumptions:
 - subject.chromatic-music-theory (Subject pack: Chromatic Music Theory, domain-pack / assumption): Chromatic Conservatory: 6 concepts, 12 questions
 - assumption.consulting-starter (Consulting starter pack under timebox cap, domain-pack / assumption): 0 subject pack(s) ship as labeled starter scope under the one weekend cap; one-tap restore promotes them.
 
+Conflict resolutions:
+- None. Precedence order: safety and legal, explicit bans, explicit wants, timebox, domain pack, style pack, model, taste.
+
+Clarifying questions from this compile:
+- None.
+
 ## 22. Anti-slop and domain bans
 - Reference first, adapt never clone. Tokens are law: exact hex, named fonts, spacing scale, radius and motion timings.
 - One focal point per screen. Real learning content only, reviewed before shipping. No placeholder lessons, invented statistics or fake progress.

@@ -1,0 +1,161 @@
+{
+  "label": "Held-out paraphrase fixtures. Deterministic compiler output, not live model runs.",
+  "rows": [
+    {
+      "id": "heldout-music-vinyl",
+      "label": "vinyl rips, audio content dedupe, true quality, gapless, vault and MCP (paraphrase of Galaxy shape)",
+      "expected": {
+        "domain": "music-library",
+        "shape": "player",
+        "pack": "music-library",
+        "generic": false,
+        "redirect": false
+      },
+      "actual": {
+        "domain": "music-library",
+        "shape": "player",
+        "packs": [
+          "music-library"
+        ],
+        "generic": false,
+        "redirect": false,
+        "screens": 10,
+        "systems": 8,
+        "lintPass": true,
+        "gates": "26/26",
+        "promptWords": 5854
+      },
+      "ok": true
+    },
+    {
+      "id": "heldout-booking-barber",
+      "label": "barber chair booking with deposit, reminders and no-show (paraphrase of Barber shape)",
+      "expected": {
+        "domain": "booking-service",
+        "shape": "workflow",
+        "pack": "booking-service",
+        "generic": false,
+        "redirect": false
+      },
+      "actual": {
+        "domain": "booking-service",
+        "shape": "workflow",
+        "packs": [
+          "booking-service"
+        ],
+        "generic": false,
+        "redirect": false,
+        "screens": 11,
+        "systems": 8,
+        "lintPass": true,
+        "gates": "26/26",
+        "promptWords": 6395
+      },
+      "ok": true
+    },
+    {
+      "id": "heldout-learning-revise",
+      "label": "quiz game for classmates to revise biology in short rounds (learning paraphrase)",
+      "expected": {
+        "domain": "learning-game",
+        "shape": "game",
+        "pack": "learning-game",
+        "generic": false,
+        "redirect": false
+      },
+      "actual": {
+        "domain": "learning-game",
+        "shape": "game",
+        "packs": [
+          "learning-game"
+        ],
+        "generic": false,
+        "redirect": false,
+        "screens": 10,
+        "systems": 12,
+        "lintPass": true,
+        "gates": "26/26",
+        "promptWords": 6484
+      },
+      "ok": true
+    },
+    {
+      "id": "heldout-generic-reading",
+      "label": "reading list and notes tracker (unshipped productivity domain: honest generic path)",
+      "expected": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "pack": "generic-web-app",
+        "generic": true,
+        "redirect": false
+      },
+      "actual": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "packs": [
+          "generic-web-app"
+        ],
+        "generic": true,
+        "redirect": false,
+        "screens": 5,
+        "systems": 4,
+        "lintPass": true,
+        "gates": "26/26",
+        "promptWords": 3417
+      },
+      "ok": true
+    },
+    {
+      "id": "heldout-generic-ceramics",
+      "label": "handmade ceramics shop with cart and pick-up (unshipped commerce domain: honest generic path)",
+      "expected": {
+        "domain": "commerce-store",
+        "shape": "storefront",
+        "pack": "generic-web-app",
+        "generic": true,
+        "redirect": false
+      },
+      "actual": {
+        "domain": "commerce-store",
+        "shape": "storefront",
+        "packs": [
+          "generic-web-app"
+        ],
+        "generic": true,
+        "redirect": false,
+        "screens": 5,
+        "systems": 4,
+        "lintPass": true,
+        "gates": "26/26",
+        "promptWords": 3415
+      },
+      "ok": true
+    },
+    {
+      "id": "heldout-non-software-cinema",
+      "label": "street cinema night (non-software brief: redirect block, not a fake app)",
+      "expected": {
+        "domain": "non-software",
+        "shape": "non-software",
+        "pack": "generic-web-app",
+        "generic": true,
+        "redirect": true
+      },
+      "actual": {
+        "domain": "non-software",
+        "shape": "non-software",
+        "packs": [
+          "generic-web-app"
+        ],
+        "generic": true,
+        "redirect": true,
+        "screens": 0,
+        "systems": 0,
+        "lintPass": true,
+        "gates": "18/18",
+        "promptWords": 2467
+      },
+      "ok": true
+    }
+  ]
+}

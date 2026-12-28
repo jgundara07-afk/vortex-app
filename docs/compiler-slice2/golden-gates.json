@@ -1,0 +1,267 @@
+{
+  "label": "Fixture proof. Deterministic compiler output from the exact golden answers. No model lane ran.",
+  "golden": {
+    "lintPass": true,
+    "checks": [
+      {
+        "id": "template-order",
+        "label": "Canonical headings present in order",
+        "pass": true,
+        "blocking": true,
+        "detail": "All 11 headings present in canonical order."
+      },
+      {
+        "id": "sections-complete",
+        "label": "Every prompt section has real content",
+        "pass": true,
+        "blocking": true,
+        "detail": "11 sections with content."
+      },
+      {
+        "id": "input-substance",
+        "label": "Idea has enough substance to compile",
+        "pass": true,
+        "blocking": true,
+        "detail": "Idea answer has real words (11)."
+      },
+      {
+        "id": "echo-ratio",
+        "label": "Echo ratio under 25 percent with no verbatim answer run or repeated padding",
+        "pass": true,
+        "blocking": true,
+        "detail": "Echo ratio 0.0 percent (0/7047 five-word sequences reused)."
+      },
+      {
+        "id": "placeholder-free",
+        "label": "No placeholder or TODO copy",
+        "pass": true,
+        "blocking": true,
+        "detail": "No placeholder or TODO terms."
+      },
+      {
+        "id": "specificity-coherence",
+        "label": "Design, data and command specifics are coherent",
+        "pass": true,
+        "blocking": true,
+        "detail": "Hex tokens: 10; contrast ratios: 18; px/ms values: 32; exact commands: 25."
+      },
+      {
+        "id": "data-structure",
+        "label": "Entities have fields and a state machine exists",
+        "pass": true,
+        "blocking": true,
+        "detail": "Entities with fields: 14; state machines: 2."
+      },
+      {
+        "id": "style-obedience",
+        "label": "Explicit pixel style is translated and banned defaults are absent",
+        "pass": true,
+        "blocking": true,
+        "detail": "Pixel resolution, tokens, named fonts, tile grid, HUD and chiptune present; no Galaxy Night, PlayStation, Space Grotesk, star-depth or storefront terms."
+      },
+      {
+        "id": "ban-obedience",
+        "label": "Additive ban produces a positive ledger rule, a monotonic rule and a test",
+        "pass": true,
+        "blocking": true,
+        "detail": "Positive ledger amount, never-decrease rule and always-wrong test present; no punishment clause."
+      },
+      {
+        "id": "no-generic-catalog",
+        "label": "No generic catalogue clause contradicts the domain",
+        "pass": true,
+        "blocking": true,
+        "detail": "No drawing-guessing or generic game clause."
+      },
+      {
+        "id": "honesty-label",
+        "label": "Deterministic build label is present",
+        "pass": true,
+        "blocking": true,
+        "detail": "Built from Vortex rules label present."
+      },
+      {
+        "id": "architecture-sections",
+        "label": "All 23 architecture sections present",
+        "pass": true,
+        "blocking": true,
+        "detail": "23 of 23 sections present."
+      },
+      {
+        "id": "screens",
+        "label": "At least 5 screens, each with a primary action and four states",
+        "pass": true,
+        "blocking": true,
+        "detail": "10 screens; all have primary actions and empty/loading/error/success states: yes."
+      },
+      {
+        "id": "entities",
+        "label": "At least 4 entities with fields",
+        "pass": true,
+        "blocking": true,
+        "detail": "14 entities, all with fields: yes."
+      },
+      {
+        "id": "systems",
+        "label": "At least 3 systems, 1 state machine and 2 algorithms",
+        "pass": true,
+        "blocking": true,
+        "detail": "12 systems; 2 state machines; 6 algorithms."
+      },
+      {
+        "id": "acceptance",
+        "label": "At least 8 acceptance checks with expected results and 3+ automated commands",
+        "pass": true,
+        "blocking": true,
+        "detail": "12 checks; 7 exact commands; every check has a command and expected result: yes."
+      },
+      {
+        "id": "inference-depth",
+        "label": "At least 35 decision nodes and 20 non-echo inference nodes",
+        "pass": true,
+        "blocking": true,
+        "detail": "74 decision nodes; 72 non-echo inference nodes; 4 assumptions."
+      },
+      {
+        "id": "provenance-labels",
+        "label": "Every node has a source, explicit quotes are exact, derived nodes cite a pack rule",
+        "pass": true,
+        "blocking": true,
+        "detail": "All nodes labelled; explicit quotes are exact substrings; pack nodes cite pack rules."
+      },
+      {
+        "id": "honest-generic-label",
+        "label": "Generic fallback says no domain specificity claimed in prompt and INFERENCE.json",
+        "pass": true,
+        "blocking": true,
+        "detail": "Domain pack shipped; generic label not needed."
+      },
+      {
+        "id": "clarifying-budget",
+        "label": "Unresolved conflicts produce at most three clarifying questions",
+        "pass": true,
+        "blocking": true,
+        "detail": "0 clarifying question(s); 1 conflict record(s), 0 unresolved."
+      },
+      {
+        "id": "explicit-coverage",
+        "label": "Every hard signal reaches a node or a labelled parked reason",
+        "pass": true,
+        "blocking": true,
+        "detail": "16 hard signals all covered."
+      },
+      {
+        "id": "reference-provenance",
+        "label": "Named references are kept with unknown traits and no invented reference is presented as user intent",
+        "pass": true,
+        "blocking": true,
+        "detail": "Kept: Krillion; invented references are labelled assumptions."
+      },
+      {
+        "id": "no-wrong-defaults",
+        "label": "Pixel intent never produces Galaxy Night, PlayStation storefront, Space Grotesk or star depth",
+        "pass": true,
+        "blocking": true,
+        "detail": "None of Galaxy Night, PlayStation storefront, Space Grotesk or star depth appear in any output."
+      },
+      {
+        "id": "pixel-translation",
+        "label": "Pixel output contains resolution, tile grid, HUD, pixel type and chiptune",
+        "pass": true,
+        "blocking": true,
+        "detail": "Resolution, tile grid, HUD, pixel type, pixelated rendering and chiptune rules present."
+      },
+      {
+        "id": "one-day-scope",
+        "label": "One-day scope is counted, capped and free of overpromises",
+        "pass": true,
+        "blocking": true,
+        "detail": "Overreach in v1: none. Counted cap: 24 concepts, 56 questions. Unresolved stack choices: 0. Overpromises: no."
+      },
+      {
+        "id": "name-propagation",
+        "label": "Name or working title reaches prompt title, title screen, share title and folder slug",
+        "pass": true,
+        "blocking": true,
+        "detail": "\"Crystal Quest Academy\" (working-title) and slug crystal-quest-academy present."
+      },
+      {
+        "id": "no-drawing-guess-clause",
+        "label": "No drawing-guess catalogue clause for a non-drawing product",
+        "pass": true,
+        "blocking": true,
+        "detail": "No drawing-guessing clause."
+      },
+      {
+        "id": "style-pack-label",
+        "label": "Style pack is labelled honestly",
+        "pass": true,
+        "blocking": true,
+        "detail": "pixel-16bit: pixel-16bit style pack (explicit user look intent)."
+      }
+    ],
+    "blockingFailures": [],
+    "classification": {
+      "domain": "learning-game",
+      "shape": "game",
+      "confidence": "high",
+      "alternatives": [
+        {
+          "id": "learning-game",
+          "score": 3,
+          "confidence": "high",
+          "packShipped": true
+        }
+      ],
+      "domainPackIds": [
+        "learning-game"
+      ],
+      "stylePackIds": [
+        "pixel-16bit"
+      ],
+      "genericFallback": false,
+      "fallbackLabel": "learning-game pack, deterministic, no model lane"
+    },
+    "domainPackIds": [
+      "learning-game"
+    ],
+    "stylePackIds": [
+      "pixel-16bit"
+    ],
+    "conflicts": [
+      {
+        "id": "scope-vs-timebox",
+        "topic": "Full domain pack scope versus one day timebox",
+        "winner": "timebox",
+        "loser": "domain-pack",
+        "resolution": "Timebox wins: one day keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.",
+        "resolved": true,
+        "evidence": "one day"
+      }
+    ],
+    "clarifyingQuestions": [],
+    "promptWords": 7665,
+    "echo": {
+      "ratio": 0,
+      "verbatimRun": ""
+    },
+    "bannedInPrompt": [],
+    "promptHash": "c64c98f486013b6d",
+    "architectureHash": "6b43f6818b28876f"
+  },
+  "gamedPrompt": {
+    "pass": false,
+    "blockingFailures": [
+      "echo-ratio"
+    ],
+    "failedChecks": [
+      "echo-ratio"
+    ]
+  },
+  "blankBeginner": {
+    "lintPass": true,
+    "checksPassed": 26,
+    "checksTotal": 26,
+    "blockingFailures": []
+  }
+}

@@ -1,0 +1,46 @@
+PASS golden/lint-pass: 28/28 gates passed; blocking: none
+PASS golden/domain-learning-game: domain=learning-game shape=game
+PASS golden/style-pixel: style packs=["pixel-16bit"]
+PASS golden/echo-under-limit: echo ratio=0; verbatim run=none
+PASS golden/banned-terms-absent: banned in prompt: none
+PASS golden/provenance: 74 nodes; non-echo 72
+PASS golden/conflict-scope-vs-timebox: scope-vs-timebox winner=timebox loser=domain-pack
+PASS golden/questions-max-3: 0 clarifying question(s)
+PASS golden/gamed-prompt-fails-echo: gamed pass=false; blocking=echo-ratio
+PASS golden/blank-beginner-passes: 26/26 gates passed; blocking: none
+PASS conflict/precedence-order: safety-legal > explicit-ban > explicit-want > timebox > domain-pack > style-pack > model > taste
+PASS conflict/learning-game-sharing:scope-vs-timebox: timebox beats domain-pack (Timebox wins: one day keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.)
+PASS conflict/learning-game-sharing:composition: learning + game + share.seed-link + additive reward nodes present; no unresolved conflict
+PASS conflict/learning-game-sharing:no-open-questions: 0 questions
+PASS conflict/booking-payments:payments-want-vs-safety-legal: safety-legal beats explicit-want (Safety and legal boundary wins: this app never takes or stores card numbers, expiry dates or CVC. Deposits hand off to a provider hosted checkout page; the app stores only session id, amount, currency and status.)
+PASS conflict/booking-payments:winner: safety-legal beats explicit-want
+PASS conflict/booking-payments:no-card-fields: 0 card-data fields; prompt hands off to provider hosted checkout: true
+PASS conflict/booking-payments:questions: 0 clarifying question(s)
+PASS conflict/ban-payments-vs-booking:ban-payments-vs-booking-pack: explicit-ban beats domain-pack (Explicit ban wins: payment provider, checkout screen, card fields and payment records are removed from the booking pack; price is information only.)
+PASS conflict/ban-payments-vs-booking:scope-vs-timebox: timebox beats domain-pack (Timebox wins: one hour keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.)
+PASS conflict/ban-payments-vs-booking:winner: explicit-ban beats domain-pack
+PASS conflict/ban-payments-vs-booking:no-payment-surface: screens=7; PaymentIntent absent; Stripe checkout absent
+PASS conflict/ban-payments-vs-booking:lint: 26/26 gates
+PASS conflict/ban-purple-vs-pixel-style:ban-color-purple: explicit-ban beats style-pack (Explicit ban wins: token purple-rock now uses the safe token #241B33, and purple wording is removed from the design rules.)
+PASS conflict/ban-purple-vs-pixel-style:winner: explicit-ban beats style-pack
+PASS conflict/ban-purple-vs-pixel-style:token-swapped: purple-rock=#241B33; banned hex leaks=none
+PASS conflict/ban-purple-vs-pixel-style:lint: 28/28 gates
+PASS conflict/scope-vs-time:payments-want-vs-safety-legal: safety-legal beats explicit-want (Safety and legal boundary wins: this app never takes or stores card numbers, expiry dates or CVC. Deposits hand off to a provider hosted checkout page; the app stores only session id, amount, currency and status.)
+PASS conflict/scope-vs-time:scope-vs-timebox: timebox beats domain-pack (Timebox wins: one hour keeps the core screens, rules and tests, and moves the rest to the later list. Nothing is silently dropped; each trimmed item is named as later scope.)
+PASS conflict/scope-vs-time:winner: timebox beats domain-pack
+PASS conflict/scope-vs-time:shrunk-plan: 7 screens vs 11 full; 7 later items
+PASS conflict/scope-vs-time:lint: 26/26 gates
+PASS conflict/ambiguous-look:unresolved-one-question: 1 question(s): What look should it have: dark and calm, bright and playful, editorial paper, or something else?
+PASS conflict/questions-cap: 6 unresolved synthetic conflicts -> 3 questions (cap 3)
+PASS heldout/heldout-music-vinyl: domain=music-library shape=player packs=music-library generic=false gates=26/26
+PASS heldout/heldout-booking-barber: domain=booking-service shape=workflow packs=booking-service generic=false gates=26/26
+PASS heldout/heldout-learning-revise: domain=learning-game shape=game packs=learning-game generic=false gates=26/26
+PASS heldout/heldout-generic-reading: domain=productivity-tracker shape=tracker packs=generic-web-app generic=true gates=26/26
+PASS heldout/heldout-generic-ceramics: domain=commerce-store shape=storefront packs=generic-web-app generic=true gates=26/26
+PASS heldout/heldout-non-software-cinema: domain=non-software shape=non-software packs=generic-web-app generic=true gates=18/18
+PASS heldout/counts: 6 fixtures mapped to an expected pack and shape: 3 to shipped packs, 3 on the honest generic path
+PASS music/pack: domain=music-library shape=player; 26/26 gates; screens=10; systems=8
+PASS music/no-galaxy-brand: palette=Moss Studio; Galaxy Night/Space Grotesk absent from prompt
+PASS booking/pack: domain=booking-service shape=workflow; 26/26 gates; screens=11; systems=8
+PASS non-software/redirect: shape=non-software; screens=0; systems=0; redirect plan rows=5; 18/18 gates
+PASS unshipped/ceramics-generic: domain=commerce-store; shape=storefront; packs=generic-web-app; 26/26 gates

@@ -16,6 +16,10 @@ export interface PackContext {
   pixel: boolean;
   workingTitle: string;
   promoteConsulting?: boolean;
+  /** Explicit ban on payments: the booking pack drops payment steps instead of overriding the ban. */
+  banPayments?: boolean;
+  /** True for one-hour or one-day builds, so pilot packs can use their smaller variant. */
+  shortTimebox?: boolean;
 }
 
 export function evidenceFor(signals: Signal[], prefix: string, kind?: Signal['kind']): Evidence | null {

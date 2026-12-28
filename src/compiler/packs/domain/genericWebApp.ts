@@ -54,8 +54,6 @@ export function genericSystems(idea: string): SystemSpec[] {
 
 export function genericScreensAndScope(ctx: PackContext, idea: string): { architecture: ArchitectureGraph; draftNodes: DecisionNode[] } {
   const noun = titleCase(idea.split(/\s+/).slice(0, 4).join(' ')) || 'Small App';
-  const text = `${idea} ${ctx.answers.map((a) => a.text).join(' ')}`.toLowerCase();
-  const isMusic = /music|playlist|album|songs?|mp3|audio/.test(text);
   const screens = genericScreens(idea);
   const entities = genericEntities();
   const systems = genericSystems(idea);
@@ -134,7 +132,7 @@ export function genericScreensAndScope(ctx: PackContext, idea: string): { archit
     productName: ctx.workingTitle,
     titleProvenance: 'working-title',
     titleSlug: ctx.workingTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    thesis: `${noun}: a small, honest web app planned from the generic pack because the matching domain pack is not shipped in slice 1. Quality bar: the main job works end to end at 1440 and 375 with saved data that survives reload.`,
+    thesis: `${noun}: a small, honest web app planned from the generic-web-app fallback pack because the matching domain pack is not shipped yet. No domain specificity claimed: domain rules come only from the answers as labelled assumptions. Quality bar: the main job works end to end at 1440 and 375 with saved data that survives reload.`,
     problem: 'The person has one repeated job to do and wants a clear, fast tool without filler or account friction.',
     usersPrimary: ctx.answers.some((a) => a.id === 'who' && a.text) ? 'You first, then anyone who opens the exported data or shares the screen.' : 'you first',
     usersSecondary: 'Anyone who opens the exported data file or a shared screen.',
@@ -171,7 +169,7 @@ export function genericScreensAndScope(ctx: PackContext, idea: string): { archit
     acceptance,
     buildSlices: checkpoints,
     risks: ['The domain pack for this idea is not shipped yet, so domain-specific systems come only from the answers as labelled assumptions.', 'Imported data can be malformed; validation and backup are required before replacement.'],
-    assumptions: ['Domain fallback: generic-web-app pack used because this idea does not match a shipped slice 1 pack.', 'Working title is derived from the idea and is editable in readback.', 'Data is saved on this device in version one unless the answers name a backend.'],
+    assumptions: ['Domain fallback: generic-web-app pack used because this idea does not match a shipped pilot pack. No domain specificity claimed.', 'Working title is derived from the idea and is editable in readback.', 'Data is saved on this device in version one unless the answers name a backend.'],
     antiSlop: ['One focal point per screen, no filler copy, no placeholder rows, no invented numbers or fake progress.', 'Tokens are law: exact hex, named fonts, spacing and radius. No generic gradients, glassmorphism, glow, emoji icons or default SaaS cards.', 'Every screen has empty, loading, error and success states. Screenshot at 1440 and 375.'],
     roles: ['frontend engineer', 'product designer', 'accessible web engineer'],
     scopeCap: [`Five screens on one shell, four systems, six entities, one local data document, ${ctx.timebox} scope. Later: accounts, sync, multiplayer, payments, native apps.`],
@@ -193,8 +191,8 @@ export function genericScreensAndScope(ctx: PackContext, idea: string): { archit
     ...screens.map<NodeDraft>((screen) => ({ id: `screen.${screen.id}`, kind: 'screen' as const, label: `Screen: ${screen.name}`, value: `${screen.purpose} Primary action: ${screen.primaryAction} States: ${screen.states.join(', ')}.`, source: 'domain-pack' as const, packRule: 'generic-web-app:screens', affects: ['screens', 'acceptance'], echo: false })),
     ...edgeCases.map<NodeDraft>((edge, index) => ({ id: `edge.${edge.id}`, kind: 'requirement' as const, label: `Edge case: ${edge.title}`, value: `${edge.detail} Test: ${edge.test}`, source: 'domain-pack' as const, packRule: `generic-web-app:edge-${index + 1}`, affects: ['acceptance', 'tests'], echo: false })),
     { id: 'checkpoint.sequence', kind: 'requirement', label: 'Four build checkpoints with verify commands', value: checkpoints.map((cp) => `${cp.name}: ${cp.verify}`).join(' | '), source: 'domain-pack', packRule: 'generic-web-app:checkpoints', affects: ['checkpoints'], echo: false },
-    { id: 'assumption.domain-fallback', kind: 'assumption', label: 'Generic domain fallback', value: 'No shipped domain pack matched this idea, so generic-web-app supplies the structure and domain specifics come only from the answers as labelled assumptions.', source: 'default', packRule: 'generic-web-app:fallback', confidence: 'low', affects: ['scope', 'assumptions'], echo: false },
-    { id: isMusic ? 'assumption.music-library-domain' : 'assumption.shape', kind: 'assumption', label: isMusic ? 'Music library domain inferred, pack not shipped' : 'Product shape inferred from answers', value: isMusic ? 'The idea reads as a music library. The music-library domain pack is slice 2; slice 1 uses generic-web-app and labels this gap honestly.' : `Product shape inferred as ${ctx.answers.length ? 'a small web app' : 'a small web app from blank answers'}; editable in readback.`, source: 'default', packRule: 'generic-web-app:fallback', confidence: 'low', affects: ['scope'], echo: false },
+    { id: 'assumption.domain-fallback', kind: 'assumption', label: 'Generic domain fallback (no domain specificity claimed)', value: 'No shipped pilot domain pack matched this idea, so generic-web-app supplies the structure. No domain specificity claimed: domain specifics come only from the answers as labelled assumptions.', source: 'default', packRule: 'generic-web-app:fallback', confidence: 'low', affects: ['scope', 'assumptions'], echo: false },
+    { id: 'assumption.shape', kind: 'assumption', label: 'Product shape inferred from answers', value: 'Product shape inferred as a small web app; editable in readback. No domain specificity claimed.', source: 'default', packRule: 'generic-web-app:fallback', confidence: 'low', affects: ['scope'], echo: false },
   ];
 
   return {
@@ -210,3 +208,104 @@ export function genericScreensAndScope(ctx: PackContext, idea: string): { archit
 }
 
 export { genericScreens as screens };
+
+/**
+ * Non-software redirect plan. A brief that is not a software idea gets this redirect block:
+ * no fake app, no invented screens, no invented users. It offers a real-world plan and
+ * checklist, and lists a small software companion only as an option the user must choose.
+ */
+export function redirectPlan(ctx: PackContext, idea: string): { architecture: ArchitectureGraph; draftNodes: DecisionNode[] } {
+  const noun = titleCase(idea.split(/\s+/).slice(0, 5).join(' ')) || 'Project';
+  const name = ctx.workingTitle || noun;
+  const redirect = [
+    'This is not a software idea. Vortex will not pretend to build an app for it.',
+    'Redirect: use a real-world plan and checklist for the thing itself. Do not generate app screens, fake data, accounts or invented users.',
+    'Option A (default): a written plan with budget, checklist, timeline, roles and risks for the real-world activity.',
+    'Option B (only if the person asks): a small software companion, such as a simple checklist or sign-up sheet, planned later under a fresh brief.',
+    'No domain specificity claimed: no domain pack covers this activity, so every line comes from the answers as a labelled assumption.',
+  ];
+  const screens: ScreenSpec[] = [];
+  const entities: EntitySpec[] = [
+    { name: 'PlanTask', fields: [{ name: 'title', type: 'string', rules: ['max 100 chars'] }, { name: 'owner', type: 'string', rules: ['one person'] }, { name: 'done', type: 'boolean', rules: ['default false'] }], relationships: ['part of the written plan, not a database table'] },
+    { name: 'BudgetLine', fields: [{ name: 'label', type: 'string', rules: ['required'] }, { name: 'amount', type: 'number', rules: ['min 0'] }, { name: 'note', type: 'string', rules: ['optional'] }], relationships: ['part of the written plan, not a database table'] },
+    { name: 'Contact', fields: [{ name: 'name', type: 'string', rules: ['required'] }, { name: 'role', type: 'string', rules: ['helper, venue, guest'] }, { name: 'note', type: 'string', rules: ['optional'] }], relationships: ['someone to call, never a user account'] },
+    { name: 'Risk', fields: [{ name: 'risk', type: 'string', rules: ['required'] }, { name: 'mitigation', type: 'string', rules: ['required'] }], relationships: ['one line in the plan'] },
+  ];
+  const architecture: ArchitectureGraph = {
+    productName: name,
+    titleProvenance: 'working-title',
+    titleSlug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    thesis: `${name}: this is not a software idea. Vortex redirects it to a real-world plan and checklist and does not generate a fake app. No domain specificity claimed.`,
+    problem: 'The person described a real-world activity or place, not a software product. Building an app here would invent screens and systems the person never asked for.',
+    usersPrimary: ctx.answers.some((a) => a.id === 'who' && a.text) ? ctx.answers.find((a) => a.id === 'who')!.text : 'you and the people helping you run this',
+    usersSecondary: 'Nobody else yet: no accounts, no public app and no invented audience.',
+    corePromise: 'Get one honest plan and checklist for the real-world activity, with a clear next action, and no fake software product.',
+    coreLoop: ['State the real-world goal in one line', 'List the tasks, owners and dates on paper', 'List budget lines and risks', 'Do the first task', 'Review what worked and adjust'],
+    scope: {
+      v1: ['A redirect block that names this as a non-software idea', 'A written plan with goal, checklist, budget lines, contacts and risks', 'One clear first action for this week', 'No app screens, no accounts, no fake data'],
+      later: ['a small software companion only if the person asks for one in a fresh brief'],
+      never: ['fake app screens', 'invented users or fake statistics', 'invented domain specificity', 'pretending an unshipped domain pack exists'],
+    },
+    journeys: [
+      { id: 'redirect', steps: ['Read the redirect block', 'Pick Option A (plan) or ask for Option B (companion) in a fresh brief', 'Use the checklist for the real-world activity'], failure: 'If the person actually wants software, ask one clarifying question and compile a fresh app brief.' },
+      { id: 'first-week', steps: ['Open the plan', 'Pick the first task and owner', 'Set the date', 'Mark it done and pick the next'], failure: 'No task depends on a fake app or a login.' },
+    ],
+    screens,
+    systems: [],
+    entities,
+    stateMachines: [],
+    algorithms: [
+      { id: 'redirect-check', rule: 'The redirect block appears before any plan content; no section may claim an app shell, app screens or a software stack for a non-software idea.', formula: 'isSoftware = false; screens.length = 0; systems.length = 0; redirect.length >= 5' },
+      { id: 'first-action', rule: 'Pick the first checklist task as the one with the nearest date and no unmet dependency; ties break by list order.', formula: 'firstAction = minBy(tasks.filter(t => t.dependsOn.every(done)), date) ?? tasks[0]' },
+    ],
+    content: {
+      model: 'A written real-world plan: goal, checklist tasks, budget lines, contacts, risks and one first action. It is not an app database and creates no accounts.',
+      seed: ['No sample app content. The plan starts from the person\'s own idea as a labelled assumption.'],
+      authoring: 'The person edits the plan directly; Vortex writes no files for a non-software idea until the person chooses a next step.',
+      correctness: 'No fake specificity: every line is either the person\'s own words as a labelled assumption or a generic planning prompt such as "add a budget line".',
+    },
+    stack: { runtime: 'No software stack for a non-software idea. No app is built.', choices: [], commands: [], rejected: ['No web app, no static site, no database, no framework for this brief'] },
+    files: [],
+    dataStorage: 'No data is stored because no app is built. The plan can be copied or downloaded as plain text by the person.',
+    interfaces: [],
+    accessibility: ['Any plan document uses plain language, real headings and readable contrast; no text inside images.'],
+    performance: [],
+    edgeCases: [
+      { id: 'wants-software-after-all', title: 'The person actually wanted software', detail: 'Ask one clarifying question and compile a fresh brief with the real software intent; never force an app into this redirect.', test: 'A brief with a software noun does not classify as non-software.' },
+      { id: 'no-idea-detail', title: 'Vague non-software idea', detail: 'List the unknowns as questions on the plan instead of inventing details.', test: 'Blank answers leave assumptions labelled and questions listed.' },
+      { id: 'mixed-brief', title: 'Mixed brief with an app word', detail: 'If the brief names an app, website, tool or system, it is a software brief and goes to the generic or pilot pack, not this redirect.', test: 'A brief containing "app" is never shape non-software.' },
+      { id: 'no-fake-users', title: 'No invented audience', detail: 'The plan never claims users, customers, reviews or statistics that the person did not give.', test: 'Prompt and INFERENCE.json contain no invented numbers or users.' },
+    ],
+    acceptance: [
+      { id: 'a1', check: 'The brief is classified as non-software and the output contains a redirect block.', command: 'npm test', expected: 'Classification shape is non-software and prompt contains "Redirect:" and "not a software idea".', automated: true, nodes: ['redirect.non-software'] },
+      { id: 'a2', check: 'No app screens, systems or fake entities are generated; screens and systems stay empty.', command: 'npm test', expected: 'architecture.screens.length === 0 and architecture.systems.length === 0.', automated: true, nodes: ['constraint.no-fake-app'] },
+      { id: 'a3', check: 'The generic fallback label says "no domain specificity claimed" in the prompt and in INFERENCE.json.', command: 'npm test', expected: 'Both outputs contain the exact phrase.', automated: true, nodes: ['redirect.no-specificity'] },
+      { id: 'a4', check: 'The prompt never claims an app shell, multiple app screens, an account or a login.', command: 'npm test', expected: 'Prompt has no app-shell claim and no invented user or revenue numbers.', automated: true, nodes: ['constraint.no-fake-app'] },
+      { id: 'a5', check: 'Option A is a real-world plan and Option B is a software companion the person must ask for.', command: 'npm test', expected: 'Redirect lists Option A and Option B with Option B conditional.', automated: true, nodes: ['redirect.options'] },
+      { id: 'a6', check: 'A brief with a software noun is never classified as non-software.', command: 'npm test', expected: 'Held-out software briefs never get shape non-software.', automated: true, nodes: ['algorithm.redirect-check'] },
+      { id: 'a7', check: 'Every non-software line has a labelled source; nothing is presented as user intent without a quote.', command: 'npm test', expected: 'Provenance audit on the redirect graph returns no problems.', automated: true, nodes: ['redirect.non-software'] },
+      { id: 'a8', check: 'The redirect graph passes its own lint gates with no fake-app failures.', command: 'npm test', expected: 'lintCompiled passes for the redirect fixture.', automated: true, nodes: ['redirect.non-software'] },
+    ],
+    buildSlices: [
+      { id: 'cp1', name: 'Checkpoint 1, redirect and plan', goal: 'Redirect block, real-world plan fields and first action; no fake app.', files: ['docs/plan.md'], detail: 'No screens, no systems, no stack. Plan has goal, checklist, budget, contacts, risks.', verify: 'npm test', expected: 'Redirect fixture passes all gates.' },
+    ],
+    risks: ['The person may have meant a software tool; one clarifying question resolves that before any redirect is accepted.', 'A real-world plan is generic by design: no domain pack claims specificity for it.'],
+    assumptions: ['Non-software redirect chosen because the brief has a real-world activity and no software noun.', 'No domain specificity claimed; the plan stays a labelled assumption until the person edits it.'],
+    antiSlop: ['No fake app, no invented screens, no fake users, fake reviews or fake statistics.', 'No jargon and no invented domain rules; the plan uses plain words and the person\'s own goal.'],
+    roles: ['practical planner'],
+    scopeCap: ['One redirect block, one short written plan, zero app screens, zero systems, zero invented data.'],
+    redirect,
+  };
+
+  const draftNodes: NodeDraft[] = [
+    { id: 'redirect.non-software', kind: 'constraint', label: 'Non-software redirect', value: 'This is not a software idea. Redirect to a real-world plan and checklist; do not build an app.', source: 'domain-pack', packRule: 'generic-web-app:redirect', affects: ['scope', 'screens'], echo: false },
+    { id: 'redirect.options', kind: 'requirement', label: 'Redirect options', value: 'Option A: written plan and checklist. Option B: a small software companion only if the person asks in a fresh brief.', source: 'domain-pack', packRule: 'generic-web-app:redirect', affects: ['scope'], echo: false },
+    { id: 'redirect.no-specificity', kind: 'assumption', label: 'No domain specificity claimed', value: 'No domain pack covers this activity; every line is a labelled assumption. No domain specificity claimed.', source: 'default', packRule: 'generic-web-app:redirect', confidence: 'low', affects: ['assumptions'], status: 'assumption', echo: false },
+    { id: 'constraint.no-fake-app', kind: 'constraint', label: 'No fake app', value: 'Zero app screens, zero app systems, no accounts, no fake data or invented users for a non-software idea.', source: 'domain-pack', packRule: 'generic-web-app:redirect', affects: ['tests', 'anti-slop'], echo: false },
+    { id: 'algorithm.redirect-check', kind: 'algorithm', label: 'Redirect check rule', value: 'Non-software only when the brief has no software noun; screens and systems stay empty; redirect block comes first.', source: 'domain-pack', packRule: 'generic-web-app:redirect', affects: ['tests'], echo: false },
+    { id: 'algorithm.first-action', kind: 'algorithm', label: 'First action rule', value: 'Pick the nearest undated task with no unmet dependency; ties break by list order.', source: 'domain-pack', packRule: 'generic-web-app:redirect', affects: ['tests'], echo: false },
+    ...architecture.edgeCases.map<NodeDraft>((edge) => ({ id: `edge.${edge.id}`, kind: 'requirement' as const, label: `Edge case: ${edge.title}`, value: `${edge.detail} Test: ${edge.test}`, source: 'domain-pack' as const, packRule: 'generic-web-app:redirect', affects: ['acceptance', 'tests'], echo: false })),
+  ];
+
+  return { architecture, draftNodes: draftNodes.map((draft) => node(draft)) };
+}
