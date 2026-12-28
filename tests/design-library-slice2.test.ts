@@ -125,17 +125,17 @@ describe('Slice 2: canonical catalog and denominators', () => {
 });
 
 describe('Slice 2: manifest truth after catalog integration', () => {
-  it('shows 289 quality-gated options and 338 current records, with exact per-category progress', () => {
+  it('shows 489 quality-gated options and 538 current records, with exact per-category progress', () => {
     const manifest = buildCountManifest();
     const quality = Object.fromEntries(manifest.categories.map((category) => [category.id, category.qualityGated]));
     expect(quality).toMatchObject({
       aesthetics: 50, typography: 40, layouts: 30, materials: 40, motion: 35, effects: 30, sound: 15, copyVoices: 12, accessibility: 12, libraries: 25,
-      palettes: 0, references: 0, components: 0, imagery: 0,
+      palettes: 0, references: 200, components: 0, imagery: 0,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.qualityGatedTotal).toBe(289);
-    expect(manifest.summary.currentTotal).toBe(338);
-    expect(manifest.summary.integratedTotal).toBe(289);
+    expect(manifest.summary.qualityGatedTotal).toBe(489);
+    expect(manifest.summary.currentTotal).toBe(538);
+    expect(manifest.summary.integratedTotal).toBe(489);
     expect(manifest.duplicateIds).toEqual([]);
     expect(manifest.nearDuplicateFailures).toEqual([]);
     for (const category of manifest.categories) {
@@ -145,7 +145,7 @@ describe('Slice 2: manifest truth after catalog integration', () => {
         expect(category.completionModePass, category.id).toBe(true);
       }
     }
-    expect(buildAllCurrentOptions()).toHaveLength(338);
+    expect(buildAllCurrentOptions()).toHaveLength(538);
   });
 
   it('completion mode still fails overall and names the untouched categories', () => {
@@ -153,11 +153,11 @@ describe('Slice 2: manifest truth after catalog integration', () => {
     expect(manifest.completionMode.pass).toBe(false);
     const failures = manifest.completionMode.failures.join(' ');
     expect(failures).toMatch(/palettes: 13 current of 100/i);
-    expect(failures).toMatch(/references: 36 current of 200/i);
+    expect(failures).not.toMatch(/references:/i);
     expect(failures).toMatch(/components: 0 current of 60/i);
     expect(failures).toMatch(/imagery: 0 current of 30/i);
     expect(failures).not.toMatch(/aesthetics: 50 current of 50/i);
-    expect(failures).toMatch(/289 quality-gated of 679|pilot denominator is 679/i);
+    expect(failures).toMatch(/489 quality-gated of 679|pilot denominator is 679/i);
   });
 
   it('checked-in manifest matches generated data and legacy ledger stays 0 integrated', () => {

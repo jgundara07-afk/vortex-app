@@ -12,9 +12,9 @@
   "mode": "snapshot",
   "summary": {
     "pilotTotal": 679,
-    "currentTotal": 338,
-    "qualityGatedTotal": 289,
-    "integratedTotal": 289,
+    "currentTotal": 538,
+    "qualityGatedTotal": 489,
+    "integratedTotal": 489,
     "completionModePass": false
   },
   "categories": [
@@ -62,20 +62,20 @@
       "id": "references",
       "label": "Image-backed references",
       "pilot": 200,
-      "current": 36,
-      "qualityGated": 0,
-      "integrated": 0,
-      "shortfall": 164,
-      "qualityGateShortfall": 200,
-      "meetsPilot": false,
-      "completionModePass": false,
+      "current": 236,
+      "qualityGated": 200,
+      "integrated": 200,
+      "shortfall": 0,
+      "qualityGateShortfall": 0,
+      "meetsPilot": true,
+      "completionModePass": true,
       "currentBreakdown": {
         "textFixtures": 36,
-        "imageBacked": 0,
-        "exportable": 0,
+        "imageBacked": 200,
+        "exportable": 200,
         "inspirationOnly": 0,
         "legacyDisconnected": 71,
-        "integrated": 0
+        "integrated": 200
       }
     },
     {
@@ -307,8 +307,6 @@
     "failures": [
       "palettes: 13 current of 100 pilot",
       "palettes: 0 quality-gated of 100 pilot",
-      "references: 36 current of 200 pilot",
-      "references: 0 quality-gated of 200 pilot",
       "components: 0 current of 60 pilot",
       "components: 0 quality-gated of 60 pilot",
       "imagery: 0 current of 30 pilot",

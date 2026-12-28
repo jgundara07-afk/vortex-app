@@ -8,3 +8,6 @@ export * from './closing.ts';
 export * from './slice2.ts';
 export * from './aestheticPalettes.ts';
 export * from './aestheticTraits.ts';
+export * from './slice3References.ts';
+export * from './referencePack.ts';
+export * from './aestheticCssContract.ts';

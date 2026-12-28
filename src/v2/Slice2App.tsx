@@ -33,7 +33,7 @@ import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
 import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections, proAxesFor } from '../compiler/index.ts';
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
-import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption } from '../designLibrary/index.ts';
+import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
@@ -276,6 +276,8 @@ export default function Slice2App() {
   const [styleOverride, setStyleOverride] = useState<string | null>(null);
   const [directionWeights, setDirectionWeights] = useState<Record<string, number>>({});
   const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
+  const [referenceSelections, setReferenceSelections] = useState<ReferenceSelection[]>([]);
+  const [customReferences, setCustomReferences] = useState<ReferenceRecord[]>([]);
   const [paletteMode, setPaletteMode] = useState<'none' | 'custom-hex' | 'describe' | 'extract'>('none');
   const [paletteText, setPaletteText] = useState('');
   const [palettePixels, setPalettePixels] = useState<number[] | null>(null);
@@ -297,9 +299,11 @@ export default function Slice2App() {
     () => ({
       ...compileInputFromLegacy(activeIdea, effectiveAnswers, picks, { value: answers.name, status: nameStatus }),
       librarySelections,
+      referenceSelections,
+      customReferences,
       rankingWeights: directionWeights,
     }),
-    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, directionWeights],
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, referenceSelections, customReferences, directionWeights],
   );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
@@ -1345,6 +1349,9 @@ export default function Slice2App() {
                 onToggleSelect={toggleLibrarySelect}
                 onToggleLock={toggleLibraryLock}
                 onClearSelections={() => setLibrarySelections([])}
+                referenceSelections={referenceSelections}
+                onReferenceChange={setReferenceSelections}
+                onCustomReferenceAdded={(record) => setCustomReferences((prev) => [...prev.filter((item) => item.id !== record.id), record])}
               />
             )}
 
@@ -1376,6 +1383,9 @@ export default function Slice2App() {
                       <div><dt>Feel</dt><dd>{compiled.graph.design.packId === 'pixel-16bit' ? 'Pixel art, procedural tiles' : activeMaterial.name}</dd></div>
                       {compiled.graph.design.librarySelections && compiled.graph.design.librarySelections.length > 0 && (
                         <div data-testid="plan-library-picks"><dt>Library</dt><dd>{compiled.graph.design.librarySelections.map((item) => `${item.name}${item.locked ? ' (locked)' : ''}`).join(', ')}</dd></div>
+                      )}
+                      {compiled.graph.design.referenceSelections && compiled.graph.design.referenceSelections.length > 0 && (
+                        <div data-testid="plan-reference-picks"><dt>References</dt><dd>{compiled.graph.design.referenceSelections.map((item) => `${item.name} (${item.role})`).join(', ')}</dd></div>
                       )}
                     </dl>
                     {answers.not.trim() && (

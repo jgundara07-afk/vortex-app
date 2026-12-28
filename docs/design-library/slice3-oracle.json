@@ -1,0 +1,168 @@
+{
+  "oracle": "design-library-slice3",
+  "passed": 32,
+  "total": 32,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "200 image-backed records",
+      "pass": true,
+      "detail": "200 records"
+    },
+    {
+      "name": "distribution limits 80/30/30/60",
+      "pass": true,
+      "detail": "{\"software\":80,\"games\":30,\"editorial-print\":30,\"other-non-software\":60}"
+    },
+    {
+      "name": "separate denominators sum to 200",
+      "pass": true,
+      "detail": "exportable 200 / inspiration-only 0"
+    },
+    {
+      "name": "all 200 preview PNG files exist with matching sha256 and 360x240 size",
+      "pass": true,
+      "detail": "200 unique hashes"
+    },
+    {
+      "name": "all 200 thumbnails exist as 180x120 PNGs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every record carries source, date, rights class, exportability, licence, trait, tokens, do/do-not, roles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown/commercial rights never exportable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "roles cover base, accent, colour-only, layout-only, type-only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest references 200/200 quality-gated and image-backed",
+      "pass": true,
+      "detail": "current 236, qualityGated 200, breakdown {\"textFixtures\":36,\"imageBacked\":200,\"exportable\":200,\"inspirationOnly\":0,\"legacyDisconnected\":71,\"integrated\":200}"
+    },
+    {
+      "name": "manifest pilot total stays 679 and summary totals 538 current / 489 quality-gated",
+      "pass": true,
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":538,\"qualityGatedTotal\":489,\"integratedTotal\":489,\"completionModePass\":false}"
+    },
+    {
+      "name": "checked-in count-manifest equals generated manifest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy audit 87 = 71 library + 16 taste, 0 passed / 87 failed",
+      "pass": true,
+      "detail": "passed 0 / failed 87"
+    },
+    {
+      "name": "every failed legacy entry names a blocker",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shipped CSS passes trait contract",
+      "pass": true,
+      "detail": "no failures"
+    },
+    {
+      "name": "rule-deletion probe fails: editorial columns grid",
+      "pass": true,
+      "detail": "Editorial columns grid: selector \".dl-ae-columns\" is missing required declaration \"display: grid\" | Editorial columns grid: selector \".dl-ae-columns\" is missing required declaration \"grid-template-columns: repeat(3\""
+    },
+    {
+      "name": "rule-deletion probe fails: pixel 8px background-size",
+      "pass": true,
+      "detail": "Pixel 8px grid: selector \".dl-ae--pixel\" is missing required declaration \"background-size: 8px 8px\""
+    },
+    {
+      "name": "rule-deletion probe fails: brutalist zero radius",
+      "pass": true,
+      "detail": "Brutalist zero radius: selector \".dl-ae--brutalist\" is missing required declaration \"border-radius: 0\""
+    },
+    {
+      "name": "ranker duplicate summary paragraph removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Gate 2 weight label reads none and does not imply weights considered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pack contains 7 required files and base hash equals record imageHash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no-vision pack carries degraded token-only label and vision unavailable rule",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "inspiration-only image does not leak into pack files but trait instructions stay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exported .vortex pack files match manifest hashes and REFERENCES.md exists",
+      "pass": true,
+      "detail": "5 manifest files verified against disk sha256"
+    },
+    {
+      "name": "compiled graph carries 3 reference selections and composition colour field",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "compiled REFERENCES.md has base trait/do-not/vision rule and excludes rejected name",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "compiled prompt carries reference vision rule and no-vision stop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "INFERENCE.json carries reference ids, role pairs and composition",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no output requires an aestheticId",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshots 1440x900 first then 375x812 exist",
+      "pass": true,
+      "detail": "slice3-references-1440.png 1440x900, slice3-references-375.png 375x812, slice3-references-1440-full.png 1425x2724, slice3-references-375-full.png 360x7499"
+    },
+    {
+      "name": "full-page screenshots match content width (1425 desktop / 360 mobile scrollWidth) and are taller than viewport",
+      "pass": true,
+      "detail": "slice3-references-1440-full.png 1425x2724, slice3-references-375-full.png 360x7499"
+    },
+    {
+      "name": "all four screenshot hashes are unique",
+      "pass": true,
+      "detail": "039d06a3ab33, 7d56885ae199, 6cb6b87185ac, 56b4dd0d3bef"
+    },
+    {
+      "name": "browser evidence: no horizontal overflow, no page errors, all 12 thumbnails loaded",
+      "pass": true,
+      "detail": "{\"desktop\":{\"viewport\":\"1440x900\",\"innerWidth\":1440,\"innerHeight\":900,\"scrollWidth\":1425,\"scrollHeight\":2724,\"imagesLoaded\":12,\"pageErrors\":[],\"ledger\":\"200/200 exportable 200/200 inspiration-only 0/200\",\"selectedRoles\":2,\"packPreviewChars\":4719,\"oldLibraryControlsHidden\":true,\"packTextColor\":\"rgb(42, 37, 32)\",\"cardTitleColor\":\"rgb(31, 27, 22)\"},\"mobile\":{\"viewport\":\"375x812\",\"innerWidth\":375,\"innerHeight\":812,\"scrollWidth\":360,\"scrollHeight\":7499,\"imagesLoaded\":12,\"pageErrors\":[],\"selectedRoles\":2,\"packPreviewChars\":4719,\"detailGridColumns\":\"294px\",\"cardWidth\":294,\"oldLibraryControlsHidden\":true}}"
+    }
+  ]
+}

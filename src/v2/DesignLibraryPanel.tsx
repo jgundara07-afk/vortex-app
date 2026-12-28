@@ -21,8 +21,10 @@ import {
 import type { DesignOption } from '../designLibrary/schema.ts';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import AestheticPreview from './AestheticPreview.tsx';
+import ReferenceRepositoryPanel from './ReferenceRepositoryPanel.tsx';
+import type { ReferenceRecord, ReferenceSelection } from '../designLibrary/slice3References.ts';
 
-type LibraryTab = Slice2Category | 'picker' | 'axes';
+type LibraryTab = Slice2Category | 'references' | 'picker' | 'axes';
 
 const TAB_LABELS: Record<LibraryTab, string> = {
   aesthetics: 'Aesthetics',
@@ -35,11 +37,12 @@ const TAB_LABELS: Record<LibraryTab, string> = {
   copyVoices: 'Copy voices',
   accessibility: 'Accessibility',
   libraries: 'Library cards',
+  references: 'References',
   picker: 'Material / effects picker',
   axes: 'Sound / copy / accessibility',
 };
 
-const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'picker', 'axes'];
+const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'references', 'picker', 'axes'];
 
 const PAGE_SIZE: Partial<Record<LibraryTab, number>> = {
   aesthetics: 9, typography: 4, layouts: 6, materials: 8, effects: 8, motion: 6, libraries: 8,
@@ -483,12 +486,18 @@ export default function DesignLibraryPanel({
   onToggleSelect,
   onToggleLock,
   onClearSelections,
+  referenceSelections,
+  onReferenceChange,
+  onCustomReferenceAdded,
 }: {
   initialTab?: string;
   selections: DesignLibrarySelection[];
   onToggleSelect: (option: DesignOption) => void;
   onToggleLock: (option: DesignOption) => void;
   onClearSelections: () => void;
+  referenceSelections: ReferenceSelection[];
+  onReferenceChange: (next: ReferenceSelection[]) => void;
+  onCustomReferenceAdded: (record: ReferenceRecord) => void;
 }) {
   const [tab, setTab] = useState<LibraryTab>(() => normalizeTab(initialTab));
   const [query, setQuery] = useState('');
@@ -504,7 +513,7 @@ export default function DesignLibraryPanel({
   const allOptions = useMemo(() => buildSlice2Options(), []);
   const listTopRef = useRef<HTMLDivElement | null>(null);
 
-  const activeCategories: Slice2Category[] = tab === 'picker' ? ['materials', 'effects'] : tab === 'axes' ? ['sound', 'copyVoices', 'accessibility'] : [tab];
+  const activeCategories: Slice2Category[] = tab === 'references' ? [] : tab === 'picker' ? ['materials', 'effects'] : tab === 'axes' ? ['sound', 'copyVoices', 'accessibility'] : [tab];
   const activeKey = activeCategories.join(',');
   const activeOptions = useMemo(() => allOptions.filter((option) => activeCategories.includes(option.category as Slice2Category)), [allOptions, activeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const moodChoices = useMemo(() => [...new Set(activeOptions.flatMap((option) => option.compatibility.mood))].sort(), [activeOptions]);
@@ -586,11 +595,12 @@ export default function DesignLibraryPanel({
             onClick={() => chooseTab(item)}
           >
             {TAB_LABELS[item]}
-            <span>{item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
+            <span>{item === 'references' ? '200' : item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
           </button>
         ))}
       </div>
 
+      {tab !== 'references' && (<>
       <div className="dl-controls" ref={listTopRef} tabIndex={-1}>
         <label className="dl-search">
           <Search size={15} aria-hidden="true" />
@@ -635,8 +645,14 @@ export default function DesignLibraryPanel({
         ))}
         {selections.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="library-clear" onClick={onClearSelections}>Clear selections</button>}
       </div>
-      <p className="s0-note">Library truth after Slice 2: 289 quality-gated options across 10 categories. Palettes stay 13 raw / 0 quality-gated until Slice 4; references stay text-only until Slice 3; components and imagery stay 0 until Slice 6.</p>
+      </>)}
+      <p className="s0-note">Library truth after Slice 3: 489 quality-gated options of 679 pilot across 11 categories (289 Slice 2 + 200 image-backed references). References: 200/200 image-backed; exportable 200/200 and inspiration-only 0/200 as separate denominators; legacy 87 audited, 0 passed / 87 failed. Palettes stay 13 raw / 0 quality-gated until Slice 4; components and imagery stay 0 until Slice 6.</p>
 
+      {tab === 'references' && (
+        <ReferenceRepositoryPanel selections={referenceSelections} onChange={onReferenceChange} onCustomAdded={onCustomReferenceAdded} />
+      )}
+
+      {tab !== 'references' && (<>
       {tab === 'aesthetics' && (
         <div className="dl-brief" data-testid="brief-ranking" data-brief-id={brief.id}>
           <div className="dl-brief__head">
@@ -674,7 +690,6 @@ export default function DesignLibraryPanel({
                   <div><dt>Weight changes</dt><dd data-rank-weights>{row.reason.weightChanges.length ? row.reason.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none'}</dd></div>
                   <div><dt>Why over runner-up</dt><dd data-rank-runner>{row.reason.runnerUp?.difference ?? 'none'}</dd></div>
                 </dl>
-                <p className="dl-rank-summary" data-rank-summary>{row.reason.summary}</p>
                 <div className="dl-rank-actions">
                   <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-rank-more={row.option.id} onClick={() => adjustWeight(row, 1)}>More like this</button>
                   <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-rank-less={row.option.id} onClick={() => adjustWeight(row, -1)}>Less like this</button>
@@ -682,7 +697,7 @@ export default function DesignLibraryPanel({
               </article>
             ))}
           </div>
-          <p className="s0-note">Ban leakage: 0 across the ranked cards. Every card shows its signals, matched traits, ban filter, weight changes and runner-up difference.</p>
+          <p className="s0-note" data-testid="rank-gate2-weight-label">Gate 2 weight label: none (library ranker weights are local and not passed to Gate 2). Ban leakage: 0 across the ranked cards. Every card shows its signals, matched traits, ban filter, weight changes and runner-up difference.</p>
         </div>
       )}
 
@@ -767,6 +782,7 @@ export default function DesignLibraryPanel({
           </div>
         </>
       )}
+      </>)}
     </section>
   );
 }

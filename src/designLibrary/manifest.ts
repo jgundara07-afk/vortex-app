@@ -3,6 +3,7 @@ import { CATEGORY_REGISTRY, PILOT_TOTAL } from './registry.ts';
 import { buildAllCurrentOptions } from './current.ts';
 import { buildMigrationPlan } from './migration.ts';
 import { validateOptionCatalog, type CategoryId } from './schema.ts';
+import { referenceRightsLedger } from './slice3References.ts';
 
 export interface CategoryManifest {
   id: CategoryId;
@@ -73,6 +74,7 @@ export function buildCountManifest(options: { completionMode?: boolean } = {}): 
   const currentOptions = buildAllCurrentOptions();
   const catalog = validateOptionCatalog(currentOptions);
   const migration = buildMigrationPlan();
+  const referenceLedger = referenceRightsLedger();
   const mode: CountManifest['mode'] = options.completionMode ? 'completion' : 'snapshot';
 
   const categories: CategoryManifest[] = CATEGORY_REGISTRY.map((definition) => {
@@ -94,9 +96,9 @@ export function buildCountManifest(options: { completionMode?: boolean } = {}): 
       completionModePass: qualityGated >= definition.pilot,
       currentBreakdown: {
         textFixtures,
-        imageBacked: 0,
-        exportable: 0,
-        inspirationOnly: 0,
+        imageBacked: definition.id === 'references' ? referenceLedger.total : 0,
+        exportable: definition.id === 'references' ? referenceLedger.exportableTotal : 0,
+        inspirationOnly: definition.id === 'references' ? referenceLedger.inspirationOnlyTotal : 0,
         legacyDisconnected,
         integrated,
       },

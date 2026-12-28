@@ -78,7 +78,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(current).toEqual({
       aesthetics: 50,
       palettes: 13,
-      references: 36,
+      references: 236,
       typography: 40,
       layouts: 30,
       components: 0,
@@ -92,13 +92,13 @@ describe('Slice 1: count manifest generated from data', () => {
       libraries: 25,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.currentTotal).toBe(338);
-    expect(manifest.summary.qualityGatedTotal).toBe(289);
-    expect(manifest.summary.integratedTotal).toBe(289);
+    expect(manifest.summary.currentTotal).toBe(538);
+    expect(manifest.summary.qualityGatedTotal).toBe(489);
+    expect(manifest.summary.integratedTotal).toBe(489);
     const refs = manifest.categories.find((c) => c.id === 'references')!;
     expect(refs.currentBreakdown.textFixtures).toBe(36);
-    expect(refs.currentBreakdown.imageBacked).toBe(0);
-    expect(refs.currentBreakdown.exportable).toBe(0);
+    expect(refs.currentBreakdown.imageBacked).toBe(200);
+    expect(refs.currentBreakdown.exportable).toBe(200);
     expect(refs.currentBreakdown.inspirationOnly).toBe(0);
     expect(refs.currentBreakdown.legacyDisconnected).toBe(71);
     const libraries = manifest.categories.find((c) => c.id === 'libraries')!;
@@ -116,10 +116,10 @@ describe('Slice 1: count manifest generated from data', () => {
     const manifest = buildCountManifest({ completionMode: true });
     expect(manifest.mode).toBe('completion');
     expect(manifest.completionMode.pass).toBe(false);
-    expect(manifest.completionMode.failures.length).toBeGreaterThanOrEqual(8);
+    expect(manifest.completionMode.failures.length).toBe(7);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/palettes: 13 current of 100/i);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/components: 0.*60/i);
-    expect(manifest.completionMode.failures.join(' ')).toMatch(/references: 0 quality-gated.*200/i);
+    expect(manifest.completionMode.failures.join(' ')).not.toMatch(/references/i);
     expect(manifest.completionMode.failures.join(' ')).not.toMatch(/aesthetics: 50 current of 50/i);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/679/);
   });
@@ -131,7 +131,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(generated.duplicateIds).toEqual([]);
     expect(generated.nearDuplicateFailures).toEqual([]);
     const options = buildCurrentOptions();
-    expect(options).toHaveLength(338);
+    expect(options).toHaveLength(538);
     expect(new Set(options.map((o) => o.id)).size).toBe(options.length);
   });
 });

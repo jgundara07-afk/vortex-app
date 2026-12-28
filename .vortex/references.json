@@ -1,0 +1,149 @@
+{
+  "title": "Chair & Comb — reference pack sample (calm booking, base + accent)",
+  "version": 1,
+  "label": "Built from Vortex rules. No model lane ran.",
+  "visionAvailable": true,
+  "degraded": "Vision available: builder must view every reference image before coding.",
+  "visionInstruction": "Before coding, view every image in .vortex/references/ (base.png, accent.png when present, font-specimen.png, palette.png, material.png, and any user-attach-N.png). In the report, first state what you see in each image: focal point, type character, density, material, color, spacing. If you cannot view images, stop and report vision unavailable, and do not guess design from names.",
+  "palette": {
+    "ground": "#F4EFE6",
+    "surface": "#FFFDF8",
+    "ink": "#2A2520",
+    "soft": "#6B6058",
+    "accent": "#3F6B5E",
+    "line": "#D8D2C6"
+  },
+  "typography": {
+    "display": "Georgia",
+    "body": "system-ui",
+    "label": "IBM Plex Mono"
+  },
+  "material": "Warm paper",
+  "selections": [
+    {
+      "id": "reference:software-booking-flow-paper-calm",
+      "name": "Booking flow — Warm paper calm",
+      "role": "base",
+      "sourceName": "Vortex procedural reference generator — Warm paper calm",
+      "sourceUrl": "vortex://references/software-booking-flow-paper-calm",
+      "acquisitionDate": "2026-12-28",
+      "rightsClass": "generated-procedural",
+      "rightsStatus": "clear",
+      "exportable": true,
+      "licence": "Vortex authored procedural preview; original generated image; export permitted",
+      "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
+      "attribution": "Vortex procedural reference generator, 2026-12-28",
+      "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
+      "traitToTake": "Take the single calm column with open spacing rhythm, modest serif headline with neutral body, and matte warm paper treatment from booking flow study; keep the palette anchors #F4EFE6 / #2A2520 / #3F6B5E.",
+      "tokens": [
+        "ground: #F4EFE6",
+        "ink: #2A2520",
+        "soft: #6B6058",
+        "accent: #3F6B5E",
+        "line: #D8D2C6",
+        "layout: single calm column with open spacing",
+        "type: modest serif headline with neutral body",
+        "spacing: 4/8/12/16/24/32px",
+        "radius: 6px",
+        "motion: soft 180ms fade"
+      ],
+      "doAdapt": [
+        "Adapt the single calm column with open spacing layout",
+        "Use the matte warm paper surface treatment",
+        "Keep the #F4EFE6 / #2A2520 / #3F6B5E palette roles"
+      ],
+      "doNot": [
+        "Do not copy any brand name, logo or identity",
+        "Do not clone an exact composition or wording",
+        "Do not reuse the preview as a product image"
+      ],
+      "imageHash": "b022e4a99550670602988918f62e3b10549d52c7f2781aa0f3bccf000fdc1590"
+    },
+    {
+      "id": "reference:software-booking-flow-gloss-dark",
+      "name": "Booking flow — Gloss dark",
+      "role": "accent",
+      "sourceName": "Vortex procedural reference generator — Gloss dark",
+      "sourceUrl": "vortex://references/software-booking-flow-gloss-dark",
+      "acquisitionDate": "2026-12-28",
+      "rightsClass": "generated-procedural",
+      "rightsStatus": "clear",
+      "exportable": true,
+      "licence": "Vortex authored procedural preview; original generated image; export permitted",
+      "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
+      "attribution": "Vortex procedural reference generator, 2026-12-28",
+      "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
+      "traitToTake": "Take the orbit hero with floating panel rhythm, wide geometric headline with light body, and satin dark panel with narrow highlight treatment from booking flow study; keep the palette anchors #0C1729 / #EAF6FF / #7DD3FC.",
+      "tokens": [
+        "ground: #0C1729",
+        "ink: #EAF6FF",
+        "soft: #9DC4E0",
+        "accent: #7DD3FC",
+        "line: #2B4A6E",
+        "layout: orbit hero with floating panel",
+        "type: wide geometric headline with light body",
+        "spacing: 4/8/12/16/24/32px",
+        "radius: 16px",
+        "motion: drift 420ms eased rise"
+      ],
+      "doAdapt": [
+        "Adapt the orbit hero with floating panel layout",
+        "Use the satin dark panel with narrow highlight surface treatment",
+        "Keep the #0C1729 / #EAF6FF / #7DD3FC palette roles"
+      ],
+      "doNot": [
+        "Do not copy any brand name, logo or identity",
+        "Do not clone an exact composition or wording",
+        "Do not reuse the preview as a product image"
+      ],
+      "imageHash": "829ae41292fd92a2a61360facac195227989ef9f5f2dbeda3ddca6c1059ae1ec"
+    }
+  ],
+  "files": [
+    {
+      "path": ".vortex/references/base.png",
+      "role": "base reference screen",
+      "source": "Vortex procedural reference generator — Warm paper calm (vortex://references/software-booking-flow-paper-calm)",
+      "rights": "generated-procedural; Vortex authored procedural preview; original generated image; export permitted",
+      "sha256": "b022e4a99550670602988918f62e3b10549d52c7f2781aa0f3bccf000fdc1590",
+      "bytes": 1010,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/accent.png",
+      "role": "accent reference",
+      "source": "Vortex procedural reference generator — Gloss dark (vortex://references/software-booking-flow-gloss-dark)",
+      "rights": "generated-procedural; Vortex authored procedural preview; original generated image; export permitted",
+      "sha256": "829ae41292fd92a2a61360facac195227989ef9f5f2dbeda3ddca6c1059ae1ec",
+      "bytes": 1150,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/font-specimen.png",
+      "role": "font specimen",
+      "source": "Georgia + system-ui + IBM Plex Mono",
+      "rights": "authored token specimen; export allowed",
+      "sha256": "216c884eb04c1b7f94e060ccadea30a19ad8322ae772a7f9023d1bcc29884882",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/palette.png",
+      "role": "palette on a product surface",
+      "source": "Chair & Comb — reference pack sample (calm booking, base + accent) palette",
+      "rights": "authored palette preview; export allowed",
+      "sha256": "4b7bf8459cde359b4033675570098f70548684d6dca604d5bd4a9b780a7e89d9",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/material.png",
+      "role": "material and light reference",
+      "source": "Warm paper",
+      "rights": "authored material preview; export allowed",
+      "sha256": "217db52d94b9ded6019dbd199db00a56c547d44ea57ff467dcf66dfc964c36e2",
+      "bytes": 237903,
+      "exportable": true
+    }
+  ]
+}

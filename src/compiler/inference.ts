@@ -23,6 +23,7 @@ import { node, slugify, titleCase, type NodeDraft, type PackContext } from './pa
 import { buildStylePack, chooseStylePack, SHIPPED_STYLE_PACK_IDS } from './packs/style/index.ts';
 import { renderOutputs } from './render.ts';
 import { applyScalingToArchitecture, applyScalingToNodes, buildScalingPlan } from './scaling.ts';
+import { buildReferenceRecords, composeReferenceRoles, type ReferenceRole } from '../designLibrary/slice3References.ts';
 import { applyPaletteInput } from './palette.ts';
 import { lockedPaletteChoice, transformSpecifics, type SpecificKind } from '../designLibrary/closing.ts';
 import { applyLockedLibrarySelections } from './libraryCompile.ts';
@@ -372,6 +373,41 @@ export function buildGraph(input: CompileInput): VortexGraph {
       ...librarySelections.map((item) => ({ id: item.id, label: item.category, source: 'user-edit' as const, detail: item.name })),
     ],
     librarySelections,
+  };
+  // Slice 3: reference selections and base/accent/reject roles feed composition and prompt.
+  const referenceRecords = [
+    ...buildReferenceRecords(),
+    ...(input.customReferences ?? []).filter((record) => record && typeof record.id === 'string' && typeof record.name === 'string' && record.category === 'references'),
+  ];
+  const referenceRecordById = new Map(referenceRecords.map((record) => [record.id, record]));
+  const referenceSelectionsInput = (input.referenceSelections ?? [])
+    .filter((item) => item && typeof item.id === 'string' && item.id.trim() && typeof item.role === 'string' && item.role.trim())
+    .slice(0, 12)
+    .map((item) => ({ id: item.id.trim(), role: item.role.trim() as ReferenceRole }));
+  const referenceComposition = composeReferenceRoles(referenceSelectionsInput, referenceRecords);
+  const referenceSelections = referenceSelectionsInput.map((item) => {
+    const record = referenceRecordById.get(item.id);
+    return {
+      id: item.id,
+      name: record?.name ?? item.id,
+      role: item.role,
+      exportable: Boolean(record?.exportable),
+      rightsClass: record?.rightsClass ?? 'unknown',
+    };
+  });
+  design = {
+    ...design,
+    referenceSelections,
+    referenceComposition: {
+      fields: referenceComposition.fields,
+      weights: referenceComposition.weights,
+      reject: referenceComposition.reject,
+      avoid: referenceComposition.avoid,
+      tokens: referenceComposition.tokens,
+      baseId: referenceComposition.base?.id,
+      accentId: referenceComposition.accent?.id,
+      presetIdentityRequired: false,
+    },
   };
   // Explicit typography from the brief wins over the labelled default style. Deep style
   // packs keep their own named type; this covers a brief that names its fonts directly.

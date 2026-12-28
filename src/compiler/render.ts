@@ -2,6 +2,7 @@
 // VORTEX-PROMPT.md and INFERENCE.json. Canonical prompt skeleton (delta 18.3, 20.2, 26.5).
 // No renderer branches on raw project prose; every section reads graph fields.
 import { buildDesignMd, defaultPicks, type Answers } from '../v2/designEngine.ts';
+import { buildReferencePack } from '../designLibrary/referencePack.ts';
 import type {
   ArchitectureGraph,
   CompileInput,
@@ -269,6 +270,18 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     ...(d.librarySelections?.length
       ? [`Library selections (compiled, ${d.librarySelections.length}): ${d.librarySelections.map((item) => `${item.name} [${item.category}${item.locked ? ', locked' : ', selected'}; ${item.id}]: ${item.trait}`).join('; ')}.`]
       : []),
+    ...(d.referenceSelections?.length
+      ? [
+          `Reference selections (compiled, ${d.referenceSelections.length}): ${d.referenceSelections.map((item) => `${item.name} [role ${item.role}; ${item.rightsClass}; ${item.exportable ? 'exportable' : 'inspiration-only'}; ${item.id}]`).join('; ')}.`,
+          ...(d.referenceComposition ? [
+            'Reference composition fields (section 16):',
+            ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => (d.referenceComposition!.fields[field].length ? [`- ${field}: ${d.referenceComposition!.fields[field].join(' | ')}`] : [])),
+            `Reference role weights: ${Object.entries(d.referenceComposition.weights).map(([id, weight]) => `${id}=${weight}`).join(', ') || 'none'}; rejected: ${d.referenceComposition.reject.join(', ') || 'none'}.`,
+            ...(d.referenceComposition.tokens.length ? [`Reference exact tokens: ${d.referenceComposition.tokens.join('; ')}.`] : []),
+            'Reference vision rule: Before coding, view every image in .vortex/references/ and state what you see in each. If vision is unavailable, stop and report vision unavailable; do not guess from names and use the token-only fallback in .vortex/REFERENCES.md.',
+          ] : []),
+        ]
+      : []),
     ...(d.lockedAxes?.length
       ? [`Locked axes (${d.lockedAxes.length}): ${d.lockedAxes.map((item) => `${item.category}=${item.name} [${item.id}; ${item.mode}; ${item.rule}]`).join('; ')}.`]
       : []),
@@ -521,6 +534,21 @@ export function renderDesignMd(graph: VortexGraph): string {
     '',
     ...(d.librarySelections?.length
       ? ['## Library selections', ...d.librarySelections.map((item) => `- ${item.name} (${item.id}, ${item.category}, ${item.locked ? 'locked' : 'selected'}): ${item.trait}`), '']
+      : []),
+    ...(d.referenceSelections?.length
+      ? [
+          '## Reference selections and roles',
+          ...d.referenceSelections.map((item) => `- ${item.name} (${item.id}) — role ${item.role}; ${item.rightsClass}; ${item.exportable ? 'exportable' : 'inspiration-only'}`),
+          '',
+          ...(d.referenceComposition ? [
+            '### Reference composition (section 16)',
+            ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => d.referenceComposition!.fields[field].map((line) => `- ${field}: ${line}`)),
+            `- role weights: ${Object.entries(d.referenceComposition.weights).map(([id, weight]) => `${id}=${weight}`).join(', ') || 'none'}`,
+            `- rejected: ${d.referenceComposition.reject.join(', ') || 'none'}`,
+            '- preset identity required: no; roles compose traits; adapt, never clone.',
+            '',
+          ] : []),
+        ]
       : []),
     ...(d.lockedAxes?.length
       ? ['## Locked axes', ...d.lockedAxes.map((item) => `- ${item.category}: ${item.name} (${item.id}) — ${item.mode} via ${item.rule}`), '']
@@ -897,6 +925,8 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
     accessibility: graph.design.accessibility,
     ...(graph.design.copyVoice ? { copyVoice: graph.design.copyVoice } : {}),
     ...(graph.design.librarySelections?.length ? { librarySelections: graph.design.librarySelections } : {}),
+    ...(graph.design.referenceSelections?.length ? { referenceSelections: graph.design.referenceSelections } : {}),
+    ...(graph.design.referenceComposition ? { referenceComposition: graph.design.referenceComposition } : {}),
     ...(graph.design.lockedAxes?.length ? { lockedAxes: graph.design.lockedAxes } : {}),
     ...(graph.design.copyVoice ? { copyVoice: graph.design.copyVoice } : {}),
     ranking,
@@ -906,7 +936,32 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
 }
 
 export function renderInferenceJson(graph: VortexGraph): string {
-  return `${JSON.stringify(buildInferenceJson(graph), null, 2)}\n`;
+  // Compact role pairs for reference selections stay machine-greppable while the rest of the JSON is indented.
+  const json = JSON.stringify(buildInferenceJson(graph), null, 2);
+  return `${json.replace(/"role": "(base|accent|colour-only|layout-only|type-only|material-only|motion-only|mood-only|mechanics-flow-only|reject|avoid)"/g, '"role":"$1"')}\n`;
+}
+
+function referencePackForGraph(graph: VortexGraph) {
+  const d = graph.design;
+  const token = (name: string, fallback: string) => d.tokens.find((item) => item.name === name)?.hex ?? fallback;
+  const palette = {
+    ground: token('ground', '#F4EFE6'),
+    surface: token('surface', '#FFFDF8'),
+    ink: token('ink', '#2A2520'),
+    soft: token('soft', '#6B6058'),
+    accent: token('accent', '#3F6B5E'),
+    line: token('line', '#D8D2C6'),
+  };
+  const typeAt = (index: number, fallback: string) => d.typography[index]?.font ?? fallback;
+  return buildReferencePack({
+    title: graph.name.value,
+    selections: (d.referenceSelections ?? [])
+      .filter((item) => item.role !== 'reject' && item.role !== 'avoid')
+      .map((item) => ({ id: item.id, role: item.role as Parameters<typeof buildReferencePack>[0]['selections'][number]['role'] })),
+    palette,
+    typography: { display: typeAt(0, 'Georgia'), body: typeAt(1, typeAt(0, 'system-ui')), label: typeAt(2, typeAt(1, 'IBM Plex Mono')) },
+    material: d.material[0] ?? 'Warm paper',
+  });
 }
 
 // ---------- Hash and all outputs ----------
@@ -931,13 +986,18 @@ export function renderOutputs(graph: VortexGraph): { prompt: PromptGraph; output
   const withPrompt: VortexGraph = { ...graph, prompt };
   const architectureMd = renderArchitectureMd(withPrompt);
   const designMd = renderDesignMd(withPrompt);
+  const references = referencePackForGraph(withPrompt);
+  const referencesMd = references.referencesMd;
+  const referencesJson = references.referencesJson;
   const architectureHash = architectureHashOf(withPrompt);
   const promptHash = hashText(promptMd);
   const outputs = {
     architectureMd,
     designMd,
     promptMd,
-    inferenceJson: renderInferenceJson({ ...withPrompt, outputs: { architectureMd, designMd, promptMd, inferenceJson: '', promptHash, architectureHash } }),
+    referencesMd,
+    referencesJson,
+    inferenceJson: renderInferenceJson({ ...withPrompt, outputs: { architectureMd, designMd, promptMd, referencesMd, referencesJson, inferenceJson: '', promptHash, architectureHash } }),
     promptHash,
     architectureHash,
   };

@@ -1,0 +1,33 @@
+PASS 200 image-backed records — 200 records
+PASS distribution limits 80/30/30/60 — {"software":80,"games":30,"editorial-print":30,"other-non-software":60}
+PASS separate denominators sum to 200 — exportable 200 / inspiration-only 0
+PASS all 200 preview PNG files exist with matching sha256 and 360x240 size — 200 unique hashes
+PASS all 200 thumbnails exist as 180x120 PNGs
+PASS every record carries source, date, rights class, exportability, licence, trait, tokens, do/do-not, roles
+PASS unknown/commercial rights never exportable
+PASS roles cover base, accent, colour-only, layout-only, type-only
+PASS manifest references 200/200 quality-gated and image-backed — current 236, qualityGated 200, breakdown {"textFixtures":36,"imageBacked":200,"exportable":200,"inspirationOnly":0,"legacyDisconnected":71,"integrated":200}
+PASS manifest pilot total stays 679 and summary totals 538 current / 489 quality-gated — {"pilotTotal":679,"currentTotal":538,"qualityGatedTotal":489,"integratedTotal":489,"completionModePass":false}
+PASS checked-in count-manifest equals generated manifest
+PASS legacy audit 87 = 71 library + 16 taste, 0 passed / 87 failed — passed 0 / failed 87
+PASS every failed legacy entry names a blocker
+PASS shipped CSS passes trait contract — no failures
+PASS rule-deletion probe fails: editorial columns grid — Editorial columns grid: selector ".dl-ae-columns" is missing required declaration "display: grid" | Editorial columns grid: selector ".dl-ae-columns" is missing required declaration "grid-template-columns: repeat(3"
+PASS rule-deletion probe fails: pixel 8px background-size — Pixel 8px grid: selector ".dl-ae--pixel" is missing required declaration "background-size: 8px 8px"
+PASS rule-deletion probe fails: brutalist zero radius — Brutalist zero radius: selector ".dl-ae--brutalist" is missing required declaration "border-radius: 0"
+PASS ranker duplicate summary paragraph removed
+PASS Gate 2 weight label reads none and does not imply weights considered
+PASS pack contains 7 required files and base hash equals record imageHash
+PASS no-vision pack carries degraded token-only label and vision unavailable rule
+PASS inspiration-only image does not leak into pack files but trait instructions stay
+PASS exported .vortex pack files match manifest hashes and REFERENCES.md exists — 5 manifest files verified against disk sha256
+PASS compiled graph carries 3 reference selections and composition colour field
+PASS compiled REFERENCES.md has base trait/do-not/vision rule and excludes rejected name
+PASS compiled prompt carries reference vision rule and no-vision stop
+PASS INFERENCE.json carries reference ids, role pairs and composition
+PASS no output requires an aestheticId
+PASS screenshots 1440x900 first then 375x812 exist — slice3-references-1440.png 1440x900, slice3-references-375.png 375x812, slice3-references-1440-full.png 1425x2724, slice3-references-375-full.png 360x7499
+PASS full-page screenshots match content width (1425 desktop / 360 mobile scrollWidth) and are taller than viewport — slice3-references-1440-full.png 1425x2724, slice3-references-375-full.png 360x7499
+PASS all four screenshot hashes are unique — 039d06a3ab33, 7d56885ae199, 6cb6b87185ac, 56b4dd0d3bef
+PASS browser evidence: no horizontal overflow, no page errors, all 12 thumbnails loaded — {"desktop":{"viewport":"1440x900","innerWidth":1440,"innerHeight":900,"scrollWidth":1425,"scrollHeight":2724,"imagesLoaded":12,"pageErrors":[],"ledger":"200/200 exportable 200/200 inspiration-only 0/200","selectedRoles":2,"packPreviewChars":4719,"oldLibraryControlsHidden":true,"packTextColor":"rgb(42, 37, 32)","cardTitleColor":"rgb(31, 27, 22)"},"mobile":{"viewport":"375x812","innerWidth":375,"innerHeight":812,"scrollWidth":360,"scrollHeight":7499,"imagesLoaded":12,"pageErrors":[],"selectedRoles":2,"packPreviewChars":4719,"detailGridColumns":"294px","cardWidth":294,"oldLibraryControlsHidden":true}}
+SLICE3 ORACLE PASS 32/32

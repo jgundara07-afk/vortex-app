@@ -298,6 +298,33 @@ export interface DesignLibrarySelection {
   locked: boolean;
 }
 
+export interface CompilerReferenceSelection {
+  id: string;
+  name: string;
+  role: string;
+  exportable: boolean;
+  rightsClass: string;
+}
+
+export interface CompiledReferenceComposition {
+  fields: {
+    colour: string[];
+    type: string[];
+    layout: string[];
+    material: string[];
+    motion: string[];
+    mood: string[];
+    mechanics: string[];
+  };
+  weights: Record<string, number>;
+  reject: string[];
+  avoid: string[];
+  tokens: string[];
+  baseId?: string;
+  accentId?: string;
+  presetIdentityRequired: false;
+}
+
 export interface LockedAxisApplication {
   category: string;
   id: string;
@@ -359,6 +386,9 @@ export interface DesignGraph {
   previewAsset: DesignPreviewAsset | null;
   /** Slice 2 compiled library selections; empty when none were chosen. */
   librarySelections?: DesignLibrarySelection[];
+  /** Slice 3 reference selections and composition; no preset identity is required. */
+  referenceSelections?: CompilerReferenceSelection[];
+  referenceComposition?: CompiledReferenceComposition;
   /** Locked axes applied by replacement or a named merge rule; conflicts stay visible in readback. */
   lockedAxes?: LockedAxisApplication[];
   /** Locked copy voice replacing the default copy stance. */
@@ -455,6 +485,8 @@ export interface CompiledOutputs {
   designMd: string;
   promptMd: string;
   inferenceJson: string;
+  referencesMd: string;
+  referencesJson: string;
   promptHash: string;
   architectureHash: string;
 }
@@ -515,6 +547,8 @@ export interface CompilePicks {
   tasteIds?: string[];
 }
 
+import type { ReferenceRecord } from '../designLibrary/slice3References.ts';
+
 export interface CompileInput {
   /** Idea line, the same text as the build answer when both are present. */
   idea?: string;
@@ -531,6 +565,10 @@ export interface CompileInput {
   paletteInput?: { mode: 'custom-hex' | 'describe' | 'extract'; value: string | number[]; imageName?: string };
   /** Slice 2 design-library options chosen or locked in the browser. */
   librarySelections?: DesignLibrarySelection[];
+  /** Slice 3 reference options by id and role. */
+  referenceSelections?: Array<{ id: string; role: string }>;
+  /** Local user-added references (upload/described/named) available to this compile only. */
+  customReferences?: ReferenceRecord[];
   /** More/Less weights for Gate 2 directions, keyed by style-pack id. */
   rankingWeights?: Record<string, number>;
 }

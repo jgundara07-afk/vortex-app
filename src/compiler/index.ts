@@ -84,3 +84,6 @@ export async function compileWithLane(
   const compiled = compileFlow(input, lane);
   return { ...compiled, lane };
 }
+
+export { buildCountManifest, completionFailures } from '../designLibrary/manifest.ts';
+export { buildSlice2Options } from '../designLibrary/slice2.ts';

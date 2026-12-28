@@ -1,0 +1,166 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app
+
+ ❯ tests/slice3-references.test.ts (9 tests | 9 failed) 21ms
+   × Slice 3 / D2-06 reference repository contracts > count manifest shows 200/200 quality-gated image-backed references with split exportable and inspiration-only denominators 7ms
+     → buildCountManifest is not a function
+   × Slice 3 / D2-06 reference repository contracts > rights ledger lists source, date, rights class and exportability on every record; unknown/commercial cannot export 4ms
+     → expected +0 to be 200 // Object.is equality
+   × Slice 3 / D2-06 reference repository contracts > has 200 image-backed records meeting distribution limits with real preview/thumb PNGs, traits, do/do-not, tokens and roles 3ms
+     → expected [] to have a length of 200 but got +0
+   × Slice 3 / D2-06 reference repository contracts > audits the legacy 87 references (71 library images + 16 taste cards) and reports passed vs failed with reasons 1ms
+     → expected +0 to be 87 // Object.is equality
+   × Slice 3 / D2-06 reference repository contracts > maps base, accent, reject and role-only references into section 16 composition without requiring an aestheticId 1ms
+     → Cannot read properties of undefined (reading 'id')
+   × Slice 3 / D2-06 reference repository contracts > wires reference selections into DesignGraph, compiled prompt, REFERENCES.md and INFERENCE.json, and rejects inspiration-only files from export 1ms
+     → Cannot read properties of undefined (reading 'id')
+   × Slice 3 / D2-06 reference repository contracts > exports a reference pack with five required files, vision instructions, hashes and a degraded no-vision label 1ms
+     → Cannot read properties of undefined (reading 'id')
+   × Slice 3 / D2-06 reference repository contracts > handles user upload, link, paste image, named and described modes with honest failure labels and no scraping 1ms
+     → expected false to be true // Object.is equality
+   × Slice 3 / D2-06 reference repository contracts > closes the CSS trait gate with a stylesheet contract and rule-deletion probes; ranker copy is not duplicated and Gate 2 label stays honest 1ms
+     → expected 0 to be greater than or equal to 3
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > count manifest shows 200/200 quality-gated image-backed references with split exportable and inspiration-only denominators
+TypeError: buildCountManifest is not a function
+ ❯ tests/slice3-references.test.ts:37:22
+     35| describe('Slice 3 / D2-06 reference repository contracts', () => {
+     36|   it('count manifest shows 200/200 quality-gated image-backed referenc…
+     37|     const manifest = buildCountManifest();
+       |                      ^
+     38|     const refs = manifest.categories.find((category) => category.id ==…
+     39|     expect(refs).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > rights ledger lists source, date, rights class and exportability on every record; unknown/commercial cannot export
+AssertionError: expected +0 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 0
+
+ ❯ tests/slice3-references.test.ts:53:26
+     51|   it('rights ledger lists source, date, rights class and exportability…
+     52|     const ledger = referenceRightsLedger();
+     53|     expect(ledger.total).toBe(200);
+       |                          ^
+     54|     expect(ledger.records).toHaveLength(200);
+     55|     expect(ledger.exportableTotal + ledger.inspirationOnlyTotal).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > has 200 image-backed records meeting distribution limits with real preview/thumb PNGs, traits, do/do-not, tokens and roles
+AssertionError: expected [] to have a length of 200 but got +0
+
+- Expected
++ Received
+
+- 200
++ 0
+
+ ❯ tests/slice3-references.test.ts:82:21
+     80|     const records = buildReferenceRecords();
+     81|     const ledger = referenceRightsLedger();
+     82|     expect(records).toHaveLength(200);
+       |                     ^
+     83|     const byDistribution = ledger.byDistribution;
+     84|     expect(byDistribution.software).toBeLessThanOrEqual(80);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > audits the legacy 87 references (71 library images + 16 taste cards) and reports passed vs failed with reasons
+AssertionError: expected +0 to be 87 // Object.is equality
+
+- Expected
++ Received
+
+- 87
++ 0
+
+ ❯ tests/slice3-references.test.ts:117:29
+    115|   it('audits the legacy 87 references (71 library images + 16 taste ca…
+    116|     const audit = auditLegacyReferences();
+    117|     expect(audit.attempted).toBe(87);
+       |                             ^
+    118|     expect(audit.entries).toHaveLength(87);
+    119|     expect(audit.passed + audit.failed).toBe(87);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > maps base, accent, reject and role-only references into section 16 composition without requiring an aestheticId
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ tests/slice3-references.test.ts:137:18
+    135|     const reject = records.find((record) => ![base.id, accent.id, layo…
+    136|     const result = composeReferenceRoles([
+    137|       { id: base.id, role: 'base' },
+       |                  ^
+    138|       { id: accent.id, role: 'accent' },
+    139|       { id: layout.id, role: 'layout-only' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > wires reference selections into DesignGraph, compiled prompt, REFERENCES.md and INFERENCE.json, and rejects inspiration-only files from export
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ tests/slice3-references.test.ts:161:18
+    159|     const reject = records.find((record) => ![base.id, accent.id].incl…
+    160|     const { graph } = compileFlow(barberInput({ referenceSelections: [
+    161|       { id: base.id, role: 'base' },
+       |                  ^
+    162|       { id: accent.id, role: 'accent' },
+    163|       { id: reject.id, role: 'reject' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > exports a reference pack with five required files, vision instructions, hashes and a degraded no-vision label
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ tests/slice3-references.test.ts:191:31
+    189|     const pack = buildReferencePack({
+    190|       title: 'Chair & Comb',
+    191|       selections: [{ id: base.id, role: 'base' }, { id: accent.id, rol…
+       |                               ^
+    192|       visionAvailable: false,
+    193|       palette: { ground: '#F4EFE6', surface: '#FFFDF8', ink: '#2A2520'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > handles user upload, link, paste image, named and described modes with honest failure labels and no scraping
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/slice3-references.test.ts:218:23
+    216|   it('handles user upload, link, paste image, named and described mode…
+    217|     const upload = handleUserReference({ mode: 'upload', fileName: 'my…
+    218|     expect(upload.ok).toBe(true);
+       |                       ^
+    219|     expect(upload.record?.rightsClass).toBe('user-supplied');
+    220|     expect(upload.record?.exportable).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/slice3-references.test.ts > Slice 3 / D2-06 reference repository contracts > closes the CSS trait gate with a stylesheet contract and rule-deletion probes; ranker copy is not duplicated and Gate 2 label stays honest
+AssertionError: expected 0 to be greater than or equal to 3
+ ❯ tests/slice3-references.test.ts:243:43
+    241|   it('closes the CSS trait gate with a stylesheet contract and rule-de…
+    242|     const css = readFileSync(join(root, 'src', 'v2', 'slice2.css'), 'u…
+    243|     expect(CSS_TRAIT_REQUIREMENTS.length).toBeGreaterThanOrEqual(3);
+       |                                           ^
+    244|     expect(cssTraitContractFailures(css)).toEqual([]);
+    245|     const editorial = css.replace(/\.dl-ae-columns\s*\{[^}]*\}/, '.dl-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  21:54:04
+   Duration  1.96s (transform 1.01s, setup 0ms, collect 1.30s, tests 21ms, environment 0ms, prepare 159ms)
+
