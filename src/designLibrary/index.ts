@@ -6,3 +6,5 @@ export * from './manifest.ts';
 export * from './migration.ts';
 export * from './closing.ts';
 export * from './slice2.ts';
+export * from './aestheticPalettes.ts';
+export * from './aestheticTraits.ts';

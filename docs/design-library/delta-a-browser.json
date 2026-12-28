@@ -1,0 +1,76 @@
+{
+  "trait50": {
+    "checked": 50,
+    "passed": 50,
+    "failures": []
+  },
+  "ranker": {
+    "defaultCards": 3,
+    "heldoutTop": "aesthetics:calm-booking",
+    "moreWeightChip": "More / Less weights+1 cardReset weights",
+    "moreReason": "+1 card",
+    "scoreBefore": "0.5",
+    "scoreAfter": "1.5",
+    "resetWeightsChipCount": 0,
+    "novelCards": [
+      {
+        "id": "aesthetics:swiss-grid",
+        "closest": "true",
+        "text": true
+      },
+      {
+        "id": "aesthetics:analog-synth",
+        "closest": "true",
+        "text": true
+      },
+      {
+        "id": "aesthetics:botanical-field",
+        "closest": "true",
+        "text": true
+      }
+    ],
+    "banHeavyBans": [
+      "[photoreal, glass, neon, purple, pastel, playful] removed 7 · leaked 0",
+      "[photoreal, glass, neon, purple, pastel, playful] removed 7 · leaked 0"
+    ],
+    "heldoutDraftingTop": "aesthetics:blueprint"
+  },
+  "overflow": {
+    "library-1440": {
+      "sw": 1425,
+      "iw": 1440
+    },
+    "look-1440": {
+      "sw": 1425,
+      "iw": 1440
+    },
+    "library-375": {
+      "sw": 360,
+      "iw": 375
+    },
+    "look-375": {
+      "sw": 360,
+      "iw": 375
+    }
+  },
+  "directions": [
+    {
+      "id": "dark-calm",
+      "text": "Signals fired: ban: ads · ban: tracking · ban: piracy · ban: login wall · cue: dark · cue: calm · cue: galaxy · cue: stars · cue: behind · cue: solidTraits matched: Dark calm (Galaxy Night tokens) · Galaxy Night tokens · single violet accent · calm spacing · matte panelsBan filtering: [ads, tracking, piracy, login wall] removed 0 pack(s) · leaked 0Weight changes: none (library ranker weights are local and not passed to Gate 2)Why over runner-up: Dark calm (Galaxy Night tokens) leads Minimal utility by 2.75 because it matches Dark calm (Galaxy Night tokens), Galaxy Night tokens, single violet accent and 3 brief cue(s), while Minimal utility matches 1 cue(s)."
+    },
+    {
+      "id": "minimal-utility",
+      "text": "Signals fired: ban: ads · ban: tracking · ban: piracy · ban: login wall · cue: dark · cue: calm · cue: galaxy · cue: stars · cue: behind · cue: solidTraits matched: Minimal utility · Instrument Sans headingsBan filtering: [ads, tracking, piracy, login wall] removed 0 pack(s) · leaked 0Weight changes: none (library ranker weights are local and not passed to Gate 2)Why over runner-up: Minimal utility trails Dark calm (Galaxy Night tokens) by 2.75 because Dark calm (Galaxy Night tokens) matches more brief signals and traits."
+    },
+    {
+      "id": "handmade",
+      "text": "Signals fired: ban: ads · ban: tracking · ban: piracy · ban: login wall · cue: dark · cue: calm · cue: galaxy · cue: stars · cue: behind · cue: solidTraits matched: Handmade craft paper · clay red accentBan filtering: [ads, tracking, piracy, login wall] removed 0 pack(s) · leaked 0Weight changes: none (library ranker weights are local and not passed to Gate 2)Why over runner-up: Handmade craft paper trails Dark calm (Galaxy Night tokens) by 2.75 because Dark calm (Galaxy Night tokens) matches more brief signals and traits."
+    }
+  ],
+  "pass": true,
+  "lookOverflow": {
+    "375": true,
+    "1440": true
+  },
+  "pageErrors": []
+}

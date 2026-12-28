@@ -1,0 +1,145 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app
+
+ ❯ tests/delta-turn-a.test.ts (9 tests | 9 failed) 188ms
+   × Delta turn A / D2-02: aesthetic preview trait fidelity > owns a trait spec for all 50 aesthetics and passes named trait assertions on every preview 17ms
+     → Cannot convert undefined or null to object
+   × Delta turn A / D2-02: aesthetic preview trait fidelity > gives the defining traits named assertions: pixel grid, editorial columns, brutalist edges, hardware knobs 1ms
+     → aestheticTraitAssertions is not a function
+   × Delta turn A / D2-02: aesthetic preview trait fidelity > removes an aesthetic from quality gate when any named trait assertion fails 2ms
+     → pixel-grid: : expected '' to match /pixel-grid|integer-scale|sprite-shap…/i
+   × Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > declares 7 named, 8 held-out and 4 adversarial briefs with stable ids 1ms
+     → Target cannot be null or undefined.
+   × Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > ranks every named and held-out brief with expected top, zero ban leakage and complete reasons 1ms
+     → SLICE2_HELD_OUT_BRIEFS is not iterable
+   × Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > handles contradictory, ban-heavy, reference-led and novel-composition briefs with zero ban leakage 0ms
+     → SLICE2_ADVERSARIAL_BRIEFS is not iterable
+   × Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > records trait-level More/Less weight changes and changes the score and order 18ms
+     → expected 1.4 to be close to 9.4, received difference is 8, but expected 0.0005
+   × Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > carries ranking reasons on every Gate 2 direction card and in INFERENCE.json 99ms
+     → Cannot read properties of undefined (reading 'directions')
+   × Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > marks a novel-composition compile as closest starting points without a forced canonical claim 47ms
+     → Cannot read properties of undefined (reading 'aestheticRanking')
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-02: aesthetic preview trait fidelity > owns a trait spec for all 50 aesthetics and passes named trait assertions on every preview
+TypeError: Cannot convert undefined or null to object
+ ❯ tests/delta-turn-a.test.ts:26:19
+     24|     const aesthetics = buildSlice2Options().filter((option) => option.…
+     25|     expect(aesthetics).toHaveLength(50);
+     26|     expect(Object.keys(AESTHETIC_TRAIT_SPECS).sort()).toEqual(aestheti…
+       |                   ^
+     27|     for (const option of aesthetics) {
+     28|       const spec = aestheticTraitSpec(option.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-02: aesthetic preview trait fidelity > gives the defining traits named assertions: pixel grid, editorial columns, brutalist edges, hardware knobs
+TypeError: aestheticTraitAssertions is not a function
+ ❯ tests/delta-turn-a.test.ts:40:19
+     38| 
+     39|   it('gives the defining traits named assertions: pixel grid, editoria…
+     40|     const pixel = aestheticTraitAssertions(optionById('aesthetics:pixe…
+       |                   ^
+     41|     for (const id of ['pixel-grid', 'integer-scale', 'limited-palette'…
+     42|       expect(pixel.find((assertion) => assertion.id === id)?.pass, `pi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-02: aesthetic preview trait fidelity > removes an aesthetic from quality gate when any named trait assertion fails
+AssertionError: pixel-grid: : expected '' to match /pixel-grid|integer-scale|sprite-shap…/i
+
+- Expected: 
+/pixel-grid|integer-scale|sprite-shapes/i
+
++ Received: 
+""
+
+ ❯ tests/delta-turn-a.test.ts:95:51
+     93|       const mutated = item.mutate(base);
+     94|       const failures = slice2RuleFailures(mutated).join(' | ');
+     95|       expect(failures, `${item.id}: ${failures}`).toMatch(item.expectF…
+       |                                                   ^
+     96|     }
+     97|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > declares 7 named, 8 held-out and 4 adversarial briefs with stable ids
+AssertionError: Target cannot be null or undefined.
+ ❯ tests/delta-turn-a.test.ts:103:36
+    101|   it('declares 7 named, 8 held-out and 4 adversarial briefs with stabl…
+    102|     expect(SLICE2_BRIEFS).toHaveLength(7);
+    103|     expect(SLICE2_HELD_OUT_BRIEFS).toHaveLength(8);
+       |                                    ^
+    104|     expect(SLICE2_ADVERSARIAL_BRIEFS).toHaveLength(4);
+    105|     expect(SLICE2_EVAL_BRIEFS).toHaveLength(19);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > ranks every named and held-out brief with expected top, zero ban leakage and complete reasons
+TypeError: SLICE2_HELD_OUT_BRIEFS is not iterable
+ ❯ tests/delta-turn-a.test.ts:119:47
+    117| 
+    118|   it('ranks every named and held-out brief with expected top, zero ban…
+    119|     for (const brief of [...SLICE2_BRIEFS, ...SLICE2_HELD_OUT_BRIEFS])…
+       |                                               ^
+    120|       const ranked = rankAesthetics(brief.brief, { bans: brief.bans, l…
+    121|       expect(ranked.length, brief.id).toBeGreaterThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > handles contradictory, ban-heavy, reference-led and novel-composition briefs with zero ban leakage
+TypeError: SLICE2_ADVERSARIAL_BRIEFS is not iterable
+ ❯ tests/delta-turn-a.test.ts:139:25
+    137| 
+    138|   it('handles contradictory, ban-heavy, reference-led and novel-compos…
+    139|     for (const brief of SLICE2_ADVERSARIAL_BRIEFS) {
+       |                         ^
+    140|       const ranked = rankAesthetics(brief.brief, { bans: brief.bans, l…
+    141|       expect(ranked.length, brief.id).toBeGreaterThanOrEqual(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > records trait-level More/Less weight changes and changes the score and order
+AssertionError: expected 1.4 to be close to 9.4, received difference is 8, but expected 0.0005
+ ❯ tests/delta-turn-a.test.ts:167:31
+    165|     const boosted = rankAesthetics(brief, { bans: ['neon'], limit: 3, …
+    166|     const calmBoosted = boosted.find((row) => row.option.id === 'aesth…
+    167|     expect(calmBoosted.score).toBeCloseTo(calmBase!.score + 8, 3);
+       |                               ^
+    168|     expect(calmBoosted.reason.weightChanges).toEqual([{ trait: 'calm',…
+    169|     expect(calmBoosted.reason.signals).toContain('weight +8 calm');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > carries ranking reasons on every Gate 2 direction card and in INFERENCE.json
+TypeError: Cannot read properties of undefined (reading 'directions')
+ ❯ tests/delta-turn-a.test.ts:197:30
+    195|     });
+    196|     const inference = buildInferenceJson(compiled.graph);
+    197|     expect(inference.ranking.directions).toHaveLength(3);
+       |                              ^
+    198|     for (const direction of inference.ranking.directions) {
+    199|       expect(direction.signals.length, direction.name).toBeGreaterThan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/delta-turn-a.test.ts > Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs > marks a novel-composition compile as closest starting points without a forced canonical claim
+TypeError: Cannot read properties of undefined (reading 'aestheticRanking')
+ ❯ tests/delta-turn-a.test.ts:239:30
+    237|     });
+    238|     const inference = buildInferenceJson(novel.graph);
+    239|     expect(inference.ranking.aestheticRanking.novelComposition).toBe(t…
+       |                              ^
+    240|     expect(inference.ranking.aestheticRanking.top.every((row) => row.c…
+    241|     expect(inference.ranking.aestheticRanking.top.every((row) => /clos…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  20:25:35
+   Duration  1.52s (transform 732ms, setup 0ms, collect 922ms, tests 188ms, environment 0ms, prepare 89ms)
+

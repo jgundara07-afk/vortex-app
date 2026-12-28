@@ -5,6 +5,7 @@ import { Check, Lock, Pause, Play, Search, Volume2 } from 'lucide-react';
 import {
   SLICE2_ARCHETYPE_CONTENT,
   SLICE2_BRIEFS,
+  SLICE2_EVAL_BRIEFS,
   SLICE2_CATEGORIES,
   SLICE2_COUNTS,
   buildSlice2Options,
@@ -19,6 +20,7 @@ import {
 } from '../designLibrary/index.ts';
 import type { DesignOption } from '../designLibrary/schema.ts';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
+import AestheticPreview from './AestheticPreview.tsx';
 
 type LibraryTab = Slice2Category | 'picker' | 'axes';
 
@@ -42,16 +44,6 @@ const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'picker', 'axes'];
 const PAGE_SIZE: Partial<Record<LibraryTab, number>> = {
   aesthetics: 9, typography: 4, layouts: 6, materials: 8, effects: 8, motion: 6, libraries: 8,
 };
-
-function paletteFor(option: DesignOption) {
-  return {
-    bg: tokenValue(option, 'preview-bg') || '#F4EFE6',
-    ink: tokenValue(option, 'preview-ink') || '#2A2520',
-    soft: tokenValue(option, 'preview-soft') || '#6B6058',
-    accent: tokenValue(option, 'preview-accent') || '#3F6B5E',
-    line: tokenValue(option, 'preview-line') || '#D8D2C6',
-  };
-}
 
 function tokenValue(option: DesignOption, key: string): string {
   const token = option.tokens.find((line) => line.toLowerCase().startsWith(`${key.toLowerCase()}:`));
@@ -193,22 +185,7 @@ function BookingContent({ compact = false }: { compact?: boolean }) {
 
 function OptionVisual({ option }: { option: DesignOption }) {
   if (option.category === 'aesthetics') {
-    const palette = paletteFor(option);
-    const geometry = tokenValue(option, 'geometry');
-    const texture = tokenValue(option, 'texture');
-    const radius = geometry === 'hard' ? 3 : geometry === 'soft' ? 14 : 8;
-    const bg = texture === 'textured' && geometry === 'hard'
-      ? `repeating-linear-gradient(0deg, ${palette.bg} 0 6px, ${palette.line} 6px 8px)`
-      : texture === 'glossy'
-        ? `radial-gradient(circle at 25% 10%, ${palette.accent}33, transparent 55%), linear-gradient(135deg, ${palette.bg}, ${palette.line})`
-        : palette.bg;
-    return (
-      <div className="dl-booking dl-booking--aesthetic" style={{ background: bg, color: palette.ink, borderColor: palette.line, borderRadius: radius }} data-archetype="calm-booking">
-        <div style={{ background: palette.bg, border: `1px solid ${palette.line}`, borderRadius: radius, padding: 10, display: 'grid', gap: 4 }}>
-          <BookingContent />
-        </div>
-      </div>
-    );
+    return <AestheticPreview option={option} />;
   }
   if (option.category === 'typography') {
     const specimen = typographySpecimen(option.id)!;
@@ -519,6 +496,7 @@ export default function DesignLibraryPanel({
   const [performance, setPerformance] = useState('');
   const [page, setPage] = useState(0);
   const [briefId, setBriefId] = useState(SLICE2_BRIEFS[0].id);
+  const [rankWeights, setRankWeights] = useState<Record<string, number>>({});
   const [motionId, setMotionId] = useState('motion:slide-up');
   const [playing, setPlaying] = useState(true);
   const [reduced, setReduced] = useState(false);
@@ -549,8 +527,20 @@ export default function DesignLibraryPanel({
   const lockedIds = new Set(selections.filter((item) => item.locked).map((item) => item.id));
   const lockedCount = selections.filter((item) => item.locked).length;
   const motionOption = allOptions.find((option) => option.id === motionId && option.category === 'motion') ?? allOptions.find((option) => option.id === 'motion:slide-up')!;
-  const brief = SLICE2_BRIEFS.find((item) => item.id === briefId) ?? SLICE2_BRIEFS[0];
-  const briefRanking = useMemo(() => rankAesthetics(brief.brief, { bans: brief.bans, limit: 3 }), [brief]);
+  const brief = SLICE2_EVAL_BRIEFS.find((item) => item.id === briefId) ?? SLICE2_EVAL_BRIEFS[0];
+  const briefRanking = useMemo(() => rankAesthetics(brief.brief, { bans: brief.bans, limit: 3, weights: rankWeights }), [brief, rankWeights]);
+  const activeWeights = Object.entries(rankWeights).filter(([, delta]) => delta !== 0);
+
+  function changeBrief(nextId: string) {
+    setBriefId(nextId);
+    setRankWeights({});
+  }
+
+  function adjustWeight(row: (typeof briefRanking)[number], delta: number) {
+    const trait = row.reason.traitsMatched[0] ?? row.signalsFired[0] ?? 'calm';
+    if (!trait) return;
+    setRankWeights((current) => ({ ...current, [trait]: (current[trait] ?? 0) + delta }));
+  }
   const firstSection = sections[0];
   const totalHits = sections.reduce((sum, section) => sum + section.options.length, 0);
   const pageCount = Math.max(1, Math.ceil((firstSection?.options.length ?? 0) / pageSize));
@@ -648,16 +638,51 @@ export default function DesignLibraryPanel({
       <p className="s0-note">Library truth after Slice 2: 289 quality-gated options across 10 categories. Palettes stay 13 raw / 0 quality-gated until Slice 4; references stay text-only until Slice 3; components and imagery stay 0 until Slice 6.</p>
 
       {tab === 'aesthetics' && (
-        <div className="dl-brief" data-testid="brief-ranking">
-          <label className="dl-select">
-            <span className="s0-meta">Brief ranker check</span>
-            <select value={briefId} onChange={(event) => setBriefId(event.target.value as typeof briefId)}>
-              {SLICE2_BRIEFS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-            </select>
-          </label>
-          <p className="s0-note">
-            <strong>“{brief.brief}”</strong> with bans: {brief.bans.join(', ')}. Top 3: {briefRanking.map((row) => `${row.option.name} (${row.score})`).join(' · ')}. No banned direction appears.
-          </p>
+        <div className="dl-brief" data-testid="brief-ranking" data-brief-id={brief.id}>
+          <div className="dl-brief__head">
+            <label className="dl-select">
+              <span className="s0-meta">Brief ranker · 7 named + 8 held-out + 4 adversarial</span>
+              <select value={briefId} onChange={(event) => changeBrief(event.target.value)}>
+                {(['named', 'held-out', 'adversarial'] as const).map((group) => (
+                  <optgroup key={group} label={group === 'named' ? 'Named briefs' : group === 'held-out' ? 'Held-out paraphrases' : 'Adversarial briefs'}>
+                    {SLICE2_EVAL_BRIEFS.filter((item) => item.group === group).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+            <p className="s0-note">
+              <strong>“{brief.brief}”</strong> · bans: {brief.bans.join(', ') || 'none'}.
+              {briefRanking[0]?.novelComposition && ' Closest starting points only; this is a new composition, so no preset is forced.'}
+            </p>
+          </div>
+          {activeWeights.length > 0 && (
+            <div className="dl-rank-weights" data-testid="rank-weights">
+              <span className="s0-meta">More / Less weights</span>
+              {activeWeights.map(([trait, delta]) => <span key={trait} className="dl-pill" data-weight-trait={trait}>{delta > 0 ? '+' : ''}{delta} {trait}</span>)}
+              <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="rank-weights-reset" onClick={() => setRankWeights({})}>Reset weights</button>
+            </div>
+          )}
+          <div className="dl-rank-grid" data-testid="rank-cards">
+            {briefRanking.map((row, index) => (
+              <article key={row.option.id} className="dl-rank-card" data-testid="rank-card" data-rank-option={row.option.id} data-closest-starting-point={row.closestStartingPoint ? 'true' : 'false'}>
+                <header><strong>{index + 1}. {row.option.name}</strong><span className="dl-pill" data-rank-score>{row.score}</span></header>
+                <p>{row.option.distinctTrait}</p>
+                <dl className="dl-rank-why">
+                  <div><dt>Signals fired</dt><dd data-rank-signals>{row.reason.signals.join(', ') || 'none'}</dd></div>
+                  <div><dt>Traits matched</dt><dd data-rank-traits>{row.reason.traitsMatched.join(', ') || 'none'}</dd></div>
+                  <div><dt>Ban filtering</dt><dd data-rank-bans>[{row.reason.banFiltering.terms.join(', ') || 'none'}] removed {row.reason.banFiltering.excludedCount} · leaked {row.reason.banFiltering.leaked.length}</dd></div>
+                  <div><dt>Weight changes</dt><dd data-rank-weights>{row.reason.weightChanges.length ? row.reason.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none'}</dd></div>
+                  <div><dt>Why over runner-up</dt><dd data-rank-runner>{row.reason.runnerUp?.difference ?? 'none'}</dd></div>
+                </dl>
+                <p className="dl-rank-summary" data-rank-summary>{row.reason.summary}</p>
+                <div className="dl-rank-actions">
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-rank-more={row.option.id} onClick={() => adjustWeight(row, 1)}>More like this</button>
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-rank-less={row.option.id} onClick={() => adjustWeight(row, -1)}>Less like this</button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="s0-note">Ban leakage: 0 across the ranked cards. Every card shows its signals, matched traits, ban filter, weight changes and runner-up difference.</p>
         </div>
       )}
 

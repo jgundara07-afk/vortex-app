@@ -6,6 +6,34 @@ import type { ArchitectureGraph, Signal, VortexGraph } from './types.ts';
 import { STYLE_SPECS, styleSpecById, buildStylePack } from './packs/style/index.ts';
 import { buildPixel16Bit } from './packs/style/pixel16bit.ts';
 
+export interface DirectionBanExclusion {
+  stylePackId: string;
+  name: string;
+  term: string;
+}
+
+export interface DirectionRunnerUp {
+  stylePackId: string;
+  name: string;
+  score: number;
+  margin: number;
+  difference: string;
+}
+
+export interface DirectionRankingReason {
+  signals: string[];
+  traitsMatched: string[];
+  banFiltering: {
+    terms: string[];
+    applied: boolean;
+    excluded: DirectionBanExclusion[];
+    leaked: string[];
+  };
+  weightChanges: Array<{ trait: string; delta: number }>;
+  runnerUp: DirectionRunnerUp | null;
+  summary: string;
+}
+
 export interface DesignDirection {
   id: string;
   name: string;
@@ -17,6 +45,7 @@ export interface DesignDirection {
   tradeoff: string;
   recommended: boolean;
   reason: string;
+  ranking: DirectionRankingReason;
   priority: number;
 }
 
@@ -88,6 +117,44 @@ const TRADEOFFS: Record<string, string> = {
   'avalanche-ink': 'Memorable print-and-ink character with a hard three-colour limit, but texture must stay light so campaign queues stay readable.',
 };
 
+/** Explicit ban terms from ban signals and anti-vision answers, for inspectable ban filtering. */
+export function rankingBanTerms(graph: VortexGraph): string[] {
+  const raw: string[] = [];
+  for (const signal of graph.bans) raw.push(signal.value);
+  for (const answer of graph.answers) {
+    if (answer.id === 'antiVision' && answer.text.toLowerCase() !== 'none' && answer.text.trim()) raw.push(answer.text);
+  }
+  const terms: string[] = [];
+  for (const chunk of raw.join(',').split(/[,;.]|\band\b/i)) {
+    const cleaned = chunk.trim().replace(/^(?:no|not|never|avoid|without|ban)\s+/i, '').trim().toLowerCase();
+    if (cleaned.length >= 2 && !terms.includes(cleaned)) terms.push(cleaned);
+  }
+  return terms.slice(0, 12);
+}
+
+function packHaystack(packId: string): string {
+  const design = packId === 'pixel-16bit' ? buildPixel16Bit() : buildStylePack(packId);
+  return `${design.aestheticName} ${design.aestheticSummary} ${design.paletteName} ${(design.traits ?? []).join(' ')} ${design.tokens.map((t) => `${t.name} ${t.role}`).join(' ')}`;
+}
+
+function packCarriesTerm(packId: string, term: string): boolean {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\b`, 'i').test(packHaystack(packId));
+}
+
+function wordsOf(text: string): string[] {
+  return [...new Set(text.toLowerCase().match(/[a-z]{3,}/g) ?? [])];
+}
+
+function packFacts(packId: string, briefWords: Set<string>, cueWords: string[], recommended: boolean) {
+  const design = packId === 'pixel-16bit' ? buildPixel16Bit() : buildStylePack(packId);
+  const matchedTraits = (design.traits ?? []).filter((trait) => wordsOf(trait).some((word) => briefWords.has(word)));
+  const haystack = packHaystack(packId).toLowerCase();
+  const cueHits = cueWords.filter((word) => haystack.includes(word));
+  const score = Number((1 + matchedTraits.length * 0.5 + cueHits.length * 0.25 + (recommended ? 0.75 : 0)).toFixed(2));
+  return { design, matchedTraits, cueHits, score, traitsMatched: [...new Set([design.aestheticName, ...matchedTraits.slice(0, 4)])] };
+}
+
 function bannedColours(signals: Signal[]): string[] {
   const banned: string[] = [];
   const colours = ['purple', 'magenta', 'violet', 'pink', 'red', 'crimson', 'green', 'blue', 'yellow', 'orange', 'beige', 'cream', 'white', 'black'];
@@ -137,11 +204,14 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
   if (graph.classification.shape === 'non-software' || graph.architecture.redirect?.length) {
     return { directions: [], hiddenReason: 'This is not a software idea. No design directions are shown; the redirect block stays unchanged.' };
   }
-  const bans = bannedColours(graph.signals);
   const timebox = graph.answers.find((a) => a.id === 'time')?.text ?? '';
   const shape = graph.classification.shape;
   const archetypes = ARCHETYPES[shape] ?? ARCHETYPES.tracker;
-  const pool = candidatesFor(graph).filter((id) => packObeysColourBans(id, bans) && oneDaySafe(id, graph.architecture, timebox));
+  const banTerms = rankingBanTerms(graph);
+  const colourBans = bannedColours(graph.signals);
+  const allBans = [...new Set([...banTerms, ...colourBans])];
+  const leaksFor = (packId: string) => allBans.filter((term) => packCarriesTerm(packId, term));
+  const pool = candidatesFor(graph).filter((id) => leaksFor(id).length === 0 && oneDaySafe(id, graph.architecture, timebox));
   const chosen: string[] = [];
   for (const id of pool) {
     if (chosen.length >= 3) break;
@@ -154,10 +224,25 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
     if (chosen.length >= 3) break;
     if (!chosen.includes(id)) chosen.push(id);
   }
+  const blocked: DirectionBanExclusion[] = [];
+  for (const id of candidatesFor(graph)) {
+    if (chosen.includes(id)) continue;
+    const term = leaksFor(id)[0];
+    if (term) blocked.push({ stylePackId: id, name: buildStylePack(id).aestheticName, term });
+  }
+  const lookText = graph.answers.find((a) => a.id === 'look')?.text?.trim() ?? '';
+  const buildText = graph.answers.find((a) => a.id === 'build')?.text?.trim() ?? '';
+  const cueWords = wordsOf(lookText || buildText).filter((word) => !allBans.some((term) => term.includes(word) || word.includes(term))).slice(0, 6);
+  const signals = [...graph.bans.map((ban) => `ban: ${ban.value}`), ...cueWords.map((word) => `cue: ${word}`)];
+  if (signals.length === 0) signals.push(lookText || buildText || 'brief intent');
+  const briefText = [lookText, buildText, ...graph.domainPackIds, shape].join(' ');
+  const briefWords = new Set(wordsOf(briefText));
   const directions: DesignDirection[] = chosen.map((id, index) => {
     const design = buildStylePack(id);
     const name = design.aestheticName;
     const archetype = archetypes[index % Math.max(1, archetypes.length)] ?? 'single-column task flow';
+    const matchedTraits = (design.traits ?? []).filter((trait) => wordsOf(trait).some((word) => briefWords.has(word)));
+    const traitsMatched = [...new Set([name, ...matchedTraits.slice(0, 4)])];
     return {
       id: `${id}-${index + 1}`,
       name,
@@ -169,6 +254,7 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
       tradeoff: TRADEOFFS[id] ?? design.compatConflicts?.[0] ?? 'No trade-off recorded.',
       recommended: false,
       reason: '',
+      ranking: { signals, traitsMatched, banFiltering: { terms: allBans, applied: allBans.length > 0, excluded: blocked, leaked: leaksFor(id) }, weightChanges: [], runnerUp: null, summary: '' },
       priority: index + 1,
     };
   });
@@ -176,11 +262,41 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
   const preferred = directions.find((d) => d.stylePackId === graph.design.packId && graph.design.packId !== 'default-clean') ?? directions[0];
   if (preferred) {
     preferred.recommended = true;
-    const explicitLook = graph.answers.find((a) => a.id === 'look')?.text?.trim() ?? '';
+    const explicitLook = lookText;
     preferred.reason = graph.design.packId === preferred.stylePackId && explicitLook
       ? `Matches the look you asked for ("${explicitLook.slice(0, 90)}") and keeps the one-day scope.`
       : `Default fit for ${graph.domainPackIds[0]} in ${shape} shape: ${preferred.tradeoff.split(',')[0]}.`;
   }
+  const facts = new Map(directions.map((direction) => [direction.id, packFacts(direction.stylePackId, briefWords, cueWords, direction.recommended)]));
+  directions.forEach((direction) => {
+    const own = facts.get(direction.id)!;
+    const otherEntry = directions
+      .filter((candidate) => candidate.id !== direction.id)
+      .map((candidate) => ({ direction: candidate, facts: facts.get(candidate.id)! }))
+      .sort((a, b) => b.facts.score - a.facts.score || a.direction.priority - b.direction.priority)[0];
+    const runnerUp: DirectionRunnerUp | null = otherEntry
+      ? {
+          stylePackId: otherEntry.direction.stylePackId,
+          name: otherEntry.direction.name,
+          score: otherEntry.facts.score,
+          margin: Number((own.score - otherEntry.facts.score).toFixed(2)),
+          difference: own.score > otherEntry.facts.score
+            ? `${direction.name} leads ${otherEntry.direction.name} by ${Number((own.score - otherEntry.facts.score).toFixed(2))} because it matches ${own.traitsMatched.slice(0, 3).join(', ')} and ${own.cueHits.length} brief cue(s), while ${otherEntry.direction.name} matches ${otherEntry.facts.cueHits.length} cue(s).`
+            : own.score < otherEntry.facts.score
+              ? `${direction.name} trails ${otherEntry.direction.name} by ${Math.abs(Number((own.score - otherEntry.facts.score).toFixed(2)))} because ${otherEntry.direction.name} matches more brief signals and traits.`
+              : `${direction.name} ties ${otherEntry.direction.name} at ${own.score} on matched traits and cues; tie broken by pack order for the brief.`,
+        }
+      : null;
+    const leaked = leaksFor(direction.stylePackId);
+    direction.ranking = {
+      signals,
+      traitsMatched: own.traitsMatched,
+      banFiltering: { terms: allBans, applied: allBans.length > 0, excluded: blocked, leaked },
+      weightChanges: [],
+      runnerUp,
+      summary: `${direction.name} matches traits ${own.traitsMatched.slice(0, 4).join(', ')}. Signals: ${signals.slice(0, 3).join('; ')}. Ban filtering: [${allBans.join(', ') || 'none'}] removed ${blocked.length} pack(s) · leaked ${leaked.length}. More / Less weights: none (library ranker weights are local and not passed to Gate 2). Runner-up: ${runnerUp ? runnerUp.difference : 'none'}`,
+    };
+  });
   return { directions };
 }
 

@@ -23,6 +23,8 @@ import {
 } from './slice2Constants.ts';
 import { validateOptionCatalog, type CatalogValidation } from './schema.ts';
 import { aestheticPaletteTokens } from './aestheticPalettes.ts';
+import { aestheticTraitSpec, aestheticTraitTokens, failedAestheticTraitAssertions } from './aestheticTraits.ts';
+import { failedRenderedAestheticTraitAssertions } from './aestheticPreviewGate.ts';
 
 export {
   SLICE2_ARCHETYPE,
@@ -33,11 +35,12 @@ export {
 } from './slice2Constants.ts';
 
 export interface Slice2Brief {
-  id: 'pixel' | 'red-black-beige' | 'analog-synth' | 'calm-booking' | 'editorial' | 'finance' | 'children-picture-book';
+  id: string;
   label: string;
   brief: string;
   bans: string[];
-  expectedTop: string;
+  expectedTop?: string;
+  group?: 'named' | 'held-out' | 'adversarial';
 }
 
 export const SLICE2_BRIEFS: Slice2Brief[] = [
@@ -48,6 +51,32 @@ export const SLICE2_BRIEFS: Slice2Brief[] = [
   { id: 'editorial', label: 'Editorial', brief: 'an editorial magazine layout with serif headlines and strong grid', bans: ['neon', 'glassmorphism'], expectedTop: 'aesthetics:editorial-broadsheet' },
   { id: 'finance', label: 'Finance', brief: 'a finance dashboard with dense tables and clear numbers', bans: ['cartoon', 'playful'], expectedTop: 'aesthetics:finance-terminal' },
   { id: 'children-picture-book', label: "Children's picture book", brief: "a children's picture book story app with soft crayon drawings", bans: ['photoreal', 'corporate'], expectedTop: 'aesthetics:picture-book' },
+];
+
+// Held-out paraphrases written before implementation; cue lists were not edited to fit them.
+export const SLICE2_HELD_OUT_BRIEFS: Slice2Brief[] = [
+  { id: 'heldout-pixel-console', label: 'Held-out: pixel console', group: 'held-out', brief: 'a chunky low-resolution console with blocky characters and tile-based scenery on a fixed eight-step lattice', bans: ['photoreal', 'glass blur'], expectedTop: 'aesthetics:pixel-arcade' },
+  { id: 'heldout-sand-paper-crimson', label: 'Held-out: sand paper crimson', group: 'held-out', brief: 'a campaign in three flat inks on cream stock with a crimson seal', bans: ['purple', 'pastel'], expectedTop: 'aesthetics:red-black-beige' },
+  { id: 'heldout-brushed-console', label: 'Held-out: brushed console', group: 'held-out', brief: 'a brushed metal console with knurled rotary dials and printed legends', bans: ['flat white', 'pastel'], expectedTop: 'aesthetics:analog-synth' },
+  { id: 'heldout-hair-salon', label: 'Held-out: hair salon calendar', group: 'held-out', brief: 'a gentle calendar for a hair salon with open times and tidy cream cards', bans: ['neon', 'clutter'], expectedTop: 'aesthetics:calm-booking' },
+  { id: 'heldout-longform-journal', label: 'Held-out: long-form journal', group: 'held-out', brief: 'an editorial long-form journal in three narrow vertical text bands with a large serif masthead and a short standfirst', bans: ['neon', 'glassmorphism'], expectedTop: 'aesthetics:editorial-broadsheet' },
+  { id: 'heldout-broker-screen', label: 'Held-out: broker screen', group: 'held-out', brief: 'a broker screen packed with ruled rows, small status marks and clear figures', bans: ['cartoon', 'playful'], expectedTop: 'aesthetics:finance-terminal' },
+  { id: 'heldout-bedtime-tale', label: 'Held-out: bedtime tale', group: 'held-out', brief: 'a bedtime tale for little ones with wax sketches and generous open pages', bans: ['photoreal', 'corporate'], expectedTop: 'aesthetics:picture-book' },
+  { id: 'heldout-drafting-sheet', label: 'Held-out: drafting sheet', group: 'held-out', brief: 'an engineering drawing sheet with pale blue drafting lines, tick marks and a visible graph-paper grid', bans: ['neon', 'playful'], expectedTop: 'aesthetics:blueprint' },
+];
+
+// Adversarial briefs: contradiction, ban-heavy, reference-led without an aesthetic name, and a novel hybrid.
+export const SLICE2_ADVERSARIAL_BRIEFS: Slice2Brief[] = [
+  { id: 'adversarial-contradictory', label: 'Adversarial: contradictory signals', group: 'adversarial', brief: 'a pixel arcade game with glass blur dashboard and finance tables', bans: ['pixel', 'glass', 'photoreal'], expectedTop: 'aesthetics:finance-terminal' },
+  { id: 'adversarial-ban-heavy', label: 'Adversarial: ban-heavy', group: 'adversarial', brief: 'a photoreal glass neon purple pastel playful finance dashboard', bans: ['photoreal', 'glass', 'neon', 'purple', 'pastel', 'playful'], expectedTop: 'aesthetics:finance-terminal' },
+  { id: 'adversarial-reference-led', label: 'Adversarial: reference-led', group: 'adversarial', brief: 'like my favourite old train timetable and a vintage atlas, for a calm barber booking app', bans: ['neon', 'clutter'], expectedTop: 'aesthetics:calm-booking' },
+  { id: 'adversarial-novel-composition', label: 'Adversarial: novel hybrid', group: 'adversarial', brief: 'a custom hybrid of botanical apothecary, Swiss editorial grid and analog synth panel: 60 percent botanical, 25 percent Swiss, 15 percent analog; glass garden for color only', bans: ['neon', 'pastel'] },
+];
+
+export const SLICE2_EVAL_BRIEFS: Slice2Brief[] = [
+  ...SLICE2_BRIEFS.map((brief) => ({ ...brief, group: 'named' as const })),
+  ...SLICE2_HELD_OUT_BRIEFS,
+  ...SLICE2_ADVERSARIAL_BRIEFS,
 ];
 
 const NO_STATE = { selected: false, locked: false, rejected: false, banned: false };
@@ -160,6 +189,7 @@ function buildAesthetics(): DesignOption[] {
         `color: ${seed.colorfulness}`,
         `mode: ${seed.mode}`,
         ...aestheticPaletteTokens(seed.id),
+        ...aestheticTraitTokens(seed.id),
         `cues: ${seed.cues.join(', ')}`,
       ],
       rightsLicence: 'Authored aesthetic rules in this repo; no third-party assets.',
@@ -511,7 +541,9 @@ export function previewSignature(option: DesignOption): string {
   }).join(',');
   const geometry = option.tokens.find((line) => /^geometry:/i.test(line)) ?? '';
   const texture = option.tokens.find((line) => /^texture:/i.test(line)) ?? '';
-  return palette ? `${palette}|${geometry}|${texture}` : option.preview.asset;
+  const layout = option.tokens.find((line) => /^preview-layout:/i.test(line)) ?? '';
+  const traits = option.tokens.find((line) => /^preview-traits:/i.test(line)) ?? '';
+  return palette ? `${palette}|${geometry}|${texture}|${layout}|${traits}` : option.preview.asset;
 }
 
 /** Category-specific rules that the generic option schema cannot see. */
@@ -525,6 +557,12 @@ export function slice2RuleFailures(option: DesignOption): string[] {
       if (!HEX.test(value)) failures.push(`aesthetics needs a valid ${key} preview palette token`);
     }
     if (!/geometry:/.test(text) || !/texture:/.test(text)) failures.push('aesthetics needs geometry and texture tokens');
+    const seedId = option.id.split(':').slice(1).join(':');
+    if (!aestheticTraitSpec(seedId)) failures.push('aesthetics needs a named trait spec');
+    if (!/preview-layout:/.test(text)) failures.push('aesthetics needs a preview-layout token');
+    if (!/preview-traits:/.test(text)) failures.push('aesthetics needs a preview-traits token');
+    failures.push(...failedAestheticTraitAssertions(option));
+    failures.push(...failedRenderedAestheticTraitAssertions(option));
   }
   if (option.category === 'typography') {
     if (!/display:/.test(text)) failures.push('typography needs a display specimen stack');
@@ -635,10 +673,47 @@ export function filterSlice2Options(category: Slice2Category, filters: Slice2Fil
   return options;
 }
 
+export interface RankingBanFilter {
+  terms: string[];
+  applied: boolean;
+  excludedCount: number;
+  excluded: Array<{ id: string; name: string; term: string }>;
+  leaked: string[];
+}
+
+export interface RankingWeightChange {
+  trait: string;
+  delta: number;
+}
+
+export interface RankingRunnerUp {
+  id: string;
+  name: string;
+  score: number;
+  margin: number;
+  difference: string;
+}
+
+export interface RankingReason {
+  signals: string[];
+  traitsMatched: string[];
+  banFiltering: RankingBanFilter;
+  weightChanges: RankingWeightChange[];
+  runnerUp?: RankingRunnerUp;
+  novelComposition: boolean;
+  closestStartingPoint: boolean;
+  summary: string;
+}
+
 export interface RankedAesthetic {
   option: DesignOption;
   score: number;
   matchedCues: string[];
+  matchedTraits: string[];
+  signalsFired: string[];
+  reason: RankingReason;
+  novelComposition: boolean;
+  closestStartingPoint: boolean;
 }
 
 function parseBans(bans: string | string[] | undefined): string[] {
@@ -648,35 +723,166 @@ function parseBans(bans: string | string[] | undefined): string[] {
 }
 
 function wordsOf(text: string): string[] {
-  return [...new Set(text.toLowerCase().match(/[a-z0-9-]{3,}/g) ?? [])];
+  return [...new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])];
+}
+
+const RANK_STOPWORDS = new Set([
+  'the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'over', 'each', 'every', 'their', 'they', 'them',
+  'use', 'when', 'your', 'you', 'are', 'can', 'will', 'has', 'have', 'had', 'was', 'were', 'not', 'but', 'all',
+  'one', 'two', 'three', 'more', 'most', 'than', 'then', 'also', 'some', 'any', 'per', 'via', 'like', 'about',
+  'across', 'after', 'before', 'between', 'through', 'under', 'within', 'make', 'makes', 'keep', 'keeps', 'plus',
+]);
+
+function stemWord(word: string): string {
+  if (word.length > 4 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
+  if (word.length > 4 && /(ses|xes|zes|ches|shes)$/.test(word)) return word.slice(0, -2);
+  if (word.length > 3 && word.endsWith('s') && !/(ss|us|is)$/.test(word)) return word.slice(0, -1);
+  return word;
+}
+
+function stemsOf(text: string): string[] {
+  return [...new Set(wordsOf(text).map(stemWord).filter((word) => word.length >= 3 && !RANK_STOPWORDS.has(word)))];
+}
+
+function rankVocabulary(option: DesignOption): string {
+  return `${option.name} ${option.distinctTrait} ${option.plainEffect} ${option.whenToUse}`;
+}
+
+function escapeRegExp(text: string): string {
+  return [...text].map((ch) => ('.*+?^${}()|[]\\'.includes(ch) ? `\\${ch}` : ch)).join('');
+}
+
+/** Whole-word cue match: plural endings allowed, no accidental substring match such as raw in drawings. */
+function cueMatches(text: string, cue: string): boolean {
+  const words = cue.toLowerCase().split(/\s+/).map(escapeRegExp);
+  const last = words.pop() ?? '';
+  const phrase = [...words, `${last}(?:s|es)?`].join('\\s+');
+  return new RegExp(`(?:^|[^a-z0-9])${phrase}(?:$|[^a-z0-9])`).test(text);
+}
+
+function isNovelBrief(brief: string): boolean {
+  return /\b(hybrid|custom\s+(?:hybrid|composition|mix)|novel\s+composition|blend|weighted\s+mix)\b/i.test(brief) || /\d+\s*percent|\d+\s*%/.test(brief);
 }
 
 /**
  * Rank aesthetics for a brief. Banned traits are removed before ranking, so no banned
- * direction can appear in the top results. Cue matches dominate; shared words give a
- * small relevance tiebreaker so every brief still has a coherent top three.
+ * direction can appear in the results. Cue matches dominate; shared trait/name words add
+ * a small relevance score; optional More/Less trait weights change the score and are
+ * recorded in the reason. Every result explains signals, matched traits, ban filtering,
+ * weight changes and the runner-up difference. Novel briefs are labelled closest starting
+ * points, never a forced preset.
  */
-export function rankAesthetics(brief: string, options: { bans?: string | string[]; limit?: number } = {}): RankedAesthetic[] {
+export function rankAesthetics(
+  brief: string,
+  options: { bans?: string | string[]; limit?: number; weights?: Record<string, number>; novel?: boolean } = {},
+): RankedAesthetic[] {
   const text = brief.toLowerCase();
   const banTerms = parseBans(options.bans);
-  const briefWords = wordsOf(brief);
+  const briefStems = stemsOf(brief);
+  const weightEntries = Object.entries(options.weights ?? {})
+    .map(([trait, delta]) => ({ trait: trait.trim().toLowerCase(), delta: Number(delta) }))
+    .filter((item) => item.trait.length > 0 && Number.isFinite(item.delta) && item.delta !== 0);
+  const novelComposition = options.novel ?? isNovelBrief(brief);
   const all = buildSlice2Options().filter((option) => option.category === 'aesthetics');
   const seeds = new Map(AESTHETIC_SEEDS.map((seed) => [fullId('aesthetics', seed.id), seed]));
-  const ranked: RankedAesthetic[] = [];
+  const excluded: RankingBanFilter['excluded'] = [];
+  const scored: Array<{
+    option: DesignOption;
+    score: number;
+    matchedCues: string[];
+    matchedTraits: string[];
+    signals: string[];
+    weightChanges: RankingWeightChange[];
+  }> = [];
   for (const option of all) {
     const haystack = searchableText(option);
-    if (banTerms.some((term) => haystack.includes(term))) continue;
+    const banned = banTerms.find((term) => haystack.includes(term));
+    if (banned) {
+      excluded.push({ id: option.id, name: option.name, term: banned });
+      continue;
+    }
     const seed = seeds.get(option.id);
     if (!seed) continue;
-    const matchedCues = seed.cues.filter((cue) => text.includes(cue.toLowerCase()));
+    const matchedCues = seed.cues.filter((cue) => cueMatches(text, cue));
     const cueScore = matchedCues.reduce((sum, cue) => sum + (cue.includes(' ') ? 3 : 1), 0);
-    const optionWords = new Set(wordsOf(`${option.name} ${option.distinctTrait}`));
-    const shared = briefWords.filter((word) => optionWords.has(word)).length * 0.2;
-    const score = Number((cueScore + shared).toFixed(3));
-    if (score > 0) ranked.push({ option, score, matchedCues });
+    const optionStems = new Set(stemsOf(rankVocabulary(option)));
+    const sharedWords = briefStems.filter((word) => optionStems.has(word)).slice(0, 8);
+    const sharedScore = sharedWords.length * 0.5;
+    const weightChanges: RankingWeightChange[] = [];
+    let weightScore = 0;
+    for (const entry of weightEntries) {
+      const matches = matchedCues.some((cue) => cue.toLowerCase() === entry.trait || cue.toLowerCase().includes(entry.trait))
+        || sharedWords.some((word) => word === entry.trait);
+      if (matches) {
+        weightScore += entry.delta;
+        weightChanges.push({ trait: entry.trait, delta: entry.delta });
+      }
+    }
+    const score = Number((cueScore + sharedScore + weightScore).toFixed(3));
+    if (score <= 0) continue;
+    const signals = [
+      ...matchedCues.map((cue) => `cue:${cue}`),
+      ...sharedWords.map((word) => `trait word:${word}`),
+      ...weightChanges.map((change) => `weight ${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`),
+    ];
+    const matchedTraits = [...new Set([...matchedCues, ...sharedWords])];
+    scored.push({ option, score, matchedCues, matchedTraits, signals, weightChanges });
   }
-  ranked.sort((a, b) => b.score - a.score || a.option.name.localeCompare(b.option.name));
-  return ranked.slice(0, options.limit ?? 3);
+  scored.sort((a, b) => b.score - a.score || a.option.name.localeCompare(b.option.name));
+  const top = scored.slice(0, options.limit ?? 3);
+  const banFiltering: RankingBanFilter = {
+    terms: banTerms,
+    applied: banTerms.length > 0,
+    excludedCount: excluded.length,
+    excluded,
+    leaked: top.filter((row) => banTerms.some((term) => searchableText(row.option).includes(term))).map((row) => row.option.id),
+  };
+  return top.map((row, index) => {
+    const other = top[index + 1] ?? top[index - 1];
+    const runnerUp = other
+      ? {
+          id: other.option.id,
+          name: other.option.name,
+          score: other.score,
+          margin: Number((row.score - other.score).toFixed(3)),
+          difference: row.score >= other.score
+            ? `${row.option.name} scores ${row.score} over ${other.option.name} ${other.score} because it matches ${row.matchedTraits.slice(0, 4).join(', ') || 'the brief cues'}.`
+            : `${row.option.name} trails ${other.option.name} by ${Math.abs(Number((row.score - other.score).toFixed(3)))} because ${other.option.name} matches ${other.matchedTraits.slice(0, 4).join(', ') || 'more cues'}.`,
+        }
+      : undefined;
+    const weightsText = row.weightChanges.length
+      ? row.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ')
+      : 'none';
+    const summary = [
+      novelComposition ? `Closest starting points; no preset forced for this composition.` : '',
+      `${row.option.name} scores ${row.score}.`,
+      `Signals: ${row.signals.join(', ')}.`,
+      `Traits matched: ${row.matchedTraits.join(', ')}.`,
+      `Ban filtering: removed ${excluded.length} option(s) for [${banTerms.join(', ') || 'none'}].`,
+      `More / Less weights: ${weightsText}.`,
+      runnerUp ? (row.score >= runnerUp.score ? `Ahead of ${runnerUp.name} by ${runnerUp.margin}.` : `Behind ${runnerUp.name} by ${Math.abs(runnerUp.margin)}.`) : 'No runner-up scored.',
+    ].filter(Boolean).join(' ');
+    const reason: RankingReason = {
+      signals: row.signals,
+      traitsMatched: row.matchedTraits,
+      banFiltering,
+      weightChanges: row.weightChanges,
+      runnerUp,
+      novelComposition,
+      closestStartingPoint: novelComposition,
+      summary,
+    };
+    return {
+      option: row.option,
+      score: row.score,
+      matchedCues: row.matchedCues,
+      matchedTraits: row.matchedTraits,
+      signalsFired: row.signals,
+      reason,
+      novelComposition,
+      closestStartingPoint: novelComposition,
+    };
+  });
 }
 
 export interface TypographySpecimen {

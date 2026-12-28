@@ -55,3 +55,53 @@ The verifier did not re-run browser flows in this pass; browser observations com
 - Sound audio output is not audible in the headless VM; verification covers the plan, browser control, note text and token assertions.
 - Palettes remain 13 raw / 0 quality-gated for Slice 4; references stay text-only for Slice 3; components and imagery stay 0 for Slice 6; legacy ledger stays 0/87 integrated.
 - No before screenshots (library screen is new); delta file absent (S2-A1); local Playwright Chromium blocked, capture used preview-browser CDP.
+
+## Fresh independent verifier pass for delta turn A (D2-01) — pre-repair classification
+
+Date: 2026-12-28. Verifier: a new separate auditor agent; it edited nothing. Tree inspected: base `main` `1c3a6a7f4c6dafd67d4b44accee1c84a87bd4df3` plus the uncommitted turn A working tree at inspection. The review enumerates 12 D2 rows; the 22-row denominator is Slice 2's traceability matrix `S2-01`..`S2-22`. The auditor read the attached review and delta, read `docs/design-library/SLICE2-TRACEABILITY.md`, ran tests/typecheck and its own live preview checks, and classified all 22 rows itself.
+
+Checks it ran on that tree: typecheck exit 0; focused `delta-turn-a` + `slice2` + `slice2.property` tests 42/42; full suite 476/476 across 47 files; live preview checks at 1440 for pixel (`8px 8px`, radius `0px`, 3 sprites, `pixelated`), editorial (3 tracks, headline `28px`), brutalist (4 raw blocks, `3px` border, radius `0px`, exposed grid), hardware (3 knobs, 2 printed labels, panel); 38 PNGs, 37 unique SHA-256, all 20 spot PNGs unique and correctly sized; one duplicate pair `before-375-look-top.png` = `after-375-look-top.png` (`dd6170…`); metadata JSON and checkpoint absent at inspection; manifest 289/679, palettes 13/0, references 36/0, components 0/60, imagery 0/30, legacy 0/87.
+
+| Row | Requirement (short) | Pre-repair verdict | Evidence and reason |
+|---|---|---|---|
+| S2-01 | 50 canonical aesthetics as structured packs | PASS | Manifest aesthetics 50/50; 50 distinct traits/palettes/signatures; trait specs cover all 50. Deeper references/tendencies remain `S2-M-01`. |
+| S2-02 | 40 typography pairings | PASS | Manifest 40/40; fallback, licence, sizes, timing, 0 KB cost. Real OFL fonts are D2-07. |
+| S2-03 | 30 layout patterns | PASS | Manifest 30/30; layout CSS/tests present; no turn A regression. |
+| S2-04 | 40 material options | PASS | Manifest 40/40; recipe/quality-gate tests pass. |
+| S2-05 | 35 motion presets, play/pause, reduced static | PASS with disclosed limit | Manifest 35/35; controls and reduced static exist; proxy-keyframe limit remains disclosed. |
+| S2-06 | 30 effect options | PASS | Manifest 30/30; recipes/previews/tests pass; preview depth not re-audited beyond prior record. |
+| S2-07 | 15 sound packs | PASS with disclosed limit | Manifest 15/15; playback plan/tokens/tests pass. Audio is not audible in this headless VM. |
+| S2-08 | 12 copy voices | PASS | Manifest 12/12; copy rules and example strings quality-gated. |
+| S2-09 | 12 accessibility settings | PASS | Manifest 12/12; rule/target/budget tokens and tests pass. |
+| S2-10 | 25 integrated library cards; legacy 0/87 | PASS | Manifest 25/25 integrated; legacy ledger 0/87, not counted. |
+| S2-11 | Distinct trait/nearest-neighbour; no filler | PASS | `duplicateIds: []`, `nearDuplicateFailures: []`; 50 distinct preview signatures; property tests pass. |
+| S2-12 | Every option has preview, gate fields, compatibility, implementation, verification | PARTIAL | All records/fields present and all 50 previews visibly trait-specific, but the quality gate called `failedAestheticTraitAssertions(option)` on tokens generated from the same trait spec, and no test imported `AestheticPreview.tsx`. A blank renderer would leave all 289 options quality-gated. |
+| S2-13 | Manifest passes Slice 2 categories | PASS | Manifest 10/10 categories at counts, 289/679, completionModePass false. |
+| S2-14 | Pack options selectable, previewed, searchable, lockable, compiled | PASS with disclosed limit | Select/lock/compile/search tests pass; locked non-typography axes still append rather than replace graph roles (prior limit). |
+| S2-15 | No font without availability/licence proof | PASS | System stacks only; licence/fallback/0 KB validated; D2-07 character ceiling deferred. |
+| S2-16 | Motion on named archetype, same content, controls, reduced static | PASS with disclosed limit | Shared calm-booking content, controls and reduced frame exist; proxy-keyframe limit remains. |
+| S2-17 | Palette deferral (Slice 4) | PASS as deliberate deferral | Palettes 13 raw / 0 quality-gated; controls untouched; denominator stated. |
+| S2-18 | Search and filters per covered category | PASS | Tests plus live browser search across aesthetics; ranker brief select works; no overflow at 1440/375. |
+| S2-19 | Named briefs rank coherent top directions with zero ban leakage; inspectable ranking | PARTIAL | Library ranker ranks 7 named + 8 held-out + 4 adversarial briefs with zero leakage and complete reasons. But Gate 2 direction-card margins were positional priority values, `weightChanges`/`INFERENCE.json.ranking.weights` were always empty, More/Less weights never reached direction cards, and direction ban-leak tests checked field shapes rather than non-colour obedience. |
+| S2-20 | 1440/375 screenshots for six surfaces plus look entry; screenshot discipline | PARTIAL | Slice 2 oracle passed earlier; turn A added before/after pairs, top-of-page captures and 20 unique spot PNGs. Missing at inspection: metadata JSON/oracle, delta checkpoint; `before-375-look-top` = `after-375-look-top` duplicate hash; taste approval outstanding. |
+| S2-21 | Pre-code docs, contracts, fail-first, property/mutation/coverage/simulation/verifier | PARTIAL | `DELTA-TURN-A-*` docs cite sections and list 12 missed rows; 9 new contracts and fail-first log exist. But fail-first failures were mostly missing new exports, not behavioral pre-implementation proof; Slice 2 delta-absent history remains; prior verifier record lacked the 22-row table/counterexample; this record and checkpoint were not committed. |
+| S2-22 | Checkpoint commit, push, report, stop before Slice 3 | PASS for Slice 2 | Slice 2 checkpoint was committed/pushed through `1c3a6a7` and work stopped before Slice 3; turn A checkpoint pending at inspection. |
+
+Pre-repair tally: 18 pass (with disclosed limits where noted), 4 partial (`S2-12`, `S2-19`, `S2-20`, `S2-21`), 0 fail within the 22 rows.
+
+### Strongest counterexample named by the auditor
+
+**S2-12 / D2-02: the trait quality gate never evaluated a rendered preview.** `AestheticPreview.tsx` was imported only by `DesignLibraryPanel.tsx`; the gate and tests called `aestheticTraitAssertions()`, which checked tokens generated by `aestheticTraitTokens()` from the same `AESTHETIC_TRAIT_SPECS`. If `PixelPreview` were replaced by a blank renderer, `validateSlice2Catalog()` would still report all 289 options pass. That contradicted D2-02's rule that an option whose preview fails its trait assertions is not quality-gated, and was stronger than the placeholder direction-ranking gap because it broke a binding gate condition while the visual previews looked right.
+
+### D2 crosswalk at pre-repair inspection
+
+D2-01 partial (content supplied by the fresh pass; commit pending); D2-02 partial/repair needed (`S2-12`); D2-08 partial/repair or restate (`S2-19`); D2-10 partial (metadata/oracle, duplicate pair, taste packet later); D2-11 pass for content/commit pending; D2-03/04/05/06/07/09/12 fail/deferred to later slices and not claimed in turn A. Section 16: no new turn A field or function requires a canonical `aestheticId`; `RankedAesthetic`/`RankingReason` contain none, novel composition uses `novelComposition`/`closestStartingPoint`, and the test checks no `aestheticId` on returned rows. Existing `DesignGraph.aestheticId` remains for D2-05/Slice 5; turn A neither adds a new required id nor forces a preset replacement.
+
+## Repairs made after the fresh verifier pass
+
+- **S2-12 / D2-02 repaired at render-tree level.** Added `src/designLibrary/aestheticPreviewTree.ts` as the pure structural preview tree; `src/v2/AestheticPreview.tsx` now renders that tree, and `src/designLibrary/aestheticPreviewGate.ts` runs named structural assertions on the same tree, merged into `slice2RuleFailures` (the quality gate). A blank tree or dropped pixel-grid trait now fails `rendered-layout`, `rendered-traits`, `rendered-content` and `rendered-pixel`; new tests assert all 50 trees pass and a blank/dropped-grid tree fails. Browser re-check confirms 50/50 previews still pass DOM/computed checks with no page errors.
+- **S2-19 / D2-08 repaired for computed direction ranking and non-colour bans.** Gate 2 direction scores now come from matched style-pack traits, brief cue hits and the recommended bonus, not index priority; runner-up margins are differences of those scores; ban filtering uses whole-word matching for all ban terms plus derived colour bans, so non-colour bans such as `playful` exclude `Bright playful`. A new test compiles a brief with `No playful, no neon.` and confirms excluded pack, zero leakage, finite runner-up score/margin. More/Less weights are explicitly stated on Gate 2 cards and summaries as `none (library ranker weights are local and not passed to Gate 2)` — the library ranker holds computed trait weights for D2-08; full control flow is D2-04/Slice 5.
+- **S2-20 / D2-10 repaired for the turn A screenshot packet.** Removed the byte-identical `before-375-look-top.png` (unchanged top at 375) so no duplicate is kept as proof; added `scripts/design-library-delta-a-oracle.mjs`, which validates 37 PNGs (7 before, 10 after, 20 spot checks), exact 1440x900/375x812 dimensions, non-blank pixels, unique SHA-256, unique perceptual hash (spot hashes over the preview-card region), before/after differences, and metadata route/viewport/fixture/state/commit/requirements/capture environment; output is `docs/design-library/delta-a-screenshots.json` (PASS, 0 failures). Capture environment is labeled: chat preview browser over CDP against Vite port 3006 because local Playwright Chromium lacks `libglib-2.0.so.0`. Taste approval remains pending Jatin and is disclosed.
+- **S2-21 disclosed limit.** The fail-first log's nine failures are mostly missing new exports; that weakness is not hidden or counted as behavioral proof. The Slice 2 delta-absent history (`S2-A1`) remains disclosed. This fresh pass, repairs and checkpoint are committed after this append.
+
+Post-repair status recorded in `DELTA-TURN-A-CHECKPOINT.md`; a follow-up verifier addendum is appended below after the docs commit when available.

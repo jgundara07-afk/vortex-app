@@ -202,8 +202,9 @@ describe('Slice 2: mutation probes', () => {
       caught: () => {
         const aesthetics = valid().filter((option) => option.category === 'aesthetics');
         const [first, second] = aesthetics;
-        const copied = first.tokens.filter((token) => /^(preview-(bg|ink|soft|accent|line)|geometry|texture):/i.test(token));
-        const mutated: DesignOption = { ...second, tokens: [...second.tokens.filter((token) => !/^(preview-(bg|ink|soft|accent|line)|geometry|texture):/i.test(token)), ...copied] };
+        const previewToken = /^(preview-(bg|ink|soft|accent|line|layout|traits|grid-step|palette-limit|integer-scale|sprites|columns|type-hierarchy|hairline-rules|blocks|hard-edges|exposed-grid|panel|knobs|labels|status-led|ink-layers|stamps|halftone|paper-grain|signal-block|bands|scanlines|prompt-lines|status-blocks|panes|rim-light|blur-layers|shapes|motif-count|grain|fans|lines|stars|spotlights|orbit|title-bar|bevel-buttons|pixel-icons|characters|crayon|bright-blocks|rows|sparklines|chips|mono-figures|arrows|pictograms|zones|contours|compass|grid-lines|stitches|motifs|weave|rules|whitespace|margins|gold-line)|geometry|texture):/i;
+        const copied = first.tokens.filter((token) => previewToken.test(token));
+        const mutated: DesignOption = { ...second, tokens: [...second.tokens.filter((token) => !previewToken.test(token)), ...copied] };
         const signatures = new Set([...aesthetics.map(previewSignature), previewSignature(mutated)]);
         return signatures.size < aesthetics.length + 1;
       },

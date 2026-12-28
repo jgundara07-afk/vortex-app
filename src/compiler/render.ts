@@ -15,6 +15,8 @@ import type {
 } from './types.ts';
 import { BLANK_DEFAULTS, QUESTION_LABELS, normalizeAnswers } from './signals.ts';
 import { scalingPromptLines } from './scaling.ts';
+import { buildDirections, rankingBanTerms, type DirectionRankingReason } from './directions.ts';
+import { rankAesthetics, type RankingReason } from '../designLibrary/slice2.ts';
 
 export const PROMPT_HEADINGS = [
   '# ROLE AND MISSION-CRITICAL DIRECTIVE',
@@ -744,11 +746,69 @@ export interface InferenceJson {
   conflicts: Array<{ id: string; topic: string; winner: string; loser: string; resolution: string; resolved: boolean; question?: string }>;
   precedenceOrder: string[];
   clarifyingQuestions: string[];
+  ranking: {
+    brief: string;
+    weights: Array<{ trait: string; delta: number }>;
+    directions: Array<{ id: string; name: string; stylePackId: string; recommended: boolean } & DirectionRankingReason>;
+    aestheticRanking: {
+      brief: string;
+      bans: string[];
+      novelComposition: boolean;
+      excludedCount: number;
+      banLeakage: number;
+      top: Array<{
+        id: string;
+        name: string;
+        score: number;
+        signalsFired: string[];
+        traitsMatched: string[];
+        closestStartingPoint: boolean;
+        reason: RankingReason;
+      }>;
+    };
+  };
   architectureHash: string;
   promptHash: string;
 }
 
 export function buildInferenceJson(graph: VortexGraph): InferenceJson {
+  const directionResult = buildDirections(graph);
+  const briefParts = [
+    graph.sourceInput.idea,
+    graph.answers.find((answer) => answer.id === 'build')?.text,
+    graph.answers.find((answer) => answer.id === 'look')?.text,
+    graph.answers.find((answer) => answer.id === 'antiVision')?.text,
+  ].filter((value, index, list): value is string => Boolean(value && value.trim()) && list.indexOf(value) === index);
+  const brief = briefParts.join('. ').trim() || graph.name.value;
+  const bans = rankingBanTerms(graph);
+  const ranked = rankAesthetics(brief, { bans, limit: 3 });
+  const ranking: InferenceJson['ranking'] = {
+    brief,
+    weights: [],
+    directions: directionResult.directions.map((direction) => ({
+      id: direction.id,
+      name: direction.name,
+      stylePackId: direction.stylePackId,
+      recommended: direction.recommended,
+      ...direction.ranking,
+    })),
+    aestheticRanking: {
+      brief,
+      bans,
+      novelComposition: ranked[0]?.novelComposition ?? false,
+      excludedCount: ranked[0]?.reason.banFiltering.excludedCount ?? 0,
+      banLeakage: ranked.reduce((sum, row) => sum + row.reason.banFiltering.leaked.length, 0),
+      top: ranked.map((row) => ({
+        id: row.option.id,
+        name: row.option.name,
+        score: row.score,
+        signalsFired: row.signalsFired,
+        traitsMatched: row.matchedTraits,
+        closestStartingPoint: row.closestStartingPoint,
+        reason: row.reason,
+      })),
+    },
+  };
   return {
     version: 1,
     fidelity: graph.fidelity,
@@ -795,6 +855,7 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
     conflicts: graph.conflicts,
     precedenceOrder: ['safety-legal', 'explicit-ban', 'explicit-want', 'timebox', 'domain-pack', 'style-pack', 'model', 'taste'],
     clarifyingQuestions: graph.clarifyingQuestions,
+    ranking,
     architectureHash: graph.outputs?.architectureHash ?? '',
     promptHash: graph.outputs?.promptHash ?? '',
   };

@@ -1213,6 +1213,13 @@ export default function Slice2App() {
                             <div><dt>Trade-off</dt><dd>{direction.tradeoff}</dd></div>
                           </dl>
                           {direction.recommended && <p className="s0-note" data-testid="recommended-reason"><strong>Why recommended:</strong> {direction.reason}</p>}
+                          <div className="s2-direction__ranking" data-testid="direction-ranking" data-direction-ranking={direction.stylePackId}>
+                            <p><strong>Signals fired:</strong> <span data-direction-signals>{direction.ranking.signals.join(' · ')}</span></p>
+                            <p><strong>Traits matched:</strong> <span data-direction-traits>{direction.ranking.traitsMatched.join(' · ')}</span></p>
+                            <p><strong>Ban filtering:</strong> <span data-direction-bans>[{direction.ranking.banFiltering.terms.join(', ') || 'none'}] removed {direction.ranking.banFiltering.excluded.length} pack(s) · leaked {direction.ranking.banFiltering.leaked.length}</span></p>
+                            <p><strong>Weight changes:</strong> <span data-direction-weights>{direction.ranking.weightChanges.length ? direction.ranking.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none (library ranker weights are local and not passed to Gate 2)'}</span></p>
+                            {direction.ranking.runnerUp && <p><strong>Why over runner-up:</strong> <span data-direction-runner>{direction.ranking.runnerUp.difference}</span></p>}
+                          </div>
                           {on ? (
                             <span className="s0-picked"><Check size={15} strokeWidth={2} aria-hidden="true" /> Picked</span>
                           ) : (
