@@ -430,11 +430,15 @@ function runNonInteractive(opts) {
 
 // ---------- doctor ----------
 function runDoctor() {
+  const jsonMode = process.argv.includes('--json');
   const checks = doctorChecks({ cwd: process.cwd(), home: homedir() });
-  console.log(`Vortex ${VORTEX_VERSION} doctor`);
-  console.log(`Folder: ${process.cwd()}`);
+  if (!jsonMode) {
+    console.log(`Vortex ${VORTEX_VERSION} doctor`);
+    console.log(`Folder: ${process.cwd()}`);
+  }
   let blocked = 0;
   let missing = 0;
+  const rows = [];
   const words = { PASS: 'OK', MISSING: 'NOT SET UP', BLOCKED: 'NEEDS A FIX' };
   const plainName = (name) => name
     .replace(/^CLI lane: ([A-Za-z ]+?) \(.*\)$/, '$1 tool')
@@ -443,7 +447,10 @@ function runDoctor() {
     .replace(/^Snapshot folder \(.*\)$/, 'Snapshot folder')
     .replace(/^Library data present$/, 'Reference library')
     .replace(/^Taste file path$/, 'Taste file')
-    .replace(/^Model lane or local mode$/, 'AI model (optional)');
+    .replace(/^Model lane or local mode$/, 'AI model (optional)')
+    .replace(/^Node 22\.18 or newer$/, 'Node')
+    .replace(/^vortex on PATH$/, 'Terminal command')
+    .replace(/^Build folder$/, 'Project folder');
   // Drop developer prose from the row text so a beginner reads one plain line per check.
   const tidy = (value) => String(value || '')
     .replace(/\s*Auto-push:[\s\S]*$/, '')
@@ -454,8 +461,13 @@ function runDoctor() {
   const row = (status, name, detail, fix) => {
     if (status === 'BLOCKED') blocked += 1;
     if (status === 'MISSING') missing += 1;
-    console.log(`${(words[status] || status).padEnd(12)} ${plainName(name)}: ${tidy(detail)}`);
-    if (status !== 'PASS' && fix && fix !== 'No fix needed.') console.log(`             Fix: ${tidy(fix)}`);
+    const plainDetail = tidy(detail);
+    const plainFix = status !== 'PASS' && fix && fix !== 'No fix needed.' ? tidy(fix) : '';
+    rows.push({ name: plainName(name), status: words[status] || status, detail: plainDetail, fix: plainFix });
+    if (!jsonMode) {
+      console.log(`${(words[status] || status).padEnd(12)} ${plainName(name)}: ${plainDetail}`);
+      if (plainFix) console.log(`             Fix: ${plainFix}`);
+    }
   };
   checks.forEach((check) => {
     row(check.status ?? (check.pass ? 'PASS' : 'MISSING'), check.name, tidy(check.detail), check.fix || 'No fix needed.');
@@ -465,6 +477,10 @@ function runDoctor() {
     row('PASS', 'Desktop window', `${shell.label}, found at ${shell.bin}${shell.kind === 'electron-fallback' ? ' (fallback window; Tauri window not built)' : ''}`, 'No fix needed.');
   } else {
     row('BLOCKED', 'Desktop window', 'No Tauri window or Electron fallback found, or the built app is missing.', 'In the vortex-app folder run npm install for the Electron window, or npm run desktop:build for the Tauri window.');
+  }
+  if (jsonMode) {
+    console.log(JSON.stringify(rows));
+    process.exit(0);
   }
   console.log('');
   if (blocked === 0) {

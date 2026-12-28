@@ -1,6 +1,7 @@
 // Vortex desktop fallback shell (Electron). This is used only when the Tauri binary is not built.
 // It loads the built React UI from dist/index.html in a real app window. No localhost server.
 const { app, BrowserWindow, Menu, ipcMain } = require('electron');
+const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -67,6 +68,72 @@ function contextArgument() {
   };
   return `--vortex-context=${encodeURIComponent(JSON.stringify(context))}`;
 }
+
+// ---------- Slice 6: Settings doctor rows and the app screenshot for point annotate ----------
+ipcMain.handle('vortex:doctor', () => {
+  try {
+    const cli = path.join(ROOT, 'bin', 'vortex.mjs');
+    const res = spawnSync(process.execPath, [cli, 'doctor', '--json'], { cwd, encoding: 'utf8', timeout: 30000 });
+    const rows = JSON.parse((res.stdout || '').trim() || '[]');
+    if (!Array.isArray(rows)) return { ok: false, error: 'The doctor returned no rows.' };
+    return { ok: true, rows };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+});
+
+ipcMain.handle('vortex:app-shot', async (_event, projectDir) => {
+  const dir = path.resolve(String(projectDir || cwd));
+  const indexPath = path.join(dir, 'index.html');
+  if (!fs.existsSync(indexPath)) return { ok: false, error: 'No index.html in this folder yet.' };
+  let win = null;
+  try {
+    win = new BrowserWindow({
+      show: false, width: 1440, height: 900, useContentSize: true,
+      webPreferences: { offscreen: true, contextIsolation: true, sandbox: false, backgroundThrottling: false },
+    });
+    await win.loadFile(indexPath);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    // Real element boxes and real names from the built page. No names are made up.
+    const collect = `(() => {
+      const pick = (el, role) => {
+        const r = el.getBoundingClientRect();
+        const style = window.getComputedStyle(el);
+        if (style.visibility === 'hidden' || style.display === 'none') return null;
+        if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return null;
+        const label = el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.getAttribute('alt') || el.textContent || '';
+        const name = label.replace(/\\s+/g, ' ').trim().slice(0, 60);
+        if (!name) return null;
+        return { role, name, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+      };
+      const out = [];
+      document.querySelectorAll('h1,h2,h3,button,a[href],input:not([type=hidden]),textarea,img,[role=button],[role=tab],[role=search]').forEach((el) => {
+        if (out.length >= 80) return;
+        const tag = el.tagName.toLowerCase();
+        const explicit = el.getAttribute('role');
+        const role = explicit || (tag === 'button' ? 'button' : tag === 'a' ? 'link' : tag === 'img' ? 'img' : (tag === 'input' || tag === 'textarea') ? 'textbox' : 'heading');
+        const item = pick(el, role);
+        if (item) out.push(item);
+      });
+      return out;
+    })()`;
+    const elements = await win.webContents.executeJavaScript(collect);
+    const image = await win.webContents.capturePage();
+    return {
+      ok: true,
+      image: `data:image/png;base64,${image.toPNG().toString('base64')}`,
+      width: 1440,
+      height: 900,
+      elements: Array.isArray(elements) ? elements : [],
+      mapped: Array.isArray(elements) && elements.length > 0,
+      source: 'Screenshot of ' + indexPath,
+    };
+  } catch (error) {
+    return { ok: false, image: '', width: 0, height: 0, elements: [], mapped: false, source: '', error: error instanceof Error ? error.message : String(error) };
+  } finally {
+    try { if (win) win.destroy(); } catch { /* window already closed */ }
+  }
+});
 
 ipcMain.handle('vortex:save-design', async (_event, markdown) => {
   if (typeof markdown !== 'string' || markdown.length > 200000) return { ok: false, error: 'bad markdown' };

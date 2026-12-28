@@ -34,6 +34,8 @@ export interface Slice4FlowProps {
   demo: boolean;
   go: (screen: Slice4Screen | 'checkpoint' | 'history' | 'export' | 'finished' | 'build' | 'plan' | 'design' | 'sendback') => void;
   afterPreview: ReactNode;
+  /** Words that came from pointed notes on the app screenshot. They open in the edit box, still editable. */
+  initialDump?: string | null;
 }
 
 export const EXAMPLE_DUMP = 'Keep the purple accent and the Space Grotesk font. Make the hero heading bigger. Make the spacing calmer. Add a search box on the first screen. Drop the sample panel paragraph.';
@@ -192,11 +194,11 @@ function laneName(id: string): string {
 }
 
 export default function Slice4Flow(props: Slice4FlowProps) {
-  const { screen, pro, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview } = props;
+  const { screen, pro, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview, initialDump = null } = props;
   const bridge = typeof window !== 'undefined' ? window.vortexDesktop?.build : undefined;
   const [board, setBoard] = useState<AgentBoard>(demo ? DEMO_BOARD : EMPTY_BOARD);
   const [moves, setMoves] = useState<NextMove[]>(demo ? DEMO_MOVES : []);
-  const [dumpText, setDumpText] = useState(screen === 'dump' ? EXAMPLE_DUMP : '');
+  const [dumpText, setDumpText] = useState(screen === 'dump' ? (initialDump || (demo ? EXAMPLE_DUMP : '')) : '');
   const [parts, setParts] = useState<EditPart[]>(screen === 'parts' ? DEMO_PARTS : []);
   const [picked, setPicked] = useState<Record<string, boolean>>(() => Object.fromEntries(DEMO_PARTS.map((part) => [part.id, true])));
   const [reactions, setReactions] = useState<Record<string, EditReaction>>(screen === 'parts' ? { ...EXAMPLE_REACTIONS } : {});
@@ -272,6 +274,10 @@ export default function Slice4Flow(props: Slice4FlowProps) {
     go('parts');
   }
 
+  useEffect(() => {
+    if (screen === 'dump' && initialDump) setDumpText(initialDump);
+  }, [screen, initialDump]);
+
   async function buildDelta() {
     setDumpError('');
     const selectedParts = parts.filter((part) => picked[part.id] !== false);
@@ -284,8 +290,25 @@ export default function Slice4Flow(props: Slice4FlowProps) {
       return;
     }
     const reactionsFor = Object.fromEntries(selectedParts.map((part) => [part.id, reactions[part.id] || 'keep'])) as Record<string, EditReaction>;
-    const deltas = DEMO_DELTAS.filter((delta) => selectedParts.some((part) => part.id === delta.partId)).map((delta) => ({ ...delta, reaction: reactionsFor[delta.partId] || delta.reaction, change: delta.change.replace(delta.part.replace(/[.!?]+$/, ''), delta.part.replace(/[.!?]+$/, '')) }));
-    setComposed({ ...DEMO_COMPOSED, parts, selected: selectedParts, deltas });
+    // A preset card applies only when both the slot and the words are the preset words. Pointed notes never borrow a preset target.
+    const presetFor = (part: EditPart) => DEMO_DELTAS.find((delta) => delta.partId === part.id && delta.part.trim().toLowerCase() === part.text.trim().toLowerCase());
+    const deltas = selectedParts.filter((part) => presetFor(part)).map((part) => { const delta = presetFor(part)!; return { ...delta, reaction: reactionsFor[part.id] || delta.reaction }; });
+    // Parts that came from pointed notes have no preset target. Keep them as plain screen notes, never a made-up part name.
+    const extra = selectedParts.filter((part) => !presetFor(part)).map((part) => ({
+      partId: part.id,
+      part: part.text,
+      reaction: reactionsFor[part.id] || 'keep' as EditReaction,
+      change: `Change it on the screen: ${part.text.replace(/[.!?]+$/, '')}.`,
+      targetFile: '',
+      targetValues: [],
+      targetValue: '',
+      targetLabel: 'the app screen',
+      unchanged: 'Everything else on the screen stays the same.',
+    }));
+    const prompt = extra.length > 0
+      ? `${DEMO_COMPOSED.prompt}\n\n## Pointed notes from the screenshot\n${extra.map((item) => `- ${item.change}`).join('\n')}\n`
+      : DEMO_COMPOSED.prompt;
+    setComposed({ ...DEMO_COMPOSED, parts, selected: selectedParts, deltas: [...deltas, ...extra], prompt, content: prompt });
     go('delta');
   }
 

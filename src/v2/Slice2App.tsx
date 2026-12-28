@@ -26,6 +26,11 @@ import {
   type QuestionId,
 } from './designEngine.ts';
 import { deriveScopeFromIdea, inferLocal } from './infer.ts';
+import { DEMO_APP_SHOT } from './demoFixtures.ts';
+import { projectIdFor, projectNameFromIdea, readRecentProjects, reopenScreen, saveRecentProject, timeAgo, type RecentProject } from './projects.ts';
+import { browserDoctorRows, modelModeOf, modelStateWords, plainDoctorRow, type RawDoctorRow } from './settings.ts';
+import { supportsVoice } from './voice.ts';
+import type { AppShot } from './annotate.ts';
 import { CATALOG } from '../v3/catalog.ts';
 import { readDesktopContext } from './desktop.ts';
 import BuildFlow, { type BuildScreen } from './BuildFlow.tsx';
@@ -35,10 +40,11 @@ import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 
 type Screen =
+  | 'home' | 'settings'
   | 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'font' | 'colour' | 'material' | 'taste'
   | 'plan' | 'build' | 'progress' | 'stopped' | 'checkpoint' | 'sendback' | 'undo' | 'history' | 'export' | 'finished'
   | 'design' | 'ending' | 'nextmoves' | 'dump' | 'parts' | 'delta' | 'sent' | 'editcheckpoint' | 'editundo' | 'edithistory';
-const SCREENS: Screen[] = ['idea', 'question', 'readback', 'clarity', 'look', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
+const SCREENS: Screen[] = ['home', 'settings', 'idea', 'question', 'readback', 'clarity', 'look', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 const BUILD_SCREENS: Screen[] = ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design'];
 const SLICE4_SCREENS: Screen[] = ['ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 
@@ -194,8 +200,13 @@ export default function Slice2App() {
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
   const directScreen = params.get('screen');
   const demo = params.get('demo') === '1' || Boolean(directScreen);
-  const startScreen: Screen = normalizeScreen(SCREENS.includes(directScreen as Screen) ? (directScreen as Screen) : 'idea');
   const urlIdea = params.get('idea') ?? '';
+  // Home opens first. Only a launch that carries an idea (link or desktop context) goes straight to the idea field.
+  // A saved browser draft still fills the idea field when a new idea starts.
+  const launchIdea = readDesktopContext()?.idea ?? '';
+  const startScreen: Screen = directScreen
+    ? normalizeScreen(SCREENS.includes(directScreen as Screen) ? (directScreen as Screen) : 'idea')
+    : (urlIdea || launchIdea ? 'idea' : 'home');
   const [idea, setIdea] = useState(() => (demo ? urlIdea || SAMPLE_IDEA : initialIdeaFromLaunch()));
   const [ideaError, setIdeaError] = useState('');
   const [screen, setScreen] = useState<Screen>(startScreen);
@@ -214,6 +225,15 @@ export default function Slice2App() {
   const ideaRef = useRef<HTMLTextAreaElement | null>(null);
   const [savedPath, setSavedPath] = useState('');
   const [saveNote, setSaveNote] = useState('');
+  const [projects, setProjects] = useState<RecentProject[]>(() => readRecentProjects());
+  const [nowTick, setNowTick] = useState(() => Date.now());
+  const [settingsReturn, setSettingsReturn] = useState<Screen>('home');
+  const [doctorRaw, setDoctorRaw] = useState<RawDoctorRow[] | null>(null);
+  const [doctorPlace, setDoctorPlace] = useState<'desktop' | 'browser'>('browser');
+  const [doctorTick, setDoctorTick] = useState(0);
+  const [pendingDump, setPendingDump] = useState<string | null>(null);
+  const [appShot, setAppShot] = useState<AppShot | null>(null);
+  const [appShotLoading, setAppShotLoading] = useState(false);
 
   const activeIdea = (idea.trim() || (demo ? SAMPLE_IDEA : '') || 'a new app idea').trim();
   const top = useMemo(() => topCardsFor(activeIdea), [activeIdea]);
@@ -265,14 +285,121 @@ export default function Slice2App() {
   }, [screen, designMd]);
 
 
+  // Settings: real doctor rows from the desktop window, or the plain checks this browser can make.
+  useEffect(() => {
+    if (screen !== 'settings') return;
+    let alive = true;
+    const rowsNow = () => browserDoctorRows({ voiceReady: supportsVoice(), folder: context?.cwd || '' });
+    const apply = (rows: RawDoctorRow[], place: 'desktop' | 'browser') => {
+      if (!alive) return;
+      setDoctorRaw(rows);
+      setDoctorPlace(place);
+    };
+    const bridge = window.vortexDesktop?.doctor;
+    if (bridge) {
+      bridge()
+        .then((result) => {
+          if (result?.ok && Array.isArray(result.rows)) apply(result.rows, 'desktop');
+          else apply(rowsNow(), 'browser');
+        })
+        .catch(() => apply(rowsNow(), 'browser'));
+    } else {
+      apply(rowsNow(), 'browser');
+    }
+    return () => { alive = false; };
+  }, [screen, doctorTick, context?.cwd]);
+
+  // Point annotate: take a real screenshot of the built app when the desktop window can.
+  useEffect(() => {
+    if (screen !== 'checkpoint' || demo) return;
+    const bridge = window.vortexDesktop?.appShot;
+    const dir = context?.cwd || '';
+    if (!bridge || !dir) { setAppShot(null); return; }
+    let alive = true;
+    setAppShotLoading(true);
+    bridge(dir)
+      .then((result) => { if (alive) setAppShot(result?.ok ? result : null); })
+      .catch(() => { if (alive) setAppShot(null); })
+      .finally(() => { if (alive) setAppShotLoading(false); });
+    return () => { alive = false; };
+  }, [screen, demo, context?.cwd]);
+
+  function remember(nextScreen: string, nextIdea = idea, nextAnswers = answers, nextPicks = picks) {
+    if (demo) return;
+    const value = nextIdea.trim();
+    if (!value) return;
+    const saved = saveRecentProject({
+      id: projectIdFor(value, context?.cwd || ''),
+      name: projectNameFromIdea(value),
+      idea: value,
+      folder: context?.cwd || '',
+      screen: nextScreen,
+      answers: nextAnswers,
+      picks: nextPicks,
+    });
+    setProjects(saved);
+  }
+
+  function goHome() {
+    setProjects(readRecentProjects());
+    setNowTick(Date.now());
+    setScreen('home');
+    window.scrollTo(0, 0);
+  }
+
+  function openSettings() {
+    if (screen !== 'settings') setSettingsReturn(screen);
+    setDoctorRaw(null);
+    setScreen('settings');
+    window.scrollTo(0, 0);
+  }
+
+  function startNewIdea() {
+    setIdea('');
+    setIdeaError('');
+    setAnswers(defaultsForIdea(''));
+    setClarity(clarityBoard(defaultsForIdea('')));
+    setPicks(defaultPicks(SAMPLE_IDEA));
+    setAssumptionEdits({});
+    setQIndex(0);
+    setPendingDump(null);
+    setScreen('idea');
+    window.scrollTo(0, 0);
+  }
+
+  function openProject(project: RecentProject) {
+    const baseAnswers = { ...defaultsForIdea(project.idea), ...project.answers, idea: project.idea };
+    setIdea(project.idea);
+    setIdeaError('');
+    setAnswers(baseAnswers);
+    setClarity(clarityBoard(baseAnswers));
+    setAcceptedClarity({ clear: false, vague: false, missing: false });
+    setPicks({ ...defaultPicks(project.idea), ...project.picks });
+    setAssumptionEdits({});
+    setUndoPick(null);
+    setQIndex(0);
+    setPendingDump(null);
+    const saved = saveRecentProject({ ...project, updatedAt: new Date().toISOString() });
+    setProjects(saved);
+    setNowTick(Date.now());
+    setScreen(normalizeScreen(reopenScreen(project.screen) as Screen));
+    window.scrollTo(0, 0);
+  }
+
   function go(next: Screen) {
     const target = normalizeScreen(next);
     if (target === 'question' && qIndex > 8) setQIndex(0);
     setScreen(target);
+    if (!['home', 'settings', 'idea'].includes(target)) remember(target);
     window.scrollTo(0, 0);
   }
 
   function back() {
+    if (screen === 'settings') {
+      setScreen(settingsReturn ?? 'home');
+      window.scrollTo(0, 0);
+      return;
+    }
     const target = BACK_MAP[screen] ?? 'idea';
     if (screen === 'question') {
       if (qIndex > 0) { setQIndex((index) => index - 1); return; }
@@ -302,6 +429,7 @@ export default function Slice2App() {
     setClarity(clarityBoard(nextAnswers));
     setAssumptionEdits({});
     setQIndex(0);
+    remember('question', value, nextAnswers, picks);
     go('question');
   }
 
@@ -349,6 +477,13 @@ export default function Slice2App() {
   ];
   const folder = context?.cwd || (demo ? 'C:\\Users\\jatin\\Projects\\galaxy-music' : '');
 
+  const plainRows = (doctorRaw ?? []).map((row) => plainDoctorRow(row));
+  const modelMode = modelModeOf(doctorRaw ?? []);
+  // Demo screenshot for point annotate. ?map=0 hides the element map to show the plain position-note path.
+  const annotateShot: AppShot | null = demo
+    ? (params.get('map') === '0' ? { ...DEMO_APP_SHOT, mapped: false, elements: [] } : DEMO_APP_SHOT)
+    : appShot;
+
   const currentQuestion = QUESTIONS[qIndex];
   const currentId = QUESTION_IDS[qIndex];
   const isTextQuestion = qIndex !== 6 && qIndex !== 7;
@@ -362,8 +497,14 @@ export default function Slice2App() {
           <h1 className="v2-wordmark">VORTEX</h1>
         </div>
         <div className="s0-head__right">
-          {screen !== 'idea' && (
+          {screen !== 'idea' && screen !== 'home' && (
             <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={back}>Back</button>
+          )}
+          {screen !== 'home' && (
+            <button type="button" id="s6-home-link" className="s0-btn s0-btn--text s0-btn--sm" onClick={goHome}>Home</button>
+          )}
+          {screen !== 'settings' && (
+            <button type="button" id="s6-settings-link" className="s0-btn s0-btn--text s0-btn--sm" onClick={openSettings}>Settings</button>
           )}
           <button
             type="button"
@@ -376,6 +517,79 @@ export default function Slice2App() {
           </button>
         </div>
       </header>
+
+      {screen === 'home' && (
+        <main className="s0-home">
+          <h1 className="s0-h1">{projects.length > 0 ? 'Welcome back' : 'What do you want to build?'}</h1>
+          <p className="s0-lede">{projects.length > 0 ? 'Open a project you started, or start a new idea.' : 'One line is enough. Start a new idea, and it shows up here next time.'}</p>
+          <div className="s0-actions">
+            <button type="button" id="s6-new-idea" className="s0-btn s0-btn--primary" onClick={startNewIdea}>Start a new idea</button>
+          </div>
+          {projects.length > 0 ? (
+            <>
+              <h2 className="s0-sub s0-home__sub">Recent projects</h2>
+              <ul className="s0-projects" data-testid="recent-projects">
+                {projects.map((project) => (
+                  <li key={project.id}>
+                    <button type="button" className="s0-project" data-project={project.id} onClick={() => openProject(project)}>
+                      <span className="s0-project__text">
+                        <strong>{project.name}</strong>
+                        <span className="s0-meta">Last touched {timeAgo(project.updatedAt, nowTick)}</span>
+                      </span>
+                      <span className="s0-project__idea">{project.idea}</span>
+                      <span className="s0-project__open">Open</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="s0-note s0-home__empty">No projects yet. Start a new idea and it will show up here.</p>
+          )}
+        </main>
+      )}
+
+      {screen === 'settings' && (
+        <main className="s0-home">
+          <h1 className="s0-h1">Settings</h1>
+          <p className="s0-lede">Plain checks for this computer. Nothing here shows a key or a password.</p>
+          <section className="s0-settings__card">
+            <h2 className="s0-h2">This computer</h2>
+            <p className="s0-note">{doctorPlace === 'desktop' ? 'Checked by Vortex in the desktop window.' : 'Checked in this browser preview. Some checks run only in the desktop window.'}</p>
+            {doctorRaw === null ? (
+              <p className="s0-note">Checking…</p>
+            ) : (
+              <ul className="s0-checks" data-testid="settings-checks">
+                {plainRows.map((row) => (
+                  <li key={row.name} data-status={row.status}>
+                    <div className="s0-check__head">
+                      <span className={`s0-check__status${row.ok ? ' is-ok' : ''}`}>{row.status}</span>
+                      <strong>{row.name}</strong>
+                    </div>
+                    <p>{row.detail}</p>
+                    {row.fix && <p className="s0-note"><strong>Fix:</strong> {row.fix}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="s0-actions">
+              <button type="button" id="s6-settings-refresh" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => { setDoctorRaw(null); setDoctorTick((tick) => tick + 1); }}>Check again</button>
+            </div>
+          </section>
+          <section className="s0-settings__card">
+            <h2 className="s0-h2">Saved on this device</h2>
+            <dl className="s0-readback">
+              <div><dt>{modelStateWords(modelMode, false).title}</dt><dd data-testid="settings-model">{modelStateWords(modelMode, false).body}</dd></div>
+              <div><dt>Your words and picks</dt><dd>Saved on this device only. Nothing is sent to a server.</dd></div>
+              <div><dt>Voice</dt><dd>{supportsVoice() ? 'The mic can be used here. You can also type or paste your words.' : 'The mic is not available here. You can type or paste your words.'}</dd></div>
+              <div><dt>Secrets</dt><dd>No key or password is ever shown. Settings only says whether a key is set.</dd></div>
+            </dl>
+          </section>
+          <div className="s0-actions">
+            <button type="button" id="s6-settings-back" className="s0-btn s0-btn--primary" onClick={goHome}>Back to home</button>
+          </div>
+        </main>
+      )}
 
       {screen === 'idea' && (
         <main className="s0-idea">
@@ -408,7 +622,7 @@ export default function Slice2App() {
         </main>
       )}
 
-      {screen !== 'idea' && (
+      {screen !== 'idea' && screen !== 'home' && screen !== 'settings' && (
         <div className="s0-shell">
           <nav className="s0-rail" aria-label="Vortex steps">
             {STEP_GROUPS.map((group, index) => (
@@ -792,6 +1006,9 @@ export default function Slice2App() {
                 demo={demo}
                 go={(next) => { if (next === 'design') go('design'); else go(next as Screen); }}
                 afterPreview={<PalettePreview picks={picks} />}
+                appShot={annotateShot}
+                appShotLoading={appShotLoading}
+                onUseNotes={(text) => { setPendingDump(text); go('dump'); }}
               />
             )}
 
@@ -812,6 +1029,7 @@ export default function Slice2App() {
                 demo={demo}
                 go={(next) => go(next as Screen)}
                 afterPreview={<PalettePreview picks={picks} />}
+                initialDump={pendingDump}
               />
             )}
 

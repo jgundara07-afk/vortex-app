@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import PointAnnotate from './PointAnnotate.tsx';
+import type { AppShot } from './annotate.ts';
 import type { Answers, ClarityItem, RubricScore, TasteCard } from './designEngine.ts';
 import type { BuildEvent, BuildHistoryEntry, BuildResult, LaneInfo, RestoreResult } from './desktop.ts';
 import { DEMO_BUILD_DIFF, diffCounts, type DemoDiff } from './demoFixtures.ts';
@@ -26,6 +28,10 @@ export interface BuildFlowProps {
   demo: boolean;
   go: (screen: BuildScreen | 'plan' | 'design') => void;
   afterPreview: ReactNode;
+  /** Screenshot of the built app for point annotate. Null when no screenshot can be taken here. */
+  appShot?: AppShot | null;
+  appShotLoading?: boolean;
+  onUseNotes?: (text: string) => void;
 }
 
 export const BUILD_LINES_DEMO = [
@@ -74,7 +80,7 @@ function buildExportContent(tool: 'codex' | 'claude' | 'opencode'): { file: stri
 }
 
 export default function BuildFlow(props: BuildFlowProps) {
-  const { screen, pro, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview } = props;
+  const { screen, pro, idea, answers, readback, clarity, designMd, plan, nextSteps, selectedTaste, rubric, folder, demo, go, afterPreview, appShot = null, appShotLoading = false, onUseNotes } = props;
   const bridge = typeof window !== 'undefined' ? window.vortexDesktop?.build : undefined;
   const [lanes, setLanes] = useState<Record<string, LaneInfo>>(DEMO_LANES);
   const [lane, setLane] = useState('opencode');
@@ -360,6 +366,15 @@ export default function BuildFlow(props: BuildFlowProps) {
               <p className="s0-note">Prompt file: <code>.vortex/VORTEX-PROMPT.md</code> · Design file: <code>.vortex/DESIGN.md</code> · Snapshot: <code>{manifest?.turn || 'turn-001'}</code> {manifest?.snapshotId ? `(${manifest.snapshotId})` : ''}</p>
             )}
           </div>
+
+          {screen === 'checkpoint' && onUseNotes && (
+            <PointAnnotate
+              shot={appShot}
+              loading={appShotLoading}
+              unavailableNote="The screenshot of your app appears in the desktop window after the first build. In this browser preview no screenshot can be taken."
+              onUseNotes={onUseNotes}
+            />
+          )}
 
           {screen === 'sendback' && (
             <div className="s0-panel">

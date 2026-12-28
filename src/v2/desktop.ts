@@ -1,4 +1,5 @@
 // Desktop shell context for the Vortex window (Tauri primary, Electron fallback).
+import type { AppShot } from './annotate.ts';
 // The CLI passes idea, folder, tool and out folder at launch. Nothing is sent from here.
 
 export type DesktopShell = 'tauri' | 'electron-fallback' | 'browser';
@@ -74,6 +75,12 @@ export interface BuildBridge {
   onEvent: (handler: (event: BuildEvent) => void) => () => void;
 }
 
+export interface DoctorResponse {
+  ok: boolean;
+  rows: Array<{ name: string; status: string; detail: string; fix?: string }>;
+  error?: string;
+}
+
 interface DesktopBridge {
   idea?: string;
   cwd?: string;
@@ -83,6 +90,10 @@ interface DesktopBridge {
   canCancel?: boolean;
   cancel?: () => void;
   saveDesign?: (markdown: string) => Promise<{ ok: boolean; path?: string; error?: string }>;
+  /** Plain doctor rows for the Settings screen (desktop window only). */
+  doctor?: () => Promise<DoctorResponse>;
+  /** Screenshot of the built app plus its real element boxes (desktop window only). */
+  appShot?: (projectDir: string) => Promise<AppShot>;
   build?: BuildBridge;
 }
 

@@ -21,6 +21,8 @@ contextBridge.exposeInMainWorld('vortexDesktop', {
   canCancel: true,
   cancel: () => ipcRenderer.send('vortex:cancel'),
   saveDesign: (markdown) => ipcRenderer.invoke('vortex:save-design', markdown),
+  doctor: () => ipcRenderer.invoke('vortex:doctor'),
+  appShot: (projectDir) => ipcRenderer.invoke('vortex:app-shot', projectDir),
   build: {
     lanes: (customCommand) => ipcRenderer.invoke('vortex:build-lanes', customCommand || ''),
     start: (request) => ipcRenderer.invoke('vortex:build-start', request),
