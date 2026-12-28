@@ -1,7 +1,7 @@
 {
   "oracle": "design-library-slice4",
-  "passed": 30,
-  "total": 30,
+  "passed": 31,
+  "total": 31,
   "failed": 0,
   "checks": [
     {
@@ -138,6 +138,11 @@
       "name": "live interaction evidence records lock-safe repair, anchor derivation, locked describe/extract, upload, limited refusal/restore, exports and apply",
       "pass": true,
       "detail": "repairOk=false, anchors=Custom anchors palette (ground), upload=Extracted palette (upload-sample.png: 32 colour clusters)"
+    },
+    {
+      "name": "committed live probe script and deterministic Slice 3 oracle outputs exist",
+      "pass": true,
+      "detail": "scripts/slice4-live-probe.mjs (CLI run not verified here: browser libglib missing in VM)"
     },
     {
       "name": "palette studio component carries search, filters, surface, anchors, modes, harmony, repair, lock, limited, export and apply hooks",

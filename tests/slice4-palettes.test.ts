@@ -285,6 +285,8 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
     expect(source).toContain('editedAnchors');
     expect(source).toContain('Derived remaining roles from');
     expect(source).toContain('preserveLocks');
+    expect(source).toContain('function leaveLimited');
+    expect(source).toContain('snapshot ?? current');
   });
 });
 

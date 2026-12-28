@@ -347,7 +347,8 @@ let userReferenceCounter = 0;
 export function handleUserReference(input: { mode: 'upload' | 'link' | 'paste-image' | 'named' | 'described'; value: string; fileName?: string }): { ok: boolean; label: string; record: ReferenceRecord | null; error?: string } {
   const value = (input.value ?? '').trim();
   const now = '2026-12-28';
-  const makeId = (prefix: string) => `user-reference:${prefix}:${Date.now().toString(36)}:${(userReferenceCounter += 1)}`;
+  // Deterministic per input and call order so rerunning the oracle does not dirty tracked evidence.
+  const makeId = (prefix: string) => `user-reference:${prefix}:${hash64(`${input.mode}:${value}:${input.fileName ?? ''}:${prefix}`).slice(0, 7)}:${(userReferenceCounter += 1)}`;
   const makeRecord = (prefix: string, name: string, rightsClass: ReferenceRightsClass, exportable: boolean, preview: string, traitToTake: string, rightsStatus: ReferenceRecord['rightsStatus'], label: string): ReferenceRecord => {
     const id = makeId(prefix);
     return {

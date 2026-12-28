@@ -11,7 +11,7 @@ Status: **100% of declared functional Slice 4 scope delivered after verifier rep
 | Core palette APIs | 13 | 13 (`filterPalettePresets`, `customAnchorsPalette`, `describePaletteText`, `extractPalette`, `mixPalettes`, `buildHarmonyVariants`, `repairContrast`, `limitedPaletteMode`, `exportPaletteTokens`, `paletteStateFromColors`, `assignPaletteRole`, `togglePaletteLock`, `buildPaletteOptions`) |
 | Studio modes in UI | 5 | 5 (preset, custom, describe, extract, mix) + custom anchors, harmony, limited |
 | Library manifest | palettes 113 current / 100 quality-gated / 100 pilot | summary 638 current / 589 quality-gated / 679 pilot |
-| Slice 4 oracle | 30 checks passed | 30 |
+| Slice 4 oracle | 31 checks passed | 31 |
 | Regression suite | 504 tests passed | 504 (50 files) |
 | Live screenshots | 4 PNGs, unique hashes | 1440×900, 375×812, plus both full-page |
 | Taste approval | 0 | 50 (asynchronous, non-blocking; not filled) |
@@ -25,12 +25,12 @@ Status: **100% of declared functional Slice 4 scope delivered after verifier rep
 - Palette studio supports the real Chair & Comb booking surface (ground, surface, panel, ink, soft, accent CTA, 6 swatches), locking, role hex edit, repair, harmony, limited mode, export and Apply to build.
 - Live browser probes observed: 100 presets; search `brass` returns 10 and selects Brass & Ink; locking ground+accent then setting accent `#F1E5D0` on light Parchment & Tea makes repair return **unresolved 1 pair** with ground/accent unchanged; limited mode with only surface locked refuses and reports **nothing was changed**; with locks removed limited succeeds to 3 colours and unchecking restores the full palette; CSS/JSON export parse; describe/extract/mix labels update; Apply to build updates the applied pill. 0 page errors.
 - Screenshots in `docs/design-library/screenshots/`: `slice4-palettes-1440.png` (1440×900), `slice4-palettes-375.png` (375×812, scrolled to the studio), plus full-page `-1440-full.png` (1425×2246) and `-375-full.png` (360×3288); hashes unique; evidence in `docs/design-library/slice4-evidence.json` (desktop scrollWidth 1425 ≤ 1440, mobile 360 ≤ 375, overflow false, errors []).
-- Slice 4 oracle `scripts/design-library-slice4-oracle.mjs` 30/30 after the repair pass; output `slice4-oracle.json` / `slice4-oracle.txt`. Slice 3 oracle refreshed to manifest 638/589 and stays 38/38.
+- Slice 4 oracle `scripts/design-library-slice4-oracle.mjs` 31/31 after the second repair pass; output `slice4-oracle.json` / `slice4-oracle.txt`. Slice 3 oracle refreshed to manifest 638/589 and stays 38/38.
 - Slice 1/2 tests updated for new truth (palettes 113/100, summary 638/589; completion failures now only components, imagery and pilot remainder).
 
 ## In progress
 
-- Independent blind audit of `af60cdb` completed (`SLICE4-VERIFIER.md`); repair rows R4-01 through R4-07 fixed and live-probed, R4-08 (duplicate palette engines, monolith panel, source-string UI tests) remains partial and disclosed. Focused re-audit of the repair commit requested after push.
+- Independent blind audit of `af60cdb` completed (`SLICE4-VERIFIER.md`); repair rows R4-01 through R4-07 fixed and live-probed, R4-08 (duplicate palette engines, monolith panel, source-string UI tests) remains partial and disclosed. Focused re-audit of `c0f6783` confirmed R4-01..R4-07 fixed and R4-08 partial; it found R4-09 (limited UI stale state, fixed and live-probed), R4-10 (Slice 3 oracle dirtying, fixed deterministic), R4-11 (probe script committed, CLI-unverified in VM), R4-12 (doc check number fixed), R4-13 (edit-role now enters custom mode), R4-14 (limited refusal is honest metadata, disclosed).
 - Taste approval remains pending with Jatin (0/50) — asynchronous, not a blocker.
 
 ## Blocked
@@ -55,7 +55,7 @@ npx vitest run tests/design-library-slice1.test.ts tests/design-library-slice2.t
 npm test
   exit 0 — 50 files, 504 tests passed
 node --experimental-strip-types scripts/design-library-slice4-oracle.mjs
-  exit 0 — SLICE4 ORACLE PASS 30/30 (both before and after repair)
+  exit 0 — SLICE4 ORACLE PASS 31/31 after second repair
 node --experimental-strip-types scripts/design-library-slice3-oracle.mjs
   exit 0 — SLICE3 ORACLE PASS 38/38
 ```
@@ -69,8 +69,9 @@ Screenshot hashes (sha256 prefix): 1440 `cb66350e9fa30b2f`, 375 `1cea516a109a302
 3. **Presets are authored procedural data**, not externally curated or rights-led acquisitions; they are quality-gated against contrast and the option quality gate, not user-tested taste.
 4. **Extract upload was exercised in the repair pass**: live probe uploaded `upload-sample.png` and got 32 colour clusters with locked ground preserved; the earlier stale limit was removed.
 5. **Describe word matching was repaired**: non-overlapping spans now give `Described palette: deep red, paper, black` with ink `#121212`.
-6. **R4-08 design debt remains partial**: two palette engines still duplicate colour math/describe/extract (`compiler/palette.ts`, `designLibrary/slice4Palettes.ts`), `PaletteStudioPanel` is a large monolith, and no automated DOM/Playwright test suite exists for the Slice 4 UI (browser interaction evidence is recorded, not CI).
-7. **Delta file not read this turn**: `DESIGN-LIBRARY-COMPLETION-DELTA.md` was not present on the filesystem (noted in the prior slice too); Slice 4 scope came from the user message, not a fresh read of the delta.
+6. **R4-08/R4-11 design and reproducibility debt remains partial**: two palette engines still duplicate colour math/describe/extract (`compiler/palette.ts`, `designLibrary/slice4Palettes.ts`), `PaletteStudioPanel` is a large monolith, no automated DOM/Playwright test runs in CI, and the committed probe script `scripts/slice4-live-probe.mjs` was syntax-checked but not CLI-run in this VM (Playwright Chromium is missing `libglib-2.0.so.0`); the live transcript was produced through the preview browser.
+7. **R4-14 limited refusal is metadata**: when locked roles force more than 3 colours, the compiler keeps all locked colours exact, sets `paletteStudio.limited=false`, records `limitNote`, and callers that ignore the studio metadata still receive a 4+ colour palette; no silent limit claim is made.
+8. **Delta file not read this turn**: `DESIGN-LIBRARY-COMPLETION-DELTA.md` was not present on the filesystem (noted in the prior slice too); Slice 4 scope came from the user message, not a fresh read of the delta.
 
 ## Verifier repair pass (after audit of `af60cdb`)
 

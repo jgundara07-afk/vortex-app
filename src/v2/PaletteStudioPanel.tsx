@@ -115,11 +115,21 @@ export default function PaletteStudioPanel({
     setExportText('');
   }
 
-  function updateRole(role: PaletteRole, hex: string) {
-    setState((current) => assignPaletteRole(current, role, hex));
-    setEditedAnchors((current) => current.includes(role) ? current : [...current, role]);
-    setRepairResult(null);
+  // Any edit or non-limited action leaves limited mode cleanly: no stale snapshot or stale note survives.
+  function leaveLimited() {
+    const snapshot = preLimitedRef.current;
+    preLimitedRef.current = null;
     setLimitedOn(false);
+    setLimitedNote('');
+    return snapshot;
+  }
+
+  function updateRole(role: PaletteRole, hex: string) {
+    const snapshot = leaveLimited();
+    setState((current) => assignPaletteRole(snapshot ?? current, role, hex));
+    setEditedAnchors((current) => current.includes(role) ? current : [...current, role]);
+    setMode('custom');
+    setRepairResult(null);
   }
 
   // Keep locked roles exact after describe/extract and let repair report any conflict instead of hiding it.
@@ -130,9 +140,11 @@ export default function PaletteStudioPanel({
   }
 
   function runRepair(useZeroLocks = false) {
+    const snapshot = leaveLimited();
     const locks = useZeroLocks ? [] : lockedRoles;
-    const result = repairContrast(colors, locks);
-    setState((current) => paletteStateFromColors(result.colors, current.ground.source, locks));
+    const baseColors = snapshot ? colorsFromPaletteState(snapshot) : colors;
+    const result = repairContrast(baseColors, locks);
+    setState((current) => paletteStateFromColors(result.colors, snapshot?.ground.source ?? current.ground.source, locks));
     setRepairResult(result);
     setExportText('');
   }
@@ -143,8 +155,10 @@ export default function PaletteStudioPanel({
       setDescribeNote('Edit at least one role hex, or lock a role, before deriving the other roles from anchors.');
       return;
     }
+    const snapshot = leaveLimited();
+    const baseColors = snapshot ? colorsFromPaletteState(snapshot) : colors;
     const anchors: Partial<PaletteColors> = {};
-    for (const role of anchorRoles) anchors[role] = colors[role];
+    for (const role of anchorRoles) anchors[role] = baseColors[role];
     const result = customAnchorsPalette(anchors, selectedPreset.colors, { lockedRoles });
     setState(paletteStateFromColors(result.colors, 'custom-anchors', lockedRoles));
     setEditedAnchors(anchorRoles);
@@ -157,6 +171,7 @@ export default function PaletteStudioPanel({
   }
 
   function runDescribe() {
+    leaveLimited();
     const result = describePaletteText(describeText, selectedPreset.colors);
     const repaired = preserveLocks(result.colors);
     setState(paletteStateFromColors(repaired.colors, 'describe', lockedRoles));
@@ -170,6 +185,7 @@ export default function PaletteStudioPanel({
   }
 
   function runExtractPixels(pixels: number[], imageName: string) {
+    leaveLimited();
     const result = extractPalette(pixels, imageName, selectedPreset.colors);
     const repaired = preserveLocks(result.colors);
     setState(paletteStateFromColors(repaired.colors, `extract:${imageName}`, lockedRoles));
@@ -205,6 +221,7 @@ export default function PaletteStudioPanel({
   }
 
   function runMix() {
+    leaveLimited();
     const a = palettePresetById(mixA) ?? first;
     const b = palettePresetById(mixB) ?? presets[9];
     const result = mixPalettes(a.colors, b.colors, mixRatio / 100, lockedRoles);
@@ -219,6 +236,7 @@ export default function PaletteStudioPanel({
   }
 
   function applyHarmony() {
+    leaveLimited();
     const variant = harmonyVariants.find((item) => item.id === harmony);
     if (!variant) return;
     setState(paletteStateFromColors(variant.colors, `harmony:${variant.id}`, lockedRoles));

@@ -99,5 +99,21 @@
       "name": "slice4-palettes-375.png",
       "bytes": 62624
     }
-  ]
+  ],
+  "limitedEditExit": {
+    "surfaceBefore": "#FBF7F4",
+    "limitedSurface": "#F5EDE6",
+    "afterEdit": {
+      "surface": "#FBF7F4",
+      "accent": "#0E7490",
+      "checked": false,
+      "notePresent": 0
+    },
+    "secondOn": "#F5EDE6",
+    "secondOff": {
+      "surface": "#FBF7F4",
+      "checked": false
+    },
+    "expectedRestore": true
+  }
 }
