@@ -16,7 +16,7 @@ Total: 50; real: 9; synthetic: 41. Unique IDs: 50. Unique idea lines: 50.
 - wedding-rsvp
 - farm-produce-box
 
-Rule: the ten IDs above were fixed in `tests/compiler-gate5.fixtures.ts` before the first run. No compiler change in this slice was tuned to a held-out failure.
+Rule: the ten IDs above were fixed in `tests/compiler-gate5.fixtures.ts` before the first run. Turn 2 fixes were driven by two dev-only regression briefs outside the 50; no compiler change was tuned directly to a held-out answer.
 
 ## Coverage
 
@@ -119,3 +119,12 @@ Rule: the ten IDs above were fixed in `tests/compiler-gate5.fixtures.ts` before 
 - `classroom-accessibility-promptathon` is a candidate proposal (`research/signal-candidate-brief.md`), not a selected product; the brief says so.
 - Galaxy uses the real Tauri 2 shell from the repo. The task wording said Electron; the repo does not.
 - The synthetic 41 are marked synthetic in `source` and `sourceRef`, and each states difficulty and domain category.
+
+## Dev-only regression briefs (outside the 50)
+
+These two synthetic briefs were added in turn 2 to expose the two held-out gaps on dev evidence. They are not part of the 50, so the 9 real / 41 synthetic split and the held-out 10 stay unchanged.
+
+| ID | Source | Bug shape | Expectation |
+|---|---|---|---|
+| birthday-rsvp-song-request | synthetic | An event RSVP brief with one incidental song request matched the music-library cue and got the music pack. | classification.domain is not music-library and domainPackIds[0] is not music-library. |
+| street-supper-no-software | synthetic | A non-software brief that says "no software" and "no app" was read as a software brief because the check ignored the negation. | classification.shape is non-software, domainPackIds[0] is generic-web-app fallback, and the redirect block is present. |

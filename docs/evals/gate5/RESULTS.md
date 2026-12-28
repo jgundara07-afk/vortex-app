@@ -2,7 +2,7 @@
 
 Lane: off. Built from Vortex rules. No model lane ran.
 
-Seed: 20261228. Two full runs. Run 1 hash: `ae09aac8792e427a37b7133ff1b1b92c7bc331c64ecb48a7bc4baa33f09ea86d`. Run 2 hash: `ae09aac8792e427a37b7133ff1b1b92c7bc331c64ecb48a7bc4baa33f09ea86d`. Identical: **yes**.
+Seed: 20261228. Two full runs. Run 1 hash: `0f4d681ce3748fb82a14d0e01a185839723657c941297335886b51dfa36b1f09`. Run 2 hash: `0f4d681ce3748fb82a14d0e01a185839723657c941297335886b51dfa36b1f09`. Identical: **yes**.
 
 Score formula: `70 * (existing gates passed / existing gates total) + 30 * (judge rules passed / 6)`. Pass needs every existing gate and all six judge rules.
 
@@ -25,18 +25,20 @@ None. All 50 briefs pass every existing gate and all six judge rules in both run
 
 ## Held-out 10
 
-| Brief | Source | Domain | Score | Pass | Failed gates | Failed rules |
-|---|---|---|---:|---|---|---|
-| architecture-studio-portfolio | synthetic | portfolio | 100 | PASS | none | none |
-| community-cookbook | synthetic | recipe box | 100 | PASS | none | none |
-| community-garden-supper | synthetic | non-software | 100 | PASS | none | none |
-| fantasy-series-tracker | synthetic | reading tracker | 100 | PASS | none | none |
-| farm-produce-box | synthetic | marketplace | 100 | PASS | none | none |
-| radio-station-library | synthetic | music library | 100 | PASS | none | none |
-| spelling-bee-game | synthetic | game | 100 | PASS | none | none |
-| tattoo-studio-booking | synthetic | booking | 100 | PASS | none | none |
-| volunteer-shift-board | synthetic | team board | 100 | PASS | none | none |
-| wedding-rsvp | synthetic | event | 100 | PASS | none | none |
+| Brief | Source | Domain |Classification | Gates | Score | Pass | Failed gates | Failed rules |
+|---|---|---|---|---:|---:|---|---|---|
+| architecture-studio-portfolio | synthetic | portfolio | portfolio-content/crud-app -> generic-web-app (fallback) | 28/28 | 100 | PASS | none | none |
+| community-cookbook | synthetic | recipe box | creative-editor/editor -> generic-web-app (fallback) | 28/28 | 100 | PASS | none | none |
+| community-garden-supper | synthetic | non-software | non-software/non-software -> generic-web-app (fallback) | 18/18 | 100 | PASS | none | none |
+| fantasy-series-tracker | synthetic | reading tracker | productivity-tracker/tracker -> generic-web-app (fallback) | 28/28 | 100 | PASS | none | none |
+| farm-produce-box | synthetic | marketplace | commerce-store/storefront -> generic-web-app (fallback) | 28/28 | 100 | PASS | none | none |
+| radio-station-library | synthetic | music library | music-library/player -> music-library | 28/28 | 100 | PASS | none | none |
+| spelling-bee-game | synthetic | game | generic-web-app/crud-app -> generic-web-app (fallback) | 29/29 | 100 | PASS | none | none |
+| tattoo-studio-booking | synthetic | booking | booking-service/workflow -> booking-service | 28/28 | 100 | PASS | none | none |
+| volunteer-shift-board | synthetic | team board | productivity-tracker/tracker -> generic-web-app (fallback) | 28/28 | 100 | PASS | none | none |
+| wedding-rsvp | synthetic | event | productivity-tracker/tracker -> generic-web-app (fallback) | 28/28 | 100 | PASS | none | none |
+
+Before/after details for the two turn 2 fixes are in `HELDOUT-BEFORE-AFTER.md`.
 
 ## Real briefs
 
@@ -68,7 +70,7 @@ None. All 50 briefs pass every existing gate and all six judge rules in both run
 | class-reading-log | synthetic | reading tracker | Pro | multi-user | dashboard-analytics/dashboard -> generic-web-app (fallback) | minimal-utility | 100 | 28/28 | 6/6 | PASS |
 | clinic-appointment-booking | synthetic | booking | Pro | multi-user | booking-service/workflow -> booking-service | dark-calm | 100 | 28/28 | 6/6 | PASS |
 | community-cookbook | synthetic | recipe box | Builder | multi-user | creative-editor/editor -> generic-web-app (fallback) | editorial-paper | 100 | 28/28 | 6/6 | PASS |
-| community-garden-supper | synthetic | non-software | Beginner | single-user | social-community/feed -> generic-web-app (fallback) | handmade | 100 | 28/28 | 6/6 | PASS |
+| community-garden-supper | synthetic | non-software | Beginner | single-user | non-software/non-software -> generic-web-app (fallback) | handmade | 100 | 18/18 | 6/6 | PASS |
 | conference-speaker-schedule | synthetic | event | Pro | multi-user | creative-editor/editor -> generic-web-app (fallback) | retro-computer | 100 | 28/28 | 6/6 | PASS |
 | developer-portfolio | synthetic | portfolio | Builder | single-user | portfolio-content/crud-app -> generic-web-app (fallback) | minimal-utility | 100 | 28/28 | 6/6 | PASS |
 | docs-link-checker-cli | synthetic | developer tool | Builder | single-user | developer-tool/workflow -> generic-web-app (fallback) | retro-computer | 100 | 28/28 | 6/6 | PASS |
@@ -102,7 +104,7 @@ None. All 50 briefs pass every existing gate and all six judge rules in both run
 | tutoring-slot-booking | synthetic | booking | Builder | single-user | booking-service/workflow -> booking-service | editorial-paper | 100 | 28/28 | 6/6 | PASS |
 | volunteer-shift-board | synthetic | team board | Builder | multi-user | productivity-tracker/tracker -> generic-web-app (fallback) | bright-playful | 100 | 28/28 | 6/6 | PASS |
 | vortex-compiler | real | developer tool | Pro | single-user | developer-tool/workflow -> generic-web-app (fallback) | default-clean | 100 | 27/27 | 6/6 | PASS |
-| wedding-rsvp | synthetic | event | Beginner | multi-user | music-library/player -> music-library | editorial-paper | 100 | 28/28 | 6/6 | PASS |
+| wedding-rsvp | synthetic | event | Beginner | multi-user | productivity-tracker/tracker -> generic-web-app (fallback) | editorial-paper | 100 | 28/28 | 6/6 | PASS |
 | wii-portfolio | real | portfolio | Builder | single-user | portfolio-content/crud-app -> generic-web-app (fallback) | default-clean | 100 | 27/27 | 6/6 | PASS |
 | workout-plan-log | synthetic | health | Beginner | single-user | health-fitness/crud-app -> generic-web-app (fallback) | bright-playful | 100 | 28/28 | 6/6 | PASS |
 | zotchella-planning | real | event | Builder | multi-user | productivity-tracker/tracker -> generic-web-app (fallback) | default-clean | 100 | 27/27 | 6/6 | PASS |

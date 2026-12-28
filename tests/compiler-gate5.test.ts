@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compileFlow, extractBans, judgeCompiled, lintPromptText } from '../src/compiler/index.ts';
-import { CORPUS_BRIEFS, GATE5_SEED, HELD_OUT_IDS, REAL_BRIEFS, SYNTHETIC_BRIEFS } from './compiler-gate5.fixtures.ts';
+import { CORPUS_BRIEFS, DEV_REGRESSION_BRIEFS, GATE5_SEED, HELD_OUT_IDS, REAL_BRIEFS, SYNTHETIC_BRIEFS } from './compiler-gate5.fixtures.ts';
 
 const byId = (id: string) => CORPUS_BRIEFS.find((b) => b.id === id)!;
 
@@ -93,6 +93,35 @@ describe('Gate 5 defects fixed from the 50 briefs', () => {
     expect(extractBans(byId('galaxy-music-library').input.answers.antiVision!)).toContain('auto-delete');
   });
 
+  it('turn 2 dev regressions: an incidental song request does not make an RSVP a music library, and "no software" stays non-software', () => {
+    expect(DEV_REGRESSION_BRIEFS).toHaveLength(2);
+    for (const d of DEV_REGRESSION_BRIEFS) {
+      expect(d.brief.source).toBe('synthetic');
+      expect(d.brief.heldOut).toBe(false);
+      expect(CORPUS_BRIEFS.some((b) => b.id === d.brief.id)).toBe(false);
+    }
+    const birthday = compileFlow(DEV_REGRESSION_BRIEFS[0].brief.input);
+    expect(birthday.graph.classification.domain).not.toBe('music-library');
+    expect(birthday.graph.domainPackIds).not.toContain('music-library');
+    expect(birthday.lint.pass).toBe(true);
+    const supper = compileFlow(DEV_REGRESSION_BRIEFS[1].brief.input);
+    expect(supper.graph.classification.shape).toBe('non-software');
+    expect(supper.graph.domainPackIds).toEqual(['generic-web-app']);
+    expect(supper.graph.outputs.promptMd).toMatch(/redirect block/i);
+    expect(supper.graph.outputs.promptMd).toMatch(/not a software idea/i);
+    expect(supper.lint.pass).toBe(true);
+    // Same shapes now hold on the held-out briefs, though the fixes were driven by the dev briefs above.
+    const wedding = compileFlow(byId('wedding-rsvp').input);
+    expect(wedding.graph.classification.domain).not.toBe('music-library');
+    expect(wedding.graph.domainPackIds).toEqual(['generic-web-app']);
+    const garden = compileFlow(byId('community-garden-supper').input);
+    expect(garden.graph.classification.shape).toBe('non-software');
+    expect(garden.graph.outputs.promptMd).toMatch(/redirect block/i);
+    // Positive software wording still blocks the non-software redirect.
+    const positive = compileFlow({ ...DEV_REGRESSION_BRIEFS[1].brief.input, answers: { ...DEV_REGRESSION_BRIEFS[1].brief.input.answers, anythingElseSpecific: 'Real-world event; a small website and an app are required.' } });
+    expect(positive.graph.classification.shape).not.toBe('non-software');
+  });
+
   it('each judge rule catches its negative control', () => {
     const b = byId('galaxy-music-library');
     const base = compileFlow(b.input);
@@ -119,7 +148,7 @@ describe('Gate 5 defects fixed from the 50 briefs', () => {
 describe('Gate 5 artifacts', () => {
   it('writes the corpus, judge calibration, two-run stability and every failure by name', () => {
     const root = join(process.cwd(), 'docs', 'evals', 'gate5');
-    for (const file of ['CORPUS.md', 'CALIBRATION.md', 'RESULTS.md', 'RESULTS.json', 'corpus.json']) {
+    for (const file of ['CORPUS.md', 'CALIBRATION.md', 'RESULTS.md', 'RESULTS.json', 'corpus.json', 'DEV-REGRESSIONS.md', 'HELDOUT-BEFORE-AFTER.md', 'turn1-results.json']) {
       expect(existsSync(join(root, file)), file).toBe(true);
     }
     const results = JSON.parse(readFileSync(join(root, 'RESULTS.json'), 'utf8'));
@@ -140,6 +169,16 @@ describe('Gate 5 artifacts', () => {
     expect(results.negativeControls.every((n: { caught: boolean }) => n.caught)).toBe(true);
     expect(results.calibration).toHaveLength(6);
     expect(results.calibration.every((c: { pass: boolean }) => c.pass)).toBe(true);
+    expect(results.devRegressions).toHaveLength(2);
+    expect(results.devRegressions.every((d: { source: string; inCorpus: boolean; heldOut: boolean; expectationMet: boolean; pass: boolean }) => d.source === 'synthetic' && !d.inCorpus && !d.heldOut && d.expectationMet && d.pass)).toBe(true);
+    expect(results.heldOutBeforeAfter).toHaveLength(10);
+    expect(results.heldOutBeforeAfter.every((r: { before: { score: number } | null; after: { score: number; pass: boolean } | null }) => r.before?.score === 100 && r.after?.score === 100 && r.after?.pass === true)).toBe(true);
+    expect(results.heldOutBeforeAfter.filter((r: { scoreChanged: boolean }) => r.scoreChanged)).toEqual([]);
+    const changed = Object.fromEntries(results.heldOutBeforeAfter.filter((r: { classificationChanged: boolean }) => r.classificationChanged).map((r: { id: string; before: { domain: string; shape: string; pack: string }; after: { domain: string; shape: string; pack: string } }) => [r.id, r]));
+    expect(changed['wedding-rsvp'].before.pack).toBe('music-library');
+    expect(changed['wedding-rsvp'].after.pack).toBe('generic-web-app');
+    expect(changed['community-garden-supper'].before.shape).toBe('feed');
+    expect(changed['community-garden-supper'].after.shape).toBe('non-software');
     const md = readFileSync(join(root, 'RESULTS.md'), 'utf8');
     expect(md).toContain('Built from Vortex rules. No model lane ran.');
     expect(md).toContain('All 50 briefs pass');

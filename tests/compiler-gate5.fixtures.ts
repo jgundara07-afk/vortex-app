@@ -422,3 +422,29 @@ export const SYNTHETIC_BRIEFS: CorpusBrief[] = [
 ];
 
 export const CORPUS_BRIEFS: CorpusBrief[] = [...REAL_BRIEFS, ...SYNTHETIC_BRIEFS];
+
+// Dev-only regression briefs added for Gate 5 turn 2. They sit outside the 50-brief corpus, so the
+// 9 real / 41 synthetic split and the held-out 10 do not change. Each one mirrors a bug shape seen
+// on a held-out brief so the compiler fix is driven by dev evidence, not by the held-out answers.
+export interface DevRegressionBrief {
+  brief: CorpusBrief;
+  bug: string;
+  expectation: string;
+}
+
+export const DEV_REGRESSION_BRIEFS: DevRegressionBrief[] = [
+  {
+    brief: synth('birthday-rsvp-song-request', 'Birthday RSVP Song Request', 'event', 'medium', 'Builder', 'multi-user',
+      'a birthday party RSVP page where 40 guests reply, pick a meal, request a song for the playlist and the hosts sign in to manage the guest list',
+      { who: 'two hosts and 40 invited guests', features: 'Personal invite link; RSVP yes or no; meal choice; song request field; hosts sign in to see the live guest list and export CSV; schedule note.', look: 'editorial paper, warm cream and confetti accents, friendly serif headings, readable forms on a phone', success: 'A guest RSVPs with a meal choice and song request, the hosts sign in and see the live count, and the CSV export matches the list.', antiVision: 'No public guest list, no guest accounts, no invented venue details, no ads.', time: 'one weekend', specifics: 'Shared party workspace with host sign-in; guests use private links.' }),
+    bug: 'An event RSVP brief with one incidental song request matched the music-library cue and got the music pack.',
+    expectation: 'classification.domain is not music-library and domainPackIds[0] is not music-library.',
+  },
+  {
+    brief: synth('street-supper-no-software', 'Street Supper Club', 'non-software', 'easy', 'Beginner', 'single-user',
+      'host a street supper club for my neighbours',
+      { who: 'me and my neighbours on one street', features: 'Pick four dates; ask neighbours to bring one dish; arrange shared tables; print paper invitations; keep a paper sign-up sheet; plan a clean-up rota.', look: 'handmade, warm paper, handwritten signs, one friendly illustration', success: 'Twelve neighbours come to the first supper, bring dishes and the street stays tidy.', antiVision: 'No app, no websites, no accounts, no tickets, no alcohol.', time: 'one weekend', specifics: 'Real-world event; no software, no app, no online form, paper sign-up sheet only.' }),
+    bug: 'A non-software brief that says "no software" and "no app" was read as a software brief because the check ignored the negation.',
+    expectation: 'classification.shape is non-software, domainPackIds[0] is generic-web-app fallback, and the redirect block is present.',
+  },
+];

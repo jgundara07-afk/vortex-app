@@ -11,7 +11,7 @@ export const SHIPPED_STYLE_PACKS = ['pixel-16bit', 'red-black-beige', 'analog-ha
 
 const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[] }> = [
   { id: 'learning-game', patterns: [/\bteach|learn|study|study\w*|lesson|tutor|educat\w*|quiz\w*\b/i, /\b(game|playable|arcade|quest|level)\b/i] },
-  { id: 'music-library', patterns: [/\b(music library|playlist|albums?|songs?|mp3|flac|lossless|audio files?|audio tracks?|vinyl rips?|play counts?|mini-player|gapless|crossfade)\b/i], negatives: [/\bteach|learning game\b|music theory\b/i] },
+  { id: 'music-library', patterns: [/\b(music library|audio library|music player|local music|mp3|flac|lossless|audio files?|audio tracks?|vinyl rips?|play counts?|track plays?|mini-player|gapless|crossfade)\b/i], negatives: [/\bteach|learning game\b|music theory\b/i] },
   { id: 'booking-service', patterns: [/\b(book(?:ing)?\s+(?:page|system|site|form|link|app|flow|software)|appointments?|salon|barber|reservations?|no[- ]shows?|double[- ]book(?:ing|ed)?|reschedul(?:e|ing)|cancel or reschedule|book a (?:chair|slot|session|table|room|class|appointment)|reserve (?:a |the )?(?:slot|court|room|chair|table)|request (?:a )?(?:chair|slot|appointment)|availability rules|open slots?)\b/i], negatives: [/\bteach|learning game\b/i] },
   { id: 'commerce-store', patterns: [/\b(store|shop|commerce|checkout|cart|sells?|ceramics|storefront|products? (?:for sale|catalog|catalogue|page|shop|store))\b/i], negatives: [/\bbooking|appointment|barber|salon|reservation\b/i] },
   { id: 'dashboard-analytics', patterns: [/\b(dashboard|analytics|metrics|chart|sales report|kpi)\b/i] },
@@ -44,6 +44,9 @@ const SHAPE_RULES: Array<{ id: string; patterns: RegExp[] }> = [
 // Software artifact words. A brief without any of these, and with a real-world activity
 // or place, is a non-software idea and gets a redirect block, never a fake app.
 const SOFTWARE_WORDS = /\b(app|application|website|web app|web site|site|platform|tool|game|software|system|dashboard|tracker|editor|player|reader|bot|portal|saas|cli|api|service booking|booking system|booking page|online|digital|database|program)\b/i;
+// A negated software word ("no software", "no app", "no online form") says the idea is not software.
+// Remove negated phrases before the software-word check so a negation cannot invert the result.
+const NEGATED_SOFTWARE = /\b(?:no|not|never|without|avoid|do not|don't)\s+(?:a\s+|an\s+|any\s+)?(?:software|apps?|applications?|websites?|web apps?|web sites?|sites?|platforms?|tools?|games?|systems?|dashboards?|trackers?|editors?|players?|readers?|bots?|portals?|saas|cli|apis?|online|digital|databases?|programs?|service booking|booking systems?|booking pages?)\b/gi;
 const NON_SOFTWARE_CUES: RegExp[] = [
   /\b(open|start|run|launch|plan|organi[sz]e|host)\s+(a|an|my|our|the)\s+(cinema|film club|film night|cinema night|caf[eé]|restaurant|bakery|bookshop|bookstore|community garden|street party|market stall|supper club|reading group|walking group|repair caf[eé])\b/i,
   /\b(non[- ]software|not (?:a )?software|physical (?:business|product|event)|real[- ]world event)\b/i,
@@ -53,7 +56,8 @@ const NON_SOFTWARE_CUES: RegExp[] = [
 export function isNonSoftware(fullText: string): boolean {
   const text = fullText.replace(/\s+/g, ' ').trim();
   if (!text) return false;
-  if (SOFTWARE_WORDS.test(text)) return false;
+  const withoutNegatedSoftware = text.replace(NEGATED_SOFTWARE, ' ');
+  if (SOFTWARE_WORDS.test(withoutNegatedSoftware)) return false;
   return NON_SOFTWARE_CUES.some((pattern) => pattern.test(text));
 }
 

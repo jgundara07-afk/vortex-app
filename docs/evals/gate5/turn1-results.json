@@ -1,0 +1,4051 @@
+{
+  "gate": "Gate 5 turn 1",
+  "lane": "off",
+  "laneLabel": "Built from Vortex rules. No model lane ran.",
+  "seed": 20261228,
+  "corpus": {
+    "total": 50,
+    "real": 9,
+    "synthetic": 41
+  },
+  "heldOutIds": [
+    "tattoo-studio-booking",
+    "radio-station-library",
+    "spelling-bee-game",
+    "volunteer-shift-board",
+    "fantasy-series-tracker",
+    "community-cookbook",
+    "community-garden-supper",
+    "architecture-studio-portfolio",
+    "wedding-rsvp",
+    "farm-produce-box"
+  ],
+  "heldOutRule": "Held-out IDs were fixed in tests/compiler-gate5.fixtures.ts before the first run. They were not used to tune the compiler.",
+  "scoreFormula": "score = 70 * (existing gates passed / existing gates total) + 30 * (judge rules passed / 6); pass needs all existing gates and all six judge rules.",
+  "stability": {
+    "runs": 2,
+    "identical": true,
+    "run1Hash": "ae09aac8792e427a37b7133ff1b1b92c7bc331c64ecb48a7bc4baa33f09ea86d",
+    "run2Hash": "ae09aac8792e427a37b7133ff1b1b92c7bc331c64ecb48a7bc4baa33f09ea86d",
+    "order": [
+      "tutoring-slot-booking",
+      "conference-speaker-schedule",
+      "architecture-studio-portfolio",
+      "wii-portfolio",
+      "docs-link-checker-cli",
+      "community-garden-supper",
+      "pipeline-job-search",
+      "quiz-biology-rounds",
+      "radio-station-library",
+      "spelling-bee-game",
+      "notes-study-assistant",
+      "hackathon-judging-board",
+      "jewelry-storefront",
+      "workout-plan-log",
+      "photographer-portfolio",
+      "bike-marketplace",
+      "community-cookbook",
+      "farm-produce-box",
+      "fun-run-registration",
+      "budget-expense-tracker",
+      "textbook-exchange",
+      "freelance-invoice-tool",
+      "cafe-recipe-costing",
+      "repair-cafe",
+      "iris-assistant",
+      "tattoo-studio-booking",
+      "avalanche-outreach",
+      "developer-portfolio",
+      "film-crew-call-sheet",
+      "wedding-rsvp",
+      "allotment-forum",
+      "dreamland-halloween",
+      "history-timeline-quiz",
+      "art-print-marketplace",
+      "vortex-compiler",
+      "meal-prep-recipe-box",
+      "family-record-shelf",
+      "class-reading-log",
+      "fantasy-series-tracker",
+      "cassette-bootleg-archive",
+      "galaxy-music-library",
+      "volunteer-shift-board",
+      "book-club-tracker",
+      "sign-language-vocab-game",
+      "zotchella-planning",
+      "robotics-team-board",
+      "tennis-court-booking",
+      "signal-classroom-access",
+      "clinic-appointment-booking",
+      "street-party"
+    ]
+  },
+  "distribution": {
+    "mean": 100,
+    "min": 100,
+    "max": 100,
+    "pass": 50,
+    "fail": 0,
+    "bands": [
+      {
+        "band": "100",
+        "count": 50
+      },
+      {
+        "band": "95-99.9",
+        "count": 0
+      },
+      {
+        "band": "90-94.9",
+        "count": 0
+      },
+      {
+        "band": "<90",
+        "count": 0
+      }
+    ]
+  },
+  "gateFailures": [],
+  "heldOut": {
+    "count": 10,
+    "pass": 10,
+    "fail": 0,
+    "mean": 100
+  },
+  "dev": {
+    "count": 40,
+    "pass": 40,
+    "fail": 0,
+    "mean": 100
+  },
+  "coverage": {
+    "domain": [
+      {
+        "key": "marketplace",
+        "count": 5,
+        "pass": 5,
+        "mean": 100
+      },
+      {
+        "key": "booking",
+        "count": 4,
+        "pass": 4,
+        "mean": 100
+      },
+      {
+        "key": "event",
+        "count": 4,
+        "pass": 4,
+        "mean": 100
+      },
+      {
+        "key": "game",
+        "count": 4,
+        "pass": 4,
+        "mean": 100
+      },
+      {
+        "key": "music library",
+        "count": 4,
+        "pass": 4,
+        "mean": 100
+      },
+      {
+        "key": "non-software",
+        "count": 4,
+        "pass": 4,
+        "mean": 100
+      },
+      {
+        "key": "portfolio",
+        "count": 4,
+        "pass": 4,
+        "mean": 100
+      },
+      {
+        "key": "team board",
+        "count": 4,
+        "pass": 4,
+        "mean": 100
+      },
+      {
+        "key": "reading tracker",
+        "count": 3,
+        "pass": 3,
+        "mean": 100
+      },
+      {
+        "key": "recipe box",
+        "count": 3,
+        "pass": 3,
+        "mean": 100
+      },
+      {
+        "key": "chat assistant",
+        "count": 2,
+        "pass": 2,
+        "mean": 100
+      },
+      {
+        "key": "developer tool",
+        "count": 2,
+        "pass": 2,
+        "mean": 100
+      },
+      {
+        "key": "finance",
+        "count": 2,
+        "pass": 2,
+        "mean": 100
+      },
+      {
+        "key": "accessibility",
+        "count": 1,
+        "pass": 1,
+        "mean": 100
+      },
+      {
+        "key": "health",
+        "count": 1,
+        "pass": 1,
+        "mean": 100
+      },
+      {
+        "key": "job search",
+        "count": 1,
+        "pass": 1,
+        "mean": 100
+      },
+      {
+        "key": "outreach",
+        "count": 1,
+        "pass": 1,
+        "mean": 100
+      },
+      {
+        "key": "social community",
+        "count": 1,
+        "pass": 1,
+        "mean": 100
+      }
+    ],
+    "level": [
+      {
+        "key": "Builder",
+        "count": 24,
+        "pass": 24,
+        "mean": 100
+      },
+      {
+        "key": "Pro",
+        "count": 15,
+        "pass": 15,
+        "mean": 100
+      },
+      {
+        "key": "Beginner",
+        "count": 11,
+        "pass": 11,
+        "mean": 100
+      }
+    ],
+    "users": [
+      {
+        "key": "single-user",
+        "count": 27,
+        "pass": 27,
+        "mean": 100
+      },
+      {
+        "key": "multi-user",
+        "count": 23,
+        "pass": 23,
+        "mean": 100
+      }
+    ],
+    "source": [
+      {
+        "key": "synthetic",
+        "count": 41,
+        "pass": 41,
+        "mean": 100
+      },
+      {
+        "key": "real",
+        "count": 9,
+        "pass": 9,
+        "mean": 100
+      }
+    ]
+  },
+  "calibration": [
+    {
+      "id": "heldout-music-vinyl",
+      "oldGatesPassed": 6,
+      "oldGatesTotal": 6,
+      "oldTotal": 125.7,
+      "newGatesPassed": 27,
+      "newGatesTotal": 27,
+      "newRulesPassed": 6,
+      "newRulesTotal": 6,
+      "newScore": 100,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "heldout-booking-barber",
+      "oldGatesPassed": 6,
+      "oldGatesTotal": 6,
+      "oldTotal": 126.1,
+      "newGatesPassed": 27,
+      "newGatesTotal": 27,
+      "newRulesPassed": 6,
+      "newRulesTotal": 6,
+      "newScore": 100,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "heldout-non-software-cinema",
+      "oldGatesPassed": 5,
+      "oldGatesTotal": 6,
+      "oldTotal": 106.8,
+      "newGatesPassed": 18,
+      "newGatesTotal": 18,
+      "newRulesPassed": 6,
+      "newRulesTotal": 6,
+      "newScore": 100,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "reading-tracker-single",
+      "oldGatesPassed": 6,
+      "oldGatesTotal": 6,
+      "oldTotal": 125.7,
+      "newGatesPassed": 28,
+      "newGatesTotal": 28,
+      "newRulesPassed": 6,
+      "newRulesTotal": 6,
+      "newScore": 100,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "team-board-multi-user",
+      "oldGatesPassed": 6,
+      "oldGatesTotal": 6,
+      "oldTotal": 125.7,
+      "newGatesPassed": 28,
+      "newGatesTotal": 28,
+      "newRulesPassed": 6,
+      "newRulesTotal": 6,
+      "newScore": 100,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": "recipe-box-single",
+      "oldGatesPassed": 6,
+      "oldGatesTotal": 6,
+      "oldTotal": 122.9,
+      "newGatesPassed": 28,
+      "newGatesTotal": 28,
+      "newRulesPassed": 6,
+      "newRulesTotal": 6,
+      "newScore": 100,
+      "pass": true,
+      "failed": []
+    }
+  ],
+  "negativeControls": [
+    {
+      "name": "Remove the scaling heading",
+      "rule": "prompt-sections",
+      "caught": true,
+      "detail": "Headings 11/12; ordered=false; thin sections=none; architecture missing=none."
+    },
+    {
+      "name": "Paste the full who answer into the body",
+      "rule": "no-echo",
+      "caught": true,
+      "detail": "Echo ratio 0.4 percent (25/6600); verbatim run=\"one person who owns local music files\"; repeated shingle=none."
+    },
+    {
+      "name": "Add an ungrounded customer count",
+      "rule": "no-invented-specifics",
+      "caught": true,
+      "detail": "Ungrounded: \"4,200 customers\" in \"Trusted by 4,200 customers in 12 countries.\"."
+    },
+    {
+      "name": "Add a banned auto-delete feature to v1 scope",
+      "rule": "bans-respected",
+      "caught": true,
+      "detail": "Found: \"auto-delete\" in positive scope/screen."
+    },
+    {
+      "name": "Change one supplied palette token",
+      "rule": "exact-tokens",
+      "caught": true,
+      "detail": "9 supplied token(s); missing or changed: #120E1E."
+    },
+    {
+      "name": "Claim generic fallback without the honest phrase",
+      "rule": "honest-fallback",
+      "caught": true,
+      "detail": "Generic fallback=true phrase=false; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "allotment-forum",
+      "name": "Allotment Forum",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "social community",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "social-community",
+        "shape": "feed",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the social-community domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "handmade"
+      ],
+      "designPackId": "handmade",
+      "scaling": "multi-user",
+      "gatesPassed": 29,
+      "gatesTotal": 29,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4283); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "6 supplied token(s); missing or changed: none."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=handmade/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "51af05144bf79159",
+      "architectureHash": "7307eb9dff51d764"
+    },
+    {
+      "id": "architecture-studio-portfolio",
+      "name": "Architecture Studio Portfolio",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "portfolio",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "multi-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "portfolio-content",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the portfolio-content domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "swiss-editorial"
+      ],
+      "designPackId": "swiss-editorial",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4228); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=swiss-editorial/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "95ba339cc9e75556",
+      "architectureHash": "c5973bd46c8dea99"
+    },
+    {
+      "id": "art-print-marketplace",
+      "name": "Art Print Marketplace",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "marketplace",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "commerce-store",
+        "shape": "storefront",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the commerce-store domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4275); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "7634ae0c61770f30",
+      "architectureHash": "8ce8ea446f061470"
+    },
+    {
+      "id": "avalanche-outreach",
+      "name": "Avalanche",
+      "source": "real",
+      "sourceRef": "vault 00-INBOX/Avalanche Aesthetic.md, 02-PROJECTS-QUESTS/Avalanche Positioning.md, Avalanche Writer Skill.md, Freebuff messages/Avalanche Visual Prototype/PROMPT.md",
+      "domainCategory": "outreach",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "generic-web-app",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 27,
+      "gatesTotal": 27,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.1 percent (2/3596); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "7 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "3f99827b5fa74232",
+      "architectureHash": "727e0b1d90ee3901"
+    },
+    {
+      "id": "bike-marketplace",
+      "name": "Used Bike Marketplace",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "marketplace",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "generic-web-app",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "minimal-utility"
+      ],
+      "designPackId": "minimal-utility",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4203); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=minimal-utility/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "ed46973ba6319ea4",
+      "architectureHash": "3968cc97bfcef797"
+    },
+    {
+      "id": "book-club-tracker",
+      "name": "Book Club Tracker",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "reading tracker",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4251); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "4a3db1f6ac5b3142",
+      "architectureHash": "4c4099bd4e72731b"
+    },
+    {
+      "id": "budget-expense-tracker",
+      "name": "Budget Expense Tracker",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "finance",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "finance",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the finance domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "minimal-utility"
+      ],
+      "designPackId": "minimal-utility",
+      "scaling": "single-user",
+      "gatesPassed": 29,
+      "gatesTotal": 29,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3854); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "6 supplied token(s); missing or changed: none."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=minimal-utility/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "1607cf131d235bf6",
+      "architectureHash": "30eae465dec42223"
+    },
+    {
+      "id": "cafe-recipe-costing",
+      "name": "Home Baking Recipe Costing",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "recipe box",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "commerce-store",
+        "shape": "storefront",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the commerce-store domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "swiss-editorial"
+      ],
+      "designPackId": "swiss-editorial",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3863); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=swiss-editorial/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "b88e5acc7687e008",
+      "architectureHash": "4d3ddb0385b49200"
+    },
+    {
+      "id": "cassette-bootleg-archive",
+      "name": "Cassette Bootleg Archive",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "music library",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "music-library",
+        "shape": "player",
+        "domainPackIds": [
+          "music-library"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "music-library pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 27,
+      "gatesTotal": 27,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/5912); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "c166e0402c954981",
+      "architectureHash": "b0bb7a706662fe82"
+    },
+    {
+      "id": "class-reading-log",
+      "name": "Class Reading Log",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "reading tracker",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "dashboard-analytics",
+        "shape": "dashboard",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the dashboard-analytics domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "minimal-utility"
+      ],
+      "designPackId": "minimal-utility",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4183); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=minimal-utility/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "053302e66b39ad50",
+      "architectureHash": "f2a527b29f643cb4"
+    },
+    {
+      "id": "clinic-appointment-booking",
+      "name": "Clinic Appointment Booking",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "booking",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "booking-service",
+        "shape": "workflow",
+        "domainPackIds": [
+          "booking-service"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "booking-service pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "dark-calm"
+      ],
+      "designPackId": "dark-calm",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6892); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=dark-calm/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "affeddcda2d97e78",
+      "architectureHash": "6363bddcd32b987d"
+    },
+    {
+      "id": "community-cookbook",
+      "name": "Community Cookbook",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "recipe box",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "creative-editor",
+        "shape": "editor",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the creative-editor domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4246); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "79f1be0f7a4c53ae",
+      "architectureHash": "733d508764ff6bd6"
+    },
+    {
+      "id": "community-garden-supper",
+      "name": "Community Garden Supper Club",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "non-software",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "social-community",
+        "shape": "feed",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the social-community domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "handmade"
+      ],
+      "designPackId": "handmade",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3882); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=handmade/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "ffe4367e4c517dec",
+      "architectureHash": "16d7698d303a5def"
+    },
+    {
+      "id": "conference-speaker-schedule",
+      "name": "Conference Speaker Schedule",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "event",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "creative-editor",
+        "shape": "editor",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the creative-editor domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "retro-computer"
+      ],
+      "designPackId": "retro-computer",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4305); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=retro-computer/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "90dbab2d65e54770",
+      "architectureHash": "8239c2bcf0736989"
+    },
+    {
+      "id": "developer-portfolio",
+      "name": "Developer Portfolio",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "portfolio",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "portfolio-content",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the portfolio-content domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "minimal-utility"
+      ],
+      "designPackId": "minimal-utility",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3816); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=minimal-utility/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "35becda566e36848",
+      "architectureHash": "4197dc0c77502866"
+    },
+    {
+      "id": "docs-link-checker-cli",
+      "name": "Docs Link Checker CLI",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "developer tool",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "developer-tool",
+        "shape": "workflow",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the developer-tool domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "retro-computer"
+      ],
+      "designPackId": "retro-computer",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3948); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=retro-computer/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "51173d58a981d7d4",
+      "architectureHash": "c8f16eddf63c8eaa"
+    },
+    {
+      "id": "dreamland-halloween",
+      "name": "Dreamland Halloween 2026",
+      "source": "real",
+      "sourceRef": "vault 02-PROJECTS-QUESTS/Dreamland Records/Dreamland Halloween 2026.md",
+      "domainCategory": "non-software",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "non-software",
+        "shape": "non-software",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app honest fallback (non-software idea): no domain specificity claimed; redirect block, not an app"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 18,
+      "gatesTotal": 18,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/2313); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=true redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "629b16f7a5045503",
+      "architectureHash": "1e729af66cbfb677"
+    },
+    {
+      "id": "family-record-shelf",
+      "name": "Family Record Shelf",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "music library",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "music-library",
+        "shape": "player",
+        "domainPackIds": [
+          "music-library"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "music-library pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6221); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "b41fac00ad3c1af4",
+      "architectureHash": "979c43154d62ed66"
+    },
+    {
+      "id": "fantasy-series-tracker",
+      "name": "Fantasy Series Tracker",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "reading tracker",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3893); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "103fb79688c81155",
+      "architectureHash": "0b1aa5890691ba2b"
+    },
+    {
+      "id": "farm-produce-box",
+      "name": "Farm Produce Box",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "marketplace",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "commerce-store",
+        "shape": "storefront",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the commerce-store domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "handmade"
+      ],
+      "designPackId": "handmade",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4258); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=handmade/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "984e47fcce422683",
+      "architectureHash": "4a8ac90eee2072f5"
+    },
+    {
+      "id": "film-crew-call-sheet",
+      "name": "Film Crew Call Sheet Board",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "team board",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "cinematic"
+      ],
+      "designPackId": "cinematic",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4262); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=cinematic/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "21c35313f5c23acf",
+      "architectureHash": "0948164737a65607"
+    },
+    {
+      "id": "freelance-invoice-tool",
+      "name": "Freelance Invoice Tool",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "finance",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "finance",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the finance domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "minimal-utility"
+      ],
+      "designPackId": "minimal-utility",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3825); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=minimal-utility/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "34cd0e6f20c830bc",
+      "architectureHash": "a39ca2552ac7a47b"
+    },
+    {
+      "id": "fun-run-registration",
+      "name": "Charity Fun Run Registration",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "event",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "bright-playful"
+      ],
+      "designPackId": "bright-playful",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4282); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=bright-playful/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "f3c7db133baa8d83",
+      "architectureHash": "b2f49747ef6d1c83"
+    },
+    {
+      "id": "galaxy-music-library",
+      "name": "Galaxy Music Library",
+      "source": "real",
+      "sourceRef": "repo jgundara07-afk/galaxy-music-library at 908c548 (README.md, docs/DESIGN.md, server/db.mjs, package.json); vault Freebuff messages/Galaxy/*",
+      "domainCategory": "music library",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "music-library",
+        "shape": "player",
+        "domainPackIds": [
+          "music-library"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "music-library pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.1 percent (7/6577); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "9 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "9 supplied token(s); missing or changed: none."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "4e3ca73fe0a12a7f",
+      "architectureHash": "3a1d7187bf40869b"
+    },
+    {
+      "id": "hackathon-judging-board",
+      "name": "Hackathon Judging Board",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "team board",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "generic-web-app",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "swiss-editorial"
+      ],
+      "designPackId": "swiss-editorial",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4226); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=swiss-editorial/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "1a5750ac2c3418c5",
+      "architectureHash": "0797c61111970cbd"
+    },
+    {
+      "id": "history-timeline-quiz",
+      "name": "Timeline History Quiz",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "game",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "learning-game",
+        "shape": "game",
+        "domainPackIds": [
+          "learning-game"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "learning-game pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/7155); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "999013e0bee0bb64",
+      "architectureHash": "71e3b71e29e75bc9"
+    },
+    {
+      "id": "iris-assistant",
+      "name": "I.R.I.S.",
+      "source": "real",
+      "sourceRef": "vault IRIS CODE DOCS/IRIS--main/ARCHITECTURE.md and README.md; 03-NOTES/I.R.I.S/IRIS Product Questions and Research.md",
+      "domainCategory": "chat assistant",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "generic-web-app",
+        "shape": "companion",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 27,
+      "gatesTotal": 27,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.1 percent (3/3581); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "2d31340d01c0df45",
+      "architectureHash": "463d6b6f13e02629"
+    },
+    {
+      "id": "jewelry-storefront",
+      "name": "Silver Jewellery Storefront",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "marketplace",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "commerce-store",
+        "shape": "storefront",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the commerce-store domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "single-user",
+      "gatesPassed": 29,
+      "gatesTotal": 29,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3920); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "6 supplied token(s); missing or changed: none."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "0d98df03f19902af",
+      "architectureHash": "a486f5e09943b53d"
+    },
+    {
+      "id": "meal-prep-recipe-box",
+      "name": "Meal Prep Recipe Box",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "recipe box",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "health-fitness",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the health-fitness domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "handmade"
+      ],
+      "designPackId": "handmade",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3889); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=handmade/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "42abc87dc532543f",
+      "architectureHash": "c3d898047ac044e0"
+    },
+    {
+      "id": "notes-study-assistant",
+      "name": "Notes Study Assistant",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "chat assistant",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3899); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "ec9af34746aa1355",
+      "architectureHash": "41992b10119506d5"
+    },
+    {
+      "id": "photographer-portfolio",
+      "name": "Photographer Portfolio",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "portfolio",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "portfolio-content",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the portfolio-content domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "single-user",
+      "gatesPassed": 29,
+      "gatesTotal": 29,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3910); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "6 supplied token(s); missing or changed: none."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "4bc1cb5c4f9b0abf",
+      "architectureHash": "8e67d88eb581ba27"
+    },
+    {
+      "id": "pipeline-job-search",
+      "name": "The Pipeline",
+      "source": "real",
+      "sourceRef": "vault 09-VAULT SYSTEM/AI CONTEXT/Pipeline Audit and Routing - Codex Handoff.md and 02-PROJECTS-QUESTS/Runway Product Internship — Pipeline Pitch.md",
+      "domainCategory": "job search",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "generic-web-app",
+        "shape": "workflow",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "minimal-utility"
+      ],
+      "designPackId": "minimal-utility",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.1 percent (3/3841); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "7 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=minimal-utility/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "f13d8ec3b2616ae7",
+      "architectureHash": "c10c945f64f29ac4"
+    },
+    {
+      "id": "quiz-biology-rounds",
+      "name": "Biology Revision Rounds",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "game",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "learning-game",
+        "shape": "game",
+        "domainPackIds": [
+          "learning-game"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "learning-game pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "bright-playful"
+      ],
+      "designPackId": "bright-playful",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6798); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "3 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=bright-playful/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "a2a8e827b4528564",
+      "architectureHash": "d5214da28aa589f7"
+    },
+    {
+      "id": "radio-station-library",
+      "name": "Radio Station Library",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "music library",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "multi-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "music-library",
+        "shape": "player",
+        "domainPackIds": [
+          "music-library"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "music-library pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "red-black-beige"
+      ],
+      "designPackId": "red-black-beige",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6564); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=red-black-beige/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "20952748a00af250",
+      "architectureHash": "4f9916b9c2eafdb4"
+    },
+    {
+      "id": "repair-cafe",
+      "name": "Repair Cafe",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "non-software",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "non-software",
+        "shape": "non-software",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app honest fallback (non-software idea): no domain specificity claimed; redirect block, not an app"
+      },
+      "stylePackIds": [
+        "handmade"
+      ],
+      "designPackId": "handmade",
+      "scaling": "single-user",
+      "gatesPassed": 18,
+      "gatesTotal": 18,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/2612); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=handmade/present; labelled default=false; redirect=true redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "c850026b54181c06",
+      "architectureHash": "b3e08478d630b097"
+    },
+    {
+      "id": "robotics-team-board",
+      "name": "Robotics Team Board",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "team board",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "retro-computer"
+      ],
+      "designPackId": "retro-computer",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4301); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=retro-computer/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "3b9176d4835073f2",
+      "architectureHash": "811d66d2a117129f"
+    },
+    {
+      "id": "sign-language-vocab-game",
+      "name": "Sign Vocabulary Game",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "game",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "learning-game",
+        "shape": "game",
+        "domainPackIds": [
+          "learning-game"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "learning-game pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "bright-playful"
+      ],
+      "designPackId": "bright-playful",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6903); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=bright-playful/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "dd5876f24dbca430",
+      "architectureHash": "bcbf0555414758dd"
+    },
+    {
+      "id": "signal-classroom-access",
+      "name": "Signal Classroom Access",
+      "source": "real",
+      "sourceRef": "repo jgundara07-afk/classroom-accessibility-promptathon at db334d1, research/signal-candidate-brief.md and research/product-strategy.md",
+      "domainCategory": "accessibility",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 27,
+      "gatesTotal": 27,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (1/3603); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "7 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "c7eff19499f99099",
+      "architectureHash": "591f35a5bd26513b"
+    },
+    {
+      "id": "spelling-bee-game",
+      "name": "Spelling Bee Practice",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "game",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "generic-web-app",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "pixel-16bit"
+      ],
+      "designPackId": "pixel-16bit",
+      "scaling": "single-user",
+      "gatesPassed": 29,
+      "gatesTotal": 29,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4275); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=pixel-16bit/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "9f126e70d544847f",
+      "architectureHash": "f92bf8bb4d9a3065"
+    },
+    {
+      "id": "street-party",
+      "name": "Street Party",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "non-software",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "non-software",
+        "shape": "non-software",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app honest fallback (non-software idea): no domain specificity claimed; redirect block, not an app"
+      },
+      "stylePackIds": [
+        "bright-playful"
+      ],
+      "designPackId": "bright-playful",
+      "scaling": "single-user",
+      "gatesPassed": 18,
+      "gatesTotal": 18,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/2609); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=bright-playful/present; labelled default=false; redirect=true redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "bd4df888f5499d35",
+      "architectureHash": "5089287127f451ee"
+    },
+    {
+      "id": "tattoo-studio-booking",
+      "name": "Tattoo Studio Booking",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "booking",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "booking-service",
+        "shape": "workflow",
+        "domainPackIds": [
+          "booking-service"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "booking-service pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "dark-calm"
+      ],
+      "designPackId": "dark-calm",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6701); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=dark-calm/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "f6e7ec6cd21181e0",
+      "architectureHash": "c0c1ab5b78307cf2"
+    },
+    {
+      "id": "tennis-court-booking",
+      "name": "Tennis Court Booking",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "booking",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "booking-service",
+        "shape": "workflow",
+        "domainPackIds": [
+          "booking-service"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "booking-service pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "minimal-utility"
+      ],
+      "designPackId": "minimal-utility",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6752); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=minimal-utility/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "0521955fd2dae499",
+      "architectureHash": "68f17ab4d035e73f"
+    },
+    {
+      "id": "textbook-exchange",
+      "name": "Campus Textbook Exchange",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "marketplace",
+      "difficulty": "medium",
+      "level": "Beginner",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "generic-web-app",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "bright-playful"
+      ],
+      "designPackId": "bright-playful",
+      "scaling": "multi-user",
+      "gatesPassed": 29,
+      "gatesTotal": 29,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4297); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "6 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "6 supplied token(s); missing or changed: none."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=bright-playful/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "b09e95a4093385a9",
+      "architectureHash": "53c5568d088ea88e"
+    },
+    {
+      "id": "tutoring-slot-booking",
+      "name": "Tutoring Slot Booking",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "booking",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "booking-service",
+        "shape": "workflow",
+        "domainPackIds": [
+          "booking-service"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "booking-service pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6559); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "fcabeba9412c53cb",
+      "architectureHash": "fe100a78e373ca7d"
+    },
+    {
+      "id": "volunteer-shift-board",
+      "name": "Volunteer Shift Board",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "team board",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "bright-playful"
+      ],
+      "designPackId": "bright-playful",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/4255); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=bright-playful/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "1c7889f75f2da1a2",
+      "architectureHash": "ab8a4af2d5c2bfe8"
+    },
+    {
+      "id": "vortex-compiler",
+      "name": "Vortex",
+      "source": "real",
+      "sourceRef": "vault Freebuff messages/Vortex/MASTER-PROMPT.md and 02-PROJECTS-QUESTS/Vortex; repo jgundara07-afk/vortex-app README.md",
+      "domainCategory": "developer tool",
+      "difficulty": "hard",
+      "level": "Pro",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "developer-tool",
+        "shape": "workflow",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the developer-tool domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 27,
+      "gatesTotal": 27,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.1 percent (3/3590); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "465d06b540a4e995",
+      "architectureHash": "a7cd46b63aa2b16b"
+    },
+    {
+      "id": "wedding-rsvp",
+      "name": "Wedding RSVP",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "event",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "multi-user",
+      "heldOut": true,
+      "classification": {
+        "domain": "music-library",
+        "shape": "player",
+        "domainPackIds": [
+          "music-library"
+        ],
+        "genericFallback": false,
+        "fallbackLabel": "music-library pack, deterministic, no model lane"
+      },
+      "stylePackIds": [
+        "editorial-paper"
+      ],
+      "designPackId": "editorial-paper",
+      "scaling": "multi-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/6456); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=false phrase=false; style label=editorial-paper/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "cfe5f75c53163246",
+      "architectureHash": "a9044045aa9444d8"
+    },
+    {
+      "id": "wii-portfolio",
+      "name": "Wii UI Portfolio",
+      "source": "real",
+      "sourceRef": "vault Freebuff messages/Wii UI Portfolio Site/MASTER-BRIEF-ONE-VERSION.md and PROMPT.md",
+      "domainCategory": "portfolio",
+      "difficulty": "hard",
+      "level": "Builder",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "portfolio-content",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the portfolio-content domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "single-user",
+      "gatesPassed": 27,
+      "gatesTotal": 27,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.1 percent (3/3592); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "9 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "fbc86d5f19ec1d91",
+      "architectureHash": "80c187d4aeb2aca0"
+    },
+    {
+      "id": "workout-plan-log",
+      "name": "Workout Plan Log",
+      "source": "synthetic",
+      "sourceRef": "Gate 5 eval corpus (synthetic; written for this eval)",
+      "domainCategory": "health",
+      "difficulty": "easy",
+      "level": "Beginner",
+      "users": "single-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "health-fitness",
+        "shape": "crud-app",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the health-fitness domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "bright-playful"
+      ],
+      "designPackId": "bright-playful",
+      "scaling": "single-user",
+      "gatesPassed": 28,
+      "gatesTotal": 28,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.0 percent (0/3901); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "5 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=bright-playful/present; labelled default=false; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "aa72e5e08fd5bc13",
+      "architectureHash": "b22699793047651a"
+    },
+    {
+      "id": "zotchella-planning",
+      "name": "Zotchella Planning Workspace",
+      "source": "real",
+      "sourceRef": "vault 00-INBOX/Dreamland Centralized Agentic Workflow.md, 01-ACTIONS/Tasks.md, 00-INBOX/Boardy Opportunities - Cross-Reference 2026-11-28.md, Freebuff messages/Wii UI Portfolio Site/MASTER-BRIEF-ONE-VERSION.md",
+      "domainCategory": "event",
+      "difficulty": "medium",
+      "level": "Builder",
+      "users": "multi-user",
+      "heldOut": false,
+      "classification": {
+        "domain": "productivity-tracker",
+        "shape": "tracker",
+        "domainPackIds": [
+          "generic-web-app"
+        ],
+        "genericFallback": true,
+        "fallbackLabel": "generic-web-app pack (honest fallback): the productivity-tracker domain pack is not shipped yet; no domain specificity claimed"
+      },
+      "stylePackIds": [
+        "default-clean"
+      ],
+      "designPackId": "default-clean",
+      "scaling": "multi-user",
+      "gatesPassed": 27,
+      "gatesTotal": 27,
+      "failedGates": [],
+      "rulesPassed": 6,
+      "rulesTotal": 6,
+      "failedRules": [],
+      "rules": [
+        {
+          "id": "prompt-sections",
+          "label": "All prompt headings are present, ordered, non-empty, and all 23 architecture sections exist",
+          "pass": true,
+          "detail": "Headings 12/12; ordered=true; thin sections=none; architecture missing=none."
+        },
+        {
+          "id": "no-echo",
+          "label": "Echo ratio stays under 25 percent with no verbatim run or repeated padding",
+          "pass": true,
+          "detail": "Echo ratio 0.1 percent (3/3959); verbatim run=none; repeated shingle=none."
+        },
+        {
+          "id": "no-invented-specifics",
+          "label": "Numeric audience or business claims in the prompt body are grounded in the brief or labelled as assumptions or test targets",
+          "pass": true,
+          "detail": "No ungrounded numeric audience/business claims. Literal rule covers numeric claims only; semantic invented facts are checked by provenance gates and human readback."
+        },
+        {
+          "id": "bans-respected",
+          "label": "Literal anti-vision bans do not appear unnegated in v1 scope or screens",
+          "pass": true,
+          "detail": "4 literal ban phrase(s) checked; none appear unnegated in v1 scope or screens. Synonym ban evasion is not enforceable by rule and is not faked here."
+        },
+        {
+          "id": "exact-tokens",
+          "label": "Every hex token supplied in the brief appears exactly in DESIGN.md, the prompt and the design token list",
+          "pass": true,
+          "detail": "No exact hex tokens supplied; rule not applicable and marked pass with count 0."
+        },
+        {
+          "id": "honest-fallback",
+          "label": "Generic fallback, default style and non-software redirect carry honest labels",
+          "pass": true,
+          "detail": "Generic fallback=true phrase=true; style label=default-clean/present; labelled default=true; redirect=false redirect block=true."
+        }
+      ],
+      "score": 100,
+      "pass": true,
+      "promptHash": "f4056baba70bc740",
+      "architectureHash": "d8da1efed2329fe1"
+    }
+  ]
+}
