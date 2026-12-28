@@ -13,7 +13,7 @@ const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[]
   { id: 'learning-game', patterns: [/\bteach|learn|study|study\w*|lesson|tutor|educat\w*|quiz\w*\b/i, /\b(game|playable|arcade|quest|level)\b/i] },
   { id: 'music-library', patterns: [/\b(music library|playlist|albums?|songs?|mp3|flac|lossless|audio files?|audio tracks?|vinyl rips?|play counts?|mini-player|gapless|crossfade)\b/i], negatives: [/\bteach|learning game\b|music theory\b/i] },
   { id: 'booking-service', patterns: [/\b(book(?:ing)?|appointment|salon|barber|reservation|availability|no-show|chairs?|slots?|deposit)\b/i], negatives: [/\bteach|learning game\b/i] },
-  { id: 'commerce-store', patterns: [/\b(store|shop|commerce|checkout|cart|sell|ceramics|products?)\b/i], negatives: [/\bbooking|appointment|barber|salon|reservation\b/i] },
+  { id: 'commerce-store', patterns: [/\b(store|shop|commerce|checkout|cart|sells?|ceramics|storefront|products? (?:for sale|catalog|catalogue|page|shop|store))\b/i], negatives: [/\bbooking|appointment|barber|salon|reservation\b/i] },
   { id: 'dashboard-analytics', patterns: [/\b(dashboard|analytics|metrics|chart|sales report|kpi)\b/i] },
   { id: 'social-community', patterns: [/\b(social app|community|forum|feed|book club|friends feed)\b/i] },
   { id: 'creative-editor', patterns: [/\b(editor|drawing|cad|photo editor|design tool|paint)\b/i] },
@@ -30,7 +30,7 @@ const DOMAIN_RULES: Array<{ id: string; patterns: RegExp[]; negatives?: RegExp[]
 const SHAPE_RULES: Array<{ id: string; patterns: RegExp[] }> = [
   { id: 'game', patterns: [/\b(video game|game|playable|arcade|quest)\b/i] },
   { id: 'player', patterns: [/\b(player|play music|play tracks|playlist|playback)\b/i] },
-  { id: 'storefront', patterns: [/\b(store|shop|checkout|cart|products?)\b/i] },
+  { id: 'storefront', patterns: [/\b(storefront|store|shop|checkout|cart|products? (?:for sale|catalog|catalogue|listing|grid))\b/i] },
   { id: 'dashboard', patterns: [/\b(dashboard|analytics|metrics|report)\b/i] },
   { id: 'editor', patterns: [/\b(editor|drawing|paint|design tool)\b/i] },
   { id: 'feed', patterns: [/\b(feed|social|community|forum)\b/i] },
@@ -81,7 +81,13 @@ function boost(labels: ClassificationLabel[], id: string, score: number, packShi
 }
 
 export function classify(answers: RawAnswer[], signals: Signal[]): Classification {
-  const fullText = answers.filter((a) => a.id !== 'name').map((a) => a.text).join('. ');
+  // The anti-vision answer lists bans ("no invented metrics") and a backlog sentence is not
+  // part of version one; neither must vote for a domain or product shape.
+  const fullText = answers
+    .filter((a) => a.id !== 'name' && a.id !== 'antiVision')
+    .flatMap((a) => a.text.split(/(?<=[.!?])\s+/))
+    .filter((sentence) => !/\b(backlog|not mvp|not in (?:the )?mvp|out of scope|deferred|later idea|only for fun|no commitment)\b/i.test(sentence))
+    .join('. ');
   const nonSoftware = isNonSoftware(fullText);
   const shapeLabels = SHAPE_RULES.map((rule) => ({ id: rule.id, score: scoreOf(rule.patterns, fullText) })).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 

@@ -1,0 +1,68 @@
+{
+  "project": "Avalanche Visual Prototype",
+  "lane": "off",
+  "laneLabel": "Built from Vortex rules. No model lane ran.",
+  "sources": [
+    "vault 00-INBOX/Avalanche Aesthetic.md (Dec 3 direction: goggles/visor mountain, plume, max 3 UI colors, solid blocks)",
+    "vault 02-PROJECTS-QUESTS/Avalanche Positioning.md (locked 2026-12-23 positioning and anti-volume-cannon contrast)",
+    "vault 02-PROJECTS-QUESTS/Avalanche Writer Skill.md (writer rules, human approval before send, four-agent roles)",
+    "vault 02-PROJECTS-QUESTS/Avalanche Four Agent Framework.md (research, writer, inbox/sending, planning)",
+    "vault 02-PROJECTS-QUESTS/Avalanche/People Notes.md and Writing Audit 2026-12-23.md (voice context, user zero)",
+    "vault Freebuff messages/Avalanche Visual Prototype/PROMPT.md (prototype brief, two views, definition of done)"
+  ],
+  "note": "Avalanche has no GitHub repo and no shipped code. Notes are enough for a real brief, but all product UI is a prototype. No user counts, revenue, email volume or performance numbers are stated in the notes, so none are invented here. The visual identity is a brief direction, not a finished palette.",
+  "dump": "Avalanche is a precision tool for individuals to make cold outreach as easy as possible to track and send out. Who it is for: individuals doing cold outreach; Jatin is user zero. It should show a campaign board with a campaign list and detail panel, a next-action queue, reply and status states, sourced research briefs, a writer with voice rules and human approval before send, sending and deliverability tracking, and follow-up planning so nothing is forgotten. Look: product UI is simple and intuitive with a maximum of three UI colors, solid blocks and clear boundaries; the marketing hero is black-ink, weathered-print, low-resolution graphic energy with a goggles mark and mountain reflected in the visor. Done when a visual browser prototype shows the marketing hero plus product UI with working campaign select, next-action check-off, status filter, progress updates, keyboard access, mobile responsive and reduced motion. Never add volume cannons, 200k emails/mo, side domains, autopilot, invented metrics, Google Docs cold templates, AI-slop emails, sending without human approval or invented personalization. Existing prototype brief, no repo yet; no build timebox stated; static site, minimal dependencies, no backend, no paid anything, no external assets or trackers. Optional snowboarder mini-game is only a backlog idea, not MVP.",
+  "dumpFills": [
+    {
+      "answerId": "idea",
+      "quote": "Avalanche is a precision tool for individuals to make cold outreach as easy as possible to track and send out.",
+      "rule": "first sentence that names the thing to build"
+    },
+    {
+      "answerId": "who",
+      "quote": "Who it is for: individuals doing cold outreach; Jatin is user zero.",
+      "rule": "labelled who it is for line"
+    },
+    {
+      "answerId": "features",
+      "quote": "It should show a campaign board with a campaign list and detail panel, a next-action queue, reply and status states, sourced research briefs, a writer with voice rules and human approval before send, sending and deliverability tracking, and follow-up planning so nothing is forgotten.",
+      "rule": "sentences with concrete actions"
+    },
+    {
+      "answerId": "look",
+      "quote": "Look: product UI is simple and intuitive with a maximum of three UI colors, solid blocks and clear boundaries; the marketing hero is black-ink, weathered-print, low-resolution graphic energy with a goggles mark and mountain reflected in the visor.",
+      "rule": "sentence naming the look or style"
+    },
+    {
+      "answerId": "success",
+      "quote": "Done when a visual browser prototype shows the marketing hero plus product UI with working campaign select, next-action check-off, status filter, progress updates, keyboard access, mobile responsive and reduced motion.",
+      "rule": "sentence naming success or done"
+    },
+    {
+      "answerId": "not",
+      "quote": "Never add volume cannons, 200k emails/mo, side domains, autopilot, invented metrics, Google Docs cold templates, AI-slop emails, sending without human approval or invented personalization.",
+      "rule": "sentences with no, never or avoid"
+    }
+  ],
+  "dumpRemaining": [
+    "skill",
+    "time",
+    "specifics"
+  ],
+  "answers": {
+    "idea": "a precision tool for individuals to make cold outreach as easy as possible to track and send out",
+    "who": "individuals doing cold outreach; Jatin is user zero",
+    "features": "Campaign board with campaign list and detail panel; next-action queue; reply/status states; research briefs with sourced facts; writer with voice rules and human approval before send; sending and deliverability tracking; follow-up planning so nothing is forgotten.",
+    "look": "Product UI: simple and intuitive, maximum three UI colors, solid blocks, clear boundaries, campaigns and next actions organize the screen. Marketing hero: black-ink, weathered-print, low-resolution graphic energy, goggles mark with mountain reflected in visor, snow plume mark.",
+    "success": "A visual browser prototype: marketing hero plus product UI with working campaign select, next-action check-off, status filter, progress updates, keyboard access, mobile responsive, reduced motion.",
+    "antiVision": "No volume cannons: no 200k emails/mo, no side domains, no autopilot, no invented metrics; no Google Docs with cold templates; no AI-slop emails; no sending without human approval; no invented personalization.",
+    "skill": "Prototype brief, no repo yet",
+    "time": "design prototype; no build timebox stated",
+    "anythingElseSpecific": "Static site, minimal dependencies, no backend, no paid anything, no external assets or trackers. Optional snowboarder mini-game is only a backlog idea, not MVP."
+  },
+  "name": {
+    "value": "Avalanche",
+    "status": "explicit"
+  },
+  "paletteInput": null
+}

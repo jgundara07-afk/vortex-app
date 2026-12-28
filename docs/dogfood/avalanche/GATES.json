@@ -1,0 +1,222 @@
+{
+  "project": "Avalanche Visual Prototype",
+  "lane": "off",
+  "laneLabel": "Built from Vortex rules. No model lane ran.",
+  "pass": true,
+  "passed": 27,
+  "total": 27,
+  "blockingFailures": [],
+  "domainPackIds": [
+    "generic-web-app"
+  ],
+  "domain": "generic-web-app",
+  "shape": "crud-app",
+  "confidence": "low",
+  "genericFallback": true,
+  "fallbackLabel": "generic-web-app pack (honest fallback): no specific domain pack matched; no domain specificity claimed",
+  "stylePackIds": [
+    "default-clean"
+  ],
+  "designPackId": "default-clean",
+  "scaling": "single-user",
+  "name": {
+    "value": "Avalanche",
+    "provenance": "explicit",
+    "slug": "avalanche"
+  },
+  "hashes": {
+    "promptHash": "911e4a14d5290435",
+    "architectureHash": "15e0767029de049f"
+  },
+  "checks": [
+    {
+      "id": "template-order",
+      "label": "Canonical headings present in order",
+      "pass": true,
+      "blocking": true,
+      "detail": "All 11 headings present in canonical order."
+    },
+    {
+      "id": "sections-complete",
+      "label": "Every prompt section has real content",
+      "pass": true,
+      "blocking": true,
+      "detail": "12 sections with content."
+    },
+    {
+      "id": "input-substance",
+      "label": "Idea has enough substance to compile",
+      "pass": true,
+      "blocking": true,
+      "detail": "Idea answer has real words (17)."
+    },
+    {
+      "id": "echo-ratio",
+      "label": "Echo ratio under 25 percent with no verbatim answer run or repeated padding",
+      "pass": true,
+      "blocking": true,
+      "detail": "Echo ratio 0.1 percent (5/3617 five-word sequences reused)."
+    },
+    {
+      "id": "placeholder-free",
+      "label": "No placeholder or TODO copy",
+      "pass": true,
+      "blocking": true,
+      "detail": "No placeholder or TODO terms."
+    },
+    {
+      "id": "specificity-coherence",
+      "label": "Design, data and command specifics are coherent",
+      "pass": true,
+      "blocking": true,
+      "detail": "Hex tokens: 6; contrast ratios: 8; px/ms values: 21; exact commands: 17."
+    },
+    {
+      "id": "data-structure",
+      "label": "Entities have fields and a state machine exists",
+      "pass": true,
+      "blocking": true,
+      "detail": "Entities with fields: 6; state machines: 1."
+    },
+    {
+      "id": "style-obedience",
+      "label": "Default style has tokens and named type",
+      "pass": true,
+      "blocking": true,
+      "detail": "Tokens and named type present for the labelled default style."
+    },
+    {
+      "id": "ban-obedience",
+      "label": "No punishment or filler clause slipped in",
+      "pass": true,
+      "blocking": true,
+      "detail": "No punishment clause."
+    },
+    {
+      "id": "no-generic-catalog",
+      "label": "No generic catalogue clause contradicts the domain",
+      "pass": true,
+      "blocking": true,
+      "detail": "No drawing-guessing or generic game clause."
+    },
+    {
+      "id": "honesty-label",
+      "label": "Deterministic build label is present",
+      "pass": true,
+      "blocking": true,
+      "detail": "Built from Vortex rules label present."
+    },
+    {
+      "id": "architecture-sections",
+      "label": "All 23 architecture sections present",
+      "pass": true,
+      "blocking": true,
+      "detail": "23 of 23 sections present."
+    },
+    {
+      "id": "screens",
+      "label": "At least 5 screens, each with a primary action and four states",
+      "pass": true,
+      "blocking": true,
+      "detail": "5 screens; all have primary actions and empty/loading/error/success states: yes."
+    },
+    {
+      "id": "entities",
+      "label": "At least 4 entities with fields",
+      "pass": true,
+      "blocking": true,
+      "detail": "6 entities, all with fields: yes."
+    },
+    {
+      "id": "systems",
+      "label": "At least 3 systems, 1 state machine and 2 algorithms",
+      "pass": true,
+      "blocking": true,
+      "detail": "4 systems; 1 state machines; 3 algorithms."
+    },
+    {
+      "id": "acceptance",
+      "label": "At least 8 acceptance checks with expected results and 3+ automated commands",
+      "pass": true,
+      "blocking": true,
+      "detail": "8 checks; 5 exact commands; every check has a command and expected result: yes."
+    },
+    {
+      "id": "inference-depth",
+      "label": "At least 35 decision nodes and 20 non-echo inference nodes",
+      "pass": true,
+      "blocking": true,
+      "detail": "51 decision nodes; 49 non-echo inference nodes; 2 assumptions."
+    },
+    {
+      "id": "provenance-labels",
+      "label": "Every node has a source, explicit quotes are exact, derived nodes cite a pack rule",
+      "pass": true,
+      "blocking": true,
+      "detail": "All nodes labelled; explicit quotes are exact substrings; pack nodes cite pack rules."
+    },
+    {
+      "id": "honest-generic-label",
+      "label": "Generic fallback says no domain specificity claimed in prompt and INFERENCE.json",
+      "pass": true,
+      "blocking": true,
+      "detail": "Exact phrase present in prompt and INFERENCE.json."
+    },
+    {
+      "id": "clarifying-budget",
+      "label": "Unresolved conflicts produce at most three clarifying questions",
+      "pass": true,
+      "blocking": true,
+      "detail": "0 clarifying question(s); 0 conflict record(s), 0 unresolved."
+    },
+    {
+      "id": "explicit-coverage",
+      "label": "Every hard signal reaches a node or a labelled parked reason",
+      "pass": true,
+      "blocking": true,
+      "detail": "11 hard signals all covered."
+    },
+    {
+      "id": "reference-provenance",
+      "label": "Named references are kept with unknown traits and no invented reference is presented as user intent",
+      "pass": true,
+      "blocking": true,
+      "detail": "No named references in the answers; none invented."
+    },
+    {
+      "id": "scaling-label",
+      "label": "Scaling section is generated and the single-user label never leaks to the other direction",
+      "pass": true,
+      "blocking": true,
+      "detail": "Single-user label in prompt and INFERENCE.json; SQLite stated; no shared Redis/PostgreSQL specs and no multi-user label."
+    },
+    {
+      "id": "scope-fit",
+      "label": "Scope has explicit later and never lists",
+      "pass": true,
+      "blocking": true,
+      "detail": "5 later items and 3 never items."
+    },
+    {
+      "id": "name-propagation",
+      "label": "Name or working title reaches prompt title, title screen, share title and folder slug",
+      "pass": true,
+      "blocking": true,
+      "detail": "\"Avalanche\" (explicit) and slug avalanche present."
+    },
+    {
+      "id": "no-drawing-guess-clause",
+      "label": "No drawing-guess catalogue clause for a non-drawing product",
+      "pass": true,
+      "blocking": true,
+      "detail": "No drawing-guessing clause."
+    },
+    {
+      "id": "style-pack-label",
+      "label": "Style pack is labelled honestly",
+      "pass": true,
+      "blocking": true,
+      "detail": "default-clean: default-clean style pack (labelled default; no explicit style pack matched, following your picks)."
+    }
+  ]
+}

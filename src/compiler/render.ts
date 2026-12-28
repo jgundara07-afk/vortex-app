@@ -94,6 +94,8 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
   const answers = graph.answers;
   const isLearning = graph.domainPackIds[0] === 'learning-game';
   const isMusic = graph.domainPackIds[0] === 'music-library';
+  // A music brief that names SQLite and a desktop shell is the desktop/local-backend path.
+  const isDesktopMusic = isMusic && /SQLite/i.test(a.dataStorage);
   const isBooking = graph.domainPackIds[0] === 'booking-service';
   const isRedirect = Boolean(a.redirect?.length);
   const name = graph.name.value;
@@ -118,7 +120,9 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
         'Dedupe is by audio content fingerprint (SHA-256 of the first 1 MiB, last 1 MiB and byte length), never by title alone.',
         'Quality claims come from measured header data: lossless only for measured lossless codec with bit depth 16 or more, lossy with measured codec and bitrate, otherwise unknown with a reason.',
         'Gapless album playback schedules on one AudioContext timeline; crossfade uses an equal-power curve clamped to half the shorter track.',
-        'The library index lives locally in IndexedDB; audio bytes stay in the user folder; vault export and the read-only MCP endpoint are off by default.',
+        isDesktopMusic
+          ? 'The library lives in a local SQLite database through the Node API; localStorage is only a rebuildable cache; the local MCP server is token-gated with read tools by default and explicit write and playback toggles.'
+          : 'The library index lives locally in IndexedDB; audio bytes stay in the user folder; vault export and the read-only MCP endpoint are off by default.',
       ]
     : isBooking
       ? [
@@ -278,7 +282,9 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
           'End-to-end journey: A new player opens the game, chooses Data Caverns, completes a correlation-versus-causation quest in under seven minutes, earns crystals and progress toward a relic, explains the concept from the victory recap, shares the quest link, and a friend opens the same initial quest on a phone. The player then starts an AI Engineering quest, answers wrong, receives a kind hint and effort reward with no subtraction anywhere, retries successfully, closes the browser mid-quest, reopens it, and resumes at the exact question. A simulated always-wrong player earns effort rewards and assisted progress but stays under mastery 0.3 with zero relics. Consulting Guildhall is playable as a labeled starter pack when it ships as starter scope. No reward, mastery, or lifetime total ever decreases in any test or play path.',
         ]
       : isMusic
-        ? ['End-to-end journey: the owner imports a folder with two files that share a title and one fake .flac that is really MP3; the library shows two tracks, the fake file is marked lossy with the reason, and a second import adds nothing. The owner plays an album in gapless mode and then with a 4 second crossfade, reloads and sees the same queue, opens provenance for an untagged track, exports to the vault folder, and a local agent lists albums read-only through MCP while write requests are rejected. A corrupt backup leaves the library index unchanged.']
+        ? [isDesktopMusic
+          ? 'End-to-end journey: the owner imports a folder with two files that share a title and one fake .flac that is really MP3; the library shows two tracks, the fake file is marked lossy with the reason, and a second import adds nothing. The owner plays an album in gapless mode and then with a 4 second crossfade, reloads and sees the same queue, opens provenance for an untagged track, exports to the vault folder, and a local agent lists albums through MCP with the bearer token; a write tool without its toggle is rejected and audited, and a corrupt backup leaves the SQLite library unchanged.'
+          : 'End-to-end journey: the owner imports a folder with two files that share a title and one fake .flac that is really MP3; the library shows two tracks, the fake file is marked lossy with the reason, and a second import adds nothing. The owner plays an album in gapless mode and then with a 4 second crossfade, reloads and sees the same queue, opens provenance for an untagged track, exports to the vault folder, and a local agent lists albums read-only through MCP while write requests are rejected. A corrupt backup leaves the library index unchanged.']
         : isBooking
           ? ['End-to-end journey: the owner sets services, staff, working hours and a 24 hour cancellation policy; a customer books a slot in their own timezone with the shop timezone named, and two parallel attempts for the last seat produce one booking and one 409 with the next three open slots. The customer cancels inside the free window and then after it and sees the exact charge; reminders queue once at 24 hours and 2 hours and respect quiet hours; the owner marks one booking done and one no-show; no card number, expiry or CVC ever appears in the app or its logs.']
           : ['End-to-end journey: A new user opens the app, creates the first item from the empty state, edits it, finds it with search or sort, reloads the page and still sees it, exports the data, imports it elsewhere, and an invalid import keeps the prior data with a plain error.']),
@@ -500,8 +506,12 @@ export function renderDesignMd(graph: VortexGraph): string {
     ...d.accessibility.map((line) => `- ${line}`),
     '',
   ];
+  const explicitPalette = d.paletteProvenance?.some((p) => p.provenance === 'explicit') ?? false;
+  const explicitType = graph.nodes.some((n) => n.id === 'design.typography');
   if (d.packId !== 'default-clean') {
     sections.push('## Design picks resolved by the style pack', `- Base: ${d.picks.cardName}`, `- Colour: ${d.picks.paletteName}`, `- Type: ${d.picks.fontPairing}`, `- Material: ${d.picks.materialName}`, '');
+  } else if (explicitPalette || explicitType) {
+    sections.push('## Design picks resolved by the brief', `- Palette: ${d.paletteName} (see Palette tokens and provenance).`, `- Type: ${[...new Set(d.typography.map((t) => t.font))].join(' + ')} (see Typography).`, '- Layout, material and motion: labelled default-clean rules.', '');
   } else {
     // Legacy picks section renderer, used only when the default style follows the picks.
     const idea = graph.answers.find((a) => a.id === 'build')?.text || 'a new app idea';

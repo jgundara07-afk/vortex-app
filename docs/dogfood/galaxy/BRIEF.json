@@ -1,0 +1,61 @@
+{
+  "project": "Galaxy Music Library",
+  "lane": "off",
+  "laneLabel": "Built from Vortex rules. No model lane ran.",
+  "sources": [
+    "repo jgundara07-afk/galaxy-music-library at 908c548f3cba1bae140ab350d4b409800a3862d8 (read-only clone)",
+    "galaxy-music-library README.md (version 0.2.0, What it does, beta limits matrix)",
+    "galaxy-music-library docs/DESIGN.md (Cosmic Plum tokens, Inter Variable + IBM Plex Mono)",
+    "galaxy-music-library package.json (Tauri 2, React 19, Vite 7, Node backend scripts)",
+    "galaxy-music-library server/db.mjs (SQLite migrations through v9-research-provenance)",
+    "galaxy-music-library src/lib/playerStore.ts, src/lib/audioEngine.ts (10-band EQ, crossfade, ReplayGain, gapless, Media Session)",
+    "vault Freebuff messages/Galaxy/GALAXY-QUICK-DELTA.md, GALAXY-V3-MOAT.md, GALAXY-PASS2.md (tokens, schema v9, MCP scope)",
+    "vault Freebuff messages/Galaxy/GALAXY-FINALIZE-V2.md (design tokens and feature list)"
+  ],
+  "note": "The task text said Electron shell. The real repo uses Tauri 2 (README, src-tauri, package.json), so this brief records Tauri 2 and states that Electron is not the shell. Mobile PWA is a cached library preview only. Nothing in the repo was changed.",
+  "dump": "Galaxy Music Library is a private, local-first Windows desktop music library for the music you own, plus YouTube videos and playlists you have permission to save. Who it is for: one person who owns local music files on a Windows PC; no accounts, no sharing, no social feed, no telemetry, and no cloud sync. It should import local audio files or a folder and dedupe by SHA-256 content hash; play with a WebAudio 10-band equalizer, equal-power crossfade, ReplayGain and gapless; handle OS media keys through Media Session; look up MusicBrainz metadata and LRCLIB synced lyrics; and run a local MCP server over stdio and 127.0.0.1 HTTP. Look: Cosmic Plum dark starfield; ground #120E1E surface #1B1530 raised #241B42 ink #F4F0FF soft #A99BC7 tyrian #7B2D8E bright #A855F7 glow #C9A7EB line #332A52; Inter Variable for UI and IBM Plex Mono for labels; 8 px controls and 12 px panels. Done when the app imports local audio, plays albums with speakers EQ, crossfade, gapless and media keys, edits metadata with provenance, and proves MCP edit rollback; Windows install and real speakers are not proven yet (Linux/headless only). Never add accounts, streaming subscriptions, a public download service, a social feed, recommendations, telemetry, cloud sync, fake lossless claims, or auto-delete. Existing beta app, version 0.2.0, on GitHub; Tauri 2 desktop shell with bundled Node 24 runtime and SQLite; mobile PWA is a cached library preview only; Electron is not the shell; no new build timebox stated.",
+  "dumpFills": [
+    {
+      "answerId": "idea",
+      "quote": "Galaxy Music Library is a private, local-first Windows desktop music library for the music you own, plus YouTube videos and playlists you have permission to save.",
+      "rule": "first sentence that names the thing to build"
+    },
+    {
+      "answerId": "look",
+      "quote": "It should import local audio files or a folder and dedupe by SHA-256 content hash; play with a WebAudio 10-band equalizer, equal-power crossfade, ReplayGain and gapless; handle OS media keys through Media Session; look up MusicBrainz metadata and LRCLIB synced lyrics; and run a local MCP server over stdio and 127.",
+      "rule": "sentence naming the look or style"
+    },
+    {
+      "answerId": "not",
+      "quote": "Who it is for: one person who owns local music files on a Windows PC; no accounts, no sharing, no social feed, no telemetry, and no cloud sync.",
+      "rule": "sentences with no, never or avoid"
+    }
+  ],
+  "dumpRemaining": [
+    "who",
+    "features",
+    "success",
+    "skill",
+    "time",
+    "specifics"
+  ],
+  "answers": {
+    "idea": "a private, local-first Windows desktop music library for the music you own, plus YouTube videos and playlists you have permission to save",
+    "who": "one person who owns local music files on a Windows PC; no accounts, no sharing, no social feed, no telemetry, no cloud sync",
+    "features": "Import local audio or a folder; dedupe by SHA-256 content hash; play with WebAudio 10-band EQ, equal-power crossfade, ReplayGain and gapless; OS media keys through Media Session; MusicBrainz metadata lookup and LRCLIB synced lyrics; local MCP server over stdio and 127.0.0.1 HTTP; stats from counted plays; Markdown vault notes.",
+    "look": "Cosmic Plum: dark starfield background; ground #120E1E surface #1B1530 raised #241B42 ink #F4F0FF soft #A99BC7 tyrian #7B2D8E bright #A855F7 glow #C9A7EB line #332A52; Inter Variable for UI and IBM Plex Mono for labels; 8 px controls and 12 px panels.",
+    "success": "On Windows, import local audio, play albums with speakers EQ, crossfade, gapless and media keys, edit metadata with provenance, and prove MCP edit rollback; Windows install and real speakers are not proven yet (Linux/headless only).",
+    "antiVision": "No accounts, no streaming subscriptions, no public download service, no social feed, no recommendations, no telemetry, no cloud sync, no fake lossless claims, no auto-delete.",
+    "skill": "Existing beta app, version 0.2.0, on GitHub",
+    "time": "existing repo; no new build timebox stated",
+    "anythingElseSpecific": "Tauri 2 desktop shell with bundled Node 24 runtime and SQLite; mobile PWA is a cached library preview only; Electron is not the shell."
+  },
+  "name": {
+    "value": "Galaxy Music Library",
+    "status": "explicit"
+  },
+  "paletteInput": {
+    "mode": "custom-hex",
+    "value": "ground #120E1E surface #1B1530 raised #241B42 ink #F4F0FF soft #A99BC7 tyrian #7B2D8E bright #A855F7 glow #C9A7EB line #332A52"
+  }
+}

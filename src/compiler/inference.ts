@@ -284,6 +284,41 @@ export function buildGraph(input: CompileInput): VortexGraph {
   // Explicit palette input (custom hex, described words or image pixels) applies after style bans.
   const paletteProvided = Boolean(input.paletteInput && classification.shape !== 'non-software');
   if (paletteProvided && input.paletteInput) design = applyPaletteInput(design, input.paletteInput);
+  // Explicit typography from the brief wins over the labelled default style. Deep style
+  // packs keep their own named type; this covers a brief that names its fonts directly.
+  let explicitTypographyNode: DecisionNode | null = null;
+  if (design.packId === 'default-clean') {
+    const fontAnswer = answers.find((a) => a.id !== 'name' && /\bInter(?: Variable)?\b/i.test(a.text) && /\bIBM Plex Mono\b/i.test(a.text));
+    if (fontAnswer) {
+      const interName = /\bInter Variable\b/i.test(fontAnswer.text) ? 'Inter Variable' : 'Inter';
+      design = {
+        ...design,
+        typography: [
+          { role: 'Display', font: interName, licence: 'SIL Open Font License', usage: 'Headings and screen titles; weight 600 or 700, minimum 26px, tight tracking.', fallback: 'system-ui, sans-serif' },
+          { role: 'Label', font: 'IBM Plex Mono', licence: 'SIL Open Font License', usage: 'Labels, counts and small meta text at 12px or larger; never body copy.', fallback: 'ui-monospace, monospace' },
+          { role: 'Body', font: interName, licence: 'SIL Open Font License', usage: 'Body copy at 16px or larger, line height 1.5.', fallback: 'system-ui, sans-serif' },
+        ],
+      };
+      explicitTypographyNode = node({
+        id: 'design.typography',
+        kind: 'design',
+        label: 'Explicit typography from the brief',
+        value: `${interName} for headings and body, IBM Plex Mono for labels and counts.`,
+        source: 'explicit',
+        evidence: { answerId: fontAnswer.id, quote: fontAnswer.text },
+        affects: ['design.typography'],
+        echo: false,
+      });
+    }
+  }
+  if (design.packId === 'default-clean' && (paletteProvided || explicitTypographyNode)) {
+    const fontNames = [...new Set(design.typography.map((t) => t.font))].join(' + ');
+    design = {
+      ...design,
+      aestheticName: 'Labelled default style with explicit palette and type',
+      aestheticSummary: `Default-clean layout and motion with the brief's own palette input (${design.paletteName}) and typography (${fontNames}). No shipped style pack matched; this is a labelled default, not a claimed style pack match.`,
+    };
+  }
   const clarifyingQuestions = questionsFromConflicts(conflicts);
   if (pixel) {
     // References and mood traits are attached by the reference step, not invented by the style pack.
@@ -325,6 +360,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
     nameNode(answers, nameValue, nameProvenance),
     ...styleExplicitNodes(signals, design, answers),
     ...styleNodes(design, design.packId !== 'default-clean'),
+    ...(explicitTypographyNode ? [explicitTypographyNode] : []),
     ...paletteNodes,
     ...scalingNodes,
     ...packNodes,

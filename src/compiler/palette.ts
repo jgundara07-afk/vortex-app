@@ -3,13 +3,26 @@
 // 'style-pack' (filled from the chosen style pack) plus its source string.
 import type { ContrastPair, DesignGraph, PaletteToken } from './types.ts';
 import { ratioText } from './packs/style/pixel16bit.ts';
-import { buildStylePack, styleSpecById } from './packs/style/index.ts';
+import { buildStylePack, SHIPPED_STYLE_PACK_IDS, styleSpecById } from './packs/style/index.ts';
 import type { PaletteProvenance } from './types.ts';
 
 export type PaletteInput = { mode: 'custom-hex' | 'describe' | 'extract'; value: string | number[]; imageName?: string };
 
 const ROLE_NAMES = ['ground', 'surface', 'ink', 'soft', 'accent', 'line'] as const;
 type RoleName = (typeof ROLE_NAMES)[number];
+
+// Named tokens beyond the six contrast roles. They keep the project's own role names
+// (for example Galaxy's raised, bright and glow) and are rendered beside the core roles.
+const EXTRA_ROLE_NAMES = ['raised', 'bright', 'glow', 'danger', 'rose'] as const;
+const LABEL_ALIASES: Record<string, RoleName> = {
+  ground: 'ground', bg: 'ground', background: 'ground', canvas: 'ground', page: 'ground',
+  surface: 'surface',
+  ink: 'ink', text: 'ink', foreground: 'ink',
+  soft: 'soft', muted: 'soft', secondary: 'soft',
+  accent: 'accent', tyrian: 'accent', primary: 'accent', button: 'accent', action: 'accent',
+  line: 'line', border: 'line', divider: 'line',
+};
+interface ExtraToken { name: string; hex: string; source: string }
 
 const WORD_HEX: Array<[RegExp, string, string]> = [
   [/\bred\b|\bscarlet\b|\bcrimson\b|\bruby\b/i, '#A11B1B', 'red'],
@@ -87,7 +100,9 @@ interface BaseTokens {
 }
 
 function baseFor(stylePackId?: string): BaseTokens {
-  const id = stylePackId && stylePackId !== 'default-clean' ? stylePackId : 'minimal-utility';
+  // Keep default-clean as default-clean: palette input must never switch the pack to
+  // minimal-utility and leave its typography and style gate out of step.
+  const id = stylePackId && SHIPPED_STYLE_PACK_IDS.includes(stylePackId) ? stylePackId : 'default-clean';
   const d = buildStylePack(id);
   return { packId: d.packId, tokens: d.tokens, paletteName: d.paletteName, fonts: d.typography };
 }
@@ -98,19 +113,24 @@ function baseToken(base: BaseTokens, role: RoleName): PaletteToken {
     ?? base.tokens[0];
 }
 
-function buildResult(base: BaseTokens, assigned: Partial<Record<RoleName, { hex: string; source: string }>>, mode: DesignGraph['paletteMode'], label: string): DesignGraph {
+function buildResult(base: BaseTokens, assigned: Partial<Record<RoleName, { hex: string; source: string }>>, mode: DesignGraph['paletteMode'], label: string, extras: ExtraToken[] = []): DesignGraph {
   const tokens: PaletteToken[] = [];
   const provenance: PaletteProvenance[] = [];
+  const modeLabel = mode === 'custom-hex' ? 'custom hex' : mode === 'describe' ? 'described' : 'extracted from image';
   for (const role of ROLE_NAMES) {
     const hit = assigned[role];
     if (hit) {
-      tokens.push({ name: role, hex: hit.hex, role: `${role} (${mode === 'custom-hex' ? 'custom hex' : mode === 'describe' ? 'described' : 'extracted from image'})` });
+      tokens.push({ name: role, hex: hit.hex, role: `${role} (${modeLabel})` });
       provenance.push({ name: role, hex: hit.hex, provenance: 'explicit', source: hit.source });
     } else {
       const fallback = baseToken(base, role);
       tokens.push({ name: role, hex: fallback.hex, role: `${role} (filled from ${base.packId})` });
       provenance.push({ name: role, hex: fallback.hex, provenance: 'style-pack', source: `${base.packId} token ${fallback.name}` });
     }
+  }
+  for (const extra of extras) {
+    tokens.push({ name: extra.name, hex: extra.hex, role: `${extra.name} (${modeLabel})` });
+    provenance.push({ name: extra.name, hex: extra.hex, provenance: 'explicit', source: extra.source });
   }
   const hexOf = (name: RoleName) => tokens.find((t) => t.name === name)?.hex ?? '#000000';
   const contrastPairs: ContrastPair[] = [
@@ -135,14 +155,24 @@ export function parseCustomHexes(input: string, stylePackId?: string): DesignGra
   const base = baseFor(stylePackId);
   const text = input ?? '';
   const assigned: Partial<Record<RoleName, { hex: string; source: string }>> = {};
-  const labelled = /(--?([a-z-]+)\s*[:=]\s*|([a-z-]+)\s*=\s*)(#[0-9a-fA-F]{3,6})/g;
+  const extras: ExtraToken[] = [];
+  // Accept name #hex as well as name: #hex, name=#hex and --color-name: #hex.
+  // Role names are not guessed from lightness when the brief already names them.
+  const labelNames = [...Object.keys(LABEL_ALIASES), ...EXTRA_ROLE_NAMES].sort((a, b) => b.length - a.length).join('|');
+  const labelled = new RegExp(`(?:--?)?(?:color-)?(${labelNames})\\s*(?:[:=]\\s*|\\s+)(#[0-9a-fA-F]{3,6})\\b`, 'gi');
   let m: RegExpExecArray | null;
   while ((m = labelled.exec(text)) !== null) {
-    const rawName = (m[2] ?? m[3] ?? '').toLowerCase();
-    const role = ROLE_NAMES.find((r) => rawName === r || rawName === `${r}-color` || rawName === `${r}-colour` || (r === 'ground' && /(bg|background|page)/.test(rawName)) || (r === 'accent' && /(primary|button|action)/.test(rawName)) || (r === 'ink' && /(text|foreground)/.test(rawName)));
-    const hex = normaliseHex(m[4]);
-    if (role && hex) assigned[role] = { hex, source: `custom hex: ${rawName} = ${hex}` };
+    const rawName = m[1].toLowerCase();
+    const hex = normaliseHex(m[2]);
+    if (!hex) continue;
+    const role = LABEL_ALIASES[rawName];
+    if (role) {
+      if (!assigned[role]) assigned[role] = { hex, source: `custom hex: ${rawName} = ${hex}` };
+    } else if ((EXTRA_ROLE_NAMES as readonly string[]).includes(rawName) && !extras.some((e) => e.name === rawName)) {
+      extras.push({ name: rawName, hex, source: `custom hex: ${rawName} = ${hex}` });
+    }
   }
+  labelled.lastIndex = 0;
   const unlabelled = text.replace(labelled, ' ').match(/#[0-9a-fA-F]{3,6}\b/g) ?? [];
   const extra = unlabelled.map((h) => normaliseHex(h)).filter((h): h is string => Boolean(h));
   if (extra.length > 0) {
@@ -159,8 +189,8 @@ export function parseCustomHexes(input: string, stylePackId?: string): DesignGra
     if (!assigned.surface && assigned.ground) assigned.surface = { hex: mixHex(assigned.ground.hex, '#FFFFFF', 0.06), source: `custom hex: surface derived from ground ${assigned.ground.hex} with 6% white` };
     if (!assigned.line && assigned.ground && assigned.ink) assigned.line = { hex: mixHex(assigned.ground.hex, assigned.ink.hex, 0.25), source: `custom hex: line derived from ground ${assigned.ground.hex} and ink ${assigned.ink.hex}` };
   }
-  const label = `Custom hex palette (${Object.values(assigned).map((a) => a.hex).join(', ') || 'none entered'})`;
-  return buildResult(base, assigned, 'custom-hex', label);
+  const label = `Custom hex palette (${[...Object.values(assigned).map((a) => a.hex), ...extras.map((e) => e.hex)].join(', ') || 'none entered'})`;
+  return buildResult(base, assigned, 'custom-hex', label, extras);
 }
 
 /** Method 2: describe the palette in words. Words resolve to concrete hex tokens, never vibes. */
