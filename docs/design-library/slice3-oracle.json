@@ -50,9 +50,9 @@
       "detail": "current 236, qualityGated 200, breakdown {\"textFixtures\":36,\"imageBacked\":200,\"exportable\":200,\"inspirationOnly\":0,\"legacyDisconnected\":71,\"integrated\":200}"
     },
     {
-      "name": "manifest pilot total stays 679 and summary totals 538 current / 489 quality-gated",
+      "name": "manifest pilot total stays 679 and summary totals 638 current / 589 quality-gated after Slice 4 palettes",
       "pass": true,
-      "detail": "{\"pilotTotal\":679,\"currentTotal\":538,\"qualityGatedTotal\":489,\"integratedTotal\":489,\"completionModePass\":false}"
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":638,\"qualityGatedTotal\":589,\"integratedTotal\":589,\"completionModePass\":false}"
     },
     {
       "name": "checked-in count-manifest equals generated manifest",
@@ -192,7 +192,7 @@
     {
       "name": "described custom reference flows into compiled reference composition",
       "pass": true,
-      "detail": "user-reference:described:my7uozj5:2"
+      "detail": "user-reference:described:my7vdn2b:2"
     }
   ]
 }

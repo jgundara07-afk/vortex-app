@@ -276,6 +276,30 @@ export function extractPaletteFromPixels(pixels: number[], stylePackId?: string,
   return buildResult(base, assigned, 'extract', `Extracted palette (${imageName}: ${clusters.length} colour clusters)`);
 }
 
+/** Apply six explicit role colours (preset, custom, harmony, limited or mixed) with full provenance. */
+export function applyPaletteColors(
+  base: DesignGraph,
+  colors: Record<string, string>,
+  mode: DesignGraph['paletteMode'],
+  paletteName: string,
+  source: string,
+): DesignGraph {
+  const css = ROLE_NAMES.map((role) => `${role}=${colors[role] ?? base.tokens.find((token) => token.name === role)?.hex ?? '#000000'}`).join(' ');
+  const parsed = parseCustomHexes(css, base.packId);
+  return {
+    ...parsed,
+    typography: base.typography,
+    paletteName,
+    paletteMode: mode,
+    paletteProvenance: ROLE_NAMES.map((role) => ({
+      name: role,
+      hex: colors[role] ?? base.tokens.find((token) => token.name === role)?.hex ?? '#000000',
+      provenance: 'explicit' as const,
+      source: `${source}: ${role} ${colors[role] ?? ''}`.trim(),
+    })),
+  };
+}
+
 /** Apply one of the three palette methods to an existing design; style pack fields stay intact. */
 export function applyPaletteInput(base: DesignGraph, input: PaletteInput): DesignGraph {
   const spec = styleSpecById(base.packId);

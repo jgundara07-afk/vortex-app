@@ -77,7 +77,7 @@ describe('Slice 1: count manifest generated from data', () => {
     const current = Object.fromEntries(manifest.categories.map((c) => [c.id, c.current]));
     expect(current).toEqual({
       aesthetics: 50,
-      palettes: 13,
+      palettes: 113,
       references: 236,
       typography: 40,
       layouts: 30,
@@ -92,9 +92,9 @@ describe('Slice 1: count manifest generated from data', () => {
       libraries: 25,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.currentTotal).toBe(538);
-    expect(manifest.summary.qualityGatedTotal).toBe(489);
-    expect(manifest.summary.integratedTotal).toBe(489);
+    expect(manifest.summary.currentTotal).toBe(638);
+    expect(manifest.summary.qualityGatedTotal).toBe(589);
+    expect(manifest.summary.integratedTotal).toBe(589);
     const refs = manifest.categories.find((c) => c.id === 'references')!;
     expect(refs.currentBreakdown.textFixtures).toBe(36);
     expect(refs.currentBreakdown.imageBacked).toBe(200);
@@ -116,10 +116,10 @@ describe('Slice 1: count manifest generated from data', () => {
     const manifest = buildCountManifest({ completionMode: true });
     expect(manifest.mode).toBe('completion');
     expect(manifest.completionMode.pass).toBe(false);
-    expect(manifest.completionMode.failures.length).toBe(7);
-    expect(manifest.completionMode.failures.join(' ')).toMatch(/palettes: 13 current of 100/i);
+    expect(manifest.completionMode.failures.length).toBe(5);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/components: 0.*60/i);
     expect(manifest.completionMode.failures.join(' ')).not.toMatch(/references/i);
+    expect(manifest.completionMode.failures.join(' ')).not.toMatch(/palettes:/i);
     expect(manifest.completionMode.failures.join(' ')).not.toMatch(/aesthetics: 50 current of 50/i);
     expect(manifest.completionMode.failures.join(' ')).toMatch(/679/);
   });
@@ -131,7 +131,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(generated.duplicateIds).toEqual([]);
     expect(generated.nearDuplicateFailures).toEqual([]);
     const options = buildCurrentOptions();
-    expect(options).toHaveLength(538);
+    expect(options).toHaveLength(638);
     expect(new Set(options.map((o) => o.id)).size).toBe(options.length);
   });
 });

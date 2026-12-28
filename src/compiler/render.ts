@@ -246,6 +246,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     `Style pack: ${d.fallbackLabel}.`,
     `Palette tokens, exact hex: ${d.tokens.map((t) => `--${t.name}: ${t.hex} (${t.role})`).join(', ')}.`,
     ...(d.paletteProvenance?.length ? [`Palette provenance (explicit or style-pack): ${d.paletteProvenance.map((p) => `${p.name} ${p.hex} [${p.provenance}; ${p.source}]`).join('; ')}.`] : []),
+    ...(d.paletteStudio ? [`Palette studio: ${d.paletteStudio.label} (mode ${d.paletteStudio.mode}; harmony ${d.paletteStudio.harmony ?? 'none'}; limited ${d.paletteStudio.limited ? 'on' : 'off'}; locked roles ${d.paletteStudio.lockedRoles?.join(', ') || 'none'} stayed exact; ${d.paletteStudio.repairNote ?? ''})`] : []),
     'Contrast pairs, verified:',
     ...d.contrastPairs.map((p) => `- ${p.pair} ${p.ratio}: ${p.use}`),
     'Typography, named fonts with licences:',

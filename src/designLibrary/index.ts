@@ -11,3 +11,4 @@ export * from './aestheticTraits.ts';
 export * from './slice3References.ts';
 export * from './referencePack.ts';
 export * from './aestheticCssContract.ts';
+export * from './slice4Palettes.ts';

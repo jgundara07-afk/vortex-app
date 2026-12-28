@@ -24,7 +24,8 @@ import { buildStylePack, chooseStylePack, SHIPPED_STYLE_PACK_IDS } from './packs
 import { renderOutputs } from './render.ts';
 import { applyScalingToArchitecture, applyScalingToNodes, buildScalingPlan } from './scaling.ts';
 import { buildReferenceRecords, composeReferenceRoles, type ReferenceRole } from '../designLibrary/slice3References.ts';
-import { applyPaletteInput } from './palette.ts';
+import { applyPaletteColors, applyPaletteInput } from './palette.ts';
+import { PALETTE_ROLES, normalizeHex, palettePresetById, repairContrast, type PaletteColors, type PaletteRole } from '../designLibrary/slice4Palettes.ts';
 import { lockedPaletteChoice, transformSpecifics, type SpecificKind } from '../designLibrary/closing.ts';
 import { applyLockedLibrarySelections } from './libraryCompile.ts';
 
@@ -350,6 +351,50 @@ export function buildGraph(input: CompileInput): VortexGraph {
       provenance: [
         ...design.provenance,
         { id: `palette-input:${design.paletteMode ?? 'custom'}`, label: 'Palette input', source: 'user-edit', detail: design.paletteName },
+      ],
+    };
+  }
+  // Slice 4: palette studio preset or explicit role colours; locked roles are never changed by repair.
+  let studioColors: PaletteColors | null = null;
+  let studioLabel = input.paletteStudioLabel || 'Custom palette';
+  let studioMode: DesignGraph['paletteMode'] = (input.paletteStudioMode as DesignGraph['paletteMode']) || 'custom';
+  let studioSource = studioLabel;
+  if (input.palettePresetId) {
+    const preset = palettePresetById(input.palettePresetId);
+    if (preset) {
+      studioColors = { ...preset.colors };
+      studioLabel = preset.name;
+      studioMode = 'preset';
+      studioSource = `palette preset ${preset.id}`;
+      if (!input.paletteStudioLabel || input.paletteStudioLabel === preset.name) studioLabel = preset.name;
+    }
+  }
+  if (input.paletteColors) {
+    const supplied: Partial<PaletteColors> = {};
+    for (const role of PALETTE_ROLES) {
+      const normalized = normalizeHex(input.paletteColors[role] ?? '');
+      if (normalized) supplied[role] = normalized;
+    }
+    if (PALETTE_ROLES.every((role) => supplied[role])) studioColors = supplied as PaletteColors;
+  }
+  if (studioColors) {
+    const lockedRoles = (input.paletteLockedRoles ?? []).filter((role): role is PaletteRole => (PALETTE_ROLES as readonly string[]).includes(role));
+    const repair = repairContrast(studioColors, lockedRoles);
+    design = applyPaletteColors(design, repair.colors, studioMode, studioLabel, studioSource);
+    design = {
+      ...design,
+      paletteStudio: {
+        label: studioLabel,
+        mode: studioMode ?? 'custom',
+        harmony: input.paletteHarmony,
+        limited: Boolean(input.paletteLimited),
+        lockedRoles,
+        changedRoles: repair.changedRoles,
+        repairNote: repair.message,
+      },
+      provenance: [
+        ...design.provenance,
+        { id: `palette-studio:${studioMode ?? 'custom'}`, label: 'Palette studio', source: 'user-edit', detail: studioLabel },
       ],
     };
   }

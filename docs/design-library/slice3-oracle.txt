@@ -7,7 +7,7 @@ PASS every record carries source, date, rights class, exportability, licence, tr
 PASS unknown/commercial rights never exportable
 PASS roles cover base, accent, colour-only, layout-only, type-only
 PASS manifest references 200/200 quality-gated and image-backed — current 236, qualityGated 200, breakdown {"textFixtures":36,"imageBacked":200,"exportable":200,"inspirationOnly":0,"legacyDisconnected":71,"integrated":200}
-PASS manifest pilot total stays 679 and summary totals 538 current / 489 quality-gated — {"pilotTotal":679,"currentTotal":538,"qualityGatedTotal":489,"integratedTotal":489,"completionModePass":false}
+PASS manifest pilot total stays 679 and summary totals 638 current / 589 quality-gated after Slice 4 palettes — {"pilotTotal":679,"currentTotal":638,"qualityGatedTotal":589,"integratedTotal":589,"completionModePass":false}
 PASS checked-in count-manifest equals generated manifest
 PASS legacy audit 87 = 71 library + 16 taste, 0 passed / 87 failed — passed 0 / failed 87
 PASS every failed legacy entry names a blocker
@@ -35,5 +35,5 @@ PASS user upload record has real sha256 and pack base.png uses dataUrl bytes (no
 PASS user upload pack writer writes base.png with matching sha256 — 70 bytes written and hashed
 PASS duplicate base input resolves to the same first base in composition and pack — compose reference:software-music-player-paper-calm, pack base hash e03bd41e1290
 PASS ARCHITECTURE section 16 carries reference role composition inputs
-PASS described custom reference flows into compiled reference composition — user-reference:described:my7uozj5:2
+PASS described custom reference flows into compiled reference composition — user-reference:described:my7vdn2b:2
 SLICE3 ORACLE PASS 38/38

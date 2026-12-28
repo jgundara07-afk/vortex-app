@@ -34,6 +34,7 @@ import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, b
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
 import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
+import type { AppliedPalette } from './PaletteStudioPanel.tsx';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
@@ -278,6 +279,7 @@ export default function Slice2App() {
   const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
   const [referenceSelections, setReferenceSelections] = useState<ReferenceSelection[]>([]);
   const [customReferences, setCustomReferences] = useState<ReferenceRecord[]>([]);
+  const [studioPalette, setStudioPalette] = useState<AppliedPalette | null>(null);
   const [paletteMode, setPaletteMode] = useState<'none' | 'custom-hex' | 'describe' | 'extract'>('none');
   const [paletteText, setPaletteText] = useState('');
   const [palettePixels, setPalettePixels] = useState<number[] | null>(null);
@@ -301,9 +303,18 @@ export default function Slice2App() {
       librarySelections,
       referenceSelections,
       customReferences,
+      ...(studioPalette ? {
+        palettePresetId: studioPalette.presetId,
+        paletteColors: studioPalette.colors,
+        paletteStudioLabel: studioPalette.label,
+        paletteStudioMode: studioPalette.mode,
+        paletteHarmony: studioPalette.harmony,
+        paletteLimited: studioPalette.limited,
+        paletteLockedRoles: studioPalette.lockedRoles,
+      } : {}),
       rankingWeights: directionWeights,
     }),
-    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, referenceSelections, customReferences, directionWeights],
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, referenceSelections, customReferences, studioPalette, directionWeights],
   );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
@@ -1353,6 +1364,8 @@ export default function Slice2App() {
                 onReferenceChange={setReferenceSelections}
                 onCustomReferenceAdded={(record) => setCustomReferences((prev) => [...prev.filter((item) => item.id !== record.id), record])}
                 customReferenceRecords={customReferences}
+                onApplyPalette={setStudioPalette}
+                appliedPalette={studioPalette}
               />
             )}
 
@@ -1387,6 +1400,9 @@ export default function Slice2App() {
                       )}
                       {compiled.graph.design.referenceSelections && compiled.graph.design.referenceSelections.length > 0 && (
                         <div data-testid="plan-reference-picks"><dt>References</dt><dd>{compiled.graph.design.referenceSelections.map((item) => `${item.name} (${item.role})`).join(', ')}</dd></div>
+                      )}
+                      {compiled.graph.design.paletteStudio && (
+                        <div data-testid="plan-palette-studio"><dt>Palette studio</dt><dd>{compiled.graph.design.paletteStudio.label} ({compiled.graph.design.paletteStudio.mode}{compiled.graph.design.paletteStudio.limited ? ', limited' : ''}; locked {compiled.graph.design.paletteStudio.lockedRoles?.join(', ') || 'none'})</dd></div>
                       )}
                     </dl>
                     {answers.not.trim() && (

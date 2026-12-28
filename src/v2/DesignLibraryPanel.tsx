@@ -22,9 +22,10 @@ import type { DesignOption } from '../designLibrary/schema.ts';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import AestheticPreview from './AestheticPreview.tsx';
 import ReferenceRepositoryPanel from './ReferenceRepositoryPanel.tsx';
+import PaletteStudioPanel, { type AppliedPalette } from './PaletteStudioPanel.tsx';
 import type { ReferenceRecord, ReferenceSelection } from '../designLibrary/slice3References.ts';
 
-type LibraryTab = Slice2Category | 'references' | 'picker' | 'axes';
+type LibraryTab = Slice2Category | 'palettes' | 'references' | 'picker' | 'axes';
 
 const TAB_LABELS: Record<LibraryTab, string> = {
   aesthetics: 'Aesthetics',
@@ -37,12 +38,13 @@ const TAB_LABELS: Record<LibraryTab, string> = {
   copyVoices: 'Copy voices',
   accessibility: 'Accessibility',
   libraries: 'Library cards',
+  palettes: 'Palettes',
   references: 'References',
   picker: 'Material / effects picker',
   axes: 'Sound / copy / accessibility',
 };
 
-const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'references', 'picker', 'axes'];
+const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'palettes', 'references', 'picker', 'axes'];
 
 const PAGE_SIZE: Partial<Record<LibraryTab, number>> = {
   aesthetics: 9, typography: 4, layouts: 6, materials: 8, effects: 8, motion: 6, libraries: 8,
@@ -490,6 +492,8 @@ export default function DesignLibraryPanel({
   onReferenceChange,
   onCustomReferenceAdded,
   customReferenceRecords,
+  onApplyPalette,
+  appliedPalette,
 }: {
   initialTab?: string;
   selections: DesignLibrarySelection[];
@@ -500,6 +504,8 @@ export default function DesignLibraryPanel({
   onReferenceChange: (next: ReferenceSelection[]) => void;
   onCustomReferenceAdded: (record: ReferenceRecord) => void;
   customReferenceRecords: ReferenceRecord[];
+  onApplyPalette: (palette: AppliedPalette) => void;
+  appliedPalette: AppliedPalette | null;
 }) {
   const [tab, setTab] = useState<LibraryTab>(() => normalizeTab(initialTab));
   const [query, setQuery] = useState('');
@@ -515,7 +521,7 @@ export default function DesignLibraryPanel({
   const allOptions = useMemo(() => buildSlice2Options(), []);
   const listTopRef = useRef<HTMLDivElement | null>(null);
 
-  const activeCategories: Slice2Category[] = tab === 'references' ? [] : tab === 'picker' ? ['materials', 'effects'] : tab === 'axes' ? ['sound', 'copyVoices', 'accessibility'] : [tab];
+  const activeCategories: Slice2Category[] = tab === 'references' || tab === 'palettes' ? [] : tab === 'picker' ? ['materials', 'effects'] : tab === 'axes' ? ['sound', 'copyVoices', 'accessibility'] : [tab];
   const activeKey = activeCategories.join(',');
   const activeOptions = useMemo(() => allOptions.filter((option) => activeCategories.includes(option.category as Slice2Category)), [allOptions, activeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const moodChoices = useMemo(() => [...new Set(activeOptions.flatMap((option) => option.compatibility.mood))].sort(), [activeOptions]);
@@ -597,12 +603,12 @@ export default function DesignLibraryPanel({
             onClick={() => chooseTab(item)}
           >
             {TAB_LABELS[item]}
-            <span>{item === 'references' ? '200' : item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
+            <span>{item === 'references' ? '200' : item === 'palettes' ? '100' : item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
           </button>
         ))}
       </div>
 
-      {tab !== 'references' && (<>
+      {tab !== 'references' && tab !== 'palettes' && (<>
       <div className="dl-controls" ref={listTopRef} tabIndex={-1}>
         <label className="dl-search">
           <Search size={15} aria-hidden="true" />
@@ -648,13 +654,16 @@ export default function DesignLibraryPanel({
         {selections.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="library-clear" onClick={onClearSelections}>Clear selections</button>}
       </div>
       </>)}
-      <p className="s0-note">Library truth after Slice 3: 489 quality-gated options of 679 pilot across 11 categories (289 Slice 2 + 200 image-backed references). References: 200/200 image-backed; exportable 200/200 and inspiration-only 0/200 as separate denominators; legacy 87 audited, 0 passed / 87 failed. Palettes stay 13 raw / 0 quality-gated until Slice 4; components and imagery stay 0 until Slice 6.</p>
+      <p className="s0-note">Library truth after Slice 4: 589 quality-gated options of 679 pilot across 12 categories (289 Slice 2 + 100 palette presets + 200 image-backed references). Palettes: 100/100 quality-gated + 13 legacy raw; 10 families, search, filters, custom anchors, describe/extract/mix, harmony, lock-safe contrast repair, role assignment, token export and limited mode. References: 200/200 image-backed; exportable 200/200 and inspiration-only 0/200 as separate denominators; legacy 87 audited, 0 passed / 87 failed. Components and imagery stay 0 until Slice 6.</p>
 
       {tab === 'references' && (
         <ReferenceRepositoryPanel selections={referenceSelections} onChange={onReferenceChange} onCustomAdded={onCustomReferenceAdded} customRecords={customReferenceRecords} />
       )}
+      {tab === 'palettes' && (
+        <PaletteStudioPanel onApplyPalette={onApplyPalette} applied={appliedPalette} />
+      )}
 
-      {tab !== 'references' && (<>
+      {tab !== 'references' && tab !== 'palettes' && (<>
       {tab === 'aesthetics' && (
         <div className="dl-brief" data-testid="brief-ranking" data-brief-id={brief.id}>
           <div className="dl-brief__head">

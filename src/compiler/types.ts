@@ -369,7 +369,9 @@ export interface DesignGraph {
   screenshotChecks: string[];
   /** Every palette value says whether it is explicit (user hex/words/image) or comes from the style pack. */
   paletteProvenance?: Array<{ name: string; hex: string; provenance: 'explicit' | 'style-pack'; source: string }>;
-  paletteMode?: 'style-pack' | 'custom-hex' | 'describe' | 'extract';
+  paletteMode?: 'style-pack' | 'custom-hex' | 'describe' | 'extract' | 'preset' | 'custom' | 'harmony' | 'limited' | 'mix';
+  /** Slice 4 palette studio state: source label, harmony, limited mode, locked roles and repair note. */
+  paletteStudio?: { label: string; mode: string; harmony?: string; limited?: boolean; lockedRoles?: string[]; changedRoles?: string[]; repairNote?: string };
   /** Hard UI colour ceiling for packs that limit the palette (e.g. Avalanche: 3 UI colours). */
   maxUiColors?: number;
   /** Known clashes with other packs or domains and which side yields. */
@@ -569,6 +571,14 @@ export interface CompileInput {
   referenceSelections?: Array<{ id: string; role: string }>;
   /** Local user-added references (upload/described/named) available to this compile only. */
   customReferences?: ReferenceRecord[];
+  /** Slice 4 palette studio: preset id or explicit six role colours; locked roles stay exact. */
+  palettePresetId?: string;
+  paletteColors?: Record<string, string>;
+  paletteStudioLabel?: string;
+  paletteStudioMode?: string;
+  paletteHarmony?: string;
+  paletteLimited?: boolean;
+  paletteLockedRoles?: string[];
   /** More/Less weights for Gate 2 directions, keyed by style-pack id. */
   rankingWeights?: Record<string, number>;
 }

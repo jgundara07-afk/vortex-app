@@ -86,3 +86,60 @@
   .s4 *, .s4 *::before, .s4 *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .s4-pulse { opacity: 1; }
 }
+
+/* Slice 4 palette studio: presets, booking-surface swatches, role locks, repair and export. */
+.dl-pal { display: grid; gap: 12px; min-width: 0; color: #2a2520; }
+.dl-pal * { min-width: 0; }
+.dl-pal__head { display: grid; gap: 8px; }
+.dl-pal__modebar { display: flex; flex-wrap: wrap; gap: 6px; }
+.dl-pal__controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.dl-pal__controls .dl-search { flex: 1 1 220px; }
+.dl-pal__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 430px); gap: 14px; align-items: start; }
+.dl-pal__presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 1180px; overflow: auto; padding-right: 4px; }
+.dl-pal-card { display: grid; gap: 5px; padding: 8px; text-align: left; border: 1px solid #d8d2c6; border-radius: 10px; background: #fffdf8; color: #2a2520; cursor: pointer; }
+.dl-pal-card.is-on { outline: 2px solid #3f6b5e; outline-offset: 1px; }
+.dl-pal-card strong { font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; color: #1f1b16; }
+.dl-pal-card .s0-meta { font-size: 10px; line-height: 1.3; color: #6b6058; overflow-wrap: anywhere; }
+.dl-pal-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; height: 22px; }
+.dl-pal-swatches i { display: block; border: 1px solid rgba(0,0,0,0.18); border-radius: 3px; }
+.dl-pal__editor { display: grid; gap: 10px; padding: 10px; border: 1px solid #d8d2c6; border-radius: 12px; background: #fffdf8; min-width: 0; overflow-wrap: anywhere; }
+.dl-pal-surface { display: grid; gap: 8px; padding: 12px; border: 1px solid; border-radius: 12px; }
+.dl-pal-surface__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid; flex-wrap: wrap; }
+.dl-pal-surface__top strong { font-size: 16px; }
+.dl-pal-surface__panel { display: grid; gap: 8px; padding: 10px; border: 1px solid; border-radius: 8px; }
+.dl-pal-surface__slots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dl-pal-surface__slot { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; padding: 5px 8px; border: 1px solid; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.dl-pal-surface__cta { justify-self: start; padding: 7px 12px; border: 0; border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer; }
+.dl-pal-surface__copy { margin: 0; font-size: 12px; line-height: 1.4; }
+.dl-pal-surface__swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.dl-pal-surface__swatches span { display: block; height: 18px; border: 1px solid rgba(0,0,0,0.2); border-radius: 4px; }
+.dl-pal-roles { display: grid; gap: 6px; }
+.dl-pal-role { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 6px; align-items: end; padding: 6px; border: 1px solid #e1dbcf; border-radius: 8px; background: #fbf8f2; }
+.dl-pal-role.is-locked { border-color: #3f6b5e; background: #edf4ee; }
+.dl-pal-role input[type="color"] { width: 28px; height: 30px; padding: 0; border: 1px solid #c9c2b5; border-radius: 6px; background: transparent; }
+.dl-pal-role label { display: grid; gap: 2px; min-width: 0; }
+.dl-pal-hex { width: 100%; padding: 4px 6px; font: 12px/1.2 ui-monospace, monospace; border: 1px solid #c9c2b5; border-radius: 6px; background: #fff; color: #2a2520; }
+.dl-pal-lock { white-space: nowrap; }
+.dl-pal-lock.is-on { background: #dcebe0; border-color: #3f6b5e; color: #1f4d3d; }
+.dl-pal-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dl-pal-contrast { display: flex; flex-wrap: wrap; gap: 5px; }
+.dl-pill.is-pass { background: #e6f1ea; color: #225a45; }
+.dl-pill.is-fail { background: #f8e3dd; color: #8a2a1a; }
+.dl-pal-sub { display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid #e1dbcf; }
+.dl-pal-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.dl-pal-export { margin: 0; padding: 8px; max-height: 200px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; line-height: 1.45; background: #f7f4ec; border: 1px solid #d8d2c6; border-radius: 8px; color: #2a2520; }
+@media (max-width: 900px) {
+  .dl-pal__layout { grid-template-columns: minmax(0, 1fr); }
+  .dl-pal__presets { max-height: 360px; }
+}
+.dl-pal__editor h3,
+.dl-pal__editor h4,
+.dl-pal__editor strong,
+.dl-pal__editor p,
+.dl-pal__editor label,
+.dl-pal__presets-wrap h3 { color: #2a2520; }
+.dl-pal__editor .s0-meta,
+.dl-pal__editor .s0-note { color: #5d534b; }
+.dl-pal-surface h3,
+.dl-pal-surface strong,
+.dl-pal-surface p { color: inherit; }

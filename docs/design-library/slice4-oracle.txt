@@ -1,0 +1,29 @@
+PASS 100 palette presets with unique ids, names and distinct traits — 100 presets, 10 families
+PASS presets span light, dark, limited and at least 10 families — 35 dark, 2 limited-friendly
+PASS every preset role is a 6-digit hex and every contrast pair passes its threshold — all 100 presets pass contrast checks
+PASS palette options pass the shared quality gate with no duplicate ids or near duplicates — 100 options
+PASS manifest reports palettes 113 current / 100 quality-gated and summary 638 / 589 of 679 pilot — 113/100 palettes; 638/589/679
+PASS search and filters narrow presets by name, hex, family, lightness, temperature, harmony and limited flag — brass 10, dark 35
+PASS custom anchors keep supplied anchors and derive the remaining roles with contrast — {"ground":"#F5EDE6","surface":"#FBF7F4","ink":"#1F1B16","soft":"#756F69","accent":"#0E7490","line":"#CEC7C1"}
+PASS invalid custom anchor is reported, not silently accepted — accent: "not-a-colour" is not a 3 or 6 digit hex colour; kept the base accent.
+PASS describe mode picks colour words deterministically and repairs contrast — Described palette: deep red, red, paper, black
+PASS extract mode clusters supplied pixels deterministically and reports the image name — Extracted palette (sample.png: 3 colour clusters)
+PASS mix mode blends unlocked roles, preserves locked accent and reports the ratio — Mixed palette (50% toward second palette; locked accent kept exact)
+PASS contrast repair never changes locked colours and reports unresolved locked pairs — 2 unresolved; Contrast repair left 2 pair(s) unresolved and never changed locked roles (ground, ink, accent): ink on ground 1:1 < 4.5:1; accent on ground 1.1:1 < 3:1.
+PASS contrast repair changes unlocked roles until all pairs pass — changed ink, accent
+PASS five harmony variants exist, stay contrast-safe and preserve locked accent — analogous, complementary, split-complementary, triadic, monochromatic
+PASS unlocked harmony changes accent and still passes contrast — 5 of 5 changed accent
+PASS limited mode reaches at most 3 distinct colours and passes contrast — 3 distinct
+PASS limited mode refuses when locked roles force more colours and keeps every colour unchanged — Limited mode needs 4 distinct colours because locked roles (ground, surface, ink, accent) require them, above the 3-colour limit; nothing was changed.
+PASS role assignment normalises hex, marks source and locks only the chosen role — role assignment and lock state
+PASS token export produces valid CSS variables, JSON tokens and Tailwind colors — CSS, JSON and Tailwind exports
+PASS compiler applies a chosen preset to tokens, palette name, studio state, provenance and prompt — Parchment & Tea; 6 tokens
+PASS compiler custom palette keeps locked colours exact, repairs unlocked roles and records studio metadata — Contrast repaired by changing ink; locked roles (ground, accent) stayed exact.
+PASS no selected studio palette leaves default compiled tokens unchanged — default compile untouched
+PASS four Slice 4 screenshots exist as PNGs with exact viewport sizes and unique hashes — slice4-palettes-1440.png 1440x900, slice4-palettes-375.png 375x812, slice4-palettes-1440-full.png 1425x2246, slice4-palettes-375-full.png 360x3288
+PASS live palette evidence shows 100 presets, 6 booking-surface swatches, no overflow and no page errors — desktop 1425/1440, mobile 360/375, errors 0
+PASS palette studio component carries search, filters, surface, anchors, modes, harmony, repair, lock, limited, export and apply hooks — 19 hooks checked
+PASS palette studio is wired into the library panel and build compiler state — DesignLibraryPanel + Slice2App + main.tsx
+PASS Slice 4 fail-first log exists and records the initial failures without being renamed pass — docs/design-library/fail-first-slice4.txt
+
+SLICE4 ORACLE PASS 27/27

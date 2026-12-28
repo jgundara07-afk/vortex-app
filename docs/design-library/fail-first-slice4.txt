@@ -1,0 +1,83 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app
+
+ ❯ tests/slice4-palettes.test.ts (7 tests | 4 failed) 454ms
+   × Slice 4 / D2-09 palette studio contracts > has 100 quality-gated palette presets with search, filters, contrast checks and manifest truth 126ms
+     → expected +0 to be 100 // Object.is equality
+   × Slice 4 / D2-09 palette studio contracts > repairs contrast without ever silently changing locked colours and reports unrepaired locked pairs 9ms
+     → expected '#8E877B' to be '#F1E5D0' // Object.is equality
+   × Slice 4 / D2-09 palette studio contracts > compiles a chosen preset or custom palette into DesignGraph tokens, provenance, contrast and prompt without changing locked colours 293ms
+     → preset ground: expected '#0B0B10' to be '#ECEAE2' // Object.is equality
+   × Slice 4 / D2-09 palette studio contracts > ships palette UI hooks for search, filters, swatches on the booking surface, anchors, describe/extract/mix, harmony, lock-safe repair, roles, export and limited mode 3ms
+     → ENOENT: no such file or directory, open '/workspace/chats/0ffb26b229793f0602a6dad3/vortex-app/src/v2/PaletteStudioPanel.tsx'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/slice4-palettes.test.ts > Slice 4 / D2-09 palette studio contracts > has 100 quality-gated palette presets with search, filters, contrast checks and manifest truth
+AssertionError: expected +0 to be 100 // Object.is equality
+
+- Expected
++ Received
+
+- 100
++ 0
+
+ ❯ tests/slice4-palettes.test.ts:77:35
+     75|     const manifest = buildCountManifest();
+     76|     const palettes = manifest.categories.find((category) => category.i…
+     77|     expect(palettes.qualityGated).toBe(100);
+       |                                   ^
+     78|     expect(palettes.current).toBeGreaterThanOrEqual(100);
+     79|     expect(palettes.pilot).toBe(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/slice4-palettes.test.ts > Slice 4 / D2-09 palette studio contracts > repairs contrast without ever silently changing locked colours and reports unrepaired locked pairs
+AssertionError: expected '#8E877B' to be '#F1E5D0' // Object.is equality
+
+Expected: "#F1E5D0"
+Received: "#8E877B"
+
+ ❯ tests/slice4-palettes.test.ts:148:99
+    146|     expect(lockedAccent.colors.ground).toBe(bad.ground);
+    147|     expect(lockedAccent.unrepaired.some((item) => item.pair === 'accen…
+    148|     for (const role of ['ground', 'ink', 'accent'] as const) expect(lo…
+       |                                                                                                   ^
+    149|   });
+    150| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/slice4-palettes.test.ts > Slice 4 / D2-09 palette studio contracts > compiles a chosen preset or custom palette into DesignGraph tokens, provenance, contrast and prompt without changing locked colours
+AssertionError: preset ground: expected '#0B0B10' to be '#ECEAE2' // Object.is equality
+
+Expected: "#ECEAE2"
+Received: "#0B0B10"
+
+ ❯ tests/slice4-palettes.test.ts:189:77
+    187|     const { graph } = compileFlow(barberInput({ palettePresetId: prese…
+    188|     const token = (name: string) => graph.design.tokens.find((item) =>…
+    189|     for (const role of PALETTE_ROLES) expect(token(role), `preset ${ro…
+       |                                                                             ^
+    190|     expect(graph.design.paletteName).toBe(preset.name);
+    191|     expect(graph.design.paletteMode).toBe('preset');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/slice4-palettes.test.ts > Slice 4 / D2-09 palette studio contracts > ships palette UI hooks for search, filters, swatches on the booking surface, anchors, describe/extract/mix, harmony, lock-safe repair, roles, export and limited mode
+Error: ENOENT: no such file or directory, open '/workspace/chats/0ffb26b229793f0602a6dad3/vortex-app/src/v2/PaletteStudioPanel.tsx'
+ ❯ tests/slice4-palettes.test.ts:216:20
+    214| 
+    215|   it('ships palette UI hooks for search, filters, swatches on the book…
+    216|     const source = readFileSync(join(root, 'src/v2/PaletteStudioPanel.…
+       |                    ^
+    217|     for (const hook of [
+    218|       'data-testid="palette-studio"',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  22:38:58
+   Duration  3.95s (transform 2.10s, setup 0ms, collect 2.62s, tests 454ms, environment 0ms, prepare 120ms)
+

@@ -133,7 +133,7 @@ export interface DesignOption {
   nearestNeighbor: OptionNearestNeighbor;
   states: OptionStates;
   /** Optional source classification used by the count manifest. */
-  sourceKind?: 'style-pack' | 'text-fixture' | 'legacy-taste-card' | 'shared-rule' | 'authored-slice2' | 'authored-integration-card';
+  sourceKind?: 'style-pack' | 'text-fixture' | 'legacy-taste-card' | 'shared-rule' | 'authored-slice2' | 'authored-integration-card' | 'authored-palette' | 'authored-reference';
 }
 
 export interface OptionValidation {

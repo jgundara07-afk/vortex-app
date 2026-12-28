@@ -1,0 +1,169 @@
+{
+  "oracle": "design-library-slice4",
+  "passed": 27,
+  "total": 27,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "100 palette presets with unique ids, names and distinct traits",
+      "pass": true,
+      "detail": "100 presets, 10 families"
+    },
+    {
+      "name": "presets span light, dark, limited and at least 10 families",
+      "pass": true,
+      "detail": "35 dark, 2 limited-friendly"
+    },
+    {
+      "name": "every preset role is a 6-digit hex and every contrast pair passes its threshold",
+      "pass": true,
+      "detail": "all 100 presets pass contrast checks"
+    },
+    {
+      "name": "palette options pass the shared quality gate with no duplicate ids or near duplicates",
+      "pass": true,
+      "detail": "100 options"
+    },
+    {
+      "name": "manifest reports palettes 113 current / 100 quality-gated and summary 638 / 589 of 679 pilot",
+      "pass": true,
+      "detail": "113/100 palettes; 638/589/679"
+    },
+    {
+      "name": "search and filters narrow presets by name, hex, family, lightness, temperature, harmony and limited flag",
+      "pass": true,
+      "detail": "brass 10, dark 35"
+    },
+    {
+      "name": "custom anchors keep supplied anchors and derive the remaining roles with contrast",
+      "pass": true,
+      "detail": "{\"ground\":\"#F5EDE6\",\"surface\":\"#FBF7F4\",\"ink\":\"#1F1B16\",\"soft\":\"#756F69\",\"accent\":\"#0E7490\",\"line\":\"#CEC7C1\"}"
+    },
+    {
+      "name": "invalid custom anchor is reported, not silently accepted",
+      "pass": true,
+      "detail": "accent: \"not-a-colour\" is not a 3 or 6 digit hex colour; kept the base accent."
+    },
+    {
+      "name": "describe mode picks colour words deterministically and repairs contrast",
+      "pass": true,
+      "detail": "Described palette: deep red, red, paper, black"
+    },
+    {
+      "name": "extract mode clusters supplied pixels deterministically and reports the image name",
+      "pass": true,
+      "detail": "Extracted palette (sample.png: 3 colour clusters)"
+    },
+    {
+      "name": "mix mode blends unlocked roles, preserves locked accent and reports the ratio",
+      "pass": true,
+      "detail": "Mixed palette (50% toward second palette; locked accent kept exact)"
+    },
+    {
+      "name": "contrast repair never changes locked colours and reports unresolved locked pairs",
+      "pass": true,
+      "detail": "2 unresolved; Contrast repair left 2 pair(s) unresolved and never changed locked roles (ground, ink, accent): ink on ground 1:1 < 4.5:1; accent on ground 1.1:1 < 3:1."
+    },
+    {
+      "name": "contrast repair changes unlocked roles until all pairs pass",
+      "pass": true,
+      "detail": "changed ink, accent"
+    },
+    {
+      "name": "five harmony variants exist, stay contrast-safe and preserve locked accent",
+      "pass": true,
+      "detail": "analogous, complementary, split-complementary, triadic, monochromatic"
+    },
+    {
+      "name": "unlocked harmony changes accent and still passes contrast",
+      "pass": true,
+      "detail": "5 of 5 changed accent"
+    },
+    {
+      "name": "limited mode reaches at most 3 distinct colours and passes contrast",
+      "pass": true,
+      "detail": "3 distinct"
+    },
+    {
+      "name": "limited mode refuses when locked roles force more colours and keeps every colour unchanged",
+      "pass": true,
+      "detail": "Limited mode needs 4 distinct colours because locked roles (ground, surface, ink, accent) require them, above the 3-colour limit; nothing was changed."
+    },
+    {
+      "name": "role assignment normalises hex, marks source and locks only the chosen role",
+      "pass": true,
+      "detail": "role assignment and lock state"
+    },
+    {
+      "name": "token export produces valid CSS variables, JSON tokens and Tailwind colors",
+      "pass": true,
+      "detail": "CSS, JSON and Tailwind exports"
+    },
+    {
+      "name": "compiler applies a chosen preset to tokens, palette name, studio state, provenance and prompt",
+      "pass": true,
+      "detail": "Parchment & Tea; 6 tokens"
+    },
+    {
+      "name": "compiler custom palette keeps locked colours exact, repairs unlocked roles and records studio metadata",
+      "pass": true,
+      "detail": "Contrast repaired by changing ink; locked roles (ground, accent) stayed exact."
+    },
+    {
+      "name": "no selected studio palette leaves default compiled tokens unchanged",
+      "pass": true,
+      "detail": "default compile untouched"
+    },
+    {
+      "name": "four Slice 4 screenshots exist as PNGs with exact viewport sizes and unique hashes",
+      "pass": true,
+      "detail": "slice4-palettes-1440.png 1440x900, slice4-palettes-375.png 375x812, slice4-palettes-1440-full.png 1425x2246, slice4-palettes-375-full.png 360x3288"
+    },
+    {
+      "name": "live palette evidence shows 100 presets, 6 booking-surface swatches, no overflow and no page errors",
+      "pass": true,
+      "detail": "desktop 1425/1440, mobile 360/375, errors 0"
+    },
+    {
+      "name": "palette studio component carries search, filters, surface, anchors, modes, harmony, repair, lock, limited, export and apply hooks",
+      "pass": true,
+      "detail": "19 hooks checked"
+    },
+    {
+      "name": "palette studio is wired into the library panel and build compiler state",
+      "pass": true,
+      "detail": "DesignLibraryPanel + Slice2App + main.tsx"
+    },
+    {
+      "name": "Slice 4 fail-first log exists and records the initial failures without being renamed pass",
+      "pass": true,
+      "detail": "docs/design-library/fail-first-slice4.txt"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "slice4-palettes-1440.png",
+      "sha256": "cb66350e9fa30b2fb1e7cc394cd6f73310f167166439151cb5b8cb8da4b1dd77",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "slice4-palettes-375.png",
+      "sha256": "1cea516a109a302aca81683f419da66f99b88c501516b5e30fe2dc83f9e8a138",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "name": "slice4-palettes-1440-full.png",
+      "sha256": "78a26252ca953b12438fe142871e275aeb015bf67a7bac3a84cc9cee12ca2b69",
+      "width": 1425,
+      "height": 2246
+    },
+    {
+      "name": "slice4-palettes-375-full.png",
+      "sha256": "14a1bc6c6a2b7ba997471551cf2d47200e35ff77d37d1b4c8a3a677fdd57b976",
+      "width": 360,
+      "height": 3288
+    }
+  ]
+}

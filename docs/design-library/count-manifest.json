@@ -12,9 +12,9 @@
   "mode": "snapshot",
   "summary": {
     "pilotTotal": 679,
-    "currentTotal": 538,
-    "qualityGatedTotal": 489,
-    "integratedTotal": 489,
+    "currentTotal": 638,
+    "qualityGatedTotal": 589,
+    "integratedTotal": 589,
     "completionModePass": false
   },
   "categories": [
@@ -42,20 +42,20 @@
       "id": "palettes",
       "label": "Palette presets",
       "pilot": 100,
-      "current": 13,
-      "qualityGated": 0,
-      "integrated": 0,
-      "shortfall": 87,
-      "qualityGateShortfall": 100,
-      "meetsPilot": false,
-      "completionModePass": false,
+      "current": 113,
+      "qualityGated": 100,
+      "integrated": 100,
+      "shortfall": 0,
+      "qualityGateShortfall": 0,
+      "meetsPilot": true,
+      "completionModePass": true,
       "currentBreakdown": {
         "textFixtures": 0,
         "imageBacked": 0,
         "exportable": 0,
         "inspirationOnly": 0,
         "legacyDisconnected": 0,
-        "integrated": 0
+        "integrated": 100
       }
     },
     {
@@ -305,8 +305,6 @@
     "enabled": false,
     "pass": false,
     "failures": [
-      "palettes: 13 current of 100 pilot",
-      "palettes: 0 quality-gated of 100 pilot",
       "components: 0 current of 60 pilot",
       "components: 0 quality-gated of 60 pilot",
       "imagery: 0 current of 30 pilot",
