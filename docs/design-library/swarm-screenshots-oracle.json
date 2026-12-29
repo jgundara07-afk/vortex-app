@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-29T01:27:24.028Z",
+  "source": "merged main d7a1cbd + post-merge docs/capture",
+  "checks": 12,
+  "pass": true,
+  "uniqueHashes": 10,
+  "screenshots": [
+    {
+      "name": "lane-a-contact-1440",
+      "file": "docs/design-library/contact-sheets/lane-a/reference-contact-sheet-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "de971d84268228666b53aa3f29622dea997e01ffa66cb5caa6884ed5b5aca1f8",
+      "dimensionPass": true
+    },
+    {
+      "name": "lane-a-contact-375",
+      "file": "docs/design-library/contact-sheets/lane-a/reference-contact-sheet-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "a9afeadff3ce2d3f28d50b6ebc2f4348d3514996e8cfc239326f8abe5ceafa5f",
+      "dimensionPass": true
+    },
+    {
+      "name": "desktop",
+      "file": "docs/design-library/screenshots/swarm/desktop/01-palettes-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "0e77befb29cf529ef069709618f300c334e9dedf67576cd321f88f8859b3a025",
+      "dimensionPass": true
+    },
+    {
+      "name": "mobile",
+      "file": "docs/design-library/screenshots/swarm/mobile/01-palettes-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "320d6932323f3b31238276ae0cb00b552c2f0cb4a43965a4e99197f6888537e8",
+      "dimensionPass": true
+    },
+    {
+      "name": "desktop",
+      "file": "docs/design-library/screenshots/swarm/desktop/02-denominator-wall-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "46d4405d048e46900c5927a100452b98de54c27d9135a326a89a0d3bcaceb046",
+      "dimensionPass": true
+    },
+    {
+      "name": "mobile",
+      "file": "docs/design-library/screenshots/swarm/mobile/02-denominator-wall-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "2a79ffb360748cfa77e22870e20a6ff3e5621f335e61dbf1a3f5a8ecf292eb12",
+      "dimensionPass": true
+    },
+    {
+      "name": "desktop",
+      "file": "docs/design-library/screenshots/swarm/desktop/03-denominator-open-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "3e9bef287c2b068f9f1c3c29530b297ac4240f20577ecc856debecf5a69d9be7",
+      "dimensionPass": true
+    },
+    {
+      "name": "mobile",
+      "file": "docs/design-library/screenshots/swarm/mobile/03-denominator-open-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "ed342d1e7c524ee274dc1902918fad30144ea351fedcc10a5a19a332429455b3",
+      "dimensionPass": true
+    },
+    {
+      "name": "desktop",
+      "file": "docs/design-library/screenshots/swarm/desktop/04-typography-ofl-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "fdcac0129a40f0652e6d428bff91e4665418a2745606f368e6e223c38ebee31e",
+      "dimensionPass": true
+    },
+    {
+      "name": "mobile",
+      "file": "docs/design-library/screenshots/swarm/mobile/04-typography-ofl-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "1d772f984519f5578e2ca80b1461b7a0f7d0ce3e5581be18bd40e9df70d6f1d8",
+      "dimensionPass": true
+    }
+  ],
+  "pageErrors": [],
+  "horizontalOverflow": [],
+  "note": "Live preview browser against reserved port 3006; 1440x900 and 375x812; no page errors; scrollWidth <= innerWidth."
+}
