@@ -6,3 +6,4 @@ FAIL custom axis values override non-palette sources and keep custom provenance 
 FAIL reference-led and custom-aesthetic novel states also avoid canonical selectedPackId
 P1-4 and P1-5 tests are added in later per-row commits with their own fail-first notes.
 P1-4 contract against baseline 5dbed47: test import failure for previewContrastFailures (new assertion API) plus trade-off copy mismatch (Bold/minimal-utility called safest/quickest; tier prefixes absent); fail-first recorded before P1-4 implementation in this lane.
+P1-5 contract against baseline 5dbed47: beginner surface and Pro details wrappers absent; static source test would fail on missing beginner-surface, direction-pro-details, direction-card-pro; test module import also fails on new previewContrastFailures API before P1-4. Recorded before P1-5 layout change in this lane.

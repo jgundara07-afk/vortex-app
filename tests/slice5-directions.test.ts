@@ -199,7 +199,8 @@ describe('Slice 5 / D2-04: direction controls state machine', () => {
     const reset = resetToRecommended(changed);
     expect(reset.weights).toEqual({});
     expect(reset.locks).toEqual([]);
-    expect(reset.selectedPackId).toBe(studio.directions.find((d) => d.recommended)!.packId);
+    expect(reset.selectedPackId).toBe('novel-composition');
+    expect(reset.startingPackId).toBe(studio.directions.find((d) => d.recommended)!.packId);
     expect(reset.overrides).toEqual({});
   });
 
