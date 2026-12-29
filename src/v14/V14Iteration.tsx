@@ -12,7 +12,7 @@ import {
 
 export default function V14Iteration({ onBack }: { onBack: () => void }) {
   const [state, setState] = useState<IterationState>(() => initialIterationState());
-  const [note, setNote] = useState('Local preview. No live host turn was sent. A live provider edit is unproven until it runs on your machine.');
+  const [note, setNote] = useState('Local preview. No live host turn was sent. Live provider edit is not proven in this build.');
   const startRef = useRef(Date.now());
   const cards = useMemo(() => buildDeltaCards(state), [state]);
   const markers = useMemo(() => buildChangeMarkers(state), [state]);
@@ -36,7 +36,7 @@ export default function V14Iteration({ onBack }: { onBack: () => void }) {
       };
       return { ...prev, history: [...prev.history, entry] };
     });
-    setNote(`${prefix}. Handled in ${(elapsedMs / 1000).toFixed(1)}s in this local preview. A live provider edit is unproven until it runs on your machine.`);
+    setNote(`${prefix}. Handled in ${(elapsedMs / 1000).toFixed(1)}s in this local preview. Live provider edit is not proven in this build.`);
   };
 
   const undo = () => {
@@ -45,7 +45,7 @@ export default function V14Iteration({ onBack }: { onBack: () => void }) {
       const history = prev.history.slice(0, -1);
       return { ...prev, history: [...history, { number: history.length + 1, label: `Undo: removed ${prev.history[prev.history.length - 1].label}`, status: 'undo' }] };
     });
-    setNote('Undo restored the previous iteration record in this local preview. A live provider revert is unproven until it runs on your machine.');
+    setNote('Undo restored the previous iteration record in this local preview. Live provider undo is not proven in this build.');
   };
 
   return (
@@ -53,8 +53,8 @@ export default function V14Iteration({ onBack }: { onBack: () => void }) {
       <div className="s0-title-row">
         <div>
           <h2 className="s0-h2">Iteration</h2>
-          <p className="s0-hint">Say what you noticed, check the before and after, then Keep, Send back or Undo. Local preview only. A live provider edit is unproven until it runs on your machine.</p>
-          <p className="s0-note" data-testid="v14-iteration-live-label">Local preview: proven here. Live provider edit and live provider undo: unproven until Jatin's machine runs them.</p>
+          <p className="s0-hint">Say what you noticed, check the before and after, then Keep, Send back or Undo. Local preview only. Live provider edit is not proven in this build.</p>
+          <p className="s0-note" data-testid="v14-iteration-live-label">Local preview works in this build. Live provider edit and live provider undo are not proven in this build.</p>
         </div>
         <button type="button" className="s0-btn s0-btn--text" onClick={onBack}>Back to plan</button>
       </div>

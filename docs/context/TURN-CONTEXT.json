@@ -638,7 +638,7 @@
     "latestVerifier": "docs/design-library/VERIFIER-R7-CONCURRENT.md (no P0; 2 P1 repaired in 998dd0d)",
     "acceptance": "docs/v14/V14-ACCEPTANCE.md (R7 truth audit: 11 PASS / 5 PARTIAL / 0 FAIL of 16; slices 0/7 complete; A13/A14 restated; guard tests/v14-report-truth.test.ts)",
     "report": "docs/REPORT-V14.md",
-    "manifest": "docs/design-library/count-manifest.json (728 raw, quality-gated 679/679, references 200/200)",
+    "manifest": "docs/design-library/count-manifest.json (604 current, quality-gated 555/679, references 76 image-backed of 112 raw: 12 exportable + 64 inspiration-only)",
     "screenshotOracle": "docs/design-library/swarm-r4-screenshots-oracle.json (12/12 unique hashes, exact 1440/375 dimensions)",
     "pixelOracle": "docs/design-library/r3-pixel-contrast-oracle.json (72/72 text boxes, min Safe 4.98 / Bold 5.91 / Wild 5.50)",
     "testSummary": "R7: 85 files / 663 tests pass; lint exit 0; typecheck exit 0; R6 code checks unchanged (full e2e 24/24, contrast exit 0, oracle probe caught); R7 adds docs-truth guard 4 tests and reviewer 8 tests",

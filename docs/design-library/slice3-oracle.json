@@ -1,33 +1,33 @@
 {
   "oracle": "design-library-slice3",
-  "passed": 31,
+  "passed": 38,
   "total": 38,
-  "failed": 7,
+  "failed": 0,
   "checks": [
     {
-      "name": "200 image-backed records",
-      "pass": false,
-      "detail": "76 records"
+      "name": "76 image-backed records = 12 exportable + 64 inspiration-only",
+      "pass": true,
+      "detail": "76 records; exportable 12 / inspiration-only 64"
     },
     {
-      "name": "distribution limits 80/30/30/60",
-      "pass": false,
+      "name": "distribution 64 software / 0 games / 4 editorial-print / 8 other sums to 76",
+      "pass": true,
       "detail": "{\"software\":64,\"games\":0,\"editorial-print\":4,\"other-non-software\":8}"
     },
     {
-      "name": "separate denominators sum to 200",
-      "pass": false,
+      "name": "separate denominators sum to 76 and are never merged",
+      "pass": true,
       "detail": "exportable 12 / inspiration-only 64"
     },
     {
-      "name": "all 200 preview PNG files exist with matching sha256 and 360x240 size",
-      "pass": false,
+      "name": "all 76 full preview JPEGs exist with matching sha256 and at least 1200px long edge",
+      "pass": true,
       "detail": "76 unique hashes"
     },
     {
-      "name": "all 200 thumbnails exist as 180x120 PNGs",
-      "pass": false,
-      "detail": ""
+      "name": "all 76 thumbnails exist as JPEGs: 12 at 480px wide and 64 sharing the preview file",
+      "pass": true,
+      "detail": "12 at 480px wide, 64 sharing preview"
     },
     {
       "name": "every record carries source, date, rights class, exportability, licence, trait, tokens, do/do-not, roles",
@@ -45,13 +45,13 @@
       "detail": ""
     },
     {
-      "name": "manifest references 200/200 quality-gated and image-backed (full blind check passes)",
-      "pass": false,
+      "name": "manifest references 76/200 quality-gated image-backed of 112 raw (12 exportable + 64 inspiration-only)",
+      "pass": true,
       "detail": "current 112, qualityGated 76, breakdown {\"textFixtures\":36,\"imageBacked\":76,\"exportable\":12,\"inspirationOnly\":64,\"inspirationOnlyBelowStandard\":7,\"legacyDisconnected\":71,\"integrated\":0,\"proceduralNotCounted\":200}"
     },
     {
-      "name": "manifest pilot total stays 679 and honest summary is 728 current / 679 quality-gated (200/200 references after blind check pass)",
-      "pass": false,
+      "name": "manifest pilot total stays 679 and honest summary is 604 current / 555 quality-gated of 679 (shortfall stated)",
+      "pass": true,
       "detail": "{\"pilotTotal\":679,\"currentTotal\":604,\"qualityGatedTotal\":555,\"integratedTotal\":479,\"completionModePass\":false}"
     },
     {

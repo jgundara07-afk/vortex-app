@@ -196,7 +196,7 @@ export function DecideScreen({ session, compiled, evaluation, onSession, go }: S
         </div>
       </section>
 
-      <section aria-label="Consent gates">
+      <section aria-label="Consent choices">
         <div className="v3-sectionhead">
           <h2 className="v3-h2">{flow ? 'Permission checks' : 'Consent — consequential'}</h2>
           <span className="v3-note">{flow ? 'Read what happens first. Each one starts at No.' : 'Plain consequence. Default is No.'}</span>

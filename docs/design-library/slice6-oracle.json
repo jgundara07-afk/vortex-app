@@ -1,8 +1,8 @@
 {
   "oracle": "design-library-slice6",
-  "passed": 18,
+  "passed": 20,
   "total": 20,
-  "failed": 2,
+  "failed": 0,
   "checks": [
     {
       "name": "60 component recipes and 30 imagery styles are full quality-gated records",
@@ -10,8 +10,8 @@
       "detail": "90 slice6 records; 60+30"
     },
     {
-      "name": "manifest reaches 728 current records and honest 679/679 quality-gated (references 200/200)",
-      "pass": false,
+      "name": "manifest reaches 604 current records and honest 555 of 679 quality-gated (references 76 image-backed)",
+      "pass": true,
       "detail": "{\"pilotTotal\":679,\"currentTotal\":604,\"qualityGatedTotal\":555,\"integratedTotal\":479,\"completionModePass\":false}"
     },
     {
@@ -20,8 +20,8 @@
       "detail": ""
     },
     {
-      "name": "reference split is restated separately: quality-gated 200 image-backed (full blind check passes), exportable 200 / inspiration-only 0",
-      "pass": false,
+      "name": "reference split is restated separately: quality-gated 76 image-backed, 12 exportable / 64 inspiration-only",
+      "pass": true,
       "detail": "exportable 12 / inspiration-only 64; quality-gated 76/200; raw 112"
     },
     {

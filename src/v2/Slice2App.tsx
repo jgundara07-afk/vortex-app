@@ -746,7 +746,7 @@ export default function Slice2App() {
   // A delta on an existing app gets delta words. A new app gets first-screen words. No sample content is claimed.
   const deltaAsk = deltaAskOf(activeIdea, effectiveAnswers.specifics);
   const { plan: buildPlanText, steps: buildNextSteps } = planWording(readbackParts, effectiveAnswers.not, deltaAsk);
-  const folder = context?.cwd || (demo ? 'C:\\Users\\jatin\\Projects\\galaxy-music' : '');
+  const folder = context?.cwd || (demo ? 'C:\\Users\\demo\\Projects\\galaxy-music' : '');
   const planPromptSource = compiled.graph.outputs.promptMd;
   const planPromptEdited = planStreamEdit || planPromptSource;
   const planDelta = streamDelta(planPromptSource, planPromptEdited);

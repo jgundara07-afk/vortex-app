@@ -372,7 +372,7 @@ function OptionCard({
       </div>
       {!compact && (
         <details className="dl-card__details">
-          <summary>Quality gate, tokens and compatibility</summary>
+          <summary>Quality checks, tokens and compatibility</summary>
           <ul className="dl-tokens">
             {option.tokens.map((token, index) => <li key={index}>{token}</li>)}
           </ul>

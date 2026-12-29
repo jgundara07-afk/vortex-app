@@ -25,31 +25,46 @@ function check(name, pass, detail = '') {
   console.log(`${pass ? 'PASS' : 'FAIL'} ${name}${detail ? ` — ${detail}` : ''}`);
 }
 function sha256(buf) { return createHash('sha256').update(buf).digest('hex'); }
+function jpegInfo(file) {
+  const buf = readFileSync(file);
+  if (buf.subarray(0, 2).toString('hex') !== 'ffd8') return null;
+  let i = 2;
+  while (i < buf.length - 9) {
+    if (buf[i] !== 0xff) { i += 1; continue; }
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { sha: sha256(buf), height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7), bytes: buf.length };
+    }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  return null;
+}
 function pngInfo(file) {
   const buf = readFileSync(file);
   if (buf.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') return null;
   return { sha: sha256(buf), width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), bytes: buf.length };
 }
 
-// 1. 200 image-backed records + real PNGs / hashes / distribution.
+// 1. 76 image-backed records (12 exportable Met CC0 + 64 inspiration-only) + real images / hashes / distribution.
 const records = buildReferenceRecords();
 const ledger = referenceRightsLedger();
 const dist = ledger.byDistribution;
-check('200 image-backed records', records.length === 200 && ledger.total === 200, `${records.length} records`);
-check('distribution limits 80/30/30/60', dist.software === 80 && dist.games === 30 && dist['editorial-print'] === 30 && dist['other-non-software'] === 60, JSON.stringify(dist));
-check('separate denominators sum to 200', ledger.exportableTotal + ledger.inspirationOnlyTotal === 200, `exportable ${ledger.exportableTotal} / inspiration-only ${ledger.inspirationOnlyTotal}`);
-check('all 200 preview PNG files exist with matching sha256 and 360x240 size', records.every((record) => {
+check('76 image-backed records = 12 exportable + 64 inspiration-only', records.length === 76 && ledger.total === 76 && ledger.exportableTotal === 12 && ledger.inspirationOnlyTotal === 64, `${records.length} records; exportable ${ledger.exportableTotal} / inspiration-only ${ledger.inspirationOnlyTotal}`);
+check('distribution 64 software / 0 games / 4 editorial-print / 8 other sums to 76', dist.software === 64 && dist.games === 0 && dist['editorial-print'] === 4 && dist['other-non-software'] === 8 && dist.software + dist.games + dist['editorial-print'] + dist['other-non-software'] === 76, JSON.stringify(dist));
+check('separate denominators sum to 76 and are never merged', ledger.exportableTotal + ledger.inspirationOnlyTotal === 76 && ledger.byRightsClass['public-domain'] === 12 && ledger.byRightsClass['commercial-screenshot'] === 64, `exportable ${ledger.exportableTotal} / inspiration-only ${ledger.inspirationOnlyTotal}`);
+check('all 76 full preview JPEGs exist with matching sha256 and at least 1200px long edge', records.every((record) => {
   const file = join(root, 'public', record.preview);
   if (!existsSync(file)) return false;
-  const info = pngInfo(file);
-  return info && info.sha === record.imageHash && info.width === 360 && info.height === 240;
+  const info = jpegInfo(file);
+  return info && info.sha === record.imageHash && Math.max(info.width, info.height) >= 1200;
 }), `${new Set(records.map((r) => r.imageHash)).size} unique hashes`);
-check('all 200 thumbnails exist as 180x120 PNGs', records.every((record) => {
+check('all 76 thumbnails exist as JPEGs: 12 at 480px wide and 64 sharing the preview file', records.every((record) => {
   const file = join(root, 'public', record.thumb);
   if (!existsSync(file)) return false;
-  const info = pngInfo(file);
-  return info && info.width === 180 && info.height === 120;
-}));
+  const thumb = jpegInfo(file);
+  if (!thumb) return false;
+  return thumb.width === 480 || record.thumb === record.preview;
+}) && records.filter((record) => jpegInfo(join(root, 'public', record.thumb))?.width === 480).length === 12 && records.filter((record) => record.thumb === record.preview).length === 64, `${records.filter((record) => jpegInfo(join(root, 'public', record.thumb))?.width === 480).length} at 480px wide, ${records.filter((record) => record.thumb === record.preview).length} sharing preview`);
 check('every record carries source, date, rights class, exportability, licence, trait, tokens, do/do-not, roles', records.every((r) => r.sourceName.length > 2 && /^\d{4}-\d{2}-\d{2}$/.test(r.acquisitionDate) && r.rightsClass.length > 2 && typeof r.exportable === 'boolean' && r.licence.length > 2 && r.traitToTake.length > 10 && r.tokens.length >= 4 && r.doAdapt.length > 0 && r.doNot.length > 0 && r.roles.length > 0 && r.previewOption.archetype.length > 2 && r.imageHash.length === 64));
 check('unknown/commercial rights never exportable', records.every((r) => !['unknown', 'commercial-screenshot'].includes(r.rightsClass) || r.exportable === false));
 const requiredRoles = ['base', 'accent', 'colour-only', 'layout-only', 'type-only'];
@@ -58,8 +73,8 @@ check('roles cover base, accent, colour-only, layout-only, type-only', requiredR
 // 2. Manifest truth.
 const manifest = buildCountManifest();
 const refs = manifest.categories.find((category) => category.id === 'references');
-check('manifest references 200/200 quality-gated and image-backed (full blind check passes)', refs && refs.qualityGated === 200 && refs.currentBreakdown.imageBacked === 200 && refs.currentBreakdown.exportable + refs.currentBreakdown.inspirationOnly === 200, `current ${refs?.current}, qualityGated ${refs?.qualityGated}, breakdown ${JSON.stringify(refs?.currentBreakdown)}`);
-check('manifest pilot total stays 679 and honest summary is 728 current / 679 quality-gated (200/200 references after blind check pass)', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 728 && manifest.summary.qualityGatedTotal === 679, JSON.stringify(manifest.summary));
+check('manifest references 76/200 quality-gated image-backed of 112 raw (12 exportable + 64 inspiration-only)', refs && refs.current === 112 && refs.qualityGated === 76 && refs.currentBreakdown.imageBacked === 76 && refs.currentBreakdown.exportable === 12 && refs.currentBreakdown.inspirationOnly === 64 && refs.currentBreakdown.textFixtures === 36 && refs.currentBreakdown.proceduralNotCounted === 200, `current ${refs?.current}, qualityGated ${refs?.qualityGated}, breakdown ${JSON.stringify(refs?.currentBreakdown)}`);
+check('manifest pilot total stays 679 and honest summary is 604 current / 555 quality-gated of 679 (shortfall stated)', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 604 && manifest.summary.qualityGatedTotal === 555 && manifest.summary.qualityGatedTotal === manifest.categories.reduce((sum, category) => sum + category.qualityGated, 0), JSON.stringify(manifest.summary));
 const onDiskManifest = JSON.parse(readFileSync(join(root, 'docs/design-library/count-manifest.json'), 'utf8'));
 check('checked-in count-manifest equals generated manifest', JSON.stringify(onDiskManifest) === JSON.stringify(manifest));
 

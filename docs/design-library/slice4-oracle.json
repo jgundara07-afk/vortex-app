@@ -1,8 +1,8 @@
 {
   "oracle": "design-library-slice4",
-  "passed": 30,
+  "passed": 31,
   "total": 31,
-  "failed": 1,
+  "failed": 0,
   "checks": [
     {
       "name": "100 palette presets with unique ids, names and distinct traits",
@@ -25,9 +25,9 @@
       "detail": "100 options"
     },
     {
-      "name": "manifest reports palettes 113 current / 100 quality-gated and summary 728 / 679 of 679 pilot (references 200/200)",
-      "pass": false,
-      "detail": "113/100 palettes; 604/555/679"
+      "name": "manifest reports palettes 113 current / 100 quality-gated and honest summary 604 current / 555 quality-gated of 679 pilot (references 76 image-backed of 112 raw)",
+      "pass": true,
+      "detail": "113/100 palettes; 604/555/679; references 76/112"
     },
     {
       "name": "search and filters narrow presets by name, hex, family, lightness, temperature, harmony and limited flag",

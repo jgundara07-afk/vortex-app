@@ -65,8 +65,9 @@ describe('L-17 Iteration: before/after with change markers, local preview labell
     expect(html).toContain('data-search-box="true"');
     expect(html).toContain('data-bigger-heading="true"');
     expect(html).toContain('data-purple="true"');
-    expect(html).toContain('Local preview: proven here.');
-    expect(html).toContain('unproven until Jatin&#x27;s machine runs them.');
+    expect(html).toContain('Local preview works in this build. Live provider edit and live provider undo are not proven in this build.');
+    expect(html.toLowerCase()).not.toContain('jatin');
+    expect(html.toLowerCase()).not.toContain('unproven');
     expect((html.match(/data-testid="v14-iteration-marker"/g) ?? []).length).toBeGreaterThanOrEqual(3);
   });
 

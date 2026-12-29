@@ -465,7 +465,7 @@ export function campaignScreensAndScope(ctx: PackContext, idea: string): { archi
     titleSlug: displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     thesis: `${displayName}: a local campaign desk that keeps sourced outreach research, human-approved drafts, next actions and follow-ups in one place so nothing is forgotten and no message is sent without a deliberate human decision.`,
     problem: 'Individual outreach scatters across documents, spreadsheets and inbox drafts; good prospects lose their follow-up, bulk tools reward volume, and it is easy to send a stale draft that was edited after approval.',
-    usersPrimary: 'One person running their own cold outreach: a student, founder or creator working from their own contacts and laptop. Jatin is user zero, by name only, with no invented private data.',
+    usersPrimary: 'One person running their own cold outreach: a student, founder or creator working from their own contacts and laptop. The owner is user zero, by name only, with no invented private data.',
     usersSecondary: 'No team workspace in version one. Later, a small team could share campaigns with roles, but only if the brief asks for shared access.',
     corePromise: 'Open one board, see the next human action, approve the exact words, and never lose a follow-up or send to a duplicate or suppressed person.',
     coreLoop: [

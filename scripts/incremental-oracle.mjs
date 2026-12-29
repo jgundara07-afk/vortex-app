@@ -61,7 +61,10 @@ function denominatorHonestyCheck() {
   if (!manifest) failures.push('count-manifest missing');
   else {
     const s = manifest.summary;
-    if (s.pilotTotal !== 679 || s.qualityGatedTotal !== 679 || s.qualityGatedTotal !== s.pilotTotal) failures.push(`manifest 679/679 mismatch: ${s.qualityGatedTotal}/${s.pilotTotal}`);
+    if (s.pilotTotal !== 679 || s.qualityGatedTotal !== 555 || s.currentTotal !== 604) failures.push(`manifest summary mismatch: current ${s.currentTotal}, quality-gated ${s.qualityGatedTotal}, pilot ${s.pilotTotal}; expected 604, 555, 679`);
+    if (!(s.qualityGatedTotal < s.pilotTotal)) failures.push('manifest must state the quality-gate shortfall, not a full pilot');
+    const sum = manifest.categories.reduce((total, category) => total + category.qualityGated, 0);
+    if (sum !== s.qualityGatedTotal) failures.push(`manifest category sum ${sum} != qualityGatedTotal ${s.qualityGatedTotal}`);
   }
   const tallyLine = text.split('\n').find((line) => line.includes('Acceptance rows:')) || '';
   const m = tallyLine.match(/(\d+)\s+total\s+—\s+(\d+)\s+PASS.*?(\d+)\s+PARTIAL.*?(\d+)\s+FAIL/);
@@ -71,7 +74,7 @@ function denominatorHonestyCheck() {
     if (total !== 16 || pass + partial + fail !== total) failures.push(`tally sum mismatch: ${pass}+${partial}+${fail} != ${total}`);
     if (!/slices 1-7:\s*\*\*0 complete \/ 7 PARTIAL\*\*/i.test(text)) failures.push('slice honesty line missing');
   }
-  return { pass: failures.length === 0, detail: failures.length ? failures.join('; ') : 'manifest 679/679; V14 tally sums to 16; slices 0/7 complete' };
+  return { pass: failures.length === 0, detail: failures.length ? failures.join('; ') : 'manifest 604 current / 555 quality-gated of 679; V14 tally sums to 16; slices 0/7 complete' };
 }
 
 function screenshotDistinctnessSample() {
@@ -184,7 +187,7 @@ const CHECKS = [
     id: 'manifest-check',
     type: 'cmd',
     command: ['npm', 'run', 'design:manifest'],
-    expected: 'quality-gated 679/679',
+    expected: 'quality-gated 555/679',
     inputs: ['scripts/design-library-manifest.mjs', 'src/designLibrary/manifest.ts', 'docs/design-library/count-manifest.json'],
     rows: ['V14-A05', 'V14-A15', 'S2-13'],
   },

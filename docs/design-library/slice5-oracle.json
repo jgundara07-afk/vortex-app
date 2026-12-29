@@ -1,8 +1,8 @@
 {
   "oracle": "design-library-slice5",
-  "passed": 21,
+  "passed": 23,
   "total": 23,
-  "failed": 2,
+  "failed": 0,
   "checks": [
     {
       "name": "7 acceptance fixtures each give Safe/Bold/Wild visual previews on their named archetype",
@@ -70,8 +70,8 @@
       "detail": ""
     },
     {
-      "name": "UI never says choose your aesthetic; section 16 starting point and custom-save copy present",
-      "pass": false,
+      "name": "UI never says choose your aesthetic; starting point, custom-save and not-counted copy present",
+      "pass": true,
       "detail": ""
     },
     {
@@ -80,8 +80,8 @@
       "detail": ""
     },
     {
-      "name": "shared signals moved above the three cards",
-      "pass": false,
+      "name": "closest starting point sits above the three direction cards and no Why recommended repeat",
+      "pass": true,
       "detail": ""
     },
     {

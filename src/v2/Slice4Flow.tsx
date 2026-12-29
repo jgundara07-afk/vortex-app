@@ -91,7 +91,7 @@ export const DEMO_AGENTS: AgentRow[] = [
   { id: 'reviewer', name: 'Reviewer', state: 'failed', line: 'check.mjs exited with code 1: missing accent token.', evidence: 'check.mjs' },
 ];
 export const DEMO_BOARD: AgentBoard = {
-  ok: true, folder: 'C:\\Users\\jatin\\Projects\\galaxy-music', fileCount: 6,
+  ok: true, folder: 'C:\\Users\\demo\\Projects\\galaxy-music', fileCount: 6,
   files: ['app.js', 'check.mjs', 'index.html', 'styles.css', '.vortex/DESIGN.md', '.vortex/VORTEX-PROMPT.md'],
   agents: DEMO_AGENTS, lastWrite: 'Writing files into the folder now. 2 files changed so far.',
   counts: { done: 5, skipped: 1, working: 1, failed: 1 },

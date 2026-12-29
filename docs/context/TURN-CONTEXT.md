@@ -25,7 +25,7 @@ Closed rows are compressed to one line each in `TURN-CONTEXT.json.closedRows` (A
 ## Settled decisions
 
 - V14 UI entry: `src/v2/main.tsx` -> `Slice2App.tsx`; routes `?screen=<name>&demo=1`; legacy `src/App.tsx` v3 is separate.
-- V14 acceptance R5: **11 PASS / 5 PARTIAL / 0 FAIL of 16** (A01 closed on real Electron headless-ozone window; A02/A09/A10/A12/A13 remain PARTIAL); slices **0/7 complete**. Design library is 679/679 quality-gated, refs 200/200; never quote library percentage as V14 completion.
+- V14 acceptance R5: **11 PASS / 5 PARTIAL / 0 FAIL of 16** (A01 closed on real Electron headless-ozone window; A02/A09/A10/A12/A13 remain PARTIAL); slices **0/7 complete**. Design library is 555/679 quality-gated, refs 76 image-backed of 112 raw; never quote library percentage as V14 completion.
 - 34 rows: 32 PASS / 2 PARTIAL (S2-21, D2-11); R2-01 PARTIAL separately; D2-05 PASS with seed limit.
 - Section 16 novel composition has no canonical stylePackId; Safe/Bold/Wild design-only; provider-before-folder; push-equals-start; no V15.
 - Taste rules: no generic filler, design-library tokens only, no emoji in UI.
@@ -77,7 +77,7 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 - Compiler/library: `src/compiler/index.ts`, `directions.ts`, `src/designLibrary/slice3References.ts`, `slice4Palettes.ts`, `slice5Directions.ts`, `slice6Library.ts`, `src/v13/core.ts`.
 - Routes: `/?screen=<home|idea|question|readback|clarity|look|plan|iteration|build|delta>&demo=1&idea=...` (see JSON `repoMap.screenshotRoutes`).
 - Tests: focused `npx vitest run tests/<file>.test.ts` (~1s); full `npx vitest run` **85 files / 663 tests** (~90s R6); `npm run typecheck` (~4s); `npm run lint` (~10s); `npm run build` (~10s). Browser: `npm run check:contrast` exit 0 (~30s, both audits), all-engine `npm run test:e2e` 24/24 exit 0 (~3.0m; Chromium, Firefox, WebKit), fonts bundled locally; `npm run proof:a01` real Electron headless window.
-- Oracles: slice3 38/38, slice4 31/31, slice5 23/23, slice6 20/20; blind 200/200; manifest 728 raw / 679/679 / refs 200/200; pixel 72/72; R4 screenshots 12/12. Run through `incremental-oracle.mjs` for cache/scope; measurements in R5 receipt.
+- Oracles: slice3 38/38, slice4 31/31, slice5 23/23, slice6 20/20; blind 200/200; manifest 604 raw / 555 of 679 quality-gated / refs 76 image-backed of 112 raw; pixel 72/72; R4 screenshots 12/12. Run through `incremental-oracle.mjs` for cache/scope; measurements in R5 receipt.
 
 ## Evidence index
 

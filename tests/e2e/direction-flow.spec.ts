@@ -45,7 +45,7 @@ test('direction flow: visual previews, compare, change, mix, lock, reject, more/
   const backgrounds = await previews.evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
   expect(new Set(backgrounds).size).toBe(3);
   // Shared signals above cards; no repeated Why recommended or banned phrase.
-  await expect(page.locator('[data-testid="shared-signals"]')).toBeVisible();
+  await expect(page.locator('[data-testid="closest-starting-point"]')).toBeVisible();
   const bodyText = await page.locator('body').innerText();
   expect(bodyText).not.toMatch(/Why recommended:/);
   expect(bodyText.toLowerCase()).not.toContain('choose your aesthetic');

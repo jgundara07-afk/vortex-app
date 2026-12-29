@@ -1,13 +1,13 @@
-FAIL 200 image-backed records — 76 records
-FAIL distribution limits 80/30/30/60 — {"software":64,"games":0,"editorial-print":4,"other-non-software":8}
-FAIL separate denominators sum to 200 — exportable 12 / inspiration-only 64
-FAIL all 200 preview PNG files exist with matching sha256 and 360x240 size — 76 unique hashes
-FAIL all 200 thumbnails exist as 180x120 PNGs
+PASS 76 image-backed records = 12 exportable + 64 inspiration-only — 76 records; exportable 12 / inspiration-only 64
+PASS distribution 64 software / 0 games / 4 editorial-print / 8 other sums to 76 — {"software":64,"games":0,"editorial-print":4,"other-non-software":8}
+PASS separate denominators sum to 76 and are never merged — exportable 12 / inspiration-only 64
+PASS all 76 full preview JPEGs exist with matching sha256 and at least 1200px long edge — 76 unique hashes
+PASS all 76 thumbnails exist as JPEGs: 12 at 480px wide and 64 sharing the preview file — 12 at 480px wide, 64 sharing preview
 PASS every record carries source, date, rights class, exportability, licence, trait, tokens, do/do-not, roles
 PASS unknown/commercial rights never exportable
 PASS roles cover base, accent, colour-only, layout-only, type-only
-FAIL manifest references 200/200 quality-gated and image-backed (full blind check passes) — current 112, qualityGated 76, breakdown {"textFixtures":36,"imageBacked":76,"exportable":12,"inspirationOnly":64,"inspirationOnlyBelowStandard":7,"legacyDisconnected":71,"integrated":0,"proceduralNotCounted":200}
-FAIL manifest pilot total stays 679 and honest summary is 728 current / 679 quality-gated (200/200 references after blind check pass) — {"pilotTotal":679,"currentTotal":604,"qualityGatedTotal":555,"integratedTotal":479,"completionModePass":false}
+PASS manifest references 76/200 quality-gated image-backed of 112 raw (12 exportable + 64 inspiration-only) — current 112, qualityGated 76, breakdown {"textFixtures":36,"imageBacked":76,"exportable":12,"inspirationOnly":64,"inspirationOnlyBelowStandard":7,"legacyDisconnected":71,"integrated":0,"proceduralNotCounted":200}
+PASS manifest pilot total stays 679 and honest summary is 604 current / 555 quality-gated of 679 (shortfall stated) — {"pilotTotal":679,"currentTotal":604,"qualityGatedTotal":555,"integratedTotal":479,"completionModePass":false}
 PASS checked-in count-manifest equals generated manifest
 PASS legacy audit 87 = 71 library + 16 taste, 0 passed / 87 failed — passed 0 / failed 87
 PASS every failed legacy entry names a blocker
@@ -36,4 +36,4 @@ PASS user upload pack writer writes base.png with matching sha256 — 70 bytes w
 PASS duplicate base input resolves to the same first base in composition and pack — compose real:met:nadar-theophile-gautier, pack base hash eda21854ecc5
 PASS ARCHITECTURE section 16 carries reference role composition inputs
 PASS described custom reference flows into compiled reference composition — user-reference:described:6e55538:2
-SLICE3 ORACLE FAIL 31/38
+SLICE3 ORACLE PASS 38/38

@@ -168,12 +168,12 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
       keep: !!el.querySelector('[data-testid="v14-iteration-keep"]'),
       sendBack: !!el.querySelector('[data-testid="v14-iteration-send-back"]'),
       undo: !!el.querySelector('[data-testid="v14-iteration-undo"]'),
-      unproven: /unproven until Jatin/i.test(text),
+      unproven: /not proven in this build/i.test(text),
       localOnly: /Local preview/i.test(text),
     };
   });
   record('G1-10', iter.before && iter.after && iter.search === 'true' && iter.bigger === 'true' && iter.purple === 'true' && iter.markers >= 3 && iter.keep && iter.sendBack && iter.undo, `iteration before/after with ${iter.markers} change markers, Keep/Send back/Undo present`);
-  record('G1-11', iter.unproven && iter.localOnly, 'iteration labels local preview and marks live provider edit unproven');
+  record('G1-11', iter.unproven && iter.localOnly, 'iteration labels local preview and says live provider edit and undo are not proven in this build');
   // Walk Keep / Send back / Undo on the local preview.
   await page.click('[data-testid="v14-iteration-keep"]');
   await page.waitForTimeout(150);
