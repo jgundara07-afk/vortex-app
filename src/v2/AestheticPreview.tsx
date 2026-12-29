@@ -4,6 +4,7 @@
 import { createElement, type CSSProperties, type ReactNode } from 'react';
 import { aestheticPreviewTree, type PreviewNode } from '../designLibrary/aestheticPreviewTree.ts';
 import type { DesignOption } from '../designLibrary/schema.ts';
+import { aestheticTexture, textureVars } from './previewTextures.ts';
 
 function tokenValue(option: DesignOption, key: string): string {
   const token = option.tokens.find((line) => line.toLowerCase().startsWith(`${key.toLowerCase()}:`));
@@ -34,17 +35,20 @@ function renderNode(item: PreviewNode | string, key: number): ReactNode {
 export default function AestheticPreview({ option }: { option: DesignOption }) {
   const palette = paletteFor(option);
   const tree = aestheticPreviewTree(option);
+  const texture = aestheticTexture(option.id);
   const style = {
     '--ae-bg': palette.bg,
     '--ae-ink': palette.ink,
     '--ae-soft': palette.soft,
     '--ae-accent': palette.accent,
     '--ae-line': palette.line,
+    ...textureVars(texture),
   } as CSSProperties;
   return createElement(tree.tag, {
     key: option.id,
-    className: tree.className,
+    className: `${tree.className}${texture ? ' preview-tex' : ''}`,
     style: { ...style, ...(tree.style as CSSProperties | undefined) },
     ...tree.attrs,
+    ...(texture ? { 'data-texture': texture.key } : {}),
   }, ...(tree.children ?? []).map((child, index) => renderNode(child, index)));
 }

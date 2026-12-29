@@ -1,0 +1,72 @@
+# Vortex live-verdict redesign report (2026-12-29)
+
+Repo: jgundara07-afk/vortex-app, main. Base 8c1c6a7. Head a6710d6.
+Screens: Freebuff messages/Vortex/live-verdict/ (1440x900 and 375x812, real Chromium via Playwright, local dev server).
+
+## Commits on vortex-app main
+
+| Slice | Commit | What changed |
+| --- | --- | --- |
+| Base | 8c1c6a7 | Starting main. |
+| Lane A | a3685b9 | Real references and textures: 12 Met CC0 exportable, 71 legacy screenshots reconnected as inspiration-only (64 standard, 7 narrow listed separately), 8 Vortex-authored CC0 textures, real tiers panel, blur-up lazy loading, lightbox, manifest regenerated with procedural previews excluded (references quality-gated 200 to 76, total 555 of 679, completionMode honestly false). |
+| Lane C | 2664914 | Exact 10-question flow: idea, who, features, look, success, not, skill, time, name (Q9), specifics (Q10). Idea from Home prefills Q1. Specifics is one open box first, sections collapsed, nothing after. Dump evidence removed from the question screen. Plain readback and clarity copy. |
+| Lane B | 514fdf0 | Beginner Design screen: three direction cards with real texture-aware previews, one recommended, one primary action, one plain why line, Change per category, See all, Make my own always visible. Mix, lock, search, never-use and scores behind collapsed Pro details. Custom palette maker and saved templates (save, rename, duplicate, delete, reuse, export CSS and JSON tokens) and custom aesthetics labelled Yours, stored under own localStorage keys, never in canonical counts. |
+| Lane D | a08723b | Provider cards visible to all (Codex, Claude Code, OpenCode, Freebuff) with installed, sign-in, model, cost and privacy; Sign in opens the provider login flow in a visible terminal then re-detects; Vortex never collects credentials. Folder step for all: native picker, create folder, full path, exists/writable/dirty with file count, slug from name. Build button names provider and folder, disabled reason names the missing step. Build graph nodes only from real events with percent from named checks and token/cost provenance per node; stub build emits checks, percent, 0 tokens, $0, provenance "stub, no model". |
+| Lane E | 3eb22e0 | Independent verifier scripts/lane-e-verifier.mjs: 10 rows, reads shipped files and manifest only, image sizes read from JPEG/PNG headers. Mutation probes for every listed regression. |
+| Polish | a6710d6 | Dark-theme contrast fixes on beginner strip, provider cards and reference cards; Playwright capture script; screenshots. |
+
+## Lane E verifier
+
+`node scripts/lane-e-verifier.mjs` gives 10/10 rows pass: E-01 procedural never counted, E-05 separate denominators, E-06 1200px/480px on disk, E-07 textures with licences, E-04 question order, E-02 providers visible, E-03 folder step, E-08 beginner design rules, E-09 Yours templates, E-10 real-event graph. `tests/lane-e-verifier.test.ts` passes 13 probes, each planted regression flips its row to fail.
+
+## Tests
+
+Targeted suites run after the last edit: tests/lane-a-reference-previews, lane-b-beginner-design, lane-c-flow-order, lane-d-provider-folder, lane-e-verifier, r2-lane-b, r3-browser-evidence, slice5-directions, slice6-compiler: 9 files, 72 tests pass. build-loop: 18 tests pass with lane-d. Typecheck clean. ESLint clean on touched files.
+Full suite before the last two test-contract fixes: 683 passed, 8 failed. Two failures were fixed after (design-library-slice1 property now asserts honest completionMode false; slice6-compiler agrees again after reference id line added to REFERENCES.md). Three files still fail and are not touched by this work: install.test, review-windows-live-proof.test (Windows live proof fixtures), turn-speed-infra.test (context packet/oracle timestamps). They need a separate look.
+
+## Contract updates disclosed
+
+- Old tests asserted 200 quality-gated references, 679 completion pass and 9 questions. Updated to the delta contract: 76 image-backed references (12 exportable, 64 inspiration-only standard), qualityGatedTotal 555, pilotTotal 679, completionMode.pass false, 10 questions.
+- tests/r2-lane-b.test.ts updated: mix and lock moved from the beginner strip into Pro details.
+- tests/r3-browser-evidence.test.ts updated for "Use this direction" label, 7 feedback chips in Pro, preview regex with texture class.
+
+## Audit rows
+
+| Row | Status | Evidence |
+| --- | --- | --- |
+| L-01 Home empty states | OPEN | Not changed this pass. |
+| L-02 Idea asked twice | CLOSED | Lane C 2664914; tests/lane-c-flow-order.test.ts. |
+| L-03 Question order | CLOSED | Lane C 2664914; lane-c-flow-order and v14-a03 tests; live-verdict/question-q10-*.png. |
+| L-04 Question machinery | CLOSED | Lane C 2664914; dump evidence removed; live-verdict/question-q10-*.png. |
+| L-05 Readback | CLOSED (copy) | Lane C 2664914; readback plain copy tests. Not re-screenshotted. |
+| L-06 Clarity board | CLOSED (budget) | Beginner budget 6 groups x 3 choices; v14-a05 test updated. |
+| L-07 Three directions | CLOSED | Lane B 514fdf0, polish a6710d6; lane-b-beginner-design tests; live-verdict/look-*.png. |
+| L-08 References | CLOSED | Lane A a3685b9; lane-a-reference-previews tests; docs/lane-a/reference-tiers.json; live-verdict/references-*.png. |
+| L-09 Reference loading | CLOSED | Lane A a3685b9; blur-up lazy real thumbs, lightbox, live-verdict/references-*.png. |
+| L-10 Aesthetics texture | PARTIAL | Texture assets shipped and applied to direction previews; 50 aesthetic previews not all rewired. |
+| L-11 Palettes custom template | CLOSED for template lifecycle | Lane B 514fdf0; customTemplates.ts tests; palette studio filters unchanged. |
+| L-12 Other categories assets | PARTIAL | Textures exist with licences; materials/imagery previews not rewired. |
+| L-13 Plan score theater | OPEN | Not changed this pass. |
+| L-14 Provider setup | CLOSED | Lane D a08723b; lane-d-provider-folder tests; live-verdict/build-*.png (browser shows not-checked installed states honestly). |
+| L-15 Folder step | CLOSED (code) | Lane D a08723b; folder picker/create/check handlers in desktop/electron/main.cjs; not run inside an Electron window in this VM. |
+| L-16 Build screen | PARTIAL | Lane D a08723b; real-event graph, named-check percent, provenance per node; stub build emits checks; live provider path still unproven here. |
+| L-17 Iteration | OPEN | Not changed this pass. |
+| L-18 Anti-slop copy | CLOSED for Design and reference screens | Lane B 514fdf0, polish a6710d6; beginner slice has no counts, scores, weights, gates or INFERENCE.json; library denominators behind disclosure; live-verdict/look-*.png and references-*.png. Other screens still need a sweep. |
+| L-19 Custom composition | CLOSED | Lane B 514fdf0; Make my own always visible; palette and aesthetic Yours lifecycle. |
+| L-20 Beginner end-to-end | PARTIAL | Screens captured at 1440 and 375 for look, references, build, Q10; no live provider build was run in this VM. |
+
+## Not claimed
+
+- No live provider build, sign-in terminal or Electron folder picker was exercised in this VM. Those paths are code and test verified only.
+- Screenshots in a browser preview show honest check states, not a signed-in desktop run.
+
+## Next pass (2026-12-29, after a6710d6)
+
+| Slice | Commit | What changed |
+| --- | --- | --- |
+| L-01, L-13, L-17 | 6b33554 | Home empty state is one plain line plus one focal action, disk files sit in one collapsed disclosure. Plan beginner view drops score theater (no 47/50, no gate counts, no character counts, no Checked delta); prompt stream stays first; Pro numbers and plan score are Pro-only and collapsed. Iteration gets Before and After visual mocks, six change markers, Before and after / Before only / After only switches, and labels the local preview as proven and the live provider edit and undo as unproven until Jatin's machine runs them. |
+| L-10, L-12 | see next commit | src/v2/previewTextures.ts maps all 50 aesthetics and all 40 materials to the 8 shipped PNG textures; texture overlay on every aesthetic preview and material card; paper grain shows paper grain, brushed metal shows brushed metal. Imagery has 0 options in the slice2 library, so there are no imagery previews to rewire in this build. |
+| Gate 1 | same commit | scripts/beginner-gate1.mjs walks Home, idea, Accept-all questions, readback, look, plan, build start, iteration, aesthetics and materials with the Accept-all path. 32/32 rows pass (16 rows at 1440x900 and 375x812). Screens: docs/live-verdict/gate1/. Result table: docs/live-verdict/gate1.md. |
+| Windows proof | same commit | scripts/desktop/WINDOWS-LIVE-PROOF.ps1 installs, builds, opens the Electron window and runs scripts/desktop/win-live-proof.mjs. The driver was dry-run headless on Linux: W-01 to W-03 pass, W-04 to W-06 are NOT RUN because no real provider is installed in the cloud VM. A real provider build start, live edit and live undo stay unproven until it runs on Jatin's Windows machine. |
+
+Contract and test notes for this pass: no existing test expectation was changed or reworded. New tests: tests/lane-f-home-plan-iteration.test.ts (L-01, L-13, L-17) and tests/lane-f-preview-textures.test.ts (L-10, L-12).

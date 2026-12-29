@@ -1,0 +1,178 @@
+{
+  "size": "375",
+  "shots": [
+    "gate1-375-home.png",
+    "gate1-375-idea.png",
+    "gate1-375-question-first.png",
+    "gate1-375-question-skill.png",
+    "gate1-375-readback.png",
+    "gate1-375-look.png",
+    "gate1-375-plan.png",
+    "gate1-375-build.png",
+    "gate1-375-iteration.png",
+    "gate1-375-library-aesthetics.png",
+    "gate1-375-library-materials.png"
+  ],
+  "rows": [
+    {
+      "row": "G1-01",
+      "ok": true,
+      "detail": "home one line, one focal action {\"emptyLine\":\"No projects yet. Start a new build and it will show up here.\",\"heroPrimary\":1,\"hasOldHistory\":false,\"diskOpen\":false}"
+    },
+    {
+      "row": "G1-02",
+      "ok": true,
+      "detail": "home start opens idea entry with one Start action"
+    },
+    {
+      "row": "G1-03",
+      "ok": true,
+      "detail": "accept-all answered 9 visible questions (0 typed for empty, rest prefilled/accepted)"
+    },
+    {
+      "row": "G1-04",
+      "ok": true,
+      "detail": "readback name \"Private Galaxy Music Library suggested-accepted\""
+    },
+    {
+      "row": "G1-05",
+      "ok": true,
+      "detail": "look shows three direction previews"
+    },
+    {
+      "row": "G1-06",
+      "ok": true,
+      "detail": "look accept-all leads to plan"
+    },
+    {
+      "row": "G1-07",
+      "ok": true,
+      "detail": "plan beginner view: no score theater, prompt stream first (first control v14-plan-stream-edit)"
+    },
+    {
+      "row": "G1-08",
+      "ok": true,
+      "detail": "plan Pro tweaks collapsed (open=false), Pro numbers hidden for beginner=true"
+    },
+    {
+      "row": "G1-09",
+      "ok": true,
+      "detail": "build start shows 4 provider cards with 1 default choice (start button present: false); real provider run is not exercised here"
+    },
+    {
+      "row": "G1-10",
+      "ok": true,
+      "detail": "iteration before/after with 6 change markers, Keep/Send back/Undo present"
+    },
+    {
+      "row": "G1-11",
+      "ok": true,
+      "detail": "iteration labels local preview and marks live provider edit unproven"
+    },
+    {
+      "row": "G1-12",
+      "ok": true,
+      "detail": "iteration Keep added a history row (rows=2), Undo restored the previous record in the local preview"
+    },
+    {
+      "row": "G1-13",
+      "ok": true,
+      "detail": "aesthetics: 50/50 previews render a real texture background"
+    },
+    {
+      "row": "G1-14",
+      "ok": true,
+      "detail": "materials: 40/40 previews render a real texture background"
+    },
+    {
+      "row": "G1-15",
+      "ok": true,
+      "detail": "paper grain preview shows paper-grain (url(\"http://127.0.0.1:5173/textures/paper-grain.png\")); brushed metal shows brushed-metal"
+    },
+    {
+      "row": "G1-16",
+      "ok": true,
+      "detail": "console and page errors: none"
+    },
+    {
+      "row": "G1-01",
+      "ok": true,
+      "detail": "home one line, one focal action {\"emptyLine\":\"No projects yet. Start a new build and it will show up here.\",\"heroPrimary\":1,\"hasOldHistory\":false,\"diskOpen\":false}"
+    },
+    {
+      "row": "G1-02",
+      "ok": true,
+      "detail": "home start opens idea entry with one Start action"
+    },
+    {
+      "row": "G1-03",
+      "ok": true,
+      "detail": "accept-all answered 9 visible questions (0 typed for empty, rest prefilled/accepted)"
+    },
+    {
+      "row": "G1-04",
+      "ok": true,
+      "detail": "readback name \"Private Galaxy Music Library suggested-accepted\""
+    },
+    {
+      "row": "G1-05",
+      "ok": true,
+      "detail": "look shows three direction previews"
+    },
+    {
+      "row": "G1-06",
+      "ok": true,
+      "detail": "look accept-all leads to plan"
+    },
+    {
+      "row": "G1-07",
+      "ok": true,
+      "detail": "plan beginner view: no score theater, prompt stream first (first control v14-plan-stream-edit)"
+    },
+    {
+      "row": "G1-08",
+      "ok": true,
+      "detail": "plan Pro tweaks collapsed (open=false), Pro numbers hidden for beginner=true"
+    },
+    {
+      "row": "G1-09",
+      "ok": true,
+      "detail": "build start shows 4 provider cards with 1 default choice (start button present: false); real provider run is not exercised here"
+    },
+    {
+      "row": "G1-10",
+      "ok": true,
+      "detail": "iteration before/after with 6 change markers, Keep/Send back/Undo present"
+    },
+    {
+      "row": "G1-11",
+      "ok": true,
+      "detail": "iteration labels local preview and marks live provider edit unproven"
+    },
+    {
+      "row": "G1-12",
+      "ok": true,
+      "detail": "iteration Keep added a history row (rows=2), Undo restored the previous record in the local preview"
+    },
+    {
+      "row": "G1-13",
+      "ok": true,
+      "detail": "aesthetics: 50/50 previews render a real texture background"
+    },
+    {
+      "row": "G1-14",
+      "ok": true,
+      "detail": "materials: 40/40 previews render a real texture background"
+    },
+    {
+      "row": "G1-15",
+      "ok": true,
+      "detail": "paper grain preview shows paper-grain (url(\"http://127.0.0.1:5173/textures/paper-grain.png\")); brushed metal shows brushed-metal"
+    },
+    {
+      "row": "G1-16",
+      "ok": true,
+      "detail": "console and page errors: none"
+    }
+  ]
+}

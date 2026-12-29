@@ -9,7 +9,7 @@
 .v14-delta-col { border: 1px solid var(--s0-line, rgba(255,255,255,.12)); border-radius: 8px; padding: 10px; }
 .v14-before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .v14-before-after > div { border: 1px solid var(--s0-line, rgba(255,255,255,.12)); border-radius: 8px; padding: 10px; }
-.v14-iteration-history { margin: 0; padding-left: 20px; }
+.v14-iteration-history { margin: 0; padding-left: 0; list-style: none; }
 @media (max-width: 640px) {
   .v14-delta-grid { grid-template-columns: 1fr; }
   .v14-before-after { grid-template-columns: 1fr; }

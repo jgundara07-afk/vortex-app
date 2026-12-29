@@ -22,6 +22,7 @@ import {
 import type { DesignOption } from '../designLibrary/schema.ts';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import AestheticPreview from './AestheticPreview.tsx';
+import { materialTexture, textureVars } from './previewTextures.ts';
 import ReferenceRepositoryPanel from './ReferenceRepositoryPanel.tsx';
 import { referenceTierCounts } from '../designLibrary/referenceTiers.ts';
 import PaletteStudioPanel, { type AppliedPalette } from './PaletteStudioPanel.tsx';
@@ -226,8 +227,9 @@ function OptionVisual({ option }: { option: DesignOption }) {
     );
   }
   if (option.category === 'materials') {
+    const texture = materialTexture(option.id);
     return (
-      <div className="dl-material" style={materialStyle(option)} data-archetype="calm-booking">
+      <div className={`dl-material${texture ? ' preview-tex' : ''}`} style={{ ...materialStyle(option), ...textureVars(texture) }} data-archetype="calm-booking" data-material={option.id} {...(texture ? { 'data-texture': texture.key } : {})}>
         <span className="dl-material__chip">A</span>
         <span className="dl-material__text">{SLICE2_ARCHETYPE_CONTENT.brand} · {SLICE2_ARCHETYPE_CONTENT.service} · {SLICE2_ARCHETYPE_CONTENT.action}</span>
       </div>
