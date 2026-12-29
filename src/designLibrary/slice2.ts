@@ -232,7 +232,7 @@ function buildTypography(): DesignOption[] {
     const neighbor = neighborFor(TYPOGRAPHY_SEEDS, index);
     return makeOption('typography', seed, neighbor, {
       plainEffect: `${seed.name}: ${seed.trait}`,
-      whenToUse: `Use when the brief needs a ${seed.personality} tone and fonts must work offline with system fallback.`,
+      whenToUse: `Use when the brief needs a ${seed.personality} tone with curated OFL web fonts and declared fallback stacks.`,
       tokens: [
         `display: ${seed.display} @ ${seed.displaySize}px/1.08`,
         `body: ${seed.body} @ ${seed.bodySize}px/${seed.lineHeight}`,
@@ -240,11 +240,13 @@ function buildTypography(): DesignOption[] {
         `line-height: ${seed.lineHeight} body, 1.08 display, 1.2 label`,
         `letter-spacing: ${seed.letterSpacing}`,
         `numeric: ${seed.numeric}`,
-        'loading: 0 KB; system fonts only, no web font download',
-        'licence: system OS fonts; no bundled font files; fallback stacks declared',
+        `weights: ${seed.weights}`,
+        `loading: ${seed.loadingCost}`,
+        `licence: ${seed.fontLicence}; curated OFL web fonts; fallback stacks declared`,
+        `fallback: ${seed.display}; ${seed.body}; ${seed.label}`,
         `fallback: ${seed.display}; ${seed.body}; ${seed.label}`,
       ],
-      rightsLicence: 'System fonts under OS licence; no bundled font files.',
+      rightsLicence: 'Curated OFL web fonts under SIL Open Font License 1.1, self-hosted WOFF2.',
       compatibility: baseCompatibility({
         mood: seed.personality,
         performanceCost: 'low',
@@ -254,15 +256,15 @@ function buildTypography(): DesignOption[] {
       }),
       conflictsWith: [fullId('typography', neighbor.id)],
       bans: ['unlicensed web font', 'image-only text'],
-      repair: `Use ${neighbor.name} or remove the unlicensed font and keep the declared system stacks.`,
+      repair: `Use ${neighbor.name} or remove the unlicensed font and keep the declared OFL stacks.`,
       accessibility: `Body at ${seed.bodySize}px with line-height ${seed.lineHeight}; labels at ${seed.labelSize}px; never disable zoom or text scaling.`,
       performance: {
         cost: 'low',
-        note: '0 KB; system fonts render locally with no network request.',
+        note: seed.loadingCost,
         fallback: 'Each stack ends in serif, sans-serif or monospace so unsupported families fall back cleanly.',
       },
       implementation: `Set --font-display: ${seed.display}; --font-body: ${seed.body}; --font-label: ${seed.label}; display ${seed.displaySize}px/1.08, body ${seed.bodySize}px/${seed.lineHeight}, labels ${seed.labelSize}px/1.2 with letter-spacing ${seed.letterSpacing}.`,
-      verification: `Render the specimen at display, body and label sizes; verify line-height ${seed.lineHeight}, tracking ${seed.letterSpacing}, numeric sample (${seed.numeric}) and 0 KB loading.`,
+      verification: `Render the specimen at display, body and label sizes; verify line-height ${seed.lineHeight}, tracking ${seed.letterSpacing}, numeric sample (${seed.numeric}), weights ${seed.weights} and loading cost ${seed.loadingCost}.`,
       sourceKind: 'authored-slice2',
     });
   });
@@ -578,8 +580,9 @@ export function slice2RuleFailures(option: DesignOption): string[] {
     if (!/line-height/.test(text)) failures.push('typography needs line-height');
     if (!/letter-spacing/.test(text)) failures.push('typography needs letter-spacing');
     if (!/numeric:/.test(text)) failures.push('typography needs numeric behaviour');
-    if (!/loading:\s*0 KB/i.test(text)) failures.push('typography needs a loading cost; system stacks are 0 KB');
-    if (!/licence:.*(system|OS)/i.test(text) || !/system|OS|licen[cs]e/i.test(option.rights.licence)) failures.push('typography needs licence proof');
+    if (!/loading:\s*[1-9]\d* KB/i.test(text)) failures.push('typography needs a real web-font loading cost in KB');
+    if (!/weights:/i.test(text)) failures.push('typography needs declared font weights');
+    if (!/licence:.*SIL Open Font License 1\.1/i.test(text) || !/SIL Open Font License/i.test(option.rights.licence)) failures.push('typography needs OFL licence proof');
     if (option.performance.cost !== 'low') failures.push('system typography must be low cost');
   }
   if (option.category === 'motion') {
@@ -907,6 +910,7 @@ export interface TypographySpecimen {
   numeric: string;
   loadingCost: string;
   licence: string;
+  weights: string;
   fallback: string;
   trait: string;
   personality: string;
@@ -937,8 +941,9 @@ export function typographySpecimen(id: string): TypographySpecimen | undefined {
     lineHeight: seed.lineHeight,
     letterSpacing: seed.letterSpacing,
     numeric: seed.numeric,
-    loadingCost: '0 KB; system fonts only (no web font download)',
-    licence: 'System fonts under OS licence; no bundled font files',
+    loadingCost: seed.loadingCost,
+    licence: seed.fontLicence,
+    weights: seed.weights,
     fallback: `${seed.display}; ${seed.body}; ${seed.label}`,
     trait: seed.trait,
     personality: seed.personality,

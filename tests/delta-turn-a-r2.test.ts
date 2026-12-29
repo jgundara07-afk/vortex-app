@@ -200,7 +200,7 @@ describe('R2-05 locked axes compile by replacement or named merge, never silent 
       expect(item.rule.length, item.category).toBeGreaterThan(4);
       expect(item.category, 'silent append is forbidden').not.toBe('append');
     }
-    expect(result.design.typography[0].font).toContain('Georgia');
+    expect(result.design.typography[0].font).toContain('Newsreader');
     expect(result.design.layout.join(' ')).toMatch(/split|5fr 7fr/);
     expect(result.design.material.join(' ')).toMatch(/brushed|aluminium+horizontal/i);
     expect(result.design.motion.join(' ')).toMatch(/0ms|instant/i);
