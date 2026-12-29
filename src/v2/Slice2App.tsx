@@ -4,9 +4,6 @@ import {
   FONTS,
   MATERIALS,
   PALETTES,
-  QUESTIONS,
-  QUESTION_HINTS,
-  QUESTION_IDS,
   SAMPLE_ANSWERS,
   SAMPLE_IDEA,
   TASTE_CARDS,
@@ -20,6 +17,15 @@ import {
   type QuestionId,
 } from './designEngine.ts';
 import { deriveScopeFromIdea, inferLocal } from './infer.ts';
+import V14SpecificsDetails from '../v14/V14SpecificsDetails.tsx';
+import {
+  V14_QUESTION_HINTS,
+  V14_QUESTION_IDS,
+  V14_QUESTIONS,
+  V14_SECTION_BY_QUESTION,
+  V14_SECTION_ORDER,
+  type V14SectionKey,
+} from '../v14/v14Questions.ts';
 import { DEMO_APP_SHOT } from './demoFixtures.ts';
 import { projectIdFor, projectNameFromIdea, readRecentProjects, reopenScreen, saveRecentProject, timeAgo, type RecentProject } from './projects.ts';
 import { buildHistoryProject, mergeHistoryProjects, parseHistoryProject, type HistoryProject } from './localHistory.ts';
@@ -33,7 +39,7 @@ import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
 import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections, proAxesFor } from '../compiler/index.ts';
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
-import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
+import { lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
 import type { AppliedPalette } from './PaletteStudioPanel.tsx';
 import type { CompileInput, DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
@@ -255,6 +261,8 @@ export default function Slice2App() {
     return demo ? { ...SAMPLE_ANSWERS, idea: baseIdea } : defaultsForIdea(baseIdea);
   });
   const [qIndex, setQIndex] = useState(startScreen === 'question' ? 2 : 0);
+  const [v14Sections, setV14Sections] = useState<Record<V14SectionKey, string>>({ build: '', who: '', features: '', look: '', success: '', not: '' });
+  const [v14OtherSpecifics, setV14OtherSpecifics] = useState(() => (demo ? SAMPLE_ANSWERS.specifics : ''));
   const [nameStatus, setNameStatus] = useState<NameStatus>('working-title');
   const [clarity, setClarity] = useState(() => clarityBoard(demo ? { ...SAMPLE_ANSWERS, idea: urlIdea || SAMPLE_IDEA } : defaultsForIdea(urlIdea || initialIdeaFromLaunch())));
   const [picks, setPicks] = useState<DesignPicks>(() => defaultPicks(urlIdea || (demo ? SAMPLE_IDEA : initialIdeaFromLaunch() || SAMPLE_IDEA)));
@@ -335,7 +343,6 @@ export default function Slice2App() {
     return [lockedPaletteChoice({ id: palette.id, name: palette.name, mood: palette.mood, hexes: [palette.ground, palette.surface, palette.ink, palette.soft, palette.accent, palette.line] })];
   }, [picks.paletteId]);
   const specificsTransform = useMemo(() => transformSpecifics(answers.specifics, { antiVision: answers.not, locked: specificLockedChoices }), [answers.specifics, answers.not, specificLockedChoices]);
-  const nameSuggestions = useMemo(() => groundedNameSuggestions(activeIdea, compiled.graph.name.value), [activeIdea, compiled.graph.name.value]);
   const directionResult = useMemo(() => buildDirections(compiled.graph), [compiled]);
   const proView = useMemo(() => proAxesFor(compiled.graph.design), [compiled]);
 
@@ -608,7 +615,7 @@ export default function Slice2App() {
 
   function go(next: Screen) {
     const target = normalizeScreen(next);
-    if (target === 'question' && qIndex >= QUESTION_IDS.length) setQIndex(0);
+    if (target === 'question' && qIndex >= V14_QUESTION_IDS.length) setQIndex(0);
     setScreen(target);
     if (!['home', 'settings', 'idea'].includes(target)) remember(target);
     window.scrollTo(0, 0);
@@ -656,6 +663,8 @@ export default function Slice2App() {
     setPalettePixels(null);
     setClarity(clarityBoard(nextAnswers));
     setNameStatus('working-title');
+    setV14Sections({ build: '', who: '', features: '', look: '', success: '', not: '' });
+    setV14OtherSpecifics(nextAnswers.specifics);
     const firstOpen = DUMP_IDS.findIndex((id) => !merged.applied.some((f) => f.answerId === id));
     const startQuestion = firstOpen < 0 || firstOpen >= 8 ? 8 : firstOpen;
     setQIndex(startQuestion);
@@ -664,27 +673,37 @@ export default function Slice2App() {
   }
 
   function dumpIdAtQuestion(index: number): DumpAnswerId | null {
-    const id = QUESTION_IDS[index];
-    if (!id || id === 'name') return null;
+    const id = V14_QUESTION_IDS[index];
+    if (!id) return null;
     return id as DumpAnswerId;
   }
 
+  function mergeV14Specifics(sections: Record<V14SectionKey, string>, other: string) {
+    const combined = [
+      ...V14_SECTION_ORDER.map((key) => sections[key].trim()).filter(Boolean),
+      other.trim(),
+    ].filter(Boolean).join('\n');
+    setAnswers((prev) => ({ ...prev, specifics: combined }));
+  }
+
+  function updateV14Sections(next: Record<V14SectionKey, string>) {
+    setV14Sections(next);
+    mergeV14Specifics(next, v14OtherSpecifics);
+  }
+
+  function updateV14OtherSpecifics(next: string) {
+    setV14OtherSpecifics(next);
+    mergeV14Specifics(v14Sections, next);
+  }
+
   function finishQuestion() {
-    const currentIdAtQuestion = QUESTION_IDS[qIndex];
-    if (currentIdAtQuestion === 'name') {
-      if (answers.name.trim()) {
-        if (nameStatus !== 'suggested-accepted') setNameStatus('explicit');
-      } else {
-        setNameStatus('skipped');
-      }
-    }
     let next = qIndex + 1;
-    while (next < QUESTION_IDS.length) {
+    while (next < V14_QUESTION_IDS.length) {
       const dumpId = dumpIdAtQuestion(next);
       if (dumpId && dumpFullIds.has(dumpId)) next += 1;
       else break;
     }
-    if (next < QUESTION_IDS.length) {
+    if (next < V14_QUESTION_IDS.length) {
       setQIndex(next);
       return;
     }
@@ -692,19 +711,9 @@ export default function Slice2App() {
     go('readback');
   }
 
-  function skipName() {
-    setAnswer('name', '');
-    setNameStatus('skipped');
-    setQIndex(QUESTION_IDS.length - 1);
-  }
-
   function notSure() {
-    if (currentId === 'name') {
-      skipName();
-      return;
-    }
     setAnswer(currentId, '');
-    if (qIndex < QUESTION_IDS.length - 1) setQIndex((index) => index + 1);
+    if (qIndex < V14_QUESTION_IDS.length - 1) setQIndex((index) => index + 1);
     else finishQuestion();
   }
 
@@ -735,8 +744,9 @@ export default function Slice2App() {
     ? (params.get('map') === '0' ? { ...DEMO_APP_SHOT, mapped: false, elements: [] } : DEMO_APP_SHOT)
     : appShot;
 
-  const currentQuestion = QUESTIONS[qIndex];
-  const currentId = QUESTION_IDS[qIndex];
+  const currentQuestion = V14_QUESTIONS[qIndex];
+  const currentId = V14_QUESTION_IDS[qIndex] as QuestionId;
+  const currentV14Section = V14_SECTION_BY_QUESTION[V14_QUESTION_IDS[qIndex]];
   const currentDumpId = currentId === 'name' ? null : (currentId as DumpAnswerId);
   const currentDumpFill = currentDumpId ? dumpFills.find((fill) => fill.answerId === currentDumpId) : undefined;
   const isTextQuestion = qIndex !== 6 && qIndex !== 7;
@@ -954,13 +964,13 @@ export default function Slice2App() {
           </nav>
           <main className="s0-main">
             {screen === 'question' && (
-              <section className="s0-card s0-question">
+              <section className="s0-card s0-question" data-testid="v14-question" data-question-id={V14_QUESTION_IDS[qIndex]} data-question-index={qIndex}>
                 <div className="s0-qtop">
-                  <span className="s0-meta">Question {qIndex + 1} of {QUESTION_IDS.length}</span>
-                  <div className="s0-bar" aria-hidden="true"><span style={{ width: `${((qIndex + 1) / QUESTION_IDS.length) * 100}%` }} /></div>
+                  <span className="s0-meta" data-testid="v14-question-count">Question {qIndex + 1} of {V14_QUESTION_IDS.length}</span>
+                  <div className="s0-bar" aria-hidden="true"><span style={{ width: `${((qIndex + 1) / V14_QUESTION_IDS.length) * 100}%` }} /></div>
                 </div>
-                <h2 className="s0-h2">{currentQuestion}</h2>
-                <p className="s0-hint">{QUESTION_HINTS[qIndex]}</p>
+                <h2 className="s0-h2" data-testid="v14-question-title">{currentQuestion}</h2>
+                <p className="s0-hint">{V14_QUESTION_HINTS[qIndex]}</p>
                 {currentDumpFill && (
                   <div className="s2-dump-evidence" data-testid="dump-evidence">
                     <span className="s0-tag">From your paste</span>
@@ -984,40 +994,24 @@ export default function Slice2App() {
                     ))}
                   </div>
                 ) : qIndex === 8 ? (
-                  <div className="s2-name-question" data-testid="name-question">
-                    <label className="v2-sr" htmlFor="s2-answer-name">Name</label>
-                    <input
-                      id="s2-answer-name"
-                      className="s0-input"
-                      type="text"
-                      value={answers.name}
-                      placeholder="Type a name, or pick a suggestion"
-                      aria-label={currentQuestion}
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        setAnswer('name', value);
-                        setNameStatus(value.trim() ? 'explicit' : 'working-title');
-                      }}
+                  <div className="v14-question__specifics" data-testid="v14-question-specifics">
+                    <p className="v14-question__specifics-note">Open only the sections you need. Each section is collapsed by default.</p>
+                    <V14SpecificsDetails
+                      sections={V14_SECTION_ORDER}
+                      value={v14Sections}
+                      onChange={(next) => updateV14Sections({ ...v14Sections, ...next })}
+                      idPrefix="v14-answer"
                     />
-                    <div className="s2-name-suggestions" data-testid="name-suggestions">
-                      <span className="s0-meta">Grounded suggestions</span>
-                      {nameSuggestions.map((suggestion, index) => (
-                        <button
-                          key={suggestion}
-                          type="button"
-                          className="s0-choice s0-choice--compact"
-                          data-suggestion={suggestion}
-                          onClick={() => {
-                            setAnswer('name', suggestion);
-                            setNameStatus('suggested-accepted');
-                            setQIndex(QUESTION_IDS.length - 1);
-                          }}
-                        >
-                          {index === 0 ? `${suggestion} (recommended)` : suggestion}
-                        </button>
-                      ))}
-                    </div>
-                    <p className="s0-note">Skip uses the working title “{compiled.graph.name.value}” in readback. You can rename it there.</p>
+                    <label className="v14-specifics__label" htmlFor="v14-answer-other">Other specifics</label>
+                    <textarea
+                      id="v14-answer-other"
+                      className="v14-specifics__input"
+                      rows={2}
+                      value={v14OtherSpecifics}
+                      aria-label="Other specifics"
+                      placeholder="Add must-haves, bans, links, files, edge cases or anything else specific."
+                      onChange={(event) => updateV14OtherSpecifics(event.target.value)}
+                    />
                   </div>
                 ) : qIndex === 0 ? (
                   <VoiceField
@@ -1033,12 +1027,19 @@ export default function Slice2App() {
                 ) : (
                   <textarea
                     id="s2-answer"
-                    className={`s0-answer${currentId === 'specifics' ? ' s0-answer--tall' : ''}`}
-                    rows={currentId === 'specifics' ? 6 : 3}
+                    className="s0-answer"
+                    rows={3}
                     value={answers[currentId]}
-                    placeholder={currentId === 'specifics' ? 'Add must-haves, bans, links, files, edge cases or anything else specific.' : undefined}
                     onChange={(event) => setAnswer(currentId, event.target.value)}
                     aria-label={currentQuestion}
+                  />
+                )}
+                {currentV14Section && qIndex < 8 && (
+                  <V14SpecificsDetails
+                    sections={[currentV14Section]}
+                    value={v14Sections}
+                    onChange={(next) => updateV14Sections({ ...v14Sections, ...next })}
+                    idPrefix="v14-section"
                   />
                 )}
                 {currentId === 'specifics' && (
@@ -1059,23 +1060,21 @@ export default function Slice2App() {
                     {specificsTransform.conflicts.map((conflict) => (
                       <div key={conflict.id} className="s2-conflict-diff" data-testid="specifics-conflict-preview">
                         <p className="s0-note"><strong>Conflict diff:</strong> {conflict.earlier} versus “{conflict.incoming}”. {conflict.resolution}</p>
-                        <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => setAnswer('specifics', revertSpecificsConflict(answers.specifics, conflict))}>{conflict.revertLabel}</button>
+                        <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => { const reverted = revertSpecificsConflict(answers.specifics, conflict); setV14OtherSpecifics(reverted); setAnswer('specifics', reverted); }}>{conflict.revertLabel}</button>
                       </div>
                     ))}
                   </div>
                 )}
                 <div className="s0-actions">
-                  <button type="button" id="s2-question-next" className="s0-btn s0-btn--primary" onClick={finishQuestion}>{qIndex === QUESTION_IDS.length - 1 ? 'See readback' : 'Next'}</button>
+                  <button type="button" id="s2-question-next" data-testid="v14-question-next" className="s0-btn s0-btn--primary" onClick={finishQuestion}>{qIndex === V14_QUESTION_IDS.length - 1 ? 'See readback' : 'Next'}</button>
                   {isTextQuestion && (
-                    currentId === 'name' ? (
-                      <button type="button" id="s2-skip-name" className="s0-btn s0-btn--ghost" onClick={skipName}>Skip name</button>
-                    ) : currentId === 'specifics' ? (
-                      <button type="button" id="s2-skip-specifics" className="s0-btn s0-btn--ghost" onClick={() => { setAnswer('specifics', ''); finishQuestion(); }}>Skip</button>
+                    currentId === 'specifics' ? (
+                      <button type="button" id="s2-skip-specifics" className="s0-btn s0-btn--ghost" onClick={() => { setV14Sections({ build: '', who: '', features: '', look: '', success: '', not: '' }); setV14OtherSpecifics(''); setAnswer('specifics', ''); finishQuestion(); }}>Skip</button>
                     ) : (
                       <button type="button" className="s0-btn s0-btn--ghost" onClick={notSure}>Not sure</button>
                     )
                   )}
-                  <button type="button" className="s0-btn s0-btn--text" onClick={() => setQIndex((index) => Math.max(0, index - 1))} disabled={qIndex === 0}>Back</button>
+                  <button type="button" data-testid="v14-question-back" className="s0-btn s0-btn--text" onClick={() => setQIndex((index) => Math.max(0, index - 1))} disabled={qIndex === 0}>Back</button>
                 </div>
               </section>
             )}

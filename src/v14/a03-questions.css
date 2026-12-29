@@ -1,0 +1,57 @@
+.v14-specifics {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.v14-specifics__details {
+  border: 1px solid var(--line, #2a2738);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 8px 10px;
+}
+
+.v14-specifics__details summary {
+  cursor: pointer;
+  color: var(--ink, #f2f0ea);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.v14-specifics__hint {
+  margin: 6px 0;
+  color: var(--soft, #b7b3c2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.v14-specifics__label {
+  display: block;
+  margin: 4px 0;
+  color: var(--soft, #b7b3c2);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.v14-specifics__input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong, #3b364f);
+  border-radius: 6px;
+  background: var(--surface, #14121f);
+  color: var(--ink, #f2f0ea);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.v14-question__specifics-note {
+  margin: 8px 0 0;
+  color: var(--soft, #b7b3c2);
+  font-size: 12px;
+  line-height: 1.45;
+}

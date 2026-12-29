@@ -167,9 +167,10 @@ describe('Lane B user simulations on the real model', () => {
     expect(QUESTION_LABELS.name).toMatch(/name/i);
     expect(QUESTION_LABELS.anythingElseSpecific).toMatch(/anything else/i);
     expect(QUESTION_IDS.slice(-2)).toEqual(['name', 'specifics']);
+    // R4 A03: browser flow uses the exact nine V14 questions; name moved to readback.
     const app = source('src/v2/Slice2App.tsx');
-    expect(app).toContain('QUESTION_IDS');
-    expect(app).toContain('setQIndex(QUESTION_IDS.length - 1)');
+    expect(app).toContain('V14_QUESTION_IDS');
+    expect(app).toContain('V14_QUESTIONS[qIndex]');
   });
 });
 
