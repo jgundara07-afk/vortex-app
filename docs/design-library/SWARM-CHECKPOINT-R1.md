@@ -1,4 +1,6 @@
-# Vortex speed-swarm checkpoint R1 (pushed evidence packet)
+# Vortex speed-swarm checkpoint R1 (pushed evidence packet) — SUPERSEDED
+
+> **Superseded by `SWARM-CHECKPOINT-R2.md` (pushed after Lane D re-verification).** R1's `679/679 = 100%` and `references 200/200` were provisional and are corrected in R2 to **678/679 quality-gated** and **references 199/200** (one failed blind reference preview excluded: `reference:software-social-feed-brutal-raw`). R1 screenshots under `screenshots/swarm/` show the historical `679` UI; use the R2 screenshots under `screenshots/swarm-r2/` for current truth. This file is retained only as the historical R1 packet.
 
 Built from Vortex rules. No model lane ran. Baseline before this packet: `5af1485`. Final packet commit: see the pushed merge commit after this file.
 
@@ -22,12 +24,12 @@ Screenshot oracle: `docs/design-library/swarm-screenshots-oracle.json` PASS, 10/
 
 | Area | Status | Completion with named denominator |
 |---|---|---|
-| Pilot quality-gated library | PASS | **679/679 = 100%** of 679 pilot records; 728 current raw. Every category gate passes: aesthetics 50/50, palettes 100/100 (113 raw), references 200/200 through the structural preview gate, typography 40/40, layouts 30/30, components 60/60, imagery 30/30, materials 40/40, motion 35/35, effects 30/30, sound 15/15, copyVoices 12/12, accessibility 12/12, libraries 25/25 |
-| Reference split | PASS | Quality-gated image-backed **200/200**; exportable **200/200**; inspiration-only **0/200**. Raw 236 = 200 image-backed + 36 text fixtures. Legacy 71 disconnected, not counted integrated. |
-| Lane A reference previews | PASS with disclosed limit | 200/200 structural gate; blind pixel sample 20/20 across 80/30/30/60; all-200 blind check 176/200 (88%); contact sheets 2/2 at 1440 and 375 |
-| Slice 3 honest count repair | PASS | Pre-fix baseline 389/679; Lane A intermediate 589/679; merged gates 679/679. UI `library-truth`, manifest, tests, oracles and traceability corrected to 679/679. Lane D verified 679/679 at `d7a1cbd`; stale 589 docs corrected at `e0699cf`. |
+| Pilot quality-gated library (R2 corrected) | PASS | **678/679 = 99.85%** of 679 pilot records; 728 current raw. Category gates: aesthetics 50/50, palettes 100/100 (113 raw), references **199/200** through the structural preview gate, typography 40/40, layouts 30/30, components 60/60, imagery 30/30, materials 40/40, motion 35/35, effects 30/30, sound 15/15, copyVoices 12/12, accessibility 12/12, libraries 25/25. R1 provisional 679/679 is retracted. |
+| Reference split (R2 corrected) | PASS | Quality-gated image-backed **199/200**; exportable **200/200**; inspiration-only **0/200**. Raw 236 = 200 image-backed + 36 text fixtures. One blind failure (`reference:software-social-feed-brutal-raw`) is reverted out of the gated count. Legacy 71 disconnected, not counted integrated. |
+| Lane A reference previews (R2 corrected) | PASS with disclosed limit | 199/200 structural gate; blind pixel sample 20/20 across 80/30/30/60; all-200 blind check 199/200 after R2 classifier repair and exclusion of one failed preview; contact sheets 2/2 at 1440 and 375 |
+| Slice 3 honest count repair (R2 corrected) | PASS | Pre-fix baseline 389/679; Lane A intermediate 589/679; merged gates **678/679** with references **199/200**. UI `library-truth`, manifest, tests, oracles and traceability corrected; Lane D R2 verified at merged tree and report `VERIFIER-SWARM-R2.md`. Historical R1 679 claim retracted. |
 | Lane B Slice 5 flow | PASS on flow rows; D2-05 PARTIAL | 15/15 new flow/property tests; 7 fixtures, 6 archetypes, 3 tiers; 60 seeded lock-preservation transitions; 25 regenerate suppression cycles; closing order proven; beginner Accept-all 14/14 categories auto-filled |
-| D2-05 §16 | **PARTIAL** | 7/7 §16.5 fixtures; 6/6 creation paths; novel origins compile `novel-composition` composed base with no canonical `stylePackId`, but non-palette defaults still seed from the labelled starting pack. Never renamed pass. |
+| D2-05 §16 (R2 superseded) | PASS with disclosed seed limit | R2 closes non-palette defaults: `composedBase` derives palette, typography, layout, material, motion and effects from weighted/role-scoped/custom sources with `axisSources`; a labelled suggestion seeds defaults only when no weighted/custom source exists. R1 PARTIAL superseded; see `VERIFIER-SWARM-R2.md`. |
 | Lane C recipes, imagery, Pro, typography, palette | PASS with disclosed limit | 60/60 components; 30/30 imagery; 14/14 Pro axes; 40/40 OFL typography (37 display families); 1 palette engine; first 12 palettes span 10 families; planted duplicate rejected |
 | Compiler agreement + leakage | PASS with disclosed limit | 14/14 Pro axes agree across DESIGN.md, ARCHITECTURE.md, VORTEX-PROMPT.md, INFERENCE.json, tokens and reference pack; 56 distinctive unselected options leak 0; injected leak detected |
 | Lane D blind verification | PASS for blind round | 9/9 P0 mutation families caught; 0 surviving P0; tally at `d7a1cbd` 29 PASS / 4 PARTIAL / 0 FAIL. Orchestrator closed 2 partials after verdict (stale count docs, changed-UI screenshots) with tests/oracle; remaining binding partials: D2-05 and Playwright CLI run |
@@ -39,7 +41,7 @@ Screenshot oracle: `docs/design-library/swarm-screenshots-oracle.json` PASS, 10/
 - Lane B: deterministic flow contracts, user simulations, lock/ban property tests, keyboard toolbar navigation, reference roles base/accent/reject/trait-scoped, composed novel base (`novel-composition`) with no canonical identity for novel origins.
 - Lane C: 40 curated OFL web font pairings with weights and WOFF2 loading cost; effect-fingerprint dedupe gate that rejects planted recolor; palette preset interleave; single palette engine; denominator wall behind Pro with one plain line; 14-axis compiler agreement and leakage probes.
 - Lane D: blind verifier report `VERIFIER-SWARM-R1.md`; all 9 P0 mutation probes caught.
-- Orchestrator: merged lanes A/B/C and D, resolved panel conflict, enabled exact component/imagery gate counting, corrected all count docs to 679/679 merged truth, captured changed UI at 1440 then 375, reran full suite and oracles.
+- Orchestrator: merged lanes A/B/C and D, resolved panel conflict, enabled exact component/imagery gate counting, corrected count docs (R2 final: 678/679, references 199/200), captured changed UI at 1440 then 375, reran full suite and oracles.
 
 ## In progress
 
@@ -62,7 +64,7 @@ Screenshot oracle: `docs/design-library/swarm-screenshots-oracle.json` PASS, 10/
 | `npm run typecheck` | exit 0 |
 | `npx vitest run` | exit 0, 60 files / 572 tests passed |
 | `npm run build` | exit 0 |
-| `npm run design:manifest` | exit 0, `current 728 raw, quality-gated 679/679`; per-category exact |
+| `npm run design:manifest` (R2) | exit 0, `current 728 raw, quality-gated 678/679`, references 199/200; per-category exact |
 | `node --experimental-strip-types scripts/design-library-slice3-oracle.mjs` | exit 0, 38/38 |
 | `...slice4-oracle.mjs` | exit 0, 31/31 |
 | `...slice5-oracle.mjs` | exit 0, 23/23 |
@@ -104,6 +106,6 @@ Note: in a fresh worktree, run `npm run build` before `npx vitest run`; `tests/i
 
 ## What I did and what I need from Jatin
 
-I ran lanes A, B, C and D in parallel, merged their branches, resolved the panel conflict, fixed the merged count truth (679/679 only after every category gate passes), captured changed UI screenshots, corrected stale docs, and copied this checkpoint to the vault. I kept D2-05, R2-01, S2-21 and D2-11 partial and did not inflate any count.
+I ran lanes A, B, C and D in parallel, merged their branches, resolved the panel conflict, fixed the merged count truth, captured changed UI screenshots, corrected stale docs, and copied this checkpoint to the vault. R1's 679/679 was provisional and is superseded by R2: 678/679 quality-gated, references 199/200. R2-01, S2-21 and D2-11 stay partial; no count is inflated.
 
 Need from Jatin: nothing blocking. Optional: run `npm run test:e2e` in a CI/browser environment with the missing OS libraries; send taste ratings for the 50 canonical aesthetics when ready.
