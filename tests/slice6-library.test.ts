@@ -29,10 +29,10 @@ describe('Slice 6 / D2-07 component and imagery recipes', () => {
     expect(new Set(slice6.map((o) => o.distinctTrait)).size).toBe(90);
   });
 
-  it('manifest reaches 728 current records and 679/679 quality-gated with component and imagery gates passed', () => {
+  it('manifest reaches 728 current records and 678/679 quality-gated with component and imagery gates passed', () => {
     const manifest = buildCountManifest();
     expect(manifest.summary.currentTotal).toBe(728);
-    expect(manifest.summary.qualityGatedTotal).toBe(679);
+    expect(manifest.summary.qualityGatedTotal).toBe(678);
     expect(manifest.summary.pilotTotal).toBe(679);
     expect(manifest.duplicateIds).toEqual([]);
     expect(manifest.nearDuplicateFailures).toEqual([]);
@@ -42,7 +42,7 @@ describe('Slice 6 / D2-07 component and imagery recipes', () => {
     expect(byCategory.imagery.current).toBe(30);
     expect(byCategory.imagery.qualityGated).toBe(30);
     for (const category of manifest.categories.filter((c) => c.id !== 'components' && c.id !== 'imagery')) expect(category.qualityGated, category.id).toBeGreaterThan(0);
-    expect(manifest.categories.reduce((sum, c) => sum + c.qualityGated, 0)).toBe(679);
+    expect(manifest.categories.reduce((sum, c) => sum + c.qualityGated, 0)).toBe(678);
     expect(manifest.categories.find((c) => c.id === 'components')!.qualityGated).toBe(60);
     expect(manifest.categories.find((c) => c.id === 'imagery')!.qualityGated).toBe(30);
   });

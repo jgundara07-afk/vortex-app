@@ -82,8 +82,8 @@ describe('Slice 1: property checks', () => {
     expect(manifest.categories.reduce((sum, c) => sum + c.pilot, 0)).toBe(PILOT_TOTAL);
     expect(manifest.categories.reduce((sum, c) => sum + c.current, 0)).toBe(manifest.summary.currentTotal);
     expect(manifest.categories.every((c) => c.shortfall >= 0 && c.qualityGateShortfall >= 0)).toBe(true);
-    expect(manifest.completionMode.pass).toBe(true);
-    expect(manifest.completionMode.failures).toEqual([]);
+    expect(manifest.completionMode.pass).toBe(false);
+    expect(manifest.completionMode.failures).toEqual(['references: 199 quality-gated of 200 pilot', 'pilot denominator is 679; completion requires 679 quality-gated options']);
     expect(manifest.duplicateIds).toEqual([]);
   });
 

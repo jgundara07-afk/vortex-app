@@ -1,6 +1,7 @@
 // Reference preview quality gate: structural/perceptual requirements, not byte differences.
 // A shared cream template with a moved barcode fails because it lacks the archetype skeleton.
 import { requiredReferenceElements } from './referenceArchetypeRequirements.ts';
+import { REFERENCE_BLIND_CHECK } from './referenceBlindResult.generated.ts';
 
 export interface ReferencePreviewStructure {
   archetype: string;
@@ -65,6 +66,10 @@ export function referencePreviewGateFailures(records: ReferencePreviewGateInput[
     }
     if (!structure.signature || structure.signature === 'cream-template' || (signatureCounts.get(structure.signature) ?? 0) > 1) {
       failures.push({ id: record.id, reason: 'duplicate or template structural signature' });
+      continue;
+    }
+    if ((REFERENCE_BLIND_CHECK.failedIds as readonly string[]).includes(record.id)) {
+      failures.push({ id: record.id, reason: 'blind archetype check failed for this preview (pixel-only, titles hidden)' });
     }
   }
   return failures;

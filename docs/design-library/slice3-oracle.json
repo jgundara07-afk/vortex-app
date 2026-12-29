@@ -45,14 +45,14 @@
       "detail": ""
     },
     {
-      "name": "manifest references 200/200 quality-gated and image-backed",
+      "name": "manifest references 199/200 quality-gated and image-backed (1 blind-check row reverted)",
       "pass": true,
-      "detail": "current 236, qualityGated 200, breakdown {\"textFixtures\":36,\"imageBacked\":200,\"exportable\":200,\"inspirationOnly\":0,\"legacyDisconnected\":71,\"integrated\":200}"
+      "detail": "current 236, qualityGated 199, breakdown {\"textFixtures\":36,\"imageBacked\":200,\"exportable\":200,\"inspirationOnly\":0,\"legacyDisconnected\":71,\"integrated\":200}"
     },
     {
-      "name": "manifest pilot total stays 679 and merged summary is 728 current / 679 quality-gated with all category gates proven",
+      "name": "manifest pilot total stays 679 and honest summary is 728 current / 678 quality-gated (199/200 references after blind failure)",
       "pass": true,
-      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":679,\"integratedTotal\":679,\"completionModePass\":true}"
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":678,\"integratedTotal\":679,\"completionModePass\":false}"
     },
     {
       "name": "checked-in count-manifest equals generated manifest",

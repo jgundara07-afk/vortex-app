@@ -1,0 +1,8 @@
+# Fail-first R2 Lane A (P0-1 references visual gate and count reconciliation)
+
+Baseline: main 5dbed47.
+- Baseline manifest: references quality-gated 200/200, library 679/679; baseline blind check: sample 20/20, all 200 only 176/200 (24 failures across 18 archetypes).
+- Contract declared first: manifest/UI/reference quality-gated count must equal the records that actually pass the visual gate (structural elements + signature unique + pixel-only blind archetype check). The old count failed this contract by 24 records.
+- Gate input on baseline: `REFERENCE_BLIND_CHECK` failed IDs did not exist; 24 blind failures were counted as quality-gated. This is the recorded FAIL.
+- After fix: improved pixel-only normalized edge descriptor (32x24, luminance-controlled gradient) gives sample 20/20, all 199/200; the 1 remaining blind failure (`reference:software-social-feed-brutal-raw`, social-feed -> civic-wayfinding) is reverted out of the quality-gated count. Manifest = 678/679 (references 199/200). Old cream fixture and duplicate signatures still fail.
+- Mutation checks added: planted structural failure drops 199 -> 198; UI count source interpolates manifest summary; blind-check JSON allCorrect === manifest references qualityGated.

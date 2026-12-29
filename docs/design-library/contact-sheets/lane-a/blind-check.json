@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:07:26.232Z",
+  "generatedAt": "2026-12-29T01:38:36.831Z",
   "classifier": "pixel-only edge-map nearest-neighbour leave-one-out; titles/names hidden",
   "distribution": {
     "software": 80,
@@ -10,7 +10,7 @@
   "sampleSize": 20,
   "sampleCorrect": 20,
   "allSize": 200,
-  "allCorrect": 176,
+  "allCorrect": 199,
   "sample": [
     {
       "id": "software-music-player-paper-calm",
@@ -135,126 +135,210 @@
   ],
   "failures": [
     {
-      "id": "reference:games-quest-map-craft-warm",
-      "truth": "game-quest-map",
-      "predicted": "game-hud",
-      "correct": false
-    },
-    {
-      "id": "reference:games-inventory-grid-craft-warm",
-      "truth": "inventory-grid",
-      "predicted": "commerce-product",
-      "correct": false
-    },
-    {
-      "id": "reference:games-combat-hud-craft-warm",
-      "truth": "game-hud",
-      "predicted": "game-quest-map",
-      "correct": false
-    },
-    {
-      "id": "reference:games-dialogue-panel-craft-warm",
-      "truth": "dialogue-panel",
-      "predicted": "music-library-player",
-      "correct": false
-    },
-    {
-      "id": "reference:games-character-sheet-craft-warm",
-      "truth": "character-sheet",
-      "predicted": "field-guide",
-      "correct": false
-    },
-    {
-      "id": "reference:games-level-select-craft-warm",
-      "truth": "level-select",
-      "predicted": "game-hud",
-      "correct": false
-    },
-    {
-      "id": "reference:games-victory-recap-craft-warm",
-      "truth": "victory-recap",
-      "predicted": "fashion-lookbook",
-      "correct": false
-    },
-    {
-      "id": "reference:games-shop-screen-craft-warm",
-      "truth": "shop-screen",
-      "predicted": "commerce-product",
-      "correct": false
-    },
-    {
-      "id": "reference:games-codex-page-craft-warm",
-      "truth": "codex-page",
-      "predicted": "fashion-lookbook",
-      "correct": false
-    },
-    {
-      "id": "reference:games-mini-map-craft-warm",
-      "truth": "mini-map",
-      "predicted": "transit-map",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-book-cover-ink-broadsheet",
-      "truth": "book-cover",
-      "predicted": "playbill",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-festival-poster-ink-broadsheet",
-      "truth": "festival-poster",
-      "predicted": "transit-map",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-book-cover-brutal-raw",
-      "truth": "book-cover",
-      "predicted": "playbill",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-album-sleeve-luxe-serif",
-      "truth": "album-sleeve",
-      "predicted": "festival-poster",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-film-title-card-luxe-serif",
-      "truth": "film-title-card",
-      "predicted": "studio-label",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-exhibition-poster-luxe-serif",
-      "truth": "exhibition-poster",
-      "predicted": "transit-map",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-book-cover-luxe-serif",
-      "truth": "book-cover",
-      "predicted": "playbill",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-comic-spread-luxe-serif",
-      "truth": "comic-spread",
-      "predicted": "transit-map",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-magazine-spread-luxe-serif",
-      "truth": "magazine-spread",
-      "predicted": "editorial-article",
-      "correct": false
-    },
-    {
-      "id": "reference:editorial-print-newspaper-front-luxe-serif",
-      "truth": "newspaper-front",
-      "predicted": "field-guide",
-      "correct": false
+      "id": "reference:software-social-feed-brutal-raw",
+      "truth": "social-feed",
+      "predicted": "civic-wayfinding"
     }
   ],
+  "perArchetype": {
+    "album-sleeve": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "architectural-facade": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "book-cover": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "booking-flow": {
+      "total": 8,
+      "correct": 8,
+      "failedIds": []
+    },
+    "character-sheet": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "civic-wayfinding": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "codex-page": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "comic-spread": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "commerce-product": {
+      "total": 8,
+      "correct": 8,
+      "failedIds": []
+    },
+    "dashboard-table": {
+      "total": 16,
+      "correct": 16,
+      "failedIds": []
+    },
+    "dialogue-panel": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "editorial-article": {
+      "total": 8,
+      "correct": 8,
+      "failedIds": []
+    },
+    "exhibition-poster": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "fashion-lookbook": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "festival-poster": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "field-guide": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "film-title-card": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "game-hud": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "game-quest-map": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "generic-form": {
+      "total": 8,
+      "correct": 8,
+      "failedIds": []
+    },
+    "hardware-panel": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "inventory-grid": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "level-select": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "magazine-spread": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "mini-map": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "mobile-list-detail": {
+      "total": 8,
+      "correct": 8,
+      "failedIds": []
+    },
+    "museum-wall": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "music-library-player": {
+      "total": 8,
+      "correct": 8,
+      "failedIds": []
+    },
+    "newspaper-front": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "packaging-label": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "playbill": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "shop-screen": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "social-feed": {
+      "total": 8,
+      "correct": 7,
+      "failedIds": [
+        "reference:software-social-feed-brutal-raw"
+      ]
+    },
+    "studio-label": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "tool-editor": {
+      "total": 8,
+      "correct": 8,
+      "failedIds": []
+    },
+    "toy-manual": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "transit-map": {
+      "total": 6,
+      "correct": 6,
+      "failedIds": []
+    },
+    "victory-recap": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    },
+    "zine-cover": {
+      "total": 3,
+      "correct": 3,
+      "failedIds": []
+    }
+  },
   "contactSheets": [
     {
       "file": "docs/design-library/contact-sheets/lane-a/reference-contact-sheet-1440x900.png",

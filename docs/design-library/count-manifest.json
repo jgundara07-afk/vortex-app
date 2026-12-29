@@ -13,9 +13,9 @@
   "summary": {
     "pilotTotal": 679,
     "currentTotal": 728,
-    "qualityGatedTotal": 679,
+    "qualityGatedTotal": 678,
     "integratedTotal": 679,
-    "completionModePass": true
+    "completionModePass": false
   },
   "categories": [
     {
@@ -63,12 +63,12 @@
       "label": "Image-backed references",
       "pilot": 200,
       "current": 236,
-      "qualityGated": 200,
+      "qualityGated": 199,
       "integrated": 200,
       "shortfall": 0,
-      "qualityGateShortfall": 0,
+      "qualityGateShortfall": 1,
       "meetsPilot": true,
-      "completionModePass": true,
+      "completionModePass": false,
       "currentBreakdown": {
         "textFixtures": 36,
         "imageBacked": 200,
@@ -303,7 +303,9 @@
   "nearDuplicateFailures": [],
   "completionMode": {
     "enabled": false,
-    "pass": true,
-    "failures": []
+    "pass": false,
+    "failures": [
+      "references: 199 quality-gated of 200 pilot"
+    ]
   }
 }
