@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29T04:30:00.000Z",
+  "rule": "Quarantined rows/tests are rerun fresh and never cached as a pass. Add rowId, test, reason, reruns.",
+  "rows": [],
+  "tests": []
+}

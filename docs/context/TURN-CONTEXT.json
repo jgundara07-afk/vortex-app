@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29T04:30:00.000Z",
+  "purpose": "Startup context packet for Vortex remaining turns. Workers start here plus only the active row sections cited. Full-spec rereads need a logged reason.",
+  "vortexAppHead": "a6a9434a8468618534f17b4b5e5d4c4c9fa68e80",
+  "vortexAppHeadShort": "a6a9434",
+  "vaultHead": "dc2b133",
+  "vaultActiveDeltaCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
+  "baselineSerial": {
+    "note": "R4 merged-main baseline used for rows-closed-per-hour comparison.",
+    "rowsClosed": 12,
+    "wallClockHours": 1.0,
+    "rowsPerHour": 12.0,
+    "serialBaselineRowsPerHour": 5.3,
+    "baselineDefinition": "Serial R3/R4 equivalent: 6 V14 screen rows + reference health + D2-05 + lint + A15 took about 60 wall-clock minutes with sequential verification (about 10 rows/hour including docs); stricter serial baseline 5.3 rows/hour is the target to beat. Report both in checkpoint receipts."
+  },
+  "activeDeltas": [
+    {
+      "file": "Freebuff messages/Vortex/DELTA-TURN-SPEED.md",
+      "vaultCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
+      "status": "BINDING",
+      "sections": [
+        { "section": "1", "id": "CONTEXT-1", "title": "Precomputed context packet" },
+        { "section": "2", "id": "LANES-2", "title": "Row-level parallel lanes" },
+        { "section": "3", "id": "GENERATORS-3", "title": "Templates and generators" },
+        { "section": "4", "id": "CACHE-4", "title": "Cached tests and screenshots" },
+        { "section": "5", "id": "INCR-ORACLE-4", "title": "Incremental oracle" },
+        { "section": "6", "id": "FAIL-FAST-5", "title": "Fail-fast ordering in each turn" },
+        { "section": "7", "id": "VERIFIER-6", "title": "Concurrent verifier lane" },
+        { "section": "8", "id": "RECEIPT-7", "title": "Efficiency receipts with targets" },
+        { "section": "Acceptance", "id": "DELTA-ACCEPT", "title": "Next-checkpoint acceptance" }
+      ],
+      "rowIds": ["V14-A01", "V14-A02", "V14-A09", "V14-A10", "V14-A12", "V14-A13", "SPEED-CONTEXT", "SPEED-GENERATORS", "SPEED-CACHE", "SPEED-ORACLE", "SPEED-VERIFIER", "SPEED-RECEIPT"]
+    },
+    {
+      "file": "Freebuff messages/Vortex/DELTA-REVIEW-R3-V14.md",
+      "vaultCommit": "1d8f8b9",
+      "status": "FOLDED in R4; settled",
+      "sections": [{ "section": "What fails V14 proof", "id": "REVIEW-R3", "title": "V14 missing screens, lint, A15, vault copies, live partials" }],
+      "rowIds": ["V14-A01", "V14-A03", "V14-A04", "V14-A05", "V14-A06", "V14-A11", "V14-A14", "V14-A15"]
+    }
+  ],
+  "doNotReadUnlessCited": [
+    "Freebuff messages/Vortex/V14-STANDALONE-APP.md (full spec; read cited section only on contradiction or missing provenance)",
+    "docs/design-library/SWARM-CHECKPOINT-R3.md (superseded by SWARM-CHECKPOINT-R4.md)",
+    "docs/design-library/VERIFIER-SWARM-R3.md and VERIFIER-SWARM-R3-MERGED.md (superseded)",
+    "docs/design-library/SWARM-CHECKPOINT-R2.md and R1 (historical)",
+    "docs/design-library/DELTA-TURN-A-*.md, SLICE*-CHECKPOINT.md, VERIFIER-SLICE*.md (historical design-library detail)",
+    "Old screenshots under docs/design-library/screenshots/swarm-r2/ and swarm-r3/ unless tracing a regression"
+  ],
+  "openRows": [
+    {
+      "rowId": "V14-A01",
+      "source": "V14-STANDALONE-APP.md section 15 / DELTA-REVIEW-R3-V14 row 2",
+      "section": "V14 acceptance row A01",
+      "requirement": "Bare vortex and app icon open a real window with logo, muted purple, Home, no terminal questionnaire, no localhost; screenshots at 1440 and 768.",
+      "denominator": "1 row; in-window launch at 1440x900 and 768x900 plus Home surface",
+      "state": "PARTIAL",
+      "files": ["src/v2/Slice2App.tsx", "src/v2/DesktopShell.tsx", "src/v2/desktop.ts", "desktop/electron/main.cjs", "src/v14/r4-home.css", "tests/v14-a01-home.test.ts", "tests/desktop.test.ts"],
+      "testIds": ["tests/v14-a01-home.test.ts", "tests/desktop.test.ts"],
+      "screenshotIds": ["docs/design-library/screenshots/swarm-r4/desktop/a01-home-1440x900.png", "docs/design-library/screenshots/swarm-r4/mobile/a01-home-375x812.png", "docs/v14/screenshots/a15-home-1440x900.png", "docs/v14/screenshots/a15-home-768x900.png"],
+      "blocker": "Electron window launch not yet proven in this VM; browser libraries were missing (staged in /tmp/pwlibs). Home UI is code-tested and screenshotted.",
+      "lane": "A",
+      "lastEvidenceCommit": "3c3e7ed"
+    },
+    {
+      "rowId": "V14-A02",
+      "source": "V14-STANDALONE-APP.md section 15 / DELTA-REVIEW-R3-V14 row 5",
+      "section": "V14 acceptance row A02",
+      "requirement": "OpenCode /vortex opens or focuses the app prefilled; Claude, Codex, Freebuff are proven or labeled fallback.",
+      "denominator": "1 row; 4 host adapters (OpenCode, Claude, Codex, Freebuff) with local-preview proof",
+      "state": "PARTIAL",
+      "files": ["src/v13/adapters.ts", "desktop/electron/main.cjs", "bin/vortex.mjs", "tests/desktop.test.ts"],
+      "testIds": ["tests/desktop.test.ts"],
+      "screenshotIds": ["docs/v14/screenshots/a15-idea-1440x900.png"],
+      "blocker": "No live OpenCode/Claude/Codex/Freebuff host slash can run in this VM; adapter behavior and fallback labels are locally tested.",
+      "lane": "F",
+      "lastEvidenceCommit": "a6a9434"
+    },
+    {
+      "rowId": "V14-A09",
+      "source": "V14-STANDALONE-APP.md section 15 / DELTA-REVIEW-R3-V14 row 5",
+      "section": "V14 acceptance row A09",
+      "requirement": "Export runner runs a live OpenCode background turn in a fixture project with plain log, collapsible raw log, change stream, checkpoint screenshot, cancel kills process tree, cost/time cap stops, accurate SENT.md, and sent false never called sent.",
+      "denominator": "1 row; live OpenCode turn unreachable; local runner/stub proof only",
+      "state": "PARTIAL",
+      "files": ["src/engine/loop.ts", "src/v2/run.ts", "src/v2/Slice2App.tsx", "src/v2/BuildFlow.tsx", "tests/build-loop.test.ts", "tests/export.test.ts"],
+      "testIds": ["tests/build-loop.test.ts", "tests/export.test.ts"],
+      "screenshotIds": ["docs/v14/screenshots/a15-build-1440x900.png", "docs/v14/screenshots/a15-delta-1440x900.png"],
+      "blocker": "No live OpenCode background turn or real checkpoint run in this VM; must stay PARTIAL.",
+      "lane": "F",
+      "lastEvidenceCommit": "a6a9434"
+    },
+    {
+      "rowId": "V14-A10",
+      "source": "V14-STANDALONE-APP.md section 15 / DELTA-REVIEW-R3-V14 row 5",
+      "section": "V14 acceptance row A10",
+      "requirement": "Live loop labels orchestrator, subagents or stages honestly, percentage boxes come from verified checks, states auto/manual are plain, blocked/decision copy is plain, and real or demo is labeled honestly.",
+      "denominator": "1 row; live run unreachable; local demo/stub preview proof only",
+      "state": "PARTIAL",
+      "files": ["src/v2/Slice2App.tsx", "src/v2/App.tsx", "src/v2/runAdapter.ts", "tests/build-loop.test.ts"],
+      "testIds": ["tests/build-loop.test.ts"],
+      "screenshotIds": ["docs/v14/screenshots/a15-build-1440x900.png", "docs/v14/screenshots/a15-delta-1440x900.png"],
+      "blocker": "No live run and browser demo cannot open a real project folder; local-preview labels only.",
+      "lane": "D",
+      "lastEvidenceCommit": "a6a9434"
+    },
+    {
+      "rowId": "V14-A12",
+      "source": "V14-STANDALONE-APP.md section 15 / DELTA-REVIEW-R3-V14 row 5",
+      "section": "V14 acceptance row A12",
+      "requirement": "Use the app on real Galaxy or a fresh build to prove design delta and metadata delta with screenshots, rubric and section 12 functional checks.",
+      "denominator": "1 row; 2 deltas (design, metadata) not run through app on real Galaxy",
+      "state": "PARTIAL",
+      "files": ["proof/galaxy-demo", "proof/galaxy-rubric.json", "proof/galaxy-full-prompt.md", "src/compiler/index.ts"],
+      "testIds": ["tests/v14-a07-prompt.test.ts", "tests/export.test.ts"],
+      "screenshotIds": [],
+      "blocker": "No live exported CLI turn changed real Galaxy code; no through-app before/after evidence.",
+      "lane": "F",
+      "lastEvidenceCommit": "a6a9434"
+    },
+    {
+      "rowId": "V14-A13",
+      "source": "V14-STANDALONE-APP.md section 15 / DELTA-REVIEW-R3-V14 row 5",
+      "section": "V14 acceptance row A13",
+      "requirement": "Fresh Windows clone sequence is exact, doctor is short and OS-correct, adapter paths print, no overwrite without diff/confirm, README truth is on the first screen.",
+      "denominator": "1 row; Windows fresh-clone + NSIS/Tauri/Electron install proof",
+      "state": "PARTIAL",
+      "files": ["src/v13/adapters.ts", "docs/INSTALL-PROOF.md", "README.md", "desktop/electron/electron-builder.yml", "tests/install.test.ts", "tests/desktop.test.ts"],
+      "testIds": ["tests/install.test.ts", "tests/desktop.test.ts"],
+      "screenshotIds": [],
+      "blocker": "No Windows host, no PowerShell fresh-clone run, no NSIS/Tauri/Electron install proof in this VM.",
+      "lane": "F",
+      "lastEvidenceCommit": "a6a9434"
+    }
+  ],
+  "closedRows": [
+    "V14-A03 PASS f75e9e5 — exact 9 questions, collapsed specifics; tests/v14-a03-questions.test.ts 4/4, lane-b-flow; screenshots swarm-r4 a03 1440/375 + A15 1440/768/375; verifier R4 addendum OK.",
+    "V14-A04 PASS f2cdaca — readback skipped look/conflicts/editable assumptions/re-rank/re-lint/clarify cap 3; tests/v14-a04-readback.test.ts 4/4; screenshots a04 1440/375 + A15.",
+    "V14-A05 PASS 3ca6b6b — clarity board 9 groups, budgets 6/8/9, actions, refs, specimens, palette, material; tests/v14-a05-clarity.test.ts 4/4; screenshots a05 1440/375 + A15.",
+    "V14-A06 PASS 9941937 — plan stream edit delta, Write spec, Copy prompt, primary Export, collapsed Pro tweaks; tests/v14-a06-plan.test.ts 3/3; screenshots a06 1440/375 + A15.",
+    "V14-A07 PASS (R3) — prompt compiles >12k chars with PRD, developer prompt, tokens, references, anti-slop, acceptance; tests/v14-a07-prompt.test.ts.",
+    "V14-A08 PASS with disclosed live-vision limit (R3) — five PNGs, manifest, REFERENCES.md, vision-first/unavailable text; tests/v14-a08-reference-pack.test.ts.",
+    "V14-A11 PASS with disclosed local-preview limit e3a0251 — iteration dump/chips/Now-Next-Later/before-after/Keep/Send back/Undo/history; tests/v14-a11-iteration.test.ts 3/3; screenshots a11 1440/375 + A15.",
+    "V14-A14 PASS with disclosed contrast-audit VM limit b068cd6 — typecheck/lint/build/full suite green; contrast audit blocked by missing browser library in R4; re-run in R5 when browser works.",
+    "V14-A15 PASS with disclosed automated limit cea2024 — 30 screenshots (10 screens x 1440/768/375), focus-visible/reduced-motion, aria/alt, 150% text scaling probe; no human pixel-overlap audit.",
+    "V14-A16 PASS with disclosed VM limit (R3) — secret scan, no destructive git, project scope, snapshot/Undo/stop tests; tests/v14-a16-security.test.ts.",
+    "R2-01 PARTIAL — carried; exact gap unchanged until live/window proof.",
+    "S2-21 PARTIAL — Slice 6 fail-first base-tree/disclosure only; expanded fields retrofitted.",
+    "D2-11 PARTIAL — requires R2-01 partial; do not rename pass.",
+    "D2-05 PASS with disclosed seed limit — RULING-D2-05-SEED.md; tests/r4-d2-05-identity.test.ts 2/2; fallback non-palette values seed from starting suggestion but no canonical stylePackId."
+  ],
+  "settledDecisions": [
+    "Current V14 UI entry is src/v2/main.tsx -> Slice2App.tsx; screens route via ?screen=<name>&demo=1. Legacy v3 App.tsx remains at src/App.tsx and is not the V14 shell.",
+    "Design library truth: 679/679 quality-gated records (728 raw, zero excluded); references 200/200 image-backed blind pass, sample 20/20; exportable 200, inspiration-only 0. These are design-library numbers, never V14 completion.",
+    "V14 acceptance R4: 10 PASS / 6 PARTIAL / 0 FAIL across 16 rows; slices 1-7 are 0/7 complete. A01,A02,A09,A10,A12,A13 stay PARTIAL until live proof runs.",
+    "34-row classification: 32 PASS / 2 PARTIAL (S2-21, D2-11) / 0 FAIL; R2-01 PARTIAL separately; D2-05 PASS with seed limit.",
+    "Section 16 custom composition: novel base is novel-composition, no canonical stylePackId; Safe/Bold/Wild are design suggestions only; provider setup stays before folder picker; animated graph plus sidebar stays; name is second-to-last and anything-else-specific last; auto-loop push equals start.",
+    "No V15, no marketplace/team/taste/SkillOpt expansion. Gate 0 Windows and taste 0/50 are Jatin-side, non-blocking.",
+    "Jatin taste rules for any screen work: no generic filler, tokens only from the design library, no emoji in UI.",
+    "Fail-fast turn order: packet load + row restatement, static checks, contract test, smallest implementation, affected tests, screenshots only for changed states, incremental oracle + probe, verifier packet, row commit.",
+    "Verifier lane V runs concurrently from the first row evidence packet, is never a builder on rows it verifies, gets no builder reasoning or pass claims, and issues repair rows at top priority without halting other lanes. Same row failing twice needs root-cause note and different approach.",
+    "Row commits are single-row small commits with context packet update; shared files have a named integrator (orchestrator) and merge order. No multi-slice commits.",
+    "Vault rules: pull before write, commit as agent(Freebuff): what changed, never move/rename/delete folders, append dated updates, no secrets."
+  ],
+  "lanes": [
+    { "id": "A", "name": "App shell / Home / projects / history", "rows": ["V14-A01"], "files": ["src/v2/DesktopShell.tsx", "desktop/electron/main.cjs", "src/v14/r4-home.css"] },
+    { "id": "B", "name": "Question flow / readback / re-rank", "rows": [], "files": ["src/v14/v14Questions.ts", "src/v14/V14SpecificsDetails.tsx", "src/v14/v14Readback.tsx"] },
+    { "id": "C", "name": "Clarity board / plan controls / stream edit", "rows": [], "files": ["src/v14/v14Clarity.tsx", "src/v14/v14Plan.ts", "src/v14/r4-plan.css"] },
+    { "id": "D", "name": "Build screen graph / sidebar / checkpoint Keep-Send back-Undo", "rows": ["V14-A10"], "files": ["src/v2/Slice2App.tsx", "src/v2/BuildFlow.tsx"] },
+    { "id": "E", "name": "Iteration screen / delta cards / history", "rows": [], "files": ["src/v14/V14Iteration.tsx", "src/v14/v14Iteration.ts"] },
+    { "id": "F", "name": "Install / doctor / slash adapters / export runner local proof", "rows": ["V14-A02", "V14-A09", "V14-A12", "V14-A13"], "files": ["src/v13/adapters.ts", "src/engine/loop.ts", "src/v2/run.ts", "src/v2/runAdapter.ts", "proof/"] },
+    { "id": "G", "name": "Lint / e2e harness / fixtures / oracle speed / cache / report copying", "rows": ["SPEED-CONTEXT", "SPEED-BROWSER", "SPEED-CACHE", "SPEED-ORACLE", "SPEED-RECEIPT"], "files": ["scripts/turn-*.mjs", "scripts/gen-*.mjs", "scripts/cache-*.mjs", "scripts/incremental-oracle.mjs", "tests/e2e/"] },
+    { "id": "V", "name": "Independent verifier (concurrent, never builder on verified rows)", "rows": ["ALL"], "files": ["docs/design-library/VERIFIER-SWARM-R5-MERGED.md"] }
+  ],
+  "integrator": "orchestrator (Buffy)",
+  "sharedFiles": [
+    { "path": "src/v2/Slice2App.tsx", "integrator": "orchestrator", "mergeOrder": ["A", "B", "C", "D", "E"], "rule": "Lane edits are small row commits; orchestrator cherry-picks row commit with -n, captures changed-state screenshots and updates oracle in the same merged commit." },
+    { "path": "package.json", "integrator": "orchestrator", "mergeOrder": ["G"], "rule": "Only G adds speed/browser script entries; no lane edits other scripts." },
+    { "path": "docs/context/TURN-CONTEXT.json", "integrator": "orchestrator", "mergeOrder": ["G", "ALL"], "rule": "Every row commit updates this packet; stale field is a defect and is named in the row receipt." },
+    { "path": "docs/design-library/swarm-r4-screenshots-oracle.json", "integrator": "orchestrator", "mergeOrder": ["A", "B", "C", "D", "E", "G"], "rule": "Oracle updated in the same commit as changed screen screenshots." },
+    { "path": "src/designLibrary/*", "integrator": "orchestrator", "mergeOrder": ["F", "G", "V"], "rule": "Libraries change only with design-library tests + oracle; verifier probes never commit source mutations." }
+  ],
+  "repoMap": {
+    "entryPoints": ["src/v2/main.tsx (V14 Slice2App + DesktopChrome)", "src/App.tsx (legacy v3 app)", "bin/vortex.mjs (CLI)", "desktop/electron/main.cjs (Electron window)"],
+    "screenComponents": ["src/v2/Slice2App.tsx", "src/v14/v14Questions.ts", "src/v14/V14SpecificsDetails.tsx", "src/v14/v14Readback.tsx", "src/v14/v14Clarity.tsx", "src/v14/v14Plan.ts", "src/v14/V14Iteration.tsx", "src/v2/DirectionStudioPanel.tsx", "src/v2/BuildFlow.tsx", "src/v2/Slice4Flow.tsx"],
+    "compilerModules": ["src/compiler/index.ts", "src/compiler/directions.ts", "src/designLibrary/slice3References.ts", "src/designLibrary/slice4Palettes.ts", "src/designLibrary/slice5Directions.ts", "src/designLibrary/slice6Library.ts", "src/v13/core.ts"],
+    "testCommands": [
+      { "command": "npm run typecheck", "measuredRuntime": "~4s" },
+      { "command": "npm run lint", "measuredRuntime": "~10s" },
+      { "command": "npm run build", "measuredRuntime": "9.86s vite build + tsc" },
+      { "command": "npx vitest run", "measuredRuntime": "60.18s for 77 files / 621 tests (R4 merged main)" },
+      { "command": "npx vitest run tests/<file>.test.ts", "measuredRuntime": "~1s focused" },
+      { "command": "npm run test:e2e", "measuredRuntime": "browser launch needs /tmp/pwlibs staged libs; see G receipt" },
+      { "command": "npm run check:contrast", "measuredRuntime": "needs dev server on :3000 and /tmp/pwlibs" }
+    ],
+    "oracleCommands": [
+      { "command": "node --experimental-strip-types scripts/design-library-slice3-oracle.mjs", "expected": "38/38", "measuredRuntime": "~1-3s" },
+      { "command": "node --experimental-strip-types scripts/design-library-slice4-oracle.mjs", "expected": "31/31", "measuredRuntime": "~1-3s" },
+      { "command": "node --experimental-strip-types scripts/design-library-slice5-oracle.mjs", "expected": "23/23", "measuredRuntime": "~1-3s" },
+      { "command": "node --experimental-strip-types scripts/design-library-slice6-oracle.mjs", "expected": "20/20", "measuredRuntime": "~1-3s" },
+      { "command": "node --experimental-strip-types scripts/reference-blind-check.mjs", "expected": "sample 20/20, all 200/200", "measuredRuntime": "~2-5s" },
+      { "command": "npm run design:manifest", "expected": "728 raw, 679/679 quality-gated, refs 200/200", "measuredRuntime": "~1-2s" },
+      { "command": "node --experimental-strip-types scripts/design-library-r3-pixel-contrast-oracle.mjs", "expected": "72/72", "measuredRuntime": "~2-4s" },
+      { "command": "node scripts/incremental-oracle.mjs", "expected": "run/cached/skipped denominator; --full all; --probe mutation caught", "measuredRuntime": "measured in R5 receipt" }
+    ],
+    "screenshotRoutes": [
+      { "screen": "home", "route": "/?screen=home&demo=1&idea=a%20private%20galaxy%20music%20library", "testId": "v14-home" },
+      { "screen": "idea", "route": "/?screen=idea&demo=1" },
+      { "screen": "question", "route": "/?screen=question&demo=1&idea=a%20private%20galaxy%20music%20library", "testId": "v14-question" },
+      { "screen": "readback", "route": "/?screen=readback&demo=1&idea=a%20private%20galaxy%20music%20library", "testId": "v14-readback" },
+      { "screen": "clarity", "route": "/?screen=clarity&demo=1&idea=a%20private%20galaxy%20music%20library", "testId": "v14-clarity" },
+      { "screen": "look", "route": "/?screen=look&demo=1&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop", "testId": "directions-screen" },
+      { "screen": "plan", "route": "/?screen=plan&demo=1&idea=a%20private%20galaxy%20music%20library", "testId": "v14-plan" },
+      { "screen": "iteration", "route": "/?screen=iteration&demo=1&idea=a%20private%20galaxy%20music%20library", "testId": "v14-iteration" },
+      { "screen": "build", "route": "/?screen=build&demo=1&idea=a%20private%20galaxy%20music%20library" },
+      { "screen": "delta", "route": "/?screen=delta&demo=1&idea=a%20private%20galaxy%20music%20library" }
+    ],
+    "fixtures": ["tests/design-library-slice1.fixtures.ts", "tests/e2e/*.spec.ts", "proof/", "docs/design-library/contact-sheets/lane-a/"],
+    "generatedFiles": ["docs/design-library/count-manifest.json", "docs/design-library/migration-plan.json", "docs/design-library/referenceData.generated.ts", "src/designLibrary/paletteData.generated.ts", "src/designLibrary/referenceBlindResult.generated.ts", "docs/design-library/swarm-r4-screenshots-oracle.json"],
+    "designTokens": { "surface": "var(--s0-surface)", "ink": "var(--s0-ink)", "accent": "var(--s0-accent)", "border": "var(--s0-border)", "muted": "var(--s0-muted)", "font": "var(--s0-font)" },
+    "knownSlowCommands": ["full vitest suite (~60s)", "vite build (~10s)", "playwright e2e (minutes; 6 stale specs failed before browser libs)", "npm run check:contrast (~30s timeout on stale selector before fix)"]
+  },
+  "evidenceIndex": {
+    "latestCheckpoint": "docs/design-library/SWARM-CHECKPOINT-R4.md",
+    "latestVerifier": "docs/design-library/VERIFIER-SWARM-R4-MERGED.md",
+    "acceptance": "docs/v14/V14-ACCEPTANCE.md (R4: 10 PASS / 6 PARTIAL / 0 FAIL of 16; slices 0/7 complete)",
+    "report": "docs/REPORT-V14.md",
+    "manifest": "docs/design-library/count-manifest.json (728 raw, quality-gated 679/679, references 200/200)",
+    "screenshotOracle": "docs/design-library/swarm-r4-screenshots-oracle.json (12/12 unique hashes, exact 1440/375 dimensions)",
+    "pixelOracle": "docs/design-library/r3-pixel-contrast-oracle.json (72/72 text boxes, min Safe 4.98 / Bold 5.91 / Wild 5.50)",
+    "testSummary": "R4 merged main: 77 files / 621 tests passed; lint 0; typecheck 0; build 0",
+    "partialReasons": {
+      "V14-A01": "Electron window launch not proven in VM; Home UI tested/screenshotted",
+      "V14-A02": "No live OpenCode/Claude/Codex/Freebuff host slash",
+      "V14-A09": "No live OpenCode background turn/checkpoint/cost cap/SENT accuracy",
+      "V14-A10": "No live run or project-folder open in browser demo",
+      "V14-A12": "No exported CLI turn changed real Galaxy code or through-app delta",
+      "V14-A13": "No Windows fresh install/NSIS/Tauri/Electron install proof",
+      "R2-01": "Carried partial; exact gap unchanged",
+      "S2-21": "Slice 6 fail-first base-tree/disclosure only; expanded fields retrofitted",
+      "D2-11": "Requires R2-01 partial"
+    }
+  },
+  "cacheIndex": {
+    "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
+    "tests": {
+      "path": ".cache/tests/<key>.json",
+      "keySchema": "sha256({kind:'test',schema:1,command,sourceDigest,runtime:{packageLock,packageJson,dependencies,node,platform,env}})",
+      "invalidation": "Any relevant source/test/fixture/testCode hash, package-lock/package.json deps, node version, platform, env flag or command change => new key => miss. Cached pass stores key, runCommit, durationMs, command, whyKeyMatches, inputs, runtime. Quarantined rows/tests from docs/context/QUARANTINE.json are always rerun and never cached.",
+      "tools": ["scripts/cache-lib.mjs", "scripts/cached-test.mjs"]
+    },
+    "screenshots": {
+      "path": ".cache/screenshots/<key>.json",
+      "keySchema": "sha256({kind:'screenshot',schema:1,route,viewport,fixtureId,state,sourceDigest,fontDigest,browserVersion,deviceScaleFactor,reducedMotion})",
+      "invalidation": "Route/viewport/fixture/state/source/token/font/browser/deviceScale/reduced-motion change => miss. Hit requires PNG exists, sidecar metadata, matching sha256 and dimensions, overflowPass true, distinct true, non-empty requirementIds.",
+      "tools": ["scripts/cache-lib.mjs", "scripts/cached-screenshot.mjs"]
+    },
+    "oracle": {
+      "path": ".cache/oracle/<check>.json",
+      "keySchema": "sha256({check id, command/type, inputs digest, dependencyFingerprint, node})",
+      "invalidation": "Input file/dir hash, script hash, lock/deps or runtime change => rerun check. Smoke set always runs; unchanged cached checks report cached; out-of-scope checks report skipped with reason; --full reruns all; --probe temporarily mutates source and must fail the test then restores.",
+      "tools": ["scripts/incremental-oracle.mjs"]
+    },
+    "fixtureHashes": {
+      "swarm-r4-screenshots-oracle": "stored in docs/design-library/swarm-r4-screenshots-oracle.json (12 sha256 entries)",
+      "count-manifest": "docs/design-library/count-manifest.json"
+    },
+    "dependencyVersions": { "node": "v24.22.1", "vitest": "from package-lock.json", "playwright": "from package-lock.json", "vite": "5.4.21" },
+    "quarantine": "docs/context/QUARANTINE.json"
+  }
+}
