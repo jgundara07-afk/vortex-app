@@ -2,7 +2,7 @@ PASS 100 palette presets with unique ids, names and distinct traits — 100 pres
 PASS presets span light, dark, limited and at least 10 families — 35 dark, 2 limited-friendly
 PASS every preset role is a 6-digit hex and every contrast pair passes its threshold — all 100 presets pass contrast checks
 PASS palette options pass the shared quality gate with no duplicate ids or near duplicates — 100 options
-PASS manifest reports palettes 113 current / 100 quality-gated and summary 728 / 678 of 679 pilot (references 199/200 honest) — 113/100 palettes; 728/678/679
+PASS manifest reports palettes 113 current / 100 quality-gated and summary 728 / 679 of 679 pilot (references 200/200) — 113/100 palettes; 728/679/679
 PASS search and filters narrow presets by name, hex, family, lightness, temperature, harmony and limited flag — brass 10, dark 35
 PASS custom anchors keep supplied anchors and derive the remaining roles with contrast — {"ground":"#F5EDE6","surface":"#FBF7F4","ink":"#1F1B16","soft":"#756F69","accent":"#0E7490","line":"#CEC7C1"}
 PASS invalid custom anchor is reported, not silently accepted — accent: "not-a-colour" is not a 3 or 6 digit hex colour; kept the base accent.

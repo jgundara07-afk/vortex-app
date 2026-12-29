@@ -1,0 +1,12 @@
+R3 Lane A fail-first baseline 2026-12-29T02:31:55Z at main 2fb77c9
+$ node --experimental-strip-types scripts/reference-blind-check.mjs
+blind sample 20/20, all 199/200
+failures: reference:software-social-feed-brutal-raw: social-feed -> civic-wayfinding
+exit=0
+Gate count:
+[
+  {
+    "id": "reference:software-social-feed-brutal-raw",
+    "reason": "blind archetype check failed for this preview (pixel-only, titles hidden)"
+  }
+]

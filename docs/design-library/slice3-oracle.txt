@@ -6,8 +6,8 @@ PASS all 200 thumbnails exist as 180x120 PNGs
 PASS every record carries source, date, rights class, exportability, licence, trait, tokens, do/do-not, roles
 PASS unknown/commercial rights never exportable
 PASS roles cover base, accent, colour-only, layout-only, type-only
-PASS manifest references 199/200 quality-gated and image-backed (1 blind-check row reverted) — current 236, qualityGated 199, breakdown {"textFixtures":36,"imageBacked":200,"exportable":200,"inspirationOnly":0,"legacyDisconnected":71,"integrated":200}
-PASS manifest pilot total stays 679 and honest summary is 728 current / 678 quality-gated (199/200 references after blind failure) — {"pilotTotal":679,"currentTotal":728,"qualityGatedTotal":678,"integratedTotal":679,"completionModePass":false}
+PASS manifest references 200/200 quality-gated and image-backed (full blind check passes) — current 236, qualityGated 200, breakdown {"textFixtures":36,"imageBacked":200,"exportable":200,"inspirationOnly":0,"legacyDisconnected":71,"integrated":200}
+PASS manifest pilot total stays 679 and honest summary is 728 current / 679 quality-gated (200/200 references after blind check pass) — {"pilotTotal":679,"currentTotal":728,"qualityGatedTotal":679,"integratedTotal":679,"completionModePass":true}
 PASS checked-in count-manifest equals generated manifest
 PASS legacy audit 87 = 71 library + 16 taste, 0 passed / 87 failed — passed 0 / failed 87
 PASS every failed legacy entry names a blocker

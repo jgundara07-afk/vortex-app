@@ -33,13 +33,13 @@ const barberInput = (extra: Record<string, unknown> = {}) => {
 };
 
 describe('Slice 3 / D2-06 reference repository contracts', () => {
-  it('count manifest shows 199/200 quality-gated image-backed references with split exportable and inspiration-only denominators', () => {
+  it('count manifest shows 200/200 quality-gated image-backed references with split exportable and inspiration-only denominators', () => {
     const manifest = buildCountManifest();
     const refs = manifest.categories.find((category) => category.id === 'references');
     expect(refs).toBeDefined();
     expect(refs!.pilot).toBe(200);
     expect(refs!.current, 'image-backed reference records').toBeGreaterThanOrEqual(200);
-    expect(refs!.qualityGated, 'quality-gated references').toBe(199);
+    expect(refs!.qualityGated, 'quality-gated references').toBe(200);
     expect(refs!.currentBreakdown.imageBacked, 'image-backed').toBe(200);
     expect(refs!.currentBreakdown.exportable + refs!.currentBreakdown.inspirationOnly).toBe(200);
     expect(refs!.currentBreakdown.exportable, 'exportable denominator').toBeGreaterThan(0);

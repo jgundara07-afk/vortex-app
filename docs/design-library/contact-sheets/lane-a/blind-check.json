@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:38:36.831Z",
+  "generatedAt": "2026-12-29T02:32:19.864Z",
   "classifier": "pixel-only edge-map nearest-neighbour leave-one-out; titles/names hidden",
   "distribution": {
     "software": 80,
@@ -10,7 +10,7 @@
   "sampleSize": 20,
   "sampleCorrect": 20,
   "allSize": 200,
-  "allCorrect": 199,
+  "allCorrect": 200,
   "sample": [
     {
       "id": "software-music-player-paper-calm",
@@ -133,13 +133,7 @@
       "correct": true
     }
   ],
-  "failures": [
-    {
-      "id": "reference:software-social-feed-brutal-raw",
-      "truth": "social-feed",
-      "predicted": "civic-wayfinding"
-    }
-  ],
+  "failures": [],
   "perArchetype": {
     "album-sleeve": {
       "total": 3,
@@ -303,10 +297,8 @@
     },
     "social-feed": {
       "total": 8,
-      "correct": 7,
-      "failedIds": [
-        "reference:software-social-feed-brutal-raw"
-      ]
+      "correct": 8,
+      "failedIds": []
     },
     "studio-label": {
       "total": 6,

@@ -58,8 +58,8 @@ check('roles cover base, accent, colour-only, layout-only, type-only', requiredR
 // 2. Manifest truth.
 const manifest = buildCountManifest();
 const refs = manifest.categories.find((category) => category.id === 'references');
-check('manifest references 199/200 quality-gated and image-backed (1 blind-check row reverted)', refs && refs.qualityGated === 199 && refs.currentBreakdown.imageBacked === 200 && refs.currentBreakdown.exportable + refs.currentBreakdown.inspirationOnly === 200, `current ${refs?.current}, qualityGated ${refs?.qualityGated}, breakdown ${JSON.stringify(refs?.currentBreakdown)}`);
-check('manifest pilot total stays 679 and honest summary is 728 current / 678 quality-gated (199/200 references after blind failure)', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 728 && manifest.summary.qualityGatedTotal === 678, JSON.stringify(manifest.summary));
+check('manifest references 200/200 quality-gated and image-backed (full blind check passes)', refs && refs.qualityGated === 200 && refs.currentBreakdown.imageBacked === 200 && refs.currentBreakdown.exportable + refs.currentBreakdown.inspirationOnly === 200, `current ${refs?.current}, qualityGated ${refs?.qualityGated}, breakdown ${JSON.stringify(refs?.currentBreakdown)}`);
+check('manifest pilot total stays 679 and honest summary is 728 current / 679 quality-gated (200/200 references after blind check pass)', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 728 && manifest.summary.qualityGatedTotal === 679, JSON.stringify(manifest.summary));
 const onDiskManifest = JSON.parse(readFileSync(join(root, 'docs/design-library/count-manifest.json'), 'utf8'));
 check('checked-in count-manifest equals generated manifest', JSON.stringify(onDiskManifest) === JSON.stringify(manifest));
 

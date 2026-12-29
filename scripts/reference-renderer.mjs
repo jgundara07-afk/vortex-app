@@ -136,16 +136,23 @@ export function renderReferencePixels(width, height, palette, system, archetype,
       lineRow(x + 8, y + 52, 52, 5, ink); lineRow(x + 8, y + 63, 28, 5, accent); fillRect(x + 72, y + 58, 18, 14, ink);
     }
   } else if (A === 'social-feed') {
+    // Feed: header, then three post rows. Each row has avatar, name, timestamp,
+    // body lines, one media block and an action row (like/comment/share).
     lineRow(22, 20, 96, 10, ink); panel(280, 18, 58, 18, accent, ink, 1);
-    for (let r = 0; r < 2; r += 1) {
-      const y = 44 + r * 92;
-      panel(22, y, 316, 84, soft, line, 2);
-      circle(42, y + 18, 10, r ? ink : accent);
-      lineRow(60, y + 10, 72, 6, ink); lineRow(60, y + 20, 42, 4, soft);
-      fillRect(34, y + 34, 292, 26, r ? line : accent); lineRow(44, y + 42, 100, 5, bg);
-      circle(38, y + 72, 5, accent); lineRow(50, y + 69, 42, 4, soft);
-      circle(98, y + 72, 5, ink); lineRow(110, y + 69, 34, 4, soft);
-      circle(152, y + 72, 5, ink); lineRow(164, y + 69, 30, 4, soft);
+    for (let r = 0; r < 3; r += 1) {
+      const y = 42 + r * 62;
+      panel(22, y, 316, 58, soft, line, 2);
+      circle(40, y + 15, 9, r === 0 ? accent : ink);
+      lineRow(54, y + 8, 64, 5, ink);
+      lineRow(124, y + 9, 28, 3, soft);
+      lineRow(54, y + 18, 36, 3, soft);
+      lineRow(34, y + 33, 168, 4, ink);
+      lineRow(34, y + 41, 118, 4, soft);
+      fillRect(242, y + 9, 82, 34, r % 2 ? line : accent);
+      circle(283, y + 26, 9, bg);
+      circle(34, y + 50, 4, accent); lineRow(42, y + 48, 26, 3, soft);
+      circle(80, y + 50, 4, ink); lineRow(88, y + 48, 22, 3, soft);
+      circle(120, y + 50, 4, ink); lineRow(128, y + 48, 22, 3, soft);
     }
   } else if (A === 'tool-editor') {
     fillRect(20, 22, 34, 196, ink);
