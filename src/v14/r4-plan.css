@@ -14,3 +14,23 @@
   .v14-delta-grid { grid-template-columns: 1fr; }
   .v14-before-after { grid-template-columns: 1fr; }
 }
+
+.v14-ba-tools { display: grid; gap: 8px; }
+.v14-markers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.v14-markers li { display: flex; gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--s0-line, rgba(255,255,255,.12)); border-radius: 8px; background: rgba(255,255,255,.02); font-size: 14px; color: var(--v2-ink, #f7f1e8); }
+.v14-marker__mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font: 700 13px ui-monospace, monospace; flex: none; }
+.v14-marker__mark--added { background: #123524; color: #7ee2a8; }
+.v14-marker__mark--changed, .v14-marker__mark--kept { background: #2a2140; color: #c9b3ff; }
+.v14-marker__mark--removed { background: #3a1620; color: #ff9fb0; }
+.v14-screen-mock { display: grid; gap: 10px; padding: 14px; margin: 8px 0; border: 1px solid var(--s0-line-strong, #6a6880); border-radius: 12px; background: #12121c; color: #f7f1e8; }
+.v14-screen-mock__bar { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #b0aeba; }
+.v14-screen-mock__eyebrow { margin: 0; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #b0aeba; }
+.v14-screen-mock__title { margin: 0; font-weight: 700; line-height: 1.15; color: #f7f1e8; }
+.v14-screen-mock__title--big { font-size: 18px; }
+.v14-screen-mock__title--bigger { font-size: 26px; }
+.v14-screen-mock__search { padding: 8px 10px; border: 1px solid #6a6880; border-radius: 8px; color: #b0aeba; font-size: 13px; background: #0e0e15; }
+.v14-screen-mock__panel { padding: 10px 12px; border: 1px dashed #8b8aa4; border-radius: 8px; font-size: 13px; color: #d8d3c8; }
+.v14-screen-mock__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.v14-screen-mock__btn { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 6px; background: #7b2d8e; color: #f7f1e8; font-size: 13px; font-weight: 600; }
+.v14-screen-mock__gone { font-size: 12px; color: #b0aeba; text-decoration: line-through; }
+.v14-screen-mock[data-variant="before"] .v14-screen-mock__btn { background: #2a2a3a; color: #c9c7d4; }

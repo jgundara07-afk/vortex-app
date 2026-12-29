@@ -1,18 +1,23 @@
 import { useMemo, useRef, useState } from 'react';
 import {
+  buildChangeMarkers,
   buildDeltaCards,
   initialIterationState,
   ITERATION_CHIPS,
   ITERATION_VISUAL_PICKS,
+  previewFlags,
   type IterationHistoryEntry,
   type IterationState,
 } from './v14Iteration.ts';
 
 export default function V14Iteration({ onBack }: { onBack: () => void }) {
   const [state, setState] = useState<IterationState>(() => initialIterationState());
-  const [note, setNote] = useState('Local iteration preview. No live host turn was sent.');
+  const [note, setNote] = useState('Local preview. No live host turn was sent. A live provider edit is unproven until it runs on your machine.');
   const startRef = useRef(Date.now());
   const cards = useMemo(() => buildDeltaCards(state), [state]);
+  const markers = useMemo(() => buildChangeMarkers(state), [state]);
+  const flags = useMemo(() => previewFlags(state), [state]);
+  const [previewSide, setPreviewSide] = useState<'before' | 'after' | 'both'>('both');
 
   const toggleChip = (chip: string) => {
     setState((prev) => ({
@@ -31,7 +36,7 @@ export default function V14Iteration({ onBack }: { onBack: () => void }) {
       };
       return { ...prev, history: [...prev.history, entry] };
     });
-    setNote(`${prefix}. One-line ask handled in ${(elapsedMs / 1000).toFixed(1)}s (local preview, no live host claim; under 1 minute: ${elapsedMs < 60000 ? 'yes' : 'no'}).`);
+    setNote(`${prefix}. Handled in ${(elapsedMs / 1000).toFixed(1)}s in this local preview. A live provider edit is unproven until it runs on your machine.`);
   };
 
   const undo = () => {
@@ -40,7 +45,7 @@ export default function V14Iteration({ onBack }: { onBack: () => void }) {
       const history = prev.history.slice(0, -1);
       return { ...prev, history: [...history, { number: history.length + 1, label: `Undo: removed ${prev.history[prev.history.length - 1].label}`, status: 'undo' }] };
     });
-    setNote('Undo restores the previous iteration record. This is a local preview, not a live host revert.');
+    setNote('Undo restored the previous iteration record in this local preview. A live provider revert is unproven until it runs on your machine.');
   };
 
   return (
@@ -48,7 +53,8 @@ export default function V14Iteration({ onBack }: { onBack: () => void }) {
       <div className="s0-title-row">
         <div>
           <h2 className="s0-h2">Iteration</h2>
-          <p className="s0-hint">Dump a reaction, pick chips, check Now / Next / Later, then Keep, Send back or Undo. Local preview only; no live host turn is sent.</p>
+          <p className="s0-hint">Say what you noticed, check the before and after, then Keep, Send back or Undo. Local preview only. A live provider edit is unproven until it runs on your machine.</p>
+          <p className="s0-note" data-testid="v14-iteration-live-label">Local preview: proven here. Live provider edit and live provider undo: unproven until Jatin's machine runs them.</p>
         </div>
         <button type="button" className="s0-btn s0-btn--text" onClick={onBack}>Back to plan</button>
       </div>
@@ -116,15 +122,56 @@ export default function V14Iteration({ onBack }: { onBack: () => void }) {
         ))}
       </div>
 
-      <div className="v14-before-after" data-testid="v14-iteration-before-after">
-        <div>
+      <div className="v14-ba-tools">
+        <span className="s0-meta">Change markers ({markers.length})</span>
+        <div className="v14-chip-row" role="group" aria-label="Preview side">
+          <button type="button" className={`s0-btn s0-btn--sm ${previewSide === 'both' ? 's0-btn--primary' : 's0-btn--ghost'}`} aria-pressed={previewSide === 'both'} data-testid="v14-iteration-view-both" onClick={() => setPreviewSide('both')}>Before and after</button>
+          <button type="button" className={`s0-btn s0-btn--sm ${previewSide === 'before' ? 's0-btn--primary' : 's0-btn--ghost'}`} aria-pressed={previewSide === 'before'} data-testid="v14-iteration-view-before" onClick={() => setPreviewSide('before')}>Before only</button>
+          <button type="button" className={`s0-btn s0-btn--sm ${previewSide === 'after' ? 's0-btn--primary' : 's0-btn--ghost'}`} aria-pressed={previewSide === 'after'} data-testid="v14-iteration-view-after" onClick={() => setPreviewSide('after')}>After only</button>
+        </div>
+        <ul className="v14-markers" data-testid="v14-iteration-markers">
+          {markers.length === 0
+            ? <li data-testid="v14-iteration-marker" data-kind="none"><span className="v14-marker__mark">=</span><span>No change yet. Pick a chip or write a one-line ask.</span></li>
+            : markers.map((marker) => (
+              <li key={marker.id} data-testid="v14-iteration-marker" data-kind={marker.kind} data-mark={marker.mark}>
+                <span className={`v14-marker__mark v14-marker__mark--${marker.kind}`} aria-hidden="true">{marker.mark}</span>
+                <span>{marker.label}</span>
+              </li>
+            ))}
+        </ul>
+      </div>
+
+      <div className="v14-before-after" data-testid="v14-iteration-before-after" data-side={previewSide}>
+        {previewSide !== 'after' && (
+        <div data-testid="v14-iteration-before">
           <h3 className="s0-sub">Before</h3>
-          <p className="s0-note">Hero: current heading. Spacing: current rhythm. No search box yet.</p>
+          <div className="v14-screen-mock" data-testid="v14-iteration-before-mock" data-variant="before">
+            <div className="v14-screen-mock__bar"><span>Galaxy</span><span>Home</span></div>
+            <p className="v14-screen-mock__eyebrow">Listening room</p>
+            <h4 className={flags.biggerHeading ? 'v14-screen-mock__title' : 'v14-screen-mock__title v14-screen-mock__title--big'}>Your music, in one quiet place.</h4>
+            <div className="v14-screen-mock__panel" data-shown="true">Sample panel: three sample albums and a short note.</div>
+            <div className="v14-screen-mock__row"><span className="v14-screen-mock__btn">Open library</span></div>
+          </div>
+          <p className="s0-note">The first screen as it is now: normal heading, sample panel, no search box.</p>
         </div>
-        <div>
+        )}
+        {previewSide !== 'before' && (
+        <div data-testid="v14-iteration-after">
           <h3 className="s0-sub">After</h3>
-          <p className="s0-note">{cards.now[0]}. {cards.next[0]}. {state.chips.length} chip{state.chips.length === 1 ? '' : 's'} selected.</p>
+          <div className="v14-screen-mock" data-testid="v14-iteration-after-mock" data-variant="after" data-bigger-heading={flags.biggerHeading ? 'true' : 'false'} data-search-box={flags.searchBox ? 'true' : 'false'} data-panel-dropped={flags.dropPanel ? 'true' : 'false'} data-purple={flags.purpleAccent ? 'true' : 'false'}>
+            <div className="v14-screen-mock__bar"><span>Galaxy</span><span>Home</span></div>
+            <p className="v14-screen-mock__eyebrow">Listening room</p>
+            <h4 className={flags.biggerHeading ? 'v14-screen-mock__title v14-screen-mock__title--bigger' : 'v14-screen-mock__title v14-screen-mock__title--big'}>Your music, in one quiet place.</h4>
+            {flags.searchBox && <div className="v14-screen-mock__search" data-testid="v14-mock-search">Search your library</div>}
+            {!flags.dropPanel && <div className="v14-screen-mock__panel" data-shown="true">Sample panel: three sample albums and a short note.</div>}
+            <div className="v14-screen-mock__row">
+              <span className="v14-screen-mock__btn" style={flags.purpleAccent ? { background: '#a855f7', color: '#160b22' } : undefined}>Open library</span>
+              {flags.dropPanel && <span className="v14-screen-mock__gone">Sample panel removed</span>}
+            </div>
+          </div>
+          <p className="s0-note" data-testid="v14-iteration-after-copy">{cards.now[0]}. {cards.next[0]}. {markers.length} change marker{markers.length === 1 ? '' : 's'} applied in this local preview.</p>
         </div>
+        )}
       </div>
 
       <div className="s0-actions">

@@ -809,14 +809,15 @@ export default function Slice2App() {
             <span className="v14-home__mark" aria-hidden="true">V</span>
             <p className="v14-home__eyebrow">Home · Vortex 14</p>
             <h1 className="s0-h1">{projects.length > 0 ? 'Welcome back' : 'What do you want to build?'}</h1>
-            <p className="s0-lede">{projects.length > 0 ? 'Open a project you started, or start a new build.' : 'One line is enough. Start a new build, and it shows up here next time.'}</p>
+            {projects.length === 0 && (
+              <p className="s0-lede" data-testid="v14-home-empty-line">No projects yet. Start a new build and it will show up here.</p>
+            )}
             <div className="s0-actions">
               <button type="button" id="s6-new-idea" className="s0-btn s0-btn--primary v14-home__start" data-testid="v14-home-start" aria-label="Start a new build" onClick={startNewIdea}>Start a new build</button>
             </div>
           </div>
-          <div data-testid="v14-home-recent" className="v14-home__recent">
-          {projects.length > 0 ? (
-            <>
+          {projects.length > 0 && (
+            <div data-testid="v14-home-recent" className="v14-home__recent">
               <h2 className="s0-sub s0-home__sub">Recent projects</h2>
               <ul className="s0-projects" data-testid="recent-projects">
                 {projects.map((project) => (
@@ -832,18 +833,13 @@ export default function Slice2App() {
                   </li>
                 ))}
               </ul>
-            </>
-          ) : (
-            <p className="s0-note s0-home__empty">No projects yet. Start a new build and it will show up here.</p>
+            </div>
           )}
-          </div>
-          <section className="s0-local" data-testid="disk-history">
+          <details className="s0-fold v14-home__open" data-testid="disk-history">
+            <summary>Open a saved project file</summary>
             <div className="s0-home__row">
-              <h2 className="s0-sub s0-home__sub">Past compiled projects</h2>
               <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => historyFileRef.current?.click()}>Open project file from disk</button>
             </div>
-            <p className="s0-note s0-local__hint">Read from this computer’s local history folder (.vortex/history). Local only. No account, no cloud.</p>
-            {historyNote && <p className="s0-note s0-local__note" data-testid="history-note">{historyNote}</p>}
             <input
               ref={historyFileRef}
               id="s0-history-file"
@@ -857,6 +853,7 @@ export default function Slice2App() {
                 event.target.value = '';
               }}
             />
+            {historyNote && <p className="s0-note s0-local__note" data-testid="history-note">{historyNote}</p>}
             {historyLoading ? (
               <p className="s0-note s0-local__note">Checking the local history folder…</p>
             ) : diskHistory.length > 0 ? (
@@ -871,16 +868,13 @@ export default function Slice2App() {
                       <span className="s0-project__idea">{entry.idea}</span>
                       <span className="s0-project__open">Open</span>
                     </button>
-                    <p className="s0-note s0-history-meta">
-                      Compiled: {entry.compiled.gatesPassed}/{entry.compiled.gatesTotal} gates · style {entry.compiled.stylePackId} · domain {entry.compiled.domainPackIds[0] ?? 'generic-web-app'} · {entry.source === 'file' ? `local file ${entry.fileName ?? entry.name}` : 'local history folder'} · {entry.compiled.laneLabel}
-                    </p>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="s0-note s0-local__empty">No compiled projects saved on this computer yet. Compile a project and it will appear here. You can also open a project file from disk.</p>
+              <p className="s0-note s0-local__empty">No saved project files on this computer yet.</p>
             )}
-          </section>
+          </details>
         </main>
       )}
 
@@ -1390,7 +1384,7 @@ export default function Slice2App() {
                     onChange={(event) => setPlanStreamEdit(event.target.value)}
                   />
                   <p className="s0-note" data-testid="v14-plan-stream-delta" role="status">
-                    Checked delta: +{planDelta.added} line{planDelta.added === 1 ? '' : 's'} / -{planDelta.removed} line{planDelta.removed === 1 ? '' : 's'}; {planPromptEdited.length} characters; prompt check {compiled.lint.checks.every((check) => check.pass) ? 'passes' : 'needs a fix'} ({compiled.lint.checks.filter((check) => check.pass).length} of {compiled.lint.checks.length} gates).
+                    {planDelta.changed ? 'Your edits are kept in the prompt. Export when you are ready.' : 'This prompt matches your answers.'}
                   </p>
                   <div className="s0-actions v14-plan-actions">
                     <button
@@ -1422,6 +1416,7 @@ export default function Slice2App() {
                   <p className="s0-note">Raw files, axis previews and the design file live here. Collapsed by default so the plain plan stays simple.</p>
                   {pro ? (
                     <>
+                      <p className="s0-note" data-testid="plan-pro-numbers">Prompt check: {compiled.lint.checks.filter((check) => check.pass).length} of {compiled.lint.checks.length} gates passed. {compiled.graph.fidelity.label} {planPromptEdited.length} characters; +{planDelta.added} / -{planDelta.removed} lines against the compiled prompt.</p>
                       <details className="s0-md">
                         <summary>Preview .vortex/ARCHITECTURE.md</summary>
                         <pre>{compiled.graph.outputs.architectureMd}</pre>
@@ -1468,7 +1463,7 @@ export default function Slice2App() {
                     <p className="s0-note"><strong>Screens:</strong> {compiled.plan.screens.join(', ')}</p>
                     <p className="s0-note"><strong>Systems:</strong> {compiled.plan.systems.join(', ')}</p>
                     <p className="s0-note"><strong>Stack:</strong> {compiled.plan.stack}</p>
-                    <p className="s0-note"><strong>Compiler check:</strong> {compiled.lint.checks.filter((c) => c.pass).length} of {compiled.lint.checks.length} gates passed. {compiled.graph.fidelity.label}</p>
+                    <p className="s0-note"><strong>Checked:</strong> your bans, answers and one-day scope are kept in this plan.</p>
                     <h3 className="s0-sub">Assumed by Vortex (editable)</h3>
                     {compiled.plan.assumptions.length === 0 ? (
                       <p className="s0-note">No assumptions. Every decision came from your answers or shipped packs.</p>
@@ -1489,7 +1484,9 @@ export default function Slice2App() {
                       </ul>
                     )}
                   </div>
-                  <aside className="s0-score" aria-label={`Design check ${rubric.total} of 50`}>
+                  {pro && (
+                  <details className="s0-fold s0-score-panel" data-testid="plan-pro-score">
+                    <summary>Pro details: plan check {rubric.total}/50</summary>
                     <span className="s0-meta">Design check</span>
                     <p className="s0-score__num">{rubric.total}<small>/50</small></p>
                     <p className="s0-score__word">{rubric.total >= rubric.heroBar ? 'Excellent' : rubric.total >= rubric.normalBar ? 'Good' : 'Needs work'}</p>
@@ -1503,7 +1500,8 @@ export default function Slice2App() {
                         ))}
                       </ul>
                     </details>
-                  </aside>
+                  </details>
+                  )}
                 </div>
 
                 {selectedTaste.length > 0 && pro && (
