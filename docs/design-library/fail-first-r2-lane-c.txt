@@ -19,3 +19,11 @@ AssertionError: expected '// Slice 6 Pro axis editor: every one…' to contain '
 AssertionError: expected '// Slice 6 Pro axis editor: every one…' to contain 'data-testid="pro-axis-details"'
  Test Files  1 failed (1)
       Tests  5 failed (5)
+
+## P1-7 fail-first
+   × R2 P1-7 denominator consistency > old Slice 5/6 checkpoint no longer claims two different test denominators 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/r2-lane-c-p17.test.ts > R2 P1-7 denominator consistency > old Slice 5/6 checkpoint no longer claims two different test denominators
++ | Slice 5 carried verifier row | PASS for fresh verifier pass | independent verifier at `13e5b4a` and fresh R2 verifier at `ac6a0ee` | `VERIFIER-SLICE5-SLICE6.md`, `VERIFIER-SLICE5-SLICE6-R2.md`; R2 tally 31 PASS, 3 PARTIAL (S2-21, D2-05, D2-11), 0 FAIL; D2-05 remains PARTIAL on content |
++ - Fresh independent verifier R2 at `ac6a0ee`: 31 PASS, 3 PARTIAL (S2-21, D2-05, D2-11), 0 FAIL; typecheck exit 0, 7 focused files / 47 tests passed, Slice 5/6 oracles pass. Post-verifier naming fix is checked by builder tests but not re-verified by R2; D2-05 remains PARTIAL on the base DesignGraph gap.
+      Tests  1 failed | 1 passed (2)
