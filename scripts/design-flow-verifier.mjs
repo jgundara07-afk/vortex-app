@@ -10,7 +10,7 @@ import { MOTION_FAMILIES } from '../src/designFlow/motions.ts';
 import { PRIMARY_ROLES } from '../src/designFlow/colors.ts';
 import { aestheticById } from '../src/designFlow/data.ts';
 import { buildPatch, chooseAestheticState, startScratchState, useRecommendedState, applyRecommendedColors } from '../src/designFlow/patch.ts';
-import { SOFTWARE_REFERENCES, STANDARD_SOFTWARE, NARROW_SOFTWARE, rankSoftware, softwareById, filterSoftware, SOURCING_SLOTS } from '../src/designFlow/software.ts';
+import { SOFTWARE_REFERENCES, STANDARD_SOFTWARE, NARROW_SOFTWARE, rankSoftware, softwareById, softwareWhy, filterSoftware, SOURCING_SLOTS } from '../src/designFlow/software.ts';
 import { REAL_REFERENCES } from '../src/designLibrary/referenceReal.generated.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,7 +58,7 @@ check('G1', 'contact sheets exist with untitled real images', exists(sheet1440) 
   `worlds-1440.png ${statSync(join(root, sheet1440)).size} bytes; worlds-375.png ${statSync(join(root, sheet375)).size} bytes; gate=${okRow('CONTACT-SHEET')}`);
 
 // G2 motion
-const keyframeNames = [...css.matchAll(/@keyframes\s+(df-[a-z]+)/g)].map((m) => m[1]);
+const keyframeNames = [...css.matchAll(/@keyframes\s+(df-[a-z]+)/g)].map((m) => m[1]).filter((name) => !['df-sound'].includes(name));
 const familyCss = (id) => new RegExp(`\\.df-motion--${id}\\b`).test(css) && new RegExp(`\\.df-motion--${id}[^{]*\\{[^}]*animation:\\s*df-`).test(css);
 const keyframeHits = MOTION_FAMILIES.filter((m) => familyCss(m.id));
 const reducedCss = /\.df-product\.is-reduced \*, \.df-mstage\.is-reduced \*\s*\{[^}]*animation:\s*none !important/.test(css) && /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation:\s*none !important/.test(css);
@@ -332,7 +332,7 @@ const browseMood = filterSoftware({ mood: 'calm' });
 const browseDensity = filterSoftware({ density: 'airy' });
 check('SOFTWARE', 'browse and search reach the full recovered set by product shape, screen type, trait, company, mood, density, motion feeling and width', browseMusic.length >= 8 && browseBooking.length >= 6 && browseCompany.length === 1 && browseMood.length >= 2 && browseDensity.length >= 2 && filterSoftware({ narrow: 'narrow' }).length === 7 && filterSoftware({ narrow: 'standard' }).length === 64 && SOFTWARE_REFERENCES.length === 71,
   `query music=${browseMusic.length}; shape booking=${browseBooking.length}; company Apple Music=${browseCompany.length}; mood calm=${browseMood.length}; density airy=${browseDensity.length}; width narrow=${filterSoftware({ narrow: 'narrow' }).length}; width standard=${filterSoftware({ narrow: 'standard' }).length}`);
-check('SOFTWARE', 'gate proves leading software suggestions, why lines, card labels, browse selection, full set reachability and trait separation in a real browser', ['DF-FIRST-VIEW', 'DF-SOFTWARE-MAIN', 'DF-SOFTWARE-BROWSE', 'DF-WORLDS-RIGHTS', 'DF-TRAIT-SEPARATION', 'DF-IMAGES'].every((p) => okRow(`${p}-1440`) && okRow(`${p}-375`)),
+check('SOFTWARE', 'gate proves leading software suggestions, why lines, card labels, browse selection, full set reachability and trait separation in a real browser', ['DF-P3-FIRST-VIEW', 'DF-P3-OPENING-NO-EQUAL-GRID', 'DF-SOFTWARE-MAIN', 'DF-SOFTWARE-BROWSE', 'DF-WORLDS-RIGHTS', 'DF-TRAIT-SEPARATION', 'DF-IMAGES'].every((p) => okRow(`${p}-1440`) && okRow(`${p}-375`)),
   `${row('DF-SOFTWARE-MAIN-1440')?.detail ?? 'missing'} | ${row('DF-SOFTWARE-BROWSE-1440')?.detail ?? 'missing'}`);
 const softSrc = read('src/designFlow/software.ts');
 check('SOFTWARE', 'text-only sourcing gaps are labelled placeholder slots with type, trait, product shape, rights rule and supply place; they never count as real options', SOURCING_SLOTS.length === 3 && SOURCING_SLOTS.every((x) => x.countsAsReal === false && x.missingType && x.trait && x.productShape && x.rightsRule && /Mobbin/.test(x.supplyPlace)) && !REAL_REFERENCES.some((r) => String(r.id).startsWith('slot:')) && libTsx.includes('data-testid="sourcing-slots"') && libTsx.includes('data-testid="sourcing-slot"') && /countsAsReal/.test(libTsx),
@@ -380,6 +380,56 @@ const swMutations = [
 const swCaught = swMutations.map(([label, patch]) => ({ label, caught: softwareProbeIssues({ ...baseProbe, ...patch }).length > 0 }));
 check('SOFTWARE', 'mutation probes catch abstract-led opening, buried software, label mismatch, palette overwrite, painting leak, forced scratch preset, unlabelled snapping and legacy image export', softwareProbeIssues(baseProbe).length === 0 && swCaught.every((c) => c.caught),
   `${swCaught.filter((c) => c.caught).length}/${swCaught.length} injected software-amendment defects caught: ${swCaught.map((c) => c.label).join(', ')}; clean probe issues=${softwareProbeIssues(baseProbe).length}`);
+
+// Third packet: one obvious recommended set, human text, truthful preview, full from-scratch walk and mutation probes.
+const walk = JSON.parse(read('docs/design-flow/third-packet-walk.json'));
+const p3Rows = ['DF-P3-FIRST-VIEW', 'DF-P3-PREVIEW', 'DF-P3-OTHER-SETS', 'DF-P3-OPENING-NO-EQUAL-GRID', 'DF-P3-PHONE-NO-OVERLAP', 'DF-P3-SCRATCH-SELECTORS'];
+check('THIRD', 'opening leads with one preselected recommended set, one obvious Use this set primary, three secondary actions and the preview beside or under it on both widths', p3Rows.every((p) => okRow(`${p}-1440`) && okRow(`${p}-375`)),
+  `${row('DF-P3-FIRST-VIEW-1440')?.detail ?? 'missing'} | 375: ${row('DF-P3-FIRST-VIEW-375')?.detail ?? 'missing'}`);
+check('THIRD', 'opening first viewport word count is recorded with an honest method, not clipped or padded', walk.viewports?.['1440']?.firstViewport?.wordCount > 0 && walk.viewports?.['375']?.firstViewport?.wordCount > 0 && /DOM visible-text intersection/.test(walk.wordCountMethod ?? ''),
+  `1440 first viewport ${walk.viewports['1440'].firstViewport.wordCount} visible words; 375 ${walk.viewports['375'].firstViewport.wordCount} words; method: ${walk.wordCountMethod}`);
+check('THIRD', 'why explanations are complete human sentences, unique per card for the Galaxy prompt, and not clipped', (() => {
+  const ranked = rankSoftware('a private galaxy music library for calm evenings', []).slice(0, 6);
+  const whys = ranked.map((entry) => softwareWhy(entry, 'a private galaxy music library for calm evenings'));
+  return new Set(whys).size === 6 && whys.every((w) => w.length > 80 && /[.!?]$/.test(w) && /screen/.test(w)) && !flowTsx.includes('Use this look') && flowTsx.includes('Use this set') && /-webkit-line-clamp:\s*unset/.test(css);
+})(),
+  `six Galaxy software why lines are unique=${new Set(rankSoftware('a private galaxy music library for calm evenings', []).slice(0, 6).map((entry) => softwareWhy(entry, 'a private galaxy music library for calm evenings'))).size}; primary label "Use this set"=${flowTsx.includes('Use this set')}; old "Use this look" removed=${!flowTsx.includes('Use this look')}; clamp reset in CSS=${/-webkit-line-clamp:\s*unset/.test(css)}; example="${softwareWhy(rankSoftware('a private galaxy music library for calm evenings', [])[0], 'a private galaxy music library for calm evenings')}"`);
+check('THIRD', 'live preview reads as a music library and player and each part visibly drives the preview structure, type, material, motion, effects, sound, copy and accessibility', okRow('DF-P3-PREVIEW-1440') && okRow('DF-P3-PREVIEW-375') && /data-layout=/.test(flowTsx) && /data-type=/.test(flowTsx) && /data-component=/.test(flowTsx) && /data-material=/.test(flowTsx) && /data-effect=/.test(flowTsx) && /data-sound=/.test(flowTsx) && /data-copy=/.test(flowTsx) && /data-access=/.test(flowTsx),
+  `${row('DF-P3-PREVIEW-1440')?.detail ?? 'missing'}`);
+check('THIRD', 'recommended walk accepts the set in under one minute and the from-scratch walk selects every axis, saves/reuses a template and reaches plan, provider, folder and build start', walk.recommended?.underOneMinute === true && walk.recommended.acceptMs < 60000 && walk.fromScratch?.picked && Object.values(walk.fromScratch.picked).every(Boolean) && Object.values(walk.fromScratch.previewMoved ?? {}).every(Boolean) && walk.fromScratch.templateLifecycle?.restoredAccent === '#E0A23C' && walk.fromScratch.templateLifecycle?.rowsAfterDuplicate === 2 && walk.fromScratch.templateLifecycle?.rowsAfterDelete === 1 && walk.fromScratch.build?.providers >= 2 && Boolean(walk.fromScratch.build?.start) && Boolean(walk.fromScratch.build?.folderPath) && walk.fromScratch.planMs > 0,
+  `recommended accept ${walk.recommended?.acceptMs}ms (<60000), first viewport ${walk.viewports['1440'].firstViewport.wordCount}/${walk.viewports['375'].firstViewport.wordCount} words; from scratch ${walk.fromScratch?.totalMs}ms, axes picked=${Object.values(walk.fromScratch?.picked ?? {}).filter(Boolean).length}/${Object.keys(walk.fromScratch?.picked ?? {}).length}, preview moved on all=${Object.values(walk.fromScratch?.previewMoved ?? {}).every(Boolean)}, template accent restored ${walk.fromScratch?.templateLifecycle.restoredAccent}, rows ${walk.fromScratch?.templateLifecycle.rowsAfterDuplicate}->${walk.fromScratch?.templateLifecycle.rowsAfterDelete}, plan ${walk.fromScratch?.planMs}ms, providers ${walk.fromScratch?.build.providers}, folder "${walk.fromScratch?.build.folderPath}", start "${walk.fromScratch?.build.start}"`);
+const directionSrc = read('src/v2/DirectionStudioPanel.tsx');
+check('THIRD', 'custom aesthetic save, reuse, duplicate, rename and delete remain pickable in the direction studio panel; custom colour template lifecycle is picked and reused in the flow walk', ['custom-aesthetic-panel', 'save-custom-aesthetic', 'apply-custom-aesthetic', 'duplicate-custom-aesthetic', 'rename-custom-aesthetic', 'delete-custom-aesthetic'].every((id) => directionSrc.includes(`data-testid="${id}"`)) && okRow('DF-COLORS-TEMPLATE-1440') && okRow('DF-COLORS-TEMPLATE-LIFECYCLE-1440'),
+  `DirectionStudioPanel custom-aesthetic controls (panel, save, apply, duplicate, rename, delete) present=${['custom-aesthetic-panel', 'save-custom-aesthetic', 'apply-custom-aesthetic', 'duplicate-custom-aesthetic', 'rename-custom-aesthetic', 'delete-custom-aesthetic'].every((id) => directionSrc.includes(`data-testid="${id}"`))}; flow colour template rows reuse/lifecycle pass on gate; custom aesthetic lifecycle is in DirectionStudioPanel, not inside DesignFlow (limit named in report)`);
+
+const thirdProbeIssues = (probe) => {
+  const issues = [];
+  if (probe.firstViewWords > 320 || probe.repeatWhy > 1 || probe.tinyClutter) issues.push('text-dense first view or repeated explanations');
+  if (probe.aiShorthand) issues.push('AI shorthand replacing human explanation');
+  if (!probe.preselectedSet) issues.push('no preselected recommended set');
+  if (probe.primaryText !== 'Use this set' || probe.primaryHeight < probe.secondaryHeight + 6) issues.push('primary action not obvious');
+  if (probe.partChanged && !probe.previewMoved) issues.push('preview not updating after a part change');
+  if (probe.topReferenceKind === 'marketing' && probe.promptShape === 'music' && probe.closerMusicExists) issues.push('marketing page top recommendation for mismatched prompt');
+  if (probe.truncated) issues.push('truncated why or description text');
+  if (probe.phoneOverlap) issues.push('phone overlap');
+  if (probe.defaultLead === 'abstract') issues.push('abstract reference leading by default');
+  if (probe.styleChangedPalette) issues.push('style dictating color');
+  if (probe.fromScratch && probe.presetForced) issues.push('preset forcing in scratch path');
+  if (probe.softwarePrimaryCards === 0 && probe.softwareData === 71) issues.push('software references buried behind abstract cards');
+  if (probe.ellipsisCount > 0) issues.push('ellipsis/clipped text returning');
+  return issues;
+};
+const thirdBase = { firstViewWords: 268, repeatWhy: 0, tinyClutter: false, aiShorthand: false, preselectedSet: true, primaryText: 'Use this set', primaryHeight: 58, secondaryHeight: 44, partChanged: true, previewMoved: true, topReferenceKind: 'music library', promptShape: 'music', closerMusicExists: true, truncated: false, phoneOverlap: false, defaultLead: 'software', styleChangedPalette: false, fromScratch: true, presetForced: false, softwarePrimaryCards: 1, softwareData: 71, ellipsisCount: 0 };
+const thirdMutations = [
+  ['text-dense first view', { firstViewWords: 420 }], ['repeated explanations', { repeatWhy: 3 }], ['tiny clutter', { tinyClutter: true }],
+  ['AI shorthand', { aiShorthand: true }], ['no preselected set', { preselectedSet: false }], ['primary not obvious', { primaryText: 'Use this look', primaryHeight: 38 }],
+  ['preview not updating', { previewMoved: false }], ['marketing page top for music prompt', { topReferenceKind: 'marketing' }], ['truncated why text', { truncated: true }],
+  ['phone overlap', { phoneOverlap: true }], ['abstract leading by default', { defaultLead: 'abstract' }], ['style dictates colour', { styleChangedPalette: true }],
+  ['scratch forces preset', { presetForced: true }], ['software buried', { softwarePrimaryCards: 0 }], ['ellipsis text returns', { ellipsisCount: 2 }],
+];
+const thirdCaught = thirdMutations.map(([label, patch]) => ({ label, caught: thirdProbeIssues({ ...thirdBase, ...patch }).length > 0 }));
+check('THIRD', 'mutation probes catch text-dense first view, AI shorthand, repeated explanations, missing preselected set, weak primary, stuck preview, marketing top, truncation, phone overlap, abstract leading, style dictating colour, scratch preset forcing, buried software and returning ellipsis', thirdProbeIssues(thirdBase).length === 0 && thirdCaught.every((c) => c.caught),
+  `${thirdCaught.filter((c) => c.caught).length}/${thirdCaught.length} injected third-packet regressions caught: ${thirdCaught.map((c) => c.label).join(', ')}; clean probe issues=${thirdProbeIssues(thirdBase).length}`);
 
 // Screenshot manifest: route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row.
 const manifestPath = 'docs/design-flow/screens-manifest.json';

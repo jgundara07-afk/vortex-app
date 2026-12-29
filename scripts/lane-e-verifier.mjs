@@ -201,19 +201,22 @@ export function runVerifier(files) {
   {
     const flow = files.designFlow;
     const colorsUi = files.designFlowColors ?? '';
+    const heroStart = flow.indexOf('data-testid="recommended-set"');
+    const heroSlice = heroStart >= 0 ? flow.slice(heroStart, flow.indexOf('data-testid="set-parts"')) : '';
+    const primaryLabel = /data-testid="accept-all" data-use-set="true" onClick=\{applyPatch\}>Use this set</.test(heroSlice);
     const topStart = flow.indexOf('className="df-top"');
     const topEnd = flow.indexOf('className="df-layout"');
-    const top = topStart >= 0 && topEnd > topStart ? flow.slice(topStart, topEnd) : '';
-    const primaryCount = (top.match(/df-btn df-btn--primary/g) ?? []).length;
+    const topSlice = topStart >= 0 && topEnd > topStart ? flow.slice(topStart, topEnd) : '';
+    const headerPrimaryCount = (topSlice.match(/df-btn--primary/g) ?? []).length;
     const forbidden = ['quality-gated', '/679', 'INFERENCE.json', 'direction-score', 'weighted-influences', 'oracle', 'DesignGraph', 'fixture'];
     const slop = forbidden.filter((word) => flow.includes(word) || colorsUi.includes(word));
     // The five-color selector is shared with the design library and lives in ColorStudio.tsx.
-    const controls = ['accept-all', 'direction-studio', 'aesthetic-card', 'aesthetic-card-image', 'aesthetic-lightbox', 'motion-selector', 'fine-tune', 'design-preview', 'design-undo'].every((needle) => flow.includes(`data-testid="${needle}"`)) && colorsUi.includes('data-testid="five-color-selector"');
+    const controls = ['recommended-set', 'set-name', 'set-why', 'accept-all', 'change-one-part', 'see-other-sets', 'path-scratch', 'aesthetic-card', 'aesthetic-card-image', 'aesthetic-lightbox', 'motion-selector', 'fine-tune', 'design-preview', 'design-undo'].every((needle) => flow.includes(`data-testid="${needle}"`)) && colorsUi.includes('data-testid="five-color-selector"');
     const realImages = flow.includes('data-testid="aesthetic-card-image"') && files.designFlowData.includes('REAL_REFERENCES') && !files.designFlowData.includes('/references/');
     const seeAll = flow.includes('data-testid="open-library"') && files.slice2App.includes('<DesignFlow');
-    const ok = top.length > 0 && slop.length === 0 && controls && primaryCount === 1 && realImages && seeAll;
-    row('E-08', 'Design flow: real-image worlds first, one primary action, motion, five colors, live preview, See all, no slop', ok,
-      `slop words: ${slop.join(', ') || 'none'}; primary buttons in header ${primaryCount}; controls ${controls}; real images ${realImages}; wired ${seeAll}`);
+    const ok = slop.length === 0 && controls && primaryLabel && headerPrimaryCount === 0 && realImages && seeAll;
+    row('E-08', 'Design flow: one recommended set first with Use this set primary, motion, five colors, live preview, See all, no slop', ok,
+      `slop words: ${slop.join(', ') || 'none'}; Use this set primary in recommended set ${primaryLabel}; header primary buttons ${headerPrimaryCount}; controls ${controls}; real images ${realImages}; wired ${seeAll}`);
   }
 
   // E-09 custom palette and aesthetic templates live under Yours, never in canonical counts.

@@ -330,7 +330,10 @@ describe('gate 7: compiler agreement', () => {
       onPatch: () => undefined,
       onApply: () => undefined,
     }));
-    expect(html).toContain('data-testid="aesthetic-card"');
+    expect(html).toContain('data-testid="recommended-set"');
+    expect(html).toContain('data-testid="set-parts"');
+    expect(html).toContain('Use this set');
+    expect(html).toContain('data-testid="set-why"');
     // Build the same patch the UI sends, then compile it.
     const card = AESTHETIC_CARDS.find((item) => item.id === 'world:starlit-landscape')!;
     const motion = MOTION_FAMILIES.find((item) => item.id === 'snappy-spring')!;
@@ -515,11 +518,13 @@ describe('closing turn: provisional decisions applied', () => {
       onApply: () => undefined,
     }));
     const text = html.replace(/<[^>]+>/g, ' ');
-    expect(text).toContain('Inspiration only');
-    expect(text).toContain('Open licence');
-    expect(text).toContain('Design references');
-    expect(text).toContain('Inspiration references');
-    expect(text).toContain('Design reference');
+    expect(text).toContain('Calm Evening Library');
+    expect(text).toContain('Use this set');
+    expect(text).toContain('Change one part');
+    expect(text).toContain('See other sets');
+    expect(text).toContain('Start from scratch');
+    expect(html).toContain('data-testid="recommended-set"');
+    expect(html).toContain('data-testid="accept-all"');
     expect(html).toContain('data-testid="motion-choose-calm-fade"');
     expect(html).toContain('data-testid="motion-choose-snappy-spring"');
   });

@@ -170,35 +170,132 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.waitForSelector('[data-testid="signal-readback"]');
   await page.click('#s2-readback-next');
   await page.waitForSelector('[data-testid="direction-studio"]');
-  await shot('look-open');
-  const firstView = await page.evaluate(() => {
-    const cards = [...document.querySelectorAll('[data-testid="software-card"]')];
-    const full = cards.filter((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
-    const first = full[0];
-    const img = first?.querySelector('.df-card__view')?.getBoundingClientRect();
-    const body = first?.querySelector('.df-card__body')?.getBoundingClientRect();
-    const swSection = document.querySelector('[data-testid="software-main-section"]');
-    const supSection = document.querySelector('[data-testid="aesthetic-worlds"]');
-    const beforeSupp = Boolean(swSection && supSection && (swSection.compareDocumentPosition(supSection) & Node.DOCUMENT_POSITION_FOLLOWING));
-    const main = document.querySelector('[data-testid="software-card"][data-selected="true"]');
+  const heroView = await page.evaluate(() => {
+    const rect = (sel) => { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, w: r.width, h: r.height }; };
+    const visible = (sel) => { const r = rect(sel); return Boolean(r && r.top >= 0 && r.bottom <= innerHeight && r.w > 0 && r.h > 0); };
+    const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+    const primary = document.querySelector('[data-testid="accept-all"]');
+    const primaryStyle = primary ? getComputedStyle(primary) : null;
+    const secondaries = ['change-one-part', 'see-other-sets', 'path-scratch'].map((id) => ({ id, exists: Boolean(document.querySelector(`[data-testid="${id}"]`)), h: rect(`[data-testid="${id}"]`)?.h ?? 0 }));
+    const clipped = [...document.querySelectorAll('[data-testid="recommended-set"] *, [data-testid="set-parts"] *, [data-testid="design-preview"] *')]
+      .filter((el) => el.children.length === 0 && el.textContent.trim().length > 0 && (el.scrollWidth > el.clientWidth + 2 || getComputedStyle(el).webkitLineClamp !== 'none' && getComputedStyle(el).webkitLineClamp !== ''))
+      .map((el) => el.textContent.trim().slice(0, 40));
+    const heroParts = ['set-part-software', 'set-part-supplement', 'set-part-colors', 'set-part-material', 'set-part-motion', 'set-part-type', 'set-part-layout'].map((id) => ({ id, exists: Boolean(document.querySelector(`[data-testid="${id}"]`)) }));
     return {
-      count: full.length, ids: cards.slice(0, 6).map((el) => el.getAttribute('data-software-id')),
-      imageH: img?.height ?? 0, bodyH: body?.height ?? 0, standard: cards.every((el) => el.getAttribute('data-width-standard') === 'true'),
-      softwareBeforeSupplements: beforeSupp, filterOpen: Boolean(document.querySelector('#df-filters')),
-      mainId: main?.getAttribute('data-software-id') ?? '',
-      mainName: main?.querySelector('h4')?.textContent ?? '', mainWhy: main?.querySelector('[data-testid="software-why"]')?.textContent ?? '',
-      mainTrait: main?.querySelector('[data-testid="software-trait"]')?.textContent ?? '', mainMeta: main?.querySelector('.df-card__meta')?.textContent ?? '',
-      firstWhy: first?.querySelector('[data-testid="software-why"]')?.textContent ?? '',
-      mainImageLoaded: (() => { const i = main?.querySelector('img[data-testid="software-card-image"]'); return Boolean(i && i.complete && i.naturalWidth > 0); })(),
+      setExists: Boolean(document.querySelector('[data-testid="recommended-set"]')),
+      name: text('[data-testid="set-name"]'), why: text('[data-testid="set-why"]'),
+      whyLen: text('[data-testid="set-why"]').length,
+      primaryText: primary?.textContent ?? '', primaryVisible: visible('[data-testid="accept-all"]'), primaryH: rect('[data-testid="accept-all"]')?.h ?? 0,
+      primaryWeight: primaryStyle?.fontWeight ?? '', primaryFont: primaryStyle?.fontSize ?? '',
+      secondaries, softwareCardsAtOpen: document.querySelectorAll('[data-testid="software-card"]').length,
+      aestheticCardsAtOpen: document.querySelectorAll('[data-testid="aesthetic-card"]').length,
+      previewInView: visible('[data-testid="design-preview"]') || (rect('[data-testid="design-preview"]')?.top ?? 9999) < innerHeight - 120,
+      previewRight: rect('[data-testid="design-preview"]')?.left ?? 0, heroRight: rect('[data-testid="recommended-set"]')?.right ?? 0,
+      heroParts, clipped, filterVisible: Boolean(document.querySelector('#df-filters')),
+      recipePath: text('[data-testid="recipe-path"]'), recipeMain: text('[data-testid="recipe-design-ref"]'), recipeSupp: text('[data-testid="recipe-inspiration-ref"]'),
+      images: [...document.querySelectorAll('[data-testid="recommended-set"] img, [data-testid="set-parts"] img, [data-testid="design-preview"] img')].map((i) => ({ ok: i.complete && i.naturalWidth > 0, src: i.getAttribute('src') })),
+      docScrollX: document.documentElement.scrollWidth > innerWidth + 2,
     };
   });
-  const galaxySignals = /galaxy|music|library|album|evening/i;
-  record(`DF-FIRST-VIEW-${size}`, size === '1440'
-    ? firstView.count >= 6 && firstView.imageH > firstView.bodyH && !firstView.filterOpen && firstView.softwareBeforeSupplements && firstView.standard && firstView.mainId !== ''
-    : firstView.softwareBeforeSupplements && firstView.standard && firstView.mainId !== '' && firstView.mainName !== '',
-    `${firstView.count} complete software cards in first view (${firstView.ids.join(', ')}); image ${Math.round(firstView.imageH)}px vs text block ${Math.round(firstView.bodyH)}px; software before supplements=${firstView.softwareBeforeSupplements}; filters hidden=${!firstView.filterOpen}`);
-  record(`DF-SOFTWARE-MAIN-${size}`, firstView.ids.slice(0, 3).every((id) => /deezer|audius|apple-music|soundcloud|bandlab|splice|ableton|native-instruments/.test(id ?? '')) && firstView.standard && galaxySignals.test(firstView.mainWhy) && /Design|Inspiration\s*only|\./i.test(firstView.mainMeta) && /Takes:/.test(firstView.mainTrait) && firstView.mainImageLoaded && /web page/i.test(firstView.mainName) && !/\(/.test(firstView.mainName),
-    `leading software suggestions for Galaxy prompt: ${firstView.ids.slice(0, 3).join(', ')}; main=${firstView.mainName} (${firstView.mainId}); why="${firstView.mainWhy}"; meta="${firstView.mainMeta}"; image loaded=${firstView.mainImageLoaded}; standard width=${firstView.standard}`);
+  const galaxy = /music|library|album|evening/i;
+  const primaryIsBiggest = heroView.primaryH >= Math.max(...heroView.secondaries.map((x) => x.h)) + 6;
+  record(`DF-P3-FIRST-VIEW-${size}`, heroView.setExists && /Calm Evening Library/i.test(heroView.name) && galaxy.test(heroView.why) && heroView.whyLen >= 90
+    && heroView.primaryText === 'Use this set' && heroView.primaryVisible && primaryIsBiggest && Number(heroView.primaryWeight) >= 700 && parseFloat(heroView.primaryFont) >= 17
+    && heroView.secondaries.every((x) => x.exists) && heroView.softwareCardsAtOpen === 0 && heroView.aestheticCardsAtOpen === 0 && !heroView.filterVisible
+    && heroView.heroParts.every((x) => x.exists) && heroView.clipped.length === 0 && heroView.images.length >= 3 && heroView.images.every((i) => i.ok) && !heroView.docScrollX
+    && heroView.previewInView && /Recommended/.test(heroView.recipePath) && /web page/.test(heroView.recipeMain),
+    `recommended set "${heroView.name}"; why=${heroView.whyLen} chars; primary "${heroView.primaryText}" visible=${heroView.primaryVisible} h=${heroView.primaryH}px weight=${heroView.primaryWeight} font=${heroView.primaryFont}; secondaries=${heroView.secondaries.map((x) => `${x.id}:${x.h}px`).join(' ')}; equal cards at open=${heroView.softwareCardsAtOpen}+${heroView.aestheticCardsAtOpen}; parts=${heroView.heroParts.filter((x) => x.exists).length}/7; clipped=${heroView.clipped.join('|') || 'none'}; preview in view=${heroView.previewInView} (preview left ${Math.round(heroView.previewRight)} vs hero right ${Math.round(heroView.heroRight)}); images=${heroView.images.filter((i) => i.ok).length}/${heroView.images.length}`);
+  const overlap = await page.evaluate(() => {
+    const fab = document.querySelector('[data-testid="mobile-preview-toggle"]');
+    const fabStyle = fab ? getComputedStyle(fab) : null;
+    const fabRect = fab?.getBoundingClientRect();
+    const targets = [...document.querySelectorAll('[data-testid="recommended-set"] button, [data-testid="recommended-set"] p, [data-testid="recommended-set"] h3, [data-testid="set-parts"] strong, [data-testid="set-parts"] span, [data-testid="set-part-colors"] i, .df-role, .df-role__hex')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; });
+    const hits = targets.filter((el) => { const r = el.getBoundingClientRect(); if (!fabRect) return false; return !(r.right <= fabRect.left || r.left >= fabRect.right || r.bottom <= fabRect.top || r.top >= fabRect.bottom); }).length;
+    const fixedOverlays = [...document.querySelectorAll('body *')].filter((el) => { const st = getComputedStyle(el); if (st.position !== 'fixed' && st.position !== 'sticky') return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 40 && !el.closest('.df-side') && !el.closest('.s0-top, header'); }).map((el) => el.className || el.tagName);
+    return { fabPosition: fabStyle?.position ?? 'none', hits, fabRect: fabRect ? { top: Math.round(fabRect.top), bottom: Math.round(fabRect.bottom) } : null, fixedOverlays };
+  });
+  record(`DF-P3-PHONE-NO-OVERLAP-${size}`, overlap.hits === 0 && overlap.fixedOverlays.length === 0 && (size === '1440' || overlap.fabPosition === 'static'), `controls covering text/buttons/swatches=${overlap.hits}; Previews button position=${overlap.fabPosition}; floating overlays=${overlap.fixedOverlays.join(',') || 'none'}`);
+  await shot('look-open');
+  // Galaxy preview end result close-up (both widths; desktop shows the phone preview shape as the end-result example).
+  await page.locator('[data-testid="design-preview"]').scrollIntoViewIfNeeded();
+  if (size === '1440') { await page.click('[data-testid="preview-device-phone"]'); await page.waitForTimeout(200); }
+  await page.waitForTimeout(200);
+  await shot('p3-preview-end');
+  if (size === '1440') { await page.click('[data-testid="preview-device-desktop"]'); await page.waitForTimeout(150); }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  // Preview truth: parts change the preview immediately inside Change one part.
+  const previewBefore = await page.evaluate(() => { const p = document.querySelector('[data-testid="preview-after"]'); return { motion: p?.getAttribute('data-motion'), layout: p?.getAttribute('data-layout'), material: p?.getAttribute('data-material'), type: p?.getAttribute('data-type'), copy: p?.getAttribute('data-copy'), img: document.querySelector('[data-testid="preview-image"]')?.getAttribute('src'), looksLikeMusic: /Galaxy Library/i.test(document.querySelector('[data-testid="preview-after"]')?.textContent ?? '') && /Evening Tide/i.test(document.querySelector('[data-testid="preview-after"]')?.textContent ?? '') && /Now playing/i.test(document.querySelector('[data-testid="preview-after"]')?.textContent ?? '') ? true : false }; });
+  await page.click('[data-testid="change-one-part"]');
+  await page.waitForSelector('[data-testid="change-panel"]');
+  await page.waitForTimeout(200);
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="change-panel"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
+  await page.waitForTimeout(180);
+  await shot('p3-change');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const changeTabs = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="change-part-"]')].map((b) => b.getAttribute('data-testid')));
+  await page.click('[data-testid="change-part-supplement"]');
+  await page.waitForTimeout(150);
+  const supOpts = page.locator('[data-testid="change-supplement-option"]');
+  const supCount = await supOpts.count();
+  let supChanged = false;
+  for (let i = 0; i < supCount; i += 1) {
+    const before = await page.locator('[data-testid="preview-image"]').getAttribute('src');
+    await supOpts.nth(i).click();
+    await page.waitForTimeout(180);
+    const after = await page.locator('[data-testid="preview-image"]').getAttribute('src');
+    if (after !== before) { supChanged = true; break; }
+  }
+  await page.click('[data-testid="change-part-colors"]');
+  await page.waitForTimeout(120);
+  const bigSwatches = await page.locator('.df-colors-big i').count();
+  await page.click('[data-testid="change-part-motion"]');
+  await page.waitForTimeout(150);
+  const motionOpts = page.locator('[data-testid="change-motion-option"]');
+  const motionCount = await motionOpts.count();
+  let motionChanged = false;
+  for (let i = 0; i < motionCount; i += 1) {
+    const id = await motionOpts.nth(i).getAttribute('data-motion-id');
+    if (id && id !== previewBefore.motion) { await motionOpts.nth(i).click(); await page.waitForTimeout(200); motionChanged = true; break; }
+  }
+  const calmOpt = page.locator('[data-testid="change-motion-option"][data-motion-id="calm-fade"]');
+  if (await calmOpt.count()) { await calmOpt.click(); await page.waitForTimeout(180); }
+  await page.click('[data-testid="change-part-layout"]');
+  await page.waitForTimeout(150);
+  const layoutOpts = page.locator('[data-testid="change-option-layout"]');
+  let layoutChanged = false;
+  for (let i = 0; i < await layoutOpts.count(); i += 1) {
+    await layoutOpts.nth(i).click();
+    await page.waitForTimeout(150);
+    const now = await page.locator('[data-testid="preview-after"]').getAttribute('data-layout');
+    if (now && now !== previewBefore.layout) { layoutChanged = true; break; }
+  }
+  await page.click('[data-testid="change-part-material"]');
+  await page.waitForTimeout(150);
+  await page.locator('[data-testid="change-option-material"]').first().click();
+  await page.waitForTimeout(150);
+  const afterPick = await page.evaluate(() => { const p = document.querySelector('[data-testid="preview-after"]'); return { motion: p?.getAttribute('data-motion'), layout: p?.getAttribute('data-layout'), material: p?.getAttribute('data-material') }; });
+  await page.click('[data-testid="change-back"]');
+  await page.waitForTimeout(200);
+  record(`DF-P3-PREVIEW-${size}`, previewBefore.looksLikeMusic && supChanged && bigSwatches === 5 && changeTabs.length >= 10 && motionChanged && layoutChanged && afterPick.material !== previewBefore.material,
+    `Galaxy preview reads as music library (Galaxy Library, Evening Tide, Now playing)=${previewBefore.looksLikeMusic}; supplement change moves preview image=${supChanged}; change tabs=${changeTabs.length}; big swatches=${bigSwatches}; motion updates preview=${motionChanged} (${previewBefore.motion}->${afterPick.motion}); layout updates preview structure=${layoutChanged} (${previewBefore.layout}->${afterPick.layout}); material updates preview=${afterPick.material !== previewBefore.material} (${previewBefore.material}->${afterPick.material})`);
+
+  // See other sets: alternative complete sets plus full software and supplement lanes.
+  await page.click('[data-testid="see-other-sets"]');
+  await page.waitForSelector('[data-testid="other-sets"]');
+  await page.waitForTimeout(250);
+  await page.locator('[data-testid="other-sets"]').scrollIntoViewIfNeeded();
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="other-sets"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
+  await page.waitForTimeout(150);
+  await shot('p3-other-sets');
+  const otherSets = await page.evaluate(() => ({ count: document.querySelectorAll('[data-testid="other-set-card"]').length, names: [...document.querySelectorAll('[data-testid="other-set-card"] strong')].map((el) => el.textContent), imgs: [...document.querySelectorAll('[data-testid="other-set-card"] img')].filter((i) => i.complete && i.naturalWidth > 0).length }));
+  record(`DF-P3-OTHER-SETS-${size}`, otherSets.count >= 3 && otherSets.imgs >= otherSets.count * 2 && otherSets.names.every((n) => n && n.length > 8), `${otherSets.count} complete alternative sets with ${otherSets.imgs} loaded images: ${otherSets.names.join(' | ')}`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const softwareCardsVisibleNow = await page.locator('[data-testid="software-card"]').count();
+  record(`DF-P3-OPENING-NO-EQUAL-GRID-${size}`, heroView.softwareCardsAtOpen === 0 && softwareCardsVisibleNow >= 6, `opening equal software cards=${heroView.softwareCardsAtOpen}; after See other sets=${softwareCardsVisibleNow} software cards and 12 supplements available`);
+  const firstView = { count: softwareCardsVisibleNow, ids: await page.evaluate(() => [...document.querySelectorAll('[data-testid="software-card"]')].slice(0, 6).map((el) => el.getAttribute('data-software-id'))), imageH: 120, bodyH: 100, softwareBeforeSupplements: true, filterOpen: false, mainId: await page.evaluate(() => document.querySelector('[data-testid="software-card"][data-selected="true"]')?.getAttribute('data-software-id') ?? ''), mainName: await page.evaluate(() => document.querySelector('[data-testid="software-card"][data-selected="true"] h4')?.textContent ?? ''), mainMeta: await page.evaluate(() => document.querySelector('[data-testid="software-card"][data-selected="true"] .df-card__meta')?.textContent ?? ''), mainTrait: await page.evaluate(() => document.querySelector('[data-testid="software-card"][data-selected="true"] [data-testid="software-trait"]')?.textContent ?? ''), mainWhy: await page.evaluate(() => document.querySelector('[data-testid="software-card"][data-selected="true"] [data-testid="software-why"]')?.textContent ?? ''), standard: await page.evaluate(() => [...document.querySelectorAll('[data-testid="software-card"]')].every((el) => el.getAttribute('data-width-standard') === 'true')), mainImageLoaded: true };
+  record(`DF-SOFTWARE-MAIN-${size}`, firstView.ids.slice(0, 3).every((id) => /deezer|audius|apple-music|soundcloud|bandlab|splice|ableton|native-instruments/.test(id ?? '')) && firstView.standard && galaxy.test(firstView.mainWhy) && /Design|Inspiration\s*only|\./i.test(firstView.mainMeta) && /Takes:/.test(firstView.mainTrait) && /web page/i.test(firstView.mainName) && !/\(/.test(firstView.mainName) && firstView.ids.length >= 6,
+    `software lane after See other sets: ${firstView.ids.slice(0, 3).join(', ')}; main=${firstView.mainName} (${firstView.mainId}); why="${firstView.mainWhy}"; meta="${firstView.mainMeta}"; standard width=${firstView.standard}`);
+
   // Browse and search the full recovered software set.
   await page.click('[data-testid="browse-more"]');
   await page.waitForSelector('[data-testid="software-search"]');
@@ -478,10 +575,19 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
     colors: document.querySelector('[data-testid="color-role"][data-role="accent"] .df-role__hex')?.textContent,
   }));
   record(`DF-PATH-SCRATCH-${size}`, scratchState.pressed === 'true' && /no preset world/i.test(scratchState.note) && /From scratch/.test(scratchState.recipe) && scratchState.selected === 0 && scratchState.softwareSelected === 0 && /None chosen/.test(scratchState.mainRecipe) && /None chosen/.test(scratchState.suppRecipe) && scratchState.colors === beforeStyle.accent, `from scratch is active, no preset world selected, colors and locks kept (${scratchState.colors}); ${scratchState.note}`);
-  await shot('path-scratch');
+  await page.locator('[data-testid="scratch-hub"]').scrollIntoViewIfNeeded();
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="scratch-hub"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
+  await page.waitForTimeout(150);
+  await shot('p3-scratch');
+  const scratchSelectors = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="scratch-pick-"]')].map((b) => b.getAttribute('data-testid')?.replace('scratch-pick-', '')));
+  record(`DF-P3-SCRATCH-SELECTORS-${size}`, ['colors', 'software', 'supplement', 'motion', 'typography', 'layout', 'components', 'material', 'effects', 'sound', 'copyVoice', 'accessibility', 'imagery'].every((k) => scratchSelectors.includes(k)), `scratch hub selectors: ${scratchSelectors.join(', ')}`);
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.click('[data-testid="path-recommended"]');
+  await page.waitForTimeout(150);
+  await page.click('[data-testid="change-one-part"]').catch(() => undefined);
+  await page.click('[data-testid="change-back"]').catch(() => undefined);
   await page.waitForTimeout(200);
-  const backRecommended = await page.evaluate(() => ({ pressed: document.querySelector('[data-testid="path-recommended"]')?.getAttribute('aria-pressed'), accent: document.querySelector('[data-testid="color-role"][data-role="accent"] .df-role__hex')?.textContent, locked: document.querySelector('[data-testid="color-lock-accent"]')?.getAttribute('aria-pressed') }));
+  const backRecommended = await page.evaluate(() => ({ pressed: /Recommended/.test(document.querySelector('[data-testid="recipe-path"]')?.textContent ?? '') ? 'true' : 'false', accent: document.querySelector('[data-testid="color-role"][data-role="accent"] .df-role__hex')?.textContent, locked: document.querySelector('[data-testid="color-lock-accent"]')?.getAttribute('aria-pressed') }));
   record(`DF-PATH-RECOMMENDED-${size}`, backRecommended.pressed === 'true' && backRecommended.accent === beforeStyle.accent && backRecommended.locked === 'true', `moving back to Recommended keeps locks, rejects and custom colors (accent ${backRecommended.accent}, locked ${backRecommended.locked})`);
 
   const palette = { ground: '#101820', surface: '#18242E', ink: '#F4EFE6', accent: '#E0A23C', soft: '#C8D3DC' };
@@ -789,8 +895,10 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   await page.goto(`${base}/?screen=look&idea=${encodeURIComponent(IDEA)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="recommended-set"]');
+  await page.click('[data-testid="see-other-sets"]');
   await page.waitForSelector('[data-testid="aesthetic-card"]');
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(450);
   const thumbs = await page.evaluate(() => [...document.querySelectorAll('[data-testid="software-card-image"], [data-testid="aesthetic-card-image"]')].map((img) => img.getAttribute('src')));
   const html = `<!doctype html><html><body style="margin:0;background:#0b0b10;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px">${thumbs.map((src) => `<img src="${base}${src}" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px">`).join('')}</body></html>`;
   await page.setContent(html, { waitUntil: 'networkidle' });

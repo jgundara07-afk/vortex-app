@@ -224,13 +224,14 @@ export function rankSoftware(signal: string, rejected: string[] = []): Array<{ i
 export function softwareWhy(entry: { item: SoftwareReference; hit: string; match: 'direct' | 'closest' }, signal: string): string {
   const item = entry.item;
   if (entry.match === 'direct' && entry.hit) {
-    return `"${entry.hit}": ${item.traitRole}.`;
+    const screen = item.traitRole.replace(' and ', ' with ');
+    return `You mentioned "${entry.hit}". ${item.company} is a ${item.screenType} screen, so this one shows how ${screen} can work for your product.`;
   }
   const wanted = detectShapes(signal)[0];
   if (wanted) {
-    return `Closest match: no recovered ${wanted} screen fits. Useful: ${item.traitRole.split(' and ')[0]}.`;
+    return `Closest match: ${item.company} is a ${item.screenType} screen, not a ${wanted} app. Its ${item.traitRole} is still useful, and a closer ${wanted} screen should replace it when one is added.`;
   }
-  return `Closest match: no clear screen signal. Useful: ${item.traitRole.split(' and ')[0]}.`;
+  return `Closest match: your idea gives no clear screen signal. ${item.company} is a ${item.screenType} screen whose ${item.traitRole} is still useful to borrow.`;
 }
 
 export interface SoftwareFilter {

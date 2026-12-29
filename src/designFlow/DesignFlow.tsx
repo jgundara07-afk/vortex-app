@@ -45,6 +45,14 @@ export interface DesignFlowProps {
 
 /* ---------------- preview content: identical across every change ---------------- */
 
+function fontForText(text: string): string {
+  const hay = text.toLowerCase();
+  if (/mono|code|terminal|typewriter/.test(hay)) return "'JetBrains Mono', ui-monospace, monospace";
+  if (/serif|book|editorial|classic|fraunces/.test(hay)) return "'Fraunces', Georgia, serif";
+  if (/grotesk|display|bold|wide|poster/.test(hay)) return "'Space Grotesk', system-ui, sans-serif";
+  return "'Instrument Sans', system-ui, sans-serif";
+}
+
 const TRACKS = ['Evening Tide', 'Slow Orbit', 'Quiet Signal'];
 
 function ProductPreview({
@@ -61,7 +69,9 @@ function ProductPreview({
   playKey: _playKey,
   paused,
   changed,
+  picks,
 }: {
+  picks?: Record<string, string>;
   colors: PaletteColors;
   card: AestheticCard;
   motion: MotionFamily;
@@ -76,6 +86,27 @@ function ProductPreview({
   paused: boolean;
   changed: string[];
 }) {
+  const pickOf = (key: string) => (picks?.[key] ? optionFor(picks[key]) : undefined);
+  const typePick = pickOf('typography');
+  const layoutPick = pickOf('layout');
+  const componentPick = pickOf('components');
+  const effectPick = pickOf('effects');
+  const soundPick = pickOf('sound');
+  const copyPick = pickOf('copyVoice');
+  const accessPick = pickOf('accessibility');
+  const typeFont = typePick ? fontForText(`${typePick.id} ${typePick.name} ${typePick.trait}`) : card.fontFamily;
+  const layoutVariant = layoutPick ? hashName(layoutPick.id) % 3 : 0;
+  const roundComponent = componentPick ? /pill|round|soft|friendly/.test(`${componentPick.id} ${componentPick.name} ${componentPick.trait}`.toLowerCase()) : false;
+  const componentRadius = roundComponent ? 999 : 6;
+  const effectTexture = effectPick ? (textureForChoice({ ...effectPick, category: 'materials' }) ?? '/textures/dither.png') : '';
+  const voiceLine = copyPick
+    ? /playful|friendly|warm/.test(`${copyPick.id} ${copyPick.name}`.toLowerCase())
+      ? 'Evening, friend. Your calm mix is ready.'
+      : /direct|plain|clear|short/.test(`${copyPick.id} ${copyPick.name}`.toLowerCase())
+        ? 'Calm evenings. Your mix is ready.'
+        : 'Welcome back. Your calm evening mix is ready.'
+    : 'Welcome back. Your calm evening mix is ready.';
+
   const style = {
     '--df-ground': colors.ground,
     '--df-surface': colors.surface,
@@ -90,7 +121,8 @@ function ProductPreview({
     '--m-stagger': `${reduced ? 0 : motion.staggerMs}ms`,
     '--df-radius': `${card.radius}px`,
     '--df-border': `${card.borderWidth}px`,
-    fontFamily: card.fontFamily,
+    fontFamily: typeFont,
+    '--df-btn-radius': `${componentRadius}px`,
   } as CSSProperties;
 
   const panel = (side: 'after' | 'before') => {
@@ -101,9 +133,17 @@ function ProductPreview({
       : style;
     return (
       <div
-        className={`df-product df-product--${device}${side === 'after' && !compareBefore ? ` df-motion df-motion--${motion.id}` : ''}${reduced ? ' is-reduced' : ''}`}
+        className={`df-product df-product--${device}${side === 'after' && !compareBefore ? ` df-motion df-motion--${motion.id}` : ''}${reduced ? ' is-reduced' : ''} df-layout-v${layoutVariant}${effectPick ? ' df-has-effect' : ''}${accessPick ? ' df-product--access' : ''}${typePick ? ' df-product--typed' : ''}${roundComponent ? ' df-product--round' : ''}`}
         data-testid={side === 'after' ? 'preview-after' : 'preview-before'}
         data-motion={motion.id}
+        data-layout={layoutPick?.id ?? 'default'}
+        data-type={typePick?.id ?? 'default'}
+        data-component={componentPick?.id ?? 'default'}
+        data-material={pickOf('material')?.id ?? 'default'}
+        data-effect={effectPick?.id ?? 'default'}
+        data-sound={soundPick?.id ?? 'default'}
+        data-copy={copyPick?.id ?? 'default'}
+        data-access={accessPick?.id ?? 'default'}
         data-device={device}
         data-state={state}
         data-paused={paused ? 'true' : 'false'}
@@ -112,6 +152,7 @@ function ProductPreview({
         {side === 'after' && compareBefore && <span className="df-panel-tag">After</span>}
         {side === 'before' && <span className="df-panel-tag">Before</span>}
         <div className="df-tex" style={{ backgroundImage: `url(${texture})` }} aria-hidden="true" />
+        {effectTexture && <div className="df-effect" style={{ backgroundImage: `url(${effectTexture})` }} data-testid="preview-effect" aria-hidden="true" />}
         <header className="df-product__head" data-changed={changed.includes('aesthetic') || changed.includes('colors') ? 'true' : undefined}>
           <div>
             <p className="df-product__eyebrow">Galaxy Library</p>
@@ -119,6 +160,7 @@ function ProductPreview({
           </div>
           <span className="df-product__pill" data-contrast="on-accent">Evening mix</span>
         </header>
+        <p className="df-product__voice" data-testid="preview-copy-voice">{voiceLine}</p>
         <div className="df-product__art" data-changed={changed.includes('imagery') ? 'true' : undefined}>
           <img src={imagery.image} alt={`${imagery.name} cover art`} data-testid="preview-image" />
           <div className="df-product__art-text">
@@ -129,6 +171,10 @@ function ProductPreview({
         <div className="df-product__bar" data-changed={changed.includes('colors') ? 'true' : undefined}>
           <span className="df-product__cta" data-contrast="on-accent" role="button" aria-label="Play">Play</span>
           <span className="df-progress"><i data-contrast="accent-ground" /></span>
+        </div>
+        <div className="df-sound" data-testid="preview-sound" data-on={soundPick ? 'true' : 'false'} aria-label={`Sound feel: ${soundPick?.name ?? 'Silent default'}`}>
+          <span><i /><i /><i /><i /></span>
+          <em>{soundPick ? soundPick.name : 'Silent default'}</em>
         </div>
         {state === 'loading' && (
           <div className="df-state df-state--loading" data-testid="preview-panel-loading">
@@ -343,6 +389,8 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
   const [softwareFilters, setSoftwareFilters] = useState<SoftwareFilter>({});
   const [mobilePreview, setMobilePreview] = useState(false);
   const [inColors, setInColors] = useState(false);
+  const [viewMode, setViewMode] = useState<'set' | 'other' | 'browse' | 'change' | 'scratch'>('set');
+  const [changePart, setChangePart] = useState<string>('software');
   useEffect(() => {
     const onScroll = () => {
       const box = document.querySelector('[data-testid="five-color-selector"]')?.getBoundingClientRect();
@@ -455,31 +503,319 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
 
   const lightboxCard = lightboxId ? aestheticById(lightboxId) : null;
 
+  const isMusic = /music|library|album|song|playlist|track/.test(signal.toLowerCase());
+  const setName = isMusic ? 'Calm Evening Library' : `Calm ${designRef.shapes[0] ?? 'product'} set`;
+  const setWhy = isMusic
+    ? `Because your prompt asks for a private music library for calm evenings, this set leads with the ${designRef.company} library layout and adds ${card.name} as a gentle visual supplement.`
+    : `Because your prompt points to a ${designRef.shapes[0] ?? 'software'} product, this set leads with ${designRef.company} for screen structure and adds ${card.name} for mood and texture.`;
+  const typeOption = state.categoryPicks.typography ? optionFor(state.categoryPicks.typography) : undefined;
+  const layoutOption = state.categoryPicks.layout ? optionFor(state.categoryPicks.layout) : undefined;
+  const materialLabel = materialChoice?.name ?? 'Paper grain';
+  const supplementOn = state.referenceRole !== 'blank' && !(state.fromScratch && !state.scratchWorldChosen);
+  const topEntry = rankedSoftware[0];
+  const altSoftware = rankedSoftware.slice(1, 4);
+  const altSupplements = sortedCards.slice(0, 3);
+  const partCards: Array<{ key: string; label: string }> = [
+    { key: 'software', label: 'Software design reference' }, { key: 'supplement', label: 'Artistic supplement' },
+    { key: 'colors', label: 'Five colors' }, { key: 'motion', label: 'Motion' }, { key: 'material', label: 'Material' },
+    { key: 'typography', label: 'Typography' }, { key: 'layout', label: 'Layout' }, { key: 'components', label: 'Components' },
+    { key: 'effects', label: 'Effects' }, { key: 'imagery', label: 'Picture style' }, { key: 'sound', label: 'Sound feel' },
+    { key: 'copyVoice', label: 'Copy voice' }, { key: 'accessibility', label: 'Accessibility' },
+  ];
+
+  const hero = (
+    <section className="df-hero" data-testid="recommended-set">
+      <p className="df-eyebrow">Recommended set</p>
+      <h3 className="df-hero__name" data-testid="set-name">{setName}</h3>
+      <p className="df-hero__why" data-testid="set-why">{setWhy}</p>
+      <div className="df-hero__actions">
+        <button type="button" className="df-btn df-btn--primary df-btn--xl" data-testid="accept-all" data-use-set="true" onClick={applyPatch}>Use this set</button>
+        <button type="button" className="df-btn df-btn--ghost" data-testid="change-one-part" onClick={() => { setViewMode('change'); setChangePart('software'); }}>Change one part</button>
+        <button type="button" className="df-btn df-btn--ghost" data-testid="see-other-sets" onClick={() => setViewMode('other')}>See other sets</button>
+        <button type="button" className="df-btn df-btn--ghost" data-testid="path-scratch" aria-pressed={state.fromScratch} onClick={() => { setViewMode('scratch'); commit((prev) => (prev.fromScratch ? prev : startScratchState(prev))); }}>Start from scratch</button>
+        {state.fromScratch && <button type="button" className="df-btn df-btn--ghost" data-testid="path-recommended" onClick={() => { setViewMode('set'); commit((prev) => useRecommendedState(prev, rec.recommendedId, topSoftwareId)); }}>Back to the recommended set</button>}
+      </div>
+      <p className="df-hero__note">Changed any part? The live preview updates at once. Nothing is locked until you lock it.</p>
+    </section>
+  );
+
+  const partsBlock = (
+    <section className="df-hero-parts" data-testid="set-parts">
+      <div className="df-hero__parts">
+        <article className="df-part df-part--wide" data-testid="set-part-software">
+          <img src={designRef.thumb} alt={`${designRef.name}: software reference`} loading="eager" />
+          <div><strong>Main screen: {designRef.name}</strong><span>{softwareWhy(topEntry, signal)}</span></div>
+        </article>
+        <article className="df-part df-part--wide" data-testid="set-part-supplement">
+          <img src={card.thumb} alt={`${card.name}: supplement image`} loading="eager" />
+          <div><strong>Artistic supplement: {card.name}</strong><span>{supplementOn ? `${card.feeling} It adds mood and texture, never layout, and it never changes your colors.` : 'Skipped. The software main and your colors still lead.'}</span></div>
+        </article>
+        <article className="df-part" data-testid="set-part-colors">
+          <strong>Five colors</strong>
+          <div className="df-part__swatches">{PRIMARY_ROLES.map((info) => <i key={info.role} style={{ background: state.colors[info.role] }} title={`${info.label}: ${state.colors[info.role]}`} />)}</div>
+          <span>A calm starting palette. Switch any color, lock one, or use your own.</span>
+        </article>
+        <article className="df-part" data-testid="set-part-material">
+          <strong>Material: {materialLabel}</strong>
+          <div className="df-part__texture" style={{ backgroundImage: `url(${texture})` }} />
+          <span>A tactile surface on cards and panels. It changes the preview texture.</span>
+        </article>
+        <article className="df-part" data-testid="set-part-motion">
+          <strong>Motion: {motion.name}</strong>
+          <div className={`df-hero-motion df-motion--${motion.id}${state.reducedMotion ? ' is-reduced' : ''}`} aria-hidden="true"><i /><i /><i /></div>
+          <span>{motion.feeling} It eases tracks and controls in the live preview.</span>
+        </article>
+        <article className="df-part" data-testid="set-part-type">
+          <strong>Type: {typeOption?.name ?? 'Editorial serif headings'}</strong>
+          <div className="df-part__specimen" style={{ fontFamily: typeOption ? fontForText(`${typeOption.id} ${typeOption.name}`) : card.fontFamily }}>Calm evenings</div>
+          <span>Headings and body text in the preview use this type style.</span>
+        </article>
+        <article className="df-part" data-testid="set-part-layout">
+          <strong>Layout: {layoutOption?.name ?? 'Library first with player below'}</strong>
+          <div className="df-part__wire" aria-hidden="true"><i /><i /><i /><b /></div>
+          <span>{layoutOption?.plainEffect ?? 'Album art leads, then tracks, with playback always close.'}</span>
+        </article>
+      </div>
+    </section>
+  );
+
+  const changePanel = (
+    <section className="df-change" data-testid="change-panel">
+      <div className="df-section__head">
+        <h3>Change one part</h3>
+        <p>Pick one part to change. Every other choice stays as it is.</p>
+      </div>
+      <div className="df-cat-chips" role="tablist" aria-label="Part to change">
+        {partCards.map((part) => (
+          <button key={part.key} type="button" role="tab" aria-selected={changePart === part.key} className={`df-chip${changePart === part.key ? ' is-on' : ''}`} data-testid={`change-part-${part.key}`} onClick={() => setChangePart(part.key)}>{part.label}</button>
+        ))}
+      </div>
+      {changePart === 'software' && (
+        <div className="df-part-grid" data-testid="change-software-options">
+          {rankedSoftware.filter((entry) => entry.item.meetsWidthStandard).slice(0, 4).map((entry) => {
+            const item = entry.item;
+            const on = state.designReferenceId === item.id && state.designReferenceRole === 'base';
+            return (
+              <button key={item.id} type="button" className={`df-pick${on ? ' is-selected' : ''}`} data-testid="change-software-option" data-software-id={item.id} onClick={() => commit((prev) => chooseSoftwareState(prev, item))}>
+                <img src={item.thumb} alt={`${item.name} screen`} loading="lazy" />
+                <strong>{item.name}</strong>
+                <span>{softwareWhy(entry, signal)}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {changePart === 'supplement' && (
+        <div className="df-part-grid" data-testid="change-supplement-options">
+          {sortedCards.slice(0, 4).map((item) => {
+            const on = state.selectedAestheticId === item.id && supplementOn;
+            return (
+              <button key={item.id} type="button" className={`df-pick${on ? ' is-selected' : ''}`} data-testid="change-supplement-option" data-aesthetic-id={item.id} onClick={() => chooseAesthetic(item)}>
+                <img src={item.thumb} alt={`${item.name} supplement`} loading="lazy" />
+                <strong>{item.name}</strong>
+                <span>{item.feeling}. Style traits only, never layout or forced colors.</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {changePart === 'colors' && (
+        <div className="df-part-colors">
+          <div className="df-colors-big">{PRIMARY_ROLES.map((info) => <span key={info.role}><i style={{ background: state.colors[info.role] }} /><b>{info.label}</b><em>{state.colors[info.role]}</em></span>)}</div>
+          <p className="df-note">Your five colors, shown large. Change any one in the five-colour selector below, or use this starting palette.</p>
+          {state.colorSource !== 'aesthetic' && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="change-use-recommended-colors" onClick={() => commit((prev) => applyRecommendedColors(prev, card))}>Use the starting palette</button>}
+        </div>
+      )}
+      {changePart === 'motion' && (
+        <div className="df-part-grid df-part-grid--motion">
+          {MOTION_FAMILIES.slice(0, 4).map((item) => (
+            <button key={item.id} type="button" className={`df-pick${state.motionId === item.id ? ' is-selected' : ''}`} data-testid="change-motion-option" data-motion-id={item.id} onClick={() => { commit((prev) => ({ ...prev, motionId: item.id })); playMotion(item.id); }}>
+              <MotionStage motion={item} intensity={item.intensityDefault} reduced={state.reducedMotion} playing={state.motionId === item.id || playingId === item.id} paused={paused} />
+              <strong>{item.name}</strong>
+              <span>{item.feeling}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {changePart === 'imagery' && (
+        <div className="df-part-grid">
+          {IMAGERY_OPTIONS.slice(0, 4).map((option) => (
+            <button key={option.id} type="button" className={`df-pick${state.imageryId === option.id ? ' is-selected' : ''}`} data-testid="change-imagery-option" data-imagery-id={option.id} onClick={() => commit((prev) => ({ ...prev, imageryId: option.id }))}>
+              <img src={option.image} alt={`${option.name} picture`} loading="lazy" />
+              <strong>{option.name}</strong>
+              <span>{option.description}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {['typography', 'layout', 'components', 'material', 'effects', 'sound', 'copyVoice', 'accessibility'].includes(changePart) && (() => {
+        const def = FINE_TUNE_CATEGORIES.find((item) => item.key === changePart);
+        const options = def ? ALL_OPTIONS.filter((item) => item.category === def.libraryCategory).slice(0, 4).map((item) => ({ id: item.id, name: item.name, plainEffect: item.plainEffect, trait: item.distinctTrait, tokens: item.tokens ?? [] })) : [];
+        return (
+          <div className="df-part-grid">
+            {options.map((option) => {
+              const on = state.categoryPicks[changePart] === option.id;
+              return (
+                <button key={option.id} type="button" className={`df-pick${on ? ' is-selected' : ''}`} data-testid={`change-option-${changePart}`} data-option-id={option.id} onClick={() => commit((prev) => ({ ...prev, categoryPicks: { ...prev.categoryPicks, [changePart]: option.id }, categoryCustom: { ...prev.categoryCustom, [changePart]: '' } }))}>
+                  {['typography', 'layout', 'components', 'material', 'effects'].includes(changePart) && <CategoryVisual category={changePart} option={option} />}
+                  <strong>{option.name}</strong>
+                  <span>{option.plainEffect}</span>
+                </button>
+              );
+            })}
+          </div>
+        );
+      })()}
+      <div className="df-hero__actions">
+        <button type="button" className="df-btn df-btn--primary" data-testid="accept-all" data-use-set="true" onClick={applyPatch}>Use this set</button>
+        <button type="button" className="df-btn df-btn--ghost" data-testid="change-back" onClick={() => setViewMode(state.fromScratch ? 'scratch' : 'set')}>{state.fromScratch ? 'Back to from scratch' : 'Back to the set'}</button>
+      </div>
+    </section>
+  );
+
+  const otherSets = (
+    <section className="df-other" data-testid="other-sets">
+      <div className="df-section__head">
+        <h3>Other complete sets</h3>
+        <p>Each one is ready to use as it is. Pick a different main screen and supplement together.</p>
+      </div>
+      <div className="df-other__grid">
+        {altSoftware.map((entry, index) => {
+          const item = entry.item;
+          const sup = altSupplements[index] ?? card;
+          return (
+            <article key={item.id} className="df-pick df-other__card" data-testid="other-set-card">
+              <div className="df-other__pics"><img src={item.thumb} alt={`${item.name} screen`} loading="lazy" /><img src={sup.thumb} alt={`${sup.name} supplement`} loading="lazy" /></div>
+              <strong>{item.name} with {sup.name}</strong>
+              <span>{softwareWhy(entry, signal)}</span>
+              <div className="df-other__swatches">{PRIMARY_ROLES.map((info) => <i key={info.role} style={{ background: sup.baseColors[info.role] }} title={`${info.label}: ${sup.baseColors[info.role]}`} />)}</div>
+              <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="other-set-use" onClick={() => {
+                commit((prev) => {
+                  const next = chooseSoftwareState(prev, item);
+                  const withSup = chooseAestheticState(next, sup);
+                  return { ...withSup, referenceRole: 'base' };
+                });
+                setViewMode('set');
+              }}>Use this set</button>
+            </article>
+          );
+        })}
+      </div>
+      <div className="df-hero__actions">
+        <button type="button" className="df-btn df-btn--ghost" data-testid="other-back" onClick={() => setViewMode('set')}>Back to the recommended set</button>
+        <button type="button" className="df-btn df-btn--ghost" data-testid="other-browse" onClick={() => { setViewMode('browse'); setShowFilters(true); }}>Browse all references</button>
+      </div>
+    </section>
+  );
+
+  const scratchHub = (
+    <section className="df-scratch" data-testid="scratch-hub">
+      <div className="df-section__head">
+        <h3>Start from scratch</h3>
+        <p>Every part is open here. Pick any one, or leave it blank. No preset is required.</p>
+      </div>
+      <p className="df-note" data-testid="scratch-note">From scratch: no preset world is chosen. Pick only what you want, or leave parts blank for Vortex to suggest.</p>
+      <div className="df-scratch__grid">
+        <button type="button" className="df-scratch__tile" data-testid="scratch-pick-colors" onClick={() => document.querySelector('[data-testid="five-color-selector"]')?.scrollIntoView({ behavior: 'smooth' })}>
+          <span className="df-scratch__vis df-scratch__vis--swatches">{PRIMARY_ROLES.map((info) => <i key={info.role} style={{ background: state.colors[info.role] }} />)}</span>
+          <strong>Five colors</strong><em>Big swatches. Pick each one, lock it, or keep your own.</em>
+        </button>
+        <button type="button" className="df-scratch__tile" data-testid="scratch-pick-software" onClick={() => { setChangePart('software'); setViewMode('change'); }}>
+          <img src={designRef.thumb} alt={`${designRef.name} reference`} loading="lazy" />
+          <strong>Software reference</strong><em>Real screens for layout, navigation and density. {designRef.name} is suggested first.</em>
+        </button>
+        <button type="button" className="df-scratch__tile" data-testid="scratch-pick-supplement" onClick={() => { setChangePart('supplement'); setViewMode('change'); }}>
+          <img src={card.thumb} alt={`${card.name} supplement`} loading="lazy" />
+          <strong>Style or aesthetic</strong><em>Real art pictures for mood, texture and colour. {card.name} is suggested first.</em>
+        </button>
+        <button type="button" className="df-scratch__tile" data-testid="scratch-pick-motion" onClick={() => document.querySelector('[data-testid="motion-selector"]')?.scrollIntoView({ behavior: 'smooth' })}>
+          <span className={`df-scratch__vis df-hero-motion df-motion--${motion.id}`} aria-hidden="true"><i /><i /><i /></span>
+          <strong>Animation and motion</strong><em>Watch each one move the same product rows. {motion.name} is suggested first.</em>
+        </button>
+        {FINE_TUNE_CATEGORIES.filter((c) => !['libraries'].includes(c.key)).map((category) => {
+          const first = ALL_OPTIONS.find((item) => item.category === category.libraryCategory);
+          const opt = first ? { id: first.id, name: first.name, plainEffect: first.plainEffect, trait: first.distinctTrait, tokens: first.tokens ?? [] } : null;
+          return (
+            <button key={category.key} type="button" className="df-scratch__tile" data-testid={`scratch-pick-${category.key}`} onClick={() => { setChangePart(category.key); setViewMode('change'); }}>
+              {opt && ['typography', 'layout', 'components', 'material', 'effects'].includes(category.key) ? <CategoryVisual category={category.key} option={opt} /> : <span className="df-scratch__vis df-scratch__vis--word">{category.label}</span>}
+              <strong>{category.label}</strong><em>{category.question}</em>
+            </button>
+          );
+        })}
+        <button type="button" className="df-scratch__tile" data-testid="scratch-pick-imagery" onClick={() => { setChangePart('imagery'); setViewMode('change'); }}>
+          <img src={imagery.image} alt={`${imagery.name} picture style`} loading="lazy" />
+          <strong>Picture style</strong><em>Real licensed pictures. {imagery.name} is suggested first.</em>
+        </button>
+      </div>
+    </section>
+  );
+
   return (
     <section className="df" data-testid="direction-studio">
       <div className="df-top">
         <div>
           <h2 className="df-title">What should it feel like?</h2>
-          <p className="df-why" data-testid="aesthetic-why">{rec.why}</p>
+          <p className="df-subtitle">One set is already picked for your idea. Use it, change one part, or start from scratch.</p>
         </div>
         <div className="df-top__actions">
           <button type="button" className="df-btn df-btn--ghost" data-testid="design-undo" onClick={undo} disabled={!history.length}>Undo</button>
-          <button type="button" className="df-btn df-btn--primary" data-testid="accept-all" onClick={applyPatch}>Use this look</button>
         </div>
       </div>
 
-      <div className="df-path" role="group" aria-label="How to choose" data-testid="path-switch">
-        <button type="button" className={`df-path__btn${!state.fromScratch ? ' is-on' : ''}`} data-testid="path-recommended" aria-pressed={!state.fromScratch} onClick={() => commit((prev) => useRecommendedState(prev, rec.recommendedId, topSoftwareId))}>
-          <strong>Recommended</strong><span>Fast: start with a good bundle, then change any part.</span>
-        </button>
-        <button type="button" className={`df-path__btn${state.fromScratch ? ' is-on' : ''}`} data-testid="path-scratch" aria-pressed={state.fromScratch} onClick={() => commit((prev) => (prev.fromScratch ? { ...prev, fromScratch: false, scratchWorldChosen: true } : startScratchState(prev)))}>
-          <strong>Start from scratch</strong><span>Full control: pick every part yourself, no preset needed.</span>
-        </button>
-        {state.fromScratch && <span className="df-path__note" data-testid="scratch-note">From scratch: no preset world is chosen. Pick only what you want, or leave parts blank for Vortex to suggest.</span>}
-      </div>
-
       <div className="df-layout">
+        {hero}
+        {/* Live preview: same content always */}
+        <aside className="df-side" data-testid="design-preview">
+          <div className="df-preview-head">
+            <div>
+              <h3>Live preview</h3>
+              <p>Same album, same words. Only the design changes.</p>
+            </div>
+            <div className="df-toggle" role="group" aria-label="Preview width">
+              <button type="button" className={`df-chip${device === 'desktop' ? ' is-on' : ''}`} data-testid="preview-device-desktop" onClick={() => setDevice('desktop')}>Desktop</button>
+              <button type="button" className={`df-chip${device === 'phone' ? ' is-on' : ''}`} data-testid="preview-device-phone" onClick={() => setDevice('phone')}>Phone</button>
+            </div>
+          </div>
+          <div className="df-row df-state-row" role="group" aria-label="Preview state">
+            {PREVIEW_STATES.map((item) => (
+              <button key={item.id} type="button" className={`df-chip${previewState === item.id ? ' is-on' : ''}`} data-testid={`preview-state-${item.id}`} onClick={() => setPreviewState(item.id)}>{item.label}</button>
+            ))}
+            <button type="button" className={`df-chip${compare ? ' is-on' : ''}`} data-testid="preview-compare" aria-pressed={compare} onClick={() => setCompare((value) => !value)}>Before / After</button>
+          </div>
+          <ProductPreview
+            key={`${motion.id}-${playMap[motion.id] ?? 0}-${previewState}-${device}-${compare ? 'c' : 's'}-${state.reducedMotion ? 'r' : 'f'}`}
+            colors={state.colors}
+            card={card}
+            motion={motion}
+            intensity={state.motionIntensity}
+            reduced={state.reducedMotion}
+            device={device}
+            state={previewState}
+            imagery={imagery}
+            texture={texture}
+            compareBefore={compare ? { colors: baselineColors, card: baselineCard, label: `Before (${baselineCard.name})` } : null}
+            playKey={playMap[motion.id] ?? 0}
+            paused={paused && playingId === motion.id}
+            changed={changed}
+            picks={state.categoryPicks}
+          />
+          <ul className="df-recipe" data-testid="design-recipe">
+            <li data-testid="recipe-path"><span>Path</span><strong>{state.fromScratch ? 'From scratch (no preset)' : 'Recommended'}</strong></li>
+            <li data-testid="recipe-design-ref" data-changed={changed.includes('software') ? 'true' : undefined}><span>Main software</span><strong>{softwareActive ? `${designRef.name} (${state.designReferenceRole}${state.softwareLocked && state.designReferenceRole === 'base' ? ', locked' : ''})` : 'None chosen'}</strong></li>
+            <li data-testid="recipe-inspiration-ref" data-changed={changed.includes('aesthetic') ? 'true' : undefined}><span>Supplement</span><strong>{state.referenceRole === 'blank' || (state.fromScratch && !state.scratchWorldChosen) ? 'None chosen' : `${card.name} (${state.referenceRole})`}</strong></li>
+            <li data-changed={changed.includes('colors') || changed.includes('template') ? 'true' : undefined}><span>Colors</span><strong>{state.templateName ? `${state.templateName}` : state.colorSourceLabel}{state.lockedRoles.length ? `, ${state.lockedRoles.length} locked` : ''}</strong></li>
+            <li data-changed={changed.includes('motion') ? 'true' : undefined}><span>Motion</span><strong>{motion.name}, {state.reducedMotion ? 'reduced' : `${state.motionIntensity}%`}</strong></li>
+            <li data-changed={changed.includes('imagery') ? 'true' : undefined}><span>Picture</span><strong>{imagery.name}</strong></li>
+            {FINE_TUNE_CATEGORIES.filter((category) => state.categoryPicks[category.key] || state.categoryCustom[category.key]).map((category) => (
+              <li key={category.key} data-changed="true"><span>{category.label}</span><strong>{state.categoryCustom[category.key] || optionFor(state.categoryPicks[category.key])?.name}</strong></li>
+            ))}
+          </ul>
+          <p className="df-note" data-testid="preview-changed">{changed.length > 0 ? `Changed from the starting look: ${changed.map((item) => item.replace('template', 'saved template')).join(', ')}.` : 'No changes yet from the starting look.'}</p>
+        </aside>
+
+        {partsBlock}
         <div className="df-main">
+          {(viewMode === 'other' || viewMode === 'browse' || viewMode === 'scratch') && (<>
           {/* 1. Software references are the MAIN suggestions. Art is a supplement that comes after. */}
           <section className="df-section" data-testid="software-main-section">
             <div className="df-section__head df-section__head--row">
@@ -488,7 +824,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                 <p>Real software screens are the main suggestions. They teach layout, navigation and density. They are inspiration only and never exported.</p>
               </div>
               <div className="df-row df-browse-row">
-                <button type="button" className={`df-btn df-btn--ghost df-btn--sm${showFilters ? ' is-on' : ''}`} data-testid="browse-more" aria-expanded={showFilters} aria-controls="df-filters" onClick={() => setShowFilters((value) => !value)}>{showFilters ? 'Hide search and filters' : 'Browse more'}</button>
+                <button type="button" className={`df-btn df-btn--ghost df-btn--sm${showFilters ? ' is-on' : ''}`} data-testid="browse-more" aria-expanded={showFilters} aria-controls="df-filters" onClick={() => { setShowFilters((value) => !value); setViewMode('browse'); }}>{showFilters ? 'Hide search and filters' : 'Browse more'}</button>
                 {onOpenLibrary && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="open-library" onClick={onOpenLibrary}>See all styles and references</button>}
               </div>
             </div>
@@ -669,7 +1005,12 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               <p className="df-note" data-testid="rejected-list">Not for you: {state.rejectedAesthetics.map((id) => aestheticById(id).name).join(', ')}. They stay out of the list until you bring them back. <button type="button" className="df-link" onClick={() => commit((prev) => ({ ...prev, rejectedAesthetics: [] }))}>Bring all back</button></p>
             )}
           </section>
+          </>)}
+          {viewMode === 'other' && otherSets}
+          {viewMode === 'change' && changePanel}
+          {viewMode === 'scratch' && scratchHub}
 
+          {viewMode !== 'change' && (<>
           {/* 2. Five-color selector: style traits never force these colours */}
           <div className="df-recommend" data-testid="recommended-colors">
             <div className="df-recommend__head">
@@ -853,58 +1194,12 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               </div>
             )}
           </section>
+          </>)}
         </div>
 
-        {/* Live preview: same content always */}
-        <aside className="df-side" data-testid="design-preview">
-          <div className="df-preview-head">
-            <div>
-              <h3>Live preview</h3>
-              <p>Same album, same words. Only the design changes.</p>
-            </div>
-            <div className="df-toggle" role="group" aria-label="Preview width">
-              <button type="button" className={`df-chip${device === 'desktop' ? ' is-on' : ''}`} data-testid="preview-device-desktop" onClick={() => setDevice('desktop')}>Desktop</button>
-              <button type="button" className={`df-chip${device === 'phone' ? ' is-on' : ''}`} data-testid="preview-device-phone" onClick={() => setDevice('phone')}>Phone</button>
-            </div>
-          </div>
-          <div className="df-row df-state-row" role="group" aria-label="Preview state">
-            {PREVIEW_STATES.map((item) => (
-              <button key={item.id} type="button" className={`df-chip${previewState === item.id ? ' is-on' : ''}`} data-testid={`preview-state-${item.id}`} onClick={() => setPreviewState(item.id)}>{item.label}</button>
-            ))}
-            <button type="button" className={`df-chip${compare ? ' is-on' : ''}`} data-testid="preview-compare" aria-pressed={compare} onClick={() => setCompare((value) => !value)}>Before / After</button>
-          </div>
-          <ProductPreview
-            key={`${motion.id}-${playMap[motion.id] ?? 0}-${previewState}-${device}-${compare ? 'c' : 's'}-${state.reducedMotion ? 'r' : 'f'}`}
-            colors={state.colors}
-            card={card}
-            motion={motion}
-            intensity={state.motionIntensity}
-            reduced={state.reducedMotion}
-            device={device}
-            state={previewState}
-            imagery={imagery}
-            texture={texture}
-            compareBefore={compare ? { colors: baselineColors, card: baselineCard, label: `Before (${baselineCard.name})` } : null}
-            playKey={playMap[motion.id] ?? 0}
-            paused={paused && playingId === motion.id}
-            changed={changed}
-          />
-          <ul className="df-recipe" data-testid="design-recipe">
-            <li data-testid="recipe-path"><span>Path</span><strong>{state.fromScratch ? 'From scratch (no preset)' : 'Recommended'}</strong></li>
-            <li data-testid="recipe-design-ref" data-changed={changed.includes('software') ? 'true' : undefined}><span>Main software</span><strong>{softwareActive ? `${designRef.name} (${state.designReferenceRole}${state.softwareLocked && state.designReferenceRole === 'base' ? ', locked' : ''})` : 'None chosen'}</strong></li>
-            <li data-testid="recipe-inspiration-ref" data-changed={changed.includes('aesthetic') ? 'true' : undefined}><span>Supplement</span><strong>{state.referenceRole === 'blank' || (state.fromScratch && !state.scratchWorldChosen) ? 'None chosen' : `${card.name} (${state.referenceRole})`}</strong></li>
-            <li data-changed={changed.includes('colors') || changed.includes('template') ? 'true' : undefined}><span>Colors</span><strong>{state.templateName ? `${state.templateName}` : state.colorSourceLabel}{state.lockedRoles.length ? `, ${state.lockedRoles.length} locked` : ''}</strong></li>
-            <li data-changed={changed.includes('motion') ? 'true' : undefined}><span>Motion</span><strong>{motion.name}, {state.reducedMotion ? 'reduced' : `${state.motionIntensity}%`}</strong></li>
-            <li data-changed={changed.includes('imagery') ? 'true' : undefined}><span>Picture</span><strong>{imagery.name}</strong></li>
-            {FINE_TUNE_CATEGORIES.filter((category) => state.categoryPicks[category.key] || state.categoryCustom[category.key]).map((category) => (
-              <li key={category.key} data-changed="true"><span>{category.label}</span><strong>{state.categoryCustom[category.key] || optionFor(state.categoryPicks[category.key])?.name}</strong></li>
-            ))}
-          </ul>
-          <p className="df-note" data-testid="preview-changed">{changed.length > 0 ? `Changed from the starting look: ${changed.map((item) => item.replace('template', 'saved template')).join(', ')}.` : 'No changes yet from the starting look.'}</p>
-        </aside>
       </div>
 
-      <button type="button" className={`df-preview-fab${inColors ? ' is-hidden' : ''}`} data-testid="mobile-preview-toggle" onClick={() => setMobilePreview(true)}>Preview my look</button>
+      <button type="button" className="df-preview-fab" data-testid="mobile-preview-toggle" onClick={() => setMobilePreview(true)}>Preview my look</button>
       {mobilePreview && (
         <div className="df-mobile-preview" role="dialog" aria-modal="true" aria-label="Live preview" data-testid="mobile-preview">
           <div className="df-mobile-preview__panel">
@@ -927,6 +1222,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               playKey={playMap[motion.id] ?? 0}
               paused={paused && playingId === motion.id}
               changed={changed}
+              picks={state.categoryPicks}
             />
           </div>
         </div>

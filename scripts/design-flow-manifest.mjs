@@ -12,7 +12,12 @@ const IDEA = 'a private galaxy music library for calm evenings';
 const commit = execSync('git rev-parse HEAD', { cwd: root }).toString().trim();
 const rule = (file) => {
   if (/software-painting-custom/.test(file)) return 'Amendment row 3 software main plus painting supplement with custom palette';
-  if (/look-open|p2-opening|first-view/.test(file)) return 'Amendment row 1 opening: software main first, then supplements';
+  if (/p3-opening|look-open/.test(file)) return 'Third row 1 recommended set first view with preview and Use this set';
+  if (/p3-change/.test(file)) return 'Third row Change one part';
+  if (/p3-other-sets/.test(file)) return 'Third row See other sets';
+  if (/p3-scratch|path-scratch/.test(file)) return 'Third row Start from scratch selectors';
+  if (/p3-preview-end/.test(file)) return 'Third row Galaxy preview end result';
+  if (/p2-opening|first-view/.test(file)) return 'Amendment row 1 opening: software main first, then supplements';
   if (/software-browse/.test(file)) return 'Amendment row 2 browse and search over recovered software';
   if (/worlds-rights/.test(file)) return 'Amendment row 1 card labels and rights tiers';
   if (/p2-scratch|path-scratch/.test(file)) return 'Amendment row 4 from scratch path, no preset required';
@@ -28,6 +33,11 @@ const rule = (file) => {
   return 'Section 8 required state';
 };
 const state = (file) => {
+  if (/p3-opening|look-open/.test(file)) return 'opening: one recommended set selected, Use this set visible, preview beside/under it';
+  if (/p3-change/.test(file)) return 'Change one part open with visual choices';
+  if (/p3-other-sets/.test(file)) return 'See other sets: alternative complete sets';
+  if (/p3-scratch/.test(file)) return 'Start from scratch hub with every selector';
+  if (/p3-preview-end/.test(file)) return 'Galaxy music library preview end result';
   if (/software-painting-custom/.test(file)) return 'software main, painting supplement, custom colours locked in preview';
   if (/software-browse/.test(file)) return 'browse all recovered software references, narrow labelled separately';
   if (/look-open|p2-opening/.test(file)) return 'opening: top ranked software main selected, supplements below';
