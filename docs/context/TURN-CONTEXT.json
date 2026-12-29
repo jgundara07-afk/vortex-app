@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T05:23:53.662Z",
+  "generatedAt": "2026-12-29T07:05:00.000Z",
   "purpose": "Startup context packet for Vortex remaining turns. Workers start here plus only the active row sections cited. Full-spec rereads need a logged reason.",
-  "vortexAppHead": "bcf3281264b4796ee6361107c0f39ac2e3321868",
-  "vortexAppHeadShort": "bcf3281",
-  "vaultHead": "cae212e512b38d5f646cedd01367e35f1d849e81",
+  "vortexAppHead": "638b02422135d7613880a432f820f820e6ee8adb",
+  "vortexAppHeadShort": "638b024",
+  "vaultHead": "5f075604db34c1c429dcdddbb32f4edc674d135a",
   "vaultActiveDeltaCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
   "baselineSerial": {
     "note": "R4 merged-main baseline used for rows-closed-per-hour comparison.",
@@ -258,7 +258,7 @@
     "V14-A07 PASS (R3) \u2014 prompt compiles >12k chars with PRD, developer prompt, tokens, references, anti-slop, acceptance; tests/v14-a07-prompt.test.ts.",
     "V14-A08 PASS with disclosed live-vision limit (R3) \u2014 five PNGs, manifest, REFERENCES.md, vision-first/unavailable text; tests/v14-a08-reference-pack.test.ts.",
     "V14-A11 PASS with disclosed local-preview limit e3a0251 \u2014 iteration dump/chips/Now-Next-Later/before-after/Keep/Send back/Undo/history; tests/v14-a11-iteration.test.ts 3/3; screenshots a11 1440/375 + A15.",
-    "V14-A14 PASS (contrast limit lifted) adcec70/fd34a67 \u2014 check:contrast exit 0 (legacy 22 screens min 4.63:1 + V14 20 screens min 4.87:1); typecheck/lint/build/full suite 80/642 green; chromium 8/8, firefox 8/8; webkit partial (VM shim); e2e command does not pass WebKit in this VM.",
+    "V14-A14 PASS with disclosed VM-library limit 638b024 \u2014 typecheck/lint/build exit 0; 83 files / 651 tests; full npm run test:e2e exit 0 24/24 (Chromium 8/8, Firefox 8/8, WebKit 8/8; verifier reran 24/24); contrast exit 0; oracles 38/31/23/20, manifest 679/679; WebKit libs staged in /tmp/pwlibs; R5 Firefox 5/8 keyboard race fixed.",
     "V14-A15 PASS with disclosed automated limit cea2024/adcec70 \u2014 30 screenshots (10 screens x 1440/768/375), focus-visible/reduced-motion, aria/alt, 150% text scaling probe, real Chromium/Firefox e2e; no human pixel-overlap audit.",
     "V14-A16 PASS with disclosed VM limit (R3) \u2014 secret scan, no destructive git, project scope, snapshot/Undo/stop tests; tests/v14-a16-security.test.ts.",
     "R2-01 PARTIAL \u2014 carried; exact gap unchanged until live/window proof.",
@@ -281,7 +281,8 @@
     "Vault rules: pull before write, commit as agent(Freebuff): what changed, never move/rename/delete folders, append dated updates, no secrets.",
     "R6 speed targets: lane tests/screenshots default to cached wrappers with pre-warm at lane start; Lane V starts from the first row evidence packet; full npm run test:e2e must exit 0 across Chromium, Firefox and WebKit; fonts bundle locally.",
     "R6 e2e: npm run test:e2e exits 0 across all three engines (24/24) using bundled local fonts and staged /tmp/pwlibs WebKit libraries; no engine quarantine needed.",
-    "R6 Windows live proof packet: docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1 cover A01, A02, A09, A10, A12, A13 in one sitting; no secrets; rows stay PARTIAL until live artifacts are reviewed."
+    "R6 Windows live proof packet: docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1 cover A01, A02, A09, A10, A12, A13 in one sitting; no secrets; rows stay PARTIAL until live artifacts are reviewed.",
+    "R7 docs truth: REPORT-V14.md and V14-ACCEPTANCE.md carry one truth with today evidence; A14 PASS with disclosed VM-library /tmp/pwlibs limit and full e2e 24/24; A13 stays PARTIAL with Linux install + virtual-display Electron window only; guard test bans known-stale phrases."
   ],
   "lanes": [
     {
@@ -480,7 +481,7 @@
       },
       {
         "command": "npx vitest run",
-        "measuredRuntime": "~70s for 80 files / 642 tests (R5 merged main)"
+        "measuredRuntime": "~90s for 83 files / 651 tests (R6 merged main)"
       },
       {
         "command": "npx vitest run tests/<file>.test.ts",
@@ -488,7 +489,7 @@
       },
       {
         "command": "npm run test:e2e",
-        "measuredRuntime": "Chromium 8/8 ~50s; Firefox 8/8 ~2.1m; WebKit needs /tmp/pwlibs EGL/TLS and remains partial in VM"
+        "measuredRuntime": "all 3 engines 24/24 ~3.0m exit 0 R6; needs /tmp/pwlibs in this VM"
       },
       {
         "command": "npm run check:contrast",
@@ -624,16 +625,16 @@
       "vite build (~10s)",
       "Chromium e2e 8 tests (~50s)",
       "Firefox e2e 8 tests (~2.1m)",
-      "WebKit e2e flaky/blocked by VM EGL/TLS shim",
       "npm run check:contrast (~30s both audits)",
-      "incremental oracle cold run/--probe (~45s under lane load)"
+      "incremental oracle cold run/--probe (~45s under lane load)",
+      "WebKit e2e 8/8 ~50s with /tmp/pwlibs staged; full 3-engine 24/24 ~3.0m exit 0 R6"
     ],
     "runtimes": {}
   },
   "evidenceIndex": {
     "latestCheckpoint": "docs/design-library/SWARM-CHECKPOINT-R6.md",
     "latestVerifier": "docs/design-library/VERIFIER-R6-FINAL-CONCURRENT.md (plus VERIFIER-R6-SPEED-CONCURRENT.md)",
-    "acceptance": "docs/v14/V14-ACCEPTANCE.md (R5: 11 PASS / 5 PARTIAL / 0 FAIL of 16; slices 0/7 complete)",
+    "acceptance": "docs/v14/V14-ACCEPTANCE.md (R7 truth audit: 11 PASS / 5 PARTIAL / 0 FAIL of 16; slices 0/7 complete; A13/A14 restated; guard tests/v14-report-truth.test.ts)",
     "report": "docs/REPORT-V14.md",
     "manifest": "docs/design-library/count-manifest.json (728 raw, quality-gated 679/679, references 200/200)",
     "screenshotOracle": "docs/design-library/swarm-r4-screenshots-oracle.json (12/12 unique hashes, exact 1440/375 dimensions)",
@@ -657,7 +658,9 @@
     "r6A10StubRun": "docs/v14/screenshots/a10-stub-run-1440x900.png; docs/v14/screenshots/a10-stub-run-375x812.png; docs/v14/A10-STUB-RUN.md; no live run, A10 stays PARTIAL",
     "r6FullE2E": "npm run test:e2e exit 0: 24 passed (Chromium 8/8, Firefox 8/8, WebKit 8/8); fonts bundled under public/fonts; WebKit VM libs staged in /tmp/pwlibs; Firefox keyboard race fixed in src/App.tsx; docs/v14/R6-E2E-FONTS.md",
     "windowsLiveProofPacket": "docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1; one Windows sitting for A01/A02/A09/A10/A12/A13; expected screenshots and artifacts in docs/v14/live-proof/windows-<timestamp>; A02/A09/A10/A12/A13 stay PARTIAL until artifacts reviewed",
-    "r6EfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R6.md: all nine fields, targets all MET; post-warm cache tests 100% (12/12), screenshots 100% (2/2), warm-up misses 9+2 separate; verifier concurrent rows 4, end-loaded 0"
+    "r6EfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R6.md: all nine fields, targets all MET; post-warm cache tests 100% (12/12), screenshots 100% (2/2), warm-up misses 9+2 separate; verifier concurrent rows 4, end-loaded 0",
+    "r7DocsTruth": "REPORT-V14.md + V14-ACCEPTANCE.md audited line by line; guard tests/v14-report-truth.test.ts fails on known-stale phrases; both mirrored to The-Valut Freebuff messages/Vortex; vault hash in vaultHead",
+    "r7LiveProofReview": "scripts/review-windows-live-proof.mjs + docs/v14/LIVE-PROOF-REVIEW.md; checks Windows zip artifacts, PNG sizes, RESULT lines, prints A02/A09/A10/A12/A13 CLOSED/PARTIAL/FAIL; synthetic fixture test pending row commit"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
@@ -710,5 +713,6 @@
     "hitRateRule": "Report post-warm-up hits and warm-up misses separately; misses are never counted as hits. Verifier Lane V starts from the first row evidence packet of the turn.",
     "hitRateTarget": 0.6,
     "verifierStart": "first row evidence packet, concurrent with builder lanes"
-  }
+  },
+  "vaultHeadShort": "5f07560"
 }

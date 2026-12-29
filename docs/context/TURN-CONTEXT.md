@@ -1,10 +1,10 @@
-# Turn context packet — Vortex R6
+# Turn context packet — Vortex R7
 
 Machine-readable source: `docs/context/TURN-CONTEXT.json` (schema 1). Workers start from this packet plus only the cited row sections. Full-spec rereads need a logged reason in the receipt.
 
 ## Heads and active delta
 
-- vortex-app HEAD: `bcf3281` (R6 rows through Windows packet, verifier addenda, lint repair; docs receipt/checkpoint commit follows).
+- vortex-app HEAD: `638b024` (R6 docs receipt/checkpoint); R7 docs-truth and live-proof reviewer rows follow.
 - Vault HEAD at R5 push: `cae212e`; active binding delta commit `bf57e37`.
 - Binding: `Freebuff messages/Vortex/DELTA-TURN-SPEED.md` sections 1-8 + acceptance (`CONTEXT-1`, `LANES-2`, `GENERATORS-3`, `CACHE-4`, `INCR-ORACLE-4`, `FAIL-FAST-5`, `VERIFIER-6`, `RECEIPT-7`, `DELTA-ACCEPT`).
 - Folded/settled: `DELTA-REVIEW-R3-V14.md` (`1d8f8b9`).
@@ -94,3 +94,5 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 2. Read full specs only for contradiction/missing provenance/verifier challenge; log reason in receipt.
 3. Restate active rows, denominators, files, tests, screenshots, unknowns and stop condition only.
 4. If a field is stale, fix the packet in the same row commit and name the stale field.
+
+- R7 docs truth: REPORT-V14.md and V14-ACCEPTANCE.md agree on 11 PASS / 5 PARTIAL / 0 FAIL, 83 files / 651 tests, full e2e 24/24; guard tests/v14-report-truth.test.ts; vault hash in TURN-CONTEXT.json vaultHead.
