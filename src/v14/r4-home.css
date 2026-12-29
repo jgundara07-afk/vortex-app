@@ -1,0 +1,49 @@
+/* V14-A01 Home screen inside the window shell. Calm surface, muted purple accent. */
+.v14-home {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+.v14-home__hero {
+  display: grid;
+  gap: 10px;
+  padding: 28px 28px 26px;
+  border: 1px solid #2d2a3d;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #171522 0%, #12111b 62%, #1d1830 100%);
+}
+.v14-home__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #8b5cf6;
+  color: #120d1f;
+  font: 700 19px/1 ui-sans-serif, system-ui, sans-serif;
+}
+.v14-home__eyebrow {
+  margin: 0;
+  color: #b9a2e8;
+  font: 600 11px/1.2 ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.v14-home__start {
+  min-width: 190px;
+  background: #7c4ddb;
+  border-color: #9b74ef;
+  color: #f7f4ff;
+}
+.v14-home__start:hover {
+  background: #8b5cf6;
+}
+.v14-home__recent {
+  margin-top: 28px;
+}
+@media (max-width: 480px) {
+  .v14-home { padding: 24px 14px 48px; }
+  .v14-home__hero { padding: 20px 16px; }
+  .v14-home__start { width: 100%; }
+}

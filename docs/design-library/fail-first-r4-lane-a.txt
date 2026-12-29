@@ -1,0 +1,10 @@
+R4 Lane A fail-first record (baseline main 0896b3a)
+
+Row A01 before implementation:
+- Home had no data-testid="v14-home", no data-testid="v14-home-start", no data-testid="v14-home-recent", no "Home · Vortex 14" eyebrow.
+- Primary button said "Start a new idea" with no aria-label="Start a new build".
+- tests/v14-a01-home.test.ts fails on baseline: data-testid="v14-home" absent, start aria-label absent, recent wrapper absent.
+
+Row reference health before implementation:
+- blind-check.json has per-archetype data, but no readable per-archetype report file and contact sheet uses a near-cream 244/244/244 surface so cream previews sit low-contrast.
+- Ambiguous skeletons (civic-wayfinding, hardware-panel, film-title-card, exhibition-poster) use weak silhouettes; strengthen them and rerun full 200 blind check.
