@@ -9,6 +9,7 @@ import { buildPixel16Bit } from '../compiler/packs/style/pixel16bit.ts';
 import { buildAllCurrentOptions } from './current.ts';
 import { buildReferenceRecords } from './slice3References.ts';
 import type { DesignOption } from './schema.ts';
+import { contrastRatio } from './slice4Palettes.ts';
 
 export type DirectionTier = 'Safe' | 'Bold' | 'Wild';
 export const NOVEL_COMPOSITION_ID = 'novel-composition';
@@ -62,6 +63,8 @@ export interface VisualPreviewModel {
   texture: string;
   motion: string;
   summary: string;
+  contrast: { inkOnGround: number; inkOnSurface: number; softOnSurface: number; ctaTextOnAccent: number };
+  ctaText?: string;
 }
 
 export interface DirectionModel {
@@ -316,14 +319,28 @@ function pickToken(design: ReturnType<typeof designForPack>, candidates: string[
   return design.tokens[fallbackIndex % design.tokens.length]?.hex ?? '#000000';
 }
 
+function contrastSafeText(candidates: string[], backgrounds: string[]): string {
+  let best = candidates.find((hex) => backgrounds.every((bg) => contrastRatio(hex, bg) >= 4.5));
+  if (best) return best;
+  let bestScore = -1;
+  for (const hex of candidates) {
+    const score = Math.min(...backgrounds.map((bg) => contrastRatio(hex, bg)));
+    if (score > bestScore) { bestScore = score; best = hex; }
+  }
+  return best ?? '#111111';
+}
+
 function tokensForPack(packId: string) {
   const design = designForPack(packId);
   const ground = pickToken(design, ['ground', 'beige-ground', 'paper'], 0);
   const surface = pickToken(design, ['surface', 'beige-surface', 'raised'], 1);
-  const ink = pickToken(design, ['ink'], 2);
-  const soft = pickToken(design, ['soft'], 3);
+  const rawInk = pickToken(design, ['ink'], 2);
+  const rawSoft = pickToken(design, ['soft'], 3);
   const accent = pickToken(design, ['accent', 'red-deep', 'amber', 'signal', 'coral', 'clay', 'red'], 4);
   const line = pickToken(design, ['line'], 5);
+  const candidates = [rawInk, rawSoft, '#111111', '#FFFFFF', ...design.tokens.map((token) => token.hex)];
+  const ink = contrastSafeText([rawInk, ...candidates], [ground, surface]);
+  const soft = contrastSafeText([rawSoft, ink, ...candidates], [ground, surface]);
   return { ground, surface, ink, soft, accent, line, swatches: [ground, surface, ink, soft, accent, line] };
 }
 
@@ -387,6 +404,13 @@ function productTitleFor(input: DirectionStudioInput, archetype: PreviewArchetyp
 function makePreview(archetype: PreviewArchetype, tier: DirectionTier, packId: string, name: string, content: PreviewContent, summary: string): VisualPreviewModel {
   const design = designForPack(packId);
   const tokens = tokensForPack(packId);
+  const ctaText = contrastSafeText([tokens.ground, '#FFFFFF', tokens.ink, '#111111'], [tokens.accent]);
+  const contrast = {
+    inkOnGround: Number(contrastRatio(tokens.ink, tokens.ground).toFixed(2)),
+    inkOnSurface: Number(contrastRatio(tokens.ink, tokens.surface).toFixed(2)),
+    softOnSurface: Number(contrastRatio(tokens.soft, tokens.surface).toFixed(2)),
+    ctaTextOnAccent: Number(contrastRatio(ctaText, tokens.accent).toFixed(2)),
+  };
   const { borderWidth, radius } = borderFor(packId);
   const geometry = geometryFor(packId);
   const display = design.typography.find((role) => /display|heading/i.test(role.role)) ?? design.typography[0];
@@ -410,6 +434,8 @@ function makePreview(archetype: PreviewArchetype, tier: DirectionTier, packId: s
     texture: geometry === 'pixel' ? 'dither pixels' : geometry === 'brutal' ? 'heavy rule' : /paper|handmade|editorial/.test(packId) ? 'paper grain' : 'flat surface',
     motion: design.motion[0] ?? 'quiet state transition',
     summary,
+    contrast,
+    ctaText,
   };
 }
 
@@ -475,14 +501,20 @@ function buildDirectionsForInput(input: DirectionStudioInput): { directions: Dir
       : index === 1
         ? `Bolder identity inside the same signals: ${name} pushes the layout and material contrast without breaking a ban.`
         : `One surprising accent influence: ${name} adds a distinct visual voice while staying constraint-valid and buildable.`;
-    const genericTradeoff = index === 0 ? 'Safest and quickest to build; least surprising visually.' : index === 1 ? 'More distinctive, but needs a quick readability pass at 375px.' : 'Most distinctive, but takes the longest to stabilise across screens.';
+    const genericTradeoff = index === 0 ? 'Safest and quickest to build; least surprising visually.' : index === 1 ? 'More distinctive and stronger contrast, but needs a quick readability pass at 375px.' : 'Most distinctive, but takes the longest to stabilise across screens and needs the boldest review pass.';
+    const wrongTierTradeoff = (tierName: DirectionTier, text: string) => tierName === 'Bold'
+      ? /safest|quickest|least surprising|least memorable/i.test(text)
+      : tierName === 'Safe'
+        ? /most distinctive|surprising accent/i.test(text)
+        : /safest|quickest|least surprising/i.test(text);
     const leaksBan = (text: string) => bans.some((ban) => ban.trim() && text.toLowerCase().includes(ban.trim().toLowerCase()));
     const rawSummary = builtDir?.summary ?? design.aestheticSummary;
     const rawReason = genericReason;
     const rawTradeoff = builtDir?.tradeoff ?? genericTradeoff;
     const summary = leaksBan(rawSummary) ? `A coherent ${tier} direction for this brief.` : rawSummary;
     const reason = leaksBan(rawReason) ? genericReason : rawReason;
-    const tradeoff = leaksBan(rawTradeoff) ? genericTradeoff : rawTradeoff;
+    const cleanTradeoff = wrongTierTradeoff(tier, rawTradeoff) ? genericTradeoff : rawTradeoff;
+    const tradeoff = `${tier} tier — ${leaksBan(cleanTradeoff) ? genericTradeoff : cleanTradeoff}`;
     return {
       id: `${packId}-${tier.toLowerCase()}`,
       tier,
@@ -506,6 +538,16 @@ function buildDirectionsForInput(input: DirectionStudioInput): { directions: Dir
     };
   });
   return { directions, archetype, isNonSoftware: false, bans };
+}
+
+export function previewContrastFailures(direction: DirectionModel): string[] {
+  const c = direction.preview.contrast;
+  const failures: string[] = [];
+  if (c.inkOnGround < 4.5) failures.push(`ink/ground ${c.inkOnGround}`);
+  if (c.inkOnSurface < 4.5) failures.push(`ink/surface ${c.inkOnSurface}`);
+  if (c.softOnSurface < 4.5) failures.push(`soft/surface ${c.softOnSurface}`);
+  if (c.ctaTextOnAccent < 4.5) failures.push(`cta/accent ${c.ctaTextOnAccent}`);
+  return failures;
 }
 
 export function visualPreviewModel(direction: DirectionModel): VisualPreviewModel {

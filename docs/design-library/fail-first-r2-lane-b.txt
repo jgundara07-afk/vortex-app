@@ -5,3 +5,4 @@ FAIL compiles no canonical stylePackId and derives typography, layout, material,
 FAIL custom axis values override non-palette sources and keep custom provenance in the composed base
 FAIL reference-led and custom-aesthetic novel states also avoid canonical selectedPackId
 P1-4 and P1-5 tests are added in later per-row commits with their own fail-first notes.
+P1-4 contract against baseline 5dbed47: test import failure for previewContrastFailures (new assertion API) plus trade-off copy mismatch (Bold/minimal-utility called safest/quickest; tier prefixes absent); fail-first recorded before P1-4 implementation in this lane.

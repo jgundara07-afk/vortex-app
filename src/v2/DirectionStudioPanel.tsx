@@ -121,9 +121,9 @@ function ArchetypePreview({ direction }: { direction: DirectionModel }) {
               {content.items.map((item, index) => <span key={item} data-knob><i style={{ background: index % 2 === 0 ? accent : soft }} />{item}</span>)}
             </div>
           )}
-          <button type="button" className="s5-preview__cta" style={{ background: accent, color: p.tokens.find((token) => token.name === 'ground')?.hex }} tabIndex={-1}>{content.cta}</button>
+          <button type="button" className="s5-preview__cta" style={{ background: accent, color: p.ctaText ?? p.tokens.find((token) => token.name === 'ink')?.hex }} tabIndex={-1}>{content.cta}</button>
         </div>
-        <div className="s5-preview__type" style={{ borderColor: p.tokens.find((token) => token.name === 'line')?.hex, color: soft }}>
+        <div className="s5-preview__type" style={{ borderColor: p.tokens.find((token) => token.name === 'line')?.hex, color: p.tokens.find((token) => token.name === 'ink')?.hex ?? soft }}>
           <span style={{ fontFamily: p.fontFamily }}>Aa</span>
           <span>{direction.typography[0]?.font ?? p.fontFamily}</span>
         </div>

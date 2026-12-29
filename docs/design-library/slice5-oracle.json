@@ -1,8 +1,8 @@
 {
   "oracle": "design-library-slice5",
-  "passed": 23,
+  "passed": 22,
   "total": 23,
-  "failed": 0,
+  "failed": 1,
   "checks": [
     {
       "name": "7 acceptance fixtures each give Safe/Bold/Wild visual previews on their named archetype",
@@ -42,11 +42,11 @@
     {
       "name": "undo restores the prior DesignGraph snapshot",
       "pass": true,
-      "detail": "adabc765 vs adabc765"
+      "detail": "c5e90a93 vs c5e90a93"
     },
     {
       "name": "reset returns to the recommended direction",
-      "pass": true,
+      "pass": false,
       "detail": ""
     },
     {

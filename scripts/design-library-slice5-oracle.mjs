@@ -22,6 +22,7 @@ import {
   acceptAll,
   saveCustomAesthetic,
   visualPreviewModel,
+  previewContrastFailures,
   directionCompilePatch,
   stateHash,
 } from '../src/designLibrary/slice5Directions.ts';
@@ -44,7 +45,10 @@ const fixtureRows = DIRECTION_FIXTURES.map((fixture) => {
   const haystack = studio.directions.map((d) => `${d.name} ${d.summary} ${d.reason} ${d.tradeoff} ${JSON.stringify(d.tokens)}`.toLowerCase()).join('\n');
   const banOk = fixture.bans.every((ban) => !haystack.includes(ban.toLowerCase()));
   const archetypeOk = studio.archetype === fixture.archetype && previews.every((p) => p.archetype === fixture.archetype);
-  const visualOk = previews.every((p) => p.tokens.length >= 6 && p.blocks.length >= 5 && p.swatchHexes.length >= 5 && p.content.screenTitle.length > 2);
+  const contrastOk = studio.directions.every((d) => previewContrastFailures(d).length === 0 && d.preview.contrast.inkOnGround >= 4.5 && d.preview.contrast.inkOnSurface >= 4.5 && d.preview.contrast.softOnSurface >= 4.5 && d.preview.contrast.ctaTextOnAccent >= 4.5);
+  const boldDir = studio.directions.find((d) => d.tier === 'Bold');
+  const tierCopyOk = studio.directions.every((d) => d.tradeoff.startsWith(`${d.tier} tier`)) && Boolean(boldDir) && boldDir.tradeoff.match(/safest|quickest|least surprising/i) === null;
+  const visualOk = previews.every((p) => p.tokens.length >= 6 && p.blocks.length >= 5 && p.swatchHexes.length >= 5 && p.content.screenTitle.length > 2) && contrastOk && tierCopyOk;
   return { id: fixture.id, archetype: fixture.archetype, okCount, distinct, sameContent, banOk, archetypeOk, visualOk, packs: studio.directions.map((d) => d.packId) };
 });
 check('7 acceptance fixtures each give Safe/Bold/Wild visual previews on their named archetype', fixtureRows.length === 7 && fixtureRows.every((r) => r.okCount && r.distinct && r.sameContent && r.banOk && r.archetypeOk && r.visualOk), JSON.stringify(fixtureRows.map((r) => `${r.id}:${r.packs.join('/')}`)));

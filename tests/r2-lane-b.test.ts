@@ -8,6 +8,7 @@ import {
   fixtureInput,
   setCustomAxis,
   DIRECTION_FIXTURES,
+  previewContrastFailures,
 } from '../src/designLibrary/slice5Directions.ts';
 
 function hybridStudio() {
@@ -89,6 +90,33 @@ describe('R2 Lane B / P0-2: novel base has no canonical selectedPackId or styleP
     const patch = directionCompilePatch(base);
     expect(patch.stylePackId).toBeUndefined();
     expect(patch.customComposition.composedBase).toBeDefined();
+  });
+});
+
+describe('R2 Lane B / P1-4: preview text contrast and tier trade-off copy', () => {
+  it('all three tiers on all seven fixtures pass contrast assertions for body, labels and CTA', () => {
+    for (const fixture of DIRECTION_FIXTURES) {
+      const studio = createDirectionStudio(fixtureInput(fixture.id));
+      for (const direction of studio.directions) {
+        expect(direction.preview.contrast.inkOnGround, `${fixture.id} ${direction.tier} ink/ground`).toBeGreaterThanOrEqual(4.5);
+        expect(direction.preview.contrast.inkOnSurface, `${fixture.id} ${direction.tier} ink/surface`).toBeGreaterThanOrEqual(4.5);
+        expect(direction.preview.contrast.softOnSurface, `${fixture.id} ${direction.tier} soft/surface`).toBeGreaterThanOrEqual(4.5);
+        expect(direction.preview.contrast.ctaTextOnAccent, `${fixture.id} ${direction.tier} cta/accent`).toBeGreaterThanOrEqual(4.5);
+        expect(previewContrastFailures(direction)).toEqual([]);
+      }
+    }
+  });
+
+  it('each trade-off describes its own tier and Bold never calls itself safest or quickest', () => {
+    for (const fixture of DIRECTION_FIXTURES) {
+      const studio = createDirectionStudio(fixtureInput(fixture.id));
+      const byTier = Object.fromEntries(studio.directions.map((direction) => [direction.tier, direction]));
+      expect(byTier.Safe.tradeoff, `${fixture.id} Safe`).toMatch(/^Safe tier/);
+      expect(byTier.Bold.tradeoff, `${fixture.id} Bold`).toMatch(/^Bold tier/);
+      expect(byTier.Wild.tradeoff, `${fixture.id} Wild`).toMatch(/^Wild tier/);
+      expect(byTier.Bold.tradeoff, `${fixture.id} Bold copy`).not.toMatch(/safest|quickest|least surprising/i);
+      expect(byTier.Wild.tradeoff, `${fixture.id} Wild copy`).not.toMatch(/safest|quickest/i);
+    }
   });
 });
 
