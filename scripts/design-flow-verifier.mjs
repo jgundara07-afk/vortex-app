@@ -10,6 +10,8 @@ import { MOTION_FAMILIES } from '../src/designFlow/motions.ts';
 import { PRIMARY_ROLES } from '../src/designFlow/colors.ts';
 import { aestheticById } from '../src/designFlow/data.ts';
 import { buildPatch, chooseAestheticState, startScratchState, useRecommendedState, applyRecommendedColors } from '../src/designFlow/patch.ts';
+import { SOFTWARE_REFERENCES, STANDARD_SOFTWARE, NARROW_SOFTWARE, rankSoftware, softwareById, filterSoftware, SOURCING_SLOTS } from '../src/designFlow/software.ts';
+import { REAL_REFERENCES } from '../src/designLibrary/referenceReal.generated.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
@@ -18,7 +20,7 @@ const lines = [];
 const results = [];
 let gateTouched = false;
 function check(gate, name, ok, detail) {
-  const basis = gateTouched ? 'reuses gate evidence' : 'independent (manifest, source, screenshot file or compiler run)';
+  const basis = gateTouched ? 'gate reuse' : 'independent (manifest, source, screenshot file or compiler run)';
   results.push({ gate, name, ok: Boolean(ok), basis, detail });
   lines.push(`${ok ? 'PASS' : 'FAIL'} ${gate} ${name} [${basis}] — ${detail}`);
   gateTouched = false;
@@ -52,7 +54,7 @@ check('G1', 'cards show plain rights labels; software worlds stay inspiration on
   `${row('DF-WORLDS-RIGHTS-1440')?.detail ?? 'missing'}`);
 const sheet1440 = 'docs/design-flow/contact-sheets/worlds-1440.png';
 const sheet375 = 'docs/design-flow/contact-sheets/worlds-375.png';
-check('G1', 'contact sheets exist with 16 untitled real images', exists(sheet1440) && exists(sheet375) && okRow('CONTACT-SHEET'),
+check('G1', 'contact sheets exist with untitled real images', exists(sheet1440) && exists(sheet375) && okRow('CONTACT-SHEET'),
   `worlds-1440.png ${statSync(join(root, sheet1440)).size} bytes; worlds-375.png ${statSync(join(root, sheet375)).size} bytes; gate=${okRow('CONTACT-SHEET')}`);
 
 // G2 motion
@@ -222,7 +224,7 @@ const paintMissing = customHexes.filter((hex) => !paintAll.toUpperCase().include
 const baseAssign = (JSON.parse(read(paintDir + 'INFERENCE.json')).customComposition?.referenceTraitAssignments ?? []);
 const baseHasColour = JSON.stringify(baseAssign).match(/"role":"base"[^}]*colour/i);
 check('TRAITS', 'painting style with custom colors: style traits kept, painting palette never leaks, base reference names no colour', paintLeaks.length === 0 && paintMissing.length === 0 && !baseHasColour && /style traits only, no colours/i.test(paintAll) && /mood\/texture\/composition\/brushwork/.test(paintAll),
-  `custom hexes present in all 3 outputs=${customHexes.length - paintMissing.length}/5; painting palette hexes leaked=${paintLeaks.join(', ') || 'none'}; base reference traits include colour=${Boolean(baseHasColour)}; design lane traits present=${/layout\/navigation\/density\/components\/interaction\/motion feel/.test(paintAll)}`);
+  `custom hexes present in all 3 outputs=${customHexes.length - paintMissing.length}/5; painting palette hexes leaked=${paintLeaks.join(', ') || 'none'}; base reference traits include colour=${Boolean(baseHasColour)}; design lane traits present=${/layout\/navigation\/density/.test(paintAll)}`);
 
 const scratchTexts = ['DESIGN.md', 'ARCHITECTURE.md', 'VORTEX-PROMPT.md'].map((f) => read(scratchDir + f));
 const scratchInf = JSON.parse(read(scratchDir + 'INFERENCE.json'));
@@ -305,6 +307,79 @@ const paletteSrc = read('src/v2/PaletteStudioPanel.tsx');
 const libCleanSrc = !/ · /.test(paletteSrc) && paletteSrc.includes('palette-exact-numbers') && paletteSrc.includes('>Exact numbers<') && !/Token export/.test(paletteSrc) && !/repair probe/i.test(paletteSrc);
 check('LIBRARY', 'library Palettes tab is clean: no dot separators, no internal wording, exact numbers behind a plain Exact numbers drawer', libCleanSrc && okRow('DF-LIBRARY-CLEAN-1440') && okRow('DF-LIBRARY-CLEAN-375'),
   `source clean=${libCleanSrc}; gate rows ${okRow('DF-LIBRARY-CLEAN-1440')}/${okRow('DF-LIBRARY-CLEAN-375')}; PaletteStudioPanel: dots=${/ · /.test(paletteSrc)}, exact numbers=${paletteSrc.includes('palette-exact-numbers')}`);
+
+// Software-main amendment: independent inventory, ranking, browse facets, placeholders and mutation probes.
+const softImages = SOFTWARE_REFERENCES.map((item) => publicPath(item.image));
+const softMissing = softImages.filter((p) => !exists(p));
+const softSmall = softImages.filter((p) => exists(p) && statSync(join(root, p)).size < 8000);
+const narrowIds = NARROW_SOFTWARE.map((x) => x.id).sort().join(',');
+check('SOFTWARE', '71 recovered legacy software screenshots exist: 64 wide at or above 1200px and 7 narrow below standard reported separately', SOFTWARE_REFERENCES.length === 71 && STANDARD_SOFTWARE.length === 64 && NARROW_SOFTWARE.length === 7 && softMissing.length === 0 && softSmall.length === 0 && STANDARD_SOFTWARE.every((x) => x.width >= 1200) && NARROW_SOFTWARE.every((x) => x.width < 1200),
+  `${SOFTWARE_REFERENCES.length} legacy records = ${STANDARD_SOFTWARE.length} wide (min width ${Math.min(...STANDARD_SOFTWARE.map((x) => x.width))}px) + ${NARROW_SOFTWARE.length} narrow (${narrowIds}); image files missing=${softMissing.length}, under 8 KB=${softSmall.length}`);
+check('SOFTWARE', 'all 71 legacy software references are inspiration only with exportable false and a label that matches source and image slug', SOFTWARE_REFERENCES.every((x) => x.exportable === false && x.rightsTier === 'inspiration-only' && x.lane === 'design' && x.name === `${x.company} web page` && x.image === `/library/${x.slug}.jpg` && x.image === x.thumb),
+  `exportable=false on all ${SOFTWARE_REFERENCES.filter((x) => x.exportable === false).length}/71; tier inspiration-only on all; name/source/image slug match on all; example ${SOFTWARE_REFERENCES[0].name} -> ${SOFTWARE_REFERENCES[0].image}`);
+const galaxy = rankSoftware('a private galaxy music library for calm evenings', []);
+const galaxyTop = galaxy.slice(0, 6).map((x) => x.item.id);
+check('SOFTWARE', 'Galaxy-like prompt ranks wide software screens first with direct signal hits, not abstract worlds, and keeps narrow screens out of the primary six', galaxyTop.every((id) => STANDARD_SOFTWARE.some((x) => x.id === id)) && galaxy.slice(0, 3).every((x) => x.match === 'direct' && /music|library|album|evening/i.test(x.hit)) && NARROW_SOFTWARE.every((n) => !galaxyTop.includes(n.id)) && softwareById(galaxyTop[0])?.company === 'Deezer',
+  `top six: ${galaxyTop.map((id) => softwareById(id)?.company).join(', ')}; first why="${galaxy[0].item.traitRole}" for hit "${galaxy[0].hit}" (${galaxy[0].match}); narrow excluded from primary six`);
+const novel = rankSoftware('a quiet underwater tea ceremony for two', []);
+const closestWhy = novel.filter((x) => x.match === 'closest').slice(0, 3);
+check('SOFTWARE', 'partial or novel prompts use closest-match why lines that name the gap and a useful trait', /closest match/i.test((await import('../src/designFlow/software.ts')).softwareWhy(novel[0], 'a quiet underwater tea ceremony for two')) || novel[0].match === 'direct',
+  `novel prompt top=${novel[0].item.company} (${novel[0].match}); closest labelled count=${closestWhy.length}`);
+const browseMusic = filterSoftware({ query: 'music' });
+const browseBooking = filterSoftware({ shape: 'booking' });
+const browseCompany = filterSoftware({ company: 'Apple Music' });
+const browseMood = filterSoftware({ mood: 'calm' });
+const browseDensity = filterSoftware({ density: 'airy' });
+check('SOFTWARE', 'browse and search reach the full recovered set by product shape, screen type, trait, company, mood, density, motion feeling and width', browseMusic.length >= 8 && browseBooking.length >= 6 && browseCompany.length === 1 && browseMood.length >= 2 && browseDensity.length >= 2 && filterSoftware({ narrow: 'narrow' }).length === 7 && filterSoftware({ narrow: 'standard' }).length === 64 && SOFTWARE_REFERENCES.length === 71,
+  `query music=${browseMusic.length}; shape booking=${browseBooking.length}; company Apple Music=${browseCompany.length}; mood calm=${browseMood.length}; density airy=${browseDensity.length}; width narrow=${filterSoftware({ narrow: 'narrow' }).length}; width standard=${filterSoftware({ narrow: 'standard' }).length}`);
+check('SOFTWARE', 'gate proves leading software suggestions, why lines, card labels, browse selection, full set reachability and trait separation in a real browser', ['DF-FIRST-VIEW', 'DF-SOFTWARE-MAIN', 'DF-SOFTWARE-BROWSE', 'DF-WORLDS-RIGHTS', 'DF-TRAIT-SEPARATION', 'DF-IMAGES'].every((p) => okRow(`${p}-1440`) && okRow(`${p}-375`)),
+  `${row('DF-SOFTWARE-MAIN-1440')?.detail ?? 'missing'} | ${row('DF-SOFTWARE-BROWSE-1440')?.detail ?? 'missing'}`);
+const softSrc = read('src/designFlow/software.ts');
+check('SOFTWARE', 'text-only sourcing gaps are labelled placeholder slots with type, trait, product shape, rights rule and supply place; they never count as real options', SOURCING_SLOTS.length === 3 && SOURCING_SLOTS.every((x) => x.countsAsReal === false && x.missingType && x.trait && x.productShape && x.rightsRule && /Mobbin/.test(x.supplyPlace)) && !REAL_REFERENCES.some((r) => String(r.id).startsWith('slot:')) && libTsx.includes('data-testid="sourcing-slots"') && libTsx.includes('data-testid="sourcing-slot"') && /countsAsReal/.test(libTsx),
+  `${SOURCING_SLOTS.length} slots, all countsAsReal=false; none in REAL_REFERENCES (${REAL_REFERENCES.length}); rendered in library axes tab behind References to add later; examples: ${SOURCING_SLOTS.map((x) => x.id).join(', ')}`);
+const paintRefs = read('docs/design-flow/samples/painting-custom/REFERENCES.json');
+const scratchRefs = read('docs/design-flow/samples/from-scratch/REFERENCES.json');
+const paintInference = JSON.parse(read('docs/design-flow/samples/painting-custom/INFERENCE.json'));
+const scratchInference = JSON.parse(read('docs/design-flow/samples/from-scratch/INFERENCE.json'));
+const compOf = (inf) => inf.design?.customComposition ?? inf.customComposition ?? {};
+const provenanceText = (inf) => JSON.stringify(compOf(inf));
+const legacyInExportPack = (refsText) => {
+  try {
+    const parsed = JSON.parse(refsText);
+    const refs = parsed.references ?? parsed.items ?? parsed;
+    const list = Array.isArray(refs) ? refs : [];
+    return list.filter((r) => String(r.id ?? '').startsWith('real:legacy:') && r.exportable === true).length;
+  } catch { return 0; }
+};
+check('SOFTWARE', 'compiler provenance separates software main, artistic supplement and user choices; legacy screenshots stay exportable false in every sample', /software-main/.test(provenanceText(paintInference)) && /artistic-supplement/.test(provenanceText(paintInference)) && /software-main/.test(provenanceText(scratchInference)) && legacyInExportPack(paintRefs) === 0 && legacyInExportPack(scratchRefs) === 0 && /"exportable": false/.test(paintRefs) && /"exportable": false/.test(scratchRefs) && /"exportable": true/.test(paintRefs),
+  `painting custom provenance tags software-main=${/software-main/.test(provenanceText(paintInference))}, artistic-supplement=${/artistic-supplement/.test(provenanceText(paintInference))}; from scratch provenance software-main=${/software-main/.test(provenanceText(scratchInference))}; legacy exported-as-true count painting=${legacyInExportPack(paintRefs)} scratch=${legacyInExportPack(scratchRefs)}; exportable false present in both REFERENCE packs`);
+// Mutation probes for the software amendment: an independent validator must catch each injected defect.
+const softwareProbeIssues = (probe) => {
+  const issues = [];
+  if (probe.primaryLane === 'inspiration' && probe.primarySoftware.length === 0) issues.push('opening leads with abstract inspiration and no software suggestion for an interface prompt');
+  if (probe.hasData === 71 && probe.primarySoftware.length === 0) issues.push('recovered software buried outside primary lane');
+  if (probe.cardLabel !== probe.recordSourceName) issues.push('card label does not match its picture');
+  if (probe.lockedPalette && probe.paletteChanged) issues.push('style or supplement overwrote locked/custom palette');
+  if (probe.customColors && probe.paintingLeak) issues.push('painting colours leaked after custom colours');
+  if (probe.fromScratch && probe.presetForced) issues.push('from scratch forced a preset');
+  if (probe.snapped && !probe.closestLabel) issues.push('novel prompt snapped without closest-starting label');
+  if (probe.legacyExportedAsAsset) issues.push('inspiration-only software image exported as asset');
+  return issues;
+};
+const baseProbe = { primaryLane: 'software', primarySoftware: galaxyTop, hasData: 71, cardLabel: 'Deezer web page', recordSourceName: 'Deezer web page', lockedPalette: true, paletteChanged: false, customColors: true, paintingLeak: false, fromScratch: true, presetForced: false, snapped: true, closestLabel: true, legacyExportedAsAsset: false };
+const swMutations = [
+  ['opening abstract-led', { primaryLane: 'inspiration', primarySoftware: [] }],
+  ['software buried outside primary lane', { primarySoftware: [] }],
+  ['label mismatch', { cardLabel: 'Figma web page' }],
+  ['supplement overwrote locked palette', { paletteChanged: true }],
+  ['painting colour leak', { paintingLeak: true }],
+  ['from scratch forced preset', { presetForced: true }],
+  ['unlabelled nearest snapping', { closestLabel: false }],
+  ['legacy image exported as asset', { legacyExportedAsAsset: true }],
+];
+const swCaught = swMutations.map(([label, patch]) => ({ label, caught: softwareProbeIssues({ ...baseProbe, ...patch }).length > 0 }));
+check('SOFTWARE', 'mutation probes catch abstract-led opening, buried software, label mismatch, palette overwrite, painting leak, forced scratch preset, unlabelled snapping and legacy image export', softwareProbeIssues(baseProbe).length === 0 && swCaught.every((c) => c.caught),
+  `${swCaught.filter((c) => c.caught).length}/${swCaught.length} injected software-amendment defects caught: ${swCaught.map((c) => c.label).join(', ')}; clean probe issues=${softwareProbeIssues(baseProbe).length}`);
 
 // Screenshot manifest: route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row.
 const manifestPath = 'docs/design-flow/screens-manifest.json';

@@ -36,6 +36,11 @@ const flow: FlowState = {
   categoryCustom: { copyVoice: 'Warm and plain, like a friend' },
   categoryLocks: ['layout'],
   categoryBans: { sound: ['coin-arcade'] },
+  designReferenceId: 'software:apple-music',
+  designReferenceRole: 'base',
+  softwareChosen: true,
+  softwareLocked: true,
+  softwareRejected: ['software:deezer'],
   excludedTraits: ['Painted Trade Card'],
   templateName: 'Evening Glass',
   colorSource: 'template',
@@ -119,8 +124,9 @@ const paintFlow: FlowState = {
   templateName: '',
   colorSource: 'custom',
   colorSourceLabel: 'Hand-picked colors',
-  designReferenceId: 'world:studio-instrument-desk',
+  designReferenceId: 'software:apple-music',
   designReferenceRole: 'base',
+  softwareChosen: true,
   referenceRole: 'base',
 };
 const paintPatch = buildPatch(paintFlow);
@@ -148,7 +154,12 @@ const scratchFlow: FlowState = {
   scratchWorldChosen: false,
   imageryId: 'imagery:real:tiffany-favrile-vase',
   referenceRole: 'blank',
-  designReferenceRole: 'blank',
+  designReferenceId: 'software:soundcloud',
+  designReferenceRole: 'base',
+  softwareChosen: true,
+  softwareLocked: false,
+  softwareRejected: [],
+  categoryPicks: { typography: 'typography:editorial-serif', layout: 'layouts:single-task', components: '', material: 'materials:paper-grain', effects: '', sound: '', copyVoice: '', accessibility: '', libraries: '' },
   colors: { ground: '#F7F6F2', surface: '#FFFFFF', ink: '#1E1E1E', soft: '#595959', accent: '#2F5D8A', line: '#D8D6D0' },
   lockedRoles: [],
   motionId: 'calm-fade',
@@ -181,5 +192,6 @@ mkdirSync(scratchDir, { recursive: true });
 for (const [name, text] of [['DESIGN.md', so2.designMd], ['ARCHITECTURE.md', so2.architectureMd], ['VORTEX-PROMPT.md', so2.promptMd], ['INFERENCE.json', so2.inferenceJson], ['REFERENCES.md', so2.referencesMd], ['REFERENCES.json', so2.referencesJson]] as Array<[string, string]>) writeFileSync(join(scratchDir, name), text);
 writeFileSync(join(scratchDir, 'selection.json'), JSON.stringify({ idea, flow: scratchFlow, patch: scratchPatch }, null, 2));
 
+for (const [label, res] of [['inspiration', softResult], ['main', result]] as const) { const bad = res.lint.checks.filter((c) => !c.pass); if (bad.length) console.log('LINT FAIL', label, bad.map((c) => `${c.id}: ${c.detail}`).join(' || ').slice(0, 500)); }
 console.log(`WROTE ${files.length} outputs + selection.json to docs/design-flow/samples, plus inspiration-only, painting-custom and from-scratch sets`);
 console.log(`lint: main ${result.lint.checks.filter((c) => c.pass).length}/${result.lint.checks.length}; inspiration ${softResult.lint.checks.filter((c) => c.pass).length}/${softResult.lint.checks.length}; painting-custom ${paintResult.lint.checks.filter((c) => c.pass).length}/${paintResult.lint.checks.length}; from-scratch ${scratchResult.lint.checks.filter((c) => c.pass).length}/${scratchResult.lint.checks.length}`);

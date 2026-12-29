@@ -23,6 +23,7 @@ import type { DesignOption } from '../designLibrary/schema.ts';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import AestheticPreview from './AestheticPreview.tsx';
 import { materialTexture, textureVars } from './previewTextures.ts';
+import { SOURCING_SLOTS } from '../designFlow/software.ts';
 import ReferenceRepositoryPanel from './ReferenceRepositoryPanel.tsx';
 import { referenceTierCounts } from '../designLibrary/referenceTiers.ts';
 import PaletteStudioPanel, { type AppliedPalette } from './PaletteStudioPanel.tsx';
@@ -833,6 +834,24 @@ export default function DesignLibraryPanel({
         </>
       )}
       </>)}
+
+      {tab === 'axes' && (
+        <details className="dl-sourcing" data-testid="sourcing-slots">
+          <summary>References to add later ({SOURCING_SLOTS.length})</summary>
+          <p className="s0-note">These reference types have no real example yet. They are placeholder slots only and never count as options.</p>
+          <ul className="dl-sourcing__list">
+            {SOURCING_SLOTS.map((slot) => (
+              <li key={slot.id} className="dl-sourcing__slot" data-testid="sourcing-slot" data-counts-as-real={String(slot.countsAsReal)} data-slot-id={slot.id}>
+                <strong>{slot.missingType}</strong>
+                <span>Trait: {slot.trait}</span>
+                <span>Product shape: {slot.productShape}</span>
+                <span>Rights: {slot.rightsRule}</span>
+                <span>Add at: {slot.supplyPlace}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   );
 }

@@ -454,3 +454,30 @@
   .df-side .df-preview-head h3 { font-size: 16px; }
   .df-side .df-state-row .df-chip, .df-side .df-toggle .df-chip { padding: 3px 8px; font-size: 11px; min-height: 28px; }
 }
+
+/* Software-main amendment: recovered software screens lead the opening; art becomes an optional supplement. */
+.df-software-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; flex: 1 1 100%; }
+.df-software-filters .df-input { min-height: 34px; font-size: 12px; padding: 5px 8px; width: 100%; }
+.df-card--software .df-card__view { aspect-ratio: 1.55 / 1; cursor: default; }
+.df-card--software .df-card__view img { object-fit: cover; object-position: top center; }
+.df-card__trait { font-size: 10.5px; line-height: 1.3; color: #cfcabf; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.df-card__narrow { font-size: 10px; color: #ffcabf; line-height: 1.3; }
+.df-narrow-badge { font-size: 10px; color: #ffd7cc; border: 1px solid #6b4a44; border-radius: 999px; padding: 1px 6px; }
+.df-grid--software { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1180px) {
+  .df-card--software .df-card__body { padding: 5px 9px 7px; gap: 2px; }
+  .df-card--software .df-card__body h4 { font-size: 13px; }
+  .df-card--software .df-card__meta { font-size: 9.5px; }
+  .df-card--software .df-card__trait { font-size: 9.5px; -webkit-line-clamp: 1; }
+  .df-card--software .df-card__why { font-size: 10px; }
+  .df-card--software .df-card__actions { margin-top: 1px; }
+  .df-card--software .df-card__actions .df-chip { min-height: 26px; padding: 3px 8px; font-size: 10.5px; }
+  .df-software-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .df-software-filters { grid-template-columns: 1fr 1fr; }
+  .df-card--software .df-card__view { aspect-ratio: 1.6 / 1; }
+  .df-card__trait { display: none; }
+  .df-grid--software { grid-template-columns: 1fr; }
+}
+.df-eyebrow { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--df-muted, #8d93a1); }

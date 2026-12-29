@@ -28,7 +28,8 @@ import {
 } from './motions.ts';
 import ColorStudio from './ColorStudio.tsx';
 import { bestOnAccent, PRIMARY_ROLES } from './colors.ts';
-import { ALL_OPTIONS, applyRecommendedColors, buildPatch, chooseAestheticState, loadState, optionFor, PREVIEW_STATES, startScratchState, STORAGE_KEY, useRecommendedState, type DesignFlowPatch, type FlowState, type PreviewState } from './patch.ts';
+import { ALL_OPTIONS, applyRecommendedColors, buildPatch, chooseAestheticState, chooseSoftwareState, loadState, optionFor, PREVIEW_STATES, setSoftwareRoleState, startScratchState, STORAGE_KEY, useRecommendedState, type DesignFlowPatch, type FlowState, type PreviewState } from './patch.ts';
+import { filterSoftware, rankSoftware, softwareById, softwareWhy, SOFTWARE_FACETS, SOFTWARE_REFERENCES, NARROW_SOFTWARE, type SoftwareFilter } from './software.ts';
 import './designFlow.css';
 
 export type { DesignFlowPatch } from './patch.ts';
@@ -299,7 +300,13 @@ function CategoryVisual({ category, option }: { category: string; option: { id: 
 export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibrary }: DesignFlowProps) {
   const signal = `${idea} ${Object.values(answers ?? {}).join(' ')}`;
   const rec = useMemo(() => recommendAesthetics(signal), [signal]);
-  const [state, setState] = useState<FlowState>(() => ({ ...loadState(rec.recommendedId, idea), ideaKey: idea }));
+  const topSoftwareId = useMemo(() => rankSoftware(signal)[0].item.id, [signal]);
+  const [state, setState] = useState<FlowState>(() => {
+    const loaded = { ...loadState(rec.recommendedId, idea), ideaKey: idea };
+    if (!loaded.designReferenceId) loaded.designReferenceId = loaded.fromScratch ? '' : topSoftwareId;
+    if (loaded.fromScratch && !loaded.softwareChosen) loaded.designReferenceRole = 'blank';
+    return loaded;
+  });
   const [history, setHistory] = useState<FlowState[]>([]);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -332,7 +339,8 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
   /* ---------------- aesthetic browsing ---------------- */
   const [filters, setFilters] = useState<AestheticFilter>({});
   const [showFilters, setShowFilters] = useState(false);
-  const [showAllWorlds, setShowAllWorlds] = useState(false);
+  const [showAllSoftware, setShowAllSoftware] = useState(false);
+  const [softwareFilters, setSoftwareFilters] = useState<SoftwareFilter>({});
   const [mobilePreview, setMobilePreview] = useState(false);
   const [inColors, setInColors] = useState(false);
   useEffect(() => {
@@ -350,8 +358,8 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
   const [broken, setBroken] = useState<Record<string, boolean>>({});
   const sortedCards = useMemo(() => {
     const base = filters.query || filters.family || filters.mood || filters.era || filters.medium || filters.colorFamily || filters.density || filters.motionFeeling || filters.productFit
-      ? filterAesthetics(filters)
-      : rec.ordered;
+      ? filterAesthetics(filters).filter((item) => item.lane === 'inspiration')
+      : rec.ordered.filter((item) => item.lane === 'inspiration');
     const rejected = new Set(state.rejectedAesthetics);
     const rank = new Map(rec.ordered.map((item, index) => [item.id, index]));
     return [...base]
@@ -365,18 +373,31 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
       });
   }, [filters, rec, state.rejectedAesthetics, state.likedAesthetics, state.lessAesthetics]);
 
+  const rejectedSoftware = state.softwareRejected ?? [];
+  const rankedSoftware = useMemo(() => rankSoftware(signal, rejectedSoftware), [signal, rejectedSoftware]);
+  const rankById = useMemo(() => new Map(rankedSoftware.map((entry) => [entry.item.id, entry])), [rankedSoftware]);
+  const softwareFiltersActive = Object.values(softwareFilters).some(Boolean);
+  const softwareList = useMemo(() => {
+    if (softwareFiltersActive) {
+      return filterSoftware(softwareFilters, rejectedSoftware).map((item) => rankById.get(item.id) ?? { item, score: 0, hit: (softwareFilters.query ?? softwareFilters.company ?? softwareFilters.shape ?? '').trim().toLowerCase(), match: 'closest' as const });
+    }
+    if (showAllSoftware) return rankedSoftware;
+    return rankedSoftware.filter((entry) => entry.item.meetsWidthStandard).slice(0, 6);
+  }, [softwareFiltersActive, softwareFilters, rejectedSoftware, rankById, rankedSoftware, showAllSoftware]);
+
   const chooseAesthetic = (next: AestheticCard) => {
     commit((prev) => {
       const chosen = chooseAestheticState(prev, next);
-      // A software card picked for the design lane becomes the design reference. It never forces colours.
-      return next.lane === 'design' ? { ...chosen, designReferenceId: next.id, designReferenceRole: 'base' } : chosen;
+      // An artistic supplement never replaces the software main. Choosing one simply turns the supplement on.
+      return { ...chosen, referenceRole: next.lane === 'inspiration' ? (prev.referenceRole === 'blank' ? 'base' : prev.referenceRole) : chosen.referenceRole };
     });
   };
 
   const filtersActive = Boolean(filters.query || filters.family || filters.mood || filters.era || filters.medium || filters.colorFamily || filters.density || filters.motionFeeling || filters.productFit);
-  const laneCards = (lane: 'design' | 'inspiration') => sortedCards.filter((item) => item.lane === lane);
-  const shownLaneCards = (lane: 'design' | 'inspiration') => (filtersActive || showAllWorlds ? laneCards(lane) : laneCards(lane).slice(0, 3));
-  const designRef = aestheticById(state.designReferenceId);
+  const laneCards = (_lane: 'design' | 'inspiration') => sortedCards;
+  const shownLaneCards = (_lane: 'design' | 'inspiration') => sortedCards;
+  const designRef = softwareById(state.designReferenceId);
+  const softwareActive = Boolean(state.designReferenceId) && state.designReferenceRole !== 'blank' && (!state.fromScratch || Boolean(state.softwareChosen) || state.scratchWorldChosen);
 
   /* ---------------- motion ---------------- */
   const [playMap, setPlayMap] = useState<Record<string, number>>({});
@@ -414,6 +435,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
   useEffect(() => {
     const list: string[] = [];
     if (card.id !== baselineCard.id) list.push('aesthetic');
+    if (softwareActive && state.designReferenceId !== topSoftwareId) list.push('software');
     if (state.colors.accent !== baselineColors.accent || state.colors.ground !== baselineColors.ground || state.colors.surface !== baselineColors.surface || state.colors.ink !== baselineColors.ink || state.colors.soft !== baselineColors.soft) list.push('colors');
     if (state.motionId !== 'calm-fade' || state.motionIntensity !== 50) list.push('motion');
     if (state.imageryId !== baselineCard.imageryId) list.push('imagery');
@@ -447,7 +469,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
       </div>
 
       <div className="df-path" role="group" aria-label="How to choose" data-testid="path-switch">
-        <button type="button" className={`df-path__btn${!state.fromScratch ? ' is-on' : ''}`} data-testid="path-recommended" aria-pressed={!state.fromScratch} onClick={() => commit((prev) => useRecommendedState(prev, rec.recommendedId))}>
+        <button type="button" className={`df-path__btn${!state.fromScratch ? ' is-on' : ''}`} data-testid="path-recommended" aria-pressed={!state.fromScratch} onClick={() => commit((prev) => useRecommendedState(prev, rec.recommendedId, topSoftwareId))}>
           <strong>Recommended</strong><span>Fast: start with a good bundle, then change any part.</span>
         </button>
         <button type="button" className={`df-path__btn${state.fromScratch ? ' is-on' : ''}`} data-testid="path-scratch" aria-pressed={state.fromScratch} onClick={() => commit((prev) => (prev.fromScratch ? { ...prev, fromScratch: false, scratchWorldChosen: true } : startScratchState(prev)))}>
@@ -458,12 +480,12 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
 
       <div className="df-layout">
         <div className="df-main">
-          {/* 1. Aesthetics first: real pictures from different places */}
-          <section className="df-section" data-testid="aesthetic-worlds">
+          {/* 1. Software references are the MAIN suggestions. Art is a supplement that comes after. */}
+          <section className="df-section" data-testid="software-main-section">
             <div className="df-section__head df-section__head--row">
               <div>
-                <h3>Pick a world you can see</h3>
-                <p>Every picture is a real work from a museum or a real product page. Pick the one that feels right.</p>
+                <h3><span className="df-eyebrow">Design references</span>Start with a software reference</h3>
+                <p>Real software screens are the main suggestions. They teach layout, navigation and density. They are inspiration only and never exported.</p>
               </div>
               <div className="df-row df-browse-row">
                 <button type="button" className={`df-btn df-btn--ghost df-btn--sm${showFilters ? ' is-on' : ''}`} data-testid="browse-more" aria-expanded={showFilters} aria-controls="df-filters" onClick={() => setShowFilters((value) => !value)}>{showFilters ? 'Hide search and filters' : 'Browse more'}</button>
@@ -471,6 +493,42 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               </div>
             </div>
             {showFilters && <div className="df-filters" id="df-filters">
+              <div className="df-software-filters" data-testid="software-filters">
+                <input className="df-input" data-testid="software-search" type="search" placeholder="Search software: music, booking, dashboard, Apple Music" value={softwareFilters.query ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, query: event.target.value }))} aria-label="Search software references" />
+                <select className="df-input" data-testid="software-filter-shape" value={softwareFilters.shape ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, shape: event.target.value || undefined }))} aria-label="Product shape">
+                  <option value="">Any product shape</option>
+                  {SOFTWARE_FACETS.shapes.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+                <select className="df-input" data-testid="software-filter-screen" value={softwareFilters.screen ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, screen: event.target.value || undefined }))} aria-label="Screen type">
+                  <option value="">Any screen type</option>
+                  {SOFTWARE_FACETS.screens.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+                <select className="df-input" data-testid="software-filter-trait" value={softwareFilters.trait ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, trait: event.target.value || undefined }))} aria-label="Trait it teaches">
+                  <option value="">Any trait</option>
+                  {SOFTWARE_FACETS.traits.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+                <select className="df-input" data-testid="software-filter-company" value={softwareFilters.company ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, company: event.target.value || undefined }))} aria-label="Company or source">
+                  <option value="">Any company or source</option>
+                  {SOFTWARE_FACETS.companies.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+                <select className="df-input" data-testid="software-filter-mood" value={softwareFilters.mood ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, mood: event.target.value || undefined }))} aria-label="Mood">
+                  <option value="">Any mood</option>
+                  {SOFTWARE_FACETS.moods.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+                <select className="df-input" data-testid="software-filter-density" value={softwareFilters.density ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, density: event.target.value || undefined }))} aria-label="Density">
+                  <option value="">Any density</option>
+                  {SOFTWARE_FACETS.densities.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+                <select className="df-input" data-testid="software-filter-motion" value={softwareFilters.motionFeeling ?? ''} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, motionFeeling: event.target.value || undefined }))} aria-label="Motion feeling">
+                  <option value="">Any motion feeling</option>
+                  {SOFTWARE_FACETS.motionFeelings.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+                <select className="df-input" data-testid="software-filter-width" value={softwareFilters.narrow ?? 'all'} onChange={(event) => setSoftwareFilters((prev) => ({ ...prev, narrow: event.target.value as SoftwareFilter['narrow'] }))} aria-label="Screenshot width">
+                  <option value="all">All widths</option>
+                  <option value="standard">Wide only (1200px and up)</option>
+                  <option value="narrow">Narrow only (below 1200px)</option>
+                </select>
+              </div>
               <input className="df-input" data-testid="aesthetic-search" type="search" placeholder="Search: calm, poster, music, 1920s" value={filters.query ?? ''} onChange={(event) => setFilters((prev) => ({ ...prev, query: event.target.value }))} aria-label="Search visual worlds" />
               <select className="df-input" data-testid="aesthetic-filter-family" value={filters.family ?? ''} onChange={(event) => setFilters((prev) => ({ ...prev, family: event.target.value || undefined }))} aria-label="Source family">
                 <option value="">All places</option>
@@ -489,16 +547,76 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                 {facets.productFit.map((value) => <option key={value} value={value}>{value}</option>)}
               </select>
             </div>}
-            {sortedCards.length === 0 && <p className="df-empty" role="status">No world matches that search. Clear the search to see all worlds.</p>}
-            {(['design', 'inspiration'] as const).map((lane) => {
+            <p className="df-note" data-testid="software-inventory">{softwareFiltersActive ? `${softwareList.length} software references match your search` : showAllSoftware ? `All ${SOFTWARE_REFERENCES.length} recovered software references: ${SOFTWARE_REFERENCES.length - NARROW_SOFTWARE.length} wide at 1200px and up, ${NARROW_SOFTWARE.length} narrow below the standard` : `Main software suggestions, ranked from your idea. ${SOFTWARE_REFERENCES.length - NARROW_SOFTWARE.length} wide at 1200px and up; ${NARROW_SOFTWARE.length} narrow are reported separately.`}</p>
+            {softwareList.length === 0 && <p className="df-empty" role="status">No software reference matches that search. Clear the software search to see all {SOFTWARE_REFERENCES.length}.</p>}
+            <div className="df-grid df-grid--software" data-testid="software-cards">
+              {softwareList.map((entry) => {
+                const item = entry.item;
+                const isBroken = Boolean(broken[item.id]);
+                const isMain = state.designReferenceId === item.id && state.designReferenceRole === 'base' && softwareActive;
+                const isAccent = state.designReferenceId === item.id && state.designReferenceRole === 'accent' && softwareActive;
+                const isLocked = Boolean(state.softwareLocked) && isMain;
+                return (
+                  <article key={item.id} className={`df-card df-card--software${isMain ? ' is-selected' : ''}`} data-testid="software-card" data-software-id={item.id} data-reference-id={item.referenceId} data-lane="design" data-width-standard={item.meetsWidthStandard ? 'true' : 'false'} data-role={isMain ? 'base' : isAccent ? 'accent' : 'none'} data-selected={isMain ? 'true' : 'false'} data-broken={isBroken ? 'true' : 'false'}>
+                    <div className="df-card__view df-card__view--static">
+                      <img src={item.thumb} alt={`${item.name}: real software screenshot, inspiration only`} data-testid="software-card-image" loading="lazy" onError={() => setBroken((prev) => ({ ...prev, [item.id]: true }))} />
+                      {isMain && <span className="df-card__badge">Main{isLocked ? ' · Locked' : ''}</span>}
+                      {isAccent && <span className="df-card__badge">Accent</span>}
+                      <span className="df-lane__tag df-lane__tag--img">Design</span>
+                    </div>
+                    <div className="df-card__body">
+                      <h4>{item.name}</h4>
+                      <p className="df-card__meta">{item.company}. {item.screenType}. Inspiration only.</p>
+                      <p className="df-card__trait" data-testid="software-trait">Takes: {item.traitRole}.</p>
+                      <p className="df-card__why" data-testid="software-why">{softwareWhy(entry, signal)}</p>
+                      {!item.meetsWidthStandard && <p className="df-card__narrow" data-testid="software-narrow">Narrow screenshot, {item.width}px. Below the 1200px standard; not a main suggestion.</p>}
+                      {isBroken && <p className="df-card__broken" role="alert">This picture did not load. It cannot be chosen as a real reference.</p>}
+                      <div className="df-card__actions">
+                        <button type="button" className={`df-chip${isMain ? ' is-on' : ''}`} data-testid="software-choose" onClick={() => commit((prev) => chooseSoftwareState(prev, item))} disabled={isBroken}>{isMain ? 'Main' : 'Choose'}</button>
+                        <details className="df-more" data-testid="software-overflow">
+                          <summary className="df-chip" aria-label={`More options for ${item.name}`}>More</summary>
+                          <div className="df-more__menu">
+                            <button type="button" className="df-chip" data-testid="software-accent" onClick={() => commit((prev) => setSoftwareRoleState(prev, item.id, 'accent'))}>Borrow as accent only</button>
+                            <button type="button" className="df-chip" data-testid="software-reject" onClick={() => commit((prev) => setSoftwareRoleState(prev, item.id, 'reject'))}>Not for me</button>
+                            <button type="button" className={`df-chip${isLocked ? ' is-on' : ''}`} data-testid="software-lock" aria-pressed={isLocked} onClick={() => commit((prev) => ({ ...prev, designReferenceId: prev.designReferenceId || item.id, designReferenceRole: prev.designReferenceRole === 'blank' ? 'base' : prev.designReferenceRole, softwareLocked: !(prev.softwareLocked && (prev.designReferenceId || item.id) === item.id) }))}>{isLocked ? 'Unlock main' : 'Lock main'}</button>
+                            <p className="df-more__note">{item.widthLabel}. {item.licence}</p>
+                            <p className="df-more__note">Screen: {item.layoutShape}. Parts: {item.componentShape}.</p>
+                          </div>
+                        </details>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <div className="df-row">
+              {!softwareFiltersActive && !showAllSoftware && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="show-all-software" onClick={() => setShowAllSoftware(true)}>Show all {SOFTWARE_REFERENCES.length} software references</button>}
+              {!softwareFiltersActive && showAllSoftware && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="show-main-software" onClick={() => setShowAllSoftware(false)}>Show main suggestions only</button>}
+            </div>
+            {rejectedSoftware.length > 0 && (
+              <p className="df-note" data-testid="software-rejected-list">Not for you: {rejectedSoftware.map((id) => softwareById(id).name).join(', ')}. They stay out until you bring them back. <button type="button" className="df-link" onClick={() => commit((prev) => ({ ...prev, softwareRejected: [], excludedTraits: prev.excludedTraits.filter((name) => !rejectedSoftware.map((id) => softwareById(id).name).includes(name)) }))}>Bring all back</button></p>
+            )}
+          </section>
+
+          {/* 2. Optional artistic supplement comes after the software main. */}
+          <section className="df-section" data-testid="aesthetic-worlds">
+            <div className="df-section__head df-section__head--row">
+              <div>
+                <h3><span className="df-eyebrow">Inspiration references</span>Add an artistic supplement (optional)</h3>
+                <p>An extra painting, object or material feeling. Style traits only; it never replaces the software main and never forces its colours.</p>
+              </div>
+              <button type="button" className={`df-btn df-btn--ghost df-btn--sm${state.referenceRole === 'blank' ? ' is-on' : ''}`} data-testid="supplement-skip" aria-pressed={state.referenceRole === 'blank'} onClick={() => commit((prev) => ({ ...prev, referenceRole: prev.referenceRole === 'blank' ? 'base' : 'blank' }))}>{state.referenceRole === 'blank' ? 'Add a supplement' : 'Skip supplement'}</button>
+            </div>
+            {state.referenceRole === 'blank' && <p className="df-note" data-testid="supplement-none">No artistic supplement. Your software main and colours stay as chosen.</p>}
+            {(['inspiration'] as const).map((lane) => {
               const cardsInLane = shownLaneCards(lane);
               const totalInLane = laneCards(lane).length;
               if (!totalInLane) return null;
               return (
                 <div className="df-lane" key={lane} data-lane={lane} data-testid={`lane-${lane}`}>
                   <div className="df-lane__head">
-                    <h4>{lane === 'design' ? 'Design references' : 'Inspiration references'}</h4>
-                    <p>{lane === 'design' ? 'Software and interfaces. They teach layout, navigation, density and interaction. Not colours or mood.' : 'Art, objects and material. They teach mood, texture, composition and style traits. Not interface layout, and never a forced palette.'}</p>
+                    <h4>Artistic supplements</h4>
+                    <p>Art, objects and material. They teach mood, texture, composition and style traits. Not interface layout, and never a forced palette.</p>
                   </div>
                   <div className="df-grid" data-testid="aesthetic-cards">
                     {cardsInLane.map((item) => {
@@ -547,9 +665,6 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                 </div>
               );
             })}
-            {!filtersActive && !showAllWorlds && (laneCards('design').length > 3 || laneCards('inspiration').length > 3) && (
-              <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="show-all-worlds" onClick={() => setShowAllWorlds(true)}>Show all {sortedCards.length} references</button>
-            )}
             {state.rejectedAesthetics.length > 0 && (
               <p className="df-note" data-testid="rejected-list">Not for you: {state.rejectedAesthetics.map((id) => aestheticById(id).name).join(', ')}. They stay out of the list until you bring them back. <button type="button" className="df-link" onClick={() => commit((prev) => ({ ...prev, rejectedAesthetics: [] }))}>Bring all back</button></p>
             )}
@@ -775,9 +890,9 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
             changed={changed}
           />
           <ul className="df-recipe" data-testid="design-recipe">
-            <li data-changed={changed.includes('aesthetic') ? 'true' : undefined}><span>Style</span><strong>{state.fromScratch && !state.scratchWorldChosen ? 'From scratch (no preset)' : card.name}</strong></li>
-            <li data-testid="recipe-design-ref"><span>Design reference</span><strong>{designRef.name} ({state.designReferenceRole})</strong></li>
-            <li data-testid="recipe-inspiration-ref"><span>Inspiration</span><strong>{card.lane === 'inspiration' && state.referenceRole !== 'blank' ? `${card.name} (${state.referenceRole})` : 'None chosen'}</strong></li>
+            <li data-testid="recipe-path"><span>Path</span><strong>{state.fromScratch ? 'From scratch (no preset)' : 'Recommended'}</strong></li>
+            <li data-testid="recipe-design-ref" data-changed={changed.includes('software') ? 'true' : undefined}><span>Main software</span><strong>{softwareActive ? `${designRef.name} (${state.designReferenceRole}${state.softwareLocked && state.designReferenceRole === 'base' ? ', locked' : ''})` : 'None chosen'}</strong></li>
+            <li data-testid="recipe-inspiration-ref" data-changed={changed.includes('aesthetic') ? 'true' : undefined}><span>Supplement</span><strong>{state.referenceRole === 'blank' || (state.fromScratch && !state.scratchWorldChosen) ? 'None chosen' : `${card.name} (${state.referenceRole})`}</strong></li>
             <li data-changed={changed.includes('colors') || changed.includes('template') ? 'true' : undefined}><span>Colors</span><strong>{state.templateName ? `${state.templateName}` : state.colorSourceLabel}{state.lockedRoles.length ? `, ${state.lockedRoles.length} locked` : ''}</strong></li>
             <li data-changed={changed.includes('motion') ? 'true' : undefined}><span>Motion</span><strong>{motion.name}, {state.reducedMotion ? 'reduced' : `${state.motionIntensity}%`}</strong></li>
             <li data-changed={changed.includes('imagery') ? 'true' : undefined}><span>Picture</span><strong>{imagery.name}</strong></li>

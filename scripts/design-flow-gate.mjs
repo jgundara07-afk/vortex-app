@@ -172,62 +172,126 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.waitForSelector('[data-testid="direction-studio"]');
   await shot('look-open');
   const firstView = await page.evaluate(() => {
-    const cards = [...document.querySelectorAll('[data-testid="aesthetic-card"]')];
-    const full = cards.filter((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && el.getAttribute('data-lane'); });
+    const cards = [...document.querySelectorAll('[data-testid="software-card"]')];
+    const full = cards.filter((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
     const first = full[0];
     const img = first?.querySelector('.df-card__view')?.getBoundingClientRect();
     const body = first?.querySelector('.df-card__body')?.getBoundingClientRect();
-    return { count: full.length, ids: full.map((el) => el.getAttribute('data-aesthetic-id')), imageH: img?.height ?? 0, bodyH: body?.height ?? 0, lanes: [...new Set(full.map((el) => el.getAttribute('data-lane')))], filterOpen: Boolean(document.querySelector('#df-filters')) };
+    const swSection = document.querySelector('[data-testid="software-main-section"]');
+    const supSection = document.querySelector('[data-testid="aesthetic-worlds"]');
+    const beforeSupp = Boolean(swSection && supSection && (swSection.compareDocumentPosition(supSection) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const main = document.querySelector('[data-testid="software-card"][data-selected="true"]');
+    return {
+      count: full.length, ids: cards.slice(0, 6).map((el) => el.getAttribute('data-software-id')),
+      imageH: img?.height ?? 0, bodyH: body?.height ?? 0, standard: cards.every((el) => el.getAttribute('data-width-standard') === 'true'),
+      softwareBeforeSupplements: beforeSupp, filterOpen: Boolean(document.querySelector('#df-filters')),
+      mainId: main?.getAttribute('data-software-id') ?? '',
+      mainName: main?.querySelector('h4')?.textContent ?? '', mainWhy: main?.querySelector('[data-testid="software-why"]')?.textContent ?? '',
+      mainTrait: main?.querySelector('[data-testid="software-trait"]')?.textContent ?? '', mainMeta: main?.querySelector('.df-card__meta')?.textContent ?? '',
+      firstWhy: first?.querySelector('[data-testid="software-why"]')?.textContent ?? '',
+      mainImageLoaded: (() => { const i = main?.querySelector('img[data-testid="software-card-image"]'); return Boolean(i && i.complete && i.naturalWidth > 0); })(),
+    };
   });
-  record(`DF-FIRST-VIEW-${size}`, size === '1440' ? firstView.count >= 6 && firstView.imageH > firstView.bodyH && firstView.lanes.includes('design') && firstView.lanes.includes('inspiration') && !firstView.filterOpen : firstView.count >= 2 && firstView.imageH > 0,
-    `${firstView.count} complete cards in first view (${firstView.ids.join(', ')}); image ${Math.round(firstView.imageH)}px vs text block ${Math.round(firstView.bodyH)}px; lanes ${firstView.lanes.join('+')}; filters hidden=${!firstView.filterOpen}`);
-  if (await page.locator('[data-testid="show-all-worlds"]').count()) { await page.click('[data-testid="show-all-worlds"]'); await page.waitForTimeout(300); }
+  const galaxySignals = /galaxy|music|library|album|evening/i;
+  record(`DF-FIRST-VIEW-${size}`, size === '1440'
+    ? firstView.count >= 6 && firstView.imageH > firstView.bodyH && !firstView.filterOpen && firstView.softwareBeforeSupplements && firstView.standard && firstView.mainId !== ''
+    : firstView.softwareBeforeSupplements && firstView.standard && firstView.mainId !== '' && firstView.mainName !== '',
+    `${firstView.count} complete software cards in first view (${firstView.ids.join(', ')}); image ${Math.round(firstView.imageH)}px vs text block ${Math.round(firstView.bodyH)}px; software before supplements=${firstView.softwareBeforeSupplements}; filters hidden=${!firstView.filterOpen}`);
+  record(`DF-SOFTWARE-MAIN-${size}`, firstView.ids.slice(0, 3).every((id) => /deezer|audius|apple-music|soundcloud|bandlab|splice|ableton|native-instruments/.test(id ?? '')) && firstView.standard && galaxySignals.test(firstView.mainWhy) && /Design|Inspiration\s*only|\./i.test(firstView.mainMeta) && /Takes:/.test(firstView.mainTrait) && firstView.mainImageLoaded && /web page/i.test(firstView.mainName) && !/\(/.test(firstView.mainName),
+    `leading software suggestions for Galaxy prompt: ${firstView.ids.slice(0, 3).join(', ')}; main=${firstView.mainName} (${firstView.mainId}); why="${firstView.mainWhy}"; meta="${firstView.mainMeta}"; image loaded=${firstView.mainImageLoaded}; standard width=${firstView.standard}`);
+  // Browse and search the full recovered software set.
+  await page.click('[data-testid="browse-more"]');
+  await page.waitForSelector('[data-testid="software-search"]');
+  await page.fill('[data-testid="software-search"]', 'music');
+  await page.waitForTimeout(250);
+  const musicSearch = await page.evaluate(() => [...document.querySelectorAll('[data-testid="software-card"]')].map((c) => c.getAttribute('data-software-id')));
+  await page.fill('[data-testid="software-search"]', '');
+  await page.selectOption('[data-testid="software-filter-shape"]', 'booking');
+  await page.waitForTimeout(250);
+  const bookingIds = await page.evaluate(() => [...document.querySelectorAll('[data-testid="software-card"]')].map((c) => c.getAttribute('data-software-id')));
+  await page.selectOption('[data-testid="software-filter-shape"]', '');
+  await page.selectOption('[data-testid="software-filter-company"]', 'Apple Music');
+  await page.waitForTimeout(200);
+  const companyIds = await page.evaluate(() => [...document.querySelectorAll('[data-testid="software-card"]')].map((c) => c.getAttribute('data-software-id')));
+  await page.selectOption('[data-testid="software-filter-company"]', '');
+  await page.fill('[data-testid="software-search"]', 'soundcloud');
+  await page.waitForTimeout(250);
+  await page.locator('[data-software-id="software:soundcloud"] [data-testid="software-choose"]').click();
+  await page.waitForTimeout(150);
+  await page.fill('[data-testid="software-search"]', '');
+  await page.waitForTimeout(250);
+  await openMore(page);
+  await page.locator('[data-software-id="software:audius"] [data-testid="software-accent"]').click();
+  await page.waitForTimeout(150);
+  await closeMore(page);
+  const accentRole = await page.locator('[data-software-id="software:audius"]').getAttribute('data-role');
+  await page.fill('[data-testid="software-search"]', 'bandlab');
+  await page.waitForTimeout(200);
+  await openMore(page);
+  await page.locator('[data-software-id="software:bandlab"] [data-testid="software-reject"]').click();
+  await page.waitForTimeout(200);
+  await closeMore(page);
+  const rejectedSoftwareText = await page.locator('[data-testid="software-rejected-list"]').innerText().catch(() => '');
+  await page.fill('[data-testid="software-search"]', '');
+  await page.waitForTimeout(150);
+  await page.click('[data-testid="show-all-software"]');
+  await page.waitForTimeout(300);
+  const allSoftware = await page.evaluate(() => ({
+    total: document.querySelectorAll('[data-testid="software-card"]').length,
+    standard: document.querySelectorAll('[data-testid="software-card"][data-width-standard="true"]').length,
+    narrow: document.querySelectorAll('[data-testid="software-card"][data-width-standard="false"]').length,
+    narrowLabelled: [...document.querySelectorAll('[data-testid="software-card"][data-width-standard="false"]')].every((c) => /Narrow screenshot.*Below the 1200px standard/.test(c.querySelector('[data-testid="software-narrow"]')?.textContent ?? '')),
+    inventory: document.querySelector('[data-testid="software-inventory"]')?.textContent ?? '',
+  }));
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="software-main-section"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
+  await page.waitForTimeout(200);
+  await shot('software-browse');
+  await page.locator('[data-software-id="software:soundcloud"]').first().scrollIntoViewIfNeeded();
+  await page.locator('[data-software-id="software:soundcloud"] [data-testid="software-choose"]').first().click();
+  await page.waitForTimeout(150);
+  await page.click('[data-testid="show-main-software"]');
+  await page.waitForTimeout(200);
+  await page.click('[data-testid="browse-more"]');
+  await page.waitForTimeout(120);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  record(`DF-SOFTWARE-BROWSE-${size}`, musicSearch.length >= 8 && bookingIds.length >= 6 && companyIds.includes('software:apple-music') && accentRole === 'accent' && /BandLab/.test(rejectedSoftwareText) && allSoftware.total === 70 && allSoftware.standard === 63 && allSoftware.narrow === 7 && allSoftware.narrowLabelled && /64 wide|64 wide at 1200px/.test(allSoftware.inventory),
+    `search music=${musicSearch.length}; shape booking=${bookingIds.length}; company Apple Music=${companyIds.join(',')}; selected SoundCloud main then Audius accent role=${accentRole}; rejected BandLab shown=${/BandLab/.test(rejectedSoftwareText)}; full set after one reject: ${allSoftware.total} (${allSoftware.standard} wide + ${allSoftware.narrow} narrow labelled=${allSoftware.narrowLabelled}); inventory="${allSoftware.inventory}"`);
 
-  // 2. Real image gate: every visible aesthetic card loads a real image.
-  const cardCount = await page.locator('[data-testid="aesthetic-card"]').count();
-  const cards = page.locator('[data-testid="aesthetic-card"]');
+  // Real image gate: every visible software and supplement card loads a real image.
+  const cardCount = await page.locator('[data-testid="software-card"], [data-testid="aesthetic-card"]').count();
+  const cards = page.locator('[data-testid="software-card"], [data-testid="aesthetic-card"]');
   let loaded = 0;
   for (let i = 0; i < cardCount; i += 1) {
     const card = cards.nth(i);
     await card.scrollIntoViewIfNeeded();
-    await page.waitForFunction((el) => { const img = el.querySelector('img[data-testid="aesthetic-card-image"]'); return img && img.complete; }, await card.elementHandle(), { timeout: 8000 }).catch(() => undefined);
-    const ok = await card.evaluate((el) => { const img = el.querySelector('img[data-testid="aesthetic-card-image"]'); return Boolean(img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) && el.getAttribute('data-broken') !== 'true'; });
+    await page.waitForFunction((el) => { const img = el.querySelector('img[data-testid="software-card-image"], img[data-testid="aesthetic-card-image"]'); return img && img.complete; }, await card.elementHandle(), { timeout: 8000 }).catch(() => undefined);
+    const ok = await card.evaluate((el) => { const img = el.querySelector('img[data-testid="software-card-image"], img[data-testid="aesthetic-card-image"]'); return Boolean(img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) && el.getAttribute('data-broken') !== 'true'; });
     if (ok) loaded += 1;
   }
-  record(`DF-IMAGES-${size}`, cardCount >= 16 && loaded === cardCount, `${loaded}/${cardCount} aesthetic cards load a real image (natural size > 0, not broken)`);
-  const families = await page.evaluate(() => new Set([...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((el) => el.getAttribute('data-aesthetic-id'))).size);
-  record(`DF-WORLDS-${size}`, families === cardCount, `${families} distinct worlds shown`);
-  const rights = await page.evaluate(() => [...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((card) => ({
-    id: card.getAttribute('data-aesthetic-id') ?? '',
-    meta: card.querySelector('.df-card__meta')?.textContent ?? '',
-  })));
-  const openRight = rights.filter((item) => /Open licence/.test(item.meta)).length;
-  const inspRight = rights.filter((item) => /Inspiration only/.test(item.meta)).length;
-  const softwareRight = rights.filter((item) => /Software/.test(item.meta));
-  record(`DF-WORLDS-RIGHTS-${size}`, rights.length === 16 && openRight === 12 && inspRight === 4 && softwareRight.length === 4 && softwareRight.every((item) => /Inspiration only/.test(item.meta) && !/Open licence/.test(item.meta)),
-    `${openRight} cards say Open licence, ${inspRight} say Inspiration only; all ${softwareRight.length} software worlds say Inspiration only (${softwareRight.map((item) => item.id).join(', ')})`);
+  record(`DF-IMAGES-${size}`, cardCount >= 16 && loaded === cardCount, `${loaded}/${cardCount} software and supplement cards load a real image (natural size > 0, not broken)`);
+  const families = await page.evaluate(() => new Set([...document.querySelectorAll('[data-testid="software-card"], [data-testid="aesthetic-card"]')].map((el) => el.getAttribute('data-software-id') || el.getAttribute('data-aesthetic-id'))).size);
+  record(`DF-WORLDS-${size}`, families === cardCount, `${families} distinct cards shown`);
+  const rights = await page.evaluate(() => ({
+    software: [...document.querySelectorAll('[data-testid="software-card"]')].map((card) => ({ id: card.getAttribute('data-software-id'), lane: card.getAttribute('data-lane'), meta: card.querySelector('.df-card__meta')?.textContent ?? '' })),
+    supplements: [...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((card) => ({ id: card.getAttribute('data-aesthetic-id'), meta: card.querySelector('.df-card__meta')?.textContent ?? '' })),
+  }));
+  const openRight = rights.supplements.filter((item) => /Open licence/.test(item.meta)).length;
+  const inspRight = rights.supplements.filter((item) => /Inspiration only/.test(item.meta)).length;
+  record(`DF-WORLDS-RIGHTS-${size}`, rights.supplements.length === 12 && openRight === 12 && inspRight === 0 && rights.software.length === 6 && rights.software.every((item) => /Inspiration only/.test(item.meta) && item.lane === 'design' && !/Open licence/.test(item.meta)),
+    `${openRight} supplement cards say Open licence; all ${rights.software.length} visible software main cards are Design lane and say Inspiration only; software examples: ${rights.software.slice(0, 2).map((i) => i.meta).join(' | ')}`);
   const labels = await page.evaluate(() => [...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((card) => ({
     id: card.getAttribute('data-aesthetic-id'), lane: card.getAttribute('data-lane'), tag: card.querySelector('[data-testid="aesthetic-lane"]')?.textContent ?? '',
     why: card.querySelector('[data-testid="aesthetic-card-why"]')?.textContent ?? '', meta: card.querySelector('.df-card__meta')?.textContent ?? '',
   })));
-  const designLane = labels.filter((c) => c.lane === 'design');
   const inspLane = labels.filter((c) => c.lane === 'inspiration');
-  const softwareIdWrong = labels.find((c) => /notion|linear|github|native-instruments/.test(c.id) && (c.lane !== 'design' || c.tag !== 'Design'));
-  const artWrong = labels.find((c) => /met:/.test(c.id) && c.lane !== 'inspiration');
+  const artWrong = labels.find((c) => c.lane !== 'inspiration');
   const arm = labels.find((c) => c.id === 'world:armored-game-world');
-  record(`DF-LANE-LABELS-${size}`, designLane.length === 4 && inspLane.length === 12 && !softwareIdWrong && !artWrong && labels.every((c) => /Because you mentioned|Closest match/.test(c.why)) && arm && !/game world/i.test(arm.meta) && /armor/i.test(arm.meta),
-    `design lane ${designLane.length}, inspiration lane ${inspLane.length}; every card has a signal why line; armor label fixed (${arm?.meta}); software lane mismatch=${softwareIdWrong?.id ?? 'none'}`);
-  await page.click('[data-testid="browse-more"]');
-  await page.waitForSelector('[data-testid="aesthetic-filter-family"]');
-  await page.selectOption('[data-testid="aesthetic-filter-family"]', 'Software');
-  await page.waitForTimeout(250);
-  await page.locator('[data-testid="aesthetic-worlds"]').scrollIntoViewIfNeeded();
+  record(`DF-LANE-LABELS-${size}`, inspLane.length === 12 && !artWrong && labels.every((c) => /Because you mentioned|Closest match/.test(c.why)) && arm && !/game world/i.test(arm.meta) && /armor/i.test(arm.meta),
+    `inspiration supplements ${inspLane.length}; every supplement has a signal why line; armor label fixed (${arm?.meta}); lane mismatch=${artWrong?.id ?? 'none'}`);
+  await page.locator('[data-testid="software-main-section"]').scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, 120));
-  await shot('worlds-rights');
-  await page.selectOption('[data-testid="aesthetic-filter-family"]', '');
   await page.waitForTimeout(200);
-  await page.click('[data-testid="browse-more"]');
-  await page.waitForTimeout(120);
+  await shot('worlds-rights');
   await page.evaluate(() => window.scrollTo(0, 0));
 
   // 3. Choose an aesthetic by sight, open lightbox, borrow colour only, reject another card.
@@ -392,7 +456,13 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.waitForTimeout(200);
   const afterStyle = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
   const recommendVisible = await page.locator('[data-testid="recommended-colors"]').count();
-  record(`DF-TRAIT-SEPARATION-${size}`, Object.keys(customColors).every((role) => beforeStyle[role] === afterStyle[role]) && recommendVisible === 1, `custom colors survive choosing a new style: ${JSON.stringify(afterStyle)}; recommended template strip=${recommendVisible}`);
+  await page.locator('[data-software-id="software:apple-music"] [data-testid="software-choose"]').click();
+  await page.waitForTimeout(200);
+  const afterSoftware = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
+  const afterMainRecipe = await page.locator('[data-testid="recipe-design-ref"]').innerText().catch(() => '');
+  const suppRecipe = await page.locator('[data-testid="recipe-inspiration-ref"]').innerText().catch(() => '');
+  record(`DF-TRAIT-SEPARATION-${size}`, Object.keys(customColors).every((role) => beforeStyle[role] === afterStyle[role] && afterStyle[role] === afterSoftware[role]) && recommendVisible === 1 && /Apple Music/.test(afterMainRecipe) && /Woven Pattern Cloth/.test(suppRecipe),
+    `custom colors survive choosing a new supplement and software main: ${JSON.stringify(afterSoftware)}; recommended template strip=${recommendVisible}; recipe main="${afterMainRecipe.replace(/\n/g, ' ')}"; supplement="${suppRecipe.replace(/\n/g, ' ')}"`);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(150);
   await page.click('[data-testid="path-scratch"]');
@@ -402,9 +472,12 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
     note: document.querySelector('[data-testid="scratch-note"]')?.textContent ?? '',
     recipe: document.querySelector('[data-testid="design-recipe"]')?.textContent ?? '',
     selected: document.querySelectorAll('[data-testid="aesthetic-card"][data-selected="true"]').length,
+    softwareSelected: document.querySelectorAll('[data-testid="software-card"][data-selected="true"]').length,
+    mainRecipe: document.querySelector('[data-testid="recipe-design-ref"]')?.textContent ?? '',
+    suppRecipe: document.querySelector('[data-testid="recipe-inspiration-ref"]')?.textContent ?? '',
     colors: document.querySelector('[data-testid="color-role"][data-role="accent"] .df-role__hex')?.textContent,
   }));
-  record(`DF-PATH-SCRATCH-${size}`, scratchState.pressed === 'true' && /no preset world/i.test(scratchState.note) && /From scratch/.test(scratchState.recipe) && scratchState.selected === 0 && scratchState.colors === beforeStyle.accent, `from scratch is active, no preset world selected, colors and locks kept (${scratchState.colors}); ${scratchState.note}`);
+  record(`DF-PATH-SCRATCH-${size}`, scratchState.pressed === 'true' && /no preset world/i.test(scratchState.note) && /From scratch/.test(scratchState.recipe) && scratchState.selected === 0 && scratchState.softwareSelected === 0 && /None chosen/.test(scratchState.mainRecipe) && /None chosen/.test(scratchState.suppRecipe) && scratchState.colors === beforeStyle.accent, `from scratch is active, no preset world selected, colors and locks kept (${scratchState.colors}); ${scratchState.note}`);
   await shot('path-scratch');
   await page.click('[data-testid="path-recommended"]');
   await page.waitForTimeout(200);
@@ -541,6 +614,7 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   for (const category of ['typography', 'layout', 'components', 'effects']) {
     await page.click(`[data-testid="category-chip-${category}"]`);
     await page.waitForTimeout(180);
+    await shot(`category-${category}`);
     visuals[category] = await page.evaluate(() => {
       const els = [...document.querySelectorAll('[data-testid="category-visual"]')];
       return { count: els.length, ok: els.length > 0 && els.every((el) => { const r = el.getBoundingClientRect(); return r.height >= 40 && r.width >= 40; }), first: els[0]?.getAttribute('data-visual-kind') };
@@ -548,6 +622,7 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   }
   await page.click('[data-testid="category-chip-material"]');
   await page.waitForTimeout(200);
+  await shot('category-material');
   await page.waitForFunction(() => { const imgs = [...document.querySelectorAll('[data-testid="category-visual"][data-visual-kind="material"] img')]; return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0); }, { timeout: 4000 }).catch(() => undefined);
   visuals.material = await page.evaluate(() => {
     const imgs = [...document.querySelectorAll('[data-testid="category-visual"][data-visual-kind="material"] img')];
@@ -715,8 +790,8 @@ try {
   const page = await context.newPage();
   await page.goto(`${base}/?screen=look&idea=${encodeURIComponent(IDEA)}`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('[data-testid="aesthetic-card"]');
-  if (await page.locator('[data-testid="show-all-worlds"]').count()) { await page.click('[data-testid="show-all-worlds"]'); await page.waitForTimeout(350); }
-  const thumbs = await page.evaluate(() => [...document.querySelectorAll('[data-testid="aesthetic-card-image"]')].map((img) => img.getAttribute('src')));
+  await page.waitForTimeout(350);
+  const thumbs = await page.evaluate(() => [...document.querySelectorAll('[data-testid="software-card-image"], [data-testid="aesthetic-card-image"]')].map((img) => img.getAttribute('src')));
   const html = `<!doctype html><html><body style="margin:0;background:#0b0b10;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px">${thumbs.map((src) => `<img src="${base}${src}" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px">`).join('')}</body></html>`;
   await page.setContent(html, { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);

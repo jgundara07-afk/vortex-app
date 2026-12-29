@@ -265,6 +265,8 @@ export function composeReferenceRoles(selections: ReferenceSelection[], records:
   const avoid: string[] = [];
   const fields: ReferenceComposition['fields'] = { colour: [], type: [], layout: [], material: [], motion: [], mood: [], mechanics: [] };
   const tokens: string[] = [];
+  const nearBlack = (hex: string) => { const m = /^#([0-9a-f]{6})$/i.exec(hex); if (!m) return false; const v = parseInt(m[1], 16); return Math.max((v >> 16) & 255, (v >> 8) & 255, v & 255) < 0x20; };
+  const tokenNearBlack = (token: string) => { const m = /#([0-9a-f]{6})/i.exec(token); return Boolean(m && nearBlack(`#${m[1]}`)); };
   let base: ReferenceRecord | null = null;
   let accent: ReferenceRecord | null = null;
   const cleanSelections: ReferenceSelection[] = [];
@@ -285,7 +287,8 @@ export function composeReferenceRoles(selections: ReferenceSelection[], records:
     if (selection.role === 'base' && !base) base = record;
     if (selection.role === 'accent' && !accent) accent = record;
     if (selection.role === 'base' || selection.role === 'accent' || selection.role === 'colour-only') {
-      fields.colour.push(`${record.name}: palette anchors ${record.traits.paletteAnchors.join(' / ')}`);
+      const anchors = record.traits.paletteAnchors.filter((hex) => !nearBlack(hex));
+      fields.colour.push(`${record.name}: palette anchors ${anchors.length ? anchors.join(' / ') : 'none kept (near-black skipped)'}`);
     }
     if (selection.role === 'base' || selection.role === 'accent' || selection.role === 'type-only') {
       fields.type.push(`${record.name}: ${record.traits.typeFeel}`);
@@ -305,7 +308,7 @@ export function composeReferenceRoles(selections: ReferenceSelection[], records:
     if (selection.role === 'base' || selection.role === 'accent' || selection.role === 'mechanics-flow-only') {
       fields.mechanics.push(`${record.name}: ${record.traits.componentShape} — ${record.traits.layoutShape}`);
     }
-    tokens.push(...record.tokens);
+    tokens.push(...record.tokens.filter((token) => !tokenNearBlack(token)));
   }
   // Collapse selected roles into one line per record per field.
   for (const key of Object.keys(fields) as Array<keyof ReferenceComposition['fields']>) {

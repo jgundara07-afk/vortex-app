@@ -10,6 +10,7 @@ import {
   type CategoryChoice,
 } from './data.ts';
 import { motionById, motionCompilerTokens } from './motions.ts';
+import { softwareById, type SoftwareReference } from './software.ts';
 import { HARMONY_MODES, PRIMARY_ROLES, type PrimaryRole } from './colors.ts';
 import { buildAllCurrentOptions } from '../designLibrary/current.ts';
 
@@ -29,6 +30,10 @@ export interface FlowState {
   /** Separate design-lane (software/interface) reference, combinable with the inspiration card. */
   designReferenceId: string;
   designReferenceRole: 'base' | 'accent' | 'reject' | 'blank';
+  /** True once the user picked or changed the main software reference by hand. */
+  softwareChosen?: boolean;
+  softwareLocked?: boolean;
+  softwareRejected?: string[];
   rejectedAesthetics: string[];
   likedAesthetics: string[];
   lessAesthetics: string[];
@@ -58,8 +63,20 @@ export interface FlowState {
 }
 
 export const STORAGE_KEY = 'vortex.designFlow.v1';
-/** A software/interface reference for the design lane. Never used for colours or mood. */
-export const DESIGN_REFERENCE_DEFAULT = 'world:studio-instrument-desk';
+/** The main suggestion is a recovered software reference. It never sets colours or mood. */
+export const DESIGN_REFERENCE_DEFAULT = 'software:apple-music';
+
+/** Choose the main software reference. Keeps palette, typography, material, motion, locks and supplements. */
+export function chooseSoftwareState(prev: FlowState, next: SoftwareReference): FlowState {
+  return { ...prev, designReferenceId: next.id, designReferenceRole: 'base', softwareChosen: true, softwareRejected: (prev.softwareRejected ?? []).filter((id) => id !== next.id) };
+}
+
+/** Choose the software reference role: base, accent, or reject. Never touches colours or other axes. */
+export function setSoftwareRoleState(prev: FlowState, id: string, role: 'base' | 'accent' | 'reject' | 'blank'): FlowState {
+  const item = softwareById(id);
+  if (role === 'reject') return { ...prev, softwareRejected: [...new Set([...(prev.softwareRejected ?? []), item.id])], excludedTraits: [...new Set([...prev.excludedTraits, item.name])] };
+  return { ...prev, designReferenceId: item.id, designReferenceRole: role, softwareChosen: true, softwareRejected: (prev.softwareRejected ?? []).filter((x) => x !== item.id) };
+}
 
 /** Choosing a style keeps its style traits only. It never overwrites a palette the user owns. */
 export function chooseAestheticState(prev: FlowState, nextCard: { id: string; name: string; baseColors: PaletteColors; imageryId: string }): FlowState {
@@ -82,13 +99,15 @@ export function startScratchState(prev: FlowState): FlowState {
     fromScratch: true,
     scratchWorldChosen: false,
     referenceRole: prev.referenceRole === 'base' ? 'blank' : prev.referenceRole,
+    designReferenceRole: 'blank',
+    softwareChosen: false,
     colorSource: prev.colorSource === 'aesthetic' ? 'custom' : prev.colorSource,
     colorSourceLabel: prev.colorSource === 'aesthetic' ? 'Carried over colors, edit freely' : prev.colorSourceLabel,
   };
 }
 
 /** Back to the recommended path without losing any selection, lock, reject or custom value. */
-export function useRecommendedState(prev: FlowState, recommendedId: string): FlowState {
+export function useRecommendedState(prev: FlowState, recommendedId: string, topSoftwareId?: string): FlowState {
   const card = aestheticById(recommendedId);
   return {
     ...prev,
@@ -96,6 +115,8 @@ export function useRecommendedState(prev: FlowState, recommendedId: string): Flo
     scratchWorldChosen: true,
     selectedAestheticId: prev.scratchWorldChosen ? prev.selectedAestheticId : card.id,
     referenceRole: prev.referenceRole === 'blank' ? 'base' : prev.referenceRole,
+    designReferenceRole: prev.designReferenceRole === 'blank' ? 'base' : prev.designReferenceRole,
+    designReferenceId: !prev.softwareChosen && topSoftwareId ? topSoftwareId : prev.designReferenceId,
   };
 }
 
@@ -112,8 +133,11 @@ function starterState(recommendedId: string): FlowState {
     selectedAestheticId: card.id,
     fromScratch: false,
     scratchWorldChosen: true,
-    designReferenceId: DESIGN_REFERENCE_DEFAULT,
+    designReferenceId: '',
     designReferenceRole: 'base',
+    softwareChosen: false,
+    softwareLocked: false,
+    softwareRejected: [],
     rejectedAesthetics: [],
     likedAesthetics: [],
     lessAesthetics: [],
@@ -161,8 +185,11 @@ export function loadState(recommendedId: string, ideaKey?: string): FlowState {
       selectedAestheticId: aestheticById(saved.selectedAestheticId ?? base.selectedAestheticId).id,
       fromScratch: Boolean(saved.fromScratch),
       scratchWorldChosen: saved.scratchWorldChosen !== false,
-      designReferenceId: aestheticById(saved.designReferenceId ?? base.designReferenceId).id,
+      designReferenceId: typeof saved.designReferenceId === 'string' && saved.designReferenceId.startsWith('software:') ? saved.designReferenceId : base.designReferenceId,
       designReferenceRole: saved.designReferenceRole ?? base.designReferenceRole,
+      softwareChosen: Boolean(saved.softwareChosen),
+      softwareLocked: Boolean(saved.softwareLocked),
+      softwareRejected: Array.isArray(saved.softwareRejected) ? saved.softwareRejected : [],
       referenceRole: saved.referenceRole ?? base.referenceRole,
     };
   } catch {
@@ -193,7 +220,8 @@ export function buildPatch(state: FlowState): DesignFlowPatch {
   const card = aestheticById(state.selectedAestheticId);
   const motion = motionById(state.motionId);
   const imagery = imageryById(state.imageryId);
-  const designRef = aestheticById(state.designReferenceId);
+  const designRef = softwareById(state.designReferenceId);
+  const softwareActive = state.designReferenceRole !== 'blank' && (!state.fromScratch || state.softwareChosen || state.scratchWorldChosen);
   const presetWorld = !state.fromScratch || state.scratchWorldChosen;
   const librarySelections: DesignLibrarySelection[] = [];
   // From scratch compiles no preset aesthetic unless the user picks one by hand.
@@ -224,15 +252,17 @@ export function buildPatch(state: FlowState): DesignFlowPatch {
     referenceSelections.push({ id: card.referenceId, role: state.referenceRole });
     refAssignments.push({ referenceId: card.referenceId, role: state.referenceRole, fields });
   }
-  if (designRef.id !== card.id && state.designReferenceRole !== 'blank') {
-    const fields = state.designReferenceRole === 'reject' ? ['reject'] : state.designReferenceRole === 'accent' ? ['component shape'] : laneTraits(designRef);
+  if (softwareActive) {
+    const fields = state.designReferenceRole === 'reject' ? ['reject'] : state.designReferenceRole === 'accent' ? ['component shape'] : ['layout', 'navigation', 'density', 'components'];
     referenceSelections.push({ id: designRef.referenceId, role: state.designReferenceRole });
     refAssignments.push({ referenceId: designRef.referenceId, role: state.designReferenceRole, fields });
   }
   const paletteUserOwned = state.colorSource !== 'aesthetic' || state.lockedRoles.length > 0 || Boolean(state.templateName) || state.fromScratch;
   const customValues: Array<{ axis: string; value: string; provenance: string }> = [
+    { axis: 'software-main', value: softwareActive ? `${designRef.name} (${designRef.referenceId}; ${designRef.company}; ${designRef.widthLabel}; inspiration only, exportable false). Character: ${designRef.traitRole}. Source: software main suggestion.` : 'None chosen. No software reference is forced in from-scratch.', provenance: softwareActive ? 'software-main' : 'user-edit' },
     { axis: 'aesthetic-world', value: presetWorld ? `${card.name} (from real reference ${card.referenceId}, ${card.sourceFamily}, ${card.rightsTier === 'exportable' ? 'open licence, exportable' : 'inspiration only, never exported'})` : 'From scratch: no preset world chosen; every part picked by the user', provenance: presetWorld ? 'reference-led' : 'user-edit' },
-    { axis: 'style-traits', value: presetWorld ? `${card.name}: style traits only, no colours.` : 'None forced. The user selects each part.', provenance: presetWorld ? 'reference-led' : 'user-edit' },
+    { axis: 'style-traits', value: presetWorld && state.referenceRole !== 'blank' ? `${card.name}: style traits only, no colours. Source: artistic supplement.` : 'None chosen. The supplement is optional.', provenance: presetWorld && state.referenceRole !== 'blank' ? 'supplement' : 'user-edit' },
+    { axis: 'specific-choices', value: `Source: user choices. Colours: ${state.colorSourceLabel}; motion: ${motion.name}; picture: ${imagery.name}; type/layout/material/effects: ${FINE_TUNE_CATEGORIES.filter((c) => state.categoryPicks[c.key] || state.categoryCustom[c.key]).map((c) => c.label).join(', ') || 'defaults or blank'}.`, provenance: 'user-edit' },
     { axis: 'motion', value: `${motion.name} at ${state.motionIntensity}%${state.reducedMotion ? ', reduced motion equivalent' : ''}. Motion only.`, provenance: 'user-edit' },
     { axis: 'imagery', value: `${imagery.name} (${imagery.id}; ${imagery.licence})`, provenance: 'user-edit' },
     { axis: 'palette-provenance', value: `${state.colorSourceLabel}${state.templateName ? ` template \"${state.templateName}\"` : ''}; locked roles: ${state.lockedRoles.join(', ') || 'none'}; ${paletteUserOwned ? 'colours are the user\'s own, style adds none' : 'optional recommended starting template, not forced'}`, provenance: state.colorSource === 'preset' ? 'preset' : state.colorSource === 'template' ? 'custom' : 'user-edit' },
@@ -254,11 +284,15 @@ export function buildPatch(state: FlowState): DesignFlowPatch {
     const option = pick ? optionFor(pick) : undefined;
     if (option) customValues.push({ axis: category.key, value: `${option.name} (${option.id})${state.categoryLocks.includes(category.key) ? ' [locked]' : ''}`, provenance: state.categoryLocks.includes(category.key) ? 'user-edit' : 'library' });
   }
-  const influences = state.fromScratch && !state.scratchWorldChosen
-    ? [{ name: 'Your own choices from scratch', weight: 0.65 }, { name: motion.name, weight: 0.2 }, { name: state.templateName || 'Your colour scheme', weight: 0.15 }]
-    : [{ name: card.name, weight: 0.65 }, { name: motion.name, weight: 0.2 }, { name: state.templateName || 'Five-color scheme', weight: 0.15 }];
+  const supplementActive = presetWorld && state.referenceRole !== 'blank';
+  const influences = softwareActive
+    ? [{ name: designRef.name, weight: 0.4 }, ...(supplementActive ? [{ name: card.name, weight: 0.25 }] : []), { name: motion.name, weight: 0.2 }, { name: state.templateName || 'Five-color scheme', weight: supplementActive ? 0.15 : 0.4 }]
+    : state.fromScratch && !state.scratchWorldChosen
+      ? [{ name: 'Your own choices from scratch', weight: 0.65 }, { name: motion.name, weight: 0.2 }, { name: state.templateName || 'Your colour scheme', weight: 0.15 }]
+      : [{ name: card.name, weight: 0.65 }, { name: motion.name, weight: 0.2 }, { name: state.templateName || 'Five-color scheme', weight: 0.15 }];
   const crafted = state.fromScratch || state.lockedRoles.length > 0 || state.templateName.length > 0 || state.categoryLocks.length > 0 || customText.length > 0 || state.excludedTraits.length > 0 || state.rejectedAesthetics.length > 0 || state.motionRejected.length > 0;
   const rejectedChoices = [
+    ...(state.softwareRejected ?? []).map((id) => softwareById(id).name),
     ...state.rejectedAesthetics.map((id) => aestheticById(id).name),
     ...state.motionRejected.map((id) => motionById(id).name),
     ...state.excludedTraits,
@@ -278,6 +312,8 @@ export function buildPatch(state: FlowState): DesignFlowPatch {
     provenance: [
       'design-flow',
       `path:${state.fromScratch ? 'from-scratch' : 'recommended'}`,
+      ...(softwareActive ? [`software-main:${designRef.slug}:${state.designReferenceRole}`] : []),
+      ...(supplementActive ? [`artistic-supplement:${card.id}:${state.referenceRole}`] : []),
       ...(referenceSelections.map((refSel) => `reference:${refSel.id}:${refSel.role}`)),
       `motion:${motion.id}:${state.reducedMotion ? 'reduced' : 'full'}`,
       `palette:${state.colorSource}`,
