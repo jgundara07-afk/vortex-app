@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T03:53:24.220Z",
+  "generatedAt": "2026-12-29T03:54:03.083Z",
   "source": "merged main R4 V14 screens",
-  "checks": 8,
+  "checks": 10,
   "pass": true,
-  "uniqueHashes": 8,
+  "uniqueHashes": 10,
   "viewportOrder": [
     "1440x900 first, then 375x812"
   ],
@@ -99,6 +99,28 @@
       "dimensionPass": true,
       "pageErrors": 0,
       "requirements": "V14-A05 clarity board: groups, budgets 6/8/9, actions, reference image grid, font specimens, palette on surface, material recipe; no horizontal overflow"
+    },
+    {
+      "name": "desktop-a06-plan",
+      "file": "docs/design-library/screenshots/swarm-r4/desktop/a06-plan-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "30cdf2e8354e60472758a5b6cbd4bf93c3a740433af1c68d665c4ee3e4d234f1",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A06 plan: prompt stream edit with checked delta, Write spec, Copy prompt, Export primary, collapsed Pro tweaks"
+    },
+    {
+      "name": "mobile-a06-plan",
+      "file": "docs/design-library/screenshots/swarm-r4/mobile/a06-plan-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "5b12b75d5c4180c1cc1bded8388584697373fbb72938816f95cd6a81d5690080",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A06 plan: prompt stream edit with checked delta, Write spec, Copy prompt, Export primary, collapsed Pro tweaks"
     }
   ]
 }

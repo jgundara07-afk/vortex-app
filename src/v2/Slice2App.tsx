@@ -41,6 +41,9 @@ import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback 
 import { VoiceField } from './Voice.tsx';
 import { lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
 import type { AppliedPalette } from './PaletteStudioPanel.tsx';
+import { copyText, downloadText } from '../engine/download.ts';
+import { buildSpecText, streamDelta } from '../v14/v14Plan.ts';
+import '../v14/r4-plan.css';
 import type { CompileInput, DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
 import DirectionStudioPanel from './DirectionStudioPanel.tsx';
@@ -275,6 +278,9 @@ export default function Slice2App() {
   const ideaRef = useRef<HTMLTextAreaElement | null>(null);
   const [savedPath, setSavedPath] = useState('');
   const [saveNote, setSaveNote] = useState('');
+  const [planStreamEdit, setPlanStreamEdit] = useState('');
+  const [planSpecNote, setPlanSpecNote] = useState('');
+  const [planCopyNote, setPlanCopyNote] = useState('');
   const [projects, setProjects] = useState<RecentProject[]>(() => readRecentProjects());
   const [diskHistory, setDiskHistory] = useState<HistoryProject[]>([]);
   const [historyNote, setHistoryNote] = useState('');
@@ -740,6 +746,16 @@ export default function Slice2App() {
   const deltaAsk = deltaAskOf(activeIdea, effectiveAnswers.specifics);
   const { plan: buildPlanText, steps: buildNextSteps } = planWording(readbackParts, effectiveAnswers.not, deltaAsk);
   const folder = context?.cwd || (demo ? 'C:\\Users\\jatin\\Projects\\galaxy-music' : '');
+  const planPromptSource = compiled.graph.outputs.promptMd;
+  const planPromptEdited = planStreamEdit || planPromptSource;
+  const planDelta = streamDelta(planPromptSource, planPromptEdited);
+  const planSpecText = buildSpecText({
+    title: activeIdea,
+    idea: activeIdea,
+    prompt: planPromptEdited,
+    designMd,
+    architectureMd: compiled.graph.outputs.architectureMd,
+  });
 
   const plainRows = (doctorRaw ?? []).map((row) => plainDoctorRow(row));
   const modelMode = modelModeOf(doctorRaw ?? []);
@@ -1363,16 +1379,73 @@ export default function Slice2App() {
             )}
 
             {screen === 'plan' && (
-              <section className="s0-card">
+              <section className="s0-card" data-testid="v14-plan">
                 <div className="s0-title-row">
                   <div>
                     <h2 className="s0-h2">Your plan is ready</h2>
-                    <p className="s0-hint">Check it once. Then build it in your own folder.</p>
+                    <p className="s0-hint">Check it once. Edit the prompt stream if needed. Then export it in your own folder.</p>
                   </div>
                   <div className="s0-parts-side">
-                    <button type="button" id="s2-plan-build" className="s0-btn s0-btn--primary" onClick={() => go('build')}>Build this</button>
+                    <button type="button" id="s2-plan-build" className="s0-btn s0-btn--primary" data-testid="v14-plan-export" onClick={() => go('build')}>Export &amp; start build</button>
                   </div>
                 </div>
+                <div className="v14-plan-tools" data-testid="v14-plan-tools">
+                  <label className="s0-meta" htmlFor="v14-plan-stream-edit">Prompt stream (edit before export)</label>
+                  <textarea
+                    id="v14-plan-stream-edit"
+                    data-testid="v14-plan-stream-edit"
+                    className="s0-input v14-plan-stream"
+                    rows={6}
+                    value={planPromptEdited}
+                    onChange={(event) => setPlanStreamEdit(event.target.value)}
+                  />
+                  <p className="s0-note" data-testid="v14-plan-stream-delta" role="status">
+                    Checked delta: +{planDelta.added} line{planDelta.added === 1 ? '' : 's'} / -{planDelta.removed} line{planDelta.removed === 1 ? '' : 's'}; {planPromptEdited.length} characters; prompt check {compiled.lint.checks.every((check) => check.pass) ? 'passes' : 'needs a fix'} ({compiled.lint.checks.filter((check) => check.pass).length} of {compiled.lint.checks.length} gates).
+                  </p>
+                  <div className="s0-actions v14-plan-actions">
+                    <button
+                      type="button"
+                      className="s0-btn s0-btn--ghost"
+                      data-testid="v14-plan-copy-prompt"
+                      onClick={() => void copyText(planPromptEdited).then((ok) => setPlanCopyNote(ok ? 'Prompt copied.' : 'Could not copy prompt here.'))}
+                    >
+                      Copy prompt
+                    </button>
+                    <button
+                      type="button"
+                      className="s0-btn s0-btn--ghost"
+                      data-testid="v14-plan-write-spec"
+                      onClick={() => {
+                        downloadText('VORTEX-SPEC.md', planSpecText);
+                        setPlanSpecNote('Spec ready: VORTEX-SPEC.md download started in this browser. Not written to the project folder from this screen.');
+                      }}
+                    >
+                      Write spec
+                    </button>
+                  </div>
+                  {(planCopyNote || planSpecNote) && (
+                    <p className="s0-status" role="status" data-testid="v14-plan-tool-note">{planCopyNote} {planSpecNote}</p>
+                  )}
+                </div>
+                <details className="s0-fold" data-testid="v14-plan-pro-tweaks">
+                  <summary>Pro tweaks</summary>
+                  <p className="s0-note">Raw files, axis previews and the design file live here. Collapsed by default so the plain plan stays simple.</p>
+                  {pro ? (
+                    <>
+                      <details className="s0-md">
+                        <summary>Preview .vortex/ARCHITECTURE.md</summary>
+                        <pre>{compiled.graph.outputs.architectureMd}</pre>
+                      </details>
+                      <details className="s0-md">
+                        <summary>Preview .vortex/DESIGN.md</summary>
+                        <pre>{designMd}</pre>
+                      </details>
+                      <button type="button" className="s0-btn s0-btn--text" onClick={() => go('design')}>Open DESIGN.md</button>
+                    </>
+                  ) : (
+                    <p className="s0-note">Turn Pro on in the header to preview raw files and axis tweaks.</p>
+                  )}
+                </details>
                 <div className="s0-plan-grid">
                   <div>
                     <h3 className="s0-sub">What you will build</h3>
@@ -1456,22 +1529,8 @@ export default function Slice2App() {
                   {saveNote || 'Saving your design…'}
                   {pro && savedPath ? ` Path: ${savedPath}` : ''}
                 </p>
-                {pro && (
-                  <>
-                    <details className="s0-md">
-                      <summary>Preview .vortex/ARCHITECTURE.md</summary>
-                      <pre>{compiled.graph.outputs.architectureMd}</pre>
-                    </details>
-                    <details className="s0-md">
-                      <summary>Preview .vortex/DESIGN.md</summary>
-                      <pre>{designMd}</pre>
-                    </details>
-                  </>
-                )}
-
                 <div className="s0-actions">
                   <button type="button" className="s0-btn s0-btn--text" onClick={() => go('look')}>Change look</button>
-                  {pro && <button type="button" className="s0-btn s0-btn--text" onClick={() => go('design')}>Open DESIGN.md</button>}
                 </div>
               </section>
             )}
