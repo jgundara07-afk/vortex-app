@@ -31,7 +31,7 @@ Built from Vortex rules. No model lane ran. Baseline before this packet: `997b52
 ## Build receipt (exact commands and results)
 - `npm run typecheck` -> exit 0, no errors.
 - `npx vitest run` -> historical snapshot, see latest R2 checkpoint for the single current denominator.
-- `npm run design:manifest` -> exit 0: `current 728 raw, quality-gated 679/679; aesthetics 50/50, palettes 113/100, references 236/200, typography 40/40, layouts 30/30, components 60/60, imagery 30/30, materials 40/40, motion 35/35, effects 30/30, sound 15/15, copyVoices 12/12, accessibility 12/12, libraries 25/25`.
+- `npm run design:manifest` -> historical R1 output was `quality-gated 679/679`; R2 corrected current truth is `current 728 raw, quality-gated 678/679` with references quality-gated 199/200 (raw category 236/200). See `SWARM-CHECKPOINT-R2.md`.
 - `node --experimental-strip-types scripts/design-library-slice3-oracle.mjs` -> exit 0, `SLICE3 ORACLE PASS 38/38`.
 - `node --experimental-strip-types scripts/design-library-slice4-oracle.mjs` -> exit 0, `SLICE4 ORACLE PASS 31/31`.
 - `node --experimental-strip-types scripts/design-library-slice5-oracle.mjs` -> exit 0, `SLICE5 ORACLE PASS 23/23`.
