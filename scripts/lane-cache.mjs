@@ -5,7 +5,7 @@
 //   node scripts/lane-cache.mjs check --lane G [--kind test|screenshot] [--min-rate 0.6]
 // `start` fills missing keys (warm-up; misses are recorded separately).
 // `check` must reuse cached keys; it writes .cache/hit-rate-<lane>.json with real keys and exits 1 on a miss below target or command failure.
-import { appendFileSync, existsSync } from 'node:fs';
+import { appendFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { CACHE_ROOT, ROOT, ensureDir, parseArgs, readJson, splitList, writeJson } from './cache-lib.mjs';
