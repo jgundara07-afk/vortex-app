@@ -4,7 +4,7 @@ Machine-readable source: `docs/context/TURN-CONTEXT.json` (schema 1). Workers st
 
 ## Heads and active delta
 
-- vortex-app HEAD: `62d734b` (R5 merged rows; docs commit updates this packet).
+- vortex-app HEAD: `dd6b06a` (R5 merged rows + verifier addendum; repair commit updates this packet).
 - Vault HEAD at R4 push: `dc2b133`; active binding delta commit `bf57e37`; R5 vault push hash recorded in final report.
 - Binding: `Freebuff messages/Vortex/DELTA-TURN-SPEED.md` sections 1-8 + acceptance (`CONTEXT-1`, `LANES-2`, `GENERATORS-3`, `CACHE-4`, `INCR-ORACLE-4`, `FAIL-FAST-5`, `VERIFIER-6`, `RECEIPT-7`, `DELTA-ACCEPT`).
 - Folded/settled: `DELTA-REVIEW-R3-V14.md` (`1d8f8b9`).

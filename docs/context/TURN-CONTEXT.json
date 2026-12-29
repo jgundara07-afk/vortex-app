@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-29T05:23:53.662Z",
   "purpose": "Startup context packet for Vortex remaining turns. Workers start here plus only the active row sections cited. Full-spec rereads need a logged reason.",
-  "vortexAppHead": "62d734b6b9ea3b23e0887492d465e8b4dbd21a81",
-  "vortexAppHeadShort": "62d734b",
+  "vortexAppHead": "dd6b06afff738cc58330e6a600c15c6560787780",
+  "vortexAppHeadShort": "dd6b06a",
   "vaultHead": "dc2b133",
   "vaultActiveDeltaCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
   "baselineSerial": {
@@ -262,7 +262,7 @@
   "settledDecisions": [
     "Current V14 UI entry is src/v2/main.tsx -> Slice2App.tsx; screens route via ?screen=<name>&demo=1. Legacy v3 App.tsx remains at src/App.tsx and is not the V14 shell.",
     "Design library truth: 679/679 quality-gated records (728 raw, zero excluded); references 200/200 image-backed blind pass, sample 20/20; exportable 200, inspiration-only 0. These are design-library numbers, never V14 completion.",
-    "V14 acceptance R4: 10 PASS / 6 PARTIAL / 0 FAIL across 16 rows; slices 1-7 are 0/7 complete. A01,A02,A09,A10,A12,A13 stay PARTIAL until live proof runs.",
+    "V14 acceptance R5: 11 PASS / 5 PARTIAL / 0 FAIL across 16 rows; slices 1-7 are 0/7 complete. A02,A09,A10,A12,A13 stay PARTIAL until live proof runs.",
     "34-row classification: 32 PASS / 2 PARTIAL (S2-21, D2-11) / 0 FAIL; R2-01 PARTIAL separately; D2-05 PASS with seed limit.",
     "Section 16 custom composition: novel base is novel-composition, no canonical stylePackId; Safe/Bold/Wild are design suggestions only; provider setup stays before folder picker; animated graph plus sidebar stays; name is second-to-last and anything-else-specific last; auto-loop push equals start.",
     "No V15, no marketplace/team/taste/SkillOpt expansion. Gate 0 Windows and taste 0/50 are Jatin-side, non-blocking.",

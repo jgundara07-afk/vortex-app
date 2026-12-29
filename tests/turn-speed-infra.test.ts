@@ -19,12 +19,13 @@ describe('turn-speed context packet', () => {
   it('has schema, heads, active delta, six open rows with required fields, compressed closed rows, settled decisions, repo map, evidence and cache indexes', () => {
     const ctx = JSON.parse(readFileSync(join(ROOT, 'docs/context/TURN-CONTEXT.json'), 'utf8'));
     expect(ctx.schemaVersion).toBe(1);
-    expect(ctx.vortexAppHeadShort).toBe('a6a9434');
+    expect(ctx.vortexAppHead).toMatch(/^[0-9a-f]{40}$/);
+    expect(ctx.vortexAppHeadShort).toBe(ctx.vortexAppHead.slice(0, 7));
     expect(ctx.vaultActiveDeltaCommit).toBe('bf57e372ae7ea171ea3a574a7f9bb1a61eba4704');
     expect(ctx.activeDeltas[0].file).toBe('Freebuff messages/Vortex/DELTA-TURN-SPEED.md');
     expect(ctx.activeDeltas[0].sections.map((s: { section: string }) => s.section)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', 'Acceptance']);
     expect(ctx.doNotReadUnlessCited.length).toBeGreaterThanOrEqual(4);
-    expect(ctx.openRows.map((r: { rowId: string }) => r.rowId)).toEqual(['V14-A01', 'V14-A02', 'V14-A09', 'V14-A10', 'V14-A12', 'V14-A13']);
+    expect(ctx.openRows.map((r: { rowId: string }) => r.rowId)).toEqual(['V14-A02', 'V14-A09', 'V14-A10', 'V14-A12', 'V14-A13']);
     for (const row of ctx.openRows) {
       for (const key of ['rowId', 'source', 'section', 'requirement', 'denominator', 'state', 'files', 'testIds', 'screenshotIds', 'blocker', 'lane', 'lastEvidenceCommit']) {
         expect(row[key], `${row.rowId}.${key}`).toBeDefined();
@@ -33,12 +34,12 @@ describe('turn-speed context packet', () => {
       expect(row.requirement.length).toBeGreaterThan(20);
     }
     const closed = ctx.closedRows.join('\n');
-    for (const id of ['V14-A03', 'V14-A04', 'V14-A05', 'V14-A06', 'V14-A07', 'V14-A08', 'V14-A11', 'V14-A14', 'V14-A15', 'V14-A16', 'R2-01', 'S2-21', 'D2-11', 'D2-05']) expect(closed).toContain(id);
+    for (const id of ['V14-A01', 'V14-A03', 'V14-A04', 'V14-A05', 'V14-A06', 'V14-A07', 'V14-A08', 'V14-A11', 'V14-A14', 'V14-A15', 'V14-A16', 'R2-01', 'S2-21', 'D2-11', 'D2-05']) expect(closed).toContain(id);
     expect(closed).toContain('S2-21 PARTIAL');
     expect(closed).toContain('D2-11 PARTIAL');
     expect(ctx.settledDecisions.join('\n')).toContain('No V15');
     expect(ctx.settledDecisions.join('\n')).toContain('no emoji in UI');
-    expect(ctx.settledDecisions.join('\n')).toContain('10 PASS / 6 PARTIAL / 0 FAIL');
+    expect(ctx.settledDecisions.join('\n')).toContain('11 PASS / 5 PARTIAL / 0 FAIL');
     expect(ctx.lanes.map((lane: { id: string }) => lane.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'V']);
     expect(ctx.integrator).toContain('orchestrator');
     expect(ctx.sharedFiles.some((f: { path: string }) => f.path === 'src/v2/Slice2App.tsx')).toBe(true);
@@ -46,28 +47,30 @@ describe('turn-speed context packet', () => {
     expect(ctx.repoMap.testCommands.length).toBeGreaterThan(2);
     expect(ctx.repoMap.oracleCommands.length).toBeGreaterThan(3);
     expect(ctx.repoMap.screenshotRoutes.length).toBe(10);
-    expect(ctx.evidenceIndex.latestCheckpoint).toContain('SWARM-CHECKPOINT-R4');
-    expect(ctx.evidenceIndex.partialReasons['V14-A01']).toContain('window');
+    expect(ctx.evidenceIndex.latestCheckpoint).toContain('SWARM-CHECKPOINT-R5');
+    expect(ctx.evidenceIndex.partialReasons['V14-A01']).toBeUndefined();
+    expect(ctx.evidenceIndex.partialReasons['V14-A02']).toContain('live');
     expect(ctx.cacheIndex.tests.keySchema).toContain('sourceDigest');
     expect(ctx.cacheIndex.screenshots.keySchema).toContain('route');
     expect(ctx.cacheIndex.oracle.invalidation).toContain('Smoke set');
-    expect(readFileSync(join(ROOT, 'docs/context/TURN-CONTEXT.md'), 'utf8')).toContain('Open rows (6)');
+    expect(readFileSync(join(ROOT, 'docs/context/TURN-CONTEXT.md'), 'utf8')).toContain('Open rows (5)');
   });
 });
 
 describe('artifact generators', () => {
   it('generates a row packet and verifier packet without builder pass claims', () => {
-    const packet = runNode('gen-row-packet.mjs', ['--row', 'V14-A01', '--planned', 'Prove Electron window and Home states']);
-    expect(packet).toContain('# Row packet — V14-A01');
-    expect(packet).toContain('Prove Electron window and Home states');
+    const packet = runNode('gen-row-packet.mjs', ['--row', 'V14-A02', '--planned', 'Strengthen slash adapter local-preview proof']);
+    expect(packet).toContain('# Row packet — V14-A02');
+    expect(packet).toContain('Strengthen slash adapter local-preview proof');
     expect(packet).toContain('## Verifier prompt');
     expect(packet).toContain('## Receipt fields required in the row commit');
     expect(packet).toContain('No generic filler, no emoji in UI');
-    const verifier = runNode('gen-verifier-packet.mjs', ['--row', 'V14-A01,V14-A02']);
+    const verifier = runNode('gen-verifier-packet.mjs', ['--row', 'V14-A02,V14-A09']);
     expect(verifier).toContain('Builder reasoning: EXCLUDED by construction');
     expect(verifier).toContain('Builder pass claims / completion percentages: EXCLUDED by construction');
-    expect(verifier).toContain('| V14-A01 |');
     expect(verifier).toContain('| V14-A02 |');
+    expect(verifier).toContain('| V14-A09 |');
+    expect(verifier).not.toContain('| V14-A01 |');
     expect(verifier).not.toContain('V14-A03');
     expect(verifier).not.toContain('10 PASS / 6 PARTIAL');
     expect(verifier).toContain('Strongest-counterexample prompt');
