@@ -300,6 +300,27 @@ export function applyProAxesToDesign(design: DesignGraph, state: ProAxesState): 
   return applyLockedLibrarySelections(design, proAxesSelections(state));
 }
 
+export interface ProAxisTrait {
+  axis: ProAxisId;
+  key: string;
+  label: string;
+  signature: string;
+  effect: string;
+  backdropFilter?: string;
+  surfaceOpacity?: number;
+  highlight?: string;
+  shadow?: string;
+  motionMs?: number;
+  waveformBars?: number;
+  gridColumns?: number;
+  sample?: string;
+  shape?: string;
+  icon?: string;
+  frame?: string;
+  packageBadge?: boolean;
+  focusRing?: boolean;
+}
+
 export interface ProAxisPreviewModel {
   axis: ProAxisId;
   optionId: string;
@@ -307,8 +328,88 @@ export interface ProAxisPreviewModel {
   archetype: string;
   tokens: string[];
   swatches: string[];
-  visual: { background: string; surface: string; ink: string; accent: string; fontFamily: string; borderWidth: number; radius: number; texture: string };
+  visual: { background: string; surface: string; ink: string; accent: string; fontFamily: string; borderWidth: number; radius: number; texture: string; backdropFilter?: string; surfaceOpacity?: number; highlight?: string };
+  trait: ProAxisTrait;
   content: { productTitle: string; screenTitle: string; prompt: string; items: string[]; cta: string };
+}
+
+function traitSlug(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'trait';
+}
+
+function traitFor(axis: ProAxisId, choice: ProAxisChoice, visual: ProAxisPreviewModel['visual'], swatches: string[]): ProAxisTrait {
+  const lower = `${choice.name} ${choice.trait} ${choice.tokens.join(' ')}`.toLowerCase();
+  const base = { axis, label: choice.name };
+  if (axis === 'material') {
+    if (/frost|glass|blur/.test(lower)) {
+      return { ...base, key: 'material:frosted-glass', label: 'Frosted Glass', signature: 'translucent frosted panel with blurred backdrop and bright highlight edge', effect: 'backdrop blur 14px, 55% surface opacity, bright top edge', backdropFilter: 'blur(14px) saturate(1.4)', surfaceOpacity: 0.55, highlight: 'rgba(255,255,255,0.72)' };
+    }
+    return { ...base, key: `material:${traitSlug(choice.name)}`, signature: `${choice.name} surface: ${choice.trait}`, effect: `material ${visual.texture} with ${visual.radius}px corners`, ...(/grain|paper|halftone|riso|clay|ink/.test(lower) ? { shadow: 'inset 0 0 0 1px rgba(0,0,0,0.12)' } : {}) };
+  }
+  switch (axis) {
+    case 'palette':
+      return { ...base, key: 'palette:color-ramp', signature: `${choice.name} color roles: ${swatches.join(' ')}`, effect: 'six role swatches drive the surface, ink and accent', sample: swatches.join(' ') };
+    case 'typography':
+      return { ...base, key: 'typography:type-specimen', signature: `${choice.name} specimen in ${visual.fontFamily}`, effect: `live type specimen in ${visual.fontFamily}`, sample: 'Aa Bb 0123 Book now' };
+    case 'layout':
+      return { ...base, key: 'layout:grid-frame', signature: `${choice.name} grid structure with ${/dense|compact|ledger/.test(lower) ? 12 : 3} columns`, effect: 'visible column grid and slot blocks', gridColumns: /dense|compact|ledger/.test(lower) ? 12 : 3 };
+    case 'motion':
+      return { ...base, key: 'motion:easing-track', signature: `${choice.name} motion track: ${choice.trait}`, effect: 'eased moving marker with reduced-motion stop', motionMs: /quick|snap|instant/.test(lower) ? 180 : /slow|calm|drift/.test(lower) ? 900 : 520 };
+    case 'effects':
+      return { ...base, key: 'effects:effect-layer', signature: `${choice.name} effect layer: ${choice.trait}`, effect: 'rendered offset or glow layer behind the card', shadow: /hard|offset|brutal/.test(lower) ? '4px 4px 0 #1E1B18' : /glow|soft|shadow/.test(lower) ? '0 8px 24px rgba(0,0,0,0.28)' : '2px 2px 0 rgba(0,0,0,0.35)' };
+    case 'sound':
+      return { ...base, key: 'sound:waveform', signature: `${choice.name} sound pack: ${choice.trait}`, effect: 'waveform bars show rhythm and envelope', waveformBars: 7 };
+    case 'components':
+      return { ...base, key: 'components:component-shell', signature: `${choice.name} component shell: ${choice.trait}`, effect: 'rendered component shell with state edge', shape: /pill|chip|badge|toggle/.test(lower) ? 'pill' : /modal|dialog|sheet|card/.test(lower) ? 'panel' : 'control' };
+    case 'imagery':
+      return { ...base, key: 'imagery:icon-motif', signature: `${choice.name} imagery motif: ${choice.trait}`, effect: 'icon motif drawn in the chosen style', icon: /line|outline|stroke/.test(lower) ? 'line' : /glyph|pixel|sprite/.test(lower) ? 'pixel' : /photo|collage|duotone/.test(lower) ? 'duotone' : 'filled' };
+    case 'references':
+      return { ...base, key: 'references:reference-frame', signature: `${choice.name} reference swatch: ${choice.trait}`, effect: 'framed reference tile with role label', frame: 'role-labelled' };
+    case 'aesthetic':
+      return { ...base, key: 'aesthetic:theme-treatment', signature: `${choice.name} aesthetic treatment: ${choice.trait}`, effect: 'full theme treatment across type, surface and shape', sample: `${choice.name} treatment` };
+    case 'libraries':
+      return { ...base, key: 'libraries:package-badge', signature: `${choice.name} library pack: ${choice.trait}`, effect: 'package badge with install footprint', packageBadge: true };
+    case 'copyVoice':
+      return { ...base, key: 'copyVoice:voice-sample', signature: `${choice.name} copy voice: ${choice.trait}`, effect: 'live sample sentence in the chosen voice', sample: choice.trait };
+    case 'accessibility':
+      return { ...base, key: 'accessibility:focus-ring', signature: `${choice.name} accessibility default: ${choice.trait}`, effect: 'visible focus ring and contrast pairing', focusRing: true };
+    default:
+      return { ...base, key: `${axis}:${traitSlug(choice.name)}`, signature: `${choice.name}: ${choice.trait}`, effect: 'axis-specific trait preview' };
+  }
+}
+
+/** P1-6 trait assertion: a generic card, or a Frosted Glass preview without blur/translucency/highlight, fails. */
+export function proAxisTraitFailures(preview: ProAxisPreviewModel): string[] {
+  const failures: string[] = [];
+  const t = preview?.trait;
+  if (!t) return ['missing axis trait; generic card is not allowed'];
+  if (!t.key || t.key === 'generic' || t.key === 'generic-card' || !t.key.startsWith(`${preview.axis}:`)) failures.push(`generic or wrong-axis trait key: ${t.key ?? 'none'}`);
+  if (!t.signature || t.signature.trim().length <= 8 || /generic/i.test(t.signature)) failures.push('missing or generic trait signature');
+  if (!t.effect || t.effect.trim().length <= 3) failures.push('missing trait effect');
+  const lowerName = `${preview.name} ${t.key}`.toLowerCase();
+  if (preview.axis === 'material' && /frosted glass|frosted-glass/.test(lowerName)) {
+    if (!t.backdropFilter || !/blur\(/.test(t.backdropFilter)) failures.push('frosted glass preview missing blur');
+    if (typeof t.surfaceOpacity !== 'number' || t.surfaceOpacity >= 1) failures.push('frosted glass preview missing translucency');
+    if (!t.highlight) failures.push('frosted glass preview missing highlight edge');
+  }
+  if (preview.axis === 'effects' && !t.shadow) failures.push('effects preview missing shadow/offset layer');
+  if (preview.axis === 'motion' && !(t.motionMs && t.motionMs > 0)) failures.push('motion preview missing motion track');
+  if (preview.axis === 'sound' && !(t.waveformBars && t.waveformBars > 0)) failures.push('sound preview missing waveform');
+  if (preview.axis === 'layout' && !(t.gridColumns && t.gridColumns > 0)) failures.push('layout preview missing grid columns');
+  if (preview.axis === 'typography' && !t.sample) failures.push('typography preview missing specimen');
+  if (preview.axis === 'copyVoice' && !t.sample) failures.push('copy voice preview missing sample');
+  if (preview.axis === 'palette' && swatchesCount(preview) < 3) failures.push('palette preview missing swatches');
+  if (preview.axis === 'imagery' && !t.icon) failures.push('imagery preview missing icon motif');
+  if (preview.axis === 'components' && !t.shape) failures.push('component preview missing shape');
+  if (preview.axis === 'references' && !t.frame) failures.push('reference preview missing role frame');
+  if (preview.axis === 'libraries' && !t.packageBadge) failures.push('library preview missing package badge');
+  if (preview.axis === 'accessibility' && !t.focusRing) failures.push('accessibility preview missing focus ring');
+  if (preview.axis === 'aesthetic' && !t.sample) failures.push('aesthetics preview missing theme treatment');
+  return failures;
+}
+
+function swatchesCount(preview: ProAxisPreviewModel): number {
+  return Array.isArray(preview.swatches) ? preview.swatches.length : 0;
 }
 
 function hexTokens(choice: ProAxisChoice): string[] {
@@ -334,23 +435,30 @@ export function proAxisPreview(state: ProAxesState, axis: ProAxisId): ProAxisPre
     items: ['Pick a service', 'See open times', 'Book a slot', 'Confirmation'],
     cta: 'Book now',
   };
+  const visual: ProAxisPreviewModel['visual'] = {
+    background,
+    surface,
+    ink,
+    accent,
+    fontFamily: pixels ? 'ui-monospace, monospace' : terminal ? 'ui-monospace, SFMono-Regular, monospace' : 'system-ui, sans-serif',
+    borderWidth: pixels || /brutal|hard|blueprint/.test(choice.name.toLowerCase()) ? 2 : 1,
+    radius: pixels || /brutal|hard/.test(choice.name.toLowerCase()) ? 0 : tiny ? 6 : 12,
+    texture: /texture|grain|paper|halftone|riso|clay|ink/.test(`${choice.name} ${choice.tokens.join(' ')}`.toLowerCase()) ? 'textured' : 'flat',
+  };
+  const swatches = pool.slice(0, 6);
+  const trait = traitFor(axis, choice, visual, swatches);
+  if (trait.backdropFilter) visual.backdropFilter = trait.backdropFilter;
+  if (trait.surfaceOpacity !== undefined) visual.surfaceOpacity = trait.surfaceOpacity;
+  if (trait.highlight) visual.highlight = trait.highlight;
   return {
     axis,
     optionId: choice.optionId,
     name: choice.name,
     archetype: ARCHETYPE_BY_AXIS[axis],
     tokens: [...choice.tokens],
-    swatches: pool.slice(0, 6),
-    visual: {
-      background,
-      surface,
-      ink,
-      accent,
-      fontFamily: pixels ? 'ui-monospace, monospace' : terminal ? 'ui-monospace, SFMono-Regular, monospace' : 'system-ui, sans-serif',
-      borderWidth: pixels || /brutal|hard|blueprint/.test(choice.name.toLowerCase()) ? 2 : 1,
-      radius: pixels || /brutal|hard/.test(choice.name.toLowerCase()) ? 0 : tiny ? 6 : 12,
-      texture: /texture|grain|paper|halftone|riso|clay|ink/.test(`${choice.name} ${choice.tokens.join(' ')}`.toLowerCase()) ? 'textured' : 'flat',
-    },
+    swatches,
+    visual,
+    trait,
     content,
   };
 }

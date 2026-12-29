@@ -1,5 +1,7 @@
 # Slice 5 + Slice 6 checkpoint (pushed evidence packet)
 
+> Superseded historical snapshot. Test denominators in this old file are not current truth. Use the single test denominator in the latest `SWARM-CHECKPOINT-R2.md` Build Receipt and efficiency receipts.
+
 Built from Vortex rules. No model lane ran. Baseline before this packet: `997b52f`. Packet commits: `13e5b4a` (Slice 5/6), `ac6a0ee` (§16 repair + `VERIFIER-SLICE5-SLICE6.md`), plus the post-verifier naming fix and R2 report.
 
 ## Status and completion (named denominators)
@@ -23,12 +25,12 @@ Built from Vortex rules. No model lane ran. Baseline before this packet: `997b52
 - 18 Slice 5 screenshots (9 states x 1440x900 then x 375x812), unique hashes 18/18, no horizontal overflow, 0 page errors; 8 §16 screenshots (compose, preview, save custom, reuse custom at both sizes); 2 Slice 6 Pro-axis screenshots 1440x900 then 375x812.
 - §16 repair: six creation paths, weighted hybrid, reference trait roles, custom axis values, custom lifecycle/search/reuse, snapshot safety, compiler custom composition provenance; post-verifier fix names novel output `Custom composition (<origin>)` with closest starting suggestion only.
 - Slice 6 60 component + 30 imagery recipes; manifest moved from 638/589 to 728/679; all 14 Pro axes wired; compiler supports all 14 categories; golden briefs + Jatin fixture; palette math consolidated.
-- Tests: 57 files / 544 tests passed. Oracles: Slice 3 38/38, Slice 4 31/31, Slice 5 23/23, Slice 6 20/20.
+- Tests: historical snapshot, see latest R2 checkpoint for the single current denominator. Oracles: Slice 3 38/38, Slice 4 31/31, Slice 5 23/23, Slice 6 20/20.
 - Fresh independent verifier R2 at `ac6a0ee`: 31 PASS, 3 PARTIAL (S2-21, D2-05, D2-11), 0 FAIL; typecheck exit 0, 7 focused files / 47 tests passed, Slice 5/6 oracles pass. Post-verifier naming fix is checked by builder tests but not re-verified by R2; D2-05 remains PARTIAL on the base DesignGraph gap.
 
 ## Build receipt (exact commands and results)
 - `npm run typecheck` -> exit 0, no errors.
-- `npx vitest run` -> exit 0, 56 test files passed, 537 tests passed.
+- `npx vitest run` -> historical snapshot, see latest R2 checkpoint for the single current denominator.
 - `npm run design:manifest` -> exit 0: `current 728 raw, quality-gated 679/679; aesthetics 50/50, palettes 113/100, references 236/200, typography 40/40, layouts 30/30, components 60/60, imagery 30/30, materials 40/40, motion 35/35, effects 30/30, sound 15/15, copyVoices 12/12, accessibility 12/12, libraries 25/25`.
 - `node --experimental-strip-types scripts/design-library-slice3-oracle.mjs` -> exit 0, `SLICE3 ORACLE PASS 38/38`.
 - `node --experimental-strip-types scripts/design-library-slice4-oracle.mjs` -> exit 0, `SLICE4 ORACLE PASS 31/31`.
