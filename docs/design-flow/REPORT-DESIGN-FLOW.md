@@ -35,7 +35,7 @@
 
 ### Evidence
 
-Fresh 1440x900 and 375x812 screenshots (under `docs/design-flow/screens/`): look-open, look-worlds, aesthetic-lightbox, motion-default, motion-cards, motion-compare, motion-reduced, colors-open, colors-picked, mobile-preview (375), material, custom, fine-tune, imagery, preview-desktop, preview-phone, preview-empty/loading/error/success, preview-compare, plan, build, worlds-rights, library-palette, colors-contrast-fail, colors-template, mix. Contact sheets: `docs/design-flow/contact-sheets/worlds-1440.png` and `worlds-375.png`. Gate table, verifier table, counts and compiled samples are regenerated. Build verification: see Build Receipt at the end of this file.
+Fresh 1440x900 and 375x812 screenshots (under `docs/design-flow/screens/`): look-open, look-worlds, aesthetic-lightbox, motion-default, motion-cards, motion-compare, motion-reduced, colors-open, colors-picked, colors-five (1440 shows all five fields and live preview together), colors-five + colors-five-full (375) and mobile-preview (375), material, custom, fine-tune, imagery, preview-desktop, preview-phone, preview-empty/loading/error/success, preview-compare, plan, build, worlds-rights, library-palette, colors-contrast-fail, colors-template, mix. Contact sheets: `docs/design-flow/contact-sheets/worlds-1440.png` and `worlds-375.png`. Gate table, verifier table, counts and compiled samples are regenerated. Build verification: see Build Receipt at the end of this file.
 
 # Vortex Delta: Design Flow Excellence — report
 
