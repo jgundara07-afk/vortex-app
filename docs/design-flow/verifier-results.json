@@ -1,16 +1,16 @@
 {
-  "runAt": "2026-12-29T18:37:52.653Z",
-  "total": 29,
-  "passed": 29,
+  "runAt": "2026-12-29T19:02:05.736Z",
+  "total": 32,
+  "passed": 32,
   "failed": 0,
   "gateRows": {
-    "total": 74,
-    "pass": 74,
+    "total": 80,
+    "pass": 80,
     "fail": 0
   },
   "screenshotCounts": {
-    "375": 26,
-    "1440": 26
+    "375": 29,
+    "1440": 29
   },
   "results": [
     {
@@ -30,6 +30,12 @@
       "name": "world pick, lightbox, reject and more/less work",
       "ok": true,
       "detail": "DF-WORLDS / DF-CHOOSE / DF-LIGHTBOX / DF-REJECT pass on 1440 and 375"
+    },
+    {
+      "gate": "G1",
+      "name": "cards show plain rights labels; software worlds stay inspiration only",
+      "ok": true,
+      "detail": "12 cards say Open licence, 4 say Inspiration only; all 4 software worlds say Inspiration only (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:open-workbench)"
     },
     {
       "gate": "G1",
@@ -53,7 +59,13 @@
       "gate": "G2",
       "name": "motion gate rows pass on the real product shape",
       "ok": true,
-      "detail": "10/10 DF-MOTION rows (move, pause, compare, reduced, lock × 2 sizes)"
+      "detail": "12/12 DF-MOTION rows (move, pause, compare, reduced, lock, default × 2 sizes)"
+    },
+    {
+      "gate": "G2",
+      "name": "a new idea defaults to calm fade and one click changes it",
+      "ok": true,
+      "detail": "new idea starts on calm fade (shelf: Chosen, snappy says Choose; stage playing: true); one click to snappy spring checked by DF-MOTION-MOVES"
     },
     {
       "gate": "G3",
@@ -71,7 +83,13 @@
       "gate": "G3",
       "name": "custom template save, rename, duplicate, delete and reapply work",
       "ok": true,
-      "detail": "DF-COLORS-TEMPLATE + DF-COLORS-TEMPLATE-LIFECYCLE pass on both sizes; savePaletteTemplate wired"
+      "detail": "DF-COLORS-TEMPLATE + DF-COLORS-TEMPLATE-LIFECYCLE pass on both sizes; savePaletteTemplate wired in the shared selector"
+    },
+    {
+      "gate": "G3",
+      "name": "the same five-color selector is used inside the design library; old palette tab removed; saved palettes reachable",
+      "ok": true,
+      "detail": "ColorStudio rendered in DesignLibraryPanel; old tab removed; old palettes link maps to Colors (true/true); old palettes link lands on Colors tab; shared selector has 5 roles; saved palette \"Evening Glass Renamed\" reachable=true; accent edit -> #E0A23C, locked=true; palettes tab removed=true"
     },
     {
       "gate": "G4",
@@ -147,15 +165,15 @@
     },
     {
       "gate": "G7",
-      "name": "inspiration-only world is never marked exportable",
+      "name": "inspiration-only world says \"inspiration only\" plainly and exportable: false lands",
       "ok": true,
-      "detail": "covered by tests/design-flow.test.ts: real:legacy:notion compiles to \"exportable\": false and is named inspiration-only in DESIGN and prompt"
+      "detail": "samples/inspiration-only: REFERENCES.json has real:legacy:notion with \"exportable\": false; REFERENCES.md, DESIGN.md and VORTEX-PROMPT.md say \"inspiration only\" plainly; tests/design-flow.test.ts also asserts this"
     },
     {
       "gate": "G8",
       "name": "inspectable evidence: compiled samples, screens, contact sheets, gate tables, verifier",
       "ok": true,
-      "detail": "samples: ARCHITECTURE.md, DESIGN.md, INFERENCE.json, REFERENCES.json, REFERENCES.md, VORTEX-PROMPT.md, selection.json"
+      "detail": "samples: ARCHITECTURE.md, DESIGN.md, INFERENCE.json, REFERENCES.json, REFERENCES.md, VORTEX-PROMPT.md, inspiration-only, selection.json"
     },
     {
       "gate": "G9",
@@ -179,13 +197,13 @@
       "gate": "G10",
       "name": "design flow gate has zero failures",
       "ok": true,
-      "detail": "74/74 rows pass, 0 failed"
+      "detail": "80/80 rows pass, 0 failed"
     },
     {
       "gate": "EVIDENCE",
       "name": "screenshots exist at 1440x900 and 375x812 for every major state",
       "ok": true,
-      "detail": "1440: 26 shots; 375: 26 shots; missing prefixes: none; files under docs/design-flow/screens/"
+      "detail": "1440: 29 shots; 375: 29 shots; missing prefixes: none; files under docs/design-flow/screens/"
     }
   ]
 }

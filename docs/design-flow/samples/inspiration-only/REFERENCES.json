@@ -1,0 +1,89 @@
+{
+  "title": "Galaxy Library",
+  "version": 1,
+  "label": "Built from Vortex rules. No model lane ran.",
+  "visionAvailable": true,
+  "degraded": "Vision available: builder must view every reference image before coding.",
+  "visionInstruction": "Before coding, view every image in .vortex/references/ (base.png, accent.png when present, font-specimen.png, palette.png, material.png, and any user-attach-N.png). In the report, first state what you see in each image: focal point, type character, density, material, color, spacing. If you cannot view images, stop and report vision unavailable, and do not guess design from names.",
+  "palette": {
+    "ground": "#F7F5F0",
+    "surface": "#FFFFFF",
+    "ink": "#23211D",
+    "soft": "#615D55",
+    "accent": "#8A3A5C",
+    "line": "#DED9CE"
+  },
+  "typography": {
+    "display": "Space Grotesk",
+    "body": "IBM Plex Mono, monospace",
+    "label": "system-ui"
+  },
+  "material": "Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+  "selections": [
+    {
+      "id": "real:legacy:notion",
+      "name": "Notion web page",
+      "role": "base",
+      "sourceName": "Notion",
+      "sourceUrl": "https://www.notion.com",
+      "acquisitionDate": "2026-12-25",
+      "rightsClass": "commercial-screenshot",
+      "rightsStatus": "internal-only",
+      "exportable": false,
+      "licence": "Screenshot of a public web page. Inspiration and trait picking only. Never exported.",
+      "allowedUse": "Internal inspiration only; trait notes and source link only, never export the image",
+      "attribution": "Notion public web page, captured 2026-12-25. Shown for trait study only.",
+      "expiryNote": "No expiry; page content can change. Trait notes recorded on 2026-12-25.",
+      "traitToTake": "Editorial hero with product blocks and calm spacing; Plain words, calm spacing and product screens that carry the page.",
+      "tokens": [
+        "ground: #FFFFFF",
+        "ink: #000000",
+        "soft: #5C5C5C",
+        "accent: #7B2D8E",
+        "line: #242424",
+        "medium: commercial web page screenshot",
+        "era: captured 2026-12-25",
+        "tier: inspiration only",
+        "licence: Screenshot of a public web page. Inspiration and trait picking only. Never exported."
+      ],
+      "doAdapt": [
+        "Editorial hero with product blocks and calm spacing",
+        "Component set: Hero, feature blocks, template gallery, logos"
+      ],
+      "doNot": [
+        "Do not copy the Notion name, logo, copy or brand identity",
+        "Do not export this screenshot into a builder pack; trait notes only"
+      ],
+      "imageHash": "670d5d3ee60ff75ec676bfdfa65a0e24c6cb351919c6d692fae76f572c26df0b"
+    }
+  ],
+  "files": [
+    {
+      "path": ".vortex/references/font-specimen.png",
+      "role": "font specimen",
+      "source": "Space Grotesk + IBM Plex Mono, monospace + system-ui",
+      "rights": "authored token specimen; export allowed",
+      "sha256": "6209c79a51ab430f3b6b1e711b1b103efca6c00e2f70e228e300058860ad8c0d",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/palette.png",
+      "role": "palette on a product surface",
+      "source": "Galaxy Library palette",
+      "rights": "authored palette preview; export allowed",
+      "sha256": "b471718be97a01143a263f3c44cf3a72ff87a50cc23448d3007dd800a23a54e8",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/material.png",
+      "role": "material and light reference",
+      "source": "Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+      "rights": "authored material preview; export allowed",
+      "sha256": "09d33bf515a55152451c99fb5d78eff4416092797448c9258a4371037a3fce55",
+      "bytes": 237903,
+      "exportable": true
+    }
+  ]
+}

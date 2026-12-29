@@ -20,3 +20,15 @@ Honest scope note: this turn ran as one builder plus one orchestrator loop in a 
 5. `design-flow: evidence, counts, receipts and report`
 
 No cache or environment files are committed. No test was skipped or weakened to pass; two lane tests and one verifier probe were updated because Delta explicitly replaces the old three-direction beginner contract, and the changes are named in the report.
+
+
+## Closing turn receipt (provisional decisions)
+
+| Area | Rows / work | Wall-clock (measured) | Rework |
+| --- | --- | --- | --- |
+| Shared five-color selector (ColorStudio extracted, library Colors tab, old tab removed, saved palettes reachable) | 1 new gate row × 2 sizes, verifier G3 row, 1 new unit test, slice4 test updated | ~25 s inside gate | 2 reworks: swap/colour result field name (`locked`, not `lockedRoles`); test read of old palette literal in the link mapper |
+| Inspiration only plain wording + exportable:false | wording in render/libraryCompile/referencePack/reference adapter, inspiration-only sample set, gate rights row, verifier G7 row, 1 new unit test | ~5 s compile sample | 3 reworks: three hyphenated strings found by tests (tier token, heading, export note) and changed to plain wording |
+| Calm fade default for a new idea | ideaKey persistence in patch/DesignFlow, gate default row, verifier G2 row, 1 new unit test | ~2 s | none |
+| Verification | full suite 737/737, gate 80/80, verifier 32/32, build pass | suite 79.9 s; gate ~3 min; build ~9 s | full suite run twice (one failed pass from lane-b/lane-e reading moved selector source; fixed by reading ColorStudio.tsx) |
+
+Commits this turn: 4 row-sized commits on main (wording + compiler; shared selector + library; tests/gate/verifier; evidence + report).

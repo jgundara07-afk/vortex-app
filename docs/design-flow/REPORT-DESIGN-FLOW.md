@@ -2,6 +2,31 @@
 
 Repo: `jgundara07-afk/vortex-app`, branch `main`. Base head checked before work: `0699aa44ad963b9b0549a942c8224dccc1e9d6b3` (unchanged). No pull request. No force push. V15 not started. Galaxy not touched.
 
+## Closing turn: provisional decisions applied
+
+Jatin made the three provisional calls. All three are applied and pushed on `main` on top of `5dd9b97`.
+
+1. **Software worlds stay inspiration only.** No photos were paired with them. Every card already said "Inspiration only"; the compiled references manifest now says "inspiration only" plainly (no hyphen) in DESIGN.md, ARCHITECTURE.md, VORTEX-PROMPT.md and REFERENCES.md, and every software world compiles to `"exportable": false` in REFERENCES.json. A second compiled sample set for `world:soft-notebook-pages` is in `docs/design-flow/samples/inspiration-only/`.
+2. **One colour surface everywhere.** The five-color selector was extracted into `src/designFlow/ColorStudio.tsx` and is now used by both the design flow and the design library. The library's old Palette tab (and the old `PaletteStudioPanel` rendering there) is removed; the tab is now **Colors**, powered by the same selector, and old `?tab=palettes` links open Colors instead of dead-ending. The library's saved palettes (the same "Yours" template list) are shown and re-applicable from the selector. Library colour edits also update the compiler palette when a design-flow patch already exists.
+3. **New ideas start on calm fade.** `starterState` uses calm fade; saved state now records the idea it belongs to (`ideaKey`), so a different idea starts fresh on calm fade instead of inheriting the last idea's motion. One click on the motion shelf still changes it (snappy spring is checked in the gate).
+
+### Closing-turn verification
+
+| Check | Result | Denominator |
+| --- | --- | --- |
+| Full suite (`npx vitest run`) | 737 passed | 737 tests in 92 files (before this turn: 734 in 92) |
+| Design flow tests (`tests/design-flow.test.ts`) | 22 passed | 22 (3 new: calm fade default, Inspiration only cards, shared library selector) |
+| Gate driver (`scripts/design-flow-gate.mjs`) | 80 passed, 0 failed | 80 rows (was 74; new DF-WORLDS-RIGHTS, DF-MOTION-DEFAULT, DF-LIBRARY-COLORS × 2 sizes) |
+| Verifier (`scripts/design-flow-verifier.mjs`) | 32 passed, 0 failed | 32 rows (was 29; new rights, calm-fade default, shared library selector checks) |
+| Compile samples | 27/27 lint each | 27 checks for exportable sample and 27 for the inspiration-only sample |
+| Build (`npm run build`) | pass | tsc + vite build + CLI bundle |
+| References denominators | unchanged | 200 pilot / 76 quality-gated: 12 exportable, 64 inspiration-only, 7 below standard |
+| Library imagery / quality-gated total | unchanged | 30 with 0 real; 555/679 |
+
+Changed tests (all named): `tests/slice4-palettes.test.ts` now expects the library to render `ColorStudio` and no `tab === 'palettes'`; `tests/lane-b-beginner-design.test.ts` and `scripts/lane-e-verifier.mjs` (+ its test) read `ColorStudio.tsx` for the shared selector hooks; `tests/lane-a-reference-previews.test.ts` expects the plain "INSPIRATION ONLY" manifest label.
+
+Fresh screenshots at both sizes (all under `docs/design-flow/screens/`): `design-flow-1440-library-colors.png`, `design-flow-375-library-colors.png` (library with the shared selector), `design-flow-1440-motion-default.png`, `design-flow-375-motion-default.png` (new idea on calm fade), `design-flow-1440-worlds-rights.png`, `design-flow-375-worlds-rights.png` (software cards with "Inspiration only"). Total screenshots: 58 (29 states × 2 sizes) plus the 2 contact sheets.
+
 ## Status
 
 **Design flow gates: 10 of 10 gates have passing evidence in this Linux cloud workspace, with gates 6 (live build run) and 9 (Windows/live provider proofs) marked PARTIAL for the live parts. Overall completion: 90%.** The remaining 10% is live Windows/live-provider execution and Jatin's visual sign-off; it cannot be produced from this machine.

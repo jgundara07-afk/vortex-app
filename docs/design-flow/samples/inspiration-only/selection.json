@@ -1,0 +1,234 @@
+{
+  "idea": "a private galaxy music library for calm evenings",
+  "flow": {
+    "selectedAestheticId": "world:soft-notebook-pages",
+    "rejectedAesthetics": [
+      "world:vintage-trade-card"
+    ],
+    "likedAesthetics": [],
+    "lessAesthetics": [],
+    "referenceRole": "base",
+    "imageryId": "imagery:real:cross-landscape-with-stars",
+    "colors": {
+      "ground": "#F7F5F0",
+      "surface": "#FFFFFF",
+      "ink": "#23211D",
+      "soft": "#615D55",
+      "accent": "#8A3A5C",
+      "line": "#DED9CE"
+    },
+    "lockedRoles": [],
+    "harmonyMode": "analogous",
+    "motionId": "snappy-spring",
+    "motionIntensity": 80,
+    "motionLocked": true,
+    "motionRejected": [
+      "tactile-press"
+    ],
+    "motionLiked": [
+      "data-pulse"
+    ],
+    "motionLess": [
+      "ambient-float"
+    ],
+    "reducedMotion": false,
+    "categoryPicks": {
+      "typography": "",
+      "layout": "layouts:single-task",
+      "components": "",
+      "material": "materials:paper-grain",
+      "effects": "",
+      "sound": "",
+      "copyVoice": "",
+      "accessibility": "",
+      "libraries": ""
+    },
+    "categoryCustom": {
+      "copyVoice": "Warm and plain, like a friend"
+    },
+    "categoryLocks": [
+      "layout"
+    ],
+    "categoryBans": {
+      "sound": [
+        "coin-arcade"
+      ]
+    },
+    "excludedTraits": [
+      "Painted Trade Card"
+    ],
+    "templateName": "",
+    "colorSource": "aesthetic",
+    "colorSourceLabel": "Soft Notebook Pages palette"
+  },
+  "patch": {
+    "librarySelections": [
+      {
+        "id": "aesthetics:calm-booking",
+        "name": "Soft Notebook Pages",
+        "category": "aesthetics",
+        "trait": "A quiet white page with one accent colour and generous line spacing.",
+        "locked": true
+      },
+      {
+        "id": "motion:gentle-spring",
+        "name": "Snappy spring",
+        "category": "motion",
+        "trait": "Snappy spring at 80%: duration: 292ms; easing: cubic-bezier(0.34, 1.4, 0.64, 1); distance: 12px; stagger: 28ms; trigger: click, toggle, confirm; interruption: retarget from current scale without replaying from zero; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.; property: transform, opacity. Used for Card selection, toggle, save confirmation. Banned: Never on scroll; never on more than one card at a time..",
+        "locked": true
+      },
+      {
+        "id": "layouts:single-task",
+        "name": "Single Task Column",
+        "category": "layouts",
+        "trait": "One centred column holds a single task with one primary action and no side rail.",
+        "locked": true
+      },
+      {
+        "id": "materials:paper-grain",
+        "name": "Paper Grain",
+        "category": "materials",
+        "trait": "Warm uncoated paper with fine random grain and soft deckled edge shading.",
+        "locked": false
+      }
+    ],
+    "referenceSelections": [
+      {
+        "id": "real:legacy:notion",
+        "role": "base"
+      }
+    ],
+    "palette": {
+      "colors": {
+        "ground": "#F7F5F0",
+        "surface": "#FFFFFF",
+        "ink": "#23211D",
+        "soft": "#615D55",
+        "accent": "#8A3A5C",
+        "line": "#DED9CE"
+      },
+      "label": "Soft Notebook Pages palette",
+      "mode": "preset",
+      "lockedRoles": []
+    },
+    "customComposition": {
+      "origin": "reference-led",
+      "creationPath": "reference-led + hand-edited",
+      "influences": [
+        {
+          "name": "Soft Notebook Pages",
+          "weight": 0.65
+        },
+        {
+          "name": "Snappy spring",
+          "weight": 0.2
+        },
+        {
+          "name": "Five-color scheme",
+          "weight": 0.15
+        }
+      ],
+      "referenceTraitAssignments": [
+        {
+          "referenceId": "real:legacy:notion",
+          "role": "base",
+          "fields": [
+            "colour",
+            "layout",
+            "mood"
+          ]
+        }
+      ],
+      "customValues": [
+        {
+          "axis": "aesthetic-world",
+          "value": "Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported)",
+          "provenance": "reference-led"
+        },
+        {
+          "axis": "motion",
+          "value": "Snappy spring at 80%",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "imagery",
+          "value": "Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain))",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "palette-provenance",
+          "value": "Soft Notebook Pages palette; locked roles: none",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "palette-locks",
+          "value": "none",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-ground",
+          "value": "#F7F5F0",
+          "provenance": "preset"
+        },
+        {
+          "axis": "colour-surface",
+          "value": "#FFFFFF",
+          "provenance": "preset"
+        },
+        {
+          "axis": "colour-ink",
+          "value": "#23211D",
+          "provenance": "preset"
+        },
+        {
+          "axis": "colour-soft",
+          "value": "#615D55",
+          "provenance": "preset"
+        },
+        {
+          "axis": "colour-accent",
+          "value": "#8A3A5C",
+          "provenance": "preset"
+        },
+        {
+          "axis": "colour-line",
+          "value": "#DED9CE",
+          "provenance": "preset"
+        },
+        {
+          "axis": "copyVoice",
+          "value": "Warm and plain, like a friend",
+          "provenance": "custom"
+        },
+        {
+          "axis": "sound-ban",
+          "value": "coin-arcade",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "reject",
+          "value": "Painted Trade Card",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "layout",
+          "value": "Single Task Column (layouts:single-task) [locked]",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "material",
+          "value": "Paper Grain (materials:paper-grain)",
+          "provenance": "library"
+        }
+      ],
+      "closestStartingPoint": "Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset.",
+      "novelComposition": true,
+      "provenance": [
+        "design-flow",
+        "reference:real:legacy:notion:base",
+        "motion:snappy-spring:full",
+        "palette:aesthetic"
+      ]
+    }
+  }
+}

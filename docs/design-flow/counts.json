@@ -44,6 +44,6 @@
     "colorRowsIncludingLine": 6,
     "fineTuneCategories": 9,
     "customTemplates": "unlimited; saved in localStorage and re-applicable in the same flow",
-    "gateRows": { "total": 74, "pass": 74, "fail": 0 }
+    "gateRows": { "total": 80, "pass": 80, "fail": 0 }
   }
 }

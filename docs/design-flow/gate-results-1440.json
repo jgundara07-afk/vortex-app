@@ -1,12 +1,14 @@
 {
   "size": "1440",
-  "tookSeconds": 27,
+  "tookSeconds": 37,
   "shots": [
     "design-flow-1440-home.png",
     "design-flow-1440-look-open.png",
+    "design-flow-1440-worlds-rights.png",
     "design-flow-1440-aesthetic-lightbox.png",
     "design-flow-1440-look-worlds.png",
     "design-flow-1440-motion-open.png",
+    "design-flow-1440-motion-default.png",
     "design-flow-1440-motion-compare.png",
     "design-flow-1440-motion-reduced.png",
     "design-flow-1440-motion-cards.png",
@@ -27,7 +29,8 @@
     "design-flow-1440-preview-success.png",
     "design-flow-1440-preview-compare.png",
     "design-flow-1440-plan.png",
-    "design-flow-1440-build.png"
+    "design-flow-1440-build.png",
+    "design-flow-1440-library-colors.png"
   ],
   "rows": [
     {
@@ -46,6 +49,11 @@
       "detail": "16 distinct worlds shown"
     },
     {
+      "row": "DF-WORLDS-RIGHTS-1440",
+      "ok": true,
+      "detail": "12 cards say Open licence, 4 say Inspiration only; all 4 software worlds say Inspiration only (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:open-workbench)"
+    },
+    {
       "row": "DF-CHOOSE-1440",
       "ok": true,
       "detail": "chosen world updates preview art (/references-real/cottier-stained-glass-window-thumb.jpg)"
@@ -61,9 +69,14 @@
       "detail": "rejected trait from world:starlit-landscape; rejected list shown"
     },
     {
+      "row": "DF-MOTION-DEFAULT-1440",
+      "ok": true,
+      "detail": "new idea starts on calm fade (shelf: Chosen, snappy says Choose; stage playing: true)"
+    },
+    {
       "row": "DF-MOTION-MOVES-1440",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990347, 0, 0, 0.990347, 0, 4.86162) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41657)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990392, 0, 0, 0.990392, 0, 4.84998) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41596)"
     },
     {
       "row": "DF-MOTION-PAUSE-1440",
@@ -113,7 +126,7 @@
     {
       "row": "DF-COLORS-SWAP-1440",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDA8AE -> #BDA8AE/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDBCA8 -> #BDBCA8/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-1440",
@@ -201,9 +214,14 @@
       "detail": "providers (4) before folder; folder \"C:\\Users\\demo\\Projects\\galaxy-music\"; build start \"Build with OpenCode in galaxy-music\" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)"
     },
     {
+      "row": "DF-LIBRARY-COLORS-1440",
+      "ok": true,
+      "detail": "old palettes link lands on Colors tab; shared selector has 5 roles; saved palette \"Evening Glass Renamed\" reachable=true; accent edit -> #E0A23C, locked=true; palettes tab removed=true"
+    },
+    {
       "row": "DF-TIME-1440",
       "ok": true,
-      "detail": "beginner walk took 27s (limit 300s)"
+      "detail": "beginner walk took 37s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-1440",

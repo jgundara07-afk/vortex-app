@@ -1,0 +1,1922 @@
+{
+  "version": 1,
+  "fidelity": {
+    "deterministic": true,
+    "modelLane": "off",
+    "label": "Built from Vortex rules. No model lane ran."
+  },
+  "classification": {
+    "domain": "music-library",
+    "shape": "player",
+    "confidence": "high",
+    "alternatives": [
+      {
+        "id": "music-library",
+        "score": 3,
+        "confidence": "high",
+        "packShipped": true
+      }
+    ],
+    "domainPackIds": [
+      "music-library"
+    ],
+    "stylePackIds": [
+      "default-clean"
+    ],
+    "genericFallback": false,
+    "fallbackLabel": "music-library pack, deterministic, no model lane"
+  },
+  "name": {
+    "value": "Galaxy Library",
+    "provenance": "explicit",
+    "slug": "galaxy-library"
+  },
+  "domainPackIds": [
+    "music-library"
+  ],
+  "stylePackIds": [
+    "default-clean"
+  ],
+  "stackRecipeId": "static-web-local",
+  "counts": {
+    "nodes": 59,
+    "nonEchoNodes": 57,
+    "assumptions": 0,
+    "bans": 1,
+    "signals": 10
+  },
+  "signals": [
+    {
+      "id": "sig.1",
+      "kind": "intent",
+      "value": "music library",
+      "normalized": "domain:music-library",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a private galaxy music library for calm evenings"
+        }
+      ]
+    },
+    {
+      "id": "sig.2",
+      "kind": "user",
+      "value": "Jatin and friends",
+      "normalized": "user:primary",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "Jatin and friends"
+        }
+      ]
+    },
+    {
+      "id": "sig.3",
+      "kind": "style",
+      "value": "happy and friendly, not scary or dark horror",
+      "normalized": "mood:happy",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "calm and warm"
+        }
+      ]
+    },
+    {
+      "id": "sig.4",
+      "kind": "style",
+      "value": "calm and warm",
+      "normalized": "look-cue:calm and warm",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "look",
+          "quote": "calm and warm"
+        }
+      ]
+    },
+    {
+      "id": "sig.5",
+      "kind": "success",
+      "value": "Calm evenings with favourite music",
+      "normalized": "success:line",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "Calm evenings with favourite music"
+        }
+      ]
+    },
+    {
+      "id": "sig.6",
+      "kind": "feature",
+      "value": "original catchy theme tune with unlockable layers",
+      "normalized": "sound:theme",
+      "hardness": "soft",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "Calm evenings with favourite music"
+        }
+      ]
+    },
+    {
+      "id": "sig.7",
+      "kind": "ban",
+      "value": "ads",
+      "normalized": "ban:no ads",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads"
+        }
+      ]
+    },
+    {
+      "id": "sig.8",
+      "kind": "skill",
+      "value": "Beginner",
+      "normalized": "skill:beginner",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ]
+    },
+    {
+      "id": "sig.9",
+      "kind": "timebox",
+      "value": "one day",
+      "normalized": "timebox:one day",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ]
+    },
+    {
+      "id": "sig.10",
+      "kind": "name",
+      "value": "Galaxy Library",
+      "normalized": "name:galaxy library",
+      "hardness": "hard",
+      "confidence": "high",
+      "evidence": [
+        {
+          "answerId": "name",
+          "quote": "Galaxy Library"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intent.music-library",
+      "kind": "intent",
+      "label": "Music library intent",
+      "value": "A local-first music library built from the person's own audio files: honest metadata, fingerprint dedupe, quality truth and gapless playback.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "build",
+          "quote": "a private galaxy music library for calm evenings"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "classification",
+        "core-loop",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.filler",
+      "kind": "ban",
+      "label": "No filler ban",
+      "value": "No filler, no placeholder lessons or screens, no invented stats or fake progress. Every line earns its place.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "content",
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "ban.ads",
+      "kind": "ban",
+      "label": "User ban: ads",
+      "value": "Never include: ads.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "anti-slop",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "sound.theme",
+      "kind": "requirement",
+      "label": "Catchy original theme",
+      "value": "Original synthesized theme tune with unlockable layers; no copied melodies; mute always reachable.",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "Calm evenings with favourite music"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "design.sound",
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "timebox.primary",
+      "kind": "constraint",
+      "label": "Timebox",
+      "value": "one day",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "skill.level",
+      "kind": "constraint",
+      "label": "Builder skill level",
+      "value": "Beginner",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "skill",
+          "quote": "Beginner"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope",
+        "ux"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "answer.user",
+      "kind": "intent",
+      "label": "Who it is for",
+      "value": "Jatin and friends",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "who",
+          "quote": "Jatin and friends"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "answer.success",
+      "kind": "intent",
+      "label": "Success as stated",
+      "value": "Calm evenings with favourite music",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "success",
+          "quote": "Calm evenings with favourite music"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "phase0"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": true
+    },
+    {
+      "id": "name.primary",
+      "kind": "constraint",
+      "label": "Product name",
+      "value": "Galaxy Library",
+      "source": "explicit",
+      "evidence": [
+        {
+          "answerId": "name",
+          "quote": "Galaxy Library"
+        }
+      ],
+      "confidence": "high",
+      "affects": [
+        "title",
+        "screens.title",
+        "share",
+        "slug"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.pack",
+      "kind": "design",
+      "label": "Style pack",
+      "value": "Custom composition (reference-led): Composed from Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles real:legacy:notion role base -> colour/layout/mood; custom values aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Calm Booking. Not one canonical aesthetic.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:aesthetic",
+      "confidence": "high",
+      "affects": [
+        "design",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.tokens",
+      "kind": "design",
+      "label": "Palette tokens",
+      "value": "ground #F7F5F0, surface #FFFFFF, ink #23211D, soft #615D55, accent #8A3A5C, line #DED9CE",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:tokens",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.contrast",
+      "kind": "design",
+      "label": "Contrast pairs",
+      "value": "ink on ground 14.75:1; ink on surface 16.07:1; soft on surface 6.55:1; accent on ground 6.79:1",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:contrast",
+      "confidence": "high",
+      "affects": [
+        "design.tokens",
+        "accessibility"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.typography",
+      "kind": "design",
+      "label": "Typography roles",
+      "value": "Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); Body: system-ui (System font)",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:typography",
+      "confidence": "high",
+      "affects": [
+        "design.typography"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.layout",
+      "kind": "design",
+      "label": "Layout and targets",
+      "value": "Single Task Column: Single Task Column: One centred column holds a single task with one primary action and no side rail. single: structure: single; max-width: 640px; margin-inline: auto; vertical rhythm 32px; cost: low",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:layout",
+      "confidence": "high",
+      "affects": [
+        "design.layout",
+        "screens"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.rendering",
+      "kind": "design",
+      "label": "Rendering and material",
+      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Calm Booking (aesthetics:calm-booking) — Quiet schedule cards on warm paper with one low-saturation accent and plenty of breathing room. Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles: real:legacy:notion role base -> colour/layout/mood; custom values: aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset. Nearest canonical packs are suggestions only, not the project aesthetic. Custom material value: Paper Grain (materials:paper-grain) (not replaced by a preset). Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:rendering",
+      "confidence": "high",
+      "affects": [
+        "design.material",
+        "design.effects"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.motion",
+      "kind": "design",
+      "label": "Motion",
+      "value": "Gentle Spring: 420ms cubic-bezier(0.22, 1.3, 0.36, 1) on transform; reduced-motion: Card static in final slot; Card rests in the final slot without bounce.. A low-stiffness spring settles a moved card with one small overshoot. duration: 420ms easing: cubic-bezier(0.22, 1.3, 0.36, 1) property: transform reduced-motion: Card static in final slot; Card rests in the final slot without bounce. archetype: calm-booking cost: low",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:motion",
+      "confidence": "high",
+      "affects": [
+        "design.motion"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.sound",
+      "kind": "design",
+      "label": "Sound",
+      "value": "No audio by default. If sound is added later it starts only after a user action, with mute first-class.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:sound",
+      "confidence": "high",
+      "affects": [
+        "design.sound"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "style.bans",
+      "kind": "design",
+      "label": "Style bans",
+      "value": "No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards with no job. The default style is labelled as a default, never presented as the user say-so look.",
+      "source": "default",
+      "evidence": [],
+      "packRule": "default-clean:bans",
+      "confidence": "high",
+      "affects": [
+        "lint",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "scaling.label",
+      "kind": "constraint",
+      "label": "Scaling label",
+      "value": "single-user: no accounts, shared access, realtime or uploads cue; default local single-user app",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:scaling",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "data-storage",
+        "edge-cases",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.library-store",
+      "kind": "system",
+      "label": "Library store keyed by fingerprint",
+      "value": "Canonical index keyed by fingerprint; tracks, sources, provenance, playlists and queue persist locally.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:library-identity",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "screens.library"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.import-dedupe",
+      "kind": "system",
+      "label": "Import and fingerprint dedupe",
+      "value": "Probe, fingerprint, then add, merge or skip. Same title with different bytes stays separate; same bytes merge sources and never duplicate.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:import-dedupe",
+      "confidence": "high",
+      "affects": [
+        "screens.import",
+        "entities.track"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.track-fingerprint",
+      "kind": "algorithm",
+      "label": "Track fingerprint rule",
+      "value": "SHA-256 over first 1 MiB, last 1 MiB and byte length; identity is never the title.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:fingerprint",
+      "confidence": "high",
+      "affects": [
+        "data",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.import-dedupe",
+      "kind": "algorithm",
+      "label": "Import dedupe rule",
+      "value": "Fingerprint exists: merge a SourceFile; else add a track. Batch errors never stop the batch; re-import is idempotent.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:import-dedupe",
+      "confidence": "high",
+      "affects": [
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.playback",
+      "kind": "system",
+      "label": "Web Audio playback engine",
+      "value": "Single AudioContext player with sample-accurate gapless scheduling and equal-power crossfade ramps; audio starts after a user action.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:playback",
+      "confidence": "high",
+      "affects": [
+        "screens.player",
+        "screens.queue"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.gapless-plan",
+      "kind": "algorithm",
+      "label": "Gapless schedule rule",
+      "value": "Next track starts at current start plus samples minus encoder delay and padding; no inserted silence; mismatched sample rates use boundary mode.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:gapless",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.crossfade-gain",
+      "kind": "algorithm",
+      "label": "Crossfade equal-power rule",
+      "value": "C clamped to half the shorter track; out gain cos(t*pi/2), in gain sin(t*pi/2), t from 0 to 1; C = 0 means gapless boundary.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:crossfade",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.metadata-provenance",
+      "kind": "system",
+      "label": "Metadata provenance",
+      "value": "Each metadata field stores embedded-tag, file-name, folder-name, user-edit or unknown plus conflicting alternatives.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:provenance",
+      "confidence": "high",
+      "affects": [
+        "screens.provenance",
+        "entities.field-provenance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.quality-truth",
+      "kind": "system",
+      "label": "Quality truth",
+      "value": "Lossless only from measured lossless codec with bit depth 16 or more; lossy with measured codec and bitrate; otherwise unknown with reason. Never from file extension.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:quality-truth",
+      "confidence": "high",
+      "affects": [
+        "screens.track",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.quality-truth",
+      "kind": "algorithm",
+      "label": "Quality truth rule",
+      "value": "lossless = probeOk && codec in [flac, alac, wav, aiff] && bitDepth >= 16; lossy = probeOk && lossy codec; else unknown.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:quality-truth",
+      "confidence": "high",
+      "affects": [
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.lyrics",
+      "kind": "system",
+      "label": "Lyrics reader",
+      "value": "Embedded lyrics or sidecar .lrc with timestamp parsing; plain text when untimed; no invented lyrics.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:lyrics",
+      "confidence": "high",
+      "affects": [
+        "screens.lyrics"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.lyrics-sync",
+      "kind": "algorithm",
+      "label": "Lyrics sync rule",
+      "value": "Parse [mm:ss.xx] lines sorted by start time; highlight the last line at or before the current position.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:lyrics",
+      "confidence": "high",
+      "affects": [
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.vault-mcp",
+      "kind": "system",
+      "label": "Vault and read-only MCP bridge",
+      "value": "Local Markdown note export and optional local MCP resource server; off by default, token-gated, read-only, token never logged or shown.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:vault-mcp",
+      "confidence": "high",
+      "affects": [
+        "screens.vault",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "algorithm.mcp-boundary",
+      "kind": "algorithm",
+      "label": "MCP access rule",
+      "value": "Missing or wrong token returns 401; write requests return 405; server binds to localhost only and is disabled unless settings.mcpEnabled is true.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:vault-mcp",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "system.backup-restore",
+      "kind": "system",
+      "label": "Backup and restore",
+      "value": "One JSON index file with schemaVersion and checksum; validate before replace and keep the prior index as backup.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:backup",
+      "confidence": "high",
+      "affects": [
+        "screens.settings"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.no-fake-lossless",
+      "kind": "constraint",
+      "label": "No fake lossless claims",
+      "value": "A lossless label requires measured lossless codec and bit depth; extension or tag claims alone never qualify.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:quality-truth",
+      "confidence": "high",
+      "affects": [
+        "tests",
+        "anti-slop"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.local-first",
+      "kind": "constraint",
+      "label": "Local-first library",
+      "value": "Audio stays in the user folder; the index and fingerprints live in IndexedDB; no accounts or cloud in version one.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:local-first",
+      "confidence": "high",
+      "affects": [
+        "stack",
+        "scope"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "constraint.timebox-scope",
+      "kind": "constraint",
+      "label": "Timebox scope (one day)",
+      "value": "Full pilot scope: 10 screens, 7 algorithms, local index, optional vault and MCP.",
+      "source": "domain-pack",
+      "evidence": [
+        {
+          "answerId": "time",
+          "quote": "one day"
+        }
+      ],
+      "packRule": "music-library:scope",
+      "confidence": "high",
+      "affects": [
+        "scope",
+        "checkpoints"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.library",
+      "kind": "screen",
+      "label": "Screen: Library",
+      "value": "Browse every track, album and artist with a fast search box, sort menu and cover grid that stays readable with thousands of tracks. Primary action: Play a track or open an album. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.import",
+      "kind": "screen",
+      "label": "Screen: Import",
+      "value": "Add folders or files, show a live import report with added, deduped, skipped and failed counts. Primary action: Choose files and start the import. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.track",
+      "kind": "screen",
+      "label": "Screen: Track detail",
+      "value": "Show one track with every metadata field, its quality truth badge, its provenance list and every file that maps to it. Primary action: Play the track, edit tags or open the source file location. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.player",
+      "kind": "screen",
+      "label": "Screen: Now playing",
+      "value": "Mini-player and full player with cover, title, artist, scrub bar, queue preview, gapless indicator and crossfade control. Primary action: Play, pause, seek, skip or change volume. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.queue",
+      "kind": "screen",
+      "label": "Screen: Queue",
+      "value": "Show what plays next, reorder items and toggle gapless album mode or crossfade seconds. Primary action: Reorder, remove or jump to an item. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.playlists",
+      "kind": "screen",
+      "label": "Screen: Playlists",
+      "value": "Create, rename and order playlists; add tracks from the library or the queue. Primary action: Create a playlist or add a track to one. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.provenance",
+      "kind": "screen",
+      "label": "Screen: Provenance",
+      "value": "List where each metadata field and quality claim came from: embedded tag, file name, folder name, user edit or unknown. Primary action: Inspect one track or filter all tracks with missing or conflicting tags. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.lyrics",
+      "kind": "screen",
+      "label": "Screen: Lyrics",
+      "value": "Show embedded plain lyrics or a sidecar .lrc file synced line by line when timestamps exist. Primary action: Toggle lyrics and follow the current line. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.vault",
+      "kind": "screen",
+      "label": "Screen: Vault and MCP",
+      "value": "Export listening notes as Markdown into the local vault folder and expose a read-only MCP endpoint for agents. Primary action: Enable the read-only MCP endpoint or export notes. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "screen.settings",
+      "kind": "screen",
+      "label": "Screen: Settings",
+      "value": "Audio output, crossfade seconds, gapless mode, scan folders, backup and restore the library database. Primary action: Change a setting or back up the library index. States: empty, loading, error, success.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:screens",
+      "confidence": "high",
+      "affects": [
+        "screens",
+        "acceptance"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.same-title-different-audio",
+      "kind": "requirement",
+      "label": "Edge case: Same title, different recording",
+      "value": "Two files called \"Intro\" with different audio have different fingerprints, so both stay as separate tracks. Title alone never dedupes. Test: Two files with equal title and different bytes produce two Track records.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.same-audio-two-paths",
+      "kind": "requirement",
+      "label": "Edge case: Same audio in two folders",
+      "value": "Equal fingerprints merge into one Track with two SourceFile entries; the library count stays one and both paths are listed. Test: Importing the same bytes from two paths gives added 1 then merged 1, tracks length 1.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.mislabeled-lossless",
+      "kind": "requirement",
+      "label": "Edge case: Lossless extension, lossy content",
+      "value": "A .flac file whose header is MP3 is reported as lossy with codec mp3 and bitrate, never as lossless. Unknown headers report unknown, never a guess. Test: qualityTruth returns lossy for a fake .flac with MP3 header.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.unknown-header",
+      "kind": "requirement",
+      "label": "Edge case: Unreadable header",
+      "value": "Probe failure records a plain per-file error, skips the file and keeps importing the batch. Test: Zero-byte file lands in failed count with reason and does not stop the batch.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.missing-tags",
+      "kind": "requirement",
+      "label": "Edge case: Missing metadata",
+      "value": "Title falls back to file name, artist to \"Unknown artist\"; provenance marks both as file-name or unknown, never invented. Test: Untagged file gets file-name provenance for title and unknown for artist.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.missing-file-rescan",
+      "kind": "requirement",
+      "label": "Edge case: File moved or deleted",
+      "value": "A rescan marks a SourceFile missing but never deletes the Track or its provenance; the user can relink or remove it. Test: Rescan after deleting one of two sources keeps the Track and flags one source missing.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.crossfade-longer-than-track",
+      "kind": "requirement",
+      "label": "Edge case: Crossfade longer than half the shorter track",
+      "value": "Crossfade clamps to half the shorter track duration so tracks never both end in silence or overlap past the boundary. Test: crossfadeSeconds 12 on two 6 second tracks clamps to 3 seconds.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.gapless-mismatched-rates",
+      "kind": "requirement",
+      "label": "Edge case: Gapless tracks with different sample rates",
+      "value": "Different sample rates cannot share one exact sample timeline; the player adds a 0 ms resample boundary instead of false gapless and marks the boundary in the queue. Test: Mixed 44.1 kHz and 48 kHz album uses boundary mode and shows the boundary note.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.interrupted-import",
+      "kind": "requirement",
+      "label": "Edge case: Import interrupted mid-batch",
+      "value": "Committed batches stay saved; the interrupted batch shows its partial counts and can be resumed without duplicating (fingerprint idempotence). Test: Stopping after 25 of 50 files then resuming adds exactly the remaining 25.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.huge-library",
+      "kind": "requirement",
+      "label": "Edge case: Very large library",
+      "value": "Library list renders 100 rows per page and search runs against an index; 10,000 tracks stay usable with no full re-render. Test: Search on 10,000 synthetic records returns under 50 ms in the unit test.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.mcp-token-leak",
+      "kind": "requirement",
+      "label": "Edge case: MCP token exposure",
+      "value": "The MCP token is never logged, never placed in a URL and never rendered; MCP is off by default and local-only. Test: Prompt, console log capture and DOM contain no token value.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    },
+    {
+      "id": "edge.corrupt-backup",
+      "kind": "requirement",
+      "label": "Edge case: Corrupted backup file",
+      "value": "Restore validates schemaVersion and checksum before replacing the index and keeps the previous index as a backup. Test: Bad checksum shows a plain error and leaves the index unchanged.",
+      "source": "domain-pack",
+      "evidence": [],
+      "packRule": "music-library:edge-cases",
+      "confidence": "high",
+      "affects": [
+        "acceptance",
+        "tests"
+      ],
+      "editable": false,
+      "status": "accepted",
+      "echo": false
+    }
+  ],
+  "assumptions": [],
+  "bans": [
+    {
+      "value": "ads",
+      "evidence": [
+        {
+          "answerId": "antiVision",
+          "quote": "No ads"
+        }
+      ]
+    }
+  ],
+  "honesty": {
+    "domainSpecificity": "domain pack: music-library",
+    "redirect": false
+  },
+  "scaling": {
+    "label": "single-user",
+    "reason": "no accounts, shared access, realtime or uploads cue; default local single-user app",
+    "asks": [
+      {
+        "id": "concurrent",
+        "question": "How many concurrent users?",
+        "assumed": "1 (one local user on one device)"
+      },
+      {
+        "id": "ratio",
+        "question": "What is the read/write ratio?",
+        "assumed": "Local reads and saves; no network ratio needed."
+      },
+      {
+        "id": "realtime",
+        "question": "Are realtime needs present?",
+        "assumed": "No realtime; changes show on this device immediately."
+      },
+      {
+        "id": "uploads",
+        "question": "Are there uploads?",
+        "assumed": "Local audio files only; no shared upload queue."
+      },
+      {
+        "id": "auth",
+        "question": "What auth and tenancy model?",
+        "assumed": "No login and one tenant: the person at this device."
+      },
+      {
+        "id": "data",
+        "question": "How much data per user?",
+        "assumed": "One local data set; stays on this device."
+      }
+    ],
+    "cache": [
+      "Cache: none shared; one in-memory memo with a 60 second TTL, invalidated on the next local save. Key pattern local:{entity}:{id}."
+    ],
+    "jobs": [
+      "Background jobs: none queued; import, export and backup run inline with a retry prompt on the next open. No worker process."
+    ],
+    "indexes": [
+      "Indexes: SQLite primary keys plus the lookup indexes needed by the local list and search: (updated_at) and any unique natural key."
+    ],
+    "pagination": [
+      "Pagination: local list pages of 50 rows in memory; no cursor API needed."
+    ],
+    "rateLimits": [
+      "Rate limits: none for one local user; button-level guard stops double submits."
+    ],
+    "pooling": "Connection pooling: one SQLite connection in the local process, closed on exit; no server pool.",
+    "statelessApi": "Stateless API: not applicable; the app runs locally with no server API.",
+    "objectStorage": "Object storage: none; local files and local exports only.",
+    "observability": [
+      "Observability: local error log in the app folder and one status line on the settings screen; no metrics server."
+    ],
+    "loadTests": [
+      "Load test: 1 local user with 10,000 rows; first list render under 100ms, save under 50ms; record the result in the build report."
+    ],
+    "costCaps": [
+      "Cost cap: $0 per month hosting; no paid services and no cloud spend."
+    ],
+    "edgeCases": [
+      {
+        "id": "scale-single-user-label",
+        "title": "Single-user label",
+        "detail": "This is a single-user local app. It never claims accounts, shared teams, a cache server or a queue.",
+        "test": "Prompt and INFERENCE.json contain single-user and do not claim multi-user scaling."
+      },
+      {
+        "id": "scale-local-store",
+        "title": "Local store limit",
+        "detail": "SQLite or the local browser store is the only store; a second writer on the same file is refused with a plain message.",
+        "test": "Two local windows writing at once keep the last complete save and show a conflict note."
+      }
+    ]
+  },
+  "conflicts": [],
+  "precedenceOrder": [
+    "safety-legal",
+    "explicit-ban",
+    "explicit-want",
+    "timebox",
+    "domain-pack",
+    "style-pack",
+    "model",
+    "taste"
+  ],
+  "clarifyingQuestions": [],
+  "tokens": [
+    {
+      "name": "ground",
+      "hex": "#F7F5F0",
+      "role": "ground (custom hex)"
+    },
+    {
+      "name": "surface",
+      "hex": "#FFFFFF",
+      "role": "surface (custom hex)"
+    },
+    {
+      "name": "ink",
+      "hex": "#23211D",
+      "role": "ink (custom hex)"
+    },
+    {
+      "name": "soft",
+      "hex": "#615D55",
+      "role": "soft (custom hex)"
+    },
+    {
+      "name": "accent",
+      "hex": "#8A3A5C",
+      "role": "accent (custom hex)"
+    },
+    {
+      "name": "line",
+      "hex": "#DED9CE",
+      "role": "line (custom hex)"
+    }
+  ],
+  "typography": [
+    {
+      "role": "Display",
+      "font": "Space Grotesk",
+      "licence": "Check the font licence before shipping",
+      "usage": "Headings and screen titles.",
+      "fallback": "system-ui"
+    },
+    {
+      "role": "Label",
+      "font": "IBM Plex Mono, monospace",
+      "licence": "Check the font licence before shipping",
+      "usage": "Labels, numbers and small meta text; never below 12px.",
+      "fallback": "ui-monospace"
+    },
+    {
+      "role": "Body",
+      "font": "system-ui",
+      "licence": "System font",
+      "usage": "Body copy at 16px or larger, line height 1.5.",
+      "fallback": "sans-serif"
+    }
+  ],
+  "layout": [
+    "Single Task Column: Single Task Column: One centred column holds a single task with one primary action and no side rail.",
+    "single: structure: single; max-width: 640px; margin-inline: auto; vertical rhythm 32px; cost: low"
+  ],
+  "material": [
+    "Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow."
+  ],
+  "effects": [
+    "No decorative effect stack. One accent per screen. Focus ring visible on every control."
+  ],
+  "motion": [
+    "Gentle Spring: 420ms cubic-bezier(0.22, 1.3, 0.36, 1) on transform; reduced-motion: Card static in final slot; Card rests in the final slot without bounce.. A low-stiffness spring settles a moved card with one small overshoot.",
+    "duration: 420ms",
+    "easing: cubic-bezier(0.22, 1.3, 0.36, 1)",
+    "property: transform",
+    "reduced-motion: Card static in final slot; Card rests in the final slot without bounce.",
+    "archetype: calm-booking",
+    "cost: low"
+  ],
+  "sound": [
+    "No audio by default. If sound is added later it starts only after a user action, with mute first-class."
+  ],
+  "accessibility": [
+    "Visible focus ring, logical focus order, text contrast 4.5:1 or better on its own surface, text scaling to 150 percent, reduced-motion support."
+  ],
+  "librarySelections": [
+    {
+      "id": "aesthetics:calm-booking",
+      "name": "Soft Notebook Pages",
+      "category": "aesthetics",
+      "trait": "A quiet white page with one accent colour and generous line spacing.",
+      "locked": true
+    },
+    {
+      "id": "motion:gentle-spring",
+      "name": "Snappy spring",
+      "category": "motion",
+      "trait": "Snappy spring at 80%: duration: 292ms; easing: cubic-bezier(0.34, 1.4, 0.64, 1); distance: 12px; stagger: 28ms; trigger: click, toggle, confirm; interruption: retarget from current scale without replaying from zero; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.; property: transform, opacity. Used for Card selection, toggle, save confirmation. Banned: Never on scroll; never on more than one card at a time..",
+      "locked": true
+    },
+    {
+      "id": "layouts:single-task",
+      "name": "Single Task Column",
+      "category": "layouts",
+      "trait": "One centred column holds a single task with one primary action and no side rail.",
+      "locked": true
+    },
+    {
+      "id": "materials:paper-grain",
+      "name": "Paper Grain",
+      "category": "materials",
+      "trait": "Warm uncoated paper with fine random grain and soft deckled edge shading.",
+      "locked": false
+    }
+  ],
+  "referenceSelections": [
+    {
+      "id": "real:legacy:notion",
+      "name": "Notion web page",
+      "role":"base",
+      "exportable": false,
+      "rightsClass": "commercial-screenshot"
+    }
+  ],
+  "referenceComposition": {
+    "fields": {
+      "colour": [
+        "Notion web page: palette anchors #FFFFFF / #000000 / #5C5C5C / #7B2D8E / #242424"
+      ],
+      "type": [
+        "Notion web page: Die Grotesk display at 72px with NotionInter body at 18px"
+      ],
+      "layout": [
+        "Notion web page: Editorial hero with product blocks and calm spacing"
+      ],
+      "material": [
+        "Notion web page: flat web surfaces, 24px corners, 44px buttons"
+      ],
+      "motion": [
+        "Notion web page: none measured beyond the page styles; none"
+      ],
+      "mood": [
+        "Notion web page: "
+      ],
+      "mechanics": [
+        "Notion web page: Hero, feature blocks, template gallery, logos — Editorial hero with product blocks and calm spacing"
+      ]
+    },
+    "weights": {
+      "real:legacy:notion": 1
+    },
+    "reject": [],
+    "avoid": [],
+    "tokens": [
+      "ground: #FFFFFF",
+      "ink: #000000",
+      "soft: #5C5C5C",
+      "accent: #7B2D8E",
+      "line: #242424",
+      "medium: commercial web page screenshot",
+      "era: captured 2026-12-25",
+      "tier: inspiration only",
+      "licence: Screenshot of a public web page. Inspiration and trait picking only. Never exported."
+    ],
+    "baseId": "real:legacy:notion",
+    "presetIdentityRequired": false
+  },
+  "lockedAxes": [
+    {
+      "category": "aesthetics",
+      "id": "aesthetics:calm-booking",
+      "name": "Calm Booking",
+      "mode": "replace",
+      "rule": "replace:locked-aesthetics"
+    },
+    {
+      "category": "motion",
+      "id": "motion:gentle-spring",
+      "name": "Gentle Spring",
+      "mode": "replace",
+      "rule": "replace:locked-motion"
+    },
+    {
+      "category": "layouts",
+      "id": "layouts:single-task",
+      "name": "Single Task Column",
+      "mode": "replace",
+      "rule": "replace:locked-layout"
+    }
+  ],
+  "customComposition": {
+    "origin": "reference-led",
+    "creationPath": "reference-led + hand-edited",
+    "influences": [
+      {
+        "name": "Soft Notebook Pages",
+        "weight": 0.65
+      },
+      {
+        "name": "Snappy spring",
+        "weight": 0.2
+      },
+      {
+        "name": "Five-color scheme",
+        "weight": 0.15
+      }
+    ],
+    "referenceTraitAssignments": [
+      {
+        "referenceId": "real:legacy:notion",
+        "role":"base",
+        "fields": [
+          "colour",
+          "layout",
+          "mood"
+        ]
+      }
+    ],
+    "customValues": [
+      {
+        "axis": "aesthetic-world",
+        "value": "Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported)",
+        "provenance": "reference-led"
+      },
+      {
+        "axis": "motion",
+        "value": "Snappy spring at 80%",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "imagery",
+        "value": "Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain))",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "palette-provenance",
+        "value": "Soft Notebook Pages palette; locked roles: none",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "palette-locks",
+        "value": "none",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "colour-ground",
+        "value": "#F7F5F0",
+        "provenance": "preset"
+      },
+      {
+        "axis": "colour-surface",
+        "value": "#FFFFFF",
+        "provenance": "preset"
+      },
+      {
+        "axis": "colour-ink",
+        "value": "#23211D",
+        "provenance": "preset"
+      },
+      {
+        "axis": "colour-soft",
+        "value": "#615D55",
+        "provenance": "preset"
+      },
+      {
+        "axis": "colour-accent",
+        "value": "#8A3A5C",
+        "provenance": "preset"
+      },
+      {
+        "axis": "colour-line",
+        "value": "#DED9CE",
+        "provenance": "preset"
+      },
+      {
+        "axis": "copyVoice",
+        "value": "Warm and plain, like a friend",
+        "provenance": "custom"
+      },
+      {
+        "axis": "sound-ban",
+        "value": "coin-arcade",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "reject",
+        "value": "Painted Trade Card",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "layout",
+        "value": "Single Task Column (layouts:single-task) [locked]",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "material",
+        "value": "Paper Grain (materials:paper-grain)",
+        "provenance": "library"
+      }
+    ],
+    "closestStartingPoint": "Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset.",
+    "novelComposition": true,
+    "provenance": [
+      "design-flow",
+      "reference:real:legacy:notion:base",
+      "motion:snappy-spring:full",
+      "palette:aesthetic"
+    ]
+  },
+  "ranking": {
+    "brief": "a private galaxy music library for calm evenings. calm and warm. No ads",
+    "weights": [],
+    "directions": [
+      {
+        "id": "dark-calm-1",
+        "name": "Dark calm (Galaxy Night tokens)",
+        "stylePackId": "dark-calm",
+        "recommended": true,
+        "signals": [
+          "ban: ads",
+          "cue: calm",
+          "cue: and",
+          "cue: warm"
+        ],
+        "traitsMatched": [
+          "Dark calm (Galaxy Night tokens)",
+          "Galaxy Night tokens",
+          "warm off-white ink",
+          "calm spacing"
+        ],
+        "banFiltering": {
+          "terms": [
+            "ads"
+          ],
+          "applied": true,
+          "excluded": [],
+          "leaked": []
+        },
+        "weightChanges": [],
+        "weightSummary": "none (More/Less weights are passed to Gate 2 INFERENCE.json when set)",
+        "score": 4,
+        "runnerUp": {
+          "stylePackId": "minimal-utility",
+          "name": "Minimal utility",
+          "score": 1.75,
+          "margin": 2.25,
+          "difference": "Dark calm (Galaxy Night tokens) leads Minimal utility by 2.25 because it matches Dark calm (Galaxy Night tokens), Galaxy Night tokens, warm off-white ink and 3 brief cue(s), while Minimal utility matches 3 cue(s)."
+        },
+        "summary": "Dark calm (Galaxy Night tokens) matches traits Dark calm (Galaxy Night tokens), Galaxy Night tokens, warm off-white ink, calm spacing. Signals: ban: ads; cue: calm; cue: and. Ban filtering: [ads] removed 0 pack(s) · leaked 0. More / Less weights: none (More/Less weights are passed to Gate 2 INFERENCE.json when set). Score: 4. Runner-up: Dark calm (Galaxy Night tokens) leads Minimal utility by 2.25 because it matches Dark calm (Galaxy Night tokens), Galaxy Night tokens, warm off-white ink and 3 brief cue(s), while Minimal utility matches 3 cue(s)."
+      },
+      {
+        "id": "red-black-beige-2",
+        "name": "Red-black-beige reliquary",
+        "stylePackId": "red-black-beige",
+        "recommended": false,
+        "signals": [
+          "ban: ads",
+          "cue: calm",
+          "cue: and",
+          "cue: warm"
+        ],
+        "traitsMatched": [
+          "Red-black-beige reliquary"
+        ],
+        "banFiltering": {
+          "terms": [
+            "ads"
+          ],
+          "applied": true,
+          "excluded": [],
+          "leaked": []
+        },
+        "weightChanges": [],
+        "weightSummary": "none (More/Less weights are passed to Gate 2 INFERENCE.json when set)",
+        "score": 1.25,
+        "runnerUp": {
+          "stylePackId": "dark-calm",
+          "name": "Dark calm (Galaxy Night tokens)",
+          "score": 4,
+          "margin": -2.75,
+          "difference": "Red-black-beige reliquary trails Dark calm (Galaxy Night tokens) by 2.75 because Dark calm (Galaxy Night tokens) matches more brief signals and traits."
+        },
+        "summary": "Red-black-beige reliquary matches traits Red-black-beige reliquary. Signals: ban: ads; cue: calm; cue: and. Ban filtering: [ads] removed 0 pack(s) · leaked 0. More / Less weights: none (More/Less weights are passed to Gate 2 INFERENCE.json when set). Score: 1.25. Runner-up: Red-black-beige reliquary trails Dark calm (Galaxy Night tokens) by 2.75 because Dark calm (Galaxy Night tokens) matches more brief signals and traits."
+      },
+      {
+        "id": "minimal-utility-3",
+        "name": "Minimal utility",
+        "stylePackId": "minimal-utility",
+        "recommended": false,
+        "signals": [
+          "ban: ads",
+          "cue: calm",
+          "cue: and",
+          "cue: warm"
+        ],
+        "traitsMatched": [
+          "Minimal utility"
+        ],
+        "banFiltering": {
+          "terms": [
+            "ads"
+          ],
+          "applied": true,
+          "excluded": [],
+          "leaked": []
+        },
+        "weightChanges": [],
+        "weightSummary": "none (More/Less weights are passed to Gate 2 INFERENCE.json when set)",
+        "score": 1.75,
+        "runnerUp": {
+          "stylePackId": "dark-calm",
+          "name": "Dark calm (Galaxy Night tokens)",
+          "score": 4,
+          "margin": -2.25,
+          "difference": "Minimal utility trails Dark calm (Galaxy Night tokens) by 2.25 because Dark calm (Galaxy Night tokens) matches more brief signals and traits."
+        },
+        "summary": "Minimal utility matches traits Minimal utility. Signals: ban: ads; cue: calm; cue: and. Ban filtering: [ads] removed 0 pack(s) · leaked 0. More / Less weights: none (More/Less weights are passed to Gate 2 INFERENCE.json when set). Score: 1.75. Runner-up: Minimal utility trails Dark calm (Galaxy Night tokens) by 2.25 because Dark calm (Galaxy Night tokens) matches more brief signals and traits."
+      }
+    ],
+    "aestheticRanking": {
+      "brief": "a private galaxy music library for calm evenings. calm and warm. No ads",
+      "bans": [
+        "ads"
+      ],
+      "novelComposition": false,
+      "excludedCount": 1,
+      "banLeakage": 0,
+      "top": [
+        {
+          "id": "aesthetics:space-observatory",
+          "name": "Space Observatory",
+          "score": 2.5,
+          "signalsFired": [
+            "cue:galaxy",
+            "trait word:private",
+            "trait word:library",
+            "trait word:calm"
+          ],
+          "traitsMatched": [
+            "galaxy",
+            "private",
+            "library",
+            "calm"
+          ],
+          "closestStartingPoint": false,
+          "reason": {
+            "signals": [
+              "cue:galaxy",
+              "trait word:private",
+              "trait word:library",
+              "trait word:calm"
+            ],
+            "traitsMatched": [
+              "galaxy",
+              "private",
+              "library",
+              "calm"
+            ],
+            "banFiltering": {
+              "terms": [
+                "ads"
+              ],
+              "applied": true,
+              "excludedCount": 1,
+              "excluded": [
+                {
+                  "id": "aesthetics:editorial-broadsheet",
+                  "name": "Editorial Broadsheet",
+                  "term": "ads"
+                }
+              ],
+              "leaked": []
+            },
+            "weightChanges": [],
+            "runnerUp": {
+              "id": "aesthetics:calm-booking",
+              "name": "Calm Booking",
+              "score": 2,
+              "margin": 0.5,
+              "difference": "Space Observatory scores 2.5 over Calm Booking 2 because it matches galaxy, private, library, calm."
+            },
+            "novelComposition": false,
+            "closestStartingPoint": false,
+            "summary": "Space Observatory scores 2.5. Signals: cue:galaxy, trait word:private, trait word:library, trait word:calm. Traits matched: galaxy, private, library, calm. Ban filtering: removed 1 option(s) for [ads]. More / Less weights: none. Ahead of Calm Booking by 0.5."
+          }
+        },
+        {
+          "id": "aesthetics:calm-booking",
+          "name": "Calm Booking",
+          "score": 2,
+          "signalsFired": [
+            "cue:calm",
+            "trait word:calm",
+            "trait word:warm"
+          ],
+          "traitsMatched": [
+            "calm",
+            "warm"
+          ],
+          "closestStartingPoint": false,
+          "reason": {
+            "signals": [
+              "cue:calm",
+              "trait word:calm",
+              "trait word:warm"
+            ],
+            "traitsMatched": [
+              "calm",
+              "warm"
+            ],
+            "banFiltering": {
+              "terms": [
+                "ads"
+              ],
+              "applied": true,
+              "excludedCount": 1,
+              "excluded": [
+                {
+                  "id": "aesthetics:editorial-broadsheet",
+                  "name": "Editorial Broadsheet",
+                  "term": "ads"
+                }
+              ],
+              "leaked": []
+            },
+            "weightChanges": [],
+            "runnerUp": {
+              "id": "aesthetics:dark-academia",
+              "name": "Dark Academia",
+              "score": 1,
+              "margin": 1,
+              "difference": "Calm Booking scores 2 over Dark Academia 1 because it matches calm, warm."
+            },
+            "novelComposition": false,
+            "closestStartingPoint": false,
+            "summary": "Calm Booking scores 2. Signals: cue:calm, trait word:calm, trait word:warm. Traits matched: calm, warm. Ban filtering: removed 1 option(s) for [ads]. More / Less weights: none. Ahead of Dark Academia by 1."
+          }
+        },
+        {
+          "id": "aesthetics:dark-academia",
+          "name": "Dark Academia",
+          "score": 1,
+          "signalsFired": [
+            "cue:library"
+          ],
+          "traitsMatched": [
+            "library"
+          ],
+          "closestStartingPoint": false,
+          "reason": {
+            "signals": [
+              "cue:library"
+            ],
+            "traitsMatched": [
+              "library"
+            ],
+            "banFiltering": {
+              "terms": [
+                "ads"
+              ],
+              "applied": true,
+              "excludedCount": 1,
+              "excluded": [
+                {
+                  "id": "aesthetics:editorial-broadsheet",
+                  "name": "Editorial Broadsheet",
+                  "term": "ads"
+                }
+              ],
+              "leaked": []
+            },
+            "weightChanges": [],
+            "runnerUp": {
+              "id": "aesthetics:calm-booking",
+              "name": "Calm Booking",
+              "score": 2,
+              "margin": -1,
+              "difference": "Dark Academia trails Calm Booking by 1 because Calm Booking matches calm, warm."
+            },
+            "novelComposition": false,
+            "closestStartingPoint": false,
+            "summary": "Dark Academia scores 1. Signals: cue:library. Traits matched: library. Ban filtering: removed 1 option(s) for [ads]. More / Less weights: none. Behind Calm Booking by 1."
+          }
+        }
+      ]
+    }
+  },
+  "architectureHash": "fd06c26f93262c37",
+  "promptHash": "7c802dcb135c2512"
+}
