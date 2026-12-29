@@ -20,6 +20,9 @@ export function loadFiles(root = ROOT) {
     v14Questions: read('src/v14/v14Questions.ts'),
     buildFlow: read('src/v2/BuildFlow.tsx'),
     studio: read('src/v2/DirectionStudioPanel.tsx'),
+    designFlow: read('src/designFlow/DesignFlow.tsx'),
+    designFlowData: read('src/designFlow/data.ts'),
+    designFlowMotions: read('src/designFlow/motions.ts'),
     slice2App: read('src/v2/Slice2App.tsx'),
     libraryPanel: read('src/v2/DesignLibraryPanel.tsx'),
     customTemplates: read('src/v2/customTemplates.ts'),
@@ -193,21 +196,21 @@ export function runVerifier(files) {
       `placeholder present: ${!noPlaceholder}; folder controls: ${hasStep}; named build label: ${label}`);
   }
 
-  // E-08 beginner design screen: three cards, one recommended, one primary action, Change per part, Make my own, no slop.
+  // E-08 design flow screen: real-image worlds first, one primary action, motion, five colors, preview, no slop.
   {
-    const start = files.studio.indexOf('data-testid="beginner-surface"');
-    const pro = files.studio.indexOf('<details className="s5-pro" data-testid="direction-pro-details">');
-    const beginner = start >= 0 && pro > start ? files.studio.slice(start, pro) : '';
-    const forbidden = ['quality-gated', '/679', 'INFERENCE.json', 'direction-score', 'weighted-influences', 'mix-by-category', 'lock-axis', 'gate'];
-    const slop = forbidden.filter((word) => beginner.includes(word));
-    const controls = ['accept-all', 'change-one-category', 'custom-entry', 'Make my own'].every((needle) => beginner.includes(needle));
-    const primaryCount = (beginner.match(/s0-btn--primary/g) ?? []).length;
-    const threeCards = /studio\.directions\.map\(/.test(files.studio) && files.studio.includes('data-direction-card');
-    const recommended = files.studio.includes('direction.recommended &&') && files.studio.includes('data-testid="recommended-badge"');
-    const seeAll = files.slice2App.includes('data-testid="open-library"');
-    const ok = beginner.length > 0 && slop.length === 0 && controls && primaryCount === 1 && threeCards && recommended && seeAll;
-    row('E-08', 'Beginner Design screen: three cards, one recommended, one primary action, Change per part, See all, Make my own, no slop', ok,
-      `slop words on beginner surface: ${slop.join(', ') || 'none'}; primary buttons ${primaryCount}; controls ${controls}; See all ${seeAll}`);
+    const flow = files.designFlow;
+    const topStart = flow.indexOf('className="df-top"');
+    const topEnd = flow.indexOf('className="df-layout"');
+    const top = topStart >= 0 && topEnd > topStart ? flow.slice(topStart, topEnd) : '';
+    const primaryCount = (top.match(/df-btn df-btn--primary/g) ?? []).length;
+    const forbidden = ['quality-gated', '/679', 'INFERENCE.json', 'direction-score', 'weighted-influences', 'oracle', 'DesignGraph', 'fixture'];
+    const slop = forbidden.filter((word) => flow.includes(word));
+    const controls = ['accept-all', 'direction-studio', 'aesthetic-card', 'aesthetic-card-image', 'aesthetic-lightbox', 'five-color-selector', 'motion-selector', 'fine-tune', 'design-preview', 'design-undo'].every((needle) => flow.includes(`data-testid="${needle}"`));
+    const realImages = flow.includes('data-testid="aesthetic-card-image"') && files.designFlowData.includes('REAL_REFERENCES') && !files.designFlowData.includes('/references/');
+    const seeAll = flow.includes('data-testid="open-library"') && files.slice2App.includes('<DesignFlow');
+    const ok = top.length > 0 && slop.length === 0 && controls && primaryCount === 1 && realImages && seeAll;
+    row('E-08', 'Design flow: real-image worlds first, one primary action, motion, five colors, live preview, See all, no slop', ok,
+      `slop words: ${slop.join(', ') || 'none'}; primary buttons in header ${primaryCount}; controls ${controls}; real images ${realImages}; wired ${seeAll}`);
   }
 
   // E-09 custom palette and aesthetic templates live under Yours, never in canonical counts.

@@ -82,16 +82,16 @@ describe('Lane E mutation probes', () => {
     expect(result.failed).toContain('E-03');
   });
 
-  it('probe 6: reintroduces slop copy on the beginner design surface', () => {
+  it('probe 6: reintroduces slop copy on the design flow surface', () => {
     const result = mutated((files) => {
-      files.studio = files.studio.replace('data-testid="beginner-surface"', 'data-testid="beginner-surface" data-slop="quality-gated"');
+      files.designFlow = files.designFlow.replace('data-testid="direction-studio"', 'data-testid="direction-studio" data-slop="quality-gated"');
     });
     expect(result.failed).toContain('E-08');
   });
 
-  it('probe 6b: adds a second primary action to the beginner strip', () => {
+  it('probe 6b: adds a second primary action to the design flow header', () => {
     const result = mutated((files) => {
-      files.studio = files.studio.replace('<div className="s5-actions-row">', '<div className="s5-actions-row"><button className="s0-btn s0-btn--primary">Extra</button>');
+      files.designFlow = files.designFlow.replace('<button type="button" className="df-btn df-btn--ghost" data-testid="design-undo"', '<button type="button" className="df-btn df-btn--primary">Extra</button><button type="button" className="df-btn df-btn--ghost" data-testid="design-undo"');
     });
     expect(result.failed).toContain('E-08');
   });

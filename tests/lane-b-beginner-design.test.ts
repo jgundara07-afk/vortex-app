@@ -71,11 +71,15 @@ describe('Lane B / L-07: beginner Design screen', () => {
     expect(visibleHead).not.toContain('data-testid="direction-score"');
   });
 
-  it('wires See all and one header on the look screen, with tuning tools behind a disclosure', () => {
-    expect(appSource).toContain('data-testid="open-library"');
-    expect(appSource).toContain('See all styles and references');
-    expect(appSource).toContain('data-testid="look-more-tools"');
-    expect(appSource).toContain('onApplyPalette={(next)');
+  it('wires the design flow on the look screen with one header and See all', () => {
+    const flowSource = readFileSync(join(root, 'src/designFlow/DesignFlow.tsx'), 'utf8');
+    expect(appSource).toContain('<DesignFlow');
+    expect(appSource).toContain("onOpenLibrary={() => go('library')}");
+    expect(flowSource).toContain('data-testid="open-library"');
+    expect(flowSource).toContain('See all styles and references');
+    expect(flowSource).toContain('data-testid="design-preview"');
+    expect(flowSource).toContain('data-testid="five-color-selector"');
+    expect(flowSource).toContain('data-testid="motion-selector"');
     expect(appSource).not.toContain('Three coherent directions that differ in concept');
   });
 
