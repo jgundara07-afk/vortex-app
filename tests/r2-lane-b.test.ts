@@ -96,7 +96,8 @@ describe('R2 Lane B / P0-2: novel base has no canonical selectedPackId or styleP
 });
 
 describe('R2 Lane B / P1-5: beginner density and detail behind Pro', () => {
-  it('beginner surface keeps Accept all, Mix, Lock, Reject, More, Less visible and hides counts/axis detail behind Pro', () => {
+  it('beginner surface keeps one primary action, Change per category and Make my own; mix, lock and counts sit behind Pro', () => {
+    // Live-verdict redesign: mix/lock moved from the beginner strip into Pro details.
     const panel = readFileSync(join(import.meta.dirname, '..', 'src/v2/DirectionStudioPanel.tsx'), 'utf8');
     const beginnerStart = panel.indexOf('data-testid="beginner-surface"');
     const proStart = panel.indexOf('<details className="s5-pro" data-testid="direction-pro-details">');
@@ -104,17 +105,18 @@ describe('R2 Lane B / P1-5: beginner density and detail behind Pro', () => {
     expect(proStart).toBeGreaterThan(beginnerStart);
     const beginner = panel.slice(beginnerStart, proStart);
     expect(beginner).toContain('data-testid="accept-all"');
-    expect(beginner).toContain('data-testid="mix-by-category"');
-    expect(beginner).toContain('data-testid="lock-axis"');
+    expect(beginner).toContain('data-testid="change-one-category"');
+    expect(beginner).toContain('data-testid="custom-entry"');
+    expect(beginner).not.toContain('data-testid="mix-by-category"');
+    expect(beginner).not.toContain('data-testid="lock-axis"');
     const views = panel.slice(panel.indexOf("panelMode === 'compare' ? ("));
     for (const hook of ['use-this-direction', 'reject-direction', 'more-like-this', 'less-like-this']) expect(views, hook).toContain(`data-testid="${hook}"`);
     const pro = panel.slice(proStart, panel.indexOf("panelMode === 'compare' ? ("));
-    for (const advanced of ['creation-paths', 'weighted-influences', 'hybrid-composer', 'direction-search', 'ban-trait', 'custom-aesthetic-panel']) {
+    for (const advanced of ['creation-paths', 'weighted-influences', 'hybrid-composer', 'direction-search', 'ban-trait', 'custom-aesthetic-panel', 'mix-by-category', 'lock-axis', 'direction-feedback']) {
       expect(pro, `${advanced} behind Pro`).toContain(advanced);
     }
     const cardPro = views.slice(views.indexOf('data-testid="direction-card-pro"'));
     expect(cardPro).toContain('direction-score');
-    expect(cardPro).toContain('direction-feedback');
     expect(pro).not.toContain('data-testid="accept-all"');
     expect(beginner).not.toContain('data-testid="direction-score"');
     expect(beginner).not.toContain('weighted-influences');

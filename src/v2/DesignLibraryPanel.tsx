@@ -23,6 +23,7 @@ import type { DesignOption } from '../designLibrary/schema.ts';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import AestheticPreview from './AestheticPreview.tsx';
 import ReferenceRepositoryPanel from './ReferenceRepositoryPanel.tsx';
+import { referenceTierCounts } from '../designLibrary/referenceTiers.ts';
 import PaletteStudioPanel, { type AppliedPalette } from './PaletteStudioPanel.tsx';
 import type { ReferenceRecord, ReferenceSelection } from '../designLibrary/slice3References.ts';
 
@@ -605,7 +606,7 @@ export default function DesignLibraryPanel({
             onClick={() => chooseTab(item)}
           >
             {TAB_LABELS[item]}
-            <span>{item === 'references' ? '200' : item === 'palettes' ? '100' : item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
+            <span>{item === 'references' ? String(referenceTierCounts().total) : item === 'palettes' ? '100' : item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
           </button>
         ))}
       </div>
@@ -656,12 +657,13 @@ export default function DesignLibraryPanel({
         {selections.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="library-clear" onClick={onClearSelections}>Clear selections</button>}
       </div>
       </>)}
-      <p className="s0-note" data-testid="library-plain-summary"><span data-testid="library-truth">Library: {libraryManifest.summary.qualityGatedTotal} of {libraryManifest.summary.pilotTotal} options are quality-gated.</span> Start from a direction, mix categories, or describe something new; Vortex composes it.</p>
+      <p className="s0-note" data-testid="library-plain-summary"><span data-testid="library-truth">Real references: {referenceTierCounts().exportable} exportable, {referenceTierCounts().inspirationOnly} inspiration-only (plus {referenceTierCounts().inspirationOnlyBelowStandard} narrow legacy shots listed, not counted).</span> Start from a direction, mix categories, or describe something new; Vortex composes it.</p>
       <details className="dl-denominators" data-testid="library-denominator-details">
-        <summary>Pro details: exact counts and denominators</summary>
+        <summary>Exact counts and denominators</summary>
         <p className="s0-note">
+          Quality-gated options: {libraryManifest.summary.qualityGatedTotal} of {libraryManifest.summary.pilotTotal} pilot.
           Per category (quality-gated / pilot): {libraryManifest.categories.map((category) => `${category.label} ${category.qualityGated}/${category.pilot}`).join(' · ')}.
-          References split as separate denominators: exportable {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.exportable ?? 0} and inspiration-only {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnly ?? 0} of the 200 quality-gated references (image-backed 200). Palettes: 100/100 quality-gated + 13 legacy raw. Legacy disconnected records are not counted integrated.
+          References keep separate denominators: exportable {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.exportable ?? 0}, inspiration-only {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnly ?? 0}, below the 1200px width standard {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnlyBelowStandard ?? 0}. Legacy procedural previews are excluded and never counted ({libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.proceduralNotCounted ?? 0} records, excluded).
         </p>
       </details>
 

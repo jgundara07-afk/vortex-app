@@ -1230,13 +1230,11 @@ export default function Slice2App() {
                 <>
                 <div className="s0-title-row">
                   <div>
-                    <h2 className="s0-h2">Three directions</h2>
-                    <p className="s0-hint">Three coherent directions that differ in concept, not only in colour. All three obey your explicit bans and the one-day scope. One is recommended.</p>
+                    <h2 className="s0-h2">Pick a direction</h2>
+                    <p className="s0-hint">Three ways to build it. Pick one, or change any part.</p>
                   </div>
                   <div className="s0-look-side">
-                    <PalettePreview picks={picks} />
-                    <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('plan')}>Use this direction</button>
-                    <button type="button" className="s0-btn s0-btn--ghost" data-testid="open-library" onClick={() => go('library')}>Open design library</button>
+                    <button type="button" className="s0-btn s0-btn--ghost" data-testid="open-library" onClick={() => go('library')}>See all styles and references</button>
                   </div>
                 </div>
                 <DirectionStudioPanel
@@ -1247,8 +1245,12 @@ export default function Slice2App() {
                     setDirectionCustomComposition(patch.customComposition);
                     if (accepted) go('plan');
                   }}
+                  onApplyPalette={(next) => { setStudioPalette(next); setPaletteMode('custom-hex'); }}
                 />
 
+                <details className="s0-look-more" data-testid="look-more-tools">
+                <summary>More ways to tune the look</summary>
+                <PalettePreview picks={picks} />
                 <ProAxesPanel onApply={(selections) => setProAxisSelections(selections as DesignLibrarySelection[])} />
 
                 <div className="s2-palette" data-testid="palette-three-ways">
@@ -1344,6 +1346,7 @@ export default function Slice2App() {
                     <p className="s0-note" data-testid="pro-hidden"><strong>Hidden, not implemented by this pack:</strong> {proView.hidden.join(', ')}.</p>
                   </div>
                 )}
+                </details>
                 </>
                 )}
               </section>

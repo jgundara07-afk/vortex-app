@@ -32,13 +32,13 @@ describe('R3 Lane C: headless DOM contract SUBSTITUTE (NOT Playwright e2e)', () 
     const titles = [...html.matchAll(/<div class="s5-preview__top"><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
     expect(titles).toHaveLength(3);
     expect(new Set(titles).size).toBe(1);
-    const grounds = [...html.matchAll(/class="s5-preview" style="background:([^;]+)/g)].map((m) => m[1].trim());
+    const grounds = [...html.matchAll(/class="s5-preview(?: tex-[a-z]+)?" style="background:([^;]+)/g)].map((m) => m[1].trim());
     expect(new Set(grounds).size).toBe(3);
     expect(html).toContain('data-testid="beginner-surface"');
-    expect(html).toContain('Accept all');
+    expect(html).toContain('Use this direction');
     expect(html).toContain('data-testid="direction-pro-details"');
     expect(html).toContain('data-testid="direction-cards"');
-    expect(count(html, 'data-testid="direction-feedback"')).toBe(21);
+    expect(count(html, 'data-testid="direction-feedback"')).toBe(7);
     expect(html).not.toContain('Why recommended:');
   });
 
