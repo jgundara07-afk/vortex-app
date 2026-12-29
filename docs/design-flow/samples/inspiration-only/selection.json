@@ -75,7 +75,17 @@
         "name": "Snappy spring",
         "category": "motion",
         "trait": "Snappy spring at 80%: duration: 292ms; easing: cubic-bezier(0.34, 1.4, 0.64, 1); distance: 12px; stagger: 28ms; trigger: click, toggle, confirm; interruption: retarget from current scale without replaying from zero; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.; property: transform, opacity. Used for Card selection, toggle, save confirmation. Banned: Never on scroll; never on more than one card at a time..",
-        "locked": true
+        "locked": true,
+        "overrideTokens": [
+          "duration: 292ms",
+          "easing: cubic-bezier(0.34, 1.4, 0.64, 1)",
+          "distance: 12px",
+          "stagger: 28ms",
+          "trigger: click, toggle, confirm",
+          "interruption: retarget from current scale without replaying from zero",
+          "reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.",
+          "property: transform, opacity"
+        ]
       },
       {
         "id": "layouts:single-task",
@@ -220,6 +230,10 @@
           "value": "Paper Grain (materials:paper-grain)",
           "provenance": "library"
         }
+      ],
+      "rejectedChoices": [
+        "Painted Trade Card",
+        "Tactile press"
       ],
       "closestStartingPoint": "Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset.",
       "novelComposition": true,

@@ -43,3 +43,18 @@ Commits this turn: 4 row-sized commits on main (wording + compiler; shared selec
 | Screenshots | 3 new files: 1440 top, 375 top, 375 full page | ~15 s | none |
 
 Commits this turn: 1 wording commit + 1 evidence commit on main, on top of `7172739`.
+
+
+## Repair packet receipt (one bounded turn)
+
+| Area | Rows / work | Wall-clock (measured) | Rework |
+| --- | --- | --- | --- |
+| Library ruling (palette tab restored, selector flow-only, saved schemes block) | 4 new gate rows, unit test updated, verifier G3 updated | included in gate run | 2: saved templates not rendered by old palette panel, added a small saved-schemes block; alias mapping kept |
+| Flow card cleanup + Browse more + mobile preview | DesignFlow, CSS, gate interactions open/close overflow details | included in gate run | 2: Playwright clicks on hidden overflow needed open/close helpers; duplicate screenshots removed |
+| Source families, trade-card default art, software store-page label | 3 labels + 1 imagery id + card note | minutes | 1 test updated to new family names |
+| Compiler agreement + mutation probes | types, libraryCompile, inference, render, patch, sample, verifier | compile sample ~2 s | 1: novel composition aesthetic name change broke three Section 16 tests; scoped to design-flow custom values |
+| Exact ten questions | Slice2App start + next no longer skip; gate lists positions | gate ~3 min | none |
+| Provider honesty | BuildFlow unknown state in browser preview | minutes | none |
+| Verification | full suite, gate, verifier, build | suite ~60 s; gate ~3 min; build ~9 s | full suite run multiple times while fixing contract tests |
+
+Stop condition honoured: no library selector work beyond restoring its own palette tab, no new worlds, no V15, no Galaxy. Rows 3 (recrop), 6, 10 (live run) and 11 (some gate reuse) stay partial.

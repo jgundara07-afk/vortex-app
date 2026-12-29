@@ -28,10 +28,26 @@
       "integrated": 479,
       "source": "docs/design-library/count-manifest.json summary"
     },
-    "fullSuiteAtDelta": { "files": 91, "tests": 715 },
-    "beginnerGate1AtDelta": { "pass": 32, "total": 32 },
-    "v14AtDelta": { "pass": 11, "partial": 5, "fail": 0, "total": 16, "slicesComplete": 0, "slicesTotal": 7 },
-    "windowsLiveProviderGates": { "status": "partial", "note": "No live Windows machine or provider sign-in in this cloud Linux workspace." }
+    "fullSuiteAtDelta": {
+      "files": 91,
+      "tests": 715
+    },
+    "beginnerGate1AtDelta": {
+      "pass": 32,
+      "total": 32
+    },
+    "v14AtDelta": {
+      "pass": 11,
+      "partial": 5,
+      "fail": 0,
+      "total": 16,
+      "slicesComplete": 0,
+      "slicesTotal": 7
+    },
+    "windowsLiveProviderGates": {
+      "status": "partial",
+      "note": "No live Windows machine or provider sign-in in this cloud Linux workspace."
+    }
   },
   "designFlow": {
     "aestheticWorlds": 16,
@@ -44,6 +60,10 @@
     "colorRowsIncludingLine": 6,
     "fineTuneCategories": 9,
     "customTemplates": "unlimited; saved in localStorage and re-applicable in the same flow",
-    "gateRows": { "total": 80, "pass": 80, "fail": 0 }
+    "gateRows": {
+      "total": 86,
+      "pass": 86,
+      "fail": 0
+    }
   }
 }

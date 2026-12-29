@@ -6,7 +6,7 @@ Product: Galaxy Library (explicit)
 Style pack: default-clean v1 — default-clean style pack (labelled default; no explicit style pack matched, following your picks)
 
 ## Aesthetic
-Custom composition (reference-led). Composed from Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles real:met:cottier-stained-glass-window role base -> colour/layout/mood; custom values aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template "Evening Glass"; locked roles: accent [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: "Evening Glass" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Museum Wall. Not one canonical aesthetic.
+Stained Glass Glow. Composed from Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles real:met:cottier-stained-glass-window role base -> colour/layout/mood; custom values aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template "Evening Glass"; locked roles: accent [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: "Evening Glass" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Stained Glass Glow. Not one canonical aesthetic.
 
 ## Palette tokens
 - `--ground: #101820` — ground (custom hex)
@@ -41,8 +41,8 @@ Custom composition (reference-led). Composed from Stained Glass Glow 65%, Snappy
 
 ## Rendering and material
 - Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px.
-- Aesthetic selection: Museum Wall (aesthetics:museum-wall) — Gallery white, thin captions and generous object space let the work speak first.
-- Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles: real:met:cottier-stained-glass-window role base -> colour/layout/mood; custom values: aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template "Evening Glass"; locked roles: accent [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: "Evening Glass" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Stained Glass Glow is a starting point only; the selection is composed, not forced to a preset. Nearest canonical packs are suggestions only, not the project aesthetic.
+- Aesthetic selection: Stained Glass Glow (aesthetics:museum-wall) — Gallery white, thin captions and generous object space let the work speak first.
+- Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles: real:met:cottier-stained-glass-window role base -> colour/layout/mood; custom values: aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template "Evening Glass"; locked roles: accent [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: "Evening Glass" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Rejected choices: Painted Trade Card, Tactile press. Stained Glass Glow is a starting point only; the selection is composed, not forced to a preset. Nearest canonical packs are suggestions only, not the project aesthetic.
 - Custom material value: Paper Grain (materials:paper-grain) (not replaced by a preset).
 - Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.
 
@@ -50,13 +50,15 @@ Custom composition (reference-led). Composed from Stained Glass Glow 65%, Snappy
 - No decorative effect stack. One accent per screen. Focus ring visible on every control.
 
 ## Motion
-- Gentle Spring: 420ms cubic-bezier(0.22, 1.3, 0.36, 1) on transform; reduced-motion: Card static in final slot; Card rests in the final slot without bounce.. A low-stiffness spring settles a moved card with one small overshoot.
-- duration: 420ms
-- easing: cubic-bezier(0.22, 1.3, 0.36, 1)
-- property: transform
-- reduced-motion: Card static in final slot; Card rests in the final slot without bounce.
-- archetype: calm-booking
-- cost: low
+- Snappy spring: 292ms cubic-bezier(0.34, 1.4, 0.64, 1) on transform, opacity; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.. A low-stiffness spring settles a moved card with one small overshoot.
+- duration: 292ms
+- easing: cubic-bezier(0.34, 1.4, 0.64, 1)
+- distance: 12px
+- stagger: 28ms
+- trigger: click, toggle, confirm
+- interruption: retarget from current scale without replaying from zero
+- reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.
+- property: transform, opacity
 
 ## Sound
 - No audio by default. If sound is added later it starts only after a user action, with mute first-class.
@@ -71,20 +73,19 @@ Custom composition (reference-led). Composed from Stained Glass Glow 65%, Snappy
 - Daniel Cottier: Stained glass window (real:met:cottier-stained-glass-window) — role base; public-domain; exportable
 
 ### Reference composition (section 16)
-- colour: Daniel Cottier: Stained glass window: palette anchors #000000 / #5D4221 / #000206 / #000002 / #22120C
+- colour: Extraction unavailable: this reference has near-black colour tokens, so no palette is derived from it.
 - type: Daniel Cottier: Stained glass window: object label uses a plain grotesque or serif; the artwork itself sets the tone
 - layout: Daniel Cottier: Stained glass window: single centred object or scene with quiet margins
 - material: Daniel Cottier: Stained glass window: Leaded glass
 - motion: Daniel Cottier: Stained glass window: none; real photograph, not filtered; none
-- mood: Daniel Cottier: Stained glass window: 
 - mechanics: Daniel Cottier: Stained glass window: framed plate with caption below — single centred object or scene with quiet margins
 - role weights: real:met:cottier-stained-glass-window=1
 - rejected: none
 - preset identity required: no; roles compose traits; adapt, never clone.
 
 ## Locked axes
-- aesthetics: Museum Wall (aesthetics:museum-wall) — replace via replace:locked-aesthetics
-- motion: Gentle Spring (motion:gentle-spring) — replace via replace:locked-motion
+- aesthetics: Stained Glass Glow (aesthetics:museum-wall) — replace via replace:locked-aesthetics
+- motion: Snappy spring (motion:gentle-spring) — replace via replace:locked-motion
 - layouts: Single Task Column (layouts:single-task) — replace via replace:locked-layout
 
 ## Custom composition (section 16)
@@ -93,6 +94,7 @@ Custom composition (reference-led). Composed from Stained Glass Glow 65%, Snappy
 - reference roles: real:met:cottier-stained-glass-window = base -> colour/layout/mood
 - custom values: aesthetic-world = Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; motion = Snappy spring at 80% [user-edit]; imagery = Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance = Evening Glass (Yours) template "Evening Glass"; locked roles: accent [custom]; palette-locks = accent [user-edit]; colour-ground = #101820 [user-edit]; colour-surface = #18242E [user-edit]; colour-ink = #F4EFE6 [user-edit]; colour-soft = #C8D3DC [user-edit]; colour-accent = #E0A23C [user-edit]; colour-line = #3B4A5C [user-edit]; color-template = "Evening Glass" [custom]; copyVoice = Warm and plain, like a friend [custom]; sound-ban = coin-arcade [user-edit]; reject = Painted Trade Card [user-edit]; layout = Single Task Column (layouts:single-task) [locked] [user-edit]; material = Paper Grain (materials:paper-grain) [library]
 - closest starting point: Stained Glass Glow is a starting point only; the selection is composed, not forced to a preset.
+- rejected choices: Painted Trade Card, Tactile press
 - provenance: design-flow, reference:real:met:cottier-stained-glass-window:base, motion:snappy-spring:full, palette:template, template:Evening Glass
 
 ## Asset pipeline
@@ -119,12 +121,12 @@ Custom composition (reference-led). Composed from Stained Glass Glow 65%, Snappy
 - Layout, material and motion: labelled default-clean rules.
 
 ## Provenance
-- style.pack: Custom composition (reference-led): Composed from Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles real:met:cot… [default, default-clean:aesthetic]
+- style.pack: Stained Glass Glow: Composed from Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles real:met:cottier-stained-gla… [default, default-clean:aesthetic]
 - style.tokens: ground #101820, surface #18242E, ink #F4EFE6, soft #C8D3DC, accent #E0A23C, line #3B4A5C [default, default-clean:tokens]
 - style.contrast: ink on ground 15.62:1; ink on surface 13.78:1; soft on surface 10.38:1; accent on ground 8.01:1 [default, default-clean:contrast]
 - style.typography: Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); B… [default, default-clean:typography]
 - style.layout: Single Task Column: Single Task Column: One centred column holds a single task with one primary action and no side rail. single: structure: … [default, default-clean:layout]
-- style.rendering: Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Museum Wall (aesthetics:museum-wal… [default, default-clean:rendering]
-- style.motion: Gentle Spring: 420ms cubic-bezier(0.22, 1.3, 0.36, 1) on transform; reduced-motion: Card static in final slot; Card rests in the final slot … [default, default-clean:motion]
+- style.rendering: Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Stained Glass Glow (aesthetics:mus… [default, default-clean:rendering]
+- style.motion: Snappy spring: 292ms cubic-bezier(0.34, 1.4, 0.64, 1) on transform, opacity; reduced-motion: Instant state change with a 120ms opacity cross… [default, default-clean:motion]
 - style.sound: No audio by default. If sound is added later it starts only after a user action, with mute first-class. [default, default-clean:sound]
 - style.bans: No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards… [default, default-clean:bans]

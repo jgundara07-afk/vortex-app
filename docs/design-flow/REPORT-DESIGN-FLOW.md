@@ -1,3 +1,42 @@
+# Design flow: bounded repair packet (29 Dec 2026)
+
+## Honest headline (quoted as-is)
+
+- **Design flow checkpoint:** FAIL at 62% as judged by Muse on `5dd9b97`. This packet repairs the twelve rows below and is sent for review. Do not call the design flow accepted or complete.
+- **V14 rows:** 11 PASS, 5 PARTIAL, 0 FAIL of 16 rows (Muse, `5dd9b97`).
+- **Slices complete:** 0 of 7 slices complete.
+- **Denominators:** unchanged. References 76 quality-gated of 200 pilot (12 exportable, 64 inspiration only, 7 below standard); design library 555 of 679 quality-gated; library imagery 30 with 0 real, counted separately.
+- **Windows and live provider:** partial and unproven. No Windows machine and no live provider sign-in ran here.
+- **Taste unrated.**
+- **This packet:** one bounded repair turn. No V15, no Galaxy work, no new product scope, no denominator changes, no expansion of the world list beyond label, crop and honesty fixes.
+
+## Repair packet: row status (honest)
+
+| Row | What landed | Status |
+| --- | --- | --- |
+| 1 Anti-slop pass | World card now image, name, one feeling sentence, plain source family, Choose and one More overflow (More, Less, Not for me, Lock). Motion card now moving preview, name, feeling, Choose, Replay and one More overflow (Pause, Compare, Lock, Not for me, More, Less, intensity, exact tokens). Middle-dot separators removed from flow cards, recipe, preview rows and lightbox. Gate rows pass. | Done in flow; human one-focal-point read still for Prime. |
+| 2 Opening hierarchy | Search and filters sit behind one Browse more button; first view has no filter wall. 3-column large-image grid at 1440, 2 columns at 375 with pinned Preview my look control. | Done; blind reviewer naming not done (needs separate reviewer). |
+| 3 Source families | Game world -> Armor and craft; Hardware -> Furniture and craft; Film still -> Photography; software worlds stay Software and say "store page: take colour and type tone, not layout" with Inspiration only. Child-portrait trade card no longer the default album art for Painted Trade Card (now Iridescent Glass). Four software screenshots were not recropped; labelled store-page inspiration instead. | Partial: labels fixed, screenshots not recropped. |
+| 4 Five-colour prominence | 1440 screenshot shows all five role fields, names and hexes with live preview in the same view; 375 shows five large stacked fields with the pinned Preview my look control in view and a mobile preview overlay shot. Gate row measures width, swatch height and hex truncation. | Done; human check of screenshots for Prime. |
+| 5 Mobile preview | Pinned "Preview my look" button at 375 opens a one-tap live preview overlay; closing keeps the same place. 375 colour choice, world cards and motion cards all show the pinned control. | Done. |
+| 6 Category visuals | Not done. Fine-tune options for type, layout, components, effects and material are still text cards; only Picture style has real images. | Partial / open. |
+| 7 Duplicate evidence | Custom and fine-tune shots now differ; colour-scheme duplicate removed; motion-open duplicate removed; library top refresh removed; gate adds DF-SCREEN-HASHES at both sizes and all fresh hashes are distinct. Before/after screenshots exist. | Done in gate; old untouched historical PNGs in the folder are not claimed as fresh. |
+| 8 Compiler agreement | Sample now has one motion (Snappy spring only; no Gentle Spring default), one aesthetic identity (Stained Glass Glow), one closest starting point, locked axes use Stained Glass Glow and Snappy spring, rejected choices include Painted Trade Card and Tactile press, empty mood line removed, near-black reference extraction labelled unavailable. Verifier adds six mutation probes. | Done; probes pass. |
+| 9 Exact ten questions | Root cause of 9 visible: with an idea pre-filled, start skipped to the first unanswered question, and next skipped dump-filled questions. Fixed: always start at question 1 and never skip. Gate now lists all ten positions in order, name ninth, anything else specific tenth and last; row fails if any are missing. | Done; gate row lists all ten at both sizes. |
+| 10 Provider and build honesty | In the browser preview, installed is reported as not checked and sign-in now says Unknown instead of Not installed; refusal text says installed state is unknown here. Build screenshot evidence still shows providers, folder path and start; live run stays partial. | Partial: live build run not done. |
+| 11 Verifier independence | Every verifier row now prints a basis: independent or reuses gate evidence. New independent checks: compiled sample agreement from files, six mutation probes, screenshot hash check on key states, report honesty check. No row claims blind verification. Screenshot text scan is DOM-based in gate, not OCR of pixels. | Partial: some rows still reuse gate evidence or read source. |
+| 12 Report honesty | This headline separates design flow percent, V14 rows, slices complete, denominators, Windows partial and taste unrated. | Done. |
+
+### Rulings applied
+
+- The shared five-colour selector is **not** in the design library. The library is back on its own Palettes tab (PaletteStudioPanel), the shared ColorStudio stays in the flow only, old `?tab=colors`/`palette` links open Palettes (no dead links), and the library shows a "Your saved schemes" block with Use for saved templates.
+- Calm fade stays the default motion for a new idea.
+- World list is not expanded; only labels and the trade-card default art changed.
+
+### Evidence
+
+Fresh 1440x900 and 375x812 screenshots (under `docs/design-flow/screens/`): look-open, look-worlds, aesthetic-lightbox, motion-default, motion-cards, motion-compare, motion-reduced, colors-open, colors-picked, mobile-preview (375), material, custom, fine-tune, imagery, preview-desktop, preview-phone, preview-empty/loading/error/success, preview-compare, plan, build, worlds-rights, library-palette, colors-contrast-fail, colors-template, mix. Contact sheets: `docs/design-flow/contact-sheets/worlds-1440.png` and `worlds-375.png`. Gate table, verifier table, counts and compiled samples are regenerated. Build verification: see Build Receipt at the end of this file.
+
 # Vortex Delta: Design Flow Excellence — report
 
 Repo: `jgundara07-afk/vortex-app`, branch `main`. Base head checked before work: `0699aa44ad963b9b0549a942c8224dccc1e9d6b3` (unchanged). No pull request. No force push. V15 not started. Galaxy not touched.

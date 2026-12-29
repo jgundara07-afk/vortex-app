@@ -2,6 +2,7 @@
 // screenshots and compiled samples. Writes docs/design-flow/verifier-results.json and verifier-table.md.
 // Run: node --experimental-strip-types scripts/design-flow-verifier.mjs
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AESTHETIC_CARDS, IMAGERY_OPTIONS, FINE_TUNE_CATEGORIES } from '../src/designFlow/data.ts';
@@ -13,16 +14,19 @@ const read = (rel) => readFileSync(join(root, rel), 'utf8');
 const exists = (rel) => existsSync(join(root, rel));
 const lines = [];
 const results = [];
+let gateTouched = false;
 function check(gate, name, ok, detail) {
-  results.push({ gate, name, ok: Boolean(ok), detail });
-  lines.push(`${ok ? 'PASS' : 'FAIL'} ${gate} ${name} — ${detail}`);
+  const basis = gateTouched ? 'reuses gate evidence' : 'independent (manifest, source, screenshot file or compiler run)';
+  results.push({ gate, name, ok: Boolean(ok), basis, detail });
+  lines.push(`${ok ? 'PASS' : 'FAIL'} ${gate} ${name} [${basis}] — ${detail}`);
+  gateTouched = false;
 }
 
 const gate = JSON.parse(read('docs/design-flow/gate-results.json'));
 const gateRows = gate.rows;
-const row = (name) => gateRows.find((r) => r.row === name);
-const okRow = (name) => Boolean(row(name)?.ok);
-const rowsMatching = (re, onlyOk = false) => gateRows.filter((r) => re.test(r.row) && (!onlyOk || r.ok));
+const row = (name) => { gateTouched = true; return gateRows.find((r) => r.row === name); };
+const okRow = (name) => { gateTouched = true; return Boolean(gateRows.find((r) => r.row === name)?.ok); };
+const rowsMatching = (re, onlyOk = false) => { gateTouched = true; return gateRows.filter((r) => re.test(r.row) && (!onlyOk || r.ok)); };
 const gateOk = gateRows.length >= 60 && gate.failed.length === 0;
 const counts = JSON.parse(read('docs/design-flow/counts.json'));
 const manifest = JSON.parse(read('docs/design-library/count-manifest.json'));
@@ -71,14 +75,14 @@ const roleTestIds = PRIMARY_ROLES.filter(() => roleTsx.includes('data-role={info
 const colorRows = rowsMatching(/^DF-COLORS-/);
 check('G3', 'five primary colour roles with large tiles', PRIMARY_ROLES.length === 5 && roleTestIds === 5 && roleHeight && Number(roleHeight[1]) >= 100,
   `${PRIMARY_ROLES.length} primary roles + line row; colour swatch height ${roleHeight?.[1]}px; 5 role tiles with editable colour input; DF-COLORS-PROMINENT-1440=${okRow('DF-COLORS-PROMINENT-1440')} / 375=${okRow('DF-COLORS-PROMINENT-375')}`);
-check('G3', 'pick, lock, regenerate, randomise, slider, swap, describe, extract, search, contrast fail + repair all work', colorRows.length === 26 && colorRows.every((r) => r.ok),
+check('G3', 'pick, lock, regenerate, randomise, slider, swap, describe, extract, search, contrast fail + repair all work', colorRows.length >= 28 && colorRows.every((r) => r.ok),
   `${colorRows.filter((r) => r.ok).length}/${colorRows.length} DF-COLORS rows`);
 check('G3', 'custom template save, rename, duplicate, delete and reapply work', okRow('DF-COLORS-TEMPLATE-1440') && okRow('DF-COLORS-TEMPLATE-375') && okRow('DF-COLORS-TEMPLATE-LIFECYCLE-1440') && okRow('DF-COLORS-TEMPLATE-LIFECYCLE-375') && /savePaletteTemplate/.test(roleTsx),
   'DF-COLORS-TEMPLATE + DF-COLORS-TEMPLATE-LIFECYCLE pass on both sizes; savePaletteTemplate wired in the shared selector');
 const libTsx = read('src/v2/DesignLibraryPanel.tsx');
-const libraryShared = libTsx.includes('<ColorStudio') && libTsx.includes("from '../designFlow/ColorStudio.tsx'") && !libTsx.includes('PaletteStudioPanel') && /value === 'palettes'/.test(libTsx) && !/\btab === 'palettes'/.test(libTsx) && !/data-tab="palettes"/.test(libTsx);
-check('G3', 'the same five-color selector is used inside the design library; old palette tab removed; saved palettes reachable', libraryShared && okRow('DF-LIBRARY-COLORS-1440') && okRow('DF-LIBRARY-COLORS-375'),
-  `ColorStudio rendered in DesignLibraryPanel; old tab removed; old palettes link maps to Colors (${okRow('DF-LIBRARY-COLORS-1440')}/${okRow('DF-LIBRARY-COLORS-375')}); ${row('DF-LIBRARY-COLORS-1440')?.detail ?? 'missing'}`);
+const libraryRuling = libTsx.includes('PaletteStudioPanel') && !libTsx.includes('ColorStudio') && /tab === 'palettes'/.test(libTsx) && /return 'palettes'/.test(libTsx) && libTsx.includes('library-saved-palettes');
+check('G3', 'library keeps its own Palettes tab; the shared selector stays in the flow only; saved schemes stay reachable', libraryRuling && okRow('DF-LIBRARY-PALETTE-1440') && okRow('DF-LIBRARY-PALETTE-375') && okRow('DF-LIBRARY-ALIAS-1440') && okRow('DF-LIBRARY-ALIAS-375'),
+  `PaletteStudioPanel restored on the library's own palettes tab; ColorStudio only in DesignFlow; old color/palette links land on palettes; saved schemes block wired; gate ${okRow('DF-LIBRARY-PALETTE-1440')}/${okRow('DF-LIBRARY-PALETTE-375')}`);
 
 // G4 customization
 const customRows = rowsMatching(/^DF-(CUSTOMIZE|IMAGERY|MATERIAL)/);
@@ -153,6 +157,51 @@ for (const size of [1440, 375]) {
   sizeCoverage[size] = { count: list.length, prefixes: Object.fromEntries(needPrefixes.map((p) => [p, list.some((f) => f.includes(`${p}-${size}`) || f.includes(`-${size}-${p}`) || f.includes(`${size}-${p}`))])) };
 }
 const missingPrefix = [1440, 375].flatMap((size) => Object.entries(sizeCoverage[size].prefixes).filter(([, ok]) => !ok).map(([p]) => `${size}:${p}`));
+// Row 8 independent compiler agreement from compiled sample files, plus mutation probes.
+const sampleFile = (name) => read(`docs/design-flow/samples/${name}`);
+const sampleTexts = ['DESIGN.md', 'ARCHITECTURE.md', 'VORTEX-PROMPT.md'].map(sampleFile);
+const sampleInference = JSON.parse(sampleFile('INFERENCE.json'));
+const inferenceDesign = sampleInference.design ?? sampleInference;
+const compilerIssues = (texts, design) => {
+  const all = texts.join('\n');
+  const issues = [];
+  if (/Gentle Spring/i.test(all)) issues.push('conflicting default motion name Gentle Spring');
+  if ((all.match(/Snappy spring/g) ?? []).length === 0) issues.push('chosen motion missing');
+  if (/Luxury Serif|Museum Wall/i.test(all.replace(/aesthetics:museum-wall/g, ''))) issues.push('canonical aesthetic name leakage');
+  if (!/Stained Glass Glow/.test(all)) issues.push('chosen aesthetic identity missing');
+  if (/closest starting point/i.test(all) && (all.match(/closest starting point/gi) ?? []).length > 3) issues.push('closest starting point repeated');
+  if (!/Painted Trade Card/.test(all) && !/Painted Trade Card/.test(JSON.stringify(design))) issues.push('reject choice missing from rejected list');
+  if (/^- mood:\s*$/m.test(all) || /:\s*\n/.test(all.match(/^- (mood|colour):.*$/m)?.[0] ?? '')) issues.push('empty reference field remains');
+  if (/#000000/.test(all)) issues.push('near-black extraction remains');
+  return issues;
+};
+const sampleIssues = compilerIssues(sampleTexts, inferenceDesign);
+const mutationProbes = [
+  compilerIssues(['- Snappy spring ... Gentle Spring: 420ms'], {}).length > 0,
+  compilerIssues(['Aesthetic selection: Luxury Serif ... Snappy spring ... Stained Glass Glow ... rejected: Painted Trade Card'], {}).length > 0,
+  compilerIssues(['Snappy spring ... Stained Glass Glow ... closest starting point ... closest starting point ... closest starting point ... closest starting point'], {}).length > 0,
+  compilerIssues(['Snappy spring ... Stained Glass Glow ... rejected: none'], {}).length > 0,
+  compilerIssues(['Snappy spring ... Stained Glass Glow ...', '- mood: ', 'rejected: Painted Trade Card'], {}).length > 0,
+  compilerIssues(['Snappy spring ... Stained Glass Glow ... #000000 #000206 rejected: Painted Trade Card'], {}).length > 0,
+];
+check('COMPILER', 'compiled sample has one motion, one aesthetic identity, one closest starting point, reject choice carried, no empty field and no near-black extraction', sampleIssues.length === 0,
+  `issues: ${sampleIssues.join('; ') || 'none'}; rejectedChoices=${JSON.stringify(inferenceDesign.customComposition?.rejectedChoices ?? [])}; lockedAxes=${(inferenceDesign.lockedAxes ?? []).map((a) => `${a.category}:${a.name}`).join(', ')}`);
+check('COMPILER', 'mutation probes fail on conflicting motion, canonical name, repeated start, missing reject, empty field and near-black extraction', mutationProbes.every(Boolean),
+  `${mutationProbes.filter(Boolean).length}/${mutationProbes.length} injected conflicts caught`);
+
+// Independent screenshot hash check for the key changed evidence states.
+const keyShots = ['1440-fine-tune', '1440-custom', '1440-library-palette', '1440-colors-open', '1440-motion-default', '375-fine-tune', '375-custom', '375-library-palette', '375-colors-open', '375-motion-default', '375-mobile-preview'];
+const keyHashes = keyShots.map((name) => { const file = join(root, `docs/design-flow/screens/design-flow-${name}.png`); return { name, hash: existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : 'missing' }; });
+check('EVIDENCE-IND', 'key changed-state screenshots exist and have distinct hashes', keyHashes.every((h) => h.hash !== 'missing') && new Set(keyHashes.map((h) => h.hash)).size === keyHashes.length,
+  `${keyHashes.filter((h) => h.hash !== 'missing').length}/${keyHashes.length} files; ${new Set(keyHashes.map((h) => h.hash)).size} distinct hashes`);
+
+// Row 12 report honesty: headline separates each claim.
+const report = read('docs/design-flow/REPORT-DESIGN-FLOW.md');
+const headline = report.slice(0, 2400);
+const honestyBits = ['Design flow', 'V14', 'slices complete', 'denominator', 'Windows', 'taste unrated'];
+check('REPORT', 'report headline separates design flow percent, V14 rows, slices complete, denominators, Windows partial and taste unrated', honestyBits.every((bit) => new RegExp(bit, 'i').test(headline)),
+  `headline mentions: ${honestyBits.map((bit) => `${bit}=${new RegExp(bit, 'i').test(headline)}`).join(', ')}`);
+
 check('EVIDENCE', 'screenshots exist at 1440x900 and 375x812 for every major state', missingPrefix.length === 0 && sizeCoverage[1440].count >= 28 && sizeCoverage[375].count >= 28,
   `1440: ${sizeCoverage[1440].count} shots; 375: ${sizeCoverage[375].count} shots; missing prefixes: ${missingPrefix.join(', ') || 'none'}; files under docs/design-flow/screens/`);
 

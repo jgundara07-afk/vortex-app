@@ -1,11 +1,11 @@
 # Design flow gate results (local preview, synthetic beginner)
 
-Run: 2026-12-29T19:11:48.031Z
-Rows: 80, passed: 80, failed: 0
+Run: 2026-12-29T19:34:18.513Z
+Rows: 86, passed: 86, failed: 0
 
 | Row | 1440x900 | 375x812 | Evidence |
 | --- | --- | --- | --- |
-| DF-QUESTIONS-1440 | PASS | PASS | answered 9 visible questions in order |
+| DF-QUESTIONS-1440 | PASS | PASS | all 10 questions in order: 1=idea "What do you want to build?"; 2=who "Who is it for?"; 3=features "What are the main things it should do?"; 4=look "What should it look and feel like?"; 5=success "What would make this successful?"; 6=not "What should this absolutely not be?"; 7=skill "How technical are you?"; 8=time "How much time do you want to spend building?"; 9=name "What would you like the name to be?"; 10=specifics "Anything else specific to add?" |
 | DF-IMAGES-1440 | PASS | PASS | 16/16 aesthetic cards load a real image (natural size > 0, not broken) |
 | DF-WORLDS-1440 | PASS | PASS | 16 distinct worlds shown |
 | DF-WORLDS-RIGHTS-1440 | PASS | PASS | 12 cards say Open licence, 4 say Inspiration only; all 4 software worlds say Inspiration only (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:open-workbench) |
@@ -13,17 +13,18 @@ Rows: 80, passed: 80, failed: 0
 | DF-LIGHTBOX-1440 | PASS | PASS | lightbox shows adapted traits, never-copy traits, rights and source |
 | DF-REJECT-1440 | PASS | PASS | rejected trait from world:starlit-landscape; rejected list shown |
 | DF-MOTION-DEFAULT-1440 | PASS | PASS | new idea starts on calm fade (shelf: Chosen, snappy says Choose; stage playing: true) |
-| DF-MOTION-MOVES-1440 | PASS | PASS | snappy spring animates 3 tracks; transform changes matrix(1.00588, 0, 0, 1.00588, 0, 0.899691) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41593) / 375: snappy spring animates 3 tracks; transform changes matrix(0.990366, 0, 0, 0.990366, 0, 4.85679) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41631) |
+| DF-MOTION-MOVES-1440 | PASS | PASS | snappy spring animates 3 tracks; transform changes matrix(0.990377, 0, 0, 0.990377, 0, 4.85395) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41617) / 375: snappy spring animates 3 tracks; transform changes matrix(0.990342, 0, 0, 0.990342, 0, 4.86276) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41663) |
 | DF-MOTION-PAUSE-1440 | PASS | PASS | pause holds the stage ({"anims":["paused","paused","paused"],"paused":""}) |
 | DF-MOTION-COMPARE-1440 | PASS | PASS | compare shows 2 motion stages on identical rows |
 | DF-MOTION-REDUCED-1440 | PASS | PASS | reduced motion removes all animation (stage 0, preview 0) |
 | DF-MOTION-LOCK-1440 | PASS | PASS | chosen playful bounce at intensity 65 after Less like this reduced it; tokens duration: 243mseasing: cubic-bezier(0.22, 0.61, 0.36, 1)distance: 8pxstagger: 40mstrigger: screen mount and list refresh |
-| DF-COLORS-PROMINENT-1440 | PASS | PASS | five role fields, swatch heights ground:132px, surface:132px, ink:132px, accent:132px, soft:132px / 375: five role fields, swatch heights ground:104px, surface:104px, ink:104px, accent:104px, soft:104px |
+| DF-COLORS-PROMINENT-1440 | PASS | PASS | five role fields, swatch heights ground:132px, surface:132px, ink:132px, accent:132px, soft:132px / 375: five role fields, swatch heights ground:116px, surface:116px, ink:116px, accent:116px, soft:116px |
+| DF-COLORS-LABELS-1440 | PASS | PASS | five fields ground Background #10151C 129px swatch 132px trunc false, surface Surface #1A2430 129px swatch 132px trunc false, ink Ink #F5EFE0 129px swatch 132px trunc false, accent Accent #E0A23C 129px swatch 132px trunc false, soft Support #C8D3DC 129px swatch 132px trunc false; preview panel=true; pinned mobile preview control in view=false / 375: five fields ground Background #10151C 134px swatch 116px trunc false, surface Surface #1A2430 134px swatch 116px trunc false, ink Ink #F5EFE0 134px swatch 116px trunc false, accent Accent #E0A23C 134px swatch 116px trunc false, soft Support #C8D3DC 134px swatch 116px trunc false; preview panel=true; pinned mobile preview control in view=true |
 | DF-COLORS-PICK-1440 | PASS | PASS | all five picked by hand; preview background rgb(16, 24, 32); hexes {"ground":"#101820","surface":"#18242E","ink":"#F4EFE6","accent":"#E0A23C","soft":"#C8D3DC"} |
 | DF-COLORS-LOCK-REGEN-1440 | PASS | PASS | locked accent stayed #E0A23C; unlocked support regenerated (#7B8AAB) |
 | DF-COLORS-RANDOM-1440 | PASS | PASS | surprise harmony keeps locked accent #E0A23C |
 | DF-COLORS-SLIDER-1440 | PASS | PASS | hue slider changes accent #E0A23C -> #3C8EE0 |
-| DF-COLORS-SWAP-1440 | PASS | PASS | swap accent<->support keeps both colours (#3C8EE0/#A8BDA9 -> #A8BDA9/#3C8EE0) / 375: swap accent<->support keeps both colours (#3C8EE0/#BDA8B6 -> #BDA8B6/#3C8EE0) |
+| DF-COLORS-SWAP-1440 | PASS | PASS | swap accent<->support keeps both colours (#3C8EE0/#A8BDB9 -> #A8BDB9/#3C8EE0) / 375: swap accent<->support keeps both colours (#3C8EE0/#BDA8AB -> #BDA8AB/#3C8EE0) |
 | DF-COLORS-DESCRIBE-1440 | PASS | PASS | described words give a full scheme (ground #FAF8F2, accent #0E7490) |
 | DF-COLORS-EXTRACT-1440 | PASS | PASS | extract uses recorded real image pixels and says so |
 | DF-COLORS-SEARCH-1440 | PASS | PASS | palette repository search returned 11 full schemes and applied one |
@@ -41,8 +42,10 @@ Rows: 80, passed: 80, failed: 0
 | DF-PROTOTYPE-PHONE-1440 | PASS | PASS | phone shape is 298px wide inside the preview / 375: phone shape is 275px wide inside the preview |
 | DF-FLOW-PLAN-1440 | PASS | PASS | Use this look keeps selections and reaches the plan |
 | DF-FLOW-BUILD-1440 | PASS | PASS | providers (4) before folder; folder "C:\Users\demo\Projects\galaxy-music"; build start "Build with OpenCode in galaxy-music" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10) |
-| DF-LIBRARY-COLORS-1440 | PASS | PASS | old palettes link lands on Colors tab; shared selector has 5 roles; saved palette "Evening Glass Renamed" reachable=true; accent edit -> #E0A23C, locked=true; palettes tab removed=true |
-| DF-TIME-1440 | PASS | PASS | beginner walk took 33s (limit 300s) / 375: beginner walk took 31s (limit 300s) |
+| DF-LIBRARY-PALETTE-1440 | PASS | PASS | old palettes link lands on the library's own Palettes tab=palettes; palettes tab=true; shared flow selector absent in library=true; palette maker=true; saved schemes block wired=true |
+| DF-LIBRARY-ALIAS-1440 | PASS | PASS | old colors alias opens Palettes tab instead of a dead link (palettes) |
+| DF-SCREEN-HASHES-1440 | PASS | PASS | 28 screenshots, 28 distinct hashes / 375: 29 screenshots, 29 distinct hashes |
+| DF-TIME-1440 | PASS | PASS | beginner walk took 41s (limit 300s) / 375: beginner walk took 35s (limit 300s) |
 | DF-ERRORS-1440 | PASS | PASS | console and page errors: none |
 | GATE6-PIXELS | n/a | n/a | rendered pixels in the live preview: Calm evenings ink-ground 9.14:1; Evening mix on-accent 8.45:1; Play on-accent 8.45:1;  accent-ground 5.05:1; Evening Tide ink-surface 13.78:1; Now playing soft-surface 10.38:1; Slow Orbit ink-surface 13.78:1; 03:10 soft-surface 10.38:1; Quiet Signal ink-surface 13.78:1; 04:10 soft-surface 10.38:1 |
 | CONTACT-SHEET | n/a | n/a | worlds-1440.png and worlds-375.png show 16 real images with no titles |

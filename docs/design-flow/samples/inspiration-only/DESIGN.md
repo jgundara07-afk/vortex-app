@@ -6,7 +6,7 @@ Product: Galaxy Library (explicit)
 Style pack: default-clean v1 — default-clean style pack (labelled default; no explicit style pack matched, following your picks)
 
 ## Aesthetic
-Custom composition (reference-led). Composed from Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles real:legacy:notion role base -> colour/layout/mood; custom values aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Calm Booking. Not one canonical aesthetic.
+Soft Notebook Pages. Composed from Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles real:legacy:notion role base -> colour/layout/mood; custom values aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Soft Notebook Pages. Not one canonical aesthetic.
 
 ## Palette tokens
 - `--ground: #F7F5F0` — ground (custom hex)
@@ -41,8 +41,8 @@ Custom composition (reference-led). Composed from Soft Notebook Pages 65%, Snapp
 
 ## Rendering and material
 - Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px.
-- Aesthetic selection: Calm Booking (aesthetics:calm-booking) — Quiet schedule cards on warm paper with one low-saturation accent and plenty of breathing room.
-- Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles: real:legacy:notion role base -> colour/layout/mood; custom values: aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset. Nearest canonical packs are suggestions only, not the project aesthetic.
+- Aesthetic selection: Soft Notebook Pages (aesthetics:calm-booking) — Quiet schedule cards on warm paper with one low-saturation accent and plenty of breathing room.
+- Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles: real:legacy:notion role base -> colour/layout/mood; custom values: aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; motion: Snappy spring at 80% [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Rejected choices: Painted Trade Card, Tactile press. Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset. Nearest canonical packs are suggestions only, not the project aesthetic.
 - Custom material value: Paper Grain (materials:paper-grain) (not replaced by a preset).
 - Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.
 
@@ -50,13 +50,15 @@ Custom composition (reference-led). Composed from Soft Notebook Pages 65%, Snapp
 - No decorative effect stack. One accent per screen. Focus ring visible on every control.
 
 ## Motion
-- Gentle Spring: 420ms cubic-bezier(0.22, 1.3, 0.36, 1) on transform; reduced-motion: Card static in final slot; Card rests in the final slot without bounce.. A low-stiffness spring settles a moved card with one small overshoot.
-- duration: 420ms
-- easing: cubic-bezier(0.22, 1.3, 0.36, 1)
-- property: transform
-- reduced-motion: Card static in final slot; Card rests in the final slot without bounce.
-- archetype: calm-booking
-- cost: low
+- Snappy spring: 292ms cubic-bezier(0.34, 1.4, 0.64, 1) on transform, opacity; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.. A low-stiffness spring settles a moved card with one small overshoot.
+- duration: 292ms
+- easing: cubic-bezier(0.34, 1.4, 0.64, 1)
+- distance: 12px
+- stagger: 28ms
+- trigger: click, toggle, confirm
+- interruption: retarget from current scale without replaying from zero
+- reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.
+- property: transform, opacity
 
 ## Sound
 - No audio by default. If sound is added later it starts only after a user action, with mute first-class.
@@ -76,15 +78,14 @@ Custom composition (reference-led). Composed from Soft Notebook Pages 65%, Snapp
 - layout: Notion web page: Editorial hero with product blocks and calm spacing
 - material: Notion web page: flat web surfaces, 24px corners, 44px buttons
 - motion: Notion web page: none measured beyond the page styles; none
-- mood: Notion web page: 
 - mechanics: Notion web page: Hero, feature blocks, template gallery, logos — Editorial hero with product blocks and calm spacing
 - role weights: real:legacy:notion=1
 - rejected: none
 - preset identity required: no; roles compose traits; adapt, never clone.
 
 ## Locked axes
-- aesthetics: Calm Booking (aesthetics:calm-booking) — replace via replace:locked-aesthetics
-- motion: Gentle Spring (motion:gentle-spring) — replace via replace:locked-motion
+- aesthetics: Soft Notebook Pages (aesthetics:calm-booking) — replace via replace:locked-aesthetics
+- motion: Snappy spring (motion:gentle-spring) — replace via replace:locked-motion
 - layouts: Single Task Column (layouts:single-task) — replace via replace:locked-layout
 
 ## Custom composition (section 16)
@@ -93,6 +94,7 @@ Custom composition (reference-led). Composed from Soft Notebook Pages 65%, Snapp
 - reference roles: real:legacy:notion = base -> colour/layout/mood
 - custom values: aesthetic-world = Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; motion = Snappy spring at 80% [user-edit]; imagery = Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance = Soft Notebook Pages palette; locked roles: none [user-edit]; palette-locks = none [user-edit]; colour-ground = #F7F5F0 [preset]; colour-surface = #FFFFFF [preset]; colour-ink = #23211D [preset]; colour-soft = #615D55 [preset]; colour-accent = #8A3A5C [preset]; colour-line = #DED9CE [preset]; copyVoice = Warm and plain, like a friend [custom]; sound-ban = coin-arcade [user-edit]; reject = Painted Trade Card [user-edit]; layout = Single Task Column (layouts:single-task) [locked] [user-edit]; material = Paper Grain (materials:paper-grain) [library]
 - closest starting point: Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset.
+- rejected choices: Painted Trade Card, Tactile press
 - provenance: design-flow, reference:real:legacy:notion:base, motion:snappy-spring:full, palette:aesthetic
 
 ## Asset pipeline
@@ -119,12 +121,12 @@ Custom composition (reference-led). Composed from Soft Notebook Pages 65%, Snapp
 - Layout, material and motion: labelled default-clean rules.
 
 ## Provenance
-- style.pack: Custom composition (reference-led): Composed from Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles real:le… [default, default-clean:aesthetic]
+- style.pack: Soft Notebook Pages: Composed from Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles real:legacy:notion rol… [default, default-clean:aesthetic]
 - style.tokens: ground #F7F5F0, surface #FFFFFF, ink #23211D, soft #615D55, accent #8A3A5C, line #DED9CE [default, default-clean:tokens]
 - style.contrast: ink on ground 14.75:1; ink on surface 16.07:1; soft on surface 6.55:1; accent on ground 6.79:1 [default, default-clean:contrast]
 - style.typography: Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); B… [default, default-clean:typography]
 - style.layout: Single Task Column: Single Task Column: One centred column holds a single task with one primary action and no side rail. single: structure: … [default, default-clean:layout]
-- style.rendering: Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Calm Booking (aesthetics:calm-book… [default, default-clean:rendering]
-- style.motion: Gentle Spring: 420ms cubic-bezier(0.22, 1.3, 0.36, 1) on transform; reduced-motion: Card static in final slot; Card rests in the final slot … [default, default-clean:motion]
+- style.rendering: Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Soft Notebook Pages (aesthetics:ca… [default, default-clean:rendering]
+- style.motion: Snappy spring: 292ms cubic-bezier(0.34, 1.4, 0.64, 1) on transform, opacity; reduced-motion: Instant state change with a 120ms opacity cross… [default, default-clean:motion]
 - style.sound: No audio by default. If sound is added later it starts only after a user action, with mute first-class. [default, default-clean:sound]
 - style.bans: No purple-blue gradients, glassmorphism, glow effects, emoji icons or placeholder copy. No generic SaaS filler blocks, fake metrics or cards… [default, default-clean:bans]

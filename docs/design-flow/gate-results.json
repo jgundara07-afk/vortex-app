@@ -1,10 +1,10 @@
 {
-  "runAt": "2026-12-29T19:11:48.031Z",
+  "runAt": "2026-12-29T19:34:18.514Z",
   "rows": [
     {
       "row": "DF-QUESTIONS-1440",
       "ok": true,
-      "detail": "answered 9 visible questions in order"
+      "detail": "all 10 questions in order: 1=idea \"What do you want to build?\"; 2=who \"Who is it for?\"; 3=features \"What are the main things it should do?\"; 4=look \"What should it look and feel like?\"; 5=success \"What would make this successful?\"; 6=not \"What should this absolutely not be?\"; 7=skill \"How technical are you?\"; 8=time \"How much time do you want to spend building?\"; 9=name \"What would you like the name to be?\"; 10=specifics \"Anything else specific to add?\""
     },
     {
       "row": "DF-IMAGES-1440",
@@ -44,7 +44,7 @@
     {
       "row": "DF-MOTION-MOVES-1440",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(1.00588, 0, 0, 1.00588, 0, 0.899691) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41593)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990377, 0, 0, 0.990377, 0, 4.85395) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41617)"
     },
     {
       "row": "DF-MOTION-PAUSE-1440",
@@ -72,6 +72,11 @@
       "detail": "five role fields, swatch heights ground:132px, surface:132px, ink:132px, accent:132px, soft:132px"
     },
     {
+      "row": "DF-COLORS-LABELS-1440",
+      "ok": true,
+      "detail": "five fields ground Background #10151C 129px swatch 132px trunc false, surface Surface #1A2430 129px swatch 132px trunc false, ink Ink #F5EFE0 129px swatch 132px trunc false, accent Accent #E0A23C 129px swatch 132px trunc false, soft Support #C8D3DC 129px swatch 132px trunc false; preview panel=true; pinned mobile preview control in view=false"
+    },
+    {
       "row": "DF-COLORS-PICK-1440",
       "ok": true,
       "detail": "all five picked by hand; preview background rgb(16, 24, 32); hexes {\"ground\":\"#101820\",\"surface\":\"#18242E\",\"ink\":\"#F4EFE6\",\"accent\":\"#E0A23C\",\"soft\":\"#C8D3DC\"}"
@@ -94,7 +99,7 @@
     {
       "row": "DF-COLORS-SWAP-1440",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8BDA9 -> #A8BDA9/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8BDB9 -> #A8BDB9/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-1440",
@@ -182,14 +187,24 @@
       "detail": "providers (4) before folder; folder \"C:\\Users\\demo\\Projects\\galaxy-music\"; build start \"Build with OpenCode in galaxy-music\" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)"
     },
     {
-      "row": "DF-LIBRARY-COLORS-1440",
+      "row": "DF-LIBRARY-PALETTE-1440",
       "ok": true,
-      "detail": "old palettes link lands on Colors tab; shared selector has 5 roles; saved palette \"Evening Glass Renamed\" reachable=true; accent edit -> #E0A23C, locked=true; palettes tab removed=true"
+      "detail": "old palettes link lands on the library's own Palettes tab=palettes; palettes tab=true; shared flow selector absent in library=true; palette maker=true; saved schemes block wired=true"
+    },
+    {
+      "row": "DF-LIBRARY-ALIAS-1440",
+      "ok": true,
+      "detail": "old colors alias opens Palettes tab instead of a dead link (palettes)"
+    },
+    {
+      "row": "DF-SCREEN-HASHES-1440",
+      "ok": true,
+      "detail": "28 screenshots, 28 distinct hashes"
     },
     {
       "row": "DF-TIME-1440",
       "ok": true,
-      "detail": "beginner walk took 33s (limit 300s)"
+      "detail": "beginner walk took 41s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-1440",
@@ -199,7 +214,7 @@
     {
       "row": "DF-QUESTIONS-375",
       "ok": true,
-      "detail": "answered 9 visible questions in order"
+      "detail": "all 10 questions in order: 1=idea \"What do you want to build?\"; 2=who \"Who is it for?\"; 3=features \"What are the main things it should do?\"; 4=look \"What should it look and feel like?\"; 5=success \"What would make this successful?\"; 6=not \"What should this absolutely not be?\"; 7=skill \"How technical are you?\"; 8=time \"How much time do you want to spend building?\"; 9=name \"What would you like the name to be?\"; 10=specifics \"Anything else specific to add?\""
     },
     {
       "row": "DF-IMAGES-375",
@@ -239,7 +254,7 @@
     {
       "row": "DF-MOTION-MOVES-375",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990366, 0, 0, 0.990366, 0, 4.85679) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41631)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990342, 0, 0, 0.990342, 0, 4.86276) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41663)"
     },
     {
       "row": "DF-MOTION-PAUSE-375",
@@ -264,7 +279,12 @@
     {
       "row": "DF-COLORS-PROMINENT-375",
       "ok": true,
-      "detail": "five role fields, swatch heights ground:104px, surface:104px, ink:104px, accent:104px, soft:104px"
+      "detail": "five role fields, swatch heights ground:116px, surface:116px, ink:116px, accent:116px, soft:116px"
+    },
+    {
+      "row": "DF-COLORS-LABELS-375",
+      "ok": true,
+      "detail": "five fields ground Background #10151C 134px swatch 116px trunc false, surface Surface #1A2430 134px swatch 116px trunc false, ink Ink #F5EFE0 134px swatch 116px trunc false, accent Accent #E0A23C 134px swatch 116px trunc false, soft Support #C8D3DC 134px swatch 116px trunc false; preview panel=true; pinned mobile preview control in view=true"
     },
     {
       "row": "DF-COLORS-PICK-375",
@@ -289,7 +309,7 @@
     {
       "row": "DF-COLORS-SWAP-375",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDA8B6 -> #BDA8B6/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDA8AB -> #BDA8AB/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-375",
@@ -377,14 +397,24 @@
       "detail": "providers (4) before folder; folder \"C:\\Users\\demo\\Projects\\galaxy-music\"; build start \"Build with OpenCode in galaxy-music\" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)"
     },
     {
-      "row": "DF-LIBRARY-COLORS-375",
+      "row": "DF-LIBRARY-PALETTE-375",
       "ok": true,
-      "detail": "old palettes link lands on Colors tab; shared selector has 5 roles; saved palette \"Evening Glass Renamed\" reachable=true; accent edit -> #E0A23C, locked=true; palettes tab removed=true"
+      "detail": "old palettes link lands on the library's own Palettes tab=palettes; palettes tab=true; shared flow selector absent in library=true; palette maker=true; saved schemes block wired=true"
+    },
+    {
+      "row": "DF-LIBRARY-ALIAS-375",
+      "ok": true,
+      "detail": "old colors alias opens Palettes tab instead of a dead link (palettes)"
+    },
+    {
+      "row": "DF-SCREEN-HASHES-375",
+      "ok": true,
+      "detail": "29 screenshots, 29 distinct hashes"
     },
     {
       "row": "DF-TIME-375",
       "ok": true,
-      "detail": "beginner walk took 31s (limit 300s)"
+      "detail": "beginner walk took 35s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-375",
