@@ -503,6 +503,45 @@ export function buildGraph(input: CompileInput): VortexGraph {
       aestheticSummary: `Default-clean layout and motion with the brief's own palette input (${design.paletteName}) and typography (${fontNames}). No shipped style pack matched; this is a labelled default, not a claimed style pack match.`,
     };
   }
+  // Section 16: a novel composition brings its own composed base instead of borrowing a
+  // canonical style pack identity. Explicit palette input still wins over the composed palette.
+  if (input.customComposition?.novelComposition && input.customComposition.composedBase) {
+    const cb = input.customComposition.composedBase;
+    design = {
+      ...design,
+      packId: 'novel-composition',
+      packVersion: 1,
+      fallbackLabel: `Novel composition — closest starting suggestion only: ${cb.startingSuggestion}`,
+      aestheticId: 'novel-composition',
+      aestheticName: cb.aestheticName,
+      aestheticSummary: `Composed base built from ${cb.paletteSource}. Layout, material, motion and effects come from the composed axes, not one canonical style pack. Closest starting suggestion only: ${cb.startingSuggestion}.`,
+      ...(paletteProvided ? {} : {
+        paletteName: cb.paletteName,
+        tokens: cb.tokens,
+        paletteProvenance: cb.tokens.map((token) => ({ name: token.name, hex: token.hex, provenance: 'explicit' as const, source: cb.paletteSource })),
+      }),
+      typography: cb.typography,
+      layout: cb.layout,
+      material: cb.material,
+      motion: cb.motion,
+      effects: cb.effects,
+      rendering: [
+        `Novel composed base: palette from ${cb.paletteSource}; layout, material, motion and effects composed from the selected axes. Closest starting suggestion only: ${cb.startingSuggestion}.`,
+        ...design.rendering,
+      ],
+      picks: {
+        ...design.picks,
+        cardId: 'novel-composition',
+        cardName: cb.aestheticName,
+        paletteName: paletteProvided ? design.paletteName : cb.paletteName,
+        materialName: cb.material[0] ?? design.picks.materialName,
+      },
+      provenance: [
+        ...design.provenance,
+        { id: 'novel-base', label: 'novel composed base', source: 'user-edit' as const, detail: `${cb.paletteSource}; starting suggestion ${cb.startingSuggestion}` },
+      ],
+    };
+  }
   // Locked library picks replace their default role, merge by a named rule, or record a
   // conflict in readback. Typography is the model; all nine locked axes use the same path.
   const lockedResult = applyLockedLibrarySelections(design, librarySelections);
@@ -515,7 +554,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
     const influenceText = cc.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none';
     const customText = cc.customValues.map((item) => `${item.axis}: ${item.value} [${item.provenance}]`).join('; ') || 'none';
     const roleText = (cc.referenceTraitAssignments ?? []).map((item) => `${item.referenceId} role ${item.role} -> ${item.fields.join('/')}`).join('; ') || 'none';
-    const baseAestheticName = design.aestheticName;
+    const baseAestheticName = cc.composedBase?.startingSuggestion ?? design.aestheticName;
     const novel = Boolean(cc.novelComposition);
     design = {
       ...design,
