@@ -514,7 +514,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
       fallbackLabel: `Novel composition — closest starting suggestion only: ${cb.startingSuggestion}`,
       aestheticId: 'novel-composition',
       aestheticName: cb.aestheticName,
-      aestheticSummary: `Composed base built from ${cb.paletteSource}. Layout, material, motion and effects come from the composed axes, not one canonical style pack. Closest starting suggestion only: ${cb.startingSuggestion}.`,
+      aestheticSummary: `Composed base built from ${cb.paletteSource}. Axis sources: ${cb.axisSources ? Object.entries(cb.axisSources).map(([axis, source]) => `${axis}: ${source}`).join('; ') : 'composed axes'}. Closest starting suggestion only: ${cb.startingSuggestion}.`,
       ...(paletteProvided ? {} : {
         paletteName: cb.paletteName,
         tokens: cb.tokens,
@@ -526,7 +526,7 @@ export function buildGraph(input: CompileInput): VortexGraph {
       motion: cb.motion,
       effects: cb.effects,
       rendering: [
-        `Novel composed base: palette from ${cb.paletteSource}; layout, material, motion and effects composed from the selected axes. Closest starting suggestion only: ${cb.startingSuggestion}.`,
+        `Novel composed base: palette from ${cb.paletteSource}; axis sources: ${cb.axisSources ? Object.entries(cb.axisSources).map(([axis, source]) => `${axis}: ${source}`).join('; ') : 'composed axes'}. Closest starting suggestion only: ${cb.startingSuggestion}.`,
         ...design.rendering,
       ],
       picks: {

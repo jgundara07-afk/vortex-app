@@ -1,0 +1,7 @@
+R2 Lane B fail-first against baseline 5dbed47 (worktree wt-r2b-base) using tests/r2-lane-b.test.ts:
+P0-2 contract: 4 FAIL / 1 PASS.
+FAIL a 60/25/15 hybrid stores no canonical selectedPackId and keeps the start pack as a labelled suggestion only
+FAIL compiles no canonical stylePackId and derives typography, layout, material, motion and effects from weighted sources
+FAIL custom axis values override non-palette sources and keep custom provenance in the composed base
+FAIL reference-led and custom-aesthetic novel states also avoid canonical selectedPackId
+P1-4 and P1-5 tests are added in later per-row commits with their own fail-first notes.

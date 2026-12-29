@@ -11,6 +11,7 @@ import { buildReferenceRecords } from './slice3References.ts';
 import type { DesignOption } from './schema.ts';
 
 export type DirectionTier = 'Safe' | 'Bold' | 'Wild';
+export const NOVEL_COMPOSITION_ID = 'novel-composition';
 export type PreviewArchetype = 'game-quest-map' | 'music-library-player' | 'booking-flow' | 'finance-dashboard' | 'children-learning' | 'analog-synth-tool';
 export type DirectionCategory = 'aesthetic' | 'typography' | 'layout' | 'palette' | 'material' | 'motion' | 'effects' | 'sound' | 'copyVoice' | 'accessibility' | 'imagery' | 'components' | 'libraries' | 'references';
 export type FeedbackKind = 'too-much' | 'too-plain' | 'wrong-era' | 'wrong-colors' | 'wrong-type' | 'wrong-layout' | 'wrong-motion';
@@ -135,6 +136,7 @@ interface Snapshot {
   autoFilled: Array<{ label: string; value: string }>;
   stepsTaken: number;
   directions: DirectionModel[];
+  startingPackId: string;
   grounding: DirectionGrounding;
 }
 
@@ -142,7 +144,10 @@ export interface DirectionStudioState {
   baseInput: DirectionStudioInput;
   archetype: PreviewArchetype;
   directions: DirectionModel[];
+  /** Canonical pack when preset, or NOVEL_COMPOSITION_ID when the composition has no canonical identity. */
   selectedPackId: string;
+  /** Labelled closest starting direction used only as a suggestion/seed; never the selected identity for novel work. */
+  startingPackId: string;
   locks: DirectionCategory[];
   overrides: Partial<Record<DirectionCategory, AxisOverride>>;
   rejectedPacks: string[];
@@ -571,6 +576,7 @@ export function groundingFor(input: DirectionStudioInput, directions: DirectionM
 function emptySnapshot(state: DirectionStudioState): Snapshot {
   return {
     selectedPackId: state.selectedPackId,
+    startingPackId: state.startingPackId ?? state.selectedPackId,
     locks: [...state.locks],
     overrides: JSON.parse(JSON.stringify(state.overrides)),
     rejectedPacks: [...state.rejectedPacks],
@@ -593,12 +599,15 @@ function pushHistory(state: DirectionStudioState): Snapshot[] {
 
 export function createDirectionStudio(input: DirectionStudioInput): DirectionStudioState {
   const { directions, archetype, bans } = buildDirectionsForInput(input);
-  const selected = directions.find((direction) => direction.recommended)?.packId ?? directions[0]?.packId ?? '';
+  const recommendedPack = directions.find((direction) => direction.recommended)?.packId ?? directions[0]?.packId ?? '';
+  const grounding = groundingFor(input, directions);
+  const selected = grounding.novelComposition ? NOVEL_COMPOSITION_ID : recommendedPack;
   return {
     baseInput: input,
     archetype,
     directions,
     selectedPackId: selected,
+    startingPackId: recommendedPack,
     locks: [],
     overrides: {},
     rejectedPacks: [],
@@ -612,7 +621,7 @@ export function createDirectionStudio(input: DirectionStudioInput): DirectionStu
     stepsTaken: 0,
     history: [],
     lastNote: directions.length ? 'Three visual directions ready on the named archetype.' : 'This is not a software idea; no design direction screen is shown.',
-    grounding: groundingFor(input, directions),
+    grounding,
   };
 }
 
@@ -635,8 +644,17 @@ function optionChoice(option: DesignOption, category: DirectionCategory, locked:
   };
 }
 
+function activePackId(state: DirectionStudioState): string {
+  return state.selectedPackId === NOVEL_COMPOSITION_ID ? (state.startingPackId || state.directions[0]?.packId || '') : state.selectedPackId;
+}
+
+export function selectedStartingPackId(state: DirectionStudioState): string {
+  return activePackId(state);
+}
+
 function baseAxisValue(state: DirectionStudioState, category: DirectionCategory): AxisOverride {
-  const direction = state.directions.find((item) => item.packId === state.selectedPackId) ?? state.directions[0];
+  const active = activePackId(state);
+  const direction = state.directions.find((item) => item.packId === active) ?? state.directions[0];
   const design = direction ? designForPack(direction.packId) : null;
   if (!direction || !design) {
     return { optionId: `pack:${category}:none`, category, name: `${category} (not set)`, plainEffect: 'No direction selected.', sourcePackId: '', tokens: [], provenance: 'library' };
@@ -833,7 +851,7 @@ export function rejectDirection(state: DirectionStudioState, packId: string): Di
     if (direction.packId !== packId) return direction;
     return replacementDirection(stateWithRejects, direction) ?? direction;
   });
-  const selectedRejected = state.selectedPackId === packId;
+  const selectedRejected = activePackId(state) === packId;
   const nextSelected = selectedRejected ? (directions.find((direction) => direction.recommended && !rejectedPacks.includes(direction.packId)) ?? directions.find((direction) => !rejectedPacks.includes(direction.packId)))?.packId ?? state.selectedPackId : state.selectedPackId;
   return {
     ...state,
@@ -851,7 +869,7 @@ export function banTrait(state: DirectionStudioState, trait: string): DirectionS
   const bannedTraits = [...new Set([...state.bannedTraits, value])];
   const leaks = (direction: DirectionModel) => `${direction.name} ${direction.summary} ${direction.reason} ${direction.tradeoff} ${direction.tokens.map((token) => `${token.name} ${token.hex}`).join(' ')}`.toLowerCase().includes(value.toLowerCase());
   const directions = state.directions.map((direction) => leaks(direction) && !state.rejectedPacks.includes(direction.packId) ? replacementDirection({ ...state, bannedTraits }, direction) ?? direction : direction);
-  const selected = directions.find((direction) => direction.packId === state.selectedPackId);
+  const selected = directions.find((direction) => direction.packId === activePackId(state));
   const selectedNext = selected && leaks(selected) ? (directions.find((direction) => !leaks(direction) && !state.rejectedPacks.includes(direction.packId))?.packId ?? state.selectedPackId) : state.selectedPackId;
   return {
     ...state,
@@ -985,7 +1003,7 @@ export interface CustomAestheticRecord {
 
 /** Section 16: save the composed direction as a versioned custom aesthetic with full quality fields; never counts toward canonical 50. */
 export function saveCustomAesthetic(state: DirectionStudioState, name: string, version = 1): CustomAestheticRecord {
-  const chosen = state.directions.find((direction) => direction.packId === state.selectedPackId) ?? state.directions[0];
+  const chosen = state.directions.find((direction) => direction.packId === activePackId(state)) ?? state.directions[0];
   const design = chosen ? designForPack(chosen.packId) : null;
   const roles = state.grounding.referenceRoles;
   const explicitFields = new Set(state.grounding.customValues.map((item) => item.axis));
@@ -1043,6 +1061,8 @@ export function applyCustomAesthetic(saved: CustomAestheticRecord, base: Directi
     ...base,
     ...snapshot,
     baseInput: { ...base.baseInput, customAestheticId: saved.id },
+    selectedPackId: NOVEL_COMPOSITION_ID,
+    startingPackId: snapshot.startingPackId ?? (snapshot.selectedPackId !== NOVEL_COMPOSITION_ID ? snapshot.selectedPackId : base.startingPackId),
     grounding: {
       ...snapshot.grounding,
       origin: 'custom-aesthetic',
@@ -1109,6 +1129,8 @@ export function mixCustomAesthetic(base: DirectionStudioState, saved: CustomAest
   return {
     ...base,
     overrides,
+    selectedPackId: NOVEL_COMPOSITION_ID,
+    startingPackId: base.startingPackId ?? activePackId(base),
     grounding: {
       ...base.grounding,
       origin: 'mixed',
@@ -1138,10 +1160,13 @@ export function setCustomAxis(state: DirectionStudioState, category: DirectionCa
     provenance: 'custom',
   };
   const customValues = [...state.grounding.customValues.filter((item) => item.axis !== category), { axis: category, value: clean, provenance: 'custom' }];
+  const nextOrigin = state.grounding.origin === 'preset' ? 'mixed' : state.grounding.origin;
   return {
     ...state,
     overrides: { ...state.overrides, [category]: override },
-    grounding: { ...state.grounding, customValues, origin: state.grounding.origin === 'preset' ? 'mixed' : state.grounding.origin, novelComposition: true },
+    selectedPackId: NOVEL_COMPOSITION_ID,
+    startingPackId: state.startingPackId ?? activePackId(state),
+    grounding: { ...state.grounding, customValues, origin: nextOrigin, novelComposition: true },
     history: pushHistory(state),
     lastNote: `Custom ${category} value "${clean}" kept as custom; provenance custom.`,
   };
@@ -1231,7 +1256,8 @@ export function composeHybrid(state: DirectionStudioState, influences: Array<{ i
   return {
     ...state,
     directions,
-    selectedPackId: directions[0].packId,
+    selectedPackId: NOVEL_COMPOSITION_ID,
+    startingPackId: directions[0].packId,
     overrides,
     grounding: {
       ...state.grounding,
@@ -1294,15 +1320,27 @@ function colourTokensFromStrings(tokens: string[], baseTokens: ReturnType<typeof
 
 function composedBaseFor(state: DirectionStudioState, novel: boolean) {
   if (!novel) return undefined;
-  const selectedId = state.selectedPackId || state.directions[0]?.packId || 'minimal-utility';
+  const selectedId = activePackId(state) || 'minimal-utility';
   const baseDesign = designForPack(selectedId);
   const assignmentList = state.grounding.referenceTraitAssignments ?? [];
   const records = buildReferenceRecords();
-  let paletteSource = state.grounding.origin === 'hybrid'
+  // Weighted influences are the source for each novel axis, not a silent copy of the
+  // selected starting direction. For non-hybrid briefs the labelled directions provide
+  // the weights; for hybrids the user weights decide which pack contributes each axis.
+  const weightedPacks = state.grounding.influences
+    .map((item) => ({ ...item, design: designForPack(item.name) }))
+    .filter((item) => item.design)
+    .sort((a, b) => b.weight - a.weight);
+  const influenceSource = state.grounding.origin === 'hybrid'
     ? `weighted hybrid: ${state.grounding.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ')}`
-    : `composed from ${state.grounding.origin} signals; starting traits: ${selectedId}`;
-  let paletteName = baseDesign.paletteName;
-  let tokens = baseDesign.tokens.map((token) => ({ ...token }));
+    : `composed from ${state.grounding.origin} signals; weighted sources: ${state.grounding.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || selectedId}`;
+  const axisPack = (index: number) => weightedPacks.length ? weightedPacks[Math.min(index, weightedPacks.length - 1)] : null;
+  const axisDesign = (index: number) => axisPack(index)?.design ?? baseDesign;
+  const axisSource = (index: number, label: string) => axisPack(index) ? `${label} from weighted influence ${axisPack(index)!.name} ${Math.round(axisPack(index)!.weight * 100)}%` : `${label} from brief signals and starting suggestion ${selectedId}`;
+  const axisSources: Record<string, string> = {};
+  let paletteSource = influenceSource;
+  let paletteName = axisDesign(0).paletteName;
+  let tokens = axisDesign(0).tokens.map((token) => ({ ...token }));
   const paletteOverride = state.overrides.palette;
   if (paletteOverride && paletteOverride.provenance !== 'library') {
     if (paletteOverride.tokens.some((token) => /#[0-9a-fA-F]{6}/.test(token))) {
@@ -1322,30 +1360,64 @@ function composedBaseFor(state: DirectionStudioState, novel: boolean) {
     colourSources.push(`reference ${record.id} role ${assignment.role} (${assignment.fields.includes('colour') && assignment.fields.length === 1 ? 'colour only' : 'colour traits'}): ${record.name}`);
   }
   if (colourSources.length) paletteSource = colourSources.join('; ');
-  const layoutAssignments = assignmentList.filter((item) => item.fields.includes('layout') && !/reject|avoid/i.test(item.role));
-  const layout = [...baseDesign.layout];
-  for (const assignment of layoutAssignments) {
-    const record = records.find((item) => item.id === assignment.referenceId);
-    if (record) layout.push(`Reference layout-only ${record.id} (${assignment.role}): ${record.traits.layoutShape}`);
+  axisSources.palette = paletteSource;
+
+  const roleTraits = (field: string) => assignmentList
+    .filter((item) => item.fields.includes(field) && !/reject|avoid/i.test(item.role))
+    .map((item) => {
+      const record = records.find((row) => row.id === item.referenceId);
+      return record ? `Reference ${record.id} (${item.role}) ${field}: ${field === 'type' ? record.traits.typeFeel : field === 'layout' ? record.traits.layoutShape : field === 'material' ? record.traits.material : field === 'motion' ? record.traits.componentShape : record.traits.effects}` : null;
+    })
+    .filter(Boolean) as string[];
+
+  const typography = axisDesign(0).typography.map((role) => ({ ...role }));
+  const typographySource = [axisSource(0, 'typography')];
+  const typeRoles = roleTraits('type');
+  if (typeRoles.length) {
+    const display = typography.find((role) => /display/i.test(role.role));
+    if (display) display.usage = `${display.usage} ${typeRoles.join('; ')}`;
+    typographySource.push(typeRoles.join('; '));
   }
-  const customOrPackTokens = (category: DirectionCategory, fallback: string[]) => {
-    const override = state.overrides[category];
-    if (!override) return fallback;
-    if (override.provenance === 'custom') return [override.name, ...override.tokens.filter((token) => token !== override.name)];
-    if (String(override.optionId).startsWith('pack:') || String(override.optionId).startsWith('mix:') || String(override.optionId).startsWith('hybrid:')) {
-      return override.tokens.length ? override.tokens : fallback;
-    }
-    return fallback;
-  };
-  const material = customOrPackTokens('material', baseDesign.material);
-  const motion = customOrPackTokens('motion', baseDesign.motion);
-  const effects = customOrPackTokens('effects', baseDesign.effects);
   const typographyOverride = state.overrides.typography;
-  const typography = baseDesign.typography.map((role) => ({ ...role }));
   if (typographyOverride && typographyOverride.provenance === 'custom') {
     const display = typography.find((role) => /display/i.test(role.role));
     if (display) display.font = typographyOverride.name;
+    typographySource.push(`custom axis typography: ${typographyOverride.name}`);
   }
+  axisSources.typography = typographySource.join('; ');
+
+  const layoutSource = [axisSource(1, 'layout')];
+  const layout = [...axisDesign(1).layout];
+  const layoutRoles = roleTraits('layout');
+  if (layoutRoles.length) { layout.push(...layoutRoles); layoutSource.push(layoutRoles.join('; ')); }
+  const layoutOverride = state.overrides.layout;
+  if (layoutOverride && layoutOverride.provenance === 'custom') { layout.unshift(layoutOverride.name, ...layoutOverride.tokens); layoutSource.push(`custom axis layout: ${layoutOverride.name}`); }
+  axisSources.layout = layoutSource.join('; ');
+
+  const materialSource = [axisSource(1, 'material')];
+  const material = [...axisDesign(1).material];
+  const materialRoles = roleTraits('material');
+  if (materialRoles.length) { material.push(...materialRoles); materialSource.push(materialRoles.join('; ')); }
+  const materialOverride = state.overrides.material;
+  if (materialOverride && materialOverride.provenance === 'custom') { material.unshift(materialOverride.name); materialSource.push(`custom axis material: ${materialOverride.name}`); }
+  axisSources.material = materialSource.join('; ');
+
+  const motionSource = [axisSource(2, 'motion')];
+  const motion = [...axisDesign(2).motion];
+  const motionRoles = roleTraits('motion');
+  if (motionRoles.length) { motion.push(...motionRoles); motionSource.push(motionRoles.join('; ')); }
+  const motionOverride = state.overrides.motion;
+  if (motionOverride && motionOverride.provenance === 'custom') { motion.unshift(motionOverride.name); motionSource.push(`custom axis motion: ${motionOverride.name}`); }
+  axisSources.motion = motionSource.join('; ');
+
+  const effectsSource = [axisSource(0, 'effects')];
+  const effects = [...axisDesign(0).effects];
+  const mechanicRoles = roleTraits('mechanics');
+  if (mechanicRoles.length) { effects.push(...mechanicRoles); effectsSource.push(mechanicRoles.join('; ')); }
+  const effectsOverride = state.overrides.effects;
+  if (effectsOverride && effectsOverride.provenance === 'custom') { effects.unshift(effectsOverride.name, ...effectsOverride.tokens); effectsSource.push(`custom axis effects: ${effectsOverride.name}`); }
+  axisSources.effects = effectsSource.join('; ');
+
   return {
     aestheticName: `Custom composition (${state.grounding.origin})`,
     paletteName,
@@ -1357,6 +1429,7 @@ function composedBaseFor(state: DirectionStudioState, novel: boolean) {
     material,
     motion,
     effects,
+    axisSources,
   };
 }
 
