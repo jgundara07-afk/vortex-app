@@ -253,7 +253,7 @@ describe('Slice 3 / D2-06 reference repository contracts', () => {
     const panelSource = readFileSync(join(root, 'src', 'v2', 'DesignLibraryPanel.tsx'), 'utf8');
     expect(panelSource).not.toContain('data-rank-summary');
     expect(panelSource).not.toContain('not passed to Gate 2');
-    expect(panelSource).toContain('pass to Gate 2 INFERENCE.json');
+    expect(panelSource).toContain('they carry into the plan and the build prompt');
     expect(buildSlice2Options().length).toBe(289);
   });
 });

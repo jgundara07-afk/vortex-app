@@ -35,20 +35,20 @@ import type { ReferenceRecord, ReferenceSelection } from '../designLibrary/slice
 type LibraryTab = Slice2Category | 'colors' | 'references' | 'picker' | 'axes';
 
 const TAB_LABELS: Record<LibraryTab, string> = {
-  aesthetics: 'Aesthetics',
+  aesthetics: 'Looks',
   typography: 'Typography',
   layouts: 'Layouts',
   materials: 'Materials',
   effects: 'Effects',
   motion: 'Motion',
   sound: 'Sound',
-  copyVoices: 'Copy voices',
+  copyVoices: 'Tone of voice',
   accessibility: 'Accessibility',
   libraries: 'Library cards',
   colors: 'Colors',
   references: 'References',
-  picker: 'Material / effects picker',
-  axes: 'Sound / copy / accessibility',
+  picker: 'Materials and effects',
+  axes: 'Sound, words and access',
 };
 
 const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'colors', 'references', 'picker', 'axes'];
@@ -334,7 +334,7 @@ function OptionCard({
       <div className="dl-card__preview"><OptionVisual option={option} /></div>
       <p className="dl-card__trait">{option.distinctTrait}</p>
       {!compact && (
-        <p className="dl-card__neighbor"><strong>Nearest neighbor:</strong> {option.nearestNeighbor.difference}</p>
+        <p className="dl-card__neighbor"><strong>Closest other choice:</strong> {option.nearestNeighbor.difference}</p>
       )}
       {option.category === 'sound' && onPlaySound && (
         <div className="dl-card__sound">
@@ -378,19 +378,19 @@ function OptionCard({
       </div>
       {!compact && (
         <details className="dl-card__details">
-          <summary>Quality checks, tokens and compatibility</summary>
+          <summary>Checks, exact settings and fit</summary>
           <ul className="dl-tokens">
             {option.tokens.map((token, index) => <li key={index}>{token}</li>)}
           </ul>
           <p><strong>Use when:</strong> {option.whenToUse}</p>
-          <p><strong>Compatibility:</strong> {option.compatibility.mood.join(', ')} · {option.compatibility.platform.join(', ')} · {option.compatibility.productTypes.join(', ')}</p>
-          <p><strong>Conflicts and repair:</strong> {option.conflicts.bans.join(', ') || 'none'} · {option.conflicts.repair}</p>
-          <p><strong>Implementation:</strong> {option.implementation}</p>
-          <p><strong>Verification:</strong> {option.verification}</p>
-          <p><strong>Accessibility:</strong> {option.accessibility}</p>
-          <p><strong>Performance:</strong> {option.performance.note} Fallback: {option.performance.fallback}</p>
-          <p><strong>Rights:</strong> {option.rights.licence} {option.rights.allowedUse}</p>
-          <p><strong>Preview:</strong> {option.preview.kind} · archetype {option.preview.archetype} · {option.preview.asset}</p>
+          <p><strong>Works with:</strong> {option.compatibility.mood.join(', ')} · {option.compatibility.platform.join(', ')} · {option.compatibility.productTypes.join(', ')}</p>
+          <p><strong>Avoid and fix:</strong> {option.conflicts.bans.join(', ') || 'none'} · {option.conflicts.repair}</p>
+          <p><strong>How to build it:</strong> {option.implementation}</p>
+          <p><strong>How to check it:</strong> {option.verification}</p>
+          <p><strong>Access:</strong> {option.accessibility}</p>
+          <p><strong>Speed:</strong> {option.performance.note} If it is slow: {option.performance.fallback}</p>
+          <p><strong>Licence:</strong> {option.rights.licence} {option.rights.allowedUse}</p>
+          <p><strong>Preview:</strong> {option.preview.kind === 'procedural' ? 'animated example' : option.preview.kind} · example page: {option.preview.archetype} · {option.preview.asset}</p>
         </details>
       )}
     </article>
@@ -618,7 +618,7 @@ export default function DesignLibraryPanel({
       <div className="dl-panel__head">
         <div>
           <h2 className="s0-h2">Design library</h2>
-          <p className="s0-hint">Canonical options with a preview on the same calm-booking archetype, a distinct trait and a nearest-neighbor difference. Select or lock an option; it compiles into the plan, DesignGraph and prompt.</p>
+          <p className="s0-hint">These are ready-made choices for the look. Pick one, or mix a few. Your pick carries into the plan and the build prompt.</p>
         </div>
         <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => { window.scrollTo({ top: 0, behavior: 'auto' }); listTopRef.current?.focus(); }}>Back to top</button>
       </div>
@@ -648,7 +648,7 @@ export default function DesignLibraryPanel({
           <input
             type="search"
             data-testid="library-search"
-            placeholder="Search name, trait, token or mood"
+            placeholder="Search by name, mood or what it does"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -661,7 +661,7 @@ export default function DesignLibraryPanel({
           </select>
         </label>
         <label className="dl-select">
-          <span className="s0-meta">Performance</span>
+          <span className="s0-meta">Speed cost</span>
           <select data-testid="library-performance" value={performance} onChange={(event) => setPerformance(event.target.value)}>
             <option value="">Any cost</option>
             <option value="low">Low</option>
@@ -686,13 +686,13 @@ export default function DesignLibraryPanel({
         {selections.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="library-clear" onClick={onClearSelections}>Clear selections</button>}
       </div>
       </>)}
-      <p className="s0-note" data-testid="library-plain-summary"><span data-testid="library-truth">Real references: {referenceTierCounts().exportable} exportable, {referenceTierCounts().inspirationOnly} inspiration-only (plus {referenceTierCounts().inspirationOnlyBelowStandard} narrow legacy shots listed, not counted).</span> Start from a direction, mix categories, or describe something new; Vortex composes it.</p>
+      <p className="s0-note" data-testid="library-plain-summary"><span data-testid="library-truth">Each real picture is either free to reuse or inspiration only.</span> Pick one choice, mix a few categories, or describe something new. Open Exact numbers to see the full count.</p>
       <details className="dl-denominators" data-testid="library-denominator-details">
-        <summary>Exact counts and denominators</summary>
+        <summary>Exact numbers</summary>
         <p className="s0-note">
-          Quality-gated options: {libraryManifest.summary.qualityGatedTotal} of {libraryManifest.summary.pilotTotal} pilot.
-          Per category (quality-gated / pilot): {libraryManifest.categories.map((category) => `${category.label} ${category.qualityGated}/${category.pilot}`).join(' · ')}.
-          References keep separate denominators: exportable {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.exportable ?? 0}, inspiration-only {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnly ?? 0}, below the 1200px width standard {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnlyBelowStandard ?? 0}. Legacy procedural previews are excluded and never counted ({libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.proceduralNotCounted ?? 0} records, excluded).
+          Ready-made choices that pass our quality checks: {libraryManifest.summary.qualityGatedTotal} of {libraryManifest.summary.pilotTotal} planned.
+          By category (pass / planned): {libraryManifest.categories.map((category) => `${category.label} ${category.qualityGated}/${category.pilot}`).join(' · ')}.
+          Pictures are counted in separate groups: {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.exportable ?? 0} free to reuse, {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnly ?? 0} inspiration only, {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnlyBelowStandard ?? 0} below the 1200px width standard, and {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.proceduralNotCounted ?? 0} older image records excluded and not counted.
         </p>
       </details>
 
@@ -722,25 +722,25 @@ export default function DesignLibraryPanel({
         <div className="dl-brief" data-testid="brief-ranking" data-brief-id={brief.id}>
           <div className="dl-brief__head">
             <label className="dl-select">
-              <span className="s0-meta">Brief ranker · {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'named').length} named + {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'held-out').length} held-out + {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'adversarial').length} adversarial</span>
+              <span className="s0-meta">Try it on a brief · {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'named').length} stated + {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'held-out').length} reworded + {SLICE2_EVAL_BRIEFS.filter((item) => item.group === 'adversarial').length} tricky</span>
               <select value={briefId} onChange={(event) => changeBrief(event.target.value)}>
                 {(['named', 'held-out', 'adversarial'] as const).map((group) => (
-                  <optgroup key={group} label={group === 'named' ? 'Named briefs' : group === 'held-out' ? 'Held-out paraphrases' : 'Adversarial briefs'}>
+                  <optgroup key={group} label={group === 'named' ? 'Stated briefs' : group === 'held-out' ? 'Reworded briefs' : 'Tricky briefs'}>
                     {SLICE2_EVAL_BRIEFS.filter((item) => item.group === group).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
                   </optgroup>
                 ))}
               </select>
             </label>
             <p className="s0-note">
-              <strong>“{brief.brief}”</strong> · bans: {brief.bans.join(', ') || 'none'}.
-              {briefRanking[0]?.novelComposition && ' Closest starting points only; this is a new composition, so no preset is forced.'}
+              <strong>“{brief.brief}”</strong> · avoid: {brief.bans.join(', ') || 'none'}.
+              {briefRanking[0]?.novelComposition && ' Closest starting points only; this is your own mix, so no preset is forced.'}
             </p>
           </div>
           {activeWeights.length > 0 && (
             <div className="dl-rank-weights" data-testid="rank-weights">
-              <span className="s0-meta">More / Less weights</span>
+              <span className="s0-meta">Your More / Less tilt</span>
               {activeWeights.map(([trait, delta]) => <span key={trait} className="dl-pill" data-weight-trait={trait}>{delta > 0 ? '+' : ''}{delta} {trait}</span>)}
-              <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="rank-weights-reset" onClick={() => setRankWeights({})}>Reset weights</button>
+              <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="rank-weights-reset" onClick={() => setRankWeights({})}>Reset tilt</button>
             </div>
           )}
           <div className="dl-rank-grid" data-testid="rank-cards">
@@ -749,11 +749,11 @@ export default function DesignLibraryPanel({
                 <header><strong>{index + 1}. {row.option.name}</strong><span className="dl-pill" data-rank-score>{row.score}</span></header>
                 <p>{row.option.distinctTrait}</p>
                 <dl className="dl-rank-why">
-                  <div><dt>Signals fired</dt><dd data-rank-signals>{row.reason.signals.join(', ') || 'none'}</dd></div>
-                  <div><dt>Traits matched</dt><dd data-rank-traits>{row.reason.traitsMatched.join(', ') || 'none'}</dd></div>
-                  <div><dt>Ban filtering</dt><dd data-rank-bans>[{row.reason.banFiltering.terms.join(', ') || 'none'}] removed {row.reason.banFiltering.excludedCount} · leaked {row.reason.banFiltering.leaked.length}</dd></div>
-                  <div><dt>Weight changes</dt><dd data-rank-weights>{row.reason.weightChanges.length ? row.reason.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none'}</dd></div>
-                  <div><dt>Why over runner-up</dt><dd data-rank-runner>{row.reason.runnerUp?.difference ?? 'none'}</dd></div>
+                  <div><dt>What pointed here</dt><dd data-rank-signals>{row.reason.signals.join(', ') || 'none'}</dd></div>
+                  <div><dt>What matched</dt><dd data-rank-traits>{row.reason.traitsMatched.join(', ') || 'none'}</dd></div>
+                  <div><dt>Avoided</dt><dd data-rank-bans>[{row.reason.banFiltering.terms.join(', ') || 'none'}] removed {row.reason.banFiltering.excludedCount} · still shown {row.reason.banFiltering.leaked.length}</dd></div>
+                  <div><dt>Your tilt</dt><dd data-rank-weights>{row.reason.weightChanges.length ? row.reason.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none'}</dd></div>
+                  <div><dt>Why this beats the next</dt><dd data-rank-runner>{row.reason.runnerUp?.difference ?? 'none'}</dd></div>
                 </dl>
                 <div className="dl-rank-actions">
                   <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-rank-more={row.option.id} onClick={() => adjustWeight(row, 1)}>More like this</button>
@@ -762,7 +762,7 @@ export default function DesignLibraryPanel({
               </article>
             ))}
           </div>
-          <p className="s0-note" data-testid="rank-gate2-weight-label">Gate 2 weight label: none until you set More/Less; set weights pass to Gate 2 INFERENCE.json. Ban leakage: 0 across the ranked cards. Every card shows its signals, matched traits, ban filter, weight changes and runner-up difference.</p>
+          <p className="s0-note" data-testid="rank-gate2-weight-label">Your More / Less choices tilt this order. When you set them, they carry into the plan and the build prompt. No avoided item appears in the ranked cards.</p>
         </div>
       )}
 

@@ -149,7 +149,7 @@ try {
   await page.click('[data-tab="axes"]');
   await page.waitForSelector('[data-section="sound"]');
   const axesText = await page.locator('[data-testid="design-library"]').innerText();
-  record('axes-sections', /Sound\s*15\/15/.test(axesText) && /Copy voices\s*12\/12/.test(axesText) && /Accessibility\s*12\/12/.test(axesText), 'sound 15/15, copy 12/12, accessibility 12/12');
+  record('axes-sections', /Sound\s*15\/15/.test(axesText) && /Tone of voice\s*12\/12/.test(axesText) && /Accessibility\s*12\/12/.test(axesText), 'sound 15/15, tone of voice 12/12, accessibility 12/12');
   // Sound sample button reacts with a visible note or fallback, and silent card has no play.
   await page.click('[data-sound-play="sound:soft-click"]');
   await page.waitForTimeout(200);

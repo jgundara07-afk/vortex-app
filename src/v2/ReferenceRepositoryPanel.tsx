@@ -147,7 +147,7 @@ export default function ReferenceRepositoryPanel({
           <strong>{record.name}</strong>
           <span className="ref-card__tier" data-tier-label={record.tier}>
             {record.tier === 'exportable' ? 'Exportable · ' : belowStandard.has(record.id) ? 'Inspiration only · ' : 'Inspiration only · '}
-            {record.tier === 'exportable' ? record.licence.split('.')[0] : belowStandard.has(record.id) ? 'trait notes only, below 1200px width' : 'trait notes only, never exported'}
+            {record.tier === 'exportable' ? record.licence.split('.')[0] : belowStandard.has(record.id) ? 'notes only, below 1200px width' : 'notes only, never exported'}
           </span>
           <p className="ref-card__why">{record.traitToTake}</p>
           <div className="ref-card__roles" role="group" aria-label={`Use ${record.name} as`}>
@@ -175,7 +175,7 @@ export default function ReferenceRepositoryPanel({
       <div className="ref-head">
         <div>
           <h3 className="s0-sub">Real references</h3>
-          <p className="s0-note">Pick a base, an accent and anything to reject. Exportable images can ship with your build. Inspiration-only screenshots send their notes, never the image file.</p>
+          <p className="s0-note">Pick a base, an accent and anything to reject. Exportable images can ship with your build. Inspiration only screenshots send their notes, never the image file.</p>
         </div>
         <dl className="ref-tiers" data-testid="reference-ledger">
           <div><dt>Exportable</dt><dd data-ref-exportable>{counts.exportable}</dd></div>
@@ -219,7 +219,7 @@ export default function ReferenceRepositoryPanel({
           type="search"
           className="s0-input ref-search"
           data-testid="reference-search"
-          placeholder="Search name, medium or trait"
+          placeholder="Search by name, style or what to take"
           aria-label="Search references"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
