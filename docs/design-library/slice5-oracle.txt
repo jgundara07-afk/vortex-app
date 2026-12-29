@@ -5,7 +5,7 @@ PASS mix changes only the selected category — {"optionId":"mix:effects:handmad
 PASS reject removes the trait/pack from later recommendations
 PASS more/less reranks weights without resetting locked choices
 PASS wrong-era/colours/type/layout/motion feedback is recorded and changes direction state
-PASS undo restores the prior DesignGraph snapshot — adabc765 vs adabc765
+PASS undo restores the prior DesignGraph snapshot — c5e90a93 vs c5e90a93
 PASS reset returns to the recommended direction
 PASS accept-all auto-fills every category and goes to plan compile patch — 14 categories; novel composed base
 PASS change one category changes only that category

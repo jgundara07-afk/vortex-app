@@ -66,3 +66,8 @@
 @media (max-width: 1000px) {
   .s5-cards, .s5-compare, .s5-choice-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.s5-beginner { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 10px 12px; border: 1px solid #d8d2c6; border-radius: 10px; background: #fbf8f1; }
+.s5-pro { margin: 10px 0; border: 1px dashed #d8d2c6; border-radius: 10px; padding: 8px 12px; }
+.s5-pro > summary, .s5-card__pro > summary { cursor: pointer; font-weight: 700; }
+.s5-card__pro { margin-top: 8px; }

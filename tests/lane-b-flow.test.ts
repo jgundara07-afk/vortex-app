@@ -201,7 +201,8 @@ describe('Lane B deterministic state transitions', () => {
     const b = run();
     expect(stateHash(a)).toBe(stateHash(b));
     expect(a.locks).toEqual([]);
-    expect(a.selectedPackId).toBe(a.directions.find((d) => d.recommended)!.packId);
+    expect(a.selectedPackId).toBe('novel-composition');
+    expect(a.startingPackId).toBe(a.directions.find((d) => d.recommended)!.packId);
     expect(a.directions.find((d) => d.recommended)).toBeTruthy();
   });
 
