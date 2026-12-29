@@ -103,12 +103,12 @@ describe('gate 2: real images', () => {
     expect(families.size).toBeGreaterThanOrEqual(8);
     expect(families.has('Software')).toBe(true);
     expect(families.has('Poster')).toBe(true);
-    expect(families.has('Game world')).toBe(true);
+    expect(families.has('Armor and craft')).toBe(true);
     expect(families.has('Fashion')).toBe(true);
     expect(families.has('Architecture')).toBe(true);
     expect(families.has('Nature')).toBe(true);
     expect(families.has('Book')).toBe(true);
-    expect(families.has('Hardware')).toBe(true);
+    expect(families.has('Furniture and craft')).toBe(true);
     // Every visible filter still returns at least one real-image card.
     const facets = filterFacets();
     for (const family of facets.family) expect(filterAesthetics({ family }).length, family).toBeGreaterThan(0);
@@ -522,18 +522,17 @@ describe('closing turn: provisional decisions applied', () => {
     expect(html).toContain('data-testid="motion-choose-snappy-spring"');
   });
 
-  it('the design library uses the same five-color selector, drops the old palette tab, keeps saved palettes reachable', () => {
+  it('the design library keeps its own Palettes tab and the shared selector stays in the flow only', () => {
     const panel = readFileSync(join(root, 'src/v2/DesignLibraryPanel.tsx'), 'utf8');
-    expect(panel).toContain("from '../designFlow/ColorStudio.tsx'");
-    expect(panel).toContain('<ColorStudio');
-    expect(panel).not.toContain('PaletteStudioPanel');
-    expect(panel).not.toMatch(/\btab === 'palettes'/);
-    expect(panel).not.toMatch(/type LibraryTab = [^;]*'palettes'/);
-    expect(panel).not.toMatch(/const TABS[^;]*'palettes'/);
-    expect(panel).toContain("if (value === 'palettes'");
+    expect(panel).toContain("import PaletteStudioPanel");
+    expect(panel).not.toContain('ColorStudio');
+    expect(panel).toContain("tab === 'palettes'");
+    expect(panel).toContain("return 'palettes'");
+    const flow = readFileSync(join(root, 'src/designFlow/DesignFlow.tsx'), 'utf8');
+    expect(flow).toContain('<ColorStudio');
     savePaletteTemplate({ name: 'Library saved', colors: DEFAULT_FIVE });
     const html = renderToStaticMarkup(createElement(DesignLibraryPanel, {
-      initialTab: 'palettes',
+      initialTab: 'colors',
       selections: [],
       onToggleSelect: () => undefined,
       onToggleLock: () => undefined,
@@ -544,14 +543,13 @@ describe('closing turn: provisional decisions applied', () => {
       customReferenceRecords: [],
       onApplyPalette: () => undefined,
       appliedPalette: null,
-      extractSource: { name: AESTHETIC_CARDS[0].name, imagePalette: AESTHETIC_CARDS[0].imagePalette },
     }));
-    expect(html).toContain('data-library-tab="colors"');
-    expect(html).toContain('data-testid="library-colors"');
-    expect(html).toContain('data-testid="five-color-selector"');
-    expect(html.split('data-testid="color-role"').length - 1).toBe(5);
-    expect(html).not.toContain('data-tab="palettes"');
-    expect(html).toContain('data-tab="colors"');
-    expect(html).toContain('Library saved');
+    expect(html).toContain('data-library-tab="palettes"');
+    expect(html).toContain('data-testid="palette-studio"');
+    expect(html).toContain('data-tab="palettes"');
+    expect(html).not.toContain('data-tab="colors"');
+    expect(html).not.toContain('data-testid="five-color-selector"');
+    expect(panel).toContain('loadPaletteTemplates');
+    expect(panel).toContain('data-testid="library-saved-palettes"');
   });
 });

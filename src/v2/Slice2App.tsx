@@ -40,7 +40,7 @@ import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, b
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
 import { lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
-import type { AppliedPalette } from './paletteTypes.ts';
+import type { AppliedPalette } from './PaletteStudioPanel.tsx';
 import { copyText, downloadText } from '../engine/download.ts';
 import { buildSpecText, streamDelta } from '../v14/v14Plan.ts';
 import V14Iteration from '../v14/V14Iteration.tsx';
@@ -48,7 +48,6 @@ import '../v14/r4-plan.css';
 import type { CompileInput, DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
 import DesignFlow, { type DesignFlowPatch } from '../designFlow/DesignFlow.tsx';
-import { AESTHETIC_CARDS } from '../designFlow/data.ts';
 import ProAxesPanel from './ProAxesPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
@@ -269,7 +268,7 @@ export default function Slice2App() {
     const baseIdea = demo ? urlIdea || SAMPLE_IDEA : initialIdeaFromLaunch();
     return demo ? { ...SAMPLE_ANSWERS, idea: baseIdea } : defaultsForIdea(baseIdea);
   });
-  const [qIndex, setQIndex] = useState(startScreen === 'question' ? 2 : 0);
+  const [qIndex, setQIndex] = useState(0);
   const [v14Sections, setV14Sections] = useState<Record<V14SectionKey, string>>({ build: '', who: '', features: '', look: '', success: '', not: '' });
   const [v14OtherSpecifics, setV14OtherSpecifics] = useState(() => (demo ? SAMPLE_ANSWERS.specifics : ''));
   const [nameStatus, setNameStatus] = useState<NameStatus>('working-title');
@@ -686,8 +685,8 @@ export default function Slice2App() {
     setV14Sections({ build: '', who: '', features: '', look: '', success: '', not: '' });
     setV14OtherSpecifics(nextAnswers.specifics);
     const firstOpen = DUMP_IDS.findIndex((id, index) => index > 0 && index <= 7 && !merged.applied.some((f) => f.answerId === id));
-    const startQuestion = firstOpen < 0 ? 8 : firstOpen;
-    setQIndex(startQuestion);
+    // Exact ten questions: always start on the idea question, even when some answers were pre-filled.
+    setQIndex(0);
     remember('question', value, nextAnswers, picks);
     go('question');
   }
@@ -717,12 +716,8 @@ export default function Slice2App() {
   }
 
   function finishQuestion() {
-    let next = qIndex + 1;
-    while (next < V14_QUESTION_IDS.length) {
-      const dumpId = dumpIdAtQuestion(next);
-      if (next <= 7 && dumpId && dumpFullIds.has(dumpId)) next += 1;
-      else break;
-    }
+    // Exact ten questions in order: never skip a question, even if the first sentence filled it.
+    const next = qIndex + 1;
     if (next < V14_QUESTION_IDS.length) {
       setQIndex(next);
       return;
@@ -1260,16 +1255,8 @@ export default function Slice2App() {
                 onReferenceChange={setReferenceSelections}
                 onCustomReferenceAdded={(record) => setCustomReferences((prev) => [...prev.filter((item) => item.id !== record.id), record])}
                 customReferenceRecords={customReferences}
-                onApplyPalette={(palette) => {
-                  setStudioPalette(palette);
-                  setDesignFlowPatch((prev) => (prev ? { ...prev, palette } : prev));
-                }}
+                onApplyPalette={setStudioPalette}
                 appliedPalette={studioPalette}
-                extractSource={(() => {
-                  const refId = designFlowPatch?.referenceSelections[0]?.id;
-                  const found = AESTHETIC_CARDS.find((item) => item.referenceId === refId) ?? AESTHETIC_CARDS[0];
-                  return { name: found.name, imagePalette: found.imagePalette };
-                })()}
               />
             )}
 

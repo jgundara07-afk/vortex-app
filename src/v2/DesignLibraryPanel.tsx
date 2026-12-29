@@ -25,14 +25,11 @@ import AestheticPreview from './AestheticPreview.tsx';
 import { materialTexture, textureVars } from './previewTextures.ts';
 import ReferenceRepositoryPanel from './ReferenceRepositoryPanel.tsx';
 import { referenceTierCounts } from '../designLibrary/referenceTiers.ts';
-import ColorStudio, { type ColorStudioNext } from '../designFlow/ColorStudio.tsx';
-import { PRIMARY_ROLES, type PrimaryRole } from '../designFlow/colors.ts';
-import type { PaletteColors, PaletteRole } from '../designLibrary/slice4Palettes.ts';
-import { DEFAULT_COLORS } from './customTemplates.ts';
-import type { AppliedPalette } from './paletteTypes.ts';
+import PaletteStudioPanel, { type AppliedPalette } from './PaletteStudioPanel.tsx';
+import { loadPaletteTemplates } from './customTemplates.ts';
 import type { ReferenceRecord, ReferenceSelection } from '../designLibrary/slice3References.ts';
 
-type LibraryTab = Slice2Category | 'colors' | 'references' | 'picker' | 'axes';
+type LibraryTab = Slice2Category | 'palettes' | 'references' | 'picker' | 'axes';
 
 const TAB_LABELS: Record<LibraryTab, string> = {
   aesthetics: 'Looks',
@@ -45,13 +42,13 @@ const TAB_LABELS: Record<LibraryTab, string> = {
   copyVoices: 'Tone of voice',
   accessibility: 'Accessibility',
   libraries: 'Library cards',
-  colors: 'Colors',
+  palettes: 'Palettes',
   references: 'References',
   picker: 'Materials and effects',
   axes: 'Sound, words and access',
 };
 
-const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'colors', 'references', 'picker', 'axes'];
+const TABS: LibraryTab[] = [...SLICE2_CATEGORIES, 'palettes', 'references', 'picker', 'axes'];
 
 const PAGE_SIZE: Partial<Record<LibraryTab, number>> = {
   aesthetics: 9, typography: 4, layouts: 6, materials: 8, effects: 8, motion: 6, libraries: 8,
@@ -121,9 +118,29 @@ function effectStyle(option: DesignOption): CSSProperties {
   return style;
 }
 
+function SavedLibraryPalettes({ onApplyPalette }: { onApplyPalette: (palette: AppliedPalette) => void }) {
+  const templates = loadPaletteTemplates();
+  if (templates.length === 0) return null;
+  return (
+    <div className="dl-saved-palettes" data-testid="library-saved-palettes">
+      <h3 className="s0-sub">Your saved schemes</h3>
+      <p className="s0-note">Saved from the library or the design flow. Pick one with Use.</p>
+      <ul className="dl-saved-palettes__list">
+        {templates.map((template) => (
+          <li key={template.id} className="dl-saved-palettes__row" data-saved-template={template.name}>
+            <span className="dl-saved-palettes__swatches">{Object.values(template.colors).slice(0, 5).map((hex, index) => <i key={index} style={{ background: hex }} />)}</span>
+            <strong>{template.name}</strong>
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="library-saved-palette-use" onClick={() => onApplyPalette({ colors: { ...template.colors }, label: `${template.name} (Yours)`, mode: 'custom', lockedRoles: (template.lockedRoles ?? []) as AppliedPalette['lockedRoles'] })}>Use</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function normalizeTab(value: string | undefined): LibraryTab {
-  // The old palette tab now opens the shared five-color selector; old links still land there.
-  if (value === 'palettes' || value === 'palette' || value === 'color' || value === 'colours') return 'colors';
+  // Old links keep working: palette and colour aliases land on the library's own Palettes tab.
+  if (value === 'palette' || value === 'color' || value === 'colours' || value === 'colors') return 'palettes';
   return value && (TABS as string[]).includes(value) ? (value as LibraryTab) : 'aesthetics';
 }
 
@@ -388,7 +405,7 @@ function OptionCard({
           <p><strong>How to build it:</strong> {option.implementation}</p>
           <p><strong>How to check it:</strong> {option.verification}</p>
           <p><strong>Access:</strong> {option.accessibility}</p>
-          <p><strong>Speed:</strong> {option.performance.note} If it is slow: {option.performance.fallback}</p>
+          <p><strong>Speed:</strong> {option.performance.note} Fallback: {option.performance.fallback}</p>
           <p><strong>Licence:</strong> {option.rights.licence} {option.rights.allowedUse}</p>
           <p><strong>Preview:</strong> {option.preview.kind === 'procedural' ? 'animated example' : option.preview.kind} · example page: {option.preview.archetype} · {option.preview.asset}</p>
         </details>
@@ -504,7 +521,6 @@ export default function DesignLibraryPanel({
   customReferenceRecords,
   onApplyPalette,
   appliedPalette,
-  extractSource,
 }: {
   initialTab?: string;
   selections: DesignLibrarySelection[];
@@ -517,13 +533,8 @@ export default function DesignLibraryPanel({
   customReferenceRecords: ReferenceRecord[];
   onApplyPalette: (palette: AppliedPalette) => void;
   appliedPalette: AppliedPalette | null;
-  extractSource?: { name: string; imagePalette: string[] } | null;
 }) {
   const [tab, setTab] = useState<LibraryTab>(() => normalizeTab(initialTab));
-  const [libraryColors, setLibraryColors] = useState<PaletteColors>(() => ({ ...(appliedPalette?.colors ?? DEFAULT_COLORS) }));
-  const [libraryLocks, setLibraryLocks] = useState<PrimaryRole[]>(() => (appliedPalette?.lockedRoles ?? []).filter((role): role is PrimaryRole => PRIMARY_ROLES.some((item) => item.role === role)));
-  const [libraryTemplate, setLibraryTemplate] = useState('');
-  const [libraryHarmony, setLibraryHarmony] = useState('analogous');
   const [query, setQuery] = useState('');
   const [mood, setMood] = useState('');
   const [performance, setPerformance] = useState('');
@@ -538,7 +549,7 @@ export default function DesignLibraryPanel({
   const allOptions = useMemo(() => buildSlice2Options(), []);
   const listTopRef = useRef<HTMLDivElement | null>(null);
 
-  const activeCategories: Slice2Category[] = tab === 'references' || tab === 'colors' ? [] : tab === 'picker' ? ['materials', 'effects'] : tab === 'axes' ? ['sound', 'copyVoices', 'accessibility'] : [tab];
+  const activeCategories: Slice2Category[] = tab === 'references' || tab === 'palettes' ? [] : tab === 'picker' ? ['materials', 'effects'] : tab === 'axes' ? ['sound', 'copyVoices', 'accessibility'] : [tab];
   const activeKey = activeCategories.join(',');
   const activeOptions = useMemo(() => allOptions.filter((option) => activeCategories.includes(option.category as Slice2Category)), [allOptions, activeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const moodChoices = useMemo(() => [...new Set(activeOptions.flatMap((option) => option.compatibility.mood))].sort(), [activeOptions]);
@@ -580,21 +591,6 @@ export default function DesignLibraryPanel({
   const pageCount = Math.max(1, Math.ceil((firstSection?.options.length ?? 0) / pageSize));
   const isCombined = tab === 'picker' || tab === 'axes';
 
-  function applyLibraryColors(next: ColorStudioNext) {
-    setLibraryColors(next.colors);
-    setLibraryLocks(next.lockedRoles);
-    setLibraryTemplate(next.templateName);
-    setLibraryHarmony(next.harmonyMode);
-    const mode = next.source === 'preset' ? 'preset' : next.source === 'harmony' ? 'harmony' : next.source === 'describe' ? 'describe' : next.source === 'extract' ? 'extract' : 'custom';
-    onApplyPalette({
-      colors: next.colors,
-      label: next.templateName ? `${next.templateName} (Yours)` : next.sourceLabel,
-      mode,
-      ...(next.source === 'harmony' ? { harmony: next.harmonyMode } : {}),
-      lockedRoles: next.lockedRoles as PaletteRole[],
-    });
-  }
-
   function chooseTab(next: LibraryTab) {
     setTab(next);
     setQuery('');
@@ -635,12 +631,12 @@ export default function DesignLibraryPanel({
             onClick={() => chooseTab(item)}
           >
             {TAB_LABELS[item]}
-            <span>{item === 'references' ? String(referenceTierCounts().total) : item === 'colors' ? 'Yours' : item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
+            <span>{item === 'references' ? String(referenceTierCounts().total) : item === 'palettes' ? '100' : item in SLICE2_COUNTS ? `${SLICE2_COUNTS[item as Slice2Category]}` : 'mixed'}</span>
           </button>
         ))}
       </div>
 
-      {tab !== 'references' && tab !== 'colors' && (<>
+      {tab !== 'references' && tab !== 'palettes' && (<>
       <div className="dl-controls" ref={listTopRef} tabIndex={-1}>
         <label className="dl-search">
           <Search size={15} aria-hidden="true" />
@@ -699,25 +695,14 @@ export default function DesignLibraryPanel({
       {tab === 'references' && (
         <ReferenceRepositoryPanel selections={referenceSelections} onChange={onReferenceChange} onCustomAdded={onCustomReferenceAdded} customRecords={customReferenceRecords} />
       )}
-      {tab === 'colors' && (
-        <div className="dl-colors" data-testid="library-colors">
-          <ColorStudio
-            colors={libraryColors}
-            lockedRoles={libraryLocks}
-            templateName={libraryTemplate}
-            harmonyMode={libraryHarmony}
-            source="custom"
-            sourceLabel="Library colors"
-            variationSeed={0}
-            extractSource={extractSource}
-            templatesNote="Your saved palettes from the library and the design flow live here. Pick one with Use."
-            onHarmonyChange={setLibraryHarmony}
-            onChange={applyLibraryColors}
-          />
-        </div>
+      {tab === 'palettes' && (
+        <>
+          <PaletteStudioPanel onApplyPalette={onApplyPalette} applied={appliedPalette} />
+          <SavedLibraryPalettes onApplyPalette={onApplyPalette} />
+        </>
       )}
 
-      {tab !== 'references' && tab !== 'colors' && (<>
+      {tab !== 'references' && tab !== 'palettes' && (<>
       {tab === 'aesthetics' && (
         <div className="dl-brief" data-testid="brief-ranking" data-brief-id={brief.id}>
           <div className="dl-brief__head">
