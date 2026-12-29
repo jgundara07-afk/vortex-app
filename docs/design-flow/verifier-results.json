@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-29T19:02:05.736Z",
+  "runAt": "2026-12-29T19:12:36.960Z",
   "total": 32,
   "passed": 32,
   "failed": 0,
@@ -9,8 +9,8 @@
     "fail": 0
   },
   "screenshotCounts": {
-    "375": 29,
-    "1440": 29
+    "375": 31,
+    "1440": 30
   },
   "results": [
     {
@@ -203,7 +203,7 @@
       "gate": "EVIDENCE",
       "name": "screenshots exist at 1440x900 and 375x812 for every major state",
       "ok": true,
-      "detail": "1440: 29 shots; 375: 29 shots; missing prefixes: none; files under docs/design-flow/screens/"
+      "detail": "1440: 30 shots; 375: 31 shots; missing prefixes: none; files under docs/design-flow/screens/"
     }
   ]
 }

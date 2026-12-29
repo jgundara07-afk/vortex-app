@@ -1,6 +1,6 @@
 {
   "size": "375",
-  "tookSeconds": 29,
+  "tookSeconds": 31,
   "shots": [
     "design-flow-375-home.png",
     "design-flow-375-look-open.png",
@@ -76,7 +76,7 @@
     {
       "row": "DF-MOTION-MOVES-375",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990353, 0, 0, 0.990353, 0, 4.85992) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41648)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990366, 0, 0, 0.990366, 0, 4.85679) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41631)"
     },
     {
       "row": "DF-MOTION-PAUSE-375",
@@ -126,7 +126,7 @@
     {
       "row": "DF-COLORS-SWAP-375",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BBBDA8 -> #BBBDA8/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDA8B6 -> #BDA8B6/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-375",
@@ -221,7 +221,7 @@
     {
       "row": "DF-TIME-375",
       "ok": true,
-      "detail": "beginner walk took 29s (limit 300s)"
+      "detail": "beginner walk took 31s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-375",

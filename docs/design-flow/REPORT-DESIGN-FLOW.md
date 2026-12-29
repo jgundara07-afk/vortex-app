@@ -27,6 +27,20 @@ Changed tests (all named): `tests/slice4-palettes.test.ts` now expects the libra
 
 Fresh screenshots at both sizes (all under `docs/design-flow/screens/`): `design-flow-1440-library-colors.png`, `design-flow-375-library-colors.png` (library with the shared selector), `design-flow-1440-motion-default.png`, `design-flow-375-motion-default.png` (new idea on calm fade), `design-flow-1440-worlds-rights.png`, `design-flow-375-worlds-rights.png` (software cards with "Inspiration only"). Total screenshots: 58 (29 states × 2 sizes) plus the 2 contact sheets.
 
+## Design library wording fix (closing)
+
+The design library now uses plain words on its beginner screen. The design flow itself was not touched.
+
+- The intro now reads: "These are ready-made choices for the look. Pick one, or mix a few. Your pick carries into the plan and the build prompt." It no longer says DesignGraph, compiles or nearest-neighbor.
+- The closed drawer is renamed from "Exact counts and denominators" to **Exact numbers**. The same numbers stay inside it, worded plainly: ready-made choices that pass quality checks out of planned (555 of 679), per category pass/planned, pictures counted separately (12 free to reuse, 64 inspiration only, 7 below the 1200px width standard, 200 older image records excluded and not counted). Nothing hidden and no count changed.
+- The visible summary line above the drawer no longer shows counts; it says each real picture is either free to reuse or inspiration only, and points to Exact numbers.
+- Other beginner-screen wording on the library: tab names "Looks", "Tone of voice", "Materials and effects", "Sound, words and access"; search placeholder; option card labels "Closest other choice", "Checks, exact settings and fit", "Works with", "Avoid and fix", "How to build it", "How to check it", "Access", "Speed", "Licence"; ranker labels "Try it on a brief", "stated / reworded / tricky", "avoid", "Your More / Less tilt", "What pointed here", "What matched", "Avoided", "Your tilt", "Why this beats the next"; ranker note now says More/Less choices tilt the order and carry into the plan and the build prompt; reference cards say "notes only" instead of "trait notes only". Testids, data attributes and counts are unchanged.
+- Updated tests: `tests/slice3-references.test.ts` now checks the plain ranker note ("they carry into the plan and the build prompt") instead of the old Gate 2 wording; scripts/design-library-slice2-shots.mjs matches "Tone of voice 12/12".
+
+Verification after this wording fix: full suite **737/737 in 92 files**; design-flow tests 22/22; gate **80/80** (0 failed); verifier **32/32** (0 failed); build passes; denominators unchanged.
+
+Fresh screenshots, scrolled to the top, under `docs/design-flow/screens/`: `design-flow-1440-library-top.png` (1440x900: header, new intro, tabs and all five colour swatches in frame), `design-flow-375-library-top.png` (375x812 viewport at the top: header, tabs and first swatches), and `design-flow-375-library-full.png` (375 wide full page, because a 375x812 window cannot show all five stacked colour cards at once; all five swatches are in this one).
+
 ## Status
 
 **Design flow gates: 10 of 10 gates have passing evidence in this Linux cloud workspace, with gates 6 (live build run) and 9 (Windows/live provider proofs) marked PARTIAL for the live parts. Overall completion: 90%.** The remaining 10% is live Windows/live-provider execution and Jatin's visual sign-off; it cannot be produced from this machine.

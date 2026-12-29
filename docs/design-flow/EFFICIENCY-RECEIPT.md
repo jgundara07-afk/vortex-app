@@ -32,3 +32,14 @@ No cache or environment files are committed. No test was skipped or weakened to 
 | Verification | full suite 737/737, gate 80/80, verifier 32/32, build pass | suite 79.9 s; gate ~3 min; build ~9 s | full suite run twice (one failed pass from lane-b/lane-e reading moved selector source; fixed by reading ColorStudio.tsx) |
 
 Commits this turn: 4 row-sized commits on main (wording + compiler; shared selector + library; tests/gate/verifier; evidence + report).
+
+
+## Design library wording fix receipt
+
+| Area | Rows / work | Wall-clock (measured) | Rework |
+| --- | --- | --- | --- |
+| Plain words on the design library screen (intro, Exact numbers drawer, option cards, ranker, tabs, reference notes) | 1 component pair edited, 2 test/script expectations updated | edit ~10 min reasoning; tsc ~3 s | 1 test expectation (`slice3-references.test.ts` ranker phrase); 1 script regex (`design-library-slice2-shots.mjs` tone-of-voice tab) |
+| Verification | full suite 737/737, gate 80/80, verifier 32/32, build pass | suite 59.5 s; gate ~3 min; verifier ~2 s | none |
+| Screenshots | 3 new files: 1440 top, 375 top, 375 full page | ~15 s | none |
+
+Commits this turn: 1 wording commit + 1 evidence commit on main, on top of `7172739`.

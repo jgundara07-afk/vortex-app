@@ -1,6 +1,6 @@
 # Design flow verifier
 
-Run: 2026-12-29T19:02:05.736Z
+Run: 2026-12-29T19:12:36.960Z
 
 Rows: 32/32 PASS, 0 FAIL
 
@@ -36,5 +36,5 @@ PASS G9 build screen reachable after accepting the design — DF-FLOW-BUILD-1440
 PASS G10 reference, imagery and design-library denominators unchanged — references 200 pilot / 76 quality-gated (12 exportable, 64 inspiration-only, 7 below standard); library imagery 30 with 0 real; design total 555/679
 PASS G10 design flow imagery counted separately and honestly — 12 design-flow imagery options with real CC0 Met images (separate from the 30 library recipes, which stay at 0 real)
 PASS G10 design flow gate has zero failures — 80/80 rows pass, 0 failed
-PASS EVIDENCE screenshots exist at 1440x900 and 375x812 for every major state — 1440: 29 shots; 375: 29 shots; missing prefixes: none; files under docs/design-flow/screens/
+PASS EVIDENCE screenshots exist at 1440x900 and 375x812 for every major state — 1440: 30 shots; 375: 31 shots; missing prefixes: none; files under docs/design-flow/screens/
 ```

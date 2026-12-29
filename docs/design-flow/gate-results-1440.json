@@ -1,6 +1,6 @@
 {
   "size": "1440",
-  "tookSeconds": 37,
+  "tookSeconds": 33,
   "shots": [
     "design-flow-1440-home.png",
     "design-flow-1440-look-open.png",
@@ -76,7 +76,7 @@
     {
       "row": "DF-MOTION-MOVES-1440",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990392, 0, 0, 0.990392, 0, 4.84998) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41596)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(1.00588, 0, 0, 1.00588, 0, 0.899691) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41593)"
     },
     {
       "row": "DF-MOTION-PAUSE-1440",
@@ -126,7 +126,7 @@
     {
       "row": "DF-COLORS-SWAP-1440",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDBCA8 -> #BDBCA8/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8BDA9 -> #A8BDA9/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-1440",
@@ -221,7 +221,7 @@
     {
       "row": "DF-TIME-1440",
       "ok": true,
-      "detail": "beginner walk took 37s (limit 300s)"
+      "detail": "beginner walk took 33s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-1440",
