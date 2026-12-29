@@ -1,10 +1,15 @@
 {
-  "runAt": "2026-12-29T19:34:18.514Z",
+  "runAt": "2026-12-29T20:28:40.624Z",
   "rows": [
     {
       "row": "DF-QUESTIONS-1440",
       "ok": true,
       "detail": "all 10 questions in order: 1=idea \"What do you want to build?\"; 2=who \"Who is it for?\"; 3=features \"What are the main things it should do?\"; 4=look \"What should it look and feel like?\"; 5=success \"What would make this successful?\"; 6=not \"What should this absolutely not be?\"; 7=skill \"How technical are you?\"; 8=time \"How much time do you want to spend building?\"; 9=name \"What would you like the name to be?\"; 10=specifics \"Anything else specific to add?\""
+    },
+    {
+      "row": "DF-FIRST-VIEW-1440",
+      "ok": true,
+      "detail": "6 complete cards in first view (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:starlit-landscape, world:silver-portrait, world:gilded-bookbinding); image 143px vs text block 134px; lanes design+inspiration; filters hidden=true"
     },
     {
       "row": "DF-IMAGES-1440",
@@ -22,6 +27,11 @@
       "detail": "12 cards say Open licence, 4 say Inspiration only; all 4 software worlds say Inspiration only (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:open-workbench)"
     },
     {
+      "row": "DF-LANE-LABELS-1440",
+      "ok": true,
+      "detail": "design lane 4, inspiration lane 12; every card has a signal why line; armor label fixed (Inspiration. Armor and craft. Open licence); software lane mismatch=none"
+    },
+    {
       "row": "DF-CHOOSE-1440",
       "ok": true,
       "detail": "chosen world updates preview art (/references-real/cottier-stained-glass-window-thumb.jpg)"
@@ -34,7 +44,7 @@
     {
       "row": "DF-REJECT-1440",
       "ok": true,
-      "detail": "rejected trait from world:starlit-landscape; rejected list shown"
+      "detail": "rejected trait from world:studio-instrument-desk; rejected list shown"
     },
     {
       "row": "DF-MOTION-DEFAULT-1440",
@@ -44,7 +54,7 @@
     {
       "row": "DF-MOTION-MOVES-1440",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990377, 0, 0, 0.990377, 0, 4.85395) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41617)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.99037, 0, 0, 0.99037, 0, 4.85566) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41611)"
     },
     {
       "row": "DF-MOTION-PAUSE-1440",
@@ -69,12 +79,27 @@
     {
       "row": "DF-COLORS-PROMINENT-1440",
       "ok": true,
-      "detail": "five role fields, swatch heights ground:132px, surface:132px, ink:132px, accent:132px, soft:132px"
+      "detail": "five role fields, swatch size ground:124x132px, surface:124x132px, ink:124x132px, accent:124x132px, soft:124x132px"
     },
     {
       "row": "DF-COLORS-LABELS-1440",
       "ok": true,
-      "detail": "five fields ground Background #10151C 129px swatch 132px trunc false, surface Surface #1A2430 129px swatch 132px trunc false, ink Ink #F5EFE0 129px swatch 132px trunc false, accent Accent #E0A23C 129px swatch 132px trunc false, soft Support #C8D3DC 129px swatch 132px trunc false; preview panel=true; pinned mobile preview control in view=false"
+      "detail": "five fields ground Background #10151C trunc false, surface Surface #1A2430 trunc false, ink Ink #F5EFE0 trunc false, accent Accent #E0A23C trunc false, soft Support #C8D3DC trunc false; 1440 preview=true; 375: all five in view=true, inline preview in view=false, above roles=true, FAB overlaps a control=false"
+    },
+    {
+      "row": "DF-TRAIT-SEPARATION-1440",
+      "ok": true,
+      "detail": "custom colors survive choosing a new style: {\"ground\":\"#F4E9D8\",\"surface\":\"#FFFBF3\",\"ink\":\"#1C2A2E\",\"accent\":\"#C24B2A\",\"soft\":\"#5C6B6E\"}; recommended template strip=1"
+    },
+    {
+      "row": "DF-PATH-SCRATCH-1440",
+      "ok": true,
+      "detail": "from scratch is active, no preset world selected, colors and locks kept (#C24B2A); From scratch: no preset world is chosen. Pick only what you want, or leave parts blank for Vortex to suggest."
+    },
+    {
+      "row": "DF-PATH-RECOMMENDED-1440",
+      "ok": true,
+      "detail": "moving back to Recommended keeps locks, rejects and custom colors (accent #C24B2A, locked true)"
     },
     {
       "row": "DF-COLORS-PICK-1440",
@@ -99,7 +124,7 @@
     {
       "row": "DF-COLORS-SWAP-1440",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8BDB9 -> #A8BDB9/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8BDBC -> #A8BDBC/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-1440",
@@ -147,6 +172,11 @@
       "detail": "imagery: 12/12 real licensed images; chosen image shows in preview"
     },
     {
+      "row": "DF-CATEGORY-VISUALS-1440",
+      "ok": true,
+      "detail": "real visual specimens: typography=12, layout=12, components=12, effects=12, material=12"
+    },
+    {
       "row": "DF-MATERIAL-1440",
       "ok": true,
       "detail": "material choice changes the preview texture (paper-grain.png)"
@@ -169,12 +199,12 @@
     {
       "row": "DF-PROTOTYPE-MARKERS-1440",
       "ok": true,
-      "detail": "changed markers name: Changed from the starting look: aesthetic, colors, motion, imagery, material, saved template."
+      "detail": "changed markers name: Changed from the starting look: colors, motion, imagery, material, saved template."
     },
     {
       "row": "DF-PROTOTYPE-PHONE-1440",
       "ok": true,
-      "detail": "phone shape is 298px wide inside the preview"
+      "detail": "phone shape is 250px wide inside the preview"
     },
     {
       "row": "DF-FLOW-PLAN-1440",
@@ -185,6 +215,11 @@
       "row": "DF-FLOW-BUILD-1440",
       "ok": true,
       "detail": "providers (4) before folder; folder \"C:\\Users\\demo\\Projects\\galaxy-music\"; build start \"Build with OpenCode in galaxy-music\" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)"
+    },
+    {
+      "row": "DF-LIBRARY-CLEAN-1440",
+      "ok": true,
+      "detail": "Exact numbers drawer=true; dot separators in palettes panel=0; count text=\"100 shown\"; internal words=none"
     },
     {
       "row": "DF-LIBRARY-PALETTE-1440",
@@ -199,12 +234,12 @@
     {
       "row": "DF-SCREEN-HASHES-1440",
       "ok": true,
-      "detail": "28 screenshots, 28 distinct hashes"
+      "detail": "29 screenshots, 29 distinct hashes"
     },
     {
       "row": "DF-TIME-1440",
       "ok": true,
-      "detail": "beginner walk took 41s (limit 300s)"
+      "detail": "beginner walk took 40s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-1440",
@@ -215,6 +250,11 @@
       "row": "DF-QUESTIONS-375",
       "ok": true,
       "detail": "all 10 questions in order: 1=idea \"What do you want to build?\"; 2=who \"Who is it for?\"; 3=features \"What are the main things it should do?\"; 4=look \"What should it look and feel like?\"; 5=success \"What would make this successful?\"; 6=not \"What should this absolutely not be?\"; 7=skill \"How technical are you?\"; 8=time \"How much time do you want to spend building?\"; 9=name \"What would you like the name to be?\"; 10=specifics \"Anything else specific to add?\""
+    },
+    {
+      "row": "DF-FIRST-VIEW-375",
+      "ok": true,
+      "detail": "2 complete cards in first view (world:studio-instrument-desk, world:soft-notebook-pages); image 93px vs text block 146px; lanes design; filters hidden=true"
     },
     {
       "row": "DF-IMAGES-375",
@@ -232,6 +272,11 @@
       "detail": "12 cards say Open licence, 4 say Inspiration only; all 4 software worlds say Inspiration only (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:open-workbench)"
     },
     {
+      "row": "DF-LANE-LABELS-375",
+      "ok": true,
+      "detail": "design lane 4, inspiration lane 12; every card has a signal why line; armor label fixed (Inspiration. Armor and craft. Open licence); software lane mismatch=none"
+    },
+    {
       "row": "DF-CHOOSE-375",
       "ok": true,
       "detail": "chosen world updates preview art (/references-real/cottier-stained-glass-window-thumb.jpg)"
@@ -244,7 +289,7 @@
     {
       "row": "DF-REJECT-375",
       "ok": true,
-      "detail": "rejected trait from world:starlit-landscape; rejected list shown"
+      "detail": "rejected trait from world:studio-instrument-desk; rejected list shown"
     },
     {
       "row": "DF-MOTION-DEFAULT-375",
@@ -254,7 +299,7 @@
     {
       "row": "DF-MOTION-MOVES-375",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990342, 0, 0, 0.990342, 0, 4.86276) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41663)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990349, 0, 0, 0.990349, 0, 4.86105) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41648)"
     },
     {
       "row": "DF-MOTION-PAUSE-375",
@@ -279,12 +324,27 @@
     {
       "row": "DF-COLORS-PROMINENT-375",
       "ok": true,
-      "detail": "five role fields, swatch heights ground:116px, surface:116px, ink:116px, accent:116px, soft:116px"
+      "detail": "five role fields, swatch size ground:92x74px, surface:92x74px, ink:92x74px, accent:92x108px, soft:92x74px"
     },
     {
       "row": "DF-COLORS-LABELS-375",
       "ok": true,
-      "detail": "five fields ground Background #10151C 134px swatch 116px trunc false, surface Surface #1A2430 134px swatch 116px trunc false, ink Ink #F5EFE0 134px swatch 116px trunc false, accent Accent #E0A23C 134px swatch 116px trunc false, soft Support #C8D3DC 134px swatch 116px trunc false; preview panel=true; pinned mobile preview control in view=true"
+      "detail": "five fields ground Background #10151C trunc false, surface Surface #1A2430 trunc false, ink Ink #F5EFE0 trunc false, accent Accent #E0A23C trunc false, soft Support #C8D3DC trunc false; 1440 preview=true; 375: all five in view=true, inline preview in view=true, above roles=true, FAB overlaps a control=false"
+    },
+    {
+      "row": "DF-TRAIT-SEPARATION-375",
+      "ok": true,
+      "detail": "custom colors survive choosing a new style: {\"ground\":\"#F4E9D8\",\"surface\":\"#FFFBF3\",\"ink\":\"#1C2A2E\",\"accent\":\"#C24B2A\",\"soft\":\"#5C6B6E\"}; recommended template strip=1"
+    },
+    {
+      "row": "DF-PATH-SCRATCH-375",
+      "ok": true,
+      "detail": "from scratch is active, no preset world selected, colors and locks kept (#C24B2A); From scratch: no preset world is chosen. Pick only what you want, or leave parts blank for Vortex to suggest."
+    },
+    {
+      "row": "DF-PATH-RECOMMENDED-375",
+      "ok": true,
+      "detail": "moving back to Recommended keeps locks, rejects and custom colors (accent #C24B2A, locked true)"
     },
     {
       "row": "DF-COLORS-PICK-375",
@@ -309,7 +369,7 @@
     {
       "row": "DF-COLORS-SWAP-375",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDA8AB -> #BDA8AB/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8BDB9 -> #A8BDB9/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-375",
@@ -357,6 +417,11 @@
       "detail": "imagery: 12/12 real licensed images; chosen image shows in preview"
     },
     {
+      "row": "DF-CATEGORY-VISUALS-375",
+      "ok": true,
+      "detail": "real visual specimens: typography=12, layout=12, components=12, effects=12, material=12"
+    },
+    {
       "row": "DF-MATERIAL-375",
       "ok": true,
       "detail": "material choice changes the preview texture (paper-grain.png)"
@@ -379,7 +444,7 @@
     {
       "row": "DF-PROTOTYPE-MARKERS-375",
       "ok": true,
-      "detail": "changed markers name: Changed from the starting look: aesthetic, colors, motion, imagery, material, saved template."
+      "detail": "changed markers name: Changed from the starting look: colors, motion, imagery, material, saved template."
     },
     {
       "row": "DF-PROTOTYPE-PHONE-375",
@@ -397,6 +462,11 @@
       "detail": "providers (4) before folder; folder \"C:\\Users\\demo\\Projects\\galaxy-music\"; build start \"Build with OpenCode in galaxy-music\" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)"
     },
     {
+      "row": "DF-LIBRARY-CLEAN-375",
+      "ok": true,
+      "detail": "Exact numbers drawer=true; dot separators in palettes panel=0; count text=\"100 shown\"; internal words=none"
+    },
+    {
       "row": "DF-LIBRARY-PALETTE-375",
       "ok": true,
       "detail": "old palettes link lands on the library's own Palettes tab=palettes; palettes tab=true; shared flow selector absent in library=true; palette maker=true; saved schemes block wired=true"
@@ -409,12 +479,12 @@
     {
       "row": "DF-SCREEN-HASHES-375",
       "ok": true,
-      "detail": "29 screenshots, 29 distinct hashes"
+      "detail": "31 screenshots, 31 distinct hashes"
     },
     {
       "row": "DF-TIME-375",
       "ok": true,
-      "detail": "beginner walk took 35s (limit 300s)"
+      "detail": "beginner walk took 40s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-375",

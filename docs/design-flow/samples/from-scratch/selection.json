@@ -1,0 +1,212 @@
+{
+  "idea": "a private galaxy music library for calm evenings",
+  "flow": {
+    "selectedAestheticId": "world:woven-pattern-cloth",
+    "rejectedAesthetics": [
+      "world:vintage-trade-card"
+    ],
+    "likedAesthetics": [],
+    "lessAesthetics": [],
+    "referenceRole": "blank",
+    "imageryId": "imagery:real:tiffany-favrile-vase",
+    "colors": {
+      "ground": "#F7F6F2",
+      "surface": "#FFFFFF",
+      "ink": "#1E1E1E",
+      "soft": "#595959",
+      "accent": "#2F5D8A",
+      "line": "#D8D6D0"
+    },
+    "lockedRoles": [],
+    "harmonyMode": "analogous",
+    "motionId": "calm-fade",
+    "motionIntensity": 50,
+    "motionLocked": true,
+    "motionRejected": [
+      "tactile-press"
+    ],
+    "motionLiked": [
+      "data-pulse"
+    ],
+    "motionLess": [
+      "ambient-float"
+    ],
+    "reducedMotion": false,
+    "categoryPicks": {
+      "typography": "",
+      "layout": "layouts:single-task",
+      "components": "",
+      "material": "",
+      "effects": "",
+      "sound": "",
+      "copyVoice": "",
+      "accessibility": "",
+      "libraries": ""
+    },
+    "categoryCustom": {
+      "copyVoice": "Plain and kind"
+    },
+    "categoryLocks": [],
+    "categoryBans": {},
+    "excludedTraits": [
+      "Painted Trade Card"
+    ],
+    "templateName": "",
+    "colorSource": "custom",
+    "colorSourceLabel": "Started from scratch: your colors",
+    "fromScratch": true,
+    "scratchWorldChosen": false,
+    "designReferenceRole": "blank",
+    "lockedAesthetics": []
+  },
+  "patch": {
+    "librarySelections": [
+      {
+        "id": "motion:quick-fade",
+        "name": "Calm fade",
+        "category": "motion",
+        "trait": "Calm fade at 50%: duration: 250ms; easing: cubic-bezier(0.22, 0.61, 0.36, 1); distance: 8px; stagger: 40ms; trigger: screen mount and list refresh; interruption: finish current fade, then start the next from current opacity; reduced-motion: No motion; swap content instantly with a 1px focus ring change.; property: transform, opacity. Used for Screen entry, list refresh, dialog open. Motion only: type, layout, material and colours stay as chosen. Banned: Never loop on idle content; never fade text during typing..",
+        "locked": true,
+        "overrideTokens": [
+          "duration: 250ms",
+          "easing: cubic-bezier(0.22, 0.61, 0.36, 1)",
+          "distance: 8px",
+          "stagger: 40ms",
+          "trigger: screen mount and list refresh",
+          "interruption: finish current fade, then start the next from current opacity",
+          "reduced-motion: No motion; swap content instantly with a 1px focus ring change.",
+          "property: transform, opacity"
+        ]
+      },
+      {
+        "id": "layouts:single-task",
+        "name": "Single Task Column",
+        "category": "layouts",
+        "trait": "One centred column holds a single task with one primary action and no side rail.",
+        "locked": false
+      }
+    ],
+    "referenceSelections": [],
+    "palette": {
+      "colors": {
+        "ground": "#F7F6F2",
+        "surface": "#FFFFFF",
+        "ink": "#1E1E1E",
+        "soft": "#595959",
+        "accent": "#2F5D8A",
+        "line": "#D8D6D0"
+      },
+      "label": "Started from scratch: your colors",
+      "mode": "custom",
+      "lockedRoles": []
+    },
+    "customComposition": {
+      "origin": "from-scratch",
+      "creationPath": "from-scratch + hand-edited",
+      "influences": [
+        {
+          "name": "Your own choices from scratch",
+          "weight": 0.65
+        },
+        {
+          "name": "Calm fade",
+          "weight": 0.2
+        },
+        {
+          "name": "Your colour scheme",
+          "weight": 0.15
+        }
+      ],
+      "referenceTraitAssignments": [],
+      "customValues": [
+        {
+          "axis": "aesthetic-world",
+          "value": "From scratch: no preset world chosen; every part picked by the user",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "style-traits",
+          "value": "None forced. The user selects each part.",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "motion",
+          "value": "Calm fade at 50%. Motion only.",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "imagery",
+          "value": "Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain))",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "palette-provenance",
+          "value": "Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "palette-locks",
+          "value": "none",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-ground",
+          "value": "#F7F6F2",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-surface",
+          "value": "#FFFFFF",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-ink",
+          "value": "#1E1E1E",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-soft",
+          "value": "#595959",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-accent",
+          "value": "#2F5D8A",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-line",
+          "value": "#D8D6D0",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "copyVoice",
+          "value": "Plain and kind",
+          "provenance": "custom"
+        },
+        {
+          "axis": "reject",
+          "value": "Painted Trade Card",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "layout",
+          "value": "Single Task Column (layouts:single-task)",
+          "provenance": "library"
+        }
+      ],
+      "rejectedChoices": [
+        "Painted Trade Card",
+        "Tactile press"
+      ],
+      "closestStartingPoint": "No preset: composed from your own choices. Nothing was snapped to a preset.",
+      "novelComposition": true,
+      "provenance": [
+        "design-flow",
+        "path:from-scratch",
+        "motion:calm-fade:full",
+        "palette:custom"
+      ]
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "idea": "a private galaxy music library for calm evenings",
+  "flow": {
+    "selectedAestheticId": "world:woven-pattern-cloth",
+    "rejectedAesthetics": [
+      "world:vintage-trade-card"
+    ],
+    "likedAesthetics": [],
+    "lessAesthetics": [],
+    "referenceRole": "base",
+    "imageryId": "imagery:real:hanging-simulated-silk-textile",
+    "colors": {
+      "ground": "#F4E9D8",
+      "surface": "#FFFBF3",
+      "ink": "#1C2A2E",
+      "soft": "#5C6B6E",
+      "accent": "#C24B2A",
+      "line": "#D8C7B4"
+    },
+    "lockedRoles": [
+      "accent"
+    ],
+    "harmonyMode": "analogous",
+    "motionId": "snappy-spring",
+    "motionIntensity": 80,
+    "motionLocked": true,
+    "motionRejected": [
+      "tactile-press"
+    ],
+    "motionLiked": [
+      "data-pulse"
+    ],
+    "motionLess": [
+      "ambient-float"
+    ],
+    "reducedMotion": false,
+    "categoryPicks": {
+      "typography": "",
+      "layout": "layouts:single-task",
+      "components": "",
+      "material": "materials:paper-grain",
+      "effects": "",
+      "sound": "",
+      "copyVoice": "",
+      "accessibility": "",
+      "libraries": ""
+    },
+    "categoryCustom": {
+      "copyVoice": "Warm and plain, like a friend"
+    },
+    "categoryLocks": [
+      "layout"
+    ],
+    "categoryBans": {
+      "sound": [
+        "coin-arcade"
+      ]
+    },
+    "excludedTraits": [
+      "Painted Trade Card"
+    ],
+    "templateName": "",
+    "colorSource": "custom",
+    "colorSourceLabel": "Hand-picked colors",
+    "designReferenceId": "world:studio-instrument-desk",
+    "designReferenceRole": "base"
+  },
+  "patch": {
+    "librarySelections": [
+      {
+        "id": "aesthetics:folk-craft",
+        "name": "Woven Pattern Cloth",
+        "category": "aesthetics",
+        "trait": "One repeating motif used as a quiet border and surface texture.",
+        "locked": true
+      },
+      {
+        "id": "motion:gentle-spring",
+        "name": "Snappy spring",
+        "category": "motion",
+        "trait": "Snappy spring at 80%: duration: 292ms; easing: cubic-bezier(0.34, 1.4, 0.64, 1); distance: 12px; stagger: 28ms; trigger: click, toggle, confirm; interruption: retarget from current scale without replaying from zero; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.; property: transform, opacity. Used for Card selection, toggle, save confirmation. Motion only: type, layout, material and colours stay as chosen. Banned: Never on scroll; never on more than one card at a time..",
+        "locked": true,
+        "overrideTokens": [
+          "duration: 292ms",
+          "easing: cubic-bezier(0.34, 1.4, 0.64, 1)",
+          "distance: 12px",
+          "stagger: 28ms",
+          "trigger: click, toggle, confirm",
+          "interruption: retarget from current scale without replaying from zero",
+          "reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.",
+          "property: transform, opacity"
+        ]
+      },
+      {
+        "id": "layouts:single-task",
+        "name": "Single Task Column",
+        "category": "layouts",
+        "trait": "One centred column holds a single task with one primary action and no side rail.",
+        "locked": true
+      },
+      {
+        "id": "materials:paper-grain",
+        "name": "Paper Grain",
+        "category": "materials",
+        "trait": "Warm uncoated paper with fine random grain and soft deckled edge shading.",
+        "locked": false
+      }
+    ],
+    "referenceSelections": [
+      {
+        "id": "real:met:hanging-simulated-silk-textile",
+        "role": "base"
+      },
+      {
+        "id": "real:legacy:native-instruments",
+        "role": "base"
+      }
+    ],
+    "palette": {
+      "colors": {
+        "ground": "#F4E9D8",
+        "surface": "#FFFBF3",
+        "ink": "#1C2A2E",
+        "soft": "#5C6B6E",
+        "accent": "#C24B2A",
+        "line": "#D8C7B4"
+      },
+      "label": "Hand-picked colors",
+      "mode": "custom",
+      "lockedRoles": [
+        "accent"
+      ]
+    },
+    "customComposition": {
+      "origin": "reference-led",
+      "creationPath": "reference-led + hand-edited",
+      "influences": [
+        {
+          "name": "Woven Pattern Cloth",
+          "weight": 0.65
+        },
+        {
+          "name": "Snappy spring",
+          "weight": 0.2
+        },
+        {
+          "name": "Five-color scheme",
+          "weight": 0.15
+        }
+      ],
+      "referenceTraitAssignments": [
+        {
+          "referenceId": "real:met:hanging-simulated-silk-textile",
+          "role": "base",
+          "fields": [
+            "mood",
+            "texture",
+            "composition",
+            "brushwork",
+            "type feel",
+            "material feel"
+          ]
+        },
+        {
+          "referenceId": "real:legacy:native-instruments",
+          "role": "base",
+          "fields": [
+            "layout",
+            "navigation",
+            "density",
+            "components",
+            "interaction",
+            "motion feel"
+          ]
+        }
+      ],
+      "customValues": [
+        {
+          "axis": "aesthetic-world",
+          "value": "Woven Pattern Cloth (from real reference real:met:hanging-simulated-silk-textile, Textile, open licence, exportable)",
+          "provenance": "reference-led"
+        },
+        {
+          "axis": "style-traits",
+          "value": "Woven Pattern Cloth: style traits only, no colours.",
+          "provenance": "reference-led"
+        },
+        {
+          "axis": "motion",
+          "value": "Snappy spring at 80%. Motion only.",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "imagery",
+          "value": "Woven repeat pattern (imagery:real:hanging-simulated-silk-textile; CC0 1.0 (The Met Open Access, public domain))",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "palette-provenance",
+          "value": "Hand-picked colors; locked roles: accent; colours are the user's own, style adds none",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "palette-locks",
+          "value": "accent",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-ground",
+          "value": "#F4E9D8",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-surface",
+          "value": "#FFFBF3",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-ink",
+          "value": "#1C2A2E",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-soft",
+          "value": "#5C6B6E",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-accent",
+          "value": "#C24B2A",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-line",
+          "value": "#D8C7B4",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "copyVoice",
+          "value": "Warm and plain, like a friend",
+          "provenance": "custom"
+        },
+        {
+          "axis": "sound-ban",
+          "value": "coin-arcade",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "reject",
+          "value": "Painted Trade Card",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "layout",
+          "value": "Single Task Column (layouts:single-task) [locked]",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "material",
+          "value": "Paper Grain (materials:paper-grain)",
+          "provenance": "library"
+        }
+      ],
+      "rejectedChoices": [
+        "Painted Trade Card",
+        "Tactile press"
+      ],
+      "closestStartingPoint": "Woven Pattern Cloth is a closest starting point only; style traits only, colours and other parts stay as chosen.",
+      "novelComposition": true,
+      "provenance": [
+        "design-flow",
+        "path:recommended",
+        "reference:real:met:hanging-simulated-silk-textile:base",
+        "reference:real:legacy:native-instruments:base",
+        "motion:snappy-spring:full",
+        "palette:custom"
+      ]
+    }
+  }
+}

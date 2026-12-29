@@ -74,7 +74,7 @@
         "id": "motion:gentle-spring",
         "name": "Snappy spring",
         "category": "motion",
-        "trait": "Snappy spring at 80%: duration: 292ms; easing: cubic-bezier(0.34, 1.4, 0.64, 1); distance: 12px; stagger: 28ms; trigger: click, toggle, confirm; interruption: retarget from current scale without replaying from zero; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.; property: transform, opacity. Used for Card selection, toggle, save confirmation. Banned: Never on scroll; never on more than one card at a time..",
+        "trait": "Snappy spring at 80%: duration: 292ms; easing: cubic-bezier(0.34, 1.4, 0.64, 1); distance: 12px; stagger: 28ms; trigger: click, toggle, confirm; interruption: retarget from current scale without replaying from zero; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.; property: transform, opacity. Used for Card selection, toggle, save confirmation. Motion only: type, layout, material and colours stay as chosen. Banned: Never on scroll; never on more than one card at a time..",
         "locked": true,
         "overrideTokens": [
           "duration: 292ms",
@@ -106,6 +106,9 @@
       {
         "id": "real:legacy:notion",
         "role": "base"
+      },
+      {
+        "id": "real:met:nadar-theophile-gautier"
       }
     ],
     "palette": {
@@ -143,9 +146,23 @@
           "referenceId": "real:legacy:notion",
           "role": "base",
           "fields": [
-            "colour",
             "layout",
-            "mood"
+            "navigation",
+            "density",
+            "components",
+            "interaction",
+            "motion feel"
+          ]
+        },
+        {
+          "referenceId": "real:met:nadar-theophile-gautier",
+          "fields": [
+            "mood",
+            "texture",
+            "composition",
+            "brushwork",
+            "type feel",
+            "material feel"
           ]
         }
       ],
@@ -156,8 +173,13 @@
           "provenance": "reference-led"
         },
         {
+          "axis": "style-traits",
+          "value": "Soft Notebook Pages: style traits only, no colours.",
+          "provenance": "reference-led"
+        },
+        {
           "axis": "motion",
-          "value": "Snappy spring at 80%",
+          "value": "Snappy spring at 80%. Motion only.",
           "provenance": "user-edit"
         },
         {
@@ -167,7 +189,7 @@
         },
         {
           "axis": "palette-provenance",
-          "value": "Soft Notebook Pages palette; locked roles: none",
+          "value": "Soft Notebook Pages palette; locked roles: none; optional recommended starting template, not forced",
           "provenance": "user-edit"
         },
         {
@@ -235,11 +257,13 @@
         "Painted Trade Card",
         "Tactile press"
       ],
-      "closestStartingPoint": "Soft Notebook Pages is a starting point only; the selection is composed, not forced to a preset.",
+      "closestStartingPoint": "Soft Notebook Pages is a closest starting point only; style traits only, colours and other parts stay as chosen.",
       "novelComposition": true,
       "provenance": [
         "design-flow",
+        "path:recommended",
         "reference:real:legacy:notion:base",
+        "reference:real:met:nadar-theophile-gautier:undefined",
         "motion:snappy-spring:full",
         "palette:aesthetic"
       ]

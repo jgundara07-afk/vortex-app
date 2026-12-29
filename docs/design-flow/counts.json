@@ -61,9 +61,17 @@
     "fineTuneCategories": 9,
     "customTemplates": "unlimited; saved in localStorage and re-applicable in the same flow",
     "gateRows": {
-      "total": 86,
-      "pass": 86,
+      "total": 100,
+      "pass": 100,
       "fail": 0
+    },
+    "secondPacket": {
+      "gateRows": "100/100",
+      "verifierRows": "43 rows",
+      "screenshotManifest": "docs/design-flow/screens-manifest.json",
+      "works": 4,
+      "fromScratchSample": "docs/design-flow/samples/from-scratch",
+      "paintingCustomSample": "docs/design-flow/samples/painting-custom"
     }
   }
 }

@@ -1,0 +1,52 @@
+{
+  "title": "Galaxy Library",
+  "version": 1,
+  "label": "Built from Vortex rules. No model lane ran.",
+  "visionAvailable": true,
+  "degraded": "Vision available: builder must view every reference image before coding.",
+  "visionInstruction": "Before coding, view every image in .vortex/references/ (base.png, accent.png when present, font-specimen.png, palette.png, material.png, and any user-attach-N.png). In the report, first state what you see in each image: focal point, type character, density, material, color, spacing. If you cannot view images, stop and report vision unavailable, and do not guess design from names.",
+  "palette": {
+    "ground": "#F7F6F2",
+    "surface": "#FFFFFF",
+    "ink": "#1E1E1E",
+    "soft": "#595959",
+    "accent": "#2F5D8A",
+    "line": "#D8D6D0"
+  },
+  "typography": {
+    "display": "Space Grotesk",
+    "body": "IBM Plex Mono, monospace",
+    "label": "system-ui"
+  },
+  "material": "Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+  "selections": [],
+  "files": [
+    {
+      "path": ".vortex/references/font-specimen.png",
+      "role": "font specimen",
+      "source": "Space Grotesk + IBM Plex Mono, monospace + system-ui",
+      "rights": "authored token specimen; export allowed",
+      "sha256": "6541065c681eb5671936fa5f5ca115b16ee1a5d8434533b2c58881716af9f92e",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/palette.png",
+      "role": "palette on a product surface",
+      "source": "Galaxy Library palette",
+      "rights": "authored palette preview; export allowed",
+      "sha256": "199f9febbbda6a1aea06d421bfe65c396c3f715ff783f4de94b36689847f88cf",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/material.png",
+      "role": "material and light reference",
+      "source": "Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+      "rights": "authored material preview; export allowed",
+      "sha256": "0b89867594235c15d251edf1c18a4d806ced0f3d66d94a6542bd7543b13cf897",
+      "bytes": 237903,
+      "exportable": true
+    }
+  ]
+}
