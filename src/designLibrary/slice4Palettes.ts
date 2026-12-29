@@ -115,7 +115,7 @@ export interface PaletteFilters {
 }
 
 /* ---------- colour math ---------- */
-function hexToRgb(hex: string): [number, number, number] {
+export function hexToRgb(hex: string): [number, number, number] {
   const h = normalizeHex(hex)?.slice(1) ?? '000000';
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
@@ -179,15 +179,46 @@ function adjustForContrast(fg: string, bg: string, min: number): string {
 }
 
 /* ---------- presets ---------- */
+function presetLuminance(preset: PalettePreset): number {
+  const hex = preset.colors.ground.replace('#', '');
+  return (parseInt(hex.slice(0, 2), 16) + parseInt(hex.slice(2, 4), 16) + parseInt(hex.slice(4, 6), 16)) / 3;
+}
+
+/** Interleave families and alternate light/dark so the first grid screen shows range, not one warm-paper family. */
+export function interleavePalettePresets(presets: PalettePreset[]): PalettePreset[] {
+  const byFamily = new Map<string, PalettePreset[]>();
+  for (const preset of presets) byFamily.set(preset.family, [...(byFamily.get(preset.family) ?? []), preset]);
+  const queues = [...byFamily.entries()].map(([family, list]) => {
+    const light = list.filter((p) => presetLuminance(p) >= 128).sort((a, b) => presetLuminance(b) - presetLuminance(a));
+    const dark = list.filter((p) => presetLuminance(p) < 128).sort((a, b) => presetLuminance(a) - presetLuminance(b));
+    const mixed: PalettePreset[] = [];
+    for (let i = 0; i < Math.max(light.length, dark.length); i += 1) {
+      if (light[i]) mixed.push(light[i]);
+      if (dark[i]) mixed.push(dark[i]);
+    }
+    return { family, list: mixed };
+  });
+  const out: PalettePreset[] = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const queue of queues) {
+      const next = queue.list.shift();
+      if (next) { out.push(next); added = true; }
+    }
+  }
+  return out;
+}
+
 export function buildPalettePresets(): PalettePreset[] {
-  return PALETTE_PRESETS_DATA;
+  return interleavePalettePresets(PALETTE_PRESETS_DATA);
 }
 export function palettePresetById(id: string): PalettePreset | undefined {
   return PALETTE_PRESETS_DATA.find((preset) => preset.id === id);
 }
 export function filterPalettePresets(filters: PaletteFilters = {}): PalettePreset[] {
   const query = (filters.query ?? '').trim().toLowerCase();
-  return PALETTE_PRESETS_DATA.filter((preset) => {
+  return interleavePalettePresets(PALETTE_PRESETS_DATA.filter((preset) => {
     if (filters.family && preset.family !== filters.family) return false;
     if (filters.temperature && preset.temperature !== filters.temperature) return false;
     if (filters.lightness && preset.lightness !== filters.lightness) return false;
@@ -197,7 +228,7 @@ export function filterPalettePresets(filters: PaletteFilters = {}): PalettePrese
     if (!query) return true;
     const haystack = [preset.name, preset.family, preset.mood, preset.harmony, preset.temperature, preset.lightness, preset.tags.join(' '), ...Object.values(preset.colors)].join(' ').toLowerCase();
     return query.split(/\s+/).every((word) => haystack.includes(word));
-  });
+  }));
 }
 export function paletteFamilies(): string[] {
   return [...new Set(PALETTE_PRESETS_DATA.map((preset) => preset.family))];

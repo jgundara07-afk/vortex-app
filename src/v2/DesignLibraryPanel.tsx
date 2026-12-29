@@ -8,6 +8,7 @@ import {
   SLICE2_EVAL_BRIEFS,
   SLICE2_CATEGORIES,
   SLICE2_COUNTS,
+  buildCountManifest,
   buildSlice2Options,
   filterSlice2Options,
   motionPreviewSpec,
@@ -513,6 +514,7 @@ export default function DesignLibraryPanel({
   const [performance, setPerformance] = useState('');
   const [page, setPage] = useState(0);
   const [briefId, setBriefId] = useState(SLICE2_BRIEFS[0].id);
+  const libraryManifest = useMemo(() => buildCountManifest(), []);
   const [rankWeights, setRankWeights] = useState<Record<string, number>>({});
   const [motionId, setMotionId] = useState('motion:slide-up');
   const [playing, setPlaying] = useState(true);
@@ -654,7 +656,14 @@ export default function DesignLibraryPanel({
         {selections.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="library-clear" onClick={onClearSelections}>Clear selections</button>}
       </div>
       </>)}
-      <p className="s0-note">Library truth after Slice 4: 589 quality-gated options of 679 pilot across 12 categories (289 Slice 2 + 100 palette presets + 200 image-backed references). Palettes: 100/100 quality-gated + 13 legacy raw; 10 families, search, filters, custom anchors, describe/extract/mix, harmony, lock-safe contrast repair, role assignment, token export and limited mode. References: 200/200 image-backed; exportable 200/200 and inspiration-only 0/200 as separate denominators; legacy 87 audited, 0 passed / 87 failed. Components and imagery stay 0 until Slice 6.</p>
+      <p className="s0-note" data-testid="library-plain-summary">Library: {libraryManifest.summary.qualityGatedTotal} of {libraryManifest.summary.pilotTotal} options are quality-gated. Start from a direction, mix categories, or describe something new; Vortex composes it.</p>
+      <details className="dl-denominators" data-testid="library-denominator-details">
+        <summary>Pro details: exact counts and denominators</summary>
+        <p className="s0-note">
+          Per category (quality-gated / pilot): {libraryManifest.categories.map((category) => `${category.label} ${category.qualityGated}/${category.pilot}`).join(' · ')}.
+          References split as separate denominators: exportable {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.exportable ?? 0}/{libraryManifest.categories.find((category) => category.id === 'references')?.current === undefined ? 200 : 200}; inspiration-only {libraryManifest.categories.find((category) => category.id === 'references')?.currentBreakdown.inspirationOnly ?? 0}/200. Palettes: 100/100 quality-gated + 13 legacy raw. Components 60/60 and imagery 30/30 pass their Slice 6 gates. Legacy disconnected records are not counted integrated.
+        </p>
+      </details>
 
       {tab === 'references' && (
         <ReferenceRepositoryPanel selections={referenceSelections} onChange={onReferenceChange} onCustomAdded={onCustomReferenceAdded} customRecords={customReferenceRecords} />
@@ -761,7 +770,7 @@ export default function DesignLibraryPanel({
           <div className="dl-section" data-section={tab}>
             <div className="dl-section__head">
               <h3 className="s0-sub">{TAB_LABELS[tab]} <span>{TAB_LABELS[tab] === 'Library cards' ? '25/25 integrated' : `Showing ${(firstSection?.options.length ?? 0) > 0 ? page * pageSize + 1 : 0}–${Math.min(firstSection?.options.length ?? 0, (page + 1) * pageSize)} of ${firstSection?.options.length ?? 0}`}</span></h3>
-              {tab === 'typography' && <p className="s0-note">Specimens render display, body and label sizes with real system fallback stacks, 0 KB loading cost and declared OS font licences.</p>}
+              {tab === 'typography' && <p className="s0-note">Specimens render display, body and label sizes with curated OFL web fonts, declared weights, WOFF2 loading cost in KB, OFL licence and fallback stacks.</p>}
               {tab === 'libraries' && <p className="s0-note">25 newly authored integration cards with clear rights. The 16 legacy taste cards and 71 legacy reference cards stay disconnected at 0 integrated.</p>}
             </div>
             {previewFor(tab).length === 0 ? (

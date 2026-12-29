@@ -109,7 +109,8 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
     const empty = extractPalette([], 'empty.png');
     expect(empty.clusters).toBe(0);
     expect(empty.label).toMatch(/no opaque pixels/i);
-    const second = buildPalettePresets()[9];
+    const firstPreset = buildPalettePresets()[0];
+    const second = buildPalettePresets().find((preset) => preset.id !== firstPreset.id && preset.lightness === firstPreset.lightness && preset.temperature === firstPreset.temperature)!;
     const mixed = mixPalettes(base, second.colors, 0.5, ['accent']);
     expect(mixed.colors.accent).toBe(base.accent);
     expect(mixed.colors.ground).toBe(mixExpected(base.ground, second.colors.ground, 0.5));

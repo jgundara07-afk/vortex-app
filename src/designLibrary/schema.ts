@@ -270,14 +270,18 @@ export function validateOptionCatalog(options: DesignOption[]): CatalogValidatio
   const traitGroups = new Map<string, DesignOption[]>();
   const previewGroups = new Map<string, DesignOption[]>();
   const nameGroups = new Map<string, DesignOption[]>();
+  const effectGroups = new Map<string, DesignOption[]>();
   for (const option of options) {
     if (!option || !hasText(option.id)) continue;
     const trait = `${option.category}|${normalTrait(option.distinctTrait ?? '')}`;
     const preview = option.preview && hasText(option.preview.asset) ? `${option.category}|${option.preview.asset}` : '';
     const name = `${option.category}|${normalTrait(option.name ?? '')}`;
+    const effectText = (option.plainEffect ?? '').includes(': ') ? (option.plainEffect ?? '').split(': ').slice(1).join(': ') : (option.plainEffect ?? '');
+    const effect = normalTrait(effectText);
     traitGroups.set(trait, [...(traitGroups.get(trait) ?? []), option]);
     if (preview) previewGroups.set(preview, [...(previewGroups.get(preview) ?? []), option]);
     nameGroups.set(name, [...(nameGroups.get(name) ?? []), option]);
+    if (effect && (option.category === 'components' || option.category === 'imagery')) effectGroups.set(`${option.category}|${effect}`, [...(effectGroups.get(`${option.category}|${effect}`) ?? []), option]);
   }
   const nearPairs = new Set<string>();
   const markNear = (group: DesignOption[]) => {
@@ -297,6 +301,7 @@ export function validateOptionCatalog(options: DesignOption[]): CatalogValidatio
   for (const group of traitGroups.values()) if (group[0] && normalTrait(group[0].distinctTrait ?? '').length > 0) markNear(group);
   for (const group of previewGroups.values()) markNear(group);
   for (const group of nameGroups.values()) if (group[0] && normalTrait(group[0].name ?? '').length > 0) markNear(group);
+  for (const group of effectGroups.values()) markNear(group);
   failures.push(...nearDuplicateFailures);
   return { pass: failures.length === 0, failures, qualityGateFailures, duplicateIds: [...new Set(duplicateIds)], nearDuplicateFailures };
 }

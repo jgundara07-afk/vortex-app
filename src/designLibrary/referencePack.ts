@@ -1,6 +1,7 @@
 // Slice 3 reference pack builder: manifest, REFERENCES.md, vision instruction and degraded label.
 // Built from Vortex rules. No model lane ran.
 import { sha256Bytes, sha256Text } from './hashSha256.ts';
+import { hexToRgb } from './slice4Palettes.ts';
 import { buildReferenceRecords, type ReferenceRecord, type ReferenceRole, type ReferenceSelection } from './slice3References.ts';
 
 export interface ReferencePackInput {
@@ -125,11 +126,6 @@ function encodeStoredPng(width: number, height: number, rgb: Uint8Array): Uint8A
   let at = 0;
   for (const part of parts) { out.set(part, at); at += part.length; }
   return out;
-}
-
-function hexToRgb(hex: string): [number, number, number] {
-  const clean = hex.replace('#', '');
-  return [parseInt(clean.slice(0, 2), 16), parseInt(clean.slice(2, 4), 16), parseInt(clean.slice(4, 6), 16)];
 }
 
 function drawSynthetic(kind: 'font-specimen' | 'palette' | 'material', palette: { ground: string; surface: string; ink: string; soft: string; accent: string; line: string }): Uint8Array {
