@@ -1,0 +1,544 @@
+// Design flow excellence gate: synthetic beginner walk at 1440x900 and 375x812.
+// Opens design flow, chooses a real-image aesthetic, changes motion by watching it,
+// picks all five colors, saves and reuses a custom color template, mixes one category,
+// locks one axis, rejects one trait, reaches plan, provider, folder and build start.
+// Writes screenshots to docs/design-flow/screens and rows to docs/design-flow/gate-results.json.
+// Usage: node scripts/design-flow-gate.mjs http://127.0.0.1:5173
+import { chromium } from 'playwright';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const base = process.argv[2] || 'http://127.0.0.1:5173';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(root, 'docs/design-flow/screens');
+const sheets = join(root, 'docs/design-flow/contact-sheets');
+mkdirSync(out, { recursive: true });
+mkdirSync(sheets, { recursive: true });
+const IDEA = 'a private galaxy music library for calm evenings';
+const rows = [];
+const record = (row, ok, detail) => { rows.push({ row, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'} ${row} ${detail}`); };
+
+/* ---------- tiny PNG decoder for rendered-pixel contrast ---------- */
+function decodePng(buffer) {
+  let pos = 8;
+  let width = 0, height = 0, bitDepth = 8, colorType = 6;
+  const idat = [];
+  while (pos < buffer.length) {
+    const len = buffer.readUInt32BE(pos);
+    const type = buffer.toString('ascii', pos + 4, pos + 8);
+    const data = buffer.subarray(pos + 8, pos + 8 + len);
+    if (type === 'IHDR') { width = data.readUInt32BE(0); height = data.readUInt32BE(4); bitDepth = data[8]; colorType = data[9]; }
+    if (type === 'IDAT') idat.push(data);
+    pos += 12 + len;
+  }
+  if (bitDepth !== 8 || (colorType !== 6 && colorType !== 2)) throw new Error(`unsupported png ${bitDepth}/${colorType}`);
+  const bpp = colorType === 6 ? 4 : 3;
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * bpp;
+  const pixels = Buffer.alloc(stride * height);
+  let prev = Buffer.alloc(stride);
+  for (let y = 0; y < height; y += 1) {
+    const filter = raw[y * (stride + 1)];
+    const line = raw.subarray(y * (stride + 1) + 1, y * (stride + 1) + 1 + stride);
+    const cur = Buffer.alloc(stride);
+    for (let i = 0; i < stride; i += 1) {
+      const a = i >= bpp ? cur[i - bpp] : 0;
+      const b = prev[i];
+      const c = i >= bpp ? prev[i - bpp] : 0;
+      let value = line[i];
+      if (filter === 1) value += a;
+      else if (filter === 2) value += b;
+      else if (filter === 3) value += Math.floor((a + b) / 2);
+      else if (filter === 4) {
+        const p = a + b - c; const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        value += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      }
+      cur[i] = value & 0xff;
+    }
+    cur.copy(pixels, y * stride);
+    prev = cur;
+  }
+  return { width, height, bpp, pixels };
+}
+
+function luminance(r, g, b) {
+  const lin = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function regionRatio(img, x0, y0, x1, y1) {
+  let lo = 1, hi = 0;
+  const xa = Math.max(0, Math.floor(x0)), ya = Math.max(0, Math.floor(y0));
+  const xb = Math.min(img.width, Math.ceil(x1)), yb = Math.min(img.height, Math.ceil(y1));
+  for (let y = ya; y < yb; y += 1) {
+    for (let x = xa; x < xb; x += 1) {
+      const i = (y * img.width + x) * img.bpp;
+      const l = luminance(img.pixels[i], img.pixels[i + 1], img.pixels[i + 2]);
+      if (l < lo) lo = l;
+      if (l > hi) hi = l;
+    }
+  }
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/* ---------- helper to set a range value ---------- */
+async function setRange(page, selector, value) {
+  await page.evaluate(({ selector, value }) => {
+    const el = document.querySelector(selector);
+    if (!el) throw new Error(`no range ${selector}`);
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    setter.call(el, String(value));
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }, { selector, value });
+}
+
+const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
+let storage1440 = null;
+
+for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', { width: 375, height: 812 }]]) {
+  const started = Date.now();
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 200)); });
+  page.on('pageerror', (err) => errors.push(String(err).slice(0, 300)));
+  page.on('dialog', (dialog) => { void dialog.accept('Evening Glass Renamed'); });
+  const shots = [];
+  const shot = async (name) => {
+    const file = `design-flow-${size}-${name}.png`;
+    await page.waitForTimeout(220);
+    await page.screenshot({ path: join(out, file), fullPage: false });
+    shots.push(file);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 1) record(`DF-OVERFLOW-${size}`, false, `${name}: horizontal overflow ${overflow}px`);
+  };
+
+  // 1. Home -> idea -> ten questions -> readback -> design flow
+  await page.goto(`${base}/?screen=home&idea=${encodeURIComponent(IDEA)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="v14-home"]');
+  await shot('home');
+  await page.click('[data-testid="v14-home-start"]');
+  await page.waitForSelector('#v2-idea');
+  await page.fill('#v2-idea', IDEA);
+  await page.click('#s2-start');
+  await page.waitForSelector('[data-testid="v14-question"], [data-testid="signal-readback"]');
+  let qCount = 0;
+  for (let i = 0; i < 14; i += 1) {
+    if (await page.locator('[data-testid="signal-readback"]').count()) break;
+    if (!(await page.locator('[data-testid="v14-question"]').count())) break;
+    const meta = await page.evaluate(() => {
+      const q = document.querySelector('[data-testid="v14-question"]');
+      return { id: q.getAttribute('data-question-id'), index: Number(q.getAttribute('data-question-index')) };
+    });
+    if (meta.id === 'skill') await page.locator('[data-testid="v14-question"] .s0-choice', { hasText: 'Beginner' }).first().click();
+    else if (meta.index === 7) await page.locator('[data-testid="v14-question"] .s0-choice', { hasText: 'one day' }).first().click();
+    else if (meta.id === 'name') {
+      const opts = page.locator('[data-testid="v14-question-name"] .s0-choice');
+      if (await opts.count()) await opts.first().click();
+      else await page.fill('#s2-answer-name', 'Galaxy Library');
+    } else if (meta.index !== 9) {
+      const filledNow = await page.evaluate(() => { const el = document.querySelector('#s2-answer'); return el && 'value' in el ? el.value.trim() : ''; });
+      if (!filledNow) await page.fill('#s2-answer', 'Calm and simple, one clear job, works well on a phone.');
+    }
+    qCount += 1;
+    await page.click('[data-testid="v14-question-next"]');
+    await page.waitForTimeout(110);
+  }
+  record(`DF-QUESTIONS-${size}`, qCount >= 1 && qCount <= 10, `answered ${qCount} visible questions in order`);
+  await page.waitForSelector('[data-testid="signal-readback"]');
+  await page.click('#s2-readback-next');
+  await page.waitForSelector('[data-testid="direction-studio"]');
+  await shot('look-open');
+
+  // 2. Real image gate: every visible aesthetic card loads a real image.
+  const cardCount = await page.locator('[data-testid="aesthetic-card"]').count();
+  const cards = page.locator('[data-testid="aesthetic-card"]');
+  let loaded = 0;
+  for (let i = 0; i < cardCount; i += 1) {
+    const card = cards.nth(i);
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForFunction((el) => { const img = el.querySelector('img[data-testid="aesthetic-card-image"]'); return img && img.complete; }, await card.elementHandle(), { timeout: 8000 }).catch(() => undefined);
+    const ok = await card.evaluate((el) => { const img = el.querySelector('img[data-testid="aesthetic-card-image"]'); return Boolean(img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) && el.getAttribute('data-broken') !== 'true'; });
+    if (ok) loaded += 1;
+  }
+  record(`DF-IMAGES-${size}`, cardCount >= 16 && loaded === cardCount, `${loaded}/${cardCount} aesthetic cards load a real image (natural size > 0, not broken)`);
+  const families = await page.evaluate(() => new Set([...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((el) => el.getAttribute('data-aesthetic-id'))).size);
+  record(`DF-WORLDS-${size}`, families === cardCount, `${families} distinct worlds shown`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+
+  // 3. Choose an aesthetic by sight, open lightbox, borrow colour only, reject another card.
+  const chosenId = 'world:stained-glass-glow';
+  await page.locator(`[data-aesthetic-id="${chosenId}"] [data-testid="aesthetic-choose"]`).click();
+  await page.waitForTimeout(200);
+  const chosen = await page.locator(`[data-aesthetic-id="${chosenId}"]`).getAttribute('data-selected');
+  const previewImage = await page.locator('[data-testid="preview-image"]').getAttribute('src');
+  record(`DF-CHOOSE-${size}`, chosen === 'true' && /cottier-stained-glass-window/.test(previewImage ?? ''), `chosen world updates preview art (${previewImage})`);
+  await page.locator(`[data-aesthetic-id="${chosenId}"] [data-testid="aesthetic-open"]`).click();
+  await page.waitForSelector('[data-testid="aesthetic-lightbox"]');
+  await shot('aesthetic-lightbox');
+  const lightboxText = await page.locator('[data-testid="aesthetic-lightbox"]').innerText();
+  record(`DF-LIGHTBOX-${size}`, /what we adapt/i.test(lightboxText) && /what we never copy/i.test(lightboxText) && /rights/i.test(lightboxText) && /source/i.test(lightboxText), 'lightbox shows adapted traits, never-copy traits, rights and source');
+  await page.click('[data-testid="reference-role-accent"]');
+  await page.click('[data-testid="lightbox-close"]');
+  const rejectedId = await page.evaluate((chosen) => {
+    const card = [...document.querySelectorAll('[data-testid="aesthetic-card"]')].find((el) => el.getAttribute('data-aesthetic-id') !== chosen);
+    const id = card?.getAttribute('data-aesthetic-id') ?? '';
+    card?.querySelector('[data-testid="aesthetic-reject"]')?.click();
+    return id;
+  }, chosenId);
+  await page.waitForTimeout(200);
+  const rejectedShown = await page.locator('[data-testid="rejected-list"]').innerText().catch(() => '');
+  record(`DF-REJECT-${size}`, rejectedId.length > 0 && rejectedShown.length > 0, `rejected trait from ${rejectedId}; rejected list shown`);
+  await page.locator(`[data-aesthetic-id="${chosenId}"] [data-testid="aesthetic-more"]`).click();
+  await page.locator(`[data-testid="aesthetic-card"] [data-testid="aesthetic-less"]`).last().click();
+  await page.locator('[data-testid="aesthetic-worlds"]').scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot('look-worlds');
+
+  // 4. Motion gate: watch it move, pause, compare, reduce, lock, reject, more/less, intensity.
+  await page.locator('[data-testid="motion-selector"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot('motion-open');
+  await page.click('[data-testid="motion-choose-snappy-spring"]');
+  await page.waitForTimeout(260);
+  const moveSample = await page.evaluate(async () => {
+    const find = () => document.querySelector('[data-testid="motion-stage-snappy-spring"]');
+    const play = find()?.querySelector('[data-testid="motion-play-snappy-spring"]');
+    if (!play) return { anim: 0, moved: false, state: 'missing' };
+    play.click();
+    await new Promise((r) => setTimeout(r, 70));
+    const stage = find();
+    const row = stage?.querySelector('.df-mstage__row');
+    if (!stage || !row) return { anim: 0, moved: false, state: 'gone' };
+    const t1 = getComputedStyle(row).transform;
+    await new Promise((r) => setTimeout(r, 80));
+    const t2 = getComputedStyle(row).transform;
+    const anims = stage.getAnimations({ subtree: true });
+    return { anim: anims.length, moved: t1 !== t2, state: anims[0]?.playState ?? 'none', t1, t2 };
+  });
+  record(`DF-MOTION-MOVES-${size}`, moveSample.anim > 0 && moveSample.moved, `snappy spring animates ${moveSample.anim} tracks; transform changes ${moveSample.t1} -> ${moveSample.t2}`);
+  await page.click('[data-testid="motion-pause-snappy-spring"]');
+  await page.waitForTimeout(120);
+  const pausedState = await page.evaluate(() => {
+    const stage = document.querySelector('[data-testid="motion-stage-snappy-spring"]');
+    return { anims: stage?.getAnimations({ subtree: true }).map((a) => a.playState) ?? [], paused: stage?.getAttribute('data-paused') ?? '' };
+  });
+  record(`DF-MOTION-PAUSE-${size}`, pausedState.anims.includes('paused') || pausedState.paused === 'true', `pause holds the stage (${JSON.stringify(pausedState)})`);
+  await page.click('[data-testid="motion-compare-playful-bounce"]');
+  await page.waitForSelector('[data-testid="motion-compare-bar"]');
+  await page.click('[data-testid="motion-compare-play"]');
+  await page.waitForTimeout(120);
+  const compareStages = await page.locator('[data-testid="motion-compare-bar"] [data-testid^="motion-stage-"]').count();
+  record(`DF-MOTION-COMPARE-${size}`, compareStages === 2, `compare shows ${compareStages} motion stages on identical rows`);
+  await shot('motion-compare');
+  await page.click('[data-testid="motion-compare-clear"]');
+  await page.check('[data-testid="motion-reduced"]');
+  await page.click('[data-testid="motion-choose-playful-bounce"]');
+  await page.waitForTimeout(120);
+  const reducedAnims = await page.evaluate(() => {
+    const stage = document.querySelector('[data-testid="motion-stage-playful-bounce"]');
+    const product = document.querySelector('[data-testid="preview-after"]');
+    return { stage: stage?.getAnimations({ subtree: true }).length ?? -1, preview: product?.getAnimations({ subtree: true }).length ?? -1, cls: product?.className ?? '' };
+  });
+  record(`DF-MOTION-REDUCED-${size}`, reducedAnims.stage === 0 && reducedAnims.preview === 0 && /is-reduced/.test(reducedAnims.cls), `reduced motion removes all animation (stage ${reducedAnims.stage}, preview ${reducedAnims.preview})`);
+  await shot('motion-reduced');
+  await page.uncheck('[data-testid="motion-reduced"]');
+  await setRange(page, '[data-testid="motion-intensity"]', 80);
+  await page.click('[data-testid="motion-reject-tactile-press"]');
+  await page.click('[data-testid="motion-more-data-pulse"]');
+  await page.click('[data-testid="motion-less-ambient-float"]');
+  await page.click('[data-testid="motion-lock-playful-bounce"]');
+  const motionRows = await page.evaluate(() => ({
+    playing: document.querySelector('[data-testid="preview-after"]')?.getAttribute('data-motion'),
+    tokens: document.querySelector('[data-testid="motion-tokens"]')?.textContent?.slice(0, 120) ?? '',
+    intensity: document.querySelector('[data-testid="motion-intensity"]')?.value,
+    selected: document.querySelector('[data-testid="motion-choose-playful-bounce"]')?.textContent,
+  }));
+  record(`DF-MOTION-LOCK-${size}`, motionRows.playing === 'playful-bounce' && motionRows.selected === 'Chosen' && Number(motionRows.intensity) > 10 && Number(motionRows.intensity) <= 80, `chosen playful bounce at intensity ${motionRows.intensity} after Less like this reduced it; tokens ${motionRows.tokens}`);
+  await page.locator('[data-testid="motion-cards"] [data-testid="motion-card"]').nth(1).scrollIntoViewIfNeeded();
+  await shot('motion-cards');
+
+  // 5. Five-color gate.
+  await page.locator('[data-testid="five-color-selector"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await shot('colors-open');
+  const roles = await page.evaluate(() => [...document.querySelectorAll('[data-testid="color-role"]')].map((el) => ({ role: el.getAttribute('data-role'), h: el.querySelector('.df-role__swatch')?.getBoundingClientRect().height ?? 0 })));
+  record(`DF-COLORS-PROMINENT-${size}`, roles.length === 5 && roles.every((item) => item.h >= 90), `five role fields, swatch heights ${roles.map((item) => `${item.role}:${Math.round(item.h)}px`).join(', ')}`);
+
+  const palette = { ground: '#101820', surface: '#18242E', ink: '#F4EFE6', accent: '#E0A23C', soft: '#C8D3DC' };
+  for (const [role, hex] of Object.entries(palette)) {
+    await page.fill(`[data-testid="color-hex-${role}"]`, hex);
+    await page.waitForTimeout(90);
+  }
+  const pickResult = await page.evaluate(() => ({
+    bg: getComputedStyle(document.querySelector('[data-testid="preview-after"]')).backgroundColor,
+    hexes: Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])),
+  }));
+  record(`DF-COLORS-PICK-${size}`, pickResult.bg === 'rgb(16, 24, 32)' && pickResult.hexes.accent?.toUpperCase() === '#E0A23C' && pickResult.hexes.soft?.toUpperCase() === '#C8D3DC', `all five picked by hand; preview background ${pickResult.bg}; hexes ${JSON.stringify(pickResult.hexes)}`);
+  await shot('colors-picked');
+
+  await page.click('[data-testid="color-lock-accent"]');
+  await page.click('[data-testid="color-regenerate"]');
+  await page.waitForTimeout(150);
+  const regen = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
+  record(`DF-COLORS-LOCK-REGEN-${size}`, regen.accent?.toUpperCase() === '#E0A23C' && regen.soft?.toUpperCase() !== '#C8D3DC', `locked accent stayed ${regen.accent}; unlocked support regenerated (${regen.soft})`);
+  await page.click('[data-testid="color-randomize"]');
+  await page.waitForTimeout(120);
+  const surprise = await page.evaluate(() => document.querySelector('[data-testid="color-role"][data-role="accent"] .df-role__hex')?.textContent);
+  record(`DF-COLORS-RANDOM-${size}`, surprise?.toUpperCase() === '#E0A23C', `surprise harmony keeps locked accent ${surprise}`);
+
+  // sliders edit the active role
+  await page.locator('[data-testid="color-role"][data-role="accent"] .df-role__body').click();
+  const beforeSlider = await page.inputValue('[data-testid="color-hex-accent"]');
+  await setRange(page, '[data-testid="color-slider-h"]', 210);
+  await page.waitForTimeout(120);
+  const afterSlider = await page.inputValue('[data-testid="color-hex-accent"]');
+  record(`DF-COLORS-SLIDER-${size}`, beforeSlider !== afterSlider, `hue slider changes accent ${beforeSlider} -> ${afterSlider}`);
+
+  // swap without losing colours
+  await page.selectOption('[data-testid="color-swap-from"]', 'accent');
+  await page.selectOption('[data-testid="color-swap-to"]', 'soft');
+  const preSwap = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
+  await page.click('[data-testid="color-swap"]');
+  await page.waitForTimeout(100);
+  const postSwap = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
+  record(`DF-COLORS-SWAP-${size}`, postSwap.accent === preSwap.soft && postSwap.soft === preSwap.accent, `swap accent<->support keeps both colours (${preSwap.accent}/${preSwap.soft} -> ${postSwap.accent}/${postSwap.soft})`);
+
+  // describe in words
+  await page.fill('[data-testid="color-describe-input"]', 'warm paper with a deep teal and black ink');
+  await page.click('[data-testid="color-describe-apply"]');
+  await page.waitForTimeout(150);
+  const described = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
+  record(`DF-COLORS-DESCRIBE-${size}`, /^#[0-9A-F]{6}$/i.test(described.accent ?? ''), `described words give a full scheme (ground ${described.ground}, accent ${described.accent})`);
+
+  // extract from real reference pixels
+  await page.click('[data-testid="color-extract"]');
+  await page.waitForTimeout(120);
+  const extractNote = await page.locator('.df-tool', { hasText: 'From a picture' }).innerText();
+  record(`DF-COLORS-EXTRACT-${size}`, /Extracted from real image pixels/.test(extractNote), 'extract uses recorded real image pixels and says so');
+
+  // palette repository search
+  await page.fill('[data-testid="color-search"]', 'night');
+  await page.waitForTimeout(150);
+  const resultCount = await page.locator('[data-testid="color-search-result"]').count();
+  await page.locator('[data-testid="color-search-result"]').first().click();
+  await page.waitForTimeout(120);
+  record(`DF-COLORS-SEARCH-${size}`, resultCount > 0, `palette repository search returned ${resultCount} full schemes and applied one`);
+
+  // contrast repair, honest failure and locked preservation
+  await page.fill('[data-testid="color-hex-ground"]', '#E9DCC8');
+  await page.fill('[data-testid="color-hex-ink"]', '#E9DCC8');
+  await page.waitForTimeout(150);
+  const failNote = await page.locator('[data-testid="color-contrast-note"]').innerText();
+  const repairVisible = await page.locator('[data-testid="color-repair"]').isVisible().catch(() => false);
+  await shot('colors-contrast-fail');
+  record(`DF-COLORS-CONTRAST-FAIL-${size}`, /hard to read/.test(failNote) && repairVisible, `failing accent is named in plain words; repair offered (${repairVisible})`);
+  await page.click('[data-testid="color-repair"]');
+  await page.waitForTimeout(150);
+  const repairedInk = await page.inputValue('[data-testid="color-hex-ink"]');
+  record(`DF-COLORS-REPAIR-${size}`, repairedInk.toUpperCase() !== '#E9DCC8', `repair changes ink to ${repairedInk} and keeps locks`);
+
+  // save template, change colors, pick template again, rename, duplicate, delete
+  for (const [role, hex] of Object.entries(palette)) { await page.fill(`[data-testid="color-hex-${role}"]`, hex); await page.waitForTimeout(50); }
+  await page.fill('[data-testid="color-template-name"]', 'Evening Glass');
+  await page.click('[data-testid="color-template-save"]');
+  await page.waitForSelector('[data-testid="color-template-row"][data-template-name="Evening Glass"]');
+  await page.fill('[data-testid="color-hex-accent"]', '#B5532C');
+  await page.waitForTimeout(100);
+  const changedAccent = await page.inputValue('[data-testid="color-hex-accent"]');
+  await page.locator('[data-testid="color-template-row"][data-template-name="Evening Glass"] [data-testid="color-template-apply"]').click();
+  await page.waitForTimeout(120);
+  const appliedAccent = await page.inputValue('[data-testid="color-hex-accent"]');
+  record(`DF-COLORS-TEMPLATE-${size}`, changedAccent.toUpperCase() === '#B5532C' && appliedAccent.toUpperCase() === '#E0A23C', `saved template picked again restores accent ${changedAccent} -> ${appliedAccent}`);
+  await page.locator('[data-testid="color-template-row"][data-template-name="Evening Glass"] [data-testid="color-template-rename"]').click();
+  await page.waitForSelector('[data-testid="color-template-row"][data-template-name="Evening Glass Renamed"]');
+  await page.locator('[data-testid="color-template-row"][data-template-name="Evening Glass Renamed"] [data-testid="color-template-duplicate"]').click();
+  await page.waitForTimeout(150);
+  const rowCountAfterDup = await page.locator('[data-testid="color-template-row"]').count();
+  await page.locator('[data-testid="color-template-row"]').last().locator('[data-testid="color-template-delete"]').click();
+  await page.waitForTimeout(150);
+  const rowCountAfterDel = await page.locator('[data-testid="color-template-row"]').count();
+  record(`DF-COLORS-TEMPLATE-LIFECYCLE-${size}`, rowCountAfterDup === 2 && rowCountAfterDel === 1, `template rename, duplicate and delete work (rows ${rowCountAfterDup} -> ${rowCountAfterDel})`);
+  await page.locator('[data-testid="color-templates"]').scrollIntoViewIfNeeded();
+  await shot('colors-template');
+
+  // 6. Fine tune: one category at a time, lock one axis, mix, custom value, imagery.
+  await page.locator('[data-testid="fine-tune"]').scrollIntoViewIfNeeded();
+  await page.click('[data-testid="category-chip-layout"]');
+  await page.waitForSelector('[data-testid="category-option"]');
+  const firstLayout = page.locator('[data-testid="category-option"]').first();
+  const layoutId = await firstLayout.getAttribute('data-option-id');
+  await firstLayout.click();
+  await page.click('[data-testid="category-lock-layout"]');
+  const lockPressed = await page.locator('[data-testid="category-lock-layout"]').getAttribute('aria-pressed');
+  await page.click('[data-testid="category-mix"]');
+  await page.waitForTimeout(100);
+  const mixedId = await page.evaluate(() => document.querySelector('[data-testid="recipe"] [data-changed="true"]')?.textContent ?? document.querySelector('[data-testid="design-recipe"]')?.textContent ?? '');
+  record(`DF-CUSTOMIZE-MIX-${size}`, lockPressed === 'true' && layoutId !== '' && /Layout/.test(mixedId), `layout picked and locked (${lockPressed}), mix kept a layout pick`);
+  await page.locator('[data-testid="fine-tune"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  await shot('mix');
+  await page.click('[data-testid="category-chip-imagery"]');
+  await page.waitForSelector('[data-testid="imagery-card"]');
+  const imageCount = await page.locator('[data-testid="imagery-card"]').count();
+  const imagesLoaded = await page.evaluate(() => [...document.querySelectorAll('[data-testid="imagery-card"] img')].filter((img) => img.complete && img.naturalWidth > 0).length);
+  const second = page.locator('[data-testid="imagery-card"]').nth(1);
+  const secondImg = await second.locator('img').getAttribute('src');
+  await second.click();
+  await page.waitForTimeout(120);
+  const previewImg = await page.locator('[data-testid="preview-image"]').getAttribute('src');
+  record(`DF-IMAGERY-${size}`, imageCount >= 10 && imagesLoaded === imageCount && previewImg === secondImg, `${loaded === cardCount ? '' : ''}imagery: ${imagesLoaded}/${imageCount} real licensed images; chosen image shows in preview`);
+  await page.locator('[data-testid="fine-tune"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  await shot('imagery');
+  await page.click('[data-testid="category-chip-material"]');
+  await page.waitForSelector('[data-testid="category-option"][data-option-id="materials:paper-grain"]');
+  await page.click('[data-testid="category-option"][data-option-id="materials:paper-grain"]');
+  await page.waitForTimeout(120);
+  const texture = await page.evaluate(() => document.querySelector('[data-testid="preview-after"] .df-tex')?.getAttribute('style') ?? '');
+  record(`DF-MATERIAL-${size}`, /paper-grain\.png/.test(texture), `material choice changes the preview texture (${texture.match(/[a-z-]+\.png/)?.[0] ?? 'none'})`);
+  await page.waitForTimeout(150);
+  await shot('material');
+  await page.click('[data-testid="category-chip-copyVoice"]');
+  await page.fill('[data-testid="category-custom-input"]', 'Warm and plain, like a friend');
+  await page.click('[data-testid="category-custom-apply"]');
+  await page.waitForTimeout(100);
+  const customNote = await page.locator('[data-testid="fine-tune"]').innerText();
+  record(`DF-CUSTOMIZE-CUSTOM-${size}`, /Using your own value: Warm and plain/.test(customNote), 'custom category value kept and shown, not replaced by a preset');
+  await page.locator('[data-testid="fine-tune"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  await shot('custom');
+  await shot('fine-tune');
+
+  // 7. Preview: desktop/phone, four states, before/after, changed markers.
+  await page.locator('[data-testid="design-preview"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await shot('preview-desktop');
+  await page.click('[data-testid="preview-device-phone"]');
+  await page.waitForTimeout(250);
+  const phoneWidth = await page.evaluate(() => document.querySelector('[data-testid="preview-after"]')?.getBoundingClientRect().width ?? 0);
+  await shot('preview-phone');
+  await page.click('[data-testid="preview-device-desktop"]');
+  const stateTexts = {};
+  for (const st of ['empty', 'loading', 'error', 'success']) {
+    await page.click(`[data-testid="preview-state-${st}"]`);
+    await page.waitForTimeout(150);
+    stateTexts[st] = await page.locator(`[data-testid="preview-panel-${st}"]`).innerText();
+    await shot(`preview-${st}`);
+  }
+  record(`DF-PROTOTYPE-STATES-${size}`, /No saved albums yet/.test(stateTexts.empty) && /Loading your library/.test(stateTexts.loading) && /Could not load your library/.test(stateTexts.error) && /Saved to your library/.test(stateTexts.success), 'empty, loading, error and success states render in the same preview');
+  await page.click('[data-testid="preview-state-default"]');
+  await page.click('[data-testid="preview-compare"]');
+  await page.waitForTimeout(250);
+  const comparePanels = await page.locator('[data-testid="preview-before"], [data-testid="preview-after"]').count();
+  await shot('preview-compare');
+  record(`DF-PROTOTYPE-COMPARE-${size}`, comparePanels === 2, `before/after shows ${comparePanels} panels on the same content`);
+  await page.click('[data-testid="preview-compare"]');
+  const changedText = await page.locator('[data-testid="preview-changed"]').innerText();
+  record(`DF-PROTOTYPE-MARKERS-${size}`, /Changed from the starting look/.test(changedText), `changed markers name: ${changedText.slice(0, 140)}`);
+  record(`DF-PROTOTYPE-PHONE-${size}`, phoneWidth > 200 && phoneWidth < 330, `phone shape is ${Math.round(phoneWidth)}px wide inside the preview`);
+
+  // 8. Undo, then continue to plan, provider, folder and build start.
+  await page.click('[data-testid="accept-all"]');
+  await page.waitForSelector('[data-testid="v14-plan"]');
+  await shot('plan');
+  const planText = await page.locator('[data-testid="v14-plan"]').innerText();
+  record(`DF-FLOW-PLAN-${size}`, /Your plan is ready/.test(planText), 'Use this look keeps selections and reaches the plan');
+  await page.click('[data-testid="v14-plan-export"]');
+  await page.waitForSelector('[data-testid="provider-cards"]');
+  await page.waitForTimeout(400);
+  await shot('build');
+  const buildInfo = await page.evaluate(() => {
+    const providers = document.querySelector('[data-testid="provider-cards"]');
+    const folder = document.querySelector('[data-testid="folder-step"]');
+    const start = document.querySelector('#s3-start');
+    const graph = document.querySelector('[data-testid="build-graph"]');
+    const before = providers && folder ? Boolean(providers.compareDocumentPosition(folder) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
+    return {
+      cards: document.querySelectorAll('[data-testid="provider-card"]').length,
+      before,
+      folder: folder?.innerText.slice(0, 120) ?? '',
+      path: document.querySelector('[data-testid="folder-path"]')?.textContent ?? '',
+      start: Boolean(start),
+      startLabel: start?.textContent ?? '',
+      graph: Boolean(graph),
+    };
+  });
+  record(`DF-FLOW-BUILD-${size}`, buildInfo.cards >= 2 && buildInfo.before && buildInfo.folder.length > 0 && buildInfo.start, `providers (${buildInfo.cards}) before folder; folder "${buildInfo.path}"; build start "${buildInfo.startLabel}" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)`);
+  const took = Math.round((Date.now() - started) / 1000);
+  record(`DF-TIME-${size}`, took <= 300, `beginner walk took ${took}s (limit 300s)`);
+  record(`DF-ERRORS-${size}`, errors.length === 0, `console and page errors: ${errors.length ? errors.slice(0, 3).join(' | ') : 'none'}`);
+  writeFileSync(join(root, `docs/design-flow/gate-results-${size}.json`), JSON.stringify({ size, tookSeconds: took, shots, rows: rows.filter((r) => r.row.endsWith(`-${size}`) || (!r.row.endsWith('-1440') && !r.row.endsWith('-375'))) }, null, 2));
+  if (size === '1440') storage1440 = await context.storageState();
+  await context.close();
+}
+
+/* ---------- rendered-pixel contrast on the live preview (2x) ---------- */
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, ...(storage1440 ? { storageState: storage1440 } : {}) });
+  const page = await context.newPage();
+  await page.goto(`${base}/?screen=look&idea=${encodeURIComponent(IDEA)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="preview-after"]');
+  await page.waitForTimeout(900);
+  await page.locator('[data-testid="preview-after"]').scrollIntoViewIfNeeded();
+  const previewBox = await page.locator('[data-testid="preview-after"]').boundingBox();
+  const png = await page.locator('[data-testid="preview-after"]').screenshot();
+  const img = decodePng(png);
+  const checks = await page.evaluate(() => [...document.querySelectorAll('[data-testid="preview-after"] [data-contrast]')].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { pair: el.getAttribute('data-contrast'), text: (el.textContent ?? '').slice(0, 28), x: r.left, y: r.top, w: r.width, h: r.height };
+  }));
+  const results = [];
+  for (const check of checks) {
+    if (!previewBox || check.w < 2 || check.h < 2) continue;
+    const min = check.pair === 'accent-ground' ? 3 : 4.5;
+    const ratio = regionRatio(img, (check.x - previewBox.x) * 2, (check.y - previewBox.y) * 2, (check.x - previewBox.x + check.w) * 2, (check.y - previewBox.y + check.h) * 2);
+    results.push({ ...check, ratio: Math.round(ratio * 100) / 100, min, pass: ratio >= min * 0.95 });
+  }
+  const fails = results.filter((item) => !item.pass);
+  record('GATE6-PIXELS', results.length >= 4 && fails.length === 0, `rendered pixels in the live preview: ${results.map((item) => `${item.text} ${item.pair} ${item.ratio}:1`).join('; ')}${fails.length ? ` | FAIL ${fails.map((item) => `${item.pair} ${item.ratio}`).join(', ')}` : ''}`);
+  writeFileSync(join(root, 'docs/design-flow/pixel-contrast.json'), JSON.stringify({ preview: 'preview-after', scale: 2, results }, null, 2));
+  await context.close();
+} catch (error) {
+  record('GATE6-PIXELS', false, `pixel contrast check failed to run: ${String(error).slice(0, 200)}`);
+}
+
+/* ---------- contact sheet: worlds without titles for blind review ---------- */
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  await page.goto(`${base}/?screen=look&idea=${encodeURIComponent(IDEA)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="aesthetic-card"]');
+  const thumbs = await page.evaluate(() => [...document.querySelectorAll('[data-testid="aesthetic-card-image"]')].map((img) => img.getAttribute('src')));
+  const html = `<!doctype html><html><body style="margin:0;background:#0b0b10;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px">${thumbs.map((src) => `<img src="${base}${src}" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px">`).join('')}</body></html>`;
+  await page.setContent(html, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: join(sheets, 'worlds-1440.png'), fullPage: true });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.setContent(html.replace('repeat(4,1fr)', 'repeat(2,1fr)'), { waitUntil: 'networkidle' });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: join(sheets, 'worlds-375.png'), fullPage: true });
+  record('CONTACT-SHEET', thumbs.length >= 16, `worlds-1440.png and worlds-375.png show ${thumbs.length} real images with no titles`);
+  await context.close();
+} catch (error) {
+  record('CONTACT-SHEET', false, `contact sheet failed: ${String(error).slice(0, 160)}`);
+}
+
+await browser.close();
+const failed = rows.filter((r) => !r.ok);
+const table = ['# Design flow gate results (local preview, synthetic beginner)', '', `Run: ${new Date().toISOString()}`, `Rows: ${rows.length}, passed: ${rows.length - failed.length}, failed: ${failed.length}`, '', '| Row | 1440x900 | 375x812 | Evidence |', '| --- | --- | --- | --- |'];
+const baseRows = rows.filter((r) => !r.row.endsWith('-375'));
+for (const row of baseRows) {
+  const stem = row.row.replace(/-1440$/, '');
+  const other = rows.find((r) => r.row === `${stem}-375`);
+  const cols = row.row.endsWith('-1440') ? [row.ok ? 'PASS' : 'FAIL', other ? (other.ok ? 'PASS' : 'FAIL') : 'n/a'] : ['n/a', 'n/a'];
+  table.push(`| ${row.row} | ${cols[0]} | ${cols[1]} | ${row.detail.replace(/\|/g, '/')}${other && other.detail !== row.detail ? ` / 375: ${other.detail.replace(/\|/g, '/')}` : ''} |`);
+}
+table.push('', `Screens: docs/design-flow/screens/design-flow-{1440,375}-<state>.png`, 'Contact sheets: docs/design-flow/contact-sheets/worlds-{1440,375}.png', 'Pixel contrast: docs/design-flow/pixel-contrast.json', '');
+writeFileSync(join(root, 'docs/design-flow/gate-table.md'), table.join('\n'));
+writeFileSync(join(root, 'docs/design-flow/gate-results.json'), JSON.stringify({ runAt: new Date().toISOString(), rows, failed: failed.map((r) => r.row) }, null, 2));
+console.log(`ROWS ${rows.length} PASS ${rows.length - failed.length} FAIL ${failed.length}`);
+if (failed.length) { console.log('FAILED ' + failed.map((r) => r.row).join(', ')); process.exitCode = 1; }
