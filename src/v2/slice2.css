@@ -309,8 +309,10 @@
 @media (max-width: 720px) { .s2-closing-readback { grid-template-columns: 1fr; } }
 
 /* Design library browser (Slice 2). */
-.dl-panel { display: grid; gap: 14px; }
-.dl-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.dl-panel { display: grid; gap: 14px; min-width: 0; }
+.dl-panel > * { min-width: 0; }
+.dl-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-width: 0; max-width: 100%; }
+.dl-panel__head > div { min-width: 0; }
 .dl-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--v2-line); padding-bottom: 10px; }
 .dl-tab { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--v2-line); border-radius: 5px; background: #14131d; color: var(--v2-soft); font: 500 12px var(--v2-sans); cursor: pointer; }
 .dl-tab span { font: 500 10px var(--v2-mono); color: #8e8a9c; }
