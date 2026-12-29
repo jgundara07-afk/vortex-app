@@ -384,7 +384,7 @@
       "id": "style.pack",
       "kind": "design",
       "label": "Style pack",
-      "value": "Stained Glass Glow: Composed from Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles real:met:cottier-stained-glass-window role base -> mood/texture/composition/brushwork/type feel/material feel; real:met:nadar-theophile-gautier role undefined -> mood/texture/composition/brushwork/type feel/material feel; custom values aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; style-traits: Stained Glass Glow: style traits only, no colours. [reference-led]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template \"Evening Glass\"; locked roles: accent; colours are the user's own, style adds none [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: \"Evening Glass\" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Stained Glass Glow. Not one canonical aesthetic.",
+      "value": "Apple Music web page: Composed from Apple Music web page 40%, Stained Glass Glow 25%, Snappy spring 20%, Evening Glass 15%; reference roles real:met:cottier-stained-glass-window role base -> mood/texture/composition/brushwork/type feel/material feel; real:legacy:apple-music role base -> layout/navigation/density/components; custom values software-main: Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; style-traits: Stained Glass Glow: style traits only, no colours. Source: artistic supplement. [supplement]; specific-choices: Source: user choices. Colours: Evening Glass (Yours); motion: Snappy spring; picture: Leaded stained glass; type/layout/material/effects: Layout, Material, Copy voice. [user-edit]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template \"Evening Glass\"; locked roles: accent; colours are the user's own, style adds none [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: \"Evening Glass\" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Stained Glass Glow. Not one canonical aesthetic.",
       "source": "default",
       "evidence": [],
       "packRule": "default-clean:aesthetic",
@@ -468,7 +468,7 @@
       "id": "style.rendering",
       "kind": "design",
       "label": "Rendering and material",
-      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Stained Glass Glow (aesthetics:museum-wall) — Gallery white, thin captions and generous object space let the work speak first. Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Stained Glass Glow 65%, Snappy spring 20%, Evening Glass 15%; reference roles: real:met:cottier-stained-glass-window role base -> mood/texture/composition/brushwork/type feel/material feel; real:met:nadar-theophile-gautier role undefined -> mood/texture/composition/brushwork/type feel/material feel; custom values: aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; style-traits: Stained Glass Glow: style traits only, no colours. [reference-led]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template \"Evening Glass\"; locked roles: accent; colours are the user's own, style adds none [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: \"Evening Glass\" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Rejected choices: Painted Trade Card, Tactile press. Stained Glass Glow is a closest starting point only; style traits only, colours and other parts stay as chosen. Nearest canonical packs are suggestions only, not the project aesthetic. Custom material value: Paper Grain (materials:paper-grain) (not replaced by a preset). Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Stained Glass Glow (aesthetics:museum-wall) — Gallery white, thin captions and generous object space let the work speak first. Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Apple Music web page 40%, Stained Glass Glow 25%, Snappy spring 20%, Evening Glass 15%; reference roles: real:met:cottier-stained-glass-window role base -> mood/texture/composition/brushwork/type feel/material feel; real:legacy:apple-music role base -> layout/navigation/density/components; custom values: software-main: Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable) [reference-led]; style-traits: Stained Glass Glow: style traits only, no colours. Source: artistic supplement. [supplement]; specific-choices: Source: user choices. Colours: Evening Glass (Yours); motion: Snappy spring; picture: Leaded stained glass; type/layout/material/effects: Layout, Material, Copy voice. [user-edit]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Evening Glass (Yours) template \"Evening Glass\"; locked roles: accent; colours are the user's own, style adds none [custom]; palette-locks: accent [user-edit]; colour-ground: #101820 [user-edit]; colour-surface: #18242E [user-edit]; colour-ink: #F4EFE6 [user-edit]; colour-soft: #C8D3DC [user-edit]; colour-accent: #E0A23C [user-edit]; colour-line: #3B4A5C [user-edit]; color-template: \"Evening Glass\" [custom]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Rejected choices: Deezer web page, Painted Trade Card, Tactile press. Stained Glass Glow is a closest starting point only; style traits only, colours and other parts stay as chosen. Nearest canonical packs are suggestions only, not the project aesthetic. Custom material value: Paper Grain (materials:paper-grain) (not replaced by a preset). Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
       "source": "default",
       "evidence": [],
       "packRule": "default-clean:rendering",
@@ -1464,42 +1464,67 @@
       "role":"base",
       "exportable": true,
       "rightsClass": "public-domain"
+    },
+    {
+      "id": "real:legacy:apple-music",
+      "name": "Apple Music web page",
+      "role":"base",
+      "exportable": false,
+      "rightsClass": "commercial-screenshot"
     }
   ],
   "referenceComposition": {
     "fields": {
       "colour": [
-        "Extraction unavailable: this reference has near-black colour tokens, so no palette is derived from it."
+        "Daniel Cottier: Stained glass window: palette anchors #5D4221 / #22120C",
+        "Apple Music web page: palette anchors #FFFFFF / #5C5C5C / #7B2D8E / #242424"
       ],
       "type": [
-        "Daniel Cottier: Stained glass window: object label uses a plain grotesque or serif; the artwork itself sets the tone"
+        "Daniel Cottier: Stained glass window: object label uses a plain grotesque or serif; the artwork itself sets the tone",
+        "Apple Music web page: -apple-system display at 34px with -apple-system body at 14px"
       ],
       "layout": [
-        "Daniel Cottier: Stained glass window: single centred object or scene with quiet margins"
+        "Daniel Cottier: Stained glass window: single centred object or scene with quiet margins",
+        "Apple Music web page: Clean editorial music page with album cards and play button"
       ],
       "material": [
-        "Daniel Cottier: Stained glass window: Leaded glass"
+        "Daniel Cottier: Stained glass window: Leaded glass",
+        "Apple Music web page: flat web surfaces, 8px corners, 36px buttons"
       ],
       "motion": [
-        "Daniel Cottier: Stained glass window: none; real photograph, not filtered; none"
+        "Daniel Cottier: Stained glass window: none; real photograph, not filtered; none",
+        "Apple Music web page: none measured beyond the page styles; none"
       ],
       "mood": [
-        "Daniel Cottier: Stained glass window: "
+        "Daniel Cottier: Stained glass window: ",
+        "Apple Music web page: "
       ],
       "mechanics": [
-        "Daniel Cottier: Stained glass window: framed plate with caption below — single centred object or scene with quiet margins"
+        "Daniel Cottier: Stained glass window: framed plate with caption below — single centred object or scene with quiet margins",
+        "Apple Music web page: Album cards, play button, charts, nav rail — Clean editorial music page with album cards and play button"
       ]
     },
     "weights": {
-      "real:met:cottier-stained-glass-window": 1
+      "real:met:cottier-stained-glass-window": 1,
+      "real:legacy:apple-music": 1
     },
     "reject": [],
     "avoid": [],
     "tokens": [
+      "ink: #5D4221",
+      "line: #22120C",
       "medium: Leaded glass",
       "era: ca. 1877–80",
       "tier: exportable",
-      "licence: CC0 1.0 (The Met Open Access, public domain)"
+      "licence: CC0 1.0 (The Met Open Access, public domain)",
+      "ground: #FFFFFF",
+      "soft: #5C5C5C",
+      "accent: #7B2D8E",
+      "line: #242424",
+      "medium: commercial web page screenshot",
+      "era: captured 2026-12-25",
+      "tier: inspiration only",
+      "licence: Screenshot of a public web page. Inspiration and trait picking only. Never exported."
     ],
     "baseId": "real:met:cottier-stained-glass-window",
     "presetIdentityRequired": false
@@ -1532,8 +1557,12 @@
     "creationPath": "reference-led + hand-edited",
     "influences": [
       {
+        "name": "Apple Music web page",
+        "weight": 0.4
+      },
+      {
         "name": "Stained Glass Glow",
-        "weight": 0.65
+        "weight": 0.25
       },
       {
         "name": "Snappy spring",
@@ -1558,18 +1587,22 @@
         ]
       },
       {
-        "referenceId": "real:met:nadar-theophile-gautier",
+        "referenceId": "real:legacy:apple-music",
+        "role":"base",
         "fields": [
-          "mood",
-          "texture",
-          "composition",
-          "brushwork",
-          "type feel",
-          "material feel"
+          "layout",
+          "navigation",
+          "density",
+          "components"
         ]
       }
     ],
     "customValues": [
+      {
+        "axis": "software-main",
+        "value": "Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion.",
+        "provenance": "software-main"
+      },
       {
         "axis": "aesthetic-world",
         "value": "Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable)",
@@ -1577,8 +1610,13 @@
       },
       {
         "axis": "style-traits",
-        "value": "Stained Glass Glow: style traits only, no colours.",
-        "provenance": "reference-led"
+        "value": "Stained Glass Glow: style traits only, no colours. Source: artistic supplement.",
+        "provenance": "supplement"
+      },
+      {
+        "axis": "specific-choices",
+        "value": "Source: user choices. Colours: Evening Glass (Yours); motion: Snappy spring; picture: Leaded stained glass; type/layout/material/effects: Layout, Material, Copy voice.",
+        "provenance": "user-edit"
       },
       {
         "axis": "motion",
@@ -1662,6 +1700,7 @@
       }
     ],
     "rejectedChoices": [
+      "Deezer web page",
       "Painted Trade Card",
       "Tactile press"
     ],
@@ -1671,8 +1710,10 @@
     "provenance": [
       "design-flow",
       "path:recommended",
+      "software-main:apple-music:base",
+      "artistic-supplement:world:stained-glass-glow:base",
       "reference:real:met:cottier-stained-glass-window:base",
-      "reference:real:met:nadar-theophile-gautier:undefined",
+      "reference:real:legacy:apple-music:base",
       "motion:snappy-spring:full",
       "palette:template",
       "template:Evening Glass"
@@ -1956,6 +1997,6 @@
       ]
     }
   },
-  "architectureHash": "2e13ad1a863e01fd",
-  "promptHash": "be48f9688751819f"
+  "architectureHash": "363807112282fce0",
+  "promptHash": "7fd278fe256c1368"
 }

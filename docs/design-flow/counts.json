@@ -1,5 +1,5 @@
 {
-  "note": "Denominators stay separate. The design flow did not relabel, shrink or merge any existing denominator.",
+  "note": "Denominators stay separate. Surfacing software references into the main lane changes surfacing and selectability only; no count increases.",
   "unchangedBaselines": {
     "references": {
       "pilot": 200,
@@ -61,17 +61,26 @@
     "fineTuneCategories": 9,
     "customTemplates": "unlimited; saved in localStorage and re-applicable in the same flow",
     "gateRows": {
-      "total": 100,
-      "pass": 100,
+      "total": 104,
+      "pass": 104,
       "fail": 0
     },
     "secondPacket": {
       "gateRows": "100/100",
       "verifierRows": "43 rows",
-      "screenshotManifest": "docs/design-flow/screens-manifest.json",
+      "screenshotManifest": "docs/design-flow/screens-manifest.json (90 shots, regenerated for amendment)",
       "works": 4,
       "fromScratchSample": "docs/design-flow/samples/from-scratch",
       "paintingCustomSample": "docs/design-flow/samples/painting-custom"
+    },
+    "softwareMainAmendment": {
+      "legacySoftware": "71 = 64 wide at 1200px+ + 7 narrow reported separately",
+      "legacyRights": "inspiration only; exportable: false; never in exportable image pack",
+      "gateRows": "104/104",
+      "verifierRows": "52/52 (gate reuse rows tagged gate reuse)",
+      "screenshotManifest": "docs/design-flow/screens-manifest.json (90 shots)",
+      "samples": "docs/design-flow/samples, inspiration-only, painting-custom, from-scratch (lint 27/27 each)",
+      "placeholders": "3 sourcing slots, countsAsReal=false, never counted in references or quality-gated totals"
     }
   }
 }

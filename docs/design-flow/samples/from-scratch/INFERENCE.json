@@ -384,7 +384,7 @@
       "id": "style.pack",
       "kind": "design",
       "label": "Style pack",
-      "value": "Your own choices from scratch: Composed from Your own choices from scratch 65%, Calm fade 20%, Your colour scheme 15%; reference roles none; custom values aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None forced. The user selects each part. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Closest canonical starting suggestion only: Default clean look from your picks (Galaxy Night). Not one canonical aesthetic.",
+      "value": "SoundCloud web page: Composed from SoundCloud web page 40%, Calm fade 20%, Five-color scheme 40%; reference roles real:legacy:soundcloud role base -> layout/navigation/density/components; custom values software-main: SoundCloud web page (real:legacy:soundcloud; SoundCloud; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None chosen. The supplement is optional. [user-edit]; specific-choices: Source: user choices. Colours: Started from scratch: your colors; motion: Calm fade; picture: Iridescent glass still; type/layout/material/effects: Layout, Copy voice. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Closest canonical starting suggestion only: Default clean look from your picks (Galaxy Night). Not one canonical aesthetic.",
       "source": "default",
       "evidence": [],
       "packRule": "default-clean:aesthetic",
@@ -468,7 +468,7 @@
       "id": "style.rendering",
       "kind": "design",
       "label": "Rendering and material",
-      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Custom composition (section 16): origin from-scratch via from-scratch + hand-edited; weighted influences: Your own choices from scratch 65%, Calm fade 20%, Your colour scheme 15%; reference roles: none; custom values: aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None forced. The user selects each part. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Rejected choices: Painted Trade Card, Tactile press. No preset: composed from your own choices. Nothing was snapped to a preset. Nearest canonical packs are suggestions only, not the project aesthetic. Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Custom composition (section 16): origin from-scratch via from-scratch + hand-edited; weighted influences: SoundCloud web page 40%, Calm fade 20%, Five-color scheme 40%; reference roles: real:legacy:soundcloud role base -> layout/navigation/density/components; custom values: software-main: SoundCloud web page (real:legacy:soundcloud; SoundCloud; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None chosen. The supplement is optional. [user-edit]; specific-choices: Source: user choices. Colours: Started from scratch: your colors; motion: Calm fade; picture: Iridescent glass still; type/layout/material/effects: Layout, Copy voice. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Rejected choices: Painted Trade Card, Tactile press. No preset: composed from your own choices. Nothing was snapped to a preset. Nearest canonical packs are suggestions only, not the project aesthetic. Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
       "source": "default",
       "evidence": [],
       "packRule": "default-clean:rendering",
@@ -1444,20 +1444,55 @@
       "locked": false
     }
   ],
+  "referenceSelections": [
+    {
+      "id": "real:legacy:soundcloud",
+      "name": "SoundCloud web page",
+      "role":"base",
+      "exportable": false,
+      "rightsClass": "commercial-screenshot"
+    }
+  ],
   "referenceComposition": {
     "fields": {
-      "colour": [],
-      "type": [],
-      "layout": [],
-      "material": [],
-      "motion": [],
-      "mood": [],
-      "mechanics": []
+      "colour": [
+        "SoundCloud web page: palette anchors #FFFFFF / #AAAAAA / #A855F7 / #FFFFFF"
+      ],
+      "type": [
+        "SoundCloud web page: Söhne display at 28px with Söhne body at 19px"
+      ],
+      "layout": [
+        "SoundCloud web page: Waveform player above track list and artist card"
+      ],
+      "material": [
+        "SoundCloud web page: flat web surfaces, 24px corners, 36px buttons"
+      ],
+      "motion": [
+        "SoundCloud web page: none measured beyond the page styles; none"
+      ],
+      "mood": [
+        "SoundCloud web page: "
+      ],
+      "mechanics": [
+        "SoundCloud web page: Waveform, play control, track row, artist header — Waveform player above track list and artist card"
+      ]
     },
-    "weights": {},
+    "weights": {
+      "real:legacy:soundcloud": 1
+    },
     "reject": [],
     "avoid": [],
-    "tokens": [],
+    "tokens": [
+      "ink: #FFFFFF",
+      "soft: #AAAAAA",
+      "accent: #A855F7",
+      "line: #FFFFFF",
+      "medium: commercial web page screenshot",
+      "era: captured 2026-12-25",
+      "tier: inspiration only",
+      "licence: Screenshot of a public web page. Inspiration and trait picking only. Never exported."
+    ],
+    "baseId": "real:legacy:soundcloud",
     "presetIdentityRequired": false
   },
   "lockedAxes": [
@@ -1474,20 +1509,36 @@
     "creationPath": "from-scratch + hand-edited",
     "influences": [
       {
-        "name": "Your own choices from scratch",
-        "weight": 0.65
+        "name": "SoundCloud web page",
+        "weight": 0.4
       },
       {
         "name": "Calm fade",
         "weight": 0.2
       },
       {
-        "name": "Your colour scheme",
-        "weight": 0.15
+        "name": "Five-color scheme",
+        "weight": 0.4
       }
     ],
-    "referenceTraitAssignments": [],
+    "referenceTraitAssignments": [
+      {
+        "referenceId": "real:legacy:soundcloud",
+        "role":"base",
+        "fields": [
+          "layout",
+          "navigation",
+          "density",
+          "components"
+        ]
+      }
+    ],
     "customValues": [
+      {
+        "axis": "software-main",
+        "value": "SoundCloud web page (real:legacy:soundcloud; SoundCloud; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion.",
+        "provenance": "software-main"
+      },
       {
         "axis": "aesthetic-world",
         "value": "From scratch: no preset world chosen; every part picked by the user",
@@ -1495,7 +1546,12 @@
       },
       {
         "axis": "style-traits",
-        "value": "None forced. The user selects each part.",
+        "value": "None chosen. The supplement is optional.",
+        "provenance": "user-edit"
+      },
+      {
+        "axis": "specific-choices",
+        "value": "Source: user choices. Colours: Started from scratch: your colors; motion: Calm fade; picture: Iridescent glass still; type/layout/material/effects: Layout, Copy voice.",
         "provenance": "user-edit"
       },
       {
@@ -1573,6 +1629,8 @@
     "provenance": [
       "design-flow",
       "path:from-scratch",
+      "software-main:soundcloud:base",
+      "reference:real:legacy:soundcloud:base",
       "motion:calm-fade:full",
       "palette:custom"
     ]
@@ -1855,6 +1913,6 @@
       ]
     }
   },
-  "architectureHash": "5fcc4d51c93ff7cc",
-  "promptHash": "f6aad299d763d336"
+  "architectureHash": "41d1dffd4829ed7d",
+  "promptHash": "3d096ddcc660a0ad"
 }

@@ -1,9 +1,10 @@
 {
   "size": "375",
-  "tookSeconds": 40,
+  "tookSeconds": 84,
   "shots": [
     "design-flow-375-home.png",
     "design-flow-375-look-open.png",
+    "design-flow-375-software-browse.png",
     "design-flow-375-worlds-rights.png",
     "design-flow-375-aesthetic-lightbox.png",
     "design-flow-375-look-worlds.png",
@@ -20,6 +21,11 @@
     "design-flow-375-colors-template.png",
     "design-flow-375-mix.png",
     "design-flow-375-imagery.png",
+    "design-flow-375-category-typography.png",
+    "design-flow-375-category-layout.png",
+    "design-flow-375-category-components.png",
+    "design-flow-375-category-effects.png",
+    "design-flow-375-category-material.png",
     "design-flow-375-material.png",
     "design-flow-375-custom.png",
     "design-flow-375-fine-tune.png",
@@ -43,27 +49,37 @@
     {
       "row": "DF-FIRST-VIEW-375",
       "ok": true,
-      "detail": "2 complete cards in first view (world:studio-instrument-desk, world:soft-notebook-pages); image 93px vs text block 146px; lanes design; filters hidden=true"
+      "detail": "0 complete software cards in first view (software:deezer, software:audius, software:apple-music, software:soundcloud, software:bandlab, software:native-instruments); image 0px vs text block 0px; software before supplements=true; filters hidden=true"
+    },
+    {
+      "row": "DF-SOFTWARE-MAIN-375",
+      "ok": true,
+      "detail": "leading software suggestions for Galaxy prompt: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"\"music\": layout and player placement.\"; meta=\"Deezer. music library. Inspiration only.\"; image loaded=true; standard width=true"
+    },
+    {
+      "row": "DF-SOFTWARE-BROWSE-375",
+      "ok": true,
+      "detail": "search music=8; shape booking=7; company Apple Music=software:apple-music; selected SoundCloud main then Audius accent role=accent; rejected BandLab shown=true; full set after one reject: 70 (63 wide + 7 narrow labelled=true); inventory=\"All 71 recovered software references: 64 wide at 1200px and up, 7 narrow below the standard\""
     },
     {
       "row": "DF-IMAGES-375",
       "ok": true,
-      "detail": "16/16 aesthetic cards load a real image (natural size > 0, not broken)"
+      "detail": "18/18 software and supplement cards load a real image (natural size > 0, not broken)"
     },
     {
       "row": "DF-WORLDS-375",
       "ok": true,
-      "detail": "16 distinct worlds shown"
+      "detail": "18 distinct cards shown"
     },
     {
       "row": "DF-WORLDS-RIGHTS-375",
       "ok": true,
-      "detail": "12 cards say Open licence, 4 say Inspiration only; all 4 software worlds say Inspiration only (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:open-workbench)"
+      "detail": "12 supplement cards say Open licence; all 6 visible software main cards are Design lane and say Inspiration only; software examples: Deezer. music library. Inspiration only. | Audius. music library. Inspiration only."
     },
     {
       "row": "DF-LANE-LABELS-375",
       "ok": true,
-      "detail": "design lane 4, inspiration lane 12; every card has a signal why line; armor label fixed (Inspiration. Armor and craft. Open licence); software lane mismatch=none"
+      "detail": "inspiration supplements 12; every supplement has a signal why line; armor label fixed (Inspiration. Armor and craft. Open licence); lane mismatch=none"
     },
     {
       "row": "DF-CHOOSE-375",
@@ -78,7 +94,7 @@
     {
       "row": "DF-REJECT-375",
       "ok": true,
-      "detail": "rejected trait from world:studio-instrument-desk; rejected list shown"
+      "detail": "rejected trait from world:starlit-landscape; rejected list shown"
     },
     {
       "row": "DF-MOTION-DEFAULT-375",
@@ -88,7 +104,7 @@
     {
       "row": "DF-MOTION-MOVES-375",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990349, 0, 0, 0.990349, 0, 4.86105) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41648)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990358, 0, 0, 0.990358, 0, 4.85878) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41639)"
     },
     {
       "row": "DF-MOTION-PAUSE-375",
@@ -123,7 +139,7 @@
     {
       "row": "DF-TRAIT-SEPARATION-375",
       "ok": true,
-      "detail": "custom colors survive choosing a new style: {\"ground\":\"#F4E9D8\",\"surface\":\"#FFFBF3\",\"ink\":\"#1C2A2E\",\"accent\":\"#C24B2A\",\"soft\":\"#5C6B6E\"}; recommended template strip=1"
+      "detail": "custom colors survive choosing a new supplement and software main: {\"ground\":\"#F4E9D8\",\"surface\":\"#FFFBF3\",\"ink\":\"#1C2A2E\",\"accent\":\"#C24B2A\",\"soft\":\"#5C6B6E\"}; recommended template strip=1; recipe main=\"Main software Apple Music web page (base)\"; supplement=\"Supplement Woven Pattern Cloth (accent)\""
     },
     {
       "row": "DF-PATH-SCRATCH-375",
@@ -158,7 +174,7 @@
     {
       "row": "DF-COLORS-SWAP-375",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8BDB9 -> #A8BDB9/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8ABBD -> #A8ABBD/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-375",
@@ -268,12 +284,12 @@
     {
       "row": "DF-SCREEN-HASHES-375",
       "ok": true,
-      "detail": "31 screenshots, 31 distinct hashes"
+      "detail": "37 screenshots, 37 distinct hashes"
     },
     {
       "row": "DF-TIME-375",
       "ok": true,
-      "detail": "beginner walk took 40s (limit 300s)"
+      "detail": "beginner walk took 84s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-375",

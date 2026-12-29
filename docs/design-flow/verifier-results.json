@@ -1,16 +1,16 @@
 {
-  "runAt": "2026-12-29T20:30:58.804Z",
-  "total": 43,
-  "passed": 43,
+  "runAt": "2026-12-29T21:09:23.721Z",
+  "total": 52,
+  "passed": 52,
   "failed": 0,
   "gateRows": {
-    "total": 100,
-    "pass": 100,
+    "total": 104,
+    "pass": 104,
     "fail": 0
   },
   "screenshotCounts": {
-    "375": 40,
-    "1440": 36
+    "375": 47,
+    "1440": 43
   },
   "results": [
     {
@@ -24,35 +24,35 @@
       "gate": "G1",
       "name": "browser loaded every image on both sizes",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "DF-IMAGES-1440=true DF-IMAGES-375=true"
     },
     {
       "gate": "G1",
       "name": "world pick, lightbox, reject and more/less work",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "DF-WORLDS / DF-CHOOSE / DF-LIGHTBOX / DF-REJECT pass on 1440 and 375"
     },
     {
       "gate": "G1",
       "name": "cards show plain rights labels; software worlds stay inspiration only",
       "ok": true,
-      "basis": "reuses gate evidence",
-      "detail": "12 cards say Open licence, 4 say Inspiration only; all 4 software worlds say Inspiration only (world:studio-instrument-desk, world:soft-notebook-pages, world:dark-precision-console, world:open-workbench)"
+      "basis": "gate reuse",
+      "detail": "12 supplement cards say Open licence; all 6 visible software main cards are Design lane and say Inspiration only; software examples: Deezer. music library. Inspiration only. | Audius. music library. Inspiration only."
     },
     {
       "gate": "G1",
-      "name": "contact sheets exist with 16 untitled real images",
+      "name": "contact sheets exist with untitled real images",
       "ok": true,
-      "basis": "reuses gate evidence",
-      "detail": "worlds-1440.png 1881575 bytes; worlds-375.png 530763 bytes; gate=true"
+      "basis": "gate reuse",
+      "detail": "worlds-1440.png 2120241 bytes; worlds-375.png 600035 bytes; gate=true"
     },
     {
       "gate": "G2",
       "name": "nine named motion families animate with real CSS keyframes",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "9 families (calm-fade, snappy-spring, pixel-step, cinematic-drift, tactile-press, playful-bounce, brutal-cut, ambient-float, data-pulse); keyframes 9 (df-fade, df-spring, df-step, df-drift, df-press, df-bounce, df-cut, df-float, df-pulse); family rules 9/9"
     },
     {
@@ -73,14 +73,14 @@
       "gate": "G2",
       "name": "a new idea defaults to calm fade and one click changes it",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "new idea starts on calm fade (shelf: Chosen, snappy says Choose; stage playing: true); one click to snappy spring checked by DF-MOTION-MOVES"
     },
     {
       "gate": "G3",
       "name": "five primary colour roles with large tiles",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "5 primary roles + line row; colour swatch height 132px; 5 role tiles with editable colour input; DF-COLORS-PROMINENT-1440=true / 375=true"
     },
     {
@@ -94,21 +94,21 @@
       "gate": "G3",
       "name": "custom template save, rename, duplicate, delete and reapply work",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "DF-COLORS-TEMPLATE + DF-COLORS-TEMPLATE-LIFECYCLE pass on both sizes; savePaletteTemplate wired in the shared selector"
     },
     {
       "gate": "G3",
       "name": "library keeps its own Palettes tab; the shared selector stays in the flow only; saved schemes stay reachable",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "PaletteStudioPanel restored on the library's own palettes tab; ColorStudio only in DesignFlow; old color/palette links land on palettes; saved schemes block wired; gate true/true"
     },
     {
       "gate": "G4",
       "name": "every category customisable with per-category custom copy",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "9 fine-tune categories; 8/8 DF-CUSTOMIZE / DF-IMAGERY / DF-MATERIAL rows (mix, imagery, material, custom copy × 2 sizes)"
     },
     {
@@ -122,28 +122,28 @@
       "gate": "G5",
       "name": "live preview: same content, four states, compare, markers, phone shape",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "8/8 DF-PROTOTYPE rows: states, compare, markers, phone × 2 sizes"
     },
     {
       "gate": "G5",
       "name": "rendered-pixel contrast measured from a screenshot",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "10 text samples measured from real pixels; 0 below threshold; GATE6-PIXELS=true"
     },
     {
       "gate": "G6",
       "name": "ten questions in order, providers before folder, reachable build screen",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "10/10 flow rows pass; DF-QUESTIONS covers the exact ten questions in order"
     },
     {
       "gate": "G6",
       "name": "beginner path (accept all, change one part, mix, lock, reject, more/less, undo, compare)",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "accept all → DF-FLOW-PLAN; more/less + reject → DF-REJECT; mix → DF-CUSTOMIZE-MIX; compare → DF-PROTOTYPE-COMPARE"
     },
     {
@@ -206,7 +206,7 @@
       "gate": "G9",
       "name": "build screen reachable after accepting the design",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "DF-FLOW-BUILD-1440/375 ok; graph nodes + provenance render on build progress (BuildFlow build-graph); a live run needs a real folder/lane and stays partial here"
     },
     {
@@ -228,14 +228,14 @@
       "name": "design flow gate has zero failures",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "100/100 rows pass, 0 failed"
+      "detail": "104/104 rows pass, 0 failed"
     },
     {
       "gate": "COMPILER",
       "name": "compiled sample has one motion, one aesthetic identity, one closest starting point, reject choice carried, no empty field and no near-black extraction",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "issues: none; rejectedChoices=[\"Painted Trade Card\",\"Tactile press\"]; lockedAxes=aesthetics:Stained Glass Glow, motion:Snappy spring, layouts:Single Task Column"
+      "detail": "issues: none; rejectedChoices=[\"Deezer web page\",\"Painted Trade Card\",\"Tactile press\"]; lockedAxes=aesthetics:Stained Glass Glow, motion:Snappy spring, layouts:Single Task Column"
     },
     {
       "gate": "COMPILER",
@@ -263,7 +263,7 @@
       "name": "screenshots exist at 1440x900 and 375x812 for every major state",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "1440: 36 shots; 375: 40 shots; missing prefixes: none; files under docs/design-flow/screens/"
+      "detail": "1440: 43 shots; 375: 47 shots; missing prefixes: none; files under docs/design-flow/screens/"
     },
     {
       "gate": "TRAITS",
@@ -304,15 +304,78 @@
       "gate": "LIBRARY",
       "name": "library Palettes tab is clean: no dot separators, no internal wording, exact numbers behind a plain Exact numbers drawer",
       "ok": true,
-      "basis": "reuses gate evidence",
+      "basis": "gate reuse",
       "detail": "source clean=true; gate rows true/true; PaletteStudioPanel: dots=false, exact numbers=true"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "71 recovered legacy software screenshots exist: 64 wide at or above 1200px and 7 narrow below standard reported separately",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "71 legacy records = 64 wide (min width 1280px) + 7 narrow (software:airbnb,software:cash-app,software:flighty,software:headspace,software:strava,software:uber,software:wise); image files missing=0, under 8 KB=0"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "all 71 legacy software references are inspiration only with exportable false and a label that matches source and image slug",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "exportable=false on all 71/71; tier inspiration-only on all; name/source/image slug match on all; example Stripe web page -> /library/stripe.jpg"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "Galaxy-like prompt ranks wide software screens first with direct signal hits, not abstract worlds, and keeps narrow screens out of the primary six",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "top six: Deezer, Apple Music, SoundCloud, BandLab, Audius, Splice; first why=\"layout and player placement\" for hit \"music\" (direct); narrow excluded from primary six"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "partial or novel prompts use closest-match why lines that name the gap and a useful trait",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "novel prompt top=Linear (direct); closest labelled count=3"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "browse and search reach the full recovered set by product shape, screen type, trait, company, mood, density, motion feeling and width",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "query music=8; shape booking=7; company Apple Music=1; mood calm=48; density airy=7; width narrow=7; width standard=64"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "gate proves leading software suggestions, why lines, card labels, browse selection, full set reachability and trait separation in a real browser",
+      "ok": true,
+      "basis": "gate reuse",
+      "detail": "leading software suggestions for Galaxy prompt: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"\"music\": layout and player placement.\"; meta=\"Deezer. music library. Inspiration only.\"; image loaded=true; standard width=true | search music=8; shape booking=7; company Apple Music=software:apple-music; selected SoundCloud main then Audius accent role=accent; rejected BandLab shown=true; full set after one reject: 70 (63 wide + 7 narrow labelled=true); inventory=\"All 71 recovered software references: 64 wide at 1200px and up, 7 narrow below the standard\""
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "text-only sourcing gaps are labelled placeholder slots with type, trait, product shape, rights rule and supply place; they never count as real options",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "3 slots, all countsAsReal=false; none in REAL_REFERENCES (83); rendered in library axes tab behind References to add later; examples: slot:music-library-app, slot:onboarding-flow, slot:mobile-native-screens"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "compiler provenance separates software main, artistic supplement and user choices; legacy screenshots stay exportable false in every sample",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "painting custom provenance tags software-main=true, artistic-supplement=true; from scratch provenance software-main=true; legacy exported-as-true count painting=0 scratch=0; exportable false present in both REFERENCE packs"
+    },
+    {
+      "gate": "SOFTWARE",
+      "name": "mutation probes catch abstract-led opening, buried software, label mismatch, palette overwrite, painting leak, forced scratch preset, unlabelled snapping and legacy image export",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "8/8 injected software-amendment defects caught: opening abstract-led, software buried outside primary lane, label mismatch, supplement overwrote locked palette, painting colour leak, from scratch forced preset, unlabelled nearest snapping, legacy image exported as asset; clean probe issues=0"
     },
     {
       "gate": "EVIDENCE-IND",
       "name": "screenshot manifest names route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row for every required state",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "76 entries; missing fields/files=0; hash mismatches=0; covers rows Row 2 labels that match pictures, Section 8 plan, provider, folder and build reachable, Recommended template and five colour selector, Row 3 phone five colours and preview, Row 4 recommended five colours, Row 4 category visuals and customization, Section 8 required state, Row 5 library Palettes tab cleanup, Row 1 and 2 opening six cards, Section 7 motion choices, Section 4 from scratch path, Row 3 mobile preview"
+      "detail": "90 entries; missing fields/files=0; hash mismatches=0; covers rows Supplement picking, lightbox and reject, Amendment row 7 plan, provider, folder and build reachable, Amendment row 5 category substance states, Recommended template and five colour selector, Row 3 phone five colours and preview, Row 4 recommended five colours, Section 8 required state, Row 6 library Palettes tab cleanup, Amendment row 1 opening: software main first, then supplements, Section 7 motion choices, Amendment row 4 from scratch path, no preset required, Amendment row 2 browse and search over recovered software, Amendment row 3 software main plus painting supplement with custom palette, Amendment row 1 card labels and rights tiers, Row 3 mobile preview"
     }
   ]
 }

@@ -384,7 +384,7 @@
       "id": "style.pack",
       "kind": "design",
       "label": "Style pack",
-      "value": "Soft Notebook Pages: Composed from Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles real:legacy:notion role base -> layout/navigation/density/components/interaction/motion feel; real:met:nadar-theophile-gautier role undefined -> mood/texture/composition/brushwork/type feel/material feel; custom values aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; style-traits: Soft Notebook Pages: style traits only, no colours. [reference-led]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none; optional recommended starting template, not forced [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Soft Notebook Pages. Not one canonical aesthetic.",
+      "value": "Apple Music web page: Composed from Apple Music web page 40%, Soft Notebook Pages 25%, Snappy spring 20%, Five-color scheme 15%; reference roles real:legacy:notion role base -> layout/navigation/density/components/interaction/motion feel; real:legacy:apple-music role base -> layout/navigation/density/components; custom values software-main: Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; style-traits: Soft Notebook Pages: style traits only, no colours. Source: artistic supplement. [supplement]; specific-choices: Source: user choices. Colours: Soft Notebook Pages palette; motion: Snappy spring; picture: Watercolour night wash; type/layout/material/effects: Layout, Material, Copy voice. [user-edit]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none; optional recommended starting template, not forced [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Closest canonical starting suggestion only: Soft Notebook Pages. Not one canonical aesthetic.",
       "source": "default",
       "evidence": [],
       "packRule": "default-clean:aesthetic",
@@ -468,7 +468,7 @@
       "id": "style.rendering",
       "kind": "design",
       "label": "Rendering and material",
-      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Soft Notebook Pages (aesthetics:calm-booking) — Quiet schedule cards on warm paper with one low-saturation accent and plenty of breathing room. Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Soft Notebook Pages 65%, Snappy spring 20%, Five-color scheme 15%; reference roles: real:legacy:notion role base -> layout/navigation/density/components/interaction/motion feel; real:met:nadar-theophile-gautier role undefined -> mood/texture/composition/brushwork/type feel/material feel; custom values: aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; style-traits: Soft Notebook Pages: style traits only, no colours. [reference-led]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none; optional recommended starting template, not forced [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Rejected choices: Painted Trade Card, Tactile press. Soft Notebook Pages is a closest starting point only; style traits only, colours and other parts stay as chosen. Nearest canonical packs are suggestions only, not the project aesthetic. Custom material value: Paper Grain (materials:paper-grain) (not replaced by a preset). Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+      "value": "Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px. Aesthetic selection: Soft Notebook Pages (aesthetics:calm-booking) — Quiet schedule cards on warm paper with one low-saturation accent and plenty of breathing room. Custom composition (section 16): origin reference-led via reference-led + hand-edited; weighted influences: Apple Music web page 40%, Soft Notebook Pages 25%, Snappy spring 20%, Five-color scheme 15%; reference roles: real:legacy:notion role base -> layout/navigation/density/components/interaction/motion feel; real:legacy:apple-music role base -> layout/navigation/density/components; custom values: software-main: Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported) [reference-led]; style-traits: Soft Notebook Pages: style traits only, no colours. Source: artistic supplement. [supplement]; specific-choices: Source: user choices. Colours: Soft Notebook Pages palette; motion: Snappy spring; picture: Watercolour night wash; type/layout/material/effects: Layout, Material, Copy voice. [user-edit]; motion: Snappy spring at 80%. Motion only. [user-edit]; imagery: Watercolour night wash (imagery:real:cross-landscape-with-stars; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Soft Notebook Pages palette; locked roles: none; optional recommended starting template, not forced [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F5F0 [preset]; colour-surface: #FFFFFF [preset]; colour-ink: #23211D [preset]; colour-soft: #615D55 [preset]; colour-accent: #8A3A5C [preset]; colour-line: #DED9CE [preset]; copyVoice: Warm and plain, like a friend [custom]; sound-ban: coin-arcade [user-edit]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [locked] [user-edit]; material: Paper Grain (materials:paper-grain) [library]. Rejected choices: Deezer web page, Painted Trade Card, Tactile press. Soft Notebook Pages is a closest starting point only; style traits only, colours and other parts stay as chosen. Nearest canonical packs are suggestions only, not the project aesthetic. Custom material value: Paper Grain (materials:paper-grain) (not replaced by a preset). Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
       "source": "default",
       "evidence": [],
       "packRule": "default-clean:rendering",
@@ -1464,40 +1464,54 @@
       "role":"base",
       "exportable": false,
       "rightsClass": "commercial-screenshot"
+    },
+    {
+      "id": "real:legacy:apple-music",
+      "name": "Apple Music web page",
+      "role":"base",
+      "exportable": false,
+      "rightsClass": "commercial-screenshot"
     }
   ],
   "referenceComposition": {
     "fields": {
       "colour": [
-        "Notion web page: palette anchors #FFFFFF / #000000 / #5C5C5C / #7B2D8E / #242424"
+        "Notion web page: palette anchors #FFFFFF / #5C5C5C / #7B2D8E / #242424",
+        "Apple Music web page: palette anchors #FFFFFF / #5C5C5C / #7B2D8E / #242424"
       ],
       "type": [
-        "Notion web page: Die Grotesk display at 72px with NotionInter body at 18px"
+        "Notion web page: Die Grotesk display at 72px with NotionInter body at 18px",
+        "Apple Music web page: -apple-system display at 34px with -apple-system body at 14px"
       ],
       "layout": [
-        "Notion web page: Editorial hero with product blocks and calm spacing"
+        "Notion web page: Editorial hero with product blocks and calm spacing",
+        "Apple Music web page: Clean editorial music page with album cards and play button"
       ],
       "material": [
-        "Notion web page: flat web surfaces, 24px corners, 44px buttons"
+        "Notion web page: flat web surfaces, 24px corners, 44px buttons",
+        "Apple Music web page: flat web surfaces, 8px corners, 36px buttons"
       ],
       "motion": [
-        "Notion web page: none measured beyond the page styles; none"
+        "Notion web page: none measured beyond the page styles; none",
+        "Apple Music web page: none measured beyond the page styles; none"
       ],
       "mood": [
-        "Notion web page: "
+        "Notion web page: ",
+        "Apple Music web page: "
       ],
       "mechanics": [
-        "Notion web page: Hero, feature blocks, template gallery, logos — Editorial hero with product blocks and calm spacing"
+        "Notion web page: Hero, feature blocks, template gallery, logos — Editorial hero with product blocks and calm spacing",
+        "Apple Music web page: Album cards, play button, charts, nav rail — Clean editorial music page with album cards and play button"
       ]
     },
     "weights": {
-      "real:legacy:notion": 1
+      "real:legacy:notion": 1,
+      "real:legacy:apple-music": 1
     },
     "reject": [],
     "avoid": [],
     "tokens": [
       "ground: #FFFFFF",
-      "ink: #000000",
       "soft: #5C5C5C",
       "accent: #7B2D8E",
       "line: #242424",
@@ -1537,8 +1551,12 @@
     "creationPath": "reference-led + hand-edited",
     "influences": [
       {
+        "name": "Apple Music web page",
+        "weight": 0.4
+      },
+      {
         "name": "Soft Notebook Pages",
-        "weight": 0.65
+        "weight": 0.25
       },
       {
         "name": "Snappy spring",
@@ -1563,18 +1581,22 @@
         ]
       },
       {
-        "referenceId": "real:met:nadar-theophile-gautier",
+        "referenceId": "real:legacy:apple-music",
+        "role":"base",
         "fields": [
-          "mood",
-          "texture",
-          "composition",
-          "brushwork",
-          "type feel",
-          "material feel"
+          "layout",
+          "navigation",
+          "density",
+          "components"
         ]
       }
     ],
     "customValues": [
+      {
+        "axis": "software-main",
+        "value": "Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion.",
+        "provenance": "software-main"
+      },
       {
         "axis": "aesthetic-world",
         "value": "Soft Notebook Pages (from real reference real:legacy:notion, Software, inspiration only, never exported)",
@@ -1582,8 +1604,13 @@
       },
       {
         "axis": "style-traits",
-        "value": "Soft Notebook Pages: style traits only, no colours.",
-        "provenance": "reference-led"
+        "value": "Soft Notebook Pages: style traits only, no colours. Source: artistic supplement.",
+        "provenance": "supplement"
+      },
+      {
+        "axis": "specific-choices",
+        "value": "Source: user choices. Colours: Soft Notebook Pages palette; motion: Snappy spring; picture: Watercolour night wash; type/layout/material/effects: Layout, Material, Copy voice.",
+        "provenance": "user-edit"
       },
       {
         "axis": "motion",
@@ -1662,6 +1689,7 @@
       }
     ],
     "rejectedChoices": [
+      "Deezer web page",
       "Painted Trade Card",
       "Tactile press"
     ],
@@ -1670,8 +1698,10 @@
     "provenance": [
       "design-flow",
       "path:recommended",
+      "software-main:apple-music:base",
+      "artistic-supplement:world:soft-notebook-pages:base",
       "reference:real:legacy:notion:base",
-      "reference:real:met:nadar-theophile-gautier:undefined",
+      "reference:real:legacy:apple-music:base",
       "motion:snappy-spring:full",
       "palette:aesthetic"
     ]
@@ -1954,6 +1984,6 @@
       ]
     }
   },
-  "architectureHash": "b432b7a49ea6acee",
-  "promptHash": "360dc5b787e83189"
+  "architectureHash": "88e7f48b943f31ac",
+  "promptHash": "717bb33733e3c334"
 }

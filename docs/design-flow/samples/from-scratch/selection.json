@@ -48,6 +48,11 @@
     },
     "categoryLocks": [],
     "categoryBans": {},
+    "designReferenceId": "software:soundcloud",
+    "designReferenceRole": "base",
+    "softwareChosen": true,
+    "softwareLocked": false,
+    "softwareRejected": [],
     "excludedTraits": [
       "Painted Trade Card"
     ],
@@ -56,7 +61,6 @@
     "colorSourceLabel": "Started from scratch: your colors",
     "fromScratch": true,
     "scratchWorldChosen": false,
-    "designReferenceRole": "blank",
     "lockedAesthetics": []
   },
   "patch": {
@@ -86,7 +90,12 @@
         "locked": false
       }
     ],
-    "referenceSelections": [],
+    "referenceSelections": [
+      {
+        "id": "real:legacy:soundcloud",
+        "role": "base"
+      }
+    ],
     "palette": {
       "colors": {
         "ground": "#F7F6F2",
@@ -105,20 +114,36 @@
       "creationPath": "from-scratch + hand-edited",
       "influences": [
         {
-          "name": "Your own choices from scratch",
-          "weight": 0.65
+          "name": "SoundCloud web page",
+          "weight": 0.4
         },
         {
           "name": "Calm fade",
           "weight": 0.2
         },
         {
-          "name": "Your colour scheme",
-          "weight": 0.15
+          "name": "Five-color scheme",
+          "weight": 0.4
         }
       ],
-      "referenceTraitAssignments": [],
+      "referenceTraitAssignments": [
+        {
+          "referenceId": "real:legacy:soundcloud",
+          "role": "base",
+          "fields": [
+            "layout",
+            "navigation",
+            "density",
+            "components"
+          ]
+        }
+      ],
       "customValues": [
+        {
+          "axis": "software-main",
+          "value": "SoundCloud web page (real:legacy:soundcloud; SoundCloud; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion.",
+          "provenance": "software-main"
+        },
         {
           "axis": "aesthetic-world",
           "value": "From scratch: no preset world chosen; every part picked by the user",
@@ -126,7 +151,12 @@
         },
         {
           "axis": "style-traits",
-          "value": "None forced. The user selects each part.",
+          "value": "None chosen. The supplement is optional.",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "specific-choices",
+          "value": "Source: user choices. Colours: Started from scratch: your colors; motion: Calm fade; picture: Iridescent glass still; type/layout/material/effects: Layout, Copy voice.",
           "provenance": "user-edit"
         },
         {
@@ -204,6 +234,8 @@
       "provenance": [
         "design-flow",
         "path:from-scratch",
+        "software-main:soundcloud:base",
+        "reference:real:legacy:soundcloud:base",
         "motion:calm-fade:full",
         "palette:custom"
       ]

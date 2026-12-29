@@ -56,6 +56,13 @@
         "coin-arcade"
       ]
     },
+    "designReferenceId": "software:apple-music",
+    "designReferenceRole": "base",
+    "softwareChosen": true,
+    "softwareLocked": true,
+    "softwareRejected": [
+      "software:deezer"
+    ],
     "excludedTraits": [
       "Painted Trade Card"
     ],
@@ -110,7 +117,8 @@
         "role": "base"
       },
       {
-        "id": "real:met:nadar-theophile-gautier"
+        "id": "real:legacy:apple-music",
+        "role": "base"
       }
     ],
     "palette": {
@@ -133,8 +141,12 @@
       "creationPath": "reference-led + hand-edited",
       "influences": [
         {
+          "name": "Apple Music web page",
+          "weight": 0.4
+        },
+        {
           "name": "Stained Glass Glow",
-          "weight": 0.65
+          "weight": 0.25
         },
         {
           "name": "Snappy spring",
@@ -159,18 +171,22 @@
           ]
         },
         {
-          "referenceId": "real:met:nadar-theophile-gautier",
+          "referenceId": "real:legacy:apple-music",
+          "role": "base",
           "fields": [
-            "mood",
-            "texture",
-            "composition",
-            "brushwork",
-            "type feel",
-            "material feel"
+            "layout",
+            "navigation",
+            "density",
+            "components"
           ]
         }
       ],
       "customValues": [
+        {
+          "axis": "software-main",
+          "value": "Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion.",
+          "provenance": "software-main"
+        },
         {
           "axis": "aesthetic-world",
           "value": "Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, open licence, exportable)",
@@ -178,8 +194,13 @@
         },
         {
           "axis": "style-traits",
-          "value": "Stained Glass Glow: style traits only, no colours.",
-          "provenance": "reference-led"
+          "value": "Stained Glass Glow: style traits only, no colours. Source: artistic supplement.",
+          "provenance": "supplement"
+        },
+        {
+          "axis": "specific-choices",
+          "value": "Source: user choices. Colours: Evening Glass (Yours); motion: Snappy spring; picture: Leaded stained glass; type/layout/material/effects: Layout, Material, Copy voice.",
+          "provenance": "user-edit"
         },
         {
           "axis": "motion",
@@ -263,6 +284,7 @@
         }
       ],
       "rejectedChoices": [
+        "Deezer web page",
         "Painted Trade Card",
         "Tactile press"
       ],
@@ -272,8 +294,10 @@
       "provenance": [
         "design-flow",
         "path:recommended",
+        "software-main:apple-music:base",
+        "artistic-supplement:world:stained-glass-glow:base",
         "reference:real:met:cottier-stained-glass-window:base",
-        "reference:real:met:nadar-theophile-gautier:undefined",
+        "reference:real:legacy:apple-music:base",
         "motion:snappy-spring:full",
         "palette:template",
         "template:Evening Glass"

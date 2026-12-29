@@ -56,14 +56,19 @@
         "coin-arcade"
       ]
     },
+    "designReferenceId": "software:apple-music",
+    "designReferenceRole": "base",
+    "softwareChosen": true,
+    "softwareLocked": true,
+    "softwareRejected": [
+      "software:deezer"
+    ],
     "excludedTraits": [
       "Painted Trade Card"
     ],
     "templateName": "",
     "colorSource": "custom",
-    "colorSourceLabel": "Hand-picked colors",
-    "designReferenceId": "world:studio-instrument-desk",
-    "designReferenceRole": "base"
+    "colorSourceLabel": "Hand-picked colors"
   },
   "patch": {
     "librarySelections": [
@@ -112,7 +117,7 @@
         "role": "base"
       },
       {
-        "id": "real:legacy:native-instruments",
+        "id": "real:legacy:apple-music",
         "role": "base"
       }
     ],
@@ -136,8 +141,12 @@
       "creationPath": "reference-led + hand-edited",
       "influences": [
         {
+          "name": "Apple Music web page",
+          "weight": 0.4
+        },
+        {
           "name": "Woven Pattern Cloth",
-          "weight": 0.65
+          "weight": 0.25
         },
         {
           "name": "Snappy spring",
@@ -162,19 +171,22 @@
           ]
         },
         {
-          "referenceId": "real:legacy:native-instruments",
+          "referenceId": "real:legacy:apple-music",
           "role": "base",
           "fields": [
             "layout",
             "navigation",
             "density",
-            "components",
-            "interaction",
-            "motion feel"
+            "components"
           ]
         }
       ],
       "customValues": [
+        {
+          "axis": "software-main",
+          "value": "Apple Music web page (real:legacy:apple-music; Apple Music; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion.",
+          "provenance": "software-main"
+        },
         {
           "axis": "aesthetic-world",
           "value": "Woven Pattern Cloth (from real reference real:met:hanging-simulated-silk-textile, Textile, open licence, exportable)",
@@ -182,8 +194,13 @@
         },
         {
           "axis": "style-traits",
-          "value": "Woven Pattern Cloth: style traits only, no colours.",
-          "provenance": "reference-led"
+          "value": "Woven Pattern Cloth: style traits only, no colours. Source: artistic supplement.",
+          "provenance": "supplement"
+        },
+        {
+          "axis": "specific-choices",
+          "value": "Source: user choices. Colours: Hand-picked colors; motion: Snappy spring; picture: Woven repeat pattern; type/layout/material/effects: Layout, Material, Copy voice.",
+          "provenance": "user-edit"
         },
         {
           "axis": "motion",
@@ -262,6 +279,7 @@
         }
       ],
       "rejectedChoices": [
+        "Deezer web page",
         "Painted Trade Card",
         "Tactile press"
       ],
@@ -270,8 +288,10 @@
       "provenance": [
         "design-flow",
         "path:recommended",
+        "software-main:apple-music:base",
+        "artistic-supplement:world:woven-pattern-cloth:base",
         "reference:real:met:hanging-simulated-silk-textile:base",
-        "reference:real:legacy:native-instruments:base",
+        "reference:real:legacy:apple-music:base",
         "motion:snappy-spring:full",
         "palette:custom"
       ]

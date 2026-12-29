@@ -58,40 +58,40 @@
       "imageHash": "7e3c519d819c8050b1db8c7067db4950492136a101c64c96aa7ad7bc949eaec2"
     },
     {
-      "id": "real:legacy:native-instruments",
-      "name": "Native Instruments web page",
+      "id": "real:legacy:apple-music",
+      "name": "Apple Music web page",
       "role": "base",
-      "sourceName": "Native Instruments",
-      "sourceUrl": "https://www.native-instruments.com/en/catalog/",
+      "sourceName": "Apple Music",
+      "sourceUrl": "https://music.apple.com",
       "acquisitionDate": "2026-12-25",
       "rightsClass": "commercial-screenshot",
       "rightsStatus": "internal-only",
       "exportable": false,
       "licence": "Screenshot of a public web page. Inspiration and trait picking only. Never exported.",
       "allowedUse": "Internal inspiration only; trait notes and source link only, never export the image",
-      "attribution": "Native Instruments public web page, captured 2026-12-25. Shown for trait study only.",
+      "attribution": "Apple Music public web page, captured 2026-12-25. Shown for trait study only.",
       "expiryNote": "No expiry; page content can change. Trait notes recorded on 2026-12-25.",
-      "traitToTake": "Hardware and software catalogue with dark product panels; Music production tools with instrument photos and plain labels.",
+      "traitToTake": "Clean editorial music page with album cards and play button; Music catalogue with album art and one play action.",
       "tokens": [
         "ground: #FFFFFF",
-        "ink: #161819",
-        "soft: #6A6B6C",
+        "ink: #000000",
+        "soft: #5C5C5C",
         "accent: #7B2D8E",
-        "line: #373839",
+        "line: #242424",
         "medium: commercial web page screenshot",
         "era: captured 2026-12-25",
         "tier: inspiration only",
         "licence: Screenshot of a public web page. Inspiration and trait picking only. Never exported."
       ],
       "doAdapt": [
-        "Hardware and software catalogue with dark product panels",
-        "Component set: Product hero, instrument cards, spec tabs, shop CTA"
+        "Clean editorial music page with album cards and play button",
+        "Component set: Album cards, play button, charts, nav rail"
       ],
       "doNot": [
-        "Do not copy the Native Instruments name, logo, copy or brand identity",
+        "Do not copy the Apple Music name, logo, copy or brand identity",
         "Do not export this screenshot into a builder pack; trait notes only"
       ],
-      "imageHash": "0aff46b5b15510b188a72768360b92c9a57ceb9a63eabed0a4e632611115759c"
+      "imageHash": "8da54d6ba14a06607ae0de8bda151548169c824690c0003b5418dd6aa15c8e28"
     }
   ],
   "files": [

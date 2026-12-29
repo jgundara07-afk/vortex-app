@@ -6,7 +6,7 @@ Product: Galaxy Library (explicit)
 Style pack: default-clean v1 — default-clean style pack (labelled default; no explicit style pack matched, following your picks)
 
 ## Aesthetic
-Your own choices from scratch. Composed from Your own choices from scratch 65%, Calm fade 20%, Your colour scheme 15%; reference roles none; custom values aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None forced. The user selects each part. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Closest canonical starting suggestion only: Default clean look from your picks (Galaxy Night). Not one canonical aesthetic.
+SoundCloud web page. Composed from SoundCloud web page 40%, Calm fade 20%, Five-color scheme 40%; reference roles real:legacy:soundcloud role base -> layout/navigation/density/components; custom values software-main: SoundCloud web page (real:legacy:soundcloud; SoundCloud; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None chosen. The supplement is optional. [user-edit]; specific-choices: Source: user choices. Colours: Started from scratch: your colors; motion: Calm fade; picture: Iridescent glass still; type/layout/material/effects: Layout, Copy voice. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Closest canonical starting suggestion only: Default clean look from your picks (Galaxy Night). Not one canonical aesthetic.
 
 ## Palette tokens
 - `--ground: #F7F6F2` — ground (custom hex)
@@ -42,7 +42,7 @@ Your own choices from scratch. Composed from Your own choices from scratch 65%, 
 
 ## Rendering and material
 - Crisp text and borders; no blur, no image distortion, no horizontal scroll at 375px.
-- Custom composition (section 16): origin from-scratch via from-scratch + hand-edited; weighted influences: Your own choices from scratch 65%, Calm fade 20%, Your colour scheme 15%; reference roles: none; custom values: aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None forced. The user selects each part. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Rejected choices: Painted Trade Card, Tactile press. No preset: composed from your own choices. Nothing was snapped to a preset. Nearest canonical packs are suggestions only, not the project aesthetic.
+- Custom composition (section 16): origin from-scratch via from-scratch + hand-edited; weighted influences: SoundCloud web page 40%, Calm fade 20%, Five-color scheme 40%; reference roles: real:legacy:soundcloud role base -> layout/navigation/density/components; custom values: software-main: SoundCloud web page (real:legacy:soundcloud; SoundCloud; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world: From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits: None chosen. The supplement is optional. [user-edit]; specific-choices: Source: user choices. Colours: Started from scratch: your colors; motion: Calm fade; picture: Iridescent glass still; type/layout/material/effects: Layout, Copy voice. [user-edit]; motion: Calm fade at 50%. Motion only. [user-edit]; imagery: Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance: Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks: none [user-edit]; colour-ground: #F7F6F2 [user-edit]; colour-surface: #FFFFFF [user-edit]; colour-ink: #1E1E1E [user-edit]; colour-soft: #595959 [user-edit]; colour-accent: #2F5D8A [user-edit]; colour-line: #D8D6D0 [user-edit]; copyVoice: Plain and kind [custom]; reject: Painted Trade Card [user-edit]; layout: Single Task Column (layouts:single-task) [library]. Rejected choices: Painted Trade Card, Tactile press. No preset: composed from your own choices. Nothing was snapped to a preset. Nearest canonical packs are suggestions only, not the project aesthetic.
 - Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.
 
 ## Effects
@@ -66,17 +66,31 @@ Your own choices from scratch. Composed from Your own choices from scratch 65%, 
 - Calm fade (motion:quick-fade, motion, locked): Calm fade at 50%: duration: 250ms; easing: cubic-bezier(0.22, 0.61, 0.36, 1); distance: 8px; stagger: 40ms; trigger: screen mount and list refresh; interruption: finish current fade, then start the next from current opacity; reduced-motion: No motion; swap content instantly with a 1px focus ring change.; property: transform, opacity. Used for Screen entry, list refresh, dialog open. Motion only: type, layout, material and colours stay as chosen. Banned: Never loop on idle content; never fade text during typing..
 - Single Task Column (layouts:single-task, layouts, selected): One centred column holds a single task with one primary action and no side rail.
 
+## Reference selections and roles
+- SoundCloud web page (real:legacy:soundcloud) — role base; commercial-screenshot; inspiration only
+
+### Reference composition (section 16)
+- colour: SoundCloud web page: palette anchors #FFFFFF / #AAAAAA / #A855F7 / #FFFFFF
+- type: SoundCloud web page: Söhne display at 28px with Söhne body at 19px
+- layout: SoundCloud web page: Waveform player above track list and artist card
+- material: SoundCloud web page: flat web surfaces, 24px corners, 36px buttons
+- motion: SoundCloud web page: none measured beyond the page styles; none
+- mechanics: SoundCloud web page: Waveform, play control, track row, artist header — Waveform player above track list and artist card
+- role weights: real:legacy:soundcloud=1
+- rejected: none
+- preset identity required: no; roles compose traits; adapt, never clone.
+
 ## Locked axes
 - motion: Calm fade (motion:quick-fade) — replace via replace:locked-motion
 
 ## Custom composition (section 16)
 - origin: from-scratch via from-scratch + hand-edited
-- weighted influences: Your own choices from scratch (65%), Calm fade (20%), Your colour scheme (15%)
-- reference roles: none
-- custom values: aesthetic-world = From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits = None forced. The user selects each part. [user-edit]; motion = Calm fade at 50%. Motion only. [user-edit]; imagery = Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance = Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks = none [user-edit]; colour-ground = #F7F6F2 [user-edit]; colour-surface = #FFFFFF [user-edit]; colour-ink = #1E1E1E [user-edit]; colour-soft = #595959 [user-edit]; colour-accent = #2F5D8A [user-edit]; colour-line = #D8D6D0 [user-edit]; copyVoice = Plain and kind [custom]; reject = Painted Trade Card [user-edit]; layout = Single Task Column (layouts:single-task) [library]
+- weighted influences: SoundCloud web page (40%), Calm fade (20%), Five-color scheme (40%)
+- reference roles: real:legacy:soundcloud = base -> layout/navigation/density/components
+- custom values: software-main = SoundCloud web page (real:legacy:soundcloud; SoundCloud; Wide screenshot, 1280px; inspiration only, exportable false). Character: layout and player placement. Source: software main suggestion. [software-main]; aesthetic-world = From scratch: no preset world chosen; every part picked by the user [user-edit]; style-traits = None chosen. The supplement is optional. [user-edit]; specific-choices = Source: user choices. Colours: Started from scratch: your colors; motion: Calm fade; picture: Iridescent glass still; type/layout/material/effects: Layout, Copy voice. [user-edit]; motion = Calm fade at 50%. Motion only. [user-edit]; imagery = Iridescent glass still (imagery:real:tiffany-favrile-vase; CC0 1.0 (The Met Open Access, public domain)) [user-edit]; palette-provenance = Started from scratch: your colors; locked roles: none; colours are the user's own, style adds none [user-edit]; palette-locks = none [user-edit]; colour-ground = #F7F6F2 [user-edit]; colour-surface = #FFFFFF [user-edit]; colour-ink = #1E1E1E [user-edit]; colour-soft = #595959 [user-edit]; colour-accent = #2F5D8A [user-edit]; colour-line = #D8D6D0 [user-edit]; copyVoice = Plain and kind [custom]; reject = Painted Trade Card [user-edit]; layout = Single Task Column (layouts:single-task) [library]
 - closest starting point: No preset: composed from your own choices. Nothing was snapped to a preset.
 - rejected choices: Painted Trade Card, Tactile press
-- provenance: design-flow, path:from-scratch, motion:calm-fade:full, palette:custom
+- provenance: design-flow, path:from-scratch, software-main:soundcloud:base, reference:real:legacy:soundcloud:base, motion:calm-fade:full, palette:custom
 
 ## Asset pipeline
 - No raster art required. Any icons use one family and one stroke weight.
@@ -102,7 +116,7 @@ Your own choices from scratch. Composed from Your own choices from scratch 65%, 
 - Layout, material and motion: labelled default-clean rules.
 
 ## Provenance
-- style.pack: Your own choices from scratch: Composed from Your own choices from scratch 65%, Calm fade 20%, Your colour scheme 15%; reference roles none;… [default, default-clean:aesthetic]
+- style.pack: SoundCloud web page: Composed from SoundCloud web page 40%, Calm fade 20%, Five-color scheme 40%; reference roles real:legacy:soundcloud rol… [default, default-clean:aesthetic]
 - style.tokens: ground #F7F6F2, surface #FFFFFF, ink #1E1E1E, soft #595959, accent #2F5D8A, line #D8D6D0 [default, default-clean:tokens]
 - style.contrast: ink on ground 15.42:1; ink on surface 16.67:1; soft on surface 7.00:1; accent on ground 6.36:1 [default, default-clean:contrast]
 - style.typography: Display: Space Grotesk (Check the font licence before shipping); Label: IBM Plex Mono, monospace (Check the font licence before shipping); B… [default, default-clean:typography]
