@@ -1,0 +1,20 @@
+R3 Lane C fail-first evidence (lane/r3-c off 2fb77c9)
+
+E2E attempt: `timeout 60s npm run test:e2e` -> exit 1, 18 failed / 0 passed.
+Every failure is at browser launch; no page opened. Chromium:
+`libglib-2.0.so.0: cannot open shared object file`; Firefox executable missing;
+WebKit also fails launch. Label: NOT RUN in this VM, never passed.
+
+Pixel-contrast oracle before CSS fix:
+R3 PIXEL CONTRAST FAIL — screenshots 6, text boxes 72, failures 4,
+min ratios Safe:4.98 Bold:1.29 Wild:1.17; synthetic low contrast rejected false.
+FAIL 1440x900 Bold "Beard trim · 30 min · $28" 1.29
+FAIL 1440x900 Wild "Beard trim · 30 min · $28" 1.17
+FAIL 375x812 Bold "Beard trim · 30 min · $28" 1.29
+FAIL 375x812 Wild "Beard trim · 30 min · $28" 1.17
+Cause: `.s5-card p { color: #e9e2d8; }` overrode inherited preview ink on the prompt.
+Fix: `.s5-preview .s5-preview__prompt { color: inherit; }`.
+After fix:
+R3 PIXEL CONTRAST PASS — screenshots 6, text boxes 72, failures 0,
+min ratios Safe:4.98 Bold:5.91 Wild:5.5; synthetic low contrast rejected true
+(low probe 1.26 fails, high probe 21 passes).
