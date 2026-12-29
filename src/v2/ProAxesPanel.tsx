@@ -7,6 +7,7 @@ import {
   createProAxesState,
   proAxisOptions,
   proAxisPreview,
+  proAxisTraitFailures,
   repairProConflict,
   resetAllProAxes,
   resetProAxis,
@@ -28,7 +29,7 @@ export default function ProAxesPanel({ onApply }: { onApply?: (selections: Desig
   const options = useMemo(() => proAxisOptions(axis, query), [axis, query]);
   const v = preview.visual;
   const previewStyle: CSSProperties = {
-    background: v.background,
+    background: preview.trait.key === 'material:frosted-glass' ? `linear-gradient(135deg, ${v.accent} 0%, ${v.background} 55%, ${v.surface} 100%)` : v.background,
     color: v.ink,
     fontFamily: v.fontFamily,
     borderColor: v.ink,
@@ -36,6 +37,13 @@ export default function ProAxesPanel({ onApply }: { onApply?: (selections: Desig
     borderWidth: v.borderWidth,
     borderRadius: v.radius,
   };
+  const trait = preview.trait;
+  const traitStyle: CSSProperties = {
+    ...(trait.backdropFilter ? { backdropFilter: trait.backdropFilter, WebkitBackdropFilter: trait.backdropFilter } : {}),
+    ...(trait.highlight ? { background: 'linear-gradient(135deg, rgba(255,255,255,0.62), rgba(255,255,255,0.12))', borderColor: trait.highlight, boxShadow: `inset 0 1px 0 ${trait.highlight}` } : {}),
+    ...(trait.shadow ? { boxShadow: trait.shadow } : {}),
+  };
+  const traitFailures = proAxisTraitFailures(preview);
   return (
     <section className="s6-pro" data-testid="pro-axes-panel" data-axis-active={axis}>
       <div className="s6-pro__head">
@@ -52,6 +60,20 @@ export default function ProAxesPanel({ onApply }: { onApply?: (selections: Desig
       <div className="s6-pro__grid">
         <div className="s6-pro__preview" style={previewStyle} data-testid="pro-axis-preview" data-axis-preview={axis} data-archetype={preview.archetype} data-option-id={preview.optionId}>
           <div className="s6-pro__preview-top"><strong>{preview.content.productTitle}</strong><span>{axis} · {preview.archetype}</span></div>
+          <div className={`s6-pro__trait s6-pro__trait--${axis}`} data-testid="pro-axis-trait" data-trait-axis={trait.axis} data-trait-key={trait.key} data-trait-signature={trait.signature} data-surface-opacity={trait.surfaceOpacity ?? 1} style={{ ...traitStyle, backgroundColor: `${v.surface}${trait.surfaceOpacity !== undefined && trait.surfaceOpacity < 1 ? '8c' : ''}` }} aria-label={`Trait preview: ${trait.signature}`} data-trait-failures={traitFailures.length}>
+            <span className="s6-pro__trait-label">{trait.label}</span>
+            {trait.waveformBars ? <span className="s6-pro__waveform" aria-hidden="true">{Array.from({ length: trait.waveformBars }, (_, index) => <i key={index} style={{ height: `${8 + ((index * 7) % 18)}px` }} />)}</span> : null}
+            {trait.motionMs ? <span className="s6-pro__motion-track" aria-hidden="true"><i style={{ animationDuration: `${trait.motionMs}ms` }} /></span> : null}
+            {trait.gridColumns ? <span className="s6-pro__grid-preview" aria-hidden="true">{Array.from({ length: trait.gridColumns }, (_, index) => <i key={index} />)}</span> : null}
+            {trait.sample && axis === 'typography' ? <span className="s6-pro__specimen" style={{ fontFamily: v.fontFamily }}>{trait.sample}</span> : null}
+            {trait.icon ? <span className={`s6-pro__motif s6-pro__motif--${trait.icon}`} aria-hidden="true">{axis === 'imagery' ? '◆' : '●'}</span> : null}
+            {trait.shape ? <span className={`s6-pro__shell s6-pro__shell--${trait.shape}`} aria-hidden="true">{preview.content.cta}</span> : null}
+            {trait.focusRing ? <span className="s6-pro__focus-ring" aria-hidden="true">Focus</span> : null}
+            {trait.packageBadge ? <span className="s6-pro__package-badge" aria-hidden="true">npm pack</span> : null}
+            {trait.frame ? <span className="s6-pro__reference-frame" aria-hidden="true">ref · {trait.frame}</span> : null}
+            {trait.sample && axis !== 'typography' ? <span className="s6-pro__sample">{trait.sample}</span> : null}
+            <span className="s0-meta s6-pro__trait-note">{trait.effect}</span>
+          </div>
           <div className="s6-pro__screen" style={{ background: '#ffffff', color: v.ink }}>
             <span className="s0-meta" style={{ color: v.ink }}>{preview.content.screenTitle}</span>
             <strong>{preview.content.prompt}</strong>

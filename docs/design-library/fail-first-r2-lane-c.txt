@@ -1,0 +1,21 @@
+# R2 Lane C fail-first
+Baseline 5dbed47, tests/r2-lane-c-pro.test.ts before P1-6/P1-5 implementation.
+
+   × R2 P1-6 Pro axis preview traits > Frosted Glass renders as frosted glass: blur, translucency and highlight edge, not a generic card 31ms
+   × R2 P1-6 Pro axis preview traits > every one of the 14 Pro axes previews its own trait recognizably on its named archetype 1ms
+   × R2 P1-6 Pro axis preview traits > mutation: replacing a preview with a generic card fails the trait assertion 1ms
+   × R2 P1-6 Pro axis preview traits > Pro panel renders the trait element with its key and frosted visual style hooks 8ms
+   × R2 P1-5 Pro density: counts and axis detail behind details > Pro panel keeps edit preview/search/lock/reset/repair visible and puts counts/axis detail in a details block 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/r2-lane-c-pro.test.ts > R2 P1-6 Pro axis preview traits > Frosted Glass renders as frosted glass: blur, translucency and highlight edge, not a generic card
+TypeError: Cannot read properties of undefined (reading 'key')
+ FAIL  tests/r2-lane-c-pro.test.ts > R2 P1-6 Pro axis preview traits > every one of the 14 Pro axes previews its own trait recognizably on its named archetype
+TypeError: Cannot read properties of undefined (reading 'axis')
+ FAIL  tests/r2-lane-c-pro.test.ts > R2 P1-6 Pro axis preview traits > mutation: replacing a preview with a generic card fails the trait assertion
+TypeError: proAxisTraitFailures is not a function
+ FAIL  tests/r2-lane-c-pro.test.ts > R2 P1-6 Pro axis preview traits > Pro panel renders the trait element with its key and frosted visual style hooks
+AssertionError: expected '// Slice 6 Pro axis editor: every one…' to contain 'data-testid="pro-axis-trait"'
+ FAIL  tests/r2-lane-c-pro.test.ts > R2 P1-5 Pro density: counts and axis detail behind details > Pro panel keeps edit preview/search/lock/reset/repair visible and puts counts/axis detail in a details block
+AssertionError: expected '// Slice 6 Pro axis editor: every one…' to contain 'data-testid="pro-axis-details"'
+ Test Files  1 failed (1)
+      Tests  5 failed (5)

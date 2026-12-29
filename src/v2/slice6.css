@@ -27,3 +27,28 @@
 .s6-warning { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 7px 8px; border: 1px solid #6c5a2a; border-radius: 8px; background: #2a2414; color: #f4e6c3; font-size: 11px; }
 .s6-warning span { flex: 1 1 220px; overflow-wrap: anywhere; }
 @media (max-width: 900px) { .s6-pro__grid { grid-template-columns: minmax(0, 1fr); } }
+
+.s6-pro__trait { display: grid; gap: 5px; padding: 9px; border: 1px solid rgba(0,0,0,0.25); border-radius: 8px; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); color: #1E1B18; font-size: 11px; overflow: hidden; }
+.s6-pro__trait-label { font-weight: 800; font-size: 12px; letter-spacing: 0.01em; }
+.s6-pro__trait-note { opacity: 0.78; }
+.s6-pro__waveform { display: inline-flex; align-items: flex-end; gap: 3px; height: 28px; }
+.s6-pro__waveform i { display: block; width: 4px; background: currentColor; border-radius: 2px; }
+.s6-pro__motion-track { position: relative; display: block; height: 8px; border-radius: 999px; background: rgba(0,0,0,0.16); }
+.s6-pro__motion-track i { position: absolute; top: -3px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: currentColor; animation-name: s6-pro-slide; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+@keyframes s6-pro-slide { from { left: 0; } to { left: calc(100% - 14px); } }
+@media (prefers-reduced-motion: reduce) { .s6-pro__motion-track i { animation: none; left: calc(50% - 7px); } }
+.s6-pro__grid-preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(8px, 1fr)); gap: 3px; }
+.s6-pro__grid-preview i { display: block; height: 16px; border: 1px solid currentColor; border-radius: 2px; opacity: 0.55; }
+.s6-pro__specimen { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.s6-pro__motif { font-size: 22px; line-height: 1; }
+.s6-pro__motif--line { font-weight: 200; }
+.s6-pro__motif--pixel { font-family: ui-monospace, monospace; letter-spacing: -2px; }
+.s6-pro__shell { justify-self: start; padding: 5px 9px; border: 1px solid currentColor; background: rgba(255,255,255,0.4); font-weight: 700; }
+.s6-pro__shell--pill { border-radius: 999px; }
+.s6-pro__shell--panel { border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+.s6-pro__focus-ring { justify-self: start; padding: 4px 8px; border: 3px solid #1E1B18; outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 4px; font-weight: 700; }
+.s6-pro__package-badge { justify-self: start; padding: 4px 7px; border: 1px dashed currentColor; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 10px; }
+.s6-pro__reference-frame { justify-self: start; padding: 4px 7px; border: 2px solid currentColor; border-radius: 3px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.s6-pro__sample { font-size: 12px; font-style: italic; }
+.s6-pro__details { margin-top: 6px; padding: 6px 8px; border: 1px solid #3d3a4f; border-radius: 8px; }
+.s6-pro__details summary { cursor: pointer; font-size: 11px; font-weight: 700; color: #f2ede5; }
