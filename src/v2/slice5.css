@@ -27,6 +27,7 @@
 .s5-preview__main { display: grid; gap: 5px; padding: 7px; border: 1px solid; border-radius: 6px; min-width: 0; }
 .s5-preview__eyebrow { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .s5-preview__prompt { margin: 0; font-size: 12px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
+.s5-preview .s5-preview__prompt { color: inherit; }
 .s5-preview__slots, .s5-preview__cards { display: flex; flex-wrap: wrap; gap: 4px; }
 .s5-preview__slot, .s5-preview__node, .s5-preview__tracks span, .s5-preview__table span, .s5-preview__cards span, .s5-preview__knobs span { padding: 3px 5px; border: 1px solid currentColor; border-radius: 4px; font-size: 10px; line-height: 1.2; overflow-wrap: anywhere; }
 .s5-preview__map, .s5-preview__tracks, .s5-preview__table, .s5-preview__knobs { display: flex; flex-wrap: wrap; gap: 4px; }

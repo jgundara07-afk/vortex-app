@@ -1,0 +1,2127 @@
+{
+  "generatedAt": "2026-12-29T02:47:20.777Z",
+  "scope": "Sampled rendered pixels in direction preview text boxes only; dominant exact pixel color is background, farthest pixel color is foreground; threshold 4.5:1. Not a full WCAG audit and not a live-browser e2e pass.",
+  "source": "preview_playwright on public preview with candidate rule .s5-preview .s5-preview__prompt { color: inherit; } injected (source fix in lane/r3-c)",
+  "pageErrors": [],
+  "screenshots": 6,
+  "textBoxes": 72,
+  "failedTextBoxes": 0,
+  "tiers": [
+    {
+      "tier": "Safe",
+      "samples": 24,
+      "minRatio": 4.98,
+      "pass": true
+    },
+    {
+      "tier": "Bold",
+      "samples": 24,
+      "minRatio": 5.91,
+      "pass": true
+    },
+    {
+      "tier": "Wild",
+      "samples": 24,
+      "minRatio": 5.5,
+      "pass": true
+    }
+  ],
+  "syntheticLowContrastRejected": true,
+  "syntheticProbe": {
+    "lowRatio": 1.26,
+    "lowPass": false,
+    "highRatio": 21,
+    "highPass": true
+  },
+  "pass": true,
+  "results": [
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "Chair & Comb",
+      "box": {
+        "tag": "STRONG",
+        "cls": "",
+        "txt": "Chair & Comb",
+        "x": 9,
+        "y": 9,
+        "w": 83,
+        "h": 19
+      },
+      "pass": true,
+      "ratio": 17.23,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 1577,
+      "highContrastPixels": 390
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "Barber booking · Open today",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Barber booking · Open today",
+        "x": 113,
+        "y": 11,
+        "w": 151,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 16.62,
+      "foreground": [
+        238,
+        236,
+        230
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 2416,
+      "highContrastPixels": 530
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "Book a chair",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__eyebrow",
+        "txt": "Book a chair",
+        "x": 17,
+        "y": 42,
+        "w": 156,
+        "h": 15
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 2340,
+      "highContrastPixels": 302
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "Beard trim · 30 min · $28",
+      "box": {
+        "tag": "P",
+        "cls": "s5-preview__prompt",
+        "txt": "Beard trim · 30 min · $28",
+        "x": 17,
+        "y": 61,
+        "w": 156,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 2496,
+      "highContrastPixels": 614
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "10:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:00",
+        "x": 17,
+        "y": 82,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 760,
+      "highContrastPixels": 203
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "10:30",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:30",
+        "x": 59,
+        "y": 82,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 760,
+      "highContrastPixels": 202
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "11:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "11:00",
+        "x": 101,
+        "y": 82,
+        "w": 36,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 720,
+      "highContrastPixels": 198
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "Book a slot",
+      "box": {
+        "tag": "BUTTON",
+        "cls": "s5-preview__cta",
+        "txt": "Book a slot",
+        "x": 17,
+        "y": 107,
+        "w": 75,
+        "h": 26
+      },
+      "pass": true,
+      "ratio": 4.98,
+      "foreground": [
+        11,
+        10,
+        16
+      ],
+      "background": [
+        168,
+        85,
+        247
+      ],
+      "pixels": 1950,
+      "highContrastPixels": 81
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "Aa",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Aa",
+        "x": 212,
+        "y": 68,
+        "w": 27,
+        "h": 22
+      },
+      "pass": true,
+      "ratio": 17.23,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 594,
+      "highContrastPixels": 223
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "Space Grotesk",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Space Grotesk",
+        "x": 194,
+        "y": 93,
+        "w": 63,
+        "h": 13
+      },
+      "pass": true,
+      "ratio": 14.71,
+      "foreground": [
+        224,
+        223,
+        218
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 819,
+      "highContrastPixels": 207
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "One artist · two chairs",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "One artist · two chairs",
+        "x": 9,
+        "y": 165,
+        "w": 95,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 14.33,
+      "foreground": [
+        222,
+        220,
+        215
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 1140,
+      "highContrastPixels": 265
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-safe-preview.png",
+      "text": "flat surface · 1px border · radius 10px",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "flat surface · 1px border · radius 10px",
+        "x": 9,
+        "y": 181,
+        "w": 159,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 14.99,
+      "foreground": [
+        226,
+        225,
+        220
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 1908,
+      "highContrastPixels": 438
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "Chair & Comb",
+      "box": {
+        "tag": "STRONG",
+        "cls": "",
+        "txt": "Chair & Comb",
+        "x": 9,
+        "y": 9,
+        "w": 87,
+        "h": 19
+      },
+      "pass": true,
+      "ratio": 14.77,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 1653,
+      "highContrastPixels": 288
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "Barber booking · Open today",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Barber booking · Open today",
+        "x": 123,
+        "y": 12,
+        "w": 142,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 12.24,
+      "foreground": [
+        43,
+        49,
+        46
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 2272,
+      "highContrastPixels": 210
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "Book a chair",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__eyebrow",
+        "txt": "Book a chair",
+        "x": 17,
+        "y": 42,
+        "w": 156,
+        "h": 15
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 2340,
+      "highContrastPixels": 208
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "Beard trim · 30 min · $28",
+      "box": {
+        "tag": "P",
+        "cls": "s5-preview__prompt",
+        "txt": "Beard trim · 30 min · $28",
+        "x": 17,
+        "y": 61,
+        "w": 156,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 2496,
+      "highContrastPixels": 435
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "10:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:00",
+        "x": 17,
+        "y": 82,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 760,
+      "highContrastPixels": 116
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "10:30",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:30",
+        "x": 59,
+        "y": 82,
+        "w": 37,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 740,
+      "highContrastPixels": 116
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "11:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "11:00",
+        "x": 100,
+        "y": 82,
+        "w": 35,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 700,
+      "highContrastPixels": 104
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "Book a slot",
+      "box": {
+        "tag": "BUTTON",
+        "cls": "s5-preview__cta",
+        "txt": "Book a slot",
+        "x": 17,
+        "y": 107,
+        "w": 73,
+        "h": 26
+      },
+      "pass": true,
+      "ratio": 5.91,
+      "foreground": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        47,
+        111,
+        94
+      ],
+      "pixels": 1898,
+      "highContrastPixels": 173
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "Aa",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Aa",
+        "x": 211,
+        "y": 68,
+        "w": 28,
+        "h": 22
+      },
+      "pass": true,
+      "ratio": 14.77,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 616,
+      "highContrastPixels": 178
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "Instrument Sans",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Instrument Sans",
+        "x": 192,
+        "y": 93,
+        "w": 68,
+        "h": 13
+      },
+      "pass": true,
+      "ratio": 8.6,
+      "foreground": [
+        67,
+        72,
+        69
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 884,
+      "highContrastPixels": 47
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "One artist · two chairs",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "One artist · two chairs",
+        "x": 9,
+        "y": 165,
+        "w": 87,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 7.97,
+      "foreground": [
+        71,
+        77,
+        74
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 1044,
+      "highContrastPixels": 56
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-bold-preview.png",
+      "text": "flat surface · 1px border · radius 10px",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "flat surface · 1px border · radius 10px",
+        "x": 119,
+        "y": 165,
+        "w": 145,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 9.93,
+      "foreground": [
+        57,
+        63,
+        60
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 1740,
+      "highContrastPixels": 83
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "Chair & Comb",
+      "box": {
+        "tag": "STRONG",
+        "cls": "",
+        "txt": "Chair & Comb",
+        "x": 10,
+        "y": 10,
+        "w": 90,
+        "h": 19
+      },
+      "pass": true,
+      "ratio": 11.83,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 1710,
+      "highContrastPixels": 274
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "Barber booking · Open today",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Barber booking · Open today",
+        "x": 116,
+        "y": 13,
+        "w": 148,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 9.6,
+      "foreground": [
+        66,
+        53,
+        41
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 2368,
+      "highContrastPixels": 176
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "Book a chair",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__eyebrow",
+        "txt": "Book a chair",
+        "x": 18,
+        "y": 43,
+        "w": 154,
+        "h": 15
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 2310,
+      "highContrastPixels": 200
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "Beard trim · 30 min · $28",
+      "box": {
+        "tag": "P",
+        "cls": "s5-preview__prompt",
+        "txt": "Beard trim · 30 min · $28",
+        "x": 18,
+        "y": 62,
+        "w": 154,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 2464,
+      "highContrastPixels": 376
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "10:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:00",
+        "x": 18,
+        "y": 83,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 760,
+      "highContrastPixels": 109
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "10:30",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:30",
+        "x": 60,
+        "y": 83,
+        "w": 37,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 740,
+      "highContrastPixels": 105
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "11:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "11:00",
+        "x": 102,
+        "y": 83,
+        "w": 36,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 720,
+      "highContrastPixels": 116
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "Book a slot",
+      "box": {
+        "tag": "BUTTON",
+        "cls": "s5-preview__cta",
+        "txt": "Book a slot",
+        "x": 18,
+        "y": 108,
+        "w": 76,
+        "h": 26
+      },
+      "pass": true,
+      "ratio": 5.5,
+      "foreground": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        168,
+        79,
+        44
+      ],
+      "pixels": 1976,
+      "highContrastPixels": 135
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "Aa",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Aa",
+        "x": 210,
+        "y": 69,
+        "w": 29,
+        "h": 22
+      },
+      "pass": true,
+      "ratio": 11.83,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 638,
+      "highContrastPixels": 156
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "Fraunces",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Fraunces",
+        "x": 205,
+        "y": 94,
+        "w": 39,
+        "h": 13
+      },
+      "pass": true,
+      "ratio": 7.36,
+      "foreground": [
+        84,
+        70,
+        58
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 507,
+      "highContrastPixels": 25
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "One artist · two chairs",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "One artist · two chairs",
+        "x": 10,
+        "y": 166,
+        "w": 92,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 6.94,
+      "foreground": [
+        87,
+        74,
+        61
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 1104,
+      "highContrastPixels": 43
+    },
+    {
+      "viewport": "1440x900",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/desktop-wild-preview.png",
+      "text": "paper grain · 2px border · radius 8px",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "paper grain · 2px border · radius 8px",
+        "x": 111,
+        "y": 166,
+        "w": 153,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 8.9,
+      "foreground": [
+        71,
+        58,
+        46
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 1836,
+      "highContrastPixels": 87
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "Chair & Comb",
+      "box": {
+        "tag": "STRONG",
+        "cls": "",
+        "txt": "Chair & Comb",
+        "x": 9,
+        "y": 9,
+        "w": 83,
+        "h": 19
+      },
+      "pass": true,
+      "ratio": 17.23,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 1577,
+      "highContrastPixels": 397
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "Barber booking · Open today",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Barber booking · Open today",
+        "x": 112,
+        "y": 11,
+        "w": 151,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 16.32,
+      "foreground": [
+        236,
+        234,
+        228
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 2416,
+      "highContrastPixels": 552
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "Book a chair",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__eyebrow",
+        "txt": "Book a chair",
+        "x": 17,
+        "y": 42,
+        "w": 155,
+        "h": 15
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 2325,
+      "highContrastPixels": 308
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "Beard trim · 30 min · $28",
+      "box": {
+        "tag": "P",
+        "cls": "s5-preview__prompt",
+        "txt": "Beard trim · 30 min · $28",
+        "x": 17,
+        "y": 61,
+        "w": 155,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 2480,
+      "highContrastPixels": 631
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "10:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:00",
+        "x": 17,
+        "y": 82,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 760,
+      "highContrastPixels": 206
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "10:30",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:30",
+        "x": 59,
+        "y": 82,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 760,
+      "highContrastPixels": 205
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "11:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "11:00",
+        "x": 101,
+        "y": 82,
+        "w": 36,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.22,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        20,
+        18,
+        31
+      ],
+      "pixels": 720,
+      "highContrastPixels": 193
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "Book a slot",
+      "box": {
+        "tag": "BUTTON",
+        "cls": "s5-preview__cta",
+        "txt": "Book a slot",
+        "x": 17,
+        "y": 107,
+        "w": 75,
+        "h": 26
+      },
+      "pass": true,
+      "ratio": 4.98,
+      "foreground": [
+        11,
+        10,
+        16
+      ],
+      "background": [
+        168,
+        85,
+        247
+      ],
+      "pixels": 1950,
+      "highContrastPixels": 63
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "Aa",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Aa",
+        "x": 211,
+        "y": 68,
+        "w": 27,
+        "h": 22
+      },
+      "pass": true,
+      "ratio": 17.23,
+      "foreground": [
+        242,
+        240,
+        234
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 594,
+      "highContrastPixels": 223
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "Space Grotesk",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Space Grotesk",
+        "x": 193,
+        "y": 93,
+        "w": 63,
+        "h": 13
+      },
+      "pass": true,
+      "ratio": 14.71,
+      "foreground": [
+        224,
+        223,
+        218
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 819,
+      "highContrastPixels": 208
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "One artist · two chairs",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "One artist · two chairs",
+        "x": 9,
+        "y": 165,
+        "w": 95,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 14.33,
+      "foreground": [
+        222,
+        220,
+        215
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 1140,
+      "highContrastPixels": 273
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Safe",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-safe-preview.png",
+      "text": "flat surface · 1px border · radius 10px",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "flat surface · 1px border · radius 10px",
+        "x": 9,
+        "y": 181,
+        "w": 159,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 14.33,
+      "foreground": [
+        222,
+        220,
+        215
+      ],
+      "background": [
+        11,
+        11,
+        16
+      ],
+      "pixels": 1908,
+      "highContrastPixels": 454
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "Chair & Comb",
+      "box": {
+        "tag": "STRONG",
+        "cls": "",
+        "txt": "Chair & Comb",
+        "x": 9,
+        "y": 9,
+        "w": 87,
+        "h": 19
+      },
+      "pass": true,
+      "ratio": 14.77,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 1653,
+      "highContrastPixels": 284
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "Barber booking · Open today",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Barber booking · Open today",
+        "x": 121,
+        "y": 12,
+        "w": 142,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 11.77,
+      "foreground": [
+        45,
+        52,
+        48
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 2272,
+      "highContrastPixels": 204
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "Book a chair",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__eyebrow",
+        "txt": "Book a chair",
+        "x": 17,
+        "y": 42,
+        "w": 155,
+        "h": 15
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 2325,
+      "highContrastPixels": 202
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "Beard trim · 30 min · $28",
+      "box": {
+        "tag": "P",
+        "cls": "s5-preview__prompt",
+        "txt": "Beard trim · 30 min · $28",
+        "x": 17,
+        "y": 61,
+        "w": 155,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 2480,
+      "highContrastPixels": 426
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "10:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:00",
+        "x": 17,
+        "y": 82,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 760,
+      "highContrastPixels": 130
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "10:30",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:30",
+        "x": 59,
+        "y": 82,
+        "w": 37,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 740,
+      "highContrastPixels": 123
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "11:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "11:00",
+        "x": 100,
+        "y": 82,
+        "w": 35,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 16.02,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 700,
+      "highContrastPixels": 107
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "Book a slot",
+      "box": {
+        "tag": "BUTTON",
+        "cls": "s5-preview__cta",
+        "txt": "Book a slot",
+        "x": 17,
+        "y": 107,
+        "w": 73,
+        "h": 26
+      },
+      "pass": true,
+      "ratio": 5.91,
+      "foreground": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        47,
+        111,
+        94
+      ],
+      "pixels": 1898,
+      "highContrastPixels": 148
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "Aa",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Aa",
+        "x": 210,
+        "y": 68,
+        "w": 28,
+        "h": 22
+      },
+      "pass": true,
+      "ratio": 14.77,
+      "foreground": [
+        28,
+        35,
+        32
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 616,
+      "highContrastPixels": 180
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "Instrument Sans",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Instrument Sans",
+        "x": 190,
+        "y": 93,
+        "w": 68,
+        "h": 13
+      },
+      "pass": true,
+      "ratio": 8.6,
+      "foreground": [
+        67,
+        72,
+        69
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 884,
+      "highContrastPixels": 43
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "One artist · two chairs",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "One artist · two chairs",
+        "x": 9,
+        "y": 165,
+        "w": 87,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 8.13,
+      "foreground": [
+        69,
+        76,
+        72
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 1044,
+      "highContrastPixels": 55
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Bold",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-bold-preview.png",
+      "text": "flat surface · 1px border · radius 10px",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "flat surface · 1px border · radius 10px",
+        "x": 118,
+        "y": 165,
+        "w": 145,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 9.93,
+      "foreground": [
+        57,
+        63,
+        60
+      ],
+      "background": [
+        245,
+        246,
+        243
+      ],
+      "pixels": 1740,
+      "highContrastPixels": 80
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "Chair & Comb",
+      "box": {
+        "tag": "STRONG",
+        "cls": "",
+        "txt": "Chair & Comb",
+        "x": 10,
+        "y": 10,
+        "w": 90,
+        "h": 19
+      },
+      "pass": true,
+      "ratio": 11.83,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 1710,
+      "highContrastPixels": 260
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "Barber booking · Open today",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Barber booking · Open today",
+        "x": 114,
+        "y": 13,
+        "w": 148,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 10.3,
+      "foreground": [
+        62,
+        48,
+        36
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 2368,
+      "highContrastPixels": 169
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "Book a chair",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__eyebrow",
+        "txt": "Book a chair",
+        "x": 18,
+        "y": 43,
+        "w": 153,
+        "h": 15
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 2295,
+      "highContrastPixels": 217
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "Beard trim · 30 min · $28",
+      "box": {
+        "tag": "P",
+        "cls": "s5-preview__prompt",
+        "txt": "Beard trim · 30 min · $28",
+        "x": 18,
+        "y": 62,
+        "w": 153,
+        "h": 16
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 2448,
+      "highContrastPixels": 382
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "10:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:00",
+        "x": 18,
+        "y": 83,
+        "w": 38,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 760,
+      "highContrastPixels": 91
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "10:30",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "10:30",
+        "x": 60,
+        "y": 83,
+        "w": 37,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 740,
+      "highContrastPixels": 80
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "11:00",
+      "box": {
+        "tag": "SPAN",
+        "cls": "s5-preview__slot",
+        "txt": "11:00",
+        "x": 102,
+        "y": 83,
+        "w": 36,
+        "h": 20
+      },
+      "pass": true,
+      "ratio": 13.22,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        251,
+        243,
+        227
+      ],
+      "pixels": 720,
+      "highContrastPixels": 93
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "Book a slot",
+      "box": {
+        "tag": "BUTTON",
+        "cls": "s5-preview__cta",
+        "txt": "Book a slot",
+        "x": 18,
+        "y": 108,
+        "w": 76,
+        "h": 26
+      },
+      "pass": true,
+      "ratio": 5.5,
+      "foreground": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        168,
+        79,
+        44
+      ],
+      "pixels": 1976,
+      "highContrastPixels": 206
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "Aa",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Aa",
+        "x": 208,
+        "y": 69,
+        "w": 29,
+        "h": 22
+      },
+      "pass": true,
+      "ratio": 11.83,
+      "foreground": [
+        52,
+        38,
+        27
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 638,
+      "highContrastPixels": 162
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "Fraunces",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "Fraunces",
+        "x": 204,
+        "y": 94,
+        "w": 39,
+        "h": 13
+      },
+      "pass": true,
+      "ratio": 7.36,
+      "foreground": [
+        84,
+        70,
+        58
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 507,
+      "highContrastPixels": 23
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "One artist · two chairs",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "One artist · two chairs",
+        "x": 10,
+        "y": 166,
+        "w": 92,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 7.47,
+      "foreground": [
+        83,
+        69,
+        57
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 1104,
+      "highContrastPixels": 44
+    },
+    {
+      "viewport": "375x812",
+      "tier": "Wild",
+      "file": "docs/design-library/screenshots/swarm-r3/contrast/mobile-wild-preview.png",
+      "text": "paper grain · 2px border · radius 8px",
+      "box": {
+        "tag": "SPAN",
+        "cls": "",
+        "txt": "paper grain · 2px border · radius 8px",
+        "x": 109,
+        "y": 166,
+        "w": 153,
+        "h": 12
+      },
+      "pass": true,
+      "ratio": 8.34,
+      "foreground": [
+        76,
+        62,
+        50
+      ],
+      "background": [
+        242,
+        230,
+        210
+      ],
+      "pixels": 1836,
+      "highContrastPixels": 98
+    }
+  ]
+}
