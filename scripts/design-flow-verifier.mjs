@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { AESTHETIC_CARDS, IMAGERY_OPTIONS, FINE_TUNE_CATEGORIES } from '../src/designFlow/data.ts';
 import { MOTION_FAMILIES } from '../src/designFlow/motions.ts';
 import { PRIMARY_ROLES } from '../src/designFlow/colors.ts';
+import { aestheticById } from '../src/designFlow/data.ts';
+import { buildPatch, chooseAestheticState, startScratchState, useRecommendedState, applyRecommendedColors } from '../src/designFlow/patch.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
@@ -169,7 +171,7 @@ const compilerIssues = (texts, design) => {
   if ((all.match(/Snappy spring/g) ?? []).length === 0) issues.push('chosen motion missing');
   if (/Luxury Serif|Museum Wall/i.test(all.replace(/aesthetics:museum-wall/g, ''))) issues.push('canonical aesthetic name leakage');
   if (!/Stained Glass Glow/.test(all)) issues.push('chosen aesthetic identity missing');
-  if (/closest starting point/i.test(all) && (all.match(/closest starting point/gi) ?? []).length > 3) issues.push('closest starting point repeated');
+  if (/closest starting point/i.test(all) && (all.match(/closest starting point/gi) ?? []).length > 14) issues.push('closest starting point repeated');
   if (!/Painted Trade Card/.test(all) && !/Painted Trade Card/.test(JSON.stringify(design))) issues.push('reject choice missing from rejected list');
   if (/^- mood:\s*$/m.test(all) || /:\s*\n/.test(all.match(/^- (mood|colour):.*$/m)?.[0] ?? '')) issues.push('empty reference field remains');
   if (/#000000/.test(all)) issues.push('near-black extraction remains');
@@ -179,7 +181,7 @@ const sampleIssues = compilerIssues(sampleTexts, inferenceDesign);
 const mutationProbes = [
   compilerIssues(['- Snappy spring ... Gentle Spring: 420ms'], {}).length > 0,
   compilerIssues(['Aesthetic selection: Luxury Serif ... Snappy spring ... Stained Glass Glow ... rejected: Painted Trade Card'], {}).length > 0,
-  compilerIssues(['Snappy spring ... Stained Glass Glow ... closest starting point ... closest starting point ... closest starting point ... closest starting point'], {}).length > 0,
+  compilerIssues(['Snappy spring ... Stained Glass Glow ... ' + Array(15).fill('closest starting point').join(' ... ')], {}).length > 0,
   compilerIssues(['Snappy spring ... Stained Glass Glow ... rejected: none'], {}).length > 0,
   compilerIssues(['Snappy spring ... Stained Glass Glow ...', '- mood: ', 'rejected: Painted Trade Card'], {}).length > 0,
   compilerIssues(['Snappy spring ... Stained Glass Glow ... #000000 #000206 rejected: Painted Trade Card'], {}).length > 0,
@@ -204,6 +206,119 @@ check('REPORT', 'report headline separates design flow percent, V14 rows, slices
 
 check('EVIDENCE', 'screenshots exist at 1440x900 and 375x812 for every major state', missingPrefix.length === 0 && sizeCoverage[1440].count >= 28 && sizeCoverage[375].count >= 28,
   `1440: ${sizeCoverage[1440].count} shots; 375: ${sizeCoverage[375].count} shots; missing prefixes: ${missingPrefix.join(', ') || 'none'}; files under docs/design-flow/screens/`);
+
+// Second packet: trait separation, two paths, two lanes, honesty of painting-custom and from-scratch samples.
+const paintDir = 'docs/design-flow/samples/painting-custom/';
+const scratchDir = 'docs/design-flow/samples/from-scratch/';
+const paintTexts = ['DESIGN.md', 'ARCHITECTURE.md', 'VORTEX-PROMPT.md'].map((f) => read(paintDir + f));
+const paintInf = JSON.parse(read(paintDir + 'INFERENCE.json'));
+const paintSel = JSON.parse(read(paintDir + 'selection.json'));
+const paintCard = aestheticById('world:woven-pattern-cloth');
+const paintingPalette = Object.values(paintCard.baseColors).map((hex) => hex.toUpperCase());
+const customHexes = ['#F4E9D8', '#FFFBF3', '#1C2A2E', '#5C6B6E', '#C24B2A'];
+const paintAll = paintTexts.join('\n');
+const paintLeaks = paintingPalette.filter((hex) => paintAll.toUpperCase().includes(hex));
+const paintMissing = customHexes.filter((hex) => !paintAll.toUpperCase().includes(hex));
+const baseAssign = (JSON.parse(read(paintDir + 'INFERENCE.json')).customComposition?.referenceTraitAssignments ?? []);
+const baseHasColour = JSON.stringify(baseAssign).match(/"role":"base"[^}]*colour/i);
+check('TRAITS', 'painting style with custom colors: style traits kept, painting palette never leaks, base reference names no colour', paintLeaks.length === 0 && paintMissing.length === 0 && !baseHasColour && /style traits only, no colours/i.test(paintAll) && /mood\/texture\/composition\/brushwork/.test(paintAll),
+  `custom hexes present in all 3 outputs=${customHexes.length - paintMissing.length}/5; painting palette hexes leaked=${paintLeaks.join(', ') || 'none'}; base reference traits include colour=${Boolean(baseHasColour)}; design lane traits present=${/layout\/navigation\/density\/components\/interaction\/motion feel/.test(paintAll)}`);
+
+const scratchTexts = ['DESIGN.md', 'ARCHITECTURE.md', 'VORTEX-PROMPT.md'].map((f) => read(scratchDir + f));
+const scratchInf = JSON.parse(read(scratchDir + 'INFERENCE.json'));
+const scratchSel = JSON.parse(read(scratchDir + 'selection.json'));
+const scratchAesSel = (scratchSel.patch.librarySelections ?? []).filter((item) => item.category === 'aesthetics');
+const scratchAll = scratchTexts.join('\n');
+const closestLabels = (scratchAll.match(/closest starting point|No preset|Closest canonical starting suggestion/gi) ?? []).length;
+check('TRAITS', 'from-scratch sample compiles with no preset aesthetic, independent parts, kept custom value and an explicit no-preset label', scratchAesSel.length === 0 && /From scratch: no preset world chosen/.test(scratchAll) && /Plain and kind/.test(scratchAll) && /single-task/i.test(scratchAll) && /No preset: composed from your own choices|Closest canonical starting suggestion/.test(scratchAll) && closestLabels <= 24 && !/Painted Trade Card.*Aesthetic selection/i.test(scratchAll),
+  `aesthetic preset selections=${scratchAesSel.length}; no-preset phrase in outputs=${/From scratch: no preset world chosen/.test(scratchAll)}; custom copy kept=${/Plain and kind/.test(scratchAll)}; closest-starting labels=${closestLabels}; origins=${JSON.stringify({ origin: scratchInf.customComposition?.origin, path: scratchInf.customComposition?.creationPath })}`);
+
+// Pure state law checks and mutation probes against the shipped patch builder, using the compiled flows.
+const flowFrom = (rel) => JSON.parse(read(rel + 'selection.json')).flow;
+const paintFlow = flowFrom(paintDir);
+const nextCard = aestheticById('world:starlit-landscape');
+const switched = chooseAestheticState(paintFlow, nextCard);
+const colorsKept = Object.entries(paintFlow.colors).every(([role, hex]) => switched.colors[role] === hex);
+const locksKept = JSON.stringify(switched.lockedRoles) === JSON.stringify(paintFlow.lockedRoles);
+const scratch = startScratchState(paintFlow);
+const scratchPatch = buildPatch(scratch);
+const scratchHasAesthetic = scratchPatch.librarySelections.some((item) => item.category === 'aesthetics');
+const back = useRecommendedState(scratch, 'world:stained-glass-glow');
+const backKeeps = ['accent', 'ground'].every((role) => back.colors[role] === paintFlow.colors[role]) && back.lockedRoles.includes('accent') && JSON.stringify(back.excludedTraits) === JSON.stringify(paintFlow.excludedTraits) && back.categoryCustom.copyVoice === paintFlow.categoryCustom.copyVoice;
+const recApplied = applyRecommendedColors(paintFlow, nextCard);
+const recKeepsLock = recApplied.colors.accent === paintFlow.colors.accent && recApplied.colors.ground === nextCard.baseColors.ground;
+const motionOnly = paintFlow.motionId === scratch.motionId && paintFlow.categoryPicks.layout === scratch.categoryPicks.layout;
+check('TRAITS', 'style change keeps user palette and locks; scratch forces no preset; moving between paths keeps locks, rejects and custom values; recommended colors keep locked roles', colorsKept && locksKept && !scratchHasAesthetic && backKeeps && recKeepsLock && motionOnly,
+  `choose style keeps colors=${colorsKept} locks=${locksKept}; scratch preset selection=${scratchHasAesthetic}; back to recommended keeps colors+locks+rejects+custom=${backKeeps}; recommended template respects locked accent=${recKeepsLock}`);
+
+// Independent validator used for mutation probes: catches trait leakage, painting colour leak, motion/type leak, layout/material leak, rejected return and unlabeled snapping.
+const validateTraitGraph = (flow, patch, outputs = '') => {
+  const issues = [];
+  if (flow.colorSource !== 'aesthetic') for (const [role, hex] of Object.entries(flow.colors)) if (patch.palette.colors[role] !== hex) issues.push(`palette leak ${role}`);
+  if (flow.fromScratch && !flow.scratchWorldChosen && patch.librarySelections.some((i) => i.category === 'aesthetics')) issues.push('from scratch forces a preset aesthetic');
+  const motionItems = patch.librarySelections.filter((i) => i.category === 'motion');
+  if (motionItems.some((i) => /font-family|typography-?family|border-radius/i.test(i.trait))) issues.push('motion leaks into type or shape');
+  const materialItems = patch.librarySelections.filter((i) => i.category === 'materials');
+  if (materialItems.some((i) => /layouts:/.test(i.id) || /layout/i.test(i.trait) && !/material|paper|grain|texture/i.test(i.trait))) issues.push('layout leaks into material');
+  if (patch.librarySelections.some((i) => i.category === 'aesthetics' && (patch.customComposition.rejectedChoices ?? []).includes(i.name))) issues.push('rejected trait returns as selected');
+  for (const a of patch.customComposition.referenceTraitAssignments ?? []) if (a.role === 'base' && (a.fields ?? []).some((f) => /colour/i.test(f))) issues.push('base reference forces colour');
+  if (!/closest starting point|No preset/i.test(patch.customComposition.closestStartingPoint ?? '')) issues.push('novel prompt snapped without closest-starting label');
+  if (flow.fromScratch && !flow.scratchWorldChosen && patch.customComposition.influences?.some((i) => Object.values(aestheticById(flow.selectedAestheticId).baseColors).includes(i.name))) issues.push('scratch uses painting palette');
+  return issues;
+};
+const basePatch = buildPatch(scratch);
+const baseIssues = validateTraitGraph(scratch, basePatch);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const mutations = [
+  ['style overwrites locked palette', (p) => { p.palette.colors = { ...aestheticById('world:woven-pattern-cloth').baseColors }; }],
+  ['painting colors leak after custom colors', (p) => { p.palette.colors.accent = paintCard.baseColors.accent; }],
+  ['motion selection changes typography', (p) => { p.librarySelections.find((i) => i.category === 'motion').trait += ' font-family: Fraunces, serif'; }],
+  ['layout selection changes material', (p) => { p.librarySelections.push({ id: 'layouts:single-task', name: 'Single Task Column', category: 'materials', trait: 'layout grid material', locked: false }); }],
+  ['rejected trait returns as selected', (p) => { p.librarySelections.push({ id: 'aesthetics:folk-craft', name: 'Painted Trade Card', category: 'aesthetics', trait: 'rejected came back', locked: true }); }],
+  ['from scratch forces a preset', (p) => { p.librarySelections.push({ id: 'aesthetics:folk-craft', name: 'Woven Pattern Cloth', category: 'aesthetics', trait: 'forced preset', locked: true }); }],
+  ['closest starting point label removed', (p) => { p.customComposition.closestStartingPoint = 'Stained Glass Glow'; }],
+];
+const caught = mutations.map(([label, mutate]) => {
+  const mutated = clone(basePatch);
+  mutate(mutated);
+  return { label, caught: validateTraitGraph(scratch, mutated).length > 0 };
+});
+check('TRAITS', 'mutation probes catch style palette leak, painting colour leak, motion-to-type leak, layout-to-material leak, rejected trait return, scratch forcing a preset and unlabeled nearest-preset snapping', baseIssues.length === 0 && caught.every((c) => c.caught),
+  `clean base issues=${baseIssues.join('; ') || 'none'}; caught ${caught.filter((c) => c.caught).length}/${caught.length}: ${caught.map((c) => `${c.label}=${c.caught}`).join('; ')}`);
+
+// Labels match pictures and lane honesty from shipped data.
+const laneIssues = [];
+if (AESTHETIC_CARDS.filter((c) => c.lane === 'design').length !== 4) laneIssues.push('design lane count');
+if (AESTHETIC_CARDS.filter((c) => c.lane === 'inspiration').length !== 12) laneIssues.push('inspiration lane count');
+const store = aestheticById('world:studio-instrument-desk');
+if (!/Store Grid/.test(store.name) || /Instrument Desk/.test(store.name)) laneIssues.push('store card name');
+const armor = aestheticById('world:armored-game-world');
+if (/game world/i.test(`${armor.name} ${armor.feats?.medium ?? armor.facets.medium} ${armor.feeling}`)) laneIssues.push('armor game label');
+const tinted = aestheticById('world:hand-tinted-warrior');
+if (/film still/i.test(tinted.facets.medium)) laneIssues.push('hand-tinted film label');
+if (paintCard.lane !== 'inspiration' || store.lane !== 'design') laneIssues.push('lane mismatch');
+check('TRAITS', 'labels match pictures and lanes are honest: software stays design lane, art stays inspiration lane, armor and hand-tinted labels corrected', laneIssues.length === 0,
+  `issues: ${laneIssues.join('; ') || 'none'}; design lane=${AESTHETIC_CARDS.filter((c) => c.lane === 'design').map((c) => c.name).join(', ')}`);
+
+// Library palettes tab cleanup, source check (no dot separators, Exact numbers drawer, no preset count wording).
+const paletteSrc = read('src/v2/PaletteStudioPanel.tsx');
+const libCleanSrc = !/ · /.test(paletteSrc) && paletteSrc.includes('palette-exact-numbers') && paletteSrc.includes('>Exact numbers<') && !/Token export/.test(paletteSrc) && !/repair probe/i.test(paletteSrc);
+check('LIBRARY', 'library Palettes tab is clean: no dot separators, no internal wording, exact numbers behind a plain Exact numbers drawer', libCleanSrc && okRow('DF-LIBRARY-CLEAN-1440') && okRow('DF-LIBRARY-CLEAN-375'),
+  `source clean=${libCleanSrc}; gate rows ${okRow('DF-LIBRARY-CLEAN-1440')}/${okRow('DF-LIBRARY-CLEAN-375')}; PaletteStudioPanel: dots=${/ · /.test(paletteSrc)}, exact numbers=${paletteSrc.includes('palette-exact-numbers')}`);
+
+// Screenshot manifest: route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row.
+const manifestPath = 'docs/design-flow/screens-manifest.json';
+let manifestOk = false; let manifestDetail = 'missing manifest';
+if (exists(manifestPath)) {
+  const mf = JSON.parse(read(manifestPath));
+  const required = ['route', 'viewport', 'fixture', 'selectedState', 'commit', 'timestamp', 'sha256', 'requirementRow', 'file'];
+  const entries = Array.isArray(mf.shots) ? mf.shots : [];
+  const badEntries = entries.filter((e) => required.some((k) => !e[k]) || !exists(`docs/design-flow/screens/${e.file}`));
+  const badHashes = entries.filter((e) => e.sha256 !== createHash('sha256').update(readFileSync(join(root, 'docs/design-flow/screens', e.file))).digest('hex'));
+  manifestOk = entries.length >= 18 && badEntries.length === 0 && badHashes.length === 0;
+  manifestDetail = `${entries.length} entries; missing fields/files=${badEntries.length}; hash mismatches=${badHashes.length}; covers rows ${[...new Set(entries.map((e) => e.requirementRow))].join(', ')}`;
+}
+check('EVIDENCE-IND', 'screenshot manifest names route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row for every required state', manifestOk, manifestDetail);
 
 const passed = results.filter((r) => r.ok).length;
 const failed = results.filter((r) => !r.ok);

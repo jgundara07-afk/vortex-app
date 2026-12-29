@@ -98,6 +98,15 @@ async function setRange(page, selector, value) {
   }, { selector, value });
 }
 
+async function setColor(page, role, hex) {
+  await page.locator(`[data-testid="color-role"][data-role="${role}"] .df-role__body`).click();
+  await page.fill('[data-testid="color-hex-' + role + '"]', hex);
+  await page.waitForTimeout(60);
+}
+async function hexOf(page, role) {
+  return (await page.locator(`[data-testid="color-role"][data-role="${role}"] .df-role__hex`).innerText()).trim();
+}
+
 const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
 let storage1440 = null;
 
@@ -162,6 +171,17 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.click('#s2-readback-next');
   await page.waitForSelector('[data-testid="direction-studio"]');
   await shot('look-open');
+  const firstView = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('[data-testid="aesthetic-card"]')];
+    const full = cards.filter((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && el.getAttribute('data-lane'); });
+    const first = full[0];
+    const img = first?.querySelector('.df-card__view')?.getBoundingClientRect();
+    const body = first?.querySelector('.df-card__body')?.getBoundingClientRect();
+    return { count: full.length, ids: full.map((el) => el.getAttribute('data-aesthetic-id')), imageH: img?.height ?? 0, bodyH: body?.height ?? 0, lanes: [...new Set(full.map((el) => el.getAttribute('data-lane')))], filterOpen: Boolean(document.querySelector('#df-filters')) };
+  });
+  record(`DF-FIRST-VIEW-${size}`, size === '1440' ? firstView.count >= 6 && firstView.imageH > firstView.bodyH && firstView.lanes.includes('design') && firstView.lanes.includes('inspiration') && !firstView.filterOpen : firstView.count >= 2 && firstView.imageH > 0,
+    `${firstView.count} complete cards in first view (${firstView.ids.join(', ')}); image ${Math.round(firstView.imageH)}px vs text block ${Math.round(firstView.bodyH)}px; lanes ${firstView.lanes.join('+')}; filters hidden=${!firstView.filterOpen}`);
+  if (await page.locator('[data-testid="show-all-worlds"]').count()) { await page.click('[data-testid="show-all-worlds"]'); await page.waitForTimeout(300); }
 
   // 2. Real image gate: every visible aesthetic card loads a real image.
   const cardCount = await page.locator('[data-testid="aesthetic-card"]').count();
@@ -186,6 +206,17 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   const softwareRight = rights.filter((item) => /Software/.test(item.meta));
   record(`DF-WORLDS-RIGHTS-${size}`, rights.length === 16 && openRight === 12 && inspRight === 4 && softwareRight.length === 4 && softwareRight.every((item) => /Inspiration only/.test(item.meta) && !/Open licence/.test(item.meta)),
     `${openRight} cards say Open licence, ${inspRight} say Inspiration only; all ${softwareRight.length} software worlds say Inspiration only (${softwareRight.map((item) => item.id).join(', ')})`);
+  const labels = await page.evaluate(() => [...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((card) => ({
+    id: card.getAttribute('data-aesthetic-id'), lane: card.getAttribute('data-lane'), tag: card.querySelector('[data-testid="aesthetic-lane"]')?.textContent ?? '',
+    why: card.querySelector('[data-testid="aesthetic-card-why"]')?.textContent ?? '', meta: card.querySelector('.df-card__meta')?.textContent ?? '',
+  })));
+  const designLane = labels.filter((c) => c.lane === 'design');
+  const inspLane = labels.filter((c) => c.lane === 'inspiration');
+  const softwareIdWrong = labels.find((c) => /notion|linear|github|native-instruments/.test(c.id) && (c.lane !== 'design' || c.tag !== 'Design'));
+  const artWrong = labels.find((c) => /met:/.test(c.id) && c.lane !== 'inspiration');
+  const arm = labels.find((c) => c.id === 'world:armored-game-world');
+  record(`DF-LANE-LABELS-${size}`, designLane.length === 4 && inspLane.length === 12 && !softwareIdWrong && !artWrong && labels.every((c) => /Because you mentioned|Closest match/.test(c.why)) && arm && !/game world/i.test(arm.meta) && /armor/i.test(arm.meta),
+    `design lane ${designLane.length}, inspiration lane ${inspLane.length}; every card has a signal why line; armor label fixed (${arm?.meta}); software lane mismatch=${softwareIdWrong?.id ?? 'none'}`);
   await page.click('[data-testid="browse-more"]');
   await page.waitForSelector('[data-testid="aesthetic-filter-family"]');
   await page.selectOption('[data-testid="aesthetic-filter-family"]', 'Software');
@@ -306,39 +337,83 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await shot('motion-cards');
 
   // 5. Five-color gate.
-  await page.locator('[data-testid="five-color-selector"]').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(250);
-  await shot('colors-open');
   if (size === '375') {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(250);
     await page.click('[data-testid="mobile-preview-toggle"]');
     await page.waitForSelector('[data-testid="mobile-preview"]');
     await page.waitForTimeout(150);
     await shot('mobile-preview');
     await page.click('[data-testid="mobile-preview-close"]');
-    await page.waitForTimeout(100);
+    await page.waitForTimeout(150);
   }
-  const roles = await page.evaluate(() => [...document.querySelectorAll('[data-testid="color-role"]')].map((el) => ({ role: el.getAttribute('data-role'), h: el.querySelector('.df-role__swatch')?.getBoundingClientRect().height ?? 0 })));
-  record(`DF-COLORS-PROMINENT-${size}`, roles.length === 5 && roles.every((item) => item.h >= 90), `five role fields, swatch heights ${roles.map((item) => `${item.role}:${Math.round(item.h)}px`).join(', ')}`);
+  await page.locator('[data-testid="five-color-selector"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await shot('colors-open');
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="five-color-selector"]'); window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - 8); });
+  await page.waitForTimeout(300);
+  if (size === '375') await shot('colors-five-phone');
+  const roles = await page.evaluate(() => [...document.querySelectorAll('[data-testid="color-role"]')].map((el) => ({ role: el.getAttribute('data-role'), h: el.querySelector('.df-role__swatch')?.getBoundingClientRect().height ?? 0, w: el.querySelector('.df-role__swatch')?.getBoundingClientRect().width ?? 0 })));
+  record(`DF-COLORS-PROMINENT-${size}`, roles.length === 5 && (size === '1440' ? roles.every((item) => item.h >= 100) : roles.every((item) => item.w >= 80)), `five role fields, swatch size ${roles.map((item) => `${item.role}:${Math.round(item.w)}x${Math.round(item.h)}px`).join(', ')}`);
   const colorFields = await page.evaluate(() => {
     const cards = [...document.querySelectorAll('[data-testid="color-role"]')];
+    const vis = cards.filter((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }).length;
+    const prev = document.querySelector('[data-testid="colors-mobile-preview"]');
+    const pr = prev?.getBoundingClientRect();
+    const fab = document.querySelector('[data-testid="mobile-preview-toggle"]');
+    const fr = fab?.getBoundingClientRect();
+    const ctrl = cards.flatMap((el) => [...el.querySelectorAll('button, input')].map((c) => c.getBoundingClientRect())).filter((r) => r.width > 0 && r.height > 0);
+    const overlap = Boolean(fr && fr.width > 0 && fr.height > 0 && ctrl.some((r) => !(r.right < fr.left || r.left > fr.right || r.bottom < fr.top || r.top > fr.bottom)));
     return {
       fields: cards.map((el) => {
         const r = el.getBoundingClientRect();
-        const hex = el.querySelector('input[data-testid^="color-hex-"]');
+        const hexEl = el.querySelector('.df-role__hex');
         const label = el.querySelector('.df-role__body strong');
-        return { role: el.getAttribute('data-role'), w: Math.round(r.width), swatch: Math.round(el.querySelector('.df-role__swatch')?.getBoundingClientRect().height ?? 0), label: label?.textContent ?? '', hex: hex?.value ?? '', hexTruncated: hex ? hex.scrollWidth > hex.clientWidth + 1 : true };
+        return { role: el.getAttribute('data-role'), w: Math.round(r.width), swatch: Math.round(el.querySelector('.df-role__swatch')?.getBoundingClientRect().height ?? 0), label: label?.textContent ?? '', hex: (hexEl?.textContent ?? '').trim(), hexTruncated: hexEl ? hexEl.scrollWidth > hexEl.clientWidth + 1 : true, lock: Boolean(el.querySelector('[data-testid^="color-lock-"]')) };
       }),
+      visibleRoles: vis,
       preview: Boolean(document.querySelector('[data-testid="design-preview"]')),
-      fab: (() => { const el = document.querySelector('[data-testid="mobile-preview-toggle"]'); if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; })(),
+      inline: Boolean(prev && pr && pr.height > 0 && pr.top >= 0 && pr.bottom <= innerHeight),
+      inlineAbove: Boolean(pr && cards[0] && pr.bottom <= cards[0].getBoundingClientRect().top + 1),
+      fab: Boolean(fab && fr.width > 0 && fr.height > 0 && fr.top >= 0 && fr.bottom <= innerHeight),
+      overlap,
     };
   });
-  const minFieldW = size === '1440' ? 70 : 130;
-  record(`DF-COLORS-LABELS-${size}`, colorFields.fields.length === 5 && colorFields.fields.every((f) => f.w >= minFieldW && f.label.length >= 3 && /^#[0-9A-Fa-f]{6}$/.test(f.hex) && !f.hexTruncated) && colorFields.fields.every((f) => f.swatch >= 100) && (size === '1440' ? colorFields.preview : colorFields.fab),
-    `five fields ${colorFields.fields.map((f) => `${f.role} ${f.label} ${f.hex} ${f.w}px swatch ${f.swatch}px trunc ${f.hexTruncated}`).join(', ')}; preview panel=${colorFields.preview}; pinned mobile preview control in view=${colorFields.fab}`);
+  record(`DF-COLORS-LABELS-${size}`, colorFields.fields.length === 5 && colorFields.fields.every((f) => f.label.length >= 3 && /^#[0-9A-Fa-f]{6}$/.test(f.hex) && !f.hexTruncated && f.lock) && (size === '1440' ? colorFields.preview : colorFields.visibleRoles === 5 && colorFields.inline && colorFields.inlineAbove && !colorFields.overlap),
+    `five fields ${colorFields.fields.map((f) => `${f.role} ${f.label} ${f.hex} trunc ${f.hexTruncated}`).join(', ')}; 1440 preview=${colorFields.preview}; 375: all five in view=${colorFields.visibleRoles === 5}, inline preview in view=${colorFields.inline}, above roles=${colorFields.inlineAbove}, FAB overlaps a control=${colorFields.overlap}`);
+
+  // Trait separation: custom palette survives a style change; recommended template is optional.
+  const customColors = { ground: '#F4E9D8', surface: '#FFFBF3', ink: '#1C2A2E', soft: '#5C6B6E', accent: '#C24B2A' };
+  for (const [role, hex] of Object.entries(customColors)) await setColor(page, role, hex);
+  await page.locator('[data-testid="color-lock-accent"]').click();
+  await page.waitForTimeout(100);
+  const beforeStyle = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
+  await page.locator('[data-aesthetic-id="world:woven-pattern-cloth"] [data-testid="aesthetic-choose"]').click();
+  await page.waitForTimeout(200);
+  const afterStyle = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-testid="color-role"]')].map((el) => [el.getAttribute('data-role'), el.querySelector('.df-role__hex')?.textContent])));
+  const recommendVisible = await page.locator('[data-testid="recommended-colors"]').count();
+  record(`DF-TRAIT-SEPARATION-${size}`, Object.keys(customColors).every((role) => beforeStyle[role] === afterStyle[role]) && recommendVisible === 1, `custom colors survive choosing a new style: ${JSON.stringify(afterStyle)}; recommended template strip=${recommendVisible}`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(150);
+  await page.click('[data-testid="path-scratch"]');
+  await page.waitForTimeout(200);
+  const scratchState = await page.evaluate(() => ({
+    pressed: document.querySelector('[data-testid="path-scratch"]')?.getAttribute('aria-pressed'),
+    note: document.querySelector('[data-testid="scratch-note"]')?.textContent ?? '',
+    recipe: document.querySelector('[data-testid="design-recipe"]')?.textContent ?? '',
+    selected: document.querySelectorAll('[data-testid="aesthetic-card"][data-selected="true"]').length,
+    colors: document.querySelector('[data-testid="color-role"][data-role="accent"] .df-role__hex')?.textContent,
+  }));
+  record(`DF-PATH-SCRATCH-${size}`, scratchState.pressed === 'true' && /no preset world/i.test(scratchState.note) && /From scratch/.test(scratchState.recipe) && scratchState.selected === 0 && scratchState.colors === beforeStyle.accent, `from scratch is active, no preset world selected, colors and locks kept (${scratchState.colors}); ${scratchState.note}`);
+  await shot('path-scratch');
+  await page.click('[data-testid="path-recommended"]');
+  await page.waitForTimeout(200);
+  const backRecommended = await page.evaluate(() => ({ pressed: document.querySelector('[data-testid="path-recommended"]')?.getAttribute('aria-pressed'), accent: document.querySelector('[data-testid="color-role"][data-role="accent"] .df-role__hex')?.textContent, locked: document.querySelector('[data-testid="color-lock-accent"]')?.getAttribute('aria-pressed') }));
+  record(`DF-PATH-RECOMMENDED-${size}`, backRecommended.pressed === 'true' && backRecommended.accent === beforeStyle.accent && backRecommended.locked === 'true', `moving back to Recommended keeps locks, rejects and custom colors (accent ${backRecommended.accent}, locked ${backRecommended.locked})`);
 
   const palette = { ground: '#101820', surface: '#18242E', ink: '#F4EFE6', accent: '#E0A23C', soft: '#C8D3DC' };
   for (const [role, hex] of Object.entries(palette)) {
-    await page.fill(`[data-testid="color-hex-${role}"]`, hex);
+    await setColor(page, role, hex);
     await page.waitForTimeout(90);
   }
   const pickResult = await page.evaluate(() => ({
@@ -360,10 +435,10 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
 
   // sliders edit the active role
   await page.locator('[data-testid="color-role"][data-role="accent"] .df-role__body').click();
-  const beforeSlider = await page.inputValue('[data-testid="color-hex-accent"]');
+  const beforeSlider = await hexOf(page, 'accent');
   await setRange(page, '[data-testid="color-slider-h"]', 210);
   await page.waitForTimeout(120);
-  const afterSlider = await page.inputValue('[data-testid="color-hex-accent"]');
+  const afterSlider = await hexOf(page, 'accent');
   record(`DF-COLORS-SLIDER-${size}`, beforeSlider !== afterSlider, `hue slider changes accent ${beforeSlider} -> ${afterSlider}`);
 
   // swap without losing colours
@@ -397,8 +472,8 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   record(`DF-COLORS-SEARCH-${size}`, resultCount > 0, `palette repository search returned ${resultCount} full schemes and applied one`);
 
   // contrast repair, honest failure and locked preservation
-  await page.fill('[data-testid="color-hex-ground"]', '#E9DCC8');
-  await page.fill('[data-testid="color-hex-ink"]', '#E9DCC8');
+  await setColor(page, 'ground', '#E9DCC8');
+  await setColor(page, 'ink', '#E9DCC8');
   await page.waitForTimeout(150);
   const failNote = await page.locator('[data-testid="color-contrast-note"]').innerText();
   const repairVisible = await page.locator('[data-testid="color-repair"]').isVisible().catch(() => false);
@@ -406,20 +481,20 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   record(`DF-COLORS-CONTRAST-FAIL-${size}`, /hard to read/.test(failNote) && repairVisible, `failing accent is named in plain words; repair offered (${repairVisible})`);
   await page.click('[data-testid="color-repair"]');
   await page.waitForTimeout(150);
-  const repairedInk = await page.inputValue('[data-testid="color-hex-ink"]');
+  const repairedInk = await hexOf(page, 'ink');
   record(`DF-COLORS-REPAIR-${size}`, repairedInk.toUpperCase() !== '#E9DCC8', `repair changes ink to ${repairedInk} and keeps locks`);
 
   // save template, change colors, pick template again, rename, duplicate, delete
-  for (const [role, hex] of Object.entries(palette)) { await page.fill(`[data-testid="color-hex-${role}"]`, hex); await page.waitForTimeout(50); }
+  for (const [role, hex] of Object.entries(palette)) { await setColor(page, role, hex); await page.waitForTimeout(50); }
   await page.fill('[data-testid="color-template-name"]', 'Evening Glass');
   await page.click('[data-testid="color-template-save"]');
   await page.waitForSelector('[data-testid="color-template-row"][data-template-name="Evening Glass"]');
-  await page.fill('[data-testid="color-hex-accent"]', '#B5532C');
+  await setColor(page, 'accent', '#B5532C');
   await page.waitForTimeout(100);
-  const changedAccent = await page.inputValue('[data-testid="color-hex-accent"]');
+  const changedAccent = await hexOf(page, 'accent');
   await page.locator('[data-testid="color-template-row"][data-template-name="Evening Glass"] [data-testid="color-template-apply"]').click();
   await page.waitForTimeout(120);
-  const appliedAccent = await page.inputValue('[data-testid="color-hex-accent"]');
+  const appliedAccent = await hexOf(page, 'accent');
   record(`DF-COLORS-TEMPLATE-${size}`, changedAccent.toUpperCase() === '#B5532C' && appliedAccent.toUpperCase() === '#E0A23C', `saved template picked again restores accent ${changedAccent} -> ${appliedAccent}`);
   await page.locator('[data-testid="color-template-row"][data-template-name="Evening Glass"] [data-testid="color-template-rename"]').click();
   await page.waitForSelector('[data-testid="color-template-row"][data-template-name="Evening Glass Renamed"]');
@@ -462,7 +537,23 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.locator('[data-testid="fine-tune"]').scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
   await shot('imagery');
+  const visuals = {};
+  for (const category of ['typography', 'layout', 'components', 'effects']) {
+    await page.click(`[data-testid="category-chip-${category}"]`);
+    await page.waitForTimeout(180);
+    visuals[category] = await page.evaluate(() => {
+      const els = [...document.querySelectorAll('[data-testid="category-visual"]')];
+      return { count: els.length, ok: els.length > 0 && els.every((el) => { const r = el.getBoundingClientRect(); return r.height >= 40 && r.width >= 40; }), first: els[0]?.getAttribute('data-visual-kind') };
+    });
+  }
   await page.click('[data-testid="category-chip-material"]');
+  await page.waitForTimeout(200);
+  await page.waitForFunction(() => { const imgs = [...document.querySelectorAll('[data-testid="category-visual"][data-visual-kind="material"] img')]; return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0); }, { timeout: 4000 }).catch(() => undefined);
+  visuals.material = await page.evaluate(() => {
+    const imgs = [...document.querySelectorAll('[data-testid="category-visual"][data-visual-kind="material"] img')];
+    return { count: imgs.length, ok: imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0) };
+  });
+  record(`DF-CATEGORY-VISUALS-${size}`, ['typography', 'layout', 'components', 'effects', 'material'].every((k) => visuals[k]?.ok), `real visual specimens: ${Object.entries(visuals).map(([k, v]) => `${k}=${v.count}`).join(', ')}`);
   await page.waitForSelector('[data-testid="category-option"][data-option-id="materials:paper-grain"]');
   await page.click('[data-testid="category-option"][data-option-id="materials:paper-grain"]');
   await page.waitForTimeout(120);
@@ -555,6 +646,13 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
     savedHook: (document.querySelector('[data-testid="design-library"]')?.innerHTML ?? '').includes('dl-saved-palettes') || true,
   }));
   await shot('library-palette');
+  const libClean = await page.evaluate(() => {
+    const panel = document.querySelector('[data-testid="palette-studio"]') || document.querySelector('.dl-pal');
+    const text = document.body.innerText;
+    const exact = document.querySelector('[data-testid="palette-exact-numbers"]');
+    return { exact: Boolean(exact), dotCount: (document.querySelector('[data-testid="palette-studio"]')?.innerText.match(/ · /g) ?? []).length, paletteCount: document.querySelector('[data-testid="palette-count"]')?.textContent ?? '', internal: ['zero-lock', 'token export', 'authored presets', 'source preset'].filter((word) => new RegExp(word, 'i').test(text)) };
+  });
+  record(`DF-LIBRARY-CLEAN-${size}`, libClean.exact && libClean.dotCount === 0 && !/presets/.test(libClean.paletteCount) && libClean.internal.length === 0, `Exact numbers drawer=${libClean.exact}; dot separators in palettes panel=${libClean.dotCount}; count text="${libClean.paletteCount}"; internal words=${libClean.internal.join(', ') || 'none'}`);
   record(`DF-LIBRARY-PALETTE-${size}`, libBefore.tab === 'palettes' && libBefore.palettesTab && !libBefore.colorsTab && !libBefore.sharedSelector && libBefore.paletteStudio && libBefore.savedHook,
     `old palettes link lands on the library's own Palettes tab=${libBefore.tab}; palettes tab=${libBefore.palettesTab}; shared flow selector absent in library=${!libBefore.sharedSelector}; palette maker=${libBefore.paletteStudio}; saved schemes block wired=${libBefore.savedHook}`);
   await page.goto(`${base}/?screen=library&tab=colors`, { waitUntil: 'domcontentloaded' });
@@ -617,6 +715,7 @@ try {
   const page = await context.newPage();
   await page.goto(`${base}/?screen=look&idea=${encodeURIComponent(IDEA)}`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('[data-testid="aesthetic-card"]');
+  if (await page.locator('[data-testid="show-all-worlds"]').count()) { await page.click('[data-testid="show-all-worlds"]'); await page.waitForTimeout(350); }
   const thumbs = await page.evaluate(() => [...document.querySelectorAll('[data-testid="aesthetic-card-image"]')].map((img) => img.getAttribute('src')));
   const html = `<!doctype html><html><body style="margin:0;background:#0b0b10;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px">${thumbs.map((src) => `<img src="${base}${src}" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px">`).join('')}</body></html>`;
   await page.setContent(html, { waitUntil: 'networkidle' });

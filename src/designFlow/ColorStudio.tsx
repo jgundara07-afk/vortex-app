@@ -1,7 +1,7 @@
 // One shared five-color surface: the big role tiles, picker, harmony, contrast repair, search,
 // describe, extract and the saved "Yours" palette templates. Used by the design flow and by the
 // design library, so there is one color selector everywhere and saved palettes are reachable in both.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { PALETTE_ROLES, type PaletteColors } from '../designLibrary/slice4Palettes.ts';
 import {
   deletePaletteTemplate,
@@ -53,6 +53,8 @@ export interface ColorStudioProps {
   onHarmonyChange: (mode: string) => void;
   onChange: (next: ColorStudioNext) => void;
   templatesNote?: string;
+  /** Compact live preview shown inside the colour section on small screens. */
+  inlinePreview?: ReactNode;
 }
 
 function hexToHslLocal(hex: string): { h: number; s: number; l: number } {
@@ -98,6 +100,7 @@ export default function ColorStudio({
   onHarmonyChange,
   onChange,
   templatesNote,
+  inlinePreview,
 }: ColorStudioProps) {
   const [activeRole, setActiveRole] = useState<PrimaryRole>('accent');
   const [pickerHsl, setPickerHsl] = useState<{ h: number; s: number; l: number }>(() => hexToHslLocal(colors.accent));
@@ -155,6 +158,7 @@ export default function ColorStudio({
         <h3>Pick your five colors</h3>
         <p>Tap a color to edit it. Every change shows in the preview at once. Lock the ones you love.</p>
       </div>
+      {inlinePreview}
       <div className="df-roles">
         {PRIMARY_ROLES.map((info) => {
           const locked = lockedRoles.includes(info.role);
@@ -166,10 +170,11 @@ export default function ColorStudio({
               </label>
               <div className="df-role__body">
                 <strong>{info.label}</strong>
-                <span>{info.job}</span>
-                <span className="df-role__use">Shows on: {info.previewUse}</span>
+                <span className="df-role__job">{info.job}</span>
+                {activeRole === info.role && (
+                  <input className="df-input df-input--sm df-role__hex-input" data-testid={`color-hex-${info.role}`} value={colors[info.role]} aria-label={`${info.label} hex value`} onChange={(event) => { setActiveRole(info.role); updateColor(info.role, event.target.value); }} onFocus={() => setActiveRole(info.role)} />
+                )}
                 <div className="df-role__controls">
-                  <input className="df-input df-input--sm" data-testid={`color-hex-${info.role}`} value={colors[info.role]} aria-label={`${info.label} hex value`} onChange={(event) => { setActiveRole(info.role); updateColor(info.role, event.target.value); }} onFocus={() => setActiveRole(info.role)} />
                   <button type="button" className={`df-chip${locked ? ' is-on' : ''}`} data-testid={`color-lock-${info.role}`} aria-pressed={locked} onClick={() => emit({ lockedRoles: toggleRoleLock(lockedRoles, info.role) })}>{locked ? 'Locked' : 'Lock'}</button>
                 </div>
               </div>

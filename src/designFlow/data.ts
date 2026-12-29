@@ -26,6 +26,10 @@ export interface AestheticCard {
   imageWidth: number;
   imageHeight: number;
   rightsTier: 'exportable' | 'inspiration-only';
+  /** Two reference lanes: software/interface evidence, or art/material inspiration. */
+  lane: 'design' | 'inspiration';
+  /** The trait role this card lends. Never palette for the base role. */
+  traitRole: string;
   licence: string;
   sourceName: string;
   sourceUrl: string;
@@ -153,19 +157,19 @@ const SEEDS: CardSeed[] = [
   },
   {
     id: 'world:armored-game-world',
-    name: 'Armored Game World',
-    feeling: 'Hard plates and dark lacquer, so the app feels like a quest worth winning.',
+    name: 'Lacquered Armor Plates',
+    feeling: 'Hard dark plates and warm gold lacing, so the app feels like a gathered treasure.',
     sourceFamily: 'Armor and craft',
     referenceId: 'real:met:do-maru-armor',
-    traitToAdapt: 'Layered plates and hard edges, like an inventory or quest panel.',
+    traitToAdapt: 'Layered plates and hard edges as a frame for collected items, not a colour source.',
     colors: { ground: '#1E1C1B', surface: '#2B2623', ink: '#F2E9DA', soft: '#C9B99F', accent: '#D08A3C', line: '#5B4A3B' },
     canonicalOptionId: 'aesthetics:pixel-arcade',
     texture: '/textures/brushed-metal.png',
     fontFamily: "'JetBrains Mono', ui-monospace, monospace",
     radius: 4,
     borderWidth: 2,
-    feat: { mood: 'bold', era: '1550s', medium: 'game world', colorFamily: 'dark bronze', density: 'dense', motionFeeling: 'stepped', productFit: 'game, quest, music' },
-    keywords: ['galaxy', 'game', 'quest', 'night', 'dark', 'adventure', 'music'],
+    feat: { mood: 'bold', era: '1550s', medium: 'armor', colorFamily: 'dark bronze', density: 'dense', motionFeeling: 'stepped', productFit: 'collection, shop, music' },
+    keywords: ['collection', 'craft', 'night', 'dark', 'music', 'treasure'],
   },
   {
     id: 'world:carved-wood-hardware',
@@ -276,7 +280,7 @@ const SEEDS: CardSeed[] = [
     fontFamily: "'Space Grotesk', system-ui, sans-serif",
     radius: 8,
     borderWidth: 1,
-    feat: { mood: 'nostalgic', era: '1870s', medium: 'film still', colorFamily: 'sepia rose', density: 'balanced', motionFeeling: 'gentle', productFit: 'stories, history, music' },
+    feat: { mood: 'nostalgic', era: '1870s', medium: 'hand-tinted photograph', colorFamily: 'sepia rose', density: 'balanced', motionFeeling: 'gentle', productFit: 'stories, history, music' },
     keywords: ['story', 'nostalgic', 'warm', 'history', 'music', 'personal'],
   },
   {
@@ -316,19 +320,19 @@ const SEEDS: CardSeed[] = [
   {
     id: 'world:studio-instrument-desk',
     imageryId: 'imagery:real:tiffany-favrile-vase',
-    name: 'Studio Instrument Desk',
-    feeling: 'Dark hardware panel with crisp controls for people who make sound.',
+    name: 'Product Store Grid',
+    feeling: 'A bright store page grid with clear rows, so browsing many items feels quick.',
     sourceFamily: 'Software',
     referenceId: 'real:legacy:native-instruments',
-    traitToAdapt: 'Dark control panels grouped in clear blocks with one warm signal colour.',
+    traitToAdapt: 'A clean product grid with strong thumbnails, clear rows and plain labels.',
     colors: { ground: '#17181B', surface: '#212328', ink: '#F1F0EC', soft: '#B9B7B0', accent: '#E07A3A', line: '#3A3D45' },
     canonicalOptionId: 'aesthetics:analog-synth',
     texture: '/textures/brushed-metal.png',
     fontFamily: "'JetBrains Mono', ui-monospace, monospace",
     radius: 6,
     borderWidth: 1,
-    feat: { mood: 'focused', era: '2020s', medium: 'software', colorFamily: 'charcoal orange', density: 'dense', motionFeeling: 'tactile', productFit: 'music, audio, studio' },
-    keywords: ['music', 'library', 'audio', 'sound', 'studio', 'player', 'galaxy', 'evening'],
+    feat: { mood: 'focused', era: '2020s', medium: 'software', colorFamily: 'charcoal orange', density: 'dense', motionFeeling: 'tactile', productFit: 'music, audio, store' },
+    keywords: ['music', 'library', 'audio', 'sound', 'store', 'shop', 'player', 'galaxy', 'evening'],
   },
   {
     id: 'world:open-workbench',
@@ -356,6 +360,10 @@ export const AESTHETIC_CARDS: AestheticCard[] = SEEDS.map((seed) => {
     name: seed.name,
     feeling: seed.feeling,
     sourceFamily: seed.sourceFamily,
+    lane: seed.sourceFamily === 'Software' ? 'design' : 'inspiration',
+    traitRole: seed.sourceFamily === 'Software'
+      ? (seed.id === 'world:studio-instrument-desk' ? 'layout, catalog grid and browsing density' : seed.id === 'world:dark-precision-console' ? 'compact panels, navigation and fast scanning' : seed.id === 'world:open-workbench' ? 'plain rows, dividers and one clear action' : 'quiet page layout, spacing and one accent')
+      : (seed.feat.medium === 'poster' ? 'composition, shape and brush energy' : seed.feat.medium === 'textile' ? 'texture, pattern and material feel' : seed.feat.medium === 'armor' ? 'shape, edges and material mood' : seed.feat.medium === 'architecture' ? 'composition, light and material mood' : 'brushwork, texture, composition and mood'),
     referenceId: record.id,
     image: record.image,
     thumb: record.thumb,
@@ -379,6 +387,25 @@ export const AESTHETIC_CARDS: AestheticCard[] = SEEDS.map((seed) => {
     keywords: seed.keywords,
   };
 });
+
+/** Plain why line tied to the user's own words. No generic "matches your vibe". */
+export function whyForAesthetic(card: AestheticCard, signal: string): string {
+  const words: string[] = signal.toLowerCase().match(/[a-z]{3,}/g) ?? [];
+  const hit = card.keywords.find((word) => words.includes(word));
+  const role = card.traitRole;
+  if (card.lane === 'design') {
+    return hit
+      ? `Because you mentioned "${hit}": ${role} only, not colours or mood.`
+      : `Closest match for ${role} (gap: domain fit). No colours or mood taken.`;
+  }
+  return hit
+    ? `Because you mentioned "${hit}": ${role} only. Not interface evidence, and its palette is not forced.`
+    : `Closest match for ${role} (gap: subject fit). Style traits only, not layout or palette.`;
+}
+
+/** Design references are software/interface evidence; inspiration references are art and material. */
+export function designReferences(): AestheticCard[] { return AESTHETIC_CARDS.filter((card) => card.lane === 'design'); }
+export function inspirationReferences(): AestheticCard[] { return AESTHETIC_CARDS.filter((card) => card.lane === 'inspiration'); }
 
 export function aestheticById(id: string): AestheticCard {
   return AESTHETIC_CARDS.find((card) => card.id === id) ?? AESTHETIC_CARDS[0];
@@ -442,12 +469,12 @@ export function recommendAesthetics(signal: string): { ordered: AestheticCard[];
       ...starterIds.map((id) => aestheticById(id)),
       ...AESTHETIC_CARDS.filter((card) => !starterIds.includes(card.id)),
     ];
-    return { ordered, recommendedId: ordered[0].id, why: 'Recommended as a calm first choice. Six different worlds are shown first so you can pick by sight.' };
+    return { ordered, recommendedId: ordered[0].id, why: 'A calm first choice. Six references are shown first so you can pick by sight.' };
   }
   const sorted = [...scored].sort((a, b) => b.score - a.score || a.index - b.index).map((item) => item.card);
-  const best = sorted[0];
+  const best = sorted.find((card) => card.lane === 'inspiration') ?? sorted[0];
   const hit = best.keywords.find((word) => words.includes(word)) ?? '';
-  return { ordered: sorted, recommendedId: best.id, why: `Recommended because your idea mentions "${hit}" and this world matches that feeling.` };
+  return { ordered: sorted, recommendedId: best.id, why: `Recommended for "${hit}". Closest starting point for style traits only; colors are an optional template.` };
 }
 
 /* ---------- imagery options: real licensed assets, not procedural SVGs ---------- */

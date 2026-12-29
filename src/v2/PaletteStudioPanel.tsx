@@ -235,7 +235,7 @@ export default function PaletteStudioPanel({
     setState(paletteStateFromColors(variant.colors, `harmony:${variant.id}`, lockedRoles));
     setEditedAnchors(lockedRoles);
     setRepairResult(repairContrast(variant.colors, lockedRoles));
-    setLabel(`${label.split(' · ')[0]} · ${variant.label}`);
+    setLabel(`${label.split(' , ')[0]} , ${variant.label}`);
     setMode('custom');
     setLimitedOn(false);
     setExportText('');
@@ -292,7 +292,7 @@ export default function PaletteStudioPanel({
   return (
     <div className="dl-pal" data-testid="palette-studio" data-palette-mode={mode}>
       <div className="dl-pal__head">
-        <p className="s0-note"><strong>100 authored presets</strong> + custom. Search and filter presets, then edit roles, lock colours, repair contrast, try harmony, mix, describe, extract or limited mode. Locked roles are never changed by repair; if two locked colours fail contrast, repair reports it instead of hiding it.</p>
+        <p className="s0-note">Pick a ready-made color scheme, then change any of its five colors or lock the ones you love. Locked colors are never changed by a repair.</p>
         <div className="dl-pal__modebar">
           <button type="button" className={`s0-choice${mode === 'preset' ? ' is-on' : ''}`} data-testid="palette-mode-preset" aria-pressed={mode === 'preset'} onClick={() => setMode('preset')}>preset</button>
           <button type="button" className={`s0-choice${mode === 'custom' ? ' is-on' : ''}`} data-testid="palette-mode-custom" aria-pressed={mode === 'custom'} onClick={() => setMode('custom')}>custom</button>
@@ -330,7 +330,8 @@ export default function PaletteStudioPanel({
             <option value="analogous">Analogous</option><option value="complementary">Complementary</option><option value="split-complementary">Split complementary</option><option value="triadic">Triadic</option><option value="monochromatic">Monochromatic</option>
           </select>
         </label>
-        <span className="dl-count" data-testid="palette-count">{filtered.length} of {presets.length} presets</span>
+        <span className="dl-count" data-testid="palette-count">{filtered.length} shown</span>
+        <details className="dl-exact" data-testid="palette-exact-numbers"><summary>Exact numbers</summary><p>{filtered.length} of {presets.length} ready-made color schemes are shown. Every scheme has five main colors plus a line color. Library-wide counts are in the Exact numbers drawer above the tabs.</p></details>
       </div>
 
       <div className="dl-pal__layout">
@@ -339,7 +340,7 @@ export default function PaletteStudioPanel({
             <button key={preset.id} type="button" className={`dl-pal-card${selectedPreset.id === preset.id && mode === 'preset' ? ' is-on' : ''}`} data-testid="palette-preset" data-palette-id={preset.id} onClick={() => choosePreset(preset)}>
               <span className="dl-pal-swatches" aria-hidden="true">{PALETTE_ROLES.map((role) => <i key={role} style={{ background: preset.colors[role] }} />)}</span>
               <strong>{preset.name}</strong>
-              <span className="s0-meta">{preset.family} · {preset.lightness} · {preset.harmony}</span>
+              <span className="s0-meta">{preset.family} , {preset.lightness} tone</span>
               {preset.limited && <span className="dl-pill">limited-friendly</span>}
             </button>
           ))}
@@ -348,7 +349,7 @@ export default function PaletteStudioPanel({
 
         <div className="dl-pal__editor">
           <h3 className="s0-sub" data-testid="palette-current-name">{label}</h3>
-          <p className="s0-note">{selectedPreset.family} · {selectedPreset.mood} · source {state.ground.source}</p>
+          <p className="s0-note">{selectedPreset.family} , {selectedPreset.mood}</p>
 
           <div className="dl-pal-surface" data-testid="palette-surface" style={{ background: colors.ground, color: colors.ink, borderColor: colors.line }}>
             <div className="dl-pal-surface__top" style={{ borderColor: colors.line }}>
@@ -356,7 +357,7 @@ export default function PaletteStudioPanel({
               <span style={{ color: colors.soft }}>Barber booking</span>
             </div>
             <div className="dl-pal-surface__panel" style={{ background: colors.surface, borderColor: colors.line }}>
-              <span className="s0-meta" style={{ color: colors.soft }}>Beard trim · 30 min · $28</span>
+              <span className="s0-meta" style={{ color: colors.soft }}>Beard trim , 30 min , $28</span>
               <div className="dl-pal-surface__slots">
                 {['10:00', '10:30', '11:00'].map((slot, index) => (
                   <span key={slot} className="dl-pal-surface__slot" style={index === 1 ? { background: colors.accent, color: colors.ground, borderColor: colors.accent } : { borderColor: colors.line, color: colors.ink, background: colors.surface }}>{slot}</span>
@@ -384,11 +385,11 @@ export default function PaletteStudioPanel({
               </div>
             ))}
           </div>
-          <p className="s0-note" data-testid="palette-zero-lock">Locked roles: {lockedRoles.join(', ') || 'none'} · {lockedRoles.length === 0 ? 'zero-lock mode leaves every role editable' : `${lockedRoles.length} locked role${lockedRoles.length === 1 ? '' : 's'} stay exact during repair`}.</p>
+          <p className="s0-note" data-testid="palette-zero-lock">Locked colors: {lockedRoles.join(', ') || 'none'}. {lockedRoles.length === 0 ? 'Every color is editable.' : 'Locked colors stay exact when you fix contrast.'}</p>
 
           <div className="dl-pal-actions">
-            <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="palette-repair" onClick={() => runRepair(false)}>Repair contrast (keep locks)</button>
-            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-zero-lock-repair" onClick={() => runRepair(true)}>Zero-lock repair probe</button>
+            <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="palette-repair" onClick={() => runRepair(false)}>Fix hard-to-read text</button>
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-zero-lock-repair" onClick={() => runRepair(true)}>Fix without locks</button>
             <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="palette-apply" onClick={applyToBuild}>Apply palette to build</button>
             {applied && <span className="dl-pill" data-testid="palette-applied">Applied: {applied.label}</span>}
           </div>
@@ -405,7 +406,7 @@ export default function PaletteStudioPanel({
           )}
 
           <div className="dl-pal-sub">
-            <h4 className="s0-sub">Harmony variants</h4>
+            <h4 className="s0-sub">Matching color ideas</h4>
             <div className="dl-pal-row">
               <label className="dl-select"><span className="s0-meta">Harmony</span>
                 <select data-testid="palette-harmony" value={harmony} onChange={(event) => setHarmony(event.target.value)}>
@@ -418,7 +419,7 @@ export default function PaletteStudioPanel({
               </label>
               <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-harmony-apply" onClick={applyHarmony}>Apply harmony</button>
             </div>
-            <p className="s0-note">Preview accents: {harmonyVariants.map((variant) => `${variant.label} ${variant.colors.accent}`).join(' · ')}. Locked accent stays exact.</p>
+            <p className="s0-note">Preview colors: {harmonyVariants.map((variant) => `${variant.label} ${variant.colors.accent}`).join(', ')}.</p>
           </div>
 
           <div className="dl-pal-sub" data-testid="palette-mode-panel">
@@ -476,11 +477,11 @@ export default function PaletteStudioPanel({
           </div>
 
           <div className="dl-pal-sub">
-            <h4 className="s0-sub">Token export</h4>
+            <h4 className="s0-sub">Export colors</h4>
             <div className="dl-pal-row">
-              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-export-css" onClick={() => doExport('css')}>Export CSS variables</button>
-              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-export-json" onClick={() => doExport('json')}>Export JSON tokens</button>
-              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-export-tailwind" onClick={() => doExport('tailwind')}>Export Tailwind</button>
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-export-css" onClick={() => doExport('css')}>Export CSS colors</button>
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-export-json" onClick={() => doExport('json')}>Export JSON colors</button>
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="palette-export-tailwind" onClick={() => doExport('tailwind')}>Export Tailwind colors</button>
             </div>
             {exportText && <pre className="dl-pal-export" data-testid="palette-export-output" data-export-format={exportFormat}>{exportText}</pre>}
           </div>

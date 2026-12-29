@@ -129,7 +129,7 @@ describe('gate 2: real images', () => {
 
   it('recommends in plain English from the idea, and shows a diverse starter set with no signal', () => {
     const rec = recommendAesthetics('a private galaxy music library for calm evenings');
-    expect(rec.why).toMatch(/Recommended because/);
+    expect(rec.why).toMatch(/Recommended for/);
     expect(rec.recommendedId).toBeTruthy();
     const starter = recommendAesthetics('');
     expect(starter.ordered.slice(0, 6).map((card) => card.id).length).toBe(6);
@@ -517,7 +517,9 @@ describe('closing turn: provisional decisions applied', () => {
     const text = html.replace(/<[^>]+>/g, ' ');
     expect(text).toContain('Inspiration only');
     expect(text).toContain('Open licence');
-    expect((text.match(/Inspiration only/g) ?? []).length).toBeGreaterThanOrEqual(4);
+    expect(text).toContain('Design references');
+    expect(text).toContain('Inspiration references');
+    expect(text).toContain('Design reference');
     expect(html).toContain('data-testid="motion-choose-calm-fade"');
     expect(html).toContain('data-testid="motion-choose-snappy-spring"');
   });

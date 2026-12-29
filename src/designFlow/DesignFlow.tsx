@@ -8,6 +8,9 @@ import {
   FINE_TUNE_CATEGORIES,
   IMAGERY_OPTIONS,
   aestheticById,
+  designReferences,
+  inspirationReferences,
+  whyForAesthetic,
   filterAesthetics,
   filterFacets,
   imageryById,
@@ -24,8 +27,8 @@ import {
   type MotionFamily,
 } from './motions.ts';
 import ColorStudio from './ColorStudio.tsx';
-import { bestOnAccent } from './colors.ts';
-import { ALL_OPTIONS, buildPatch, loadState, optionFor, PREVIEW_STATES, STORAGE_KEY, type DesignFlowPatch, type FlowState, type PreviewState } from './patch.ts';
+import { bestOnAccent, PRIMARY_ROLES } from './colors.ts';
+import { ALL_OPTIONS, applyRecommendedColors, buildPatch, chooseAestheticState, loadState, optionFor, PREVIEW_STATES, startScratchState, STORAGE_KEY, useRecommendedState, type DesignFlowPatch, type FlowState, type PreviewState } from './patch.ts';
 import './designFlow.css';
 
 export type { DesignFlowPatch } from './patch.ts';
@@ -230,6 +233,67 @@ function MotionStage({
   );
 }
 
+/* ---------------- category visuals: authored specimens, real textures ---------------- */
+
+function hashName(text: string): number {
+  let h = 0;
+  for (let i = 0; i < text.length; i += 1) h = (h * 31 + text.charCodeAt(i)) % 9973;
+  return h;
+}
+
+function CategoryVisual({ category, option }: { category: string; option: { id: string; name: string; trait: string; plainEffect: string; tokens: string[] } }) {
+  const h = hashName(option.id);
+  if (category === 'typography') {
+    const hay = `${option.id} ${option.name} ${option.trait}`.toLowerCase();
+    const font = /mono|code|terminal|typewriter/.test(hay) ? "'JetBrains Mono', ui-monospace, monospace" : /serif|book|editorial|classic|fraunces/.test(hay) ? "'Fraunces', Georgia, serif" : /grotesk|display|bold|wide|poster/.test(hay) ? "'Space Grotesk', system-ui, sans-serif" : "'Instrument Sans', system-ui, sans-serif";
+    return (
+      <span className="df-opt-visual df-opt-visual--type" data-testid="category-visual" data-visual-kind="typography" style={{ fontFamily: font }}>
+        <b style={{ fontWeight: /bold|black|heavy|display/.test(hay) ? 800 : /light|thin/.test(hay) ? 300 : 600, letterSpacing: /wide|display|bold/.test(hay) ? '0.04em' : /tight|compact/.test(hay) ? '-0.03em' : undefined }}>Calm evenings</b>
+        <i>Evening Tide, Play</i>
+      </span>
+    );
+  }
+  if (category === 'layout') {
+    const variant = h % 3;
+    return (
+      <span className="df-opt-visual df-opt-visual--layout" data-testid="category-visual" data-visual-kind="layout" data-variant={variant}>
+        <i className="df-wf-bar" /><i className="df-wf-hero" />
+        <span className="df-wf-row"><i /><i /><i /></span>
+        <span className="df-wf-row df-wf-row--b"><i /><i /><i /><i /></span>
+      </span>
+    );
+  }
+  if (category === 'components') {
+    const round = /pill|round|soft|friendly/.test(`${option.id} ${option.name} ${option.trait}`.toLowerCase());
+    return (
+      <span className="df-opt-visual df-opt-visual--components" data-testid="category-visual" data-visual-kind="components">
+        <i className="df-wf-btn" style={{ borderRadius: round ? 999 : 6 }}>Play</i>
+        <i className="df-wf-field" style={{ borderRadius: round ? 999 : 6 }}>Search</i>
+        <i className="df-wf-toggle" />
+      </span>
+    );
+  }
+  if (category === 'material') {
+    const texture = textureForChoice({ ...option, category: 'materials' }) ?? '/textures/paper-grain.png';
+    return (
+      <span className="df-opt-visual df-opt-visual--material" data-testid="category-visual" data-visual-kind="material">
+        <img src={texture} alt={`${option.name} material example`} />
+        <em>{texture.match(/[a-z-]+\.png/)?.[0]}</em>
+      </span>
+    );
+  }
+  if (category === 'effects') {
+    const hay = `${option.id} ${option.name} ${option.trait} ${option.tokens.join(' ')}`.toLowerCase();
+    const texture = /dither|noise|grainy|pixel/.test(hay) ? '/textures/dither.png' : /scan|crt|retro|glow/.test(hay) ? '/textures/scanlines.png' : /edge|shadow|depth|layer/.test(hay) ? '/textures/stone.png' : '/textures/halftone.png';
+    return (
+      <span className="df-opt-visual df-opt-visual--effects" data-testid="category-visual" data-visual-kind="effects" style={{ backgroundImage: `url(${texture})` }}>
+        <i>Evening mix</i>
+      </span>
+    );
+  }
+  return null;
+}
+
 /* ---------------- main component ---------------- */
 
 export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibrary }: DesignFlowProps) {
@@ -268,7 +332,19 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
   /* ---------------- aesthetic browsing ---------------- */
   const [filters, setFilters] = useState<AestheticFilter>({});
   const [showFilters, setShowFilters] = useState(false);
+  const [showAllWorlds, setShowAllWorlds] = useState(false);
   const [mobilePreview, setMobilePreview] = useState(false);
+  const [inColors, setInColors] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const box = document.querySelector('[data-testid="five-color-selector"]')?.getBoundingClientRect();
+      setInColors(Boolean(box && box.top < window.innerHeight * 0.45 && box.bottom > 260));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  }, []);
   const facets = useMemo(() => filterFacets(), []);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
@@ -291,16 +367,16 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
 
   const chooseAesthetic = (next: AestheticCard) => {
     commit((prev) => {
-      const unchangedPalette = prev.colorSource === 'aesthetic';
-      return {
-        ...prev,
-        selectedAestheticId: next.id,
-        rejectedAesthetics: prev.rejectedAesthetics.filter((id) => id !== next.id),
-        imageryId: prev.imageryId === aestheticById(prev.selectedAestheticId).imageryId || unchangedPalette ? next.imageryId : prev.imageryId,
-        ...(unchangedPalette ? { colors: { ...next.baseColors }, colorSource: 'aesthetic' as const, colorSourceLabel: `${next.name} palette`, templateName: '', lockedRoles: [] } : {}),
-      };
+      const chosen = chooseAestheticState(prev, next);
+      // A software card picked for the design lane becomes the design reference. It never forces colours.
+      return next.lane === 'design' ? { ...chosen, designReferenceId: next.id, designReferenceRole: 'base' } : chosen;
     });
   };
+
+  const filtersActive = Boolean(filters.query || filters.family || filters.mood || filters.era || filters.medium || filters.colorFamily || filters.density || filters.motionFeeling || filters.productFit);
+  const laneCards = (lane: 'design' | 'inspiration') => sortedCards.filter((item) => item.lane === lane);
+  const shownLaneCards = (lane: 'design' | 'inspiration') => (filtersActive || showAllWorlds ? laneCards(lane) : laneCards(lane).slice(0, 3));
+  const designRef = aestheticById(state.designReferenceId);
 
   /* ---------------- motion ---------------- */
   const [playMap, setPlayMap] = useState<Record<string, number>>({});
@@ -370,17 +446,29 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
         </div>
       </div>
 
+      <div className="df-path" role="group" aria-label="How to choose" data-testid="path-switch">
+        <button type="button" className={`df-path__btn${!state.fromScratch ? ' is-on' : ''}`} data-testid="path-recommended" aria-pressed={!state.fromScratch} onClick={() => commit((prev) => useRecommendedState(prev, rec.recommendedId))}>
+          <strong>Recommended</strong><span>Fast: start with a good bundle, then change any part.</span>
+        </button>
+        <button type="button" className={`df-path__btn${state.fromScratch ? ' is-on' : ''}`} data-testid="path-scratch" aria-pressed={state.fromScratch} onClick={() => commit((prev) => (prev.fromScratch ? { ...prev, fromScratch: false, scratchWorldChosen: true } : startScratchState(prev)))}>
+          <strong>Start from scratch</strong><span>Full control: pick every part yourself, no preset needed.</span>
+        </button>
+        {state.fromScratch && <span className="df-path__note" data-testid="scratch-note">From scratch: no preset world is chosen. Pick only what you want, or leave parts blank for Vortex to suggest.</span>}
+      </div>
+
       <div className="df-layout">
         <div className="df-main">
           {/* 1. Aesthetics first: real pictures from different places */}
           <section className="df-section" data-testid="aesthetic-worlds">
-            <div className="df-section__head">
-              <h3>Pick a world you can see</h3>
-              <p>Every picture is a real work from a museum or a real product page. Pick the one that feels right.</p>
-            </div>
-            <div className="df-row df-browse-row">
-              <button type="button" className={`df-btn df-btn--ghost df-btn--sm${showFilters ? ' is-on' : ''}`} data-testid="browse-more" aria-expanded={showFilters} aria-controls="df-filters" onClick={() => setShowFilters((value) => !value)}>{showFilters ? 'Hide search and filters' : 'Browse more'}</button>
-              {onOpenLibrary && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="open-library" onClick={onOpenLibrary}>See all styles and references</button>}
+            <div className="df-section__head df-section__head--row">
+              <div>
+                <h3>Pick a world you can see</h3>
+                <p>Every picture is a real work from a museum or a real product page. Pick the one that feels right.</p>
+              </div>
+              <div className="df-row df-browse-row">
+                <button type="button" className={`df-btn df-btn--ghost df-btn--sm${showFilters ? ' is-on' : ''}`} data-testid="browse-more" aria-expanded={showFilters} aria-controls="df-filters" onClick={() => setShowFilters((value) => !value)}>{showFilters ? 'Hide search and filters' : 'Browse more'}</button>
+                {onOpenLibrary && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="open-library" onClick={onOpenLibrary}>See all styles and references</button>}
+              </div>
             </div>
             {showFilters && <div className="df-filters" id="df-filters">
               <input className="df-input" data-testid="aesthetic-search" type="search" placeholder="Search: calm, poster, music, 1920s" value={filters.query ?? ''} onChange={(event) => setFilters((prev) => ({ ...prev, query: event.target.value }))} aria-label="Search visual worlds" />
@@ -402,51 +490,96 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               </select>
             </div>}
             {sortedCards.length === 0 && <p className="df-empty" role="status">No world matches that search. Clear the search to see all worlds.</p>}
-            <div className="df-grid" data-testid="aesthetic-cards">
-              {sortedCards.map((item) => {
-                const selected = item.id === state.selectedAestheticId;
-                const isBroken = Boolean(broken[item.id]);
-                return (
-                  <article key={item.id} className={`df-card${selected ? ' is-selected' : ''}`} data-testid="aesthetic-card" data-aesthetic-id={item.id} data-selected={selected ? 'true' : 'false'} data-broken={isBroken ? 'true' : 'false'}>
-                    <button type="button" className="df-card__view" data-testid="aesthetic-open" onClick={() => setLightboxId(item.id)} aria-label={`Open ${item.name} details`}>
-                      <img
-                        src={item.thumb}
-                        alt={`${item.name}: real ${item.sourceFamily.toLowerCase()} image`}
-                        data-testid="aesthetic-card-image"
-                        loading="lazy"
-                        onError={() => setBroken((prev) => ({ ...prev, [item.id]: true }))}
-                      />
-                      {selected && <span className="df-card__badge">Chosen</span>}
-                    </button>
-                    <div className="df-card__body">
-                      <h4>{item.name}</h4>
-                      <p className="df-card__feeling">{item.feeling}</p>
-                      <p className="df-card__meta">{item.sourceFamily}. {item.rightsTier === 'exportable' ? 'Open licence' : item.sourceFamily === 'Software' ? 'Inspiration only (store page: take colour and type tone, not layout)' : 'Inspiration only'}</p>
-                      {isBroken && <p className="df-card__broken" role="alert">This picture did not load. It cannot be chosen as a real look.</p>}
-                      <div className="df-card__actions">
-                        <button type="button" className={`df-chip${selected ? ' is-on' : ''}`} data-testid="aesthetic-choose" onClick={() => chooseAesthetic(item)} disabled={isBroken}>{selected ? 'Chosen' : 'Choose'}</button>
-                        <details className="df-more" data-testid="aesthetic-overflow">
-                          <summary className="df-chip" aria-label={`More options for ${item.name}`}>More</summary>
-                          <div className="df-more__menu">
-                            <button type="button" className={`df-chip${state.likedAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-more" aria-label={`More like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, likedAesthetics: prev.likedAesthetics.includes(item.id) ? prev.likedAesthetics.filter((id) => id !== item.id) : [...prev.likedAesthetics, item.id], lessAesthetics: prev.lessAesthetics.filter((id) => id !== item.id) }))}>More like this</button>
-                            <button type="button" className={`df-chip${state.lessAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-less" aria-label={`Less like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, lessAesthetics: prev.lessAesthetics.includes(item.id) ? prev.lessAesthetics.filter((id) => id !== item.id) : [...prev.lessAesthetics, item.id], likedAesthetics: prev.likedAesthetics.filter((id) => id !== item.id) }))}>Less like this</button>
-                            <button type="button" className="df-chip" data-testid="aesthetic-reject" aria-label={`Not for me: ${item.name}`} onClick={() => commit((prev) => ({ ...prev, rejectedAesthetics: prev.rejectedAesthetics.includes(item.id) ? prev.rejectedAesthetics : [...prev.rejectedAesthetics, item.id] }))}>Not for me</button>
-                            <button type="button" className={`df-chip${(state.lockedAesthetics ?? []).includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-lock" aria-pressed={(state.lockedAesthetics ?? []).includes(item.id)} onClick={() => commit((prev) => ({ ...prev, lockedAesthetics: (prev.lockedAesthetics ?? []).includes(item.id) ? (prev.lockedAesthetics ?? []).filter((id) => id !== item.id) : [...(prev.lockedAesthetics ?? []), item.id] }))}>{(state.lockedAesthetics ?? []).includes(item.id) ? 'Unlock' : 'Lock'}</button>
+            {(['design', 'inspiration'] as const).map((lane) => {
+              const cardsInLane = shownLaneCards(lane);
+              const totalInLane = laneCards(lane).length;
+              if (!totalInLane) return null;
+              return (
+                <div className="df-lane" key={lane} data-lane={lane} data-testid={`lane-${lane}`}>
+                  <div className="df-lane__head">
+                    <h4>{lane === 'design' ? 'Design references' : 'Inspiration references'}</h4>
+                    <p>{lane === 'design' ? 'Software and interfaces. They teach layout, navigation, density and interaction. Not colours or mood.' : 'Art, objects and material. They teach mood, texture, composition and style traits. Not interface layout, and never a forced palette.'}</p>
+                  </div>
+                  <div className="df-grid" data-testid="aesthetic-cards">
+                    {cardsInLane.map((item) => {
+                      const selected = item.id === state.selectedAestheticId && (!state.fromScratch || state.scratchWorldChosen);
+                      const isBroken = Boolean(broken[item.id]);
+                      return (
+                        <article key={item.id} className={`df-card${selected ? ' is-selected' : ''}`} data-testid="aesthetic-card" data-aesthetic-id={item.id} data-lane={item.lane} data-selected={selected ? 'true' : 'false'} data-broken={isBroken ? 'true' : 'false'}>
+                          <button type="button" className="df-card__view" data-testid="aesthetic-open" onClick={() => setLightboxId(item.id)} aria-label={`Open ${item.name} details`}>
+                            <img
+                              src={item.thumb}
+                              alt={`${item.name}: real ${item.sourceFamily.toLowerCase()} image`}
+                              data-testid="aesthetic-card-image"
+                              loading="lazy"
+                              onError={() => setBroken((prev) => ({ ...prev, [item.id]: true }))}
+                            />
+                            {selected && <span className="df-card__badge">Chosen</span>}
+                            <span className="df-lane__tag df-lane__tag--img" data-testid="aesthetic-lane">{item.lane === 'design' ? 'Design' : 'Inspiration'}</span>
+                          </button>
+                          <div className="df-card__body">
+                            <h4>{item.name}</h4>
+                            <p className="df-card__feeling">{item.feeling}</p>
+                            <p className="df-card__meta">{item.lane === 'design' ? 'Design' : 'Inspiration'}. {item.sourceFamily}. {item.rightsTier === 'exportable' ? 'Open licence' : 'Inspiration only'}</p>
+                            <p className="df-card__why" data-testid="aesthetic-card-why">{whyForAesthetic(item, signal)}</p>
+                            {isBroken && <p className="df-card__broken" role="alert">This picture did not load. It cannot be chosen as a real look.</p>}
+                            <div className="df-card__actions">
+                              <button type="button" className={`df-chip${selected ? ' is-on' : ''}`} data-testid="aesthetic-choose" onClick={() => chooseAesthetic(item)} disabled={isBroken}>{selected ? 'Chosen' : 'Choose'}</button>
+                              <details className="df-more" data-testid="aesthetic-overflow">
+                                <summary className="df-chip" aria-label={`More options for ${item.name}`}>More</summary>
+                                <div className="df-more__menu">
+                                  <button type="button" className={`df-chip${state.likedAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-more" aria-label={`More like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, likedAesthetics: prev.likedAesthetics.includes(item.id) ? prev.likedAesthetics.filter((id) => id !== item.id) : [...prev.likedAesthetics, item.id], lessAesthetics: prev.lessAesthetics.filter((id) => id !== item.id) }))}>More like this</button>
+                                  <button type="button" className={`df-chip${state.lessAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-less" aria-label={`Less like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, lessAesthetics: prev.lessAesthetics.includes(item.id) ? prev.lessAesthetics.filter((id) => id !== item.id) : [...prev.lessAesthetics, item.id], likedAesthetics: prev.likedAesthetics.filter((id) => id !== item.id) }))}>Less like this</button>
+                                  <button type="button" className="df-chip" data-testid="aesthetic-reject" aria-label={`Not for me: ${item.name}`} onClick={() => commit((prev) => ({ ...prev, rejectedAesthetics: prev.rejectedAesthetics.includes(item.id) ? prev.rejectedAesthetics : [...prev.rejectedAesthetics, item.id], excludedTraits: [...new Set([...prev.excludedTraits, item.name])] }))}>Not for me</button>
+                                  <button type="button" className={`df-chip${(state.lockedAesthetics ?? []).includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-lock" aria-pressed={(state.lockedAesthetics ?? []).includes(item.id)} onClick={() => commit((prev) => ({ ...prev, lockedAesthetics: (prev.lockedAesthetics ?? []).includes(item.id) ? (prev.lockedAesthetics ?? []).filter((id) => id !== item.id) : [...(prev.lockedAesthetics ?? []), item.id] }))}>{(state.lockedAesthetics ?? []).includes(item.id) ? 'Unlock' : 'Lock'}</button>
+                                  {item.lane === 'design' && item.id !== state.designReferenceId && (
+                                    <button type="button" className="df-chip" data-testid="use-design-reference" onClick={() => commit((prev) => ({ ...prev, designReferenceId: item.id, designReferenceRole: 'base' }))}>Use as design reference</button>
+                                  )}
+                                  {item.lane === 'design' && <p className="df-more__note">Store page picture: take layout, density and component habits only. Never its colours or brand.</p>}
+                                </div>
+                              </details>
+                            </div>
                           </div>
-                        </details>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+            {!filtersActive && !showAllWorlds && (laneCards('design').length > 3 || laneCards('inspiration').length > 3) && (
+              <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="show-all-worlds" onClick={() => setShowAllWorlds(true)}>Show all {sortedCards.length} references</button>
+            )}
             {state.rejectedAesthetics.length > 0 && (
               <p className="df-note" data-testid="rejected-list">Not for you: {state.rejectedAesthetics.map((id) => aestheticById(id).name).join(', ')}. They stay out of the list until you bring them back. <button type="button" className="df-link" onClick={() => commit((prev) => ({ ...prev, rejectedAesthetics: [] }))}>Bring all back</button></p>
             )}
           </section>
 
-          {/* 2. Five-color selector: primary surface (shared with the design library) */}
+          {/* 2. Five-color selector: style traits never force these colours */}
+          <div className="df-recommend" data-testid="recommended-colors">
+            <div className="df-recommend__head">
+              <div>
+                <strong>{state.colorSource === 'aesthetic' ? `Recommended colors from ${card.name}: an optional starting template` : `Recommended colors from ${card.name}: not applied`}</strong>
+                <p>Style traits and colors are separate. Switch any color, lock the ones you love, or reject this template and build your own.</p>
+              </div>
+              <div className="df-recommend__actions">
+                {state.colorSource !== 'aesthetic' && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="use-recommended-colors" onClick={() => commit((prev) => applyRecommendedColors(prev, card))}>Use these colors</button>}
+                {state.colorSource === 'aesthetic' && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="reject-recommended-colors" onClick={() => commit((prev) => { const neutral = { ground: '#F7F6F2', surface: '#FFFFFF', ink: '#1E1E1E', soft: '#595959', accent: '#2F5D8A', line: '#D8D6D0' }; const colors = { ...neutral }; for (const role of prev.lockedRoles) colors[role] = prev.colors[role]; return { ...prev, colors, colorSource: 'custom', colorSourceLabel: 'Started from scratch: your colors', templateName: '' }; })}>Reject template, build my own</button>}
+              </div>
+            </div>
+            <div className="df-recommend__swatches" aria-label={`Recommended colors from ${card.name}`}>
+              {PRIMARY_ROLES.map((info) => <span key={info.role}><i style={{ background: card.baseColors[info.role] }} />{info.label} <b>{card.baseColors[info.role]}</b></span>)}
+            </div>
+          </div>
           <ColorStudio
+            inlinePreview={
+              <div className="df-colors__mobile-preview" data-testid="colors-mobile-preview" style={{ background: state.colors.ground, color: state.colors.ink, fontFamily: card.fontFamily }}>
+                <div className="df-cmp__head"><strong>Calm evenings</strong><span style={{ background: state.colors.accent, color: bestOnAccent(state.colors) }}>Evening mix</span></div>
+                <div className="df-cmp__art" style={{ borderColor: state.colors.line }}><img src={imagery.image} alt={`${imagery.name} cover art`} /></div>
+                <div className="df-cmp__row" style={{ background: state.colors.surface, borderColor: state.colors.accent }}><i style={{ background: state.colors.accent }} /><span>Evening Tide</span><small style={{ color: state.colors.soft }}>Now playing</small></div>
+                <div className="df-cmp__chips">{PRIMARY_ROLES.map((info) => <i key={info.role} style={{ background: state.colors[info.role] }} title={info.label} />)}</div>
+              </div>
+            }
             colors={state.colors}
             lockedRoles={state.lockedRoles}
             templateName={state.templateName}
@@ -573,6 +706,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                 <div className="df-options">
                   {categoryOptions.slice(0, 3).map((option) => (
                     <button key={option.id} type="button" className={`df-option${state.categoryPicks[activeCategory] === option.id ? ' is-selected' : ''}`} data-testid="category-option" data-option-id={option.id} onClick={() => commit((prev) => ({ ...prev, categoryPicks: { ...prev.categoryPicks, [activeCategory]: option.id }, categoryCustom: { ...prev.categoryCustom, [activeCategory]: '' } }))}>
+                      <CategoryVisual category={activeCategory} option={option} />
                       <strong>{option.name}</strong>
                       <span>{option.plainEffect}</span>
                       <small>{option.trait}</small>
@@ -585,6 +719,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                     <div className="df-options">
                       {categoryOptions.slice(3).map((option) => (
                         <button key={option.id} type="button" className={`df-option${state.categoryPicks[activeCategory] === option.id ? ' is-selected' : ''}`} data-testid="category-option" data-option-id={option.id} onClick={() => commit((prev) => ({ ...prev, categoryPicks: { ...prev.categoryPicks, [activeCategory]: option.id }, categoryCustom: { ...prev.categoryCustom, [activeCategory]: '' } }))}>
+                          <CategoryVisual category={activeCategory} option={option} />
                           <strong>{option.name}</strong>
                           <span>{option.plainEffect}</span>
                           <small>{option.trait}</small>
@@ -640,7 +775,9 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
             changed={changed}
           />
           <ul className="df-recipe" data-testid="design-recipe">
-            <li data-changed={changed.includes('aesthetic') ? 'true' : undefined}><span>World</span><strong>{card.name}</strong></li>
+            <li data-changed={changed.includes('aesthetic') ? 'true' : undefined}><span>Style</span><strong>{state.fromScratch && !state.scratchWorldChosen ? 'From scratch (no preset)' : card.name}</strong></li>
+            <li data-testid="recipe-design-ref"><span>Design reference</span><strong>{designRef.name} ({state.designReferenceRole})</strong></li>
+            <li data-testid="recipe-inspiration-ref"><span>Inspiration</span><strong>{card.lane === 'inspiration' && state.referenceRole !== 'blank' ? `${card.name} (${state.referenceRole})` : 'None chosen'}</strong></li>
             <li data-changed={changed.includes('colors') || changed.includes('template') ? 'true' : undefined}><span>Colors</span><strong>{state.templateName ? `${state.templateName}` : state.colorSourceLabel}{state.lockedRoles.length ? `, ${state.lockedRoles.length} locked` : ''}</strong></li>
             <li data-changed={changed.includes('motion') ? 'true' : undefined}><span>Motion</span><strong>{motion.name}, {state.reducedMotion ? 'reduced' : `${state.motionIntensity}%`}</strong></li>
             <li data-changed={changed.includes('imagery') ? 'true' : undefined}><span>Picture</span><strong>{imagery.name}</strong></li>
@@ -652,7 +789,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
         </aside>
       </div>
 
-      <button type="button" className="df-preview-fab" data-testid="mobile-preview-toggle" onClick={() => setMobilePreview(true)}>Preview my look</button>
+      <button type="button" className={`df-preview-fab${inColors ? ' is-hidden' : ''}`} data-testid="mobile-preview-toggle" onClick={() => setMobilePreview(true)}>Preview my look</button>
       {mobilePreview && (
         <div className="df-mobile-preview" role="dialog" aria-modal="true" aria-label="Live preview" data-testid="mobile-preview">
           <div className="df-mobile-preview__panel">
@@ -697,10 +834,10 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               </dl>
               <div className="df-lightbox__roles" role="group" aria-label="How to use this reference">
                 {(['base', 'accent', 'reject'] as const).map((role) => (
-                  <button key={role} type="button" className={`df-chip${state.referenceRole === role ? ' is-on' : ''}`} data-testid={`reference-role-${role}`} aria-pressed={state.referenceRole === role} onClick={() => commit((prev) => ({ ...prev, referenceRole: role, excludedTraits: role === 'reject' ? [...new Set([...prev.excludedTraits, lightboxCard.name])] : prev.excludedTraits }))}>{role === 'base' ? 'Use as main feeling' : role === 'accent' ? 'Borrow one accent only' : 'Never use this'}</button>
+                  <button key={role} type="button" className={`df-chip${state.referenceRole === role ? ' is-on' : ''}`} data-testid={`reference-role-${role}`} aria-pressed={state.referenceRole === role} onClick={() => commit((prev) => ({ ...prev, referenceRole: role, excludedTraits: role === 'reject' ? [...new Set([...prev.excludedTraits, lightboxCard.name])] : prev.excludedTraits.filter((name) => name !== lightboxCard.name) }))}>{role === 'base' ? 'Use as main feeling' : role === 'accent' ? 'Borrow one accent only' : 'Never use this'}</button>
                 ))}
               </div>
-              <p className="df-note">{state.referenceRole === 'accent' ? 'Only colour is borrowed from this picture. Its layout, type and imagery stay out.' : state.referenceRole === 'reject' ? 'This picture is recorded as a rejected reference and never enters the build.' : 'Main feeling: colour, mood and layout may be adapted. Nothing is copied.'}</p>
+              <p className="df-note">{lightboxCard.lane === 'design' ? 'Design lane: this software reference gives layout, navigation, density and component habits only. It adds no colours and no mood.' : state.referenceRole === 'accent' ? 'Only a colour accent is borrowed from this picture. Its layout, type and imagery stay out.' : state.referenceRole === 'reject' ? 'This picture is recorded as a rejected reference and never enters the build.' : 'Inspiration lane: style traits only (mood, texture, composition, brushwork). Its palette is not forced; colours stay separate.'}</p>
               <button type="button" className="df-btn df-btn--primary" onClick={() => { chooseAesthetic(lightboxCard); setLightboxId(null); }}>Choose this world</button>
             </div>
           </div>
