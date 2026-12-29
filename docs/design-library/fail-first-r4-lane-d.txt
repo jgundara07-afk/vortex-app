@@ -1,0 +1,18 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/wt-r4-d
+
+ ❯ tests/v14-a06-plan.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v14-a06-plan.test.ts [ tests/v14-a06-plan.test.ts ]
+Error: Failed to load url ../src/v14/v14Plan.ts (resolved id: ../src/v14/v14Plan.ts) in /workspace/chats/0ffb26b229793f0602a6dad3/wt-r4-d/tests/v14-a06-plan.test.ts. Does the file exist?
+ ❯ loadAndTransform ../vortex-app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:41:14
+   Duration  553ms (transform 85ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 268ms)
+
