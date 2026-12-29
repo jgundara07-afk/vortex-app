@@ -1,32 +1,32 @@
 {
   "oracle": "design-library-slice3",
-  "passed": 38,
+  "passed": 31,
   "total": 38,
-  "failed": 0,
+  "failed": 7,
   "checks": [
     {
       "name": "200 image-backed records",
-      "pass": true,
-      "detail": "200 records"
+      "pass": false,
+      "detail": "76 records"
     },
     {
       "name": "distribution limits 80/30/30/60",
-      "pass": true,
-      "detail": "{\"software\":80,\"games\":30,\"editorial-print\":30,\"other-non-software\":60}"
+      "pass": false,
+      "detail": "{\"software\":64,\"games\":0,\"editorial-print\":4,\"other-non-software\":8}"
     },
     {
       "name": "separate denominators sum to 200",
-      "pass": true,
-      "detail": "exportable 200 / inspiration-only 0"
+      "pass": false,
+      "detail": "exportable 12 / inspiration-only 64"
     },
     {
       "name": "all 200 preview PNG files exist with matching sha256 and 360x240 size",
-      "pass": true,
-      "detail": "200 unique hashes"
+      "pass": false,
+      "detail": "76 unique hashes"
     },
     {
       "name": "all 200 thumbnails exist as 180x120 PNGs",
-      "pass": true,
+      "pass": false,
       "detail": ""
     },
     {
@@ -46,13 +46,13 @@
     },
     {
       "name": "manifest references 200/200 quality-gated and image-backed (full blind check passes)",
-      "pass": true,
-      "detail": "current 236, qualityGated 200, breakdown {\"textFixtures\":36,\"imageBacked\":200,\"exportable\":200,\"inspirationOnly\":0,\"legacyDisconnected\":71,\"integrated\":200}"
+      "pass": false,
+      "detail": "current 112, qualityGated 76, breakdown {\"textFixtures\":36,\"imageBacked\":76,\"exportable\":12,\"inspirationOnly\":64,\"inspirationOnlyBelowStandard\":7,\"legacyDisconnected\":71,\"integrated\":0,\"proceduralNotCounted\":200}"
     },
     {
       "name": "manifest pilot total stays 679 and honest summary is 728 current / 679 quality-gated (200/200 references after blind check pass)",
-      "pass": true,
-      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":679,\"integratedTotal\":679,\"completionModePass\":true}"
+      "pass": false,
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":604,\"qualityGatedTotal\":555,\"integratedTotal\":479,\"completionModePass\":false}"
     },
     {
       "name": "checked-in count-manifest equals generated manifest",
@@ -182,7 +182,7 @@
     {
       "name": "duplicate base input resolves to the same first base in composition and pack",
       "pass": true,
-      "detail": "compose reference:software-music-player-paper-calm, pack base hash 4e0202385be1"
+      "detail": "compose real:met:nadar-theophile-gautier, pack base hash eda21854ecc5"
     },
     {
       "name": "ARCHITECTURE section 16 carries reference role composition inputs",

@@ -11,9 +11,9 @@ PASS accept-all auto-fills every category and goes to plan compile patch — 14 
 PASS change one category changes only that category
 PASS save as custom aesthetic is versioned and not counted in canonical 50 — Oracle custom v1 -> v2
 PASS direction cards do not repeat a Why recommended paragraph
-PASS UI never says choose your aesthetic; section 16 starting point and custom-save copy present
+FAIL UI never says choose your aesthetic; section 16 starting point and custom-save copy present
 PASS Gate 2 weight label matches the real R2-04 weight flow
-PASS shared signals moved above the three cards
+FAIL shared signals moved above the three cards
 PASS all 16 controls and 7 feedback kinds are present in the UI source
 PASS Slice 5 fail-first log exists and records the behavioral pre-check failures
 PASS committed Playwright direction-flow DOM contract exists
@@ -22,4 +22,4 @@ PASS all 18 screenshot files exist, are PNG, match 1440x900 or 375x812, and hash
 PASS screenshot hashes are unique (18/18) and cover all 9 required states at both sizes
 PASS desktop 1440x900 screenshots are ordered before mobile 375x812
 
-SLICE5 ORACLE PASS 23/23
+SLICE5 ORACLE FAIL 21/23

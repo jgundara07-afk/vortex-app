@@ -18,8 +18,12 @@ export interface LaneInfo {
   id: string; name: string; command: string; installed: boolean; live: boolean; labeled: boolean;
   version: string; path: string; install: string; argsPreview: string;
 }
+export interface FolderCheck {
+  ok: boolean; path: string; exists: boolean; writable: boolean; dirty: boolean; fileCount: number; slug: string; error?: string;
+}
 export interface BuildEvent {
   type: string; line?: string; kind?: string; step?: string; elapsedMs?: number; filesChanged?: number;
+  checks?: Array<{ name: string; ok: boolean }>; percent?: number | null; tokens?: number | null; costUsd?: number | null; provenance?: string;
   turn?: string; snapshotId?: string; lane?: string; labeled?: boolean; ok?: boolean; message?: string;
   diff?: { added: string[]; changed: string[]; removed: string[]; diffLines: number; filesChanged: number };
   manifest?: { turn: string; snapshotId: string; createdAt: string; files: Record<string, string>; sizes?: Record<string, number> };
@@ -100,6 +104,16 @@ interface DesktopBridge {
   saveHistory?: (project: HistoryProject) => Promise<{ ok: boolean; project?: HistoryProject; error?: string }>;
   readHistory?: (id: string) => Promise<{ ok: boolean; project?: HistoryProject; error?: string }>;
   build?: BuildBridge;
+  /** Lane D folder step: native picker, new folder, and honest folder checks. */
+  folder?: {
+    check: (dir: string) => Promise<FolderCheck>;
+    choose: () => Promise<FolderCheck & { cancelled?: boolean }>;
+    create: (parentDir: string, name: string) => Promise<FolderCheck>;
+  };
+  /** Lane D provider sign-in: opens the provider's own login flow in a visible terminal. */
+  providers?: {
+    signIn: (id: string) => Promise<{ ok: boolean; command?: string; message: string }>;
+  };
 }
 
 declare global {

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import PointAnnotate from './PointAnnotate.tsx';
 import type { AppShot } from './annotate.ts';
 import type { Answers, ClarityItem, RubricScore, TasteCard } from './designEngine.ts';
-import type { BuildEvent, BuildHistoryEntry, BuildResult, LaneInfo, RestoreResult } from './desktop.ts';
+import type { BuildEvent, BuildHistoryEntry, BuildResult, FolderCheck, LaneInfo, RestoreResult } from './desktop.ts';
+import { PROVIDERS, folderNameOf, folderSlug, providerById, signInState } from './providerSetup.ts';
 import { DEMO_BUILD_DIFF, diffCounts, type DemoDiff } from './demoFixtures.ts';
 
 export const LANE_LABELS: Record<string, string> = {
@@ -95,6 +96,14 @@ export default function BuildFlow(props: BuildFlowProps) {
   const bridge = typeof window !== 'undefined' ? window.vortexDesktop?.build : undefined;
   const [lanes, setLanes] = useState<Record<string, LaneInfo>>(DEMO_LANES);
   const [lane, setLane] = useState('opencode');
+  // Lane D: honest folder step, provider sign-in notes and graph nodes built only from real events.
+  const [projectFolder, setProjectFolder] = useState(folder);
+  const [folderInfo, setFolderInfo] = useState<FolderCheck | null>(null);
+  const [newFolderName, setNewFolderName] = useState('');
+  const [folderNote, setFolderNote] = useState('');
+  const [signInNote, setSignInNote] = useState<Record<string, string>>({});
+  const [checkedProviders, setCheckedProviders] = useState<Record<string, boolean>>({});
+  const [nodes, setNodes] = useState<Array<{ turn: string; line: string; kind: string; percent: number | null; checks: Array<{ name: string; ok: boolean }>; tokens: number | null; costUsd: number | null; provenance: string }>>([]);
   const [customCommand, setCustomCommand] = useState('');
   const [state, setState] = useState<'idle' | 'running' | 'stopped' | 'checkpoint'>(screen === 'progress' ? 'running' : screen === 'stopped' ? 'stopped' : screen === 'checkpoint' || screen === 'sendback' || screen === 'undo' ? 'checkpoint' : 'idle');
   const [lines, setLines] = useState<Array<{ line: string; kind?: string }>>(() => (screen === 'progress' ? BUILD_LINES_DEMO.slice(0, 3).map((line) => ({ line })) : screen === 'stopped' ? BUILD_LINES_DEMO.slice(0, 2).map((line) => ({ line })) : screen === 'checkpoint' || screen === 'sendback' || screen === 'undo' ? BUILD_LINES_DEMO.map((line) => ({ line })) : []));
@@ -115,7 +124,65 @@ export default function BuildFlow(props: BuildFlowProps) {
   const [reopenNote, setReopenNote] = useState('');
   const startedAt = useRef<number>(Date.now() - elapsed);
   const timer = useRef<number | null>(null);
+  const manifestTurn = useRef<string>('');
   const keepNote = 'Kept. The build stays in your folder.';
+
+  useEffect(() => { setProjectFolder(folder); }, [folder]);
+
+  useEffect(() => {
+    const folderBridge = typeof window !== 'undefined' ? window.vortexDesktop?.folder : undefined;
+    if (!folderBridge || !projectFolder) { setFolderInfo(null); return; }
+    let alive = true;
+    void folderBridge.check(projectFolder).then((result) => { if (alive) setFolderInfo(result); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, [projectFolder, folderNote]);
+
+  const folderBridge = typeof window !== 'undefined' ? window.vortexDesktop?.folder : undefined;
+  const providerBridge = typeof window !== 'undefined' ? window.vortexDesktop?.providers : undefined;
+
+  async function chooseFolder() {
+    if (!folderBridge) { setFolderNote('The native folder picker opens in the desktop app. In this browser preview no folder is changed.'); return; }
+    const result = await folderBridge.choose();
+    if (result?.cancelled) { setFolderNote('No folder chosen.'); return; }
+    if (result?.ok) { setProjectFolder(result.path); setFolderInfo(result); setFolderNote(`Chosen: ${result.path}`); }
+    else { setFolderInfo(result); setFolderNote(result?.error || 'That folder could not be used.'); }
+  }
+
+  async function createFolder() {
+    const name = newFolderName.trim();
+    if (!name) { setFolderNote('Type a name for the new folder first.'); return; }
+    if (!folderBridge) { setFolderNote(`A new folder named "${name}" is made in the desktop app. In this browser preview nothing is created.`); return; }
+    const parent = projectFolder || '';
+    const result = await folderBridge.create(parent, name);
+    if (result?.ok) { setProjectFolder(result.path); setFolderInfo(result); setFolderNote(`Created and chosen: ${result.path}`); setNewFolderName(''); }
+    else { setFolderNote(result?.error || 'The new folder could not be created.'); }
+  }
+
+  async function redetectProvider(id: string) {
+    if (!bridge) { setSignInNote((prev) => ({ ...prev, [id]: 'The desktop app checks installed state on your PATH. This browser preview cannot.' })); return; }
+    try {
+      const result = await bridge.lanes(customCommand);
+      if (result?.ok && result.lanes) setLanes(result.lanes);
+      setCheckedProviders((prev) => ({ ...prev, [id]: true }));
+      setSignInNote((prev) => ({ ...prev, [id]: 'Checked again just now.' }));
+    } catch {
+      setSignInNote((prev) => ({ ...prev, [id]: 'Check failed. Try again.' }));
+    }
+  }
+
+  async function signInProvider(id: string) {
+    const provider = providerById(id);
+    if (!provider) return;
+    if (!providerBridge) {
+      setSignInNote((prev) => ({ ...prev, [id]: `Sign in opens the provider's own login flow in a visible terminal in the desktop app. In this browser preview no terminal opens. Run this yourself: ${provider.signInCommand}` }));
+      return;
+    }
+    const result = await providerBridge.signIn(id);
+    setSignInNote((prev) => ({ ...prev, [id]: result?.message || 'Could not open a terminal.' }));
+    const lanesNow = await bridge?.lanes(customCommand).catch(() => undefined);
+    if (lanesNow?.ok && lanesNow.lanes) setLanes(lanesNow.lanes);
+    setCheckedProviders((prev) => ({ ...prev, [id]: true }));
+  }
 
   const ctx = useMemo(() => ({
     idea, answers, readback, designMd, compiled,
@@ -153,10 +220,15 @@ export default function BuildFlow(props: BuildFlowProps) {
       if (event.type === 'started' || event.type === 'progress') {
         const nextLine = event.line;
         if (nextLine) setLines((prev) => (prev[prev.length - 1]?.line === nextLine ? prev : [...prev, { line: nextLine, kind: event.kind }]));
+        // Graph nodes come only from real events. No event, no node.
+        if (nextLine) {
+          const node = { turn: event.turn || manifestTurn.current, line: nextLine, kind: event.kind || 'progress', percent: typeof event.percent === 'number' ? event.percent : null, checks: Array.isArray(event.checks) ? event.checks : [], tokens: typeof event.tokens === 'number' ? event.tokens : null, costUsd: typeof event.costUsd === 'number' ? event.costUsd : null, provenance: event.provenance || (event.labeled ? 'stub, no model' : 'provider output') };
+          setNodes((prev) => { const at = prev.findIndex((item) => item.line === nextLine); if (at >= 0) return prev.map((item, index) => (index === at ? node : item)); return [...prev, node]; });
+        }
         if (event.step) setStep(event.step);
         if (typeof event.filesChanged === 'number') setFilesChanged(event.filesChanged);
         if (typeof event.elapsedMs === 'number') setElapsed(event.elapsedMs);
-        if (event.turn) setManifest({ turn: event.turn, snapshotId: event.snapshotId || '' });
+        if (event.turn) { manifestTurn.current = event.turn; setManifest({ turn: event.turn, snapshotId: event.snapshotId || '' }); }
       } else if (event.type === 'files' && typeof event.filesChanged === 'number') {
         setFilesChanged(event.filesChanged);
         if (typeof event.elapsedMs === 'number') setElapsed(event.elapsedMs);
@@ -193,24 +265,24 @@ export default function BuildFlow(props: BuildFlowProps) {
 
   const info = lanes[lane] ?? DEMO_LANES[lane];
   const refusalText = lane === 'custom' ? (customCommand.trim() ? '' : DEMO_LANES.custom.install) : lane === 'stub' ? '' : info?.installed ? '' : (info?.install ? `${info.name} is not installed. Vortex looked for the "${info.command}" command on your PATH. To install it: ${info.install}` : '');
-  const refusalPlain = lane === 'custom' ? DEMO_LANES.custom.install : info?.install ? `${info?.name ?? laneName(lane)} is not installed on this computer. To install it: ${info.install}. Open Pro to pick another tool.` : refusalText;
+  const refusalPlain = lane === 'custom' ? DEMO_LANES.custom.install : info?.install ? `${info?.name ?? laneName(lane)} is not installed on this computer. To install it: ${info.install}.` : refusalText;
   const liveLabel = lane === 'stub' ? 'built-in, labeled, proof only' : info?.installed ? (info.live ? 'live CLI on this machine' : 'labeled') : 'not installed';
 
   async function start(noteText = '') {
     setError(''); setRefusal(''); setNoteStatus('');
-    if (!folder) { setError('Open Vortex from your project folder first.'); return; }
+    if (!projectFolder) { setError('Choose a project folder first.'); return; }
     if (lane === 'custom' && !customCommand.trim()) { setError('Type the command to run for the custom lane.'); return; }
     if (lane !== 'stub' && refusalText) { setRefusal(pro ? refusalText : refusalPlain); return; }
     if (!bridge) {
       setError('The real build runs in the desktop window. This browser preview cannot write files.');
       return;
     }
-    setLines([]); setFilesChanged(0); setElapsed(0); setDiff(null); setManifest(null); setStep('reading the folder');
+    setLines([]); setNodes([]); setFilesChanged(0); setElapsed(0); setDiff(null); setManifest(null); setStep('reading the folder');
     startedAt.current = Date.now();
     setState('running');
     if ((screen as string) !== 'progress') go('progress');
     const sendCtx = noteText ? { ...ctx, plan: `${ctx.plan}\n\nSend back note from the person: ${noteText}` } : ctx;
-    const result: BuildResult = await bridge.start({ projectDir: folder, lane, customCommand, folderConfirmed: true, ctx: sendCtx, delayMs: 520 });
+    const result: BuildResult = await bridge.start({ projectDir: projectFolder, lane, customCommand, folderConfirmed: true, ctx: sendCtx, delayMs: 520 });
     if (result?.refused) {
       setRefusal(result.message || 'This lane is not installed.');
       setState('idle');
@@ -288,14 +360,68 @@ export default function BuildFlow(props: BuildFlowProps) {
 
   return (
     <div className="s3" data-build-screen={screen}>
-      {screen === 'build' && (
+      {screen === 'build' && (() => {
+        const provider = providerById(lane);
+        const providerInfo = lanes[lane];
+        const providerReady = Boolean(providerInfo?.installed);
+        const disabledReason = !projectFolder ? 'Choose a project folder first.' : !provider ? (lane === 'stub' ? '' : 'Pick a provider first.') : !bridge ? 'Open the Vortex desktop app to build.' : !providerReady ? `Install ${provider.name} first: ${provider.install}` : lane === 'custom' && !customCommand.trim() ? 'Type the command to run for the custom lane.' : '';
+        const buildLabel = provider ? `Build with ${provider.name} in ${projectFolder ? folderNameOf(projectFolder) : 'no folder yet'}` : `Start build${projectFolder ? ` in ${folderNameOf(projectFolder)}` : ''}`;
+        return (
         <section className="s0-card">
           <h2 className="s0-h2">Build in your folder</h2>
           <p className="s0-hint">Vortex writes the plan and takes a snapshot first. Nothing is written until you press Start build.</p>
-          <div className="s0-folder">
-            <span className="s0-meta">Folder</span>
-            <code id="s2-folder">{demo && !pro ? 'Your project folder' : folder || 'No folder set. Open Vortex from your project folder.'}</code>
+
+          <div className="s5-providers" data-testid="provider-cards" role="group" aria-label="Providers">
+            {PROVIDERS.map((item) => {
+              const info = lanes[item.id];
+              const installed = Boolean(info?.installed);
+              const si = signInState(installed, Boolean(checkedProviders[item.id]));
+              const on = lane === item.id;
+              return (
+                <article key={item.id} className={`s5-provider${on ? ' is-on' : ''}`} data-testid="provider-card" data-provider={item.id} data-installed={installed ? 'true' : 'false'} data-signin-state={si.state}>
+                  <div className="s5-provider__head">
+                    <strong>{item.name}</strong>
+                    {on && <span className="s0-picked">Chosen</span>}
+                  </div>
+                  <button type="button" className="s5-choice" data-testid="provider-choose" aria-pressed={on} onClick={() => { setLane(item.id); setRefusal(''); setError(''); setState('idle'); setLines([]); }}>{on ? 'Chosen' : `Use ${item.name}`}</button>
+                  <dl className="s5-facts">
+                    <div><dt>Installed</dt><dd data-testid="provider-installed">{!bridge ? 'Not checked here. The desktop app checks your PATH.' : installed ? `Installed${info?.version ? ` (${info.version})` : ''}` : `Not installed. Install: ${item.install}`}</dd></div>
+                    <div><dt>Sign-in</dt><dd data-testid="provider-signin-state">{si.label}</dd></div>
+                    <div><dt>Model</dt><dd>{item.model}</dd></div>
+                    <div><dt>Cost</dt><dd>{item.cost}</dd></div>
+                    <div><dt>Privacy</dt><dd>{item.privacy}</dd></div>
+                  </dl>
+                  <div className="s5-provider__actions">
+                    <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="provider-signin" onClick={() => void signInProvider(item.id)}>Sign in</button>
+                    <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="provider-redetect" onClick={() => void redetectProvider(item.id)}>Check again</button>
+                  </div>
+                  {signInNote[item.id] && <p className="s0-note" role="status" data-testid="provider-signin-note">{signInNote[item.id]}</p>}
+                </article>
+              );
+            })}
           </div>
+
+          <div className="s0-folder s5-folder" data-testid="folder-step">
+            <span className="s0-meta">Project folder</span>
+            <code id="s2-folder" data-testid="folder-path">{projectFolder || 'No folder chosen yet'}</code>
+            <div className="s0-actions">
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="folder-choose" onClick={() => void chooseFolder()}>Choose folder</button>
+            </div>
+            <div className="s5-folder__new">
+              <input className="s0-input" data-testid="new-folder-name" aria-label="New folder name" value={newFolderName} placeholder={`New folder name, e.g. ${folderSlug(idea || 'my project')}`} onChange={(event) => setNewFolderName(event.target.value)} />
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="folder-create" onClick={() => void createFolder()}>Create new folder</button>
+            </div>
+            {folderInfo && (
+              <p className="s0-note" data-testid="folder-status" data-exists={folderInfo.exists ? 'true' : 'false'} data-writable={folderInfo.writable ? 'true' : 'false'} data-dirty={folderInfo.dirty ? 'true' : 'false'}>
+                {folderInfo.ok
+                  ? `Folder exists. ${folderInfo.writable ? 'Writable.' : 'Not writable by Vortex.'} ${folderInfo.dirty ? `Already has ${folderInfo.fileCount} ${folderInfo.fileCount === 1 ? 'file' : 'files'}.` : 'Empty folder.'}`
+                  : folderInfo.error || 'This folder cannot be used.'}
+              </p>
+            )}
+            <p className="s0-meta" data-testid="folder-slug">Suggested folder slug from your project name: <code>{folderSlug(idea || answers.idea || 'my project')}</code>{folderInfo?.ok ? `. Chosen folder name: ${folderInfo.slug}.` : '.'}</p>
+            {folderNote && <p className="s0-note" role="status">{folderNote}</p>}
+          </div>
+
           {pro && (
             <div className="s0-pro-panel">
               <label className="s0-select">
@@ -316,11 +442,13 @@ export default function BuildFlow(props: BuildFlowProps) {
           {refusal && <p className="s0-error" role="alert">{refusal}</p>}
           {error && <p className="s0-error" role="alert">{error}</p>}
           <div className="s0-actions">
-            <button type="button" id="s3-start" className="s0-btn s0-btn--primary" onClick={() => void start()}>Start build</button>
+            <button type="button" id="s3-start" className="s0-btn s0-btn--primary" disabled={Boolean(disabledReason)} onClick={() => void start()}>{buildLabel}</button>
             <button type="button" className="s0-btn s0-btn--text" onClick={() => go('plan')}>Back to plan</button>
           </div>
+          {disabledReason && <p className="s0-note" data-testid="build-disabled-reason" role="status">To start: {disabledReason}</p>}
         </section>
-      )}
+        );
+      })()}
 
       {(screen === 'progress' || screen === 'stopped') && (
         <section className="s0-card">
@@ -331,6 +459,27 @@ export default function BuildFlow(props: BuildFlowProps) {
               <li key={`${index}-${item.line}`} className={index === lines.length - 1 && state === 'running' ? 'is-now' : item.kind === 'stopped' ? 'is-stopped' : ''}>{item.line}</li>
             ))}
           </ol>
+          <div className="s5-graph" data-testid="build-graph">
+            <span className="s0-meta">Real build events</span>
+            {nodes.length === 0 ? (
+              <p className="s0-note" data-testid="build-graph-empty">No build events yet. Nodes appear here only when the real build reports them.</p>
+            ) : (
+              <ol>
+                {nodes.map((node) => {
+                  const passed = node.checks.filter((check) => check.ok);
+                  return (
+                    <li key={node.line} data-testid="build-graph-node" data-kind={node.kind}>
+                      <strong>{node.line}</strong>
+                      {node.percent !== null && (
+                        <span data-testid="node-percent">{node.percent}% from {passed.length} of {node.checks.length} named checks{node.checks.length ? `: ${node.checks.map((check) => `${check.name} ${check.ok ? 'passed' : 'not yet'}`).join(', ')}` : ''}</span>
+                      )}
+                      <span data-testid="node-provenance">{node.tokens === null ? 'tokens not reported' : `${node.tokens} tokens`}, {node.costUsd === null ? 'cost not reported' : `$${node.costUsd.toFixed(2)}`}, provenance: {node.provenance}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </div>
           {manifest && state === 'checkpoint' && <button type="button" className="s0-btn s0-btn--primary" onClick={() => go('checkpoint')}>Open the checkpoint</button>}
           <div className="s0-actions">
             {state === 'running' && <button type="button" id="s3-stop" className="s0-btn s0-btn--ghost" onClick={() => void stop()}>Stop</button>}
@@ -461,7 +610,7 @@ export default function BuildFlow(props: BuildFlowProps) {
           <div className="s0-export">
             <div>
               <h3 className="s0-sub">{selectedExport.tool} reads {selectedExport.file}</h3>
-              <p className="s0-note">{folder || 'Your project folder'}/{selectedExport.file}</p>
+              <p className="s0-note">{projectFolder || 'No folder chosen yet'}/{selectedExport.file}</p>
               <button type="button" id="s3-export-btn" className="s0-btn s0-btn--primary" onClick={() => void runExport(exportTool)}>Export {selectedExport.file}</button>
               {shownExport && exported && <p className="s0-status" role="status">Wrote {exported.file} for {exported.tool}.</p>}
             </div>
@@ -498,7 +647,7 @@ export default function BuildFlow(props: BuildFlowProps) {
             </div>
             <div>
               <h3 className="s0-sub">Where it is</h3>
-              <p className="s0-cmd">{folder || 'Your project folder'}</p>
+              <p className="s0-cmd">{projectFolder || 'No folder chosen yet'}</p>
               <h3 className="s0-sub">Run next</h3>
               <code className="s0-cmd">cd &quot;{folder}&quot; &amp;&amp; codex</code>
               <p className="s0-note">Codex reads <code>AGENTS.md</code>. For Claude Code or OpenCode, use Export to write their file.</p>

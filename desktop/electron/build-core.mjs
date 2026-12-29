@@ -420,28 +420,43 @@ async function runStubBuild({ projectDir, ctx, manifest, onEvent, signal, delayM
   const files = stubFiles(root, ctx);
   let step = 'reading the folder';
   let lastLine = '';
+  // Named checks verified by the stub itself. Percent comes only from these checks, never a timer.
+  const checks = [];
+  const record = (name, ok) => {
+    const found = checks.findIndex((item) => item.name === name);
+    if (found >= 0) checks[found] = { name, ok };
+    else checks.push({ name, ok });
+  };
+  const progress = () => {
+    const passed = checks.filter((item) => item.ok).length;
+    return { checks: checks.map((item) => ({ ...item })), percent: checks.length ? Math.round((passed / checks.length) * 100) : 0, tokens: 0, costUsd: 0, provenance: 'stub, no model' };
+  };
   const emit = (line, kind = 'progress', extra = {}) => {
     if (signal?.aborted) return;
     if (line && line !== lastLine) {
       lastLine = line;
       const filesChanged = diffSnapshot(root, manifest).filesChanged;
-      onEvent?.({ type: 'progress', line, kind, step, elapsedMs: Date.now() - started, filesChanged, ...extra });
+      onEvent?.({ type: 'progress', line, kind, step, elapsedMs: Date.now() - started, filesChanged, ...progress(), ...extra });
     }
   };
   const wait = async () => { if (delayMs) await delay(delayMs); if (signal?.aborted) throw new Error('stopped'); };
   try {
+    record('Folder snapshot taken', existsSync(join(root, '.vortex')) || Boolean(manifest));
     emit('reading the folder', 'step');
     await wait();
     writePromptFile(root, ctx);
+    record('Prompt file written', existsSync(join(root, '.vortex', 'VORTEX-PROMPT.md')));
     emit('writing the plan', 'step');
     await wait();
     writeFileSync(inside(root, 'index.html'), files.html, 'utf8');
     writeFileSync(inside(root, 'styles.css'), files.css.replace('; }', '; }'), 'utf8');
     writeFileSync(inside(root, 'app.js'), files.js, 'utf8');
+    record('First screen files written', ['index.html', 'styles.css', 'app.js'].every((name) => existsSync(inside(root, name))));
     emit('building the first screen', 'step');
     await wait();
     // Real test event: the first check fails because the accent token is not defined yet.
     writeFileSync(inside(root, 'check.mjs'), files.checkFail, 'utf8');
+    record('Accent token check', false);
     emit('running tests', 'step');
     await wait();
     const first = spawnSync(process.execPath, [inside(root, 'check.mjs')], { cwd: root, encoding: 'utf8', timeout: 15000 });
@@ -450,6 +465,8 @@ async function runStubBuild({ projectDir, ctx, manifest, onEvent, signal, delayM
       await wait();
       writeFileSync(inside(root, 'styles.css'), files.css.replace(':root { --ground:', ':root { --accent: ' + files.accent + '; --ground:'), 'utf8');
       writeFileSync(inside(root, 'check.mjs'), files.checkPass, 'utf8');
+      record('Accent token check', true);
+      record('Ground token check', true);
       emit('running tests', 'step');
       await wait();
       const second = spawnSync(process.execPath, [inside(root, 'check.mjs')], { cwd: root, encoding: 'utf8', timeout: 15000 });

@@ -1,8 +1,8 @@
 {
   "oracle": "design-library-slice6",
-  "passed": 20,
+  "passed": 18,
   "total": 20,
-  "failed": 0,
+  "failed": 2,
   "checks": [
     {
       "name": "60 component recipes and 30 imagery styles are full quality-gated records",
@@ -11,8 +11,8 @@
     },
     {
       "name": "manifest reaches 728 current records and honest 679/679 quality-gated (references 200/200)",
-      "pass": true,
-      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":679,\"integratedTotal\":679,\"completionModePass\":true}"
+      "pass": false,
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":604,\"qualityGatedTotal\":555,\"integratedTotal\":479,\"completionModePass\":false}"
     },
     {
       "name": "checked-in count manifest equals the generated manifest",
@@ -21,8 +21,8 @@
     },
     {
       "name": "reference split is restated separately: quality-gated 200 image-backed (full blind check passes), exportable 200 / inspiration-only 0",
-      "pass": true,
-      "detail": "exportable 200 / inspiration-only 0; quality-gated 200/200; raw 236"
+      "pass": false,
+      "detail": "exportable 12 / inspiration-only 64; quality-gated 76/200; raw 112"
     },
     {
       "name": "all 14 Pro axes have options and a distinct visual preview model",

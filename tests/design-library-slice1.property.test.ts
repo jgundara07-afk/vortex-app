@@ -82,8 +82,12 @@ describe('Slice 1: property checks', () => {
     expect(manifest.categories.reduce((sum, c) => sum + c.pilot, 0)).toBe(PILOT_TOTAL);
     expect(manifest.categories.reduce((sum, c) => sum + c.current, 0)).toBe(manifest.summary.currentTotal);
     expect(manifest.categories.every((c) => c.shortfall >= 0 && c.qualityGateShortfall >= 0)).toBe(true);
-    expect(manifest.completionMode.pass).toBe(true);
-    expect(manifest.completionMode.failures).toEqual([]);
+    // Live-verdict redesign: 200 procedural previews are no longer counted as references, so
+    // completionMode.pass is honestly false until the references row is filled with real assets.
+    expect(manifest.completionMode.pass).toBe(false);
+    expect(manifest.categories.find((c) => c.id === 'references')?.shortfall ?? 0).toBeGreaterThan(0);
+    expect(manifest.completionMode.failures.length).toBeGreaterThan(0);
+    expect(manifest.completionMode.failures.join(' | ')).toContain('references');
     expect(manifest.duplicateIds).toEqual([]);
   });
 

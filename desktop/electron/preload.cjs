@@ -26,6 +26,14 @@ contextBridge.exposeInMainWorld('vortexDesktop', {
   readHistory: (id) => ipcRenderer.invoke('vortex:history-read', id),
   doctor: () => ipcRenderer.invoke('vortex:doctor'),
   appShot: (projectDir) => ipcRenderer.invoke('vortex:app-shot', projectDir),
+  folder: {
+    check: (dir) => ipcRenderer.invoke('vortex:folder-check', dir),
+    choose: () => ipcRenderer.invoke('vortex:folder-choose'),
+    create: (parentDir, name) => ipcRenderer.invoke('vortex:folder-create', { parentDir, name }),
+  },
+  providers: {
+    signIn: (id) => ipcRenderer.invoke('vortex:provider-signin', id),
+  },
   build: {
     lanes: (customCommand) => ipcRenderer.invoke('vortex:build-lanes', customCommand || ''),
     start: (request) => ipcRenderer.invoke('vortex:build-start', request),

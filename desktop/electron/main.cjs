@@ -1,7 +1,7 @@
 // Vortex desktop fallback shell (Electron). This is used only when the Tauri binary is not built.
 // It loads the built React UI from dist/index.html in a real app window. No localhost server.
-const { app, BrowserWindow, Menu, ipcMain } = require('electron');
-const { spawnSync } = require('node:child_process');
+const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
+const { spawn, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -267,6 +267,95 @@ function checkedProject(projectDir) {
   }
   return abs;
 }
+
+// Lane D: folder step. Native picker, create new folder, and honest checks (exists, writable, file count).
+function countFilesIn(dir, budget = { left: 4000 }) {
+  let total = 0;
+  let entries = [];
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return 0; }
+  for (const entry of entries) {
+    if (budget.left <= 0) break;
+    if (entry.name === '.vortex' || entry.name === 'node_modules' || entry.name === '.git') continue;
+    if (entry.isDirectory()) total += countFilesIn(path.join(dir, entry.name), budget);
+    else { total += 1; budget.left -= 1; }
+  }
+  return total;
+}
+
+function folderStatus(dir) {
+  if (typeof dir !== 'string' || !dir.trim()) {
+    return { ok: false, path: '', exists: false, writable: false, dirty: false, fileCount: 0, slug: '', error: 'No folder chosen yet.' };
+  }
+  const abs = path.resolve(dir);
+  let exists = false;
+  let isDir = false;
+  try { const st = fs.statSync(abs); exists = true; isDir = st.isDirectory(); } catch { /* missing */ }
+  if (!exists) return { ok: false, path: abs, exists: false, writable: false, dirty: false, fileCount: 0, slug: path.basename(abs), error: 'This folder does not exist yet.' };
+  if (!isDir) return { ok: false, path: abs, exists: true, writable: false, dirty: false, fileCount: 0, slug: path.basename(abs), error: 'This path is a file, not a folder.' };
+  let writable = false;
+  try { fs.accessSync(abs, fs.constants.W_OK); writable = true; } catch { writable = false; }
+  const fileCount = countFilesIn(abs);
+  return { ok: true, path: abs, exists: true, writable, dirty: fileCount > 0, fileCount, slug: path.basename(abs) };
+}
+
+ipcMain.handle('vortex:folder-check', async (_event, dir) => folderStatus(dir));
+
+ipcMain.handle('vortex:folder-choose', async (event) => {
+  const win = senderWindow(event);
+  const result = win ? await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'] }) : await dialog.showOpenDialog({ properties: ['openDirectory', 'createDirectory'] });
+  if (result.canceled || !result.filePaths?.length) return { ...folderStatus(''), cancelled: true };
+  return folderStatus(result.filePaths[0]);
+});
+
+ipcMain.handle('vortex:folder-create', async (_event, request) => {
+  const name = String(request?.name || '').trim();
+  if (!name || /[\\/:*?"<>|]/.test(name) || name === '.' || name === '..') {
+    return { ok: false, path: '', exists: false, writable: false, dirty: false, fileCount: 0, slug: '', error: 'Type a folder name with letters or numbers only.' };
+  }
+  const parent = request?.parentDir ? path.resolve(String(request.parentDir)) : cwd;
+  const target = path.join(parent, name);
+  if (!target.startsWith(parent + path.sep)) return { ok: false, path: '', exists: false, writable: false, dirty: false, fileCount: 0, slug: '', error: 'The new folder must stay inside the chosen place.' };
+  try { fs.mkdirSync(target, { recursive: true }); } catch (error) { return { ok: false, path: target, exists: false, writable: false, dirty: false, fileCount: 0, slug: name, error: error instanceof Error ? error.message : String(error) }; }
+  return folderStatus(target);
+});
+
+// Lane D: sign in opens the provider's own login flow in a visible terminal. Vortex never collects credentials.
+const PROVIDER_SIGNIN = { codex: 'codex login', claude: 'claude login', opencode: 'opencode auth login', freebuff: 'freebuff login' };
+
+function openVisibleTerminal(command) {
+  if (process.platform === 'win32') {
+    spawn('cmd.exe', ['/c', 'start', '""', 'cmd.exe', '/k', command], { detached: true, stdio: 'ignore', shell: true }).unref();
+    return true;
+  }
+  if (process.platform === 'darwin') {
+    spawn('osascript', ['-e', `tell application "Terminal" to do script "${command}"`, '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore' }).unref();
+    return true;
+  }
+  const candidates = [
+    ['x-terminal-emulator', ['-e', 'sh', '-c', `${command}; exec sh`]],
+    ['gnome-terminal', ['--', 'sh', '-c', `${command}; exec sh`]],
+    ['konsole', ['-e', 'sh', '-c', `${command}; exec sh`]],
+    ['xfce4-terminal', ['-e', `sh -c "${command}; exec sh"`]],
+    ['xterm', ['-e', 'sh', '-c', `${command}; exec sh`]],
+  ];
+  for (const [bin, args] of candidates) {
+    const found = spawnSync('which', [bin], { encoding: 'utf8' });
+    if (found.status !== 0) continue;
+    try {
+      spawn(bin, args, { detached: true, stdio: 'ignore' }).unref();
+      return true;
+    } catch { /* try the next terminal */ }
+  }
+  return false;
+}
+
+ipcMain.handle('vortex:provider-signin', async (_event, id) => {
+  const command = PROVIDER_SIGNIN[String(id || '')];
+  if (!command) return { ok: false, message: 'Unknown provider. Vortex only opens the four listed provider sign-in flows.' };
+  const opened = openVisibleTerminal(command);
+  if (!opened) return { ok: false, command, message: `No visible terminal could be opened here. Run this yourself in a terminal: ${command}` };
+  return { ok: true, command, message: `Opened a terminal and ran "${command}". Finish signing in there, then press Check again. Vortex never sees your credentials.` };
+});
 
 ipcMain.handle('vortex:build-lanes', async (_event, customCommand) => {
   const core = await buildCore();
