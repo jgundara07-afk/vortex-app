@@ -63,6 +63,8 @@ export interface OptionPreview {
   /** Named product archetype. Direction/category previews cannot be swatches only. */
   archetype: string;
   alt: string;
+  /** Structural preview skeleton used by the reference visual gate. */
+  structure?: { archetype: string; elements: string[]; signature: string };
 }
 
 export interface OptionRights {

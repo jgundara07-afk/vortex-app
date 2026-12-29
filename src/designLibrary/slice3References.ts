@@ -58,6 +58,7 @@ export interface ReferenceRecord {
   thumb: string;
   preview: string;
   previewOption: OptionPreview;
+  previewStructure?: { archetype: string; elements: string[]; signature: string };
   previewWidth: number;
   previewHeight: number;
   traitToTake: string;

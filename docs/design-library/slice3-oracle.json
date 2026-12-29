@@ -50,9 +50,9 @@
       "detail": "current 236, qualityGated 200, breakdown {\"textFixtures\":36,\"imageBacked\":200,\"exportable\":200,\"inspirationOnly\":0,\"legacyDisconnected\":71,\"integrated\":200}"
     },
     {
-      "name": "manifest pilot total stays 679 and summary totals 728 current / 679 quality-gated after Slice 6",
+      "name": "manifest pilot total stays 679 and honest summary is 728 current / 589 quality-gated (components/imagery gates pending)",
       "pass": true,
-      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":679,\"integratedTotal\":679,\"completionModePass\":true}"
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":589,\"integratedTotal\":679,\"completionModePass\":false}"
     },
     {
       "name": "checked-in count-manifest equals generated manifest",
@@ -167,7 +167,7 @@
     {
       "name": "same-system previews differ beyond a tiny barcode marker (motif-level pixel difference)",
       "pass": true,
-      "detail": "3414 decoded raw bytes differ between two paper-calm previews"
+      "detail": "134121 decoded raw bytes differ between two paper-calm previews"
     },
     {
       "name": "user upload record has real sha256 and pack base.png uses dataUrl bytes (no publicdata path)",
@@ -182,7 +182,7 @@
     {
       "name": "duplicate base input resolves to the same first base in composition and pack",
       "pass": true,
-      "detail": "compose reference:software-music-player-paper-calm, pack base hash e03bd41e1290"
+      "detail": "compose reference:software-music-player-paper-calm, pack base hash 4e0202385be1"
     },
     {
       "name": "ARCHITECTURE section 16 carries reference role composition inputs",

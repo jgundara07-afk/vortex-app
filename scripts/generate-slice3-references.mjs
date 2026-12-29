@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import { AESTHETIC_PALETTES } from '../src/designLibrary/aestheticPalettes.ts';
+import { renderReferencePixels } from './reference-renderer.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'public', 'references');
@@ -114,131 +115,9 @@ function encodePng(width, height, pixels) {
     chunk('IEND', Buffer.alloc(0)),
   ]);
 }
-function makeImage(width, height, palette, system, index, subjectIndex, variant) {
-  const pixels = Buffer.alloc(width * height * 3);
-  const colors = [palette.bg, palette.ink, palette.soft, palette.accent, palette.line].map(hexToRgb);
-  const fillRect = (x0, y0, w, h, color) => {
-    const xa = Math.max(0, Math.floor(x0)); const ya = Math.max(0, Math.floor(y0));
-    const xb = Math.min(width, Math.floor(x0 + w)); const yb = Math.min(height, Math.floor(y0 + h));
-    for (let y = ya; y < yb; y += 1) for (let x = xa; x < xb; x += 1) {
-      const i = (y * width + x) * 3;
-      pixels[i] = color[0]; pixels[i + 1] = color[1]; pixels[i + 2] = color[2];
-    }
-  };
-  fillRect(0, 0, width, height, colors[0]);
-  const scale = width / 360;
-  const seedOffset = (index * 37) % 23;
-  // Shared frame and distinct geometry per system/subject.
-  fillRect(12 * scale, 12 * scale, (width - 24 * scale), 3 * scale, colors[4]);
-  if (system.key === 'pixel-grid') {
-    const step = Math.max(2, Math.round(4 * scale));
-    for (let y = 22 * scale; y < height - 18 * scale; y += step * 2) fillRect(16 * scale, y, width - 32 * scale, step, colors[4]);
-    const cols = 3 + (subjectIndex % 4);
-    const cell = Math.floor((width - 48 * scale) / cols);
-    for (let c = 0; c < cols; c += 1) {
-      fillRect(24 * scale + c * cell, (48 + seedOffset) * scale, cell - 8 * scale, cell, colors[c % 2 === 0 ? 3 : 1]);
-      fillRect(30 * scale + c * cell, (64 + seedOffset) * scale, Math.max(4, cell - 24 * scale), Math.max(4, 10 * scale), colors[0]);
-    }
-    fillRect(24 * scale, height - 40 * scale, 72 * scale, 16 * scale, colors[3]);
-  } else if (system.key === 'brutal-raw') {
-    for (let i = 0; i < 4; i += 1) {
-      const w = (width - 48 * scale) / 2 - 6 * scale;
-      const h = (height - 76 * scale) / 2 - 6 * scale;
-      fillRect(18 * scale + (i % 2) * (w + 12 * scale), 30 * scale + Math.floor(i / 2) * (h + 12 * scale), w, h, i === (subjectIndex % 4) ? colors[3] : colors[i % 2 === 0 ? 4 : 2]);
-    }
-  } else if (system.key === 'ink-broadsheet') {
-    for (let c = 0; c < 3; c += 1) {
-      const colX = 20 * scale + c * ((width - 40 * scale) / 3);
-      for (let r = 0; r < 6 + (variant % 3); r += 1) {
-        const w = ((width - 40 * scale) / 3) * (0.55 + ((r + c + index) % 4) * 0.1);
-        fillRect(colX, (38 + r * 20 + (c === 0 ? 0 : 26)) * scale, w, (r === 0 && c === 0 ? 12 : 4) * scale, r === 0 || (r === 3 && c === 0) ? colors[1] : colors[2]);
-      }
-      fillRect(colX - 4 * scale, 28 * scale, 1.5 * scale, height - 58 * scale, colors[4]);
-    }
-  } else if (system.key === 'gloss-dark') {
-    for (let r = 0; r < 5; r += 1) {
-      const rad = (height * (0.14 + r * 0.08));
-      const cx = (60 + ((index * 53 + r * 31) % 260)) * scale;
-      const cy = (70 + ((subjectIndex * 29 + r * 41) % 140)) * scale;
-      for (let y = Math.max(0, cy - rad); y < Math.min(height, cy + rad); y += 2) {
-        for (let x = Math.max(0, cx - rad); x < Math.min(width, cx + rad); x += 2) {
-          if ((x - cx) ** 2 + (y - cy) ** 2 <= rad * rad) fillRect(x, y, 2, 2, colors[r % 2 === 0 ? 3 : 2]);
-        }
-      }
-    }
-    fillRect(24 * scale, 32 * scale, width - 48 * scale, height - 74 * scale, colors[0]);
-    fillRect(42 * scale, 58 * scale, (width - 84 * scale) * 0.6, 9 * scale, colors[1]);
-    fillRect(42 * scale, 78 * scale, (width - 84 * scale) * 0.4, 5 * scale, colors[2]);
-    fillRect(42 * scale, height - 66 * scale, 70 * scale, 18 * scale, colors[3]);
-  } else if (system.key === 'terminal-dense') {
-    for (let r = 0; r < 10; r += 1) {
-      const y = (30 + r * 19) * scale;
-      fillRect(20 * scale, y, width - 40 * scale, 1.5 * scale, colors[4]);
-      fillRect(24 * scale, y + 4 * scale, (width * 0.28) * (0.6 + ((r + variant) % 3) * 0.2), 5 * scale, r % 3 === 0 ? colors[3] : colors[1]);
-      fillRect(width * 0.55, y + 4 * scale, width * 0.12, 5 * scale, colors[2]);
-      fillRect(width * 0.72, y + 4 * scale, width * 0.16, 5 * scale, colors[r % 2 === 0 ? 3 : 2]);
-    }
-  } else if (system.key === 'luxe-serif') {
-    fillRect(width * 0.5 - 1 * scale, 34 * scale, 2 * scale, height - 76 * scale, colors[3]);
-    fillRect(width * 0.2, 58 * scale, width * 0.6, 10 * scale, colors[1]);
-    fillRect(width * 0.3, 78 * scale, width * 0.4, 4 * scale, colors[3]);
-    for (let r = 0; r < 5; r += 1) fillRect(width * 0.28, (110 + r * 17) * scale, width * (0.12 + (r % 2) * 0.22), 3 * scale, colors[2]);
-  } else if (system.key === 'craft-warm') {
-    for (let c = 0; c < 3; c += 1) {
-      const w = (width - 64 * scale) / 3;
-      const h = (height - 90 * scale) * (0.55 + ((c + subjectIndex) % 3) * 0.12);
-      fillRect(24 * scale + c * (w + 8 * scale), 42 * scale, w, h, c === subjectIndex % 3 ? colors[3] : colors[2]);
-      fillRect(30 * scale + c * (w + 8 * scale), 50 * scale, w * 0.55, 6 * scale, colors[0]);
-      fillRect(30 * scale + c * (w + 8 * scale), 64 * scale, w * 0.7, 4 * scale, colors[1]);
-    }
-  } else {
-    // paper-calm and default
-    fillRect(width * 0.1, 40 * scale, width * 0.55, 12 * scale, colors[1]);
-    fillRect(width * 0.1, 62 * scale, width * 0.32, 6 * scale, colors[2]);
-    for (let r = 0; r < 4; r += 1) fillRect(width * 0.1, (96 + r * 26) * scale, width * (0.62 + (r % 2) * 0.12), 2 * scale, colors[4]);
-    fillRect(width * 0.72, 50 * scale, width * 0.18, (height - 100 * scale), colors[2]);
-    fillRect(width * 0.75, 68 * scale, width * 0.12, 8 * scale, colors[3]);
-    fillRect(width * 0.1, height - 46 * scale, 84 * scale, 20 * scale, colors[3]);
-  }
-  // Subject motif: ten distinct visual forms, positioned and sized by the record index so
-  // records differ in composition, not only by a barcode stamp.
-  const motif = subjectIndex % 10;
-  const mw = (42 + (index % 5) * 7) * scale;
-  const mh = (34 + (subjectIndex % 4) * 6) * scale;
-  const mx = (24 + ((index * 29 + 17) % Math.max(24, Math.floor(width / scale - mw / scale - 40))) * scale);
-  const my = (42 + ((index * 13 + 5) % 58)) * scale;
-  const cA = colors[3]; const cB = colors[1]; const cC = colors[2]; const cD = colors[0];
-  const block = (bx, by, bw, bh, color) => fillRect(mx + bx, my + by, bw, bh, color);
-  if (motif === 0) {
-    for (let b = 0; b < 4; b += 1) block(b * (mw / 4), mh * (0.15 + ((b + index) % 3) * 0.18), mw / 6, mh * (0.8 - ((b + index) % 3) * 0.18), b % 2 ? cA : cB);
-  } else if (motif === 1) {
-    for (let s = 0; s < 5; s += 1) block(s * (mw / 5), mh - (s + 1) * (mh / 5), mw / 5 - 3 * scale, mh / 5 - 2 * scale, s % 2 ? cA : cB);
-  } else if (motif === 2) {
-    for (let r = 0; r < 3; r += 1) { block(r * 3 * scale, r * 3 * scale, mw - r * 6 * scale, mh - r * 6 * scale, r % 2 ? cA : cB); block((r + 1) * 4 * scale, (r + 1) * 4 * scale, mw - (r + 1) * 8 * scale, mh - (r + 1) * 8 * scale, cD); }
-    block(6 * scale, 6 * scale, 10 * scale, 10 * scale, cC);
-  } else if (motif === 3) {
-    for (let gx = 0; gx < 4; gx += 1) for (let gy = 0; gy < 3; gy += 1) block(gx * (mw / 4) + 2 * scale, gy * (mh / 3) + 2 * scale, mw / 4 - 7 * scale, mh / 3 - 7 * scale, (gx + gy + index) % 2 ? cA : cB);
-  } else if (motif === 4) {
-    block(mw * 0.3, 0, mw * 0.3, mh, cA); block(0, mh * 0.35, mw, mh * 0.25, cB); block(mw * 0.42, mh * 0.42, mw * 0.16, mh * 0.1, cD);
-  } else if (motif === 5) {
-    for (let s = 0; s < 6; s += 1) block(s * (mw / 6), s * (mh / 6), mw / 6, mh / 6 - 2 * scale, s % 2 ? cA : cC);
-  } else if (motif === 6) {
-    block(0, 0, mw, mh, cB); block(5 * scale, 5 * scale, mw - 10 * scale, mh - 10 * scale, cD); block(11 * scale, 11 * scale, mw * 0.38, mh * 0.38, cA);
-  } else if (motif === 7) {
-    for (let gx = 0; gx < 3; gx += 1) for (let gy = 0; gy < 2; gy += 1) block(gx * (mw / 3), gy * (mh / 2), mw / 3 - 2 * scale, mh / 2 - 2 * scale, (gx * 2 + gy + index) % 2 ? cA : cB);
-  } else if (motif === 8) {
-    for (let r = 0; r < 5; r += 1) { const inset = r * 5 * scale; block(inset, inset, mw - inset * 2, mh - inset * 2, r % 2 ? cA : cB); }
-  } else {
-    block(0, 0, mw, mh * 0.32, cA); block(mw * 0.1, mh * 0.48, mw * 0.32, mh * 0.4, cB); block(mw * 0.56, mh * 0.48, mw * 0.34, mh * 0.4, cC);
-  }
-  // Unique subject marker + deterministic barcode keep every generated preview hash unique.
-  const markerX = 18 * scale + ((index * 17 + subjectIndex * 11) % Math.max(1, Math.floor(width - 60 * scale)));
-  fillRect(markerX, height - 22 * scale, 18 * scale, 8 * scale, colors[3]);
-  for (let b = 0; b < 12; b += 1) {
-    if ((index >> b) & 1) fillRect(width - 12 * scale - b * 7 * scale, 4 * scale, 4 * scale, 4 * scale, colors[1]);
-    else fillRect(width - 12 * scale - b * 7 * scale, 4 * scale, 2 * scale, 2 * scale, colors[4]);
-  }
-  return encodePng(width, height, pixels);
+function makeImage(width, height, palette, system, archetype, index, subjectIndex, variant) {
+  const rendered = renderReferencePixels(width, height, palette, system, archetype, index, subjectIndex, variant);
+  return { buf: encodePng(width, height, rendered.pixels), elements: rendered.elements };
 }
 
 const records = [];
@@ -256,8 +135,11 @@ for (const [distribution, config] of Object.entries(DISTRIBUTIONS)) {
       const index = globalIndex;
       const slugBase = `${distribution}-${slug(subject)}-${system.key}`;
       const name = `${subject.charAt(0).toUpperCase() + subject.slice(1)} — ${system.label}`;
-      const previewBuf = makeImage(360, 240, palette, system, index, subjectIndex, made);
-      const thumbBuf = makeImage(180, 120, palette, system, index, subjectIndex, made);
+      const previewMade = makeImage(360, 240, palette, system, archetype, index, subjectIndex, made);
+      const thumbMade = makeImage(180, 120, palette, system, archetype, index, subjectIndex, made);
+      const previewBuf = previewMade.buf;
+      const thumbBuf = thumbMade.buf;
+      const structure = { archetype, elements: previewMade.elements, signature: createHash('sha256').update(`${archetype}|${previewMade.elements.join(',')}|${system.key}|${subjectIndex}`).digest('hex').slice(0, 16) };
       const imageHash = createHash('sha256').update(previewBuf).digest('hex');
       writeFileSync(join(outDir, `${slugBase}.png`), previewBuf);
       writeFileSync(join(outDir, `${slugBase}-thumb.png`), thumbBuf);
@@ -320,7 +202,8 @@ for (const [distribution, config] of Object.entries(DISTRIBUTIONS)) {
         },
         plainEffect: `${name}: ${system.effect}; ${layout}.`,
         whenToUse: `Use when a ${distribution} reference needs ${system.mood} character with ${material}.`,
-        previewOption: { kind: 'image', asset: `/references/${slugBase}.png`, archetype, alt: `${name} procedural preview on ${archetype}` },
+        previewOption: { kind: 'image', asset: `/references/${slugBase}.png`, archetype, alt: `${name} procedural preview on ${archetype}`, structure },
+        previewStructure: structure,
         provenance: 'generated-procedural',
         rights: { status: 'clear', licence: 'Vortex authored procedural preview; original generated image; export permitted', allowedUse: 'Internal library and builder reference-pack export; adapt traits, never copy identity', exportable: true },
         appliesTo: [archetype, `${distribution}-reference`],

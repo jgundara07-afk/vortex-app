@@ -27,7 +27,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e03bd41e12901341541c863be376e4a796c105fa6f7a4afa4bbebbab8c14ae17",
+    "imageHash": "4e0202385be1a291520af49eba320547b5d49a025c6ea966f2141a438c8cb0fc",
     "thumb": "/references/software-music-player-paper-calm-thumb.png",
     "preview": "/references/software-music-player-paper-calm.png",
     "previewWidth": 360,
@@ -78,7 +78,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-paper-calm.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Warm paper calm procedural preview on music-library-player"
+      "alt": "Music player — Warm paper calm procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "0bd5b4909986276c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "0bd5b4909986276c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -143,7 +161,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the single calm column with open spacing rhythm, modest serif headline with neutral body, and matte warm paper treatment from music player study; keep the palette anchors #F4EFE6 / #2A2520 / #3F6B5E. Build original UI with the user's content.",
@@ -183,7 +201,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "975c5c82302f65a3407702cc246f279fd63ddf80b33b15a84ecae546e4b0c060",
+    "imageHash": "7922efc0d018e05c035b08f963429e2d7607e82fe541f3f3b69f52ac5a2792de",
     "thumb": "/references/software-booking-flow-paper-calm-thumb.png",
     "preview": "/references/software-booking-flow-paper-calm.png",
     "previewWidth": 360,
@@ -234,7 +252,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-paper-calm.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Warm paper calm procedural preview on booking-flow"
+      "alt": "Booking flow — Warm paper calm procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "a4d2864ade633a62"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "a4d2864ade633a62"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -340,7 +376,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "37c9a3e99f94e9e25cc943bfa59341a5cd222ae1d9e10c7d735e3bc547c38a3c",
+    "imageHash": "d5234c23cbf156071f988d27ae3299ecf7e5e5d0e9aeac3005496b5de66722ab",
     "thumb": "/references/software-analytics-dashboard-paper-calm-thumb.png",
     "preview": "/references/software-analytics-dashboard-paper-calm.png",
     "previewWidth": 360,
@@ -391,7 +427,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-paper-calm.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Warm paper calm procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Warm paper calm procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "7b76b1822e1e5a54"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "7b76b1822e1e5a54"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -497,7 +551,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b8b4f0364f254c05fac13abc06e7deb09a15df33e8acd03bebf57c91ad797642",
+    "imageHash": "41c10b06d674001d4cb42d8a826b3d0ee5b473c138bcf3ab900b7d601420bf6f",
     "thumb": "/references/software-editorial-reader-paper-calm-thumb.png",
     "preview": "/references/software-editorial-reader-paper-calm.png",
     "previewWidth": 360,
@@ -548,7 +602,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-paper-calm.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Warm paper calm procedural preview on editorial-article"
+      "alt": "Editorial reader — Warm paper calm procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "17dd66ae5d23baa5"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "17dd66ae5d23baa5"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -654,7 +726,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ac521edd11192c82cf2ca1ebbd7c773121266190791cec35d352b9bfbc8c67c8",
+    "imageHash": "ab1f8d3d57d188d96c4a5aeb80facb6b4925773f35bf3eff5c9c8c5b2109c2b6",
     "thumb": "/references/software-commerce-product-page-paper-calm-thumb.png",
     "preview": "/references/software-commerce-product-page-paper-calm.png",
     "previewWidth": 360,
@@ -705,7 +777,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-paper-calm.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Warm paper calm procedural preview on commerce-product"
+      "alt": "Commerce product page — Warm paper calm procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "5fa184459f7ea4d2"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "5fa184459f7ea4d2"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -770,7 +860,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the single calm column with open spacing rhythm, modest serif headline with neutral body, and matte warm paper treatment from commerce product page study; keep the palette anchors #F4EFE6 / #2A2520 / #3F6B5E. Build original UI with the user's content.",
@@ -811,7 +901,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "bc4b08b109c8857d727df0c98c104591c0e1e52f47c92e16a1a72edf6258f698",
+    "imageHash": "c525e1c257a392db5ddfc12d526ac50962a8d36aa4e8b82dc413e7984c9ff4b1",
     "thumb": "/references/software-social-feed-paper-calm-thumb.png",
     "preview": "/references/software-social-feed-paper-calm.png",
     "previewWidth": 360,
@@ -862,7 +952,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-paper-calm.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Warm paper calm procedural preview on social-feed"
+      "alt": "Social feed — Warm paper calm procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "f05a4b1b31edb9ae"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "f05a4b1b31edb9ae"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -969,7 +1077,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "75c0c56e70051b14978746857e0ba4a12f8d50825b35a79dde51659f7da8bdcc",
+    "imageHash": "596c0b80101111229213951c4c1056a6da443b45fab3d2e3877884efe8c8aea3",
     "thumb": "/references/software-document-editor-paper-calm-thumb.png",
     "preview": "/references/software-document-editor-paper-calm.png",
     "previewWidth": 360,
@@ -1020,7 +1128,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-paper-calm.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Warm paper calm procedural preview on tool-editor"
+      "alt": "Document editor — Warm paper calm procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "2cb739075c24fc6d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "2cb739075c24fc6d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -1125,7 +1251,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "0461a699beb38b7f9da1eaa7c269fb02e95f1a74a2bbd4a78e9509f5f586ce0e",
+    "imageHash": "5e37fc9734f78d4557985f602583f481f0f93fc111e27f8a1d0395662e06148b",
     "thumb": "/references/software-mobile-list-detail-paper-calm-thumb.png",
     "preview": "/references/software-mobile-list-detail-paper-calm.png",
     "previewWidth": 360,
@@ -1176,7 +1302,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-paper-calm.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Warm paper calm procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Warm paper calm procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "ba1a7f95db672128"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "ba1a7f95db672128"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -1282,7 +1426,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "49254e4200acbeba1e03fc2a572a900354d3db09b23314535b9461272cf3a59d",
+    "imageHash": "9a33823a89d94a9297e192a06d94d2d2e9db98593493551a717af5a0b4cced30",
     "thumb": "/references/software-generic-form-paper-calm-thumb.png",
     "preview": "/references/software-generic-form-paper-calm.png",
     "previewWidth": 360,
@@ -1333,7 +1477,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-paper-calm.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Warm paper calm procedural preview on generic-form"
+      "alt": "Generic form — Warm paper calm procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "2cb8630020a40545"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "2cb8630020a40545"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -1439,7 +1601,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "0090a88739d250b982d72d2f73c12007fa5eeaa6c2efc4e48bf74e3e7668b483",
+    "imageHash": "1da3f81908bf79e227cc4ee09ca5f162cb00add82eaca21d46c5549429ddd846",
     "thumb": "/references/software-operations-table-paper-calm-thumb.png",
     "preview": "/references/software-operations-table-paper-calm.png",
     "previewWidth": 360,
@@ -1490,7 +1652,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-paper-calm.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Warm paper calm procedural preview on dashboard-table"
+      "alt": "Operations table — Warm paper calm procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "11caae4021dba15a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "11caae4021dba15a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -1597,7 +1777,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "a737723793e5c0751f779d91ba7b73e0cdc8f8ed3ca7d6ad258780c6751e1660",
+    "imageHash": "05e805bd3c6dc3af87339807ca20eb99cbd3e1a0b5c9889895291d7a9b155c21",
     "thumb": "/references/software-music-player-ink-broadsheet-thumb.png",
     "preview": "/references/software-music-player-ink-broadsheet.png",
     "previewWidth": 360,
@@ -1648,7 +1828,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-ink-broadsheet.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Broadsheet ink procedural preview on music-library-player"
+      "alt": "Music player — Broadsheet ink procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "af7a6a27fa367bab"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "af7a6a27fa367bab"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -1713,7 +1911,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the three-column editorial grid with drop head rhythm, condensed serif headline with sans labels, and uncoated newsprint treatment from music player study; keep the palette anchors #F4EFE5 / #1C1A17 / #8C2F1F. Build original UI with the user's content.",
@@ -1753,7 +1951,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "64b6749532668edcb1f32a3e85a703e195201b97c4e3e5d597ab471f6af4c9d7",
+    "imageHash": "2a4af1ad3e58dc11dbeb5ca1a3a01fba8a9166a124b202995e59396a94724eca",
     "thumb": "/references/software-booking-flow-ink-broadsheet-thumb.png",
     "preview": "/references/software-booking-flow-ink-broadsheet.png",
     "previewWidth": 360,
@@ -1804,7 +2002,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-ink-broadsheet.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Broadsheet ink procedural preview on booking-flow"
+      "alt": "Booking flow — Broadsheet ink procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "c3d214819a134f89"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "c3d214819a134f89"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -1911,7 +2127,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1fcc4a415caf03f9cf6ed07c37bf6bfa8ed572acfd5803c94b9e91c2f2d0d351",
+    "imageHash": "32414ab605c3eddf9127825f899f4867b73f96d93b5a508489ad4ba2f009170d",
     "thumb": "/references/software-analytics-dashboard-ink-broadsheet-thumb.png",
     "preview": "/references/software-analytics-dashboard-ink-broadsheet.png",
     "previewWidth": 360,
@@ -1962,7 +2178,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-ink-broadsheet.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Broadsheet ink procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Broadsheet ink procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "a78ef6de6c538913"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "a78ef6de6c538913"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -2067,7 +2301,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "fd2fbe9d643aca51c9177e3286f6fb22992c5e329361b84b43b72b7d831ea191",
+    "imageHash": "a446274e44a24436b2d7877e58bec1b3ecd56e4e72d960fea326aa85fd563112",
     "thumb": "/references/software-editorial-reader-ink-broadsheet-thumb.png",
     "preview": "/references/software-editorial-reader-ink-broadsheet.png",
     "previewWidth": 360,
@@ -2118,7 +2352,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-ink-broadsheet.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Broadsheet ink procedural preview on editorial-article"
+      "alt": "Editorial reader — Broadsheet ink procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "e6cf0b348e4174da"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "e6cf0b348e4174da"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -2224,7 +2476,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "394e30d81b1e9069cc4324bea56ed97759cc9217685a08acafb9b9f9f3fcb72c",
+    "imageHash": "225daf9e3d2bdaa775bcd9ba1fa252d717a0b3fabfb535695047546e1922c7dc",
     "thumb": "/references/software-commerce-product-page-ink-broadsheet-thumb.png",
     "preview": "/references/software-commerce-product-page-ink-broadsheet.png",
     "previewWidth": 360,
@@ -2275,7 +2527,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-ink-broadsheet.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Broadsheet ink procedural preview on commerce-product"
+      "alt": "Commerce product page — Broadsheet ink procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "67933b9621c01a5f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "67933b9621c01a5f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -2340,7 +2610,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the three-column editorial grid with drop head rhythm, condensed serif headline with sans labels, and uncoated newsprint treatment from commerce product page study; keep the palette anchors #F4EFE5 / #1C1A17 / #8C2F1F. Build original UI with the user's content.",
@@ -2382,7 +2652,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f037b88f78f519d750f13adf3f160a5251edf1a5b9aecadd0dd70f0509b53c85",
+    "imageHash": "d4453e91c8029beb5f595f6de58315270771186394f924b4a74b2dcc905add37",
     "thumb": "/references/software-social-feed-ink-broadsheet-thumb.png",
     "preview": "/references/software-social-feed-ink-broadsheet.png",
     "previewWidth": 360,
@@ -2433,7 +2703,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-ink-broadsheet.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Broadsheet ink procedural preview on social-feed"
+      "alt": "Social feed — Broadsheet ink procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "9e2bdc42861bce4b"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "9e2bdc42861bce4b"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -2539,7 +2827,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1f076bc506888ddff2ce2eff3c97049f1666eb9a15dd865848450dd9e485f468",
+    "imageHash": "771517031d4d15ccc3e07d842390f1ba855e3d91671c87be78daa3dbf228af10",
     "thumb": "/references/software-document-editor-ink-broadsheet-thumb.png",
     "preview": "/references/software-document-editor-ink-broadsheet.png",
     "previewWidth": 360,
@@ -2590,7 +2878,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-ink-broadsheet.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Broadsheet ink procedural preview on tool-editor"
+      "alt": "Document editor — Broadsheet ink procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "1e8d35db7131d57f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "1e8d35db7131d57f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -2695,7 +3001,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "dfb05716406dc9419e7c957d900a1cf1421b07b4cd0da80a6f8ba70dca09165f",
+    "imageHash": "16d2bf6945ef31a44a84f7e3c62553f6511f2f255da4927797c975ee0bac0f6e",
     "thumb": "/references/software-mobile-list-detail-ink-broadsheet-thumb.png",
     "preview": "/references/software-mobile-list-detail-ink-broadsheet.png",
     "previewWidth": 360,
@@ -2746,7 +3052,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-ink-broadsheet.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Broadsheet ink procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Broadsheet ink procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "8adea565eeb69907"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "8adea565eeb69907"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -2852,7 +3176,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "bf46e7dc00a99b65267884acdf8b9085e6be3ee5ba105e7771bad752e086d0fb",
+    "imageHash": "b99138ba20061af9492593d1a5b1642e2bcaa3a7e214149dfcbda396d5897b40",
     "thumb": "/references/software-generic-form-ink-broadsheet-thumb.png",
     "preview": "/references/software-generic-form-ink-broadsheet.png",
     "previewWidth": 360,
@@ -2903,7 +3227,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-ink-broadsheet.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Broadsheet ink procedural preview on generic-form"
+      "alt": "Generic form — Broadsheet ink procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "1e4cb2078bd34fcb"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "1e4cb2078bd34fcb"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -3008,7 +3350,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "08be2b8b53c4d514371296f94298c3085c3227807df16afb613b560f31797ece",
+    "imageHash": "f6862fbffa0c5f8712bdb16a44a8737a3fbf4a7ef419319d35421c16c0c66445",
     "thumb": "/references/software-operations-table-ink-broadsheet-thumb.png",
     "preview": "/references/software-operations-table-ink-broadsheet.png",
     "previewWidth": 360,
@@ -3059,7 +3401,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-ink-broadsheet.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Broadsheet ink procedural preview on dashboard-table"
+      "alt": "Operations table — Broadsheet ink procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "75a0523919ddf42b"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "75a0523919ddf42b"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -3165,7 +3525,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c63e30849c22da362fa2b842334b07b6c726ae4be0609ce1d679fcf29e9f0cb7",
+    "imageHash": "d4af1feb49520aed644ade2d49c99580b39e47f056189902e3e469731794d056",
     "thumb": "/references/software-music-player-terminal-dense-thumb.png",
     "preview": "/references/software-music-player-terminal-dense.png",
     "previewWidth": 360,
@@ -3216,7 +3576,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-terminal-dense.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Terminal dense procedural preview on music-library-player"
+      "alt": "Music player — Terminal dense procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "727dc5cacdc1be2e"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "727dc5cacdc1be2e"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -3281,7 +3659,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the dense tabular dashboard with right rail rhythm, monospace numbers with crisp sans labels, and flat dark glass without blur treatment from music player study; keep the palette anchors #0B1220 / #DDF1FF / #38BDF8. Build original UI with the user's content.",
@@ -3322,7 +3700,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c12259af2f07bd0bc4ddc024a2f5533e2735b74a1cdebc203b7a355307873eb7",
+    "imageHash": "481d53c2960538b861e422cbc31224f5aa516b4d1f21e9f4f7071359581738f1",
     "thumb": "/references/software-booking-flow-terminal-dense-thumb.png",
     "preview": "/references/software-booking-flow-terminal-dense.png",
     "previewWidth": 360,
@@ -3373,7 +3751,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-terminal-dense.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Terminal dense procedural preview on booking-flow"
+      "alt": "Booking flow — Terminal dense procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "53f221172040f93b"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "53f221172040f93b"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -3479,7 +3875,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "44b3e359425987095cde147d6a70abe1f8c7043c27ec14f769d90f76da5f83ff",
+    "imageHash": "321198509f3e62d780fced326ca8687f83d9480d5ca49b40acd8c96b7a409e7a",
     "thumb": "/references/software-analytics-dashboard-terminal-dense-thumb.png",
     "preview": "/references/software-analytics-dashboard-terminal-dense.png",
     "previewWidth": 360,
@@ -3530,7 +3926,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-terminal-dense.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Terminal dense procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Terminal dense procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "5a8c3303b36a4082"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "5a8c3303b36a4082"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -3635,7 +4049,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "09595a868300f7ac47e27a38fabb7d28d64d4a947eced591901da02bab043c37",
+    "imageHash": "5b35be2c010eb5e7d370bdc84ceb8dbd376e1f7217392d2dbd8922550e84dcdf",
     "thumb": "/references/software-editorial-reader-terminal-dense-thumb.png",
     "preview": "/references/software-editorial-reader-terminal-dense.png",
     "previewWidth": 360,
@@ -3686,7 +4100,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-terminal-dense.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Terminal dense procedural preview on editorial-article"
+      "alt": "Editorial reader — Terminal dense procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "189174873940e70c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "189174873940e70c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -3793,7 +4225,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "83640648a1a1ced890f4771a011c3a202e587fb17b0905244e084a4f2fb86b99",
+    "imageHash": "771cf9d9f0b402c272e431f3801a7fe07cf46e4dde267d73d1bc270af0982d63",
     "thumb": "/references/software-commerce-product-page-terminal-dense-thumb.png",
     "preview": "/references/software-commerce-product-page-terminal-dense.png",
     "previewWidth": 360,
@@ -3844,7 +4276,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-terminal-dense.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Terminal dense procedural preview on commerce-product"
+      "alt": "Commerce product page — Terminal dense procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "b675e78b72833651"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "b675e78b72833651"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -3909,7 +4359,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the dense tabular dashboard with right rail rhythm, monospace numbers with crisp sans labels, and flat dark glass without blur treatment from commerce product page study; keep the palette anchors #0B1220 / #DDF1FF / #38BDF8. Build original UI with the user's content.",
@@ -3950,7 +4400,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "dc7af10b7a403740df080eb7234b260444784bc7526426adb03b7249df9e85e3",
+    "imageHash": "2d0efc520420f0040e4548eb25796aa655a66eb3b934941a0f08d93272832818",
     "thumb": "/references/software-social-feed-terminal-dense-thumb.png",
     "preview": "/references/software-social-feed-terminal-dense.png",
     "previewWidth": 360,
@@ -4001,7 +4451,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-terminal-dense.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Terminal dense procedural preview on social-feed"
+      "alt": "Social feed — Terminal dense procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "06fc953ea34e3307"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "06fc953ea34e3307"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -4107,7 +4575,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ece3072eb6af9dc324284614b2bf74ee6a4d53ec3b18f893f90bc30b179f9e48",
+    "imageHash": "f0f3aca9037b479fefa5b694301b6ebe611639c90ee4375a4657c01953ee498b",
     "thumb": "/references/software-document-editor-terminal-dense-thumb.png",
     "preview": "/references/software-document-editor-terminal-dense.png",
     "previewWidth": 360,
@@ -4158,7 +4626,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-terminal-dense.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Terminal dense procedural preview on tool-editor"
+      "alt": "Document editor — Terminal dense procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "fb88a21470ed6fde"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "fb88a21470ed6fde"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -4264,7 +4750,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "92646586f43488ed234409f1b2675f125b9dcfe09d724085969b50e171a45d8a",
+    "imageHash": "a15d5cb8bab3a1d10b06eb2738cdb5918b0784bd0b44797cc14f8e3b25e7c50e",
     "thumb": "/references/software-mobile-list-detail-terminal-dense-thumb.png",
     "preview": "/references/software-mobile-list-detail-terminal-dense.png",
     "previewWidth": 360,
@@ -4315,7 +4801,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-terminal-dense.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Terminal dense procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Terminal dense procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "8427786981f0a65a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "8427786981f0a65a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -4421,7 +4925,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b069bbbf5583795375b6008717290aa439252e3e6fb0a0ad32c4e1163106ced0",
+    "imageHash": "cbe8ec85b0d67e4d1a0321446ded2dc61f23a2f3e55343a98c99fe9c14acadaa",
     "thumb": "/references/software-generic-form-terminal-dense-thumb.png",
     "preview": "/references/software-generic-form-terminal-dense.png",
     "previewWidth": 360,
@@ -4472,7 +4976,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-terminal-dense.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Terminal dense procedural preview on generic-form"
+      "alt": "Generic form — Terminal dense procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "ba03444fda49cccb"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "ba03444fda49cccb"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -4577,7 +5099,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "39bbd0dfb8bb977e8f13cda530e8be7fc0e335d7354db2bced0c407b494a9839",
+    "imageHash": "06b1bbd833194651b4a3c74806c77aaa264b8918a46b6f731d25c5697cf5a272",
     "thumb": "/references/software-operations-table-terminal-dense-thumb.png",
     "preview": "/references/software-operations-table-terminal-dense.png",
     "previewWidth": 360,
@@ -4628,7 +5150,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-terminal-dense.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Terminal dense procedural preview on dashboard-table"
+      "alt": "Operations table — Terminal dense procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "999bf86e3ce7421d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "999bf86e3ce7421d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -4736,7 +5276,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "8e63a5d28bc7a2c0863dbb43e25cbb4dfa009266f53ce0c2a7435473629f0e33",
+    "imageHash": "112ff2efbd11d0305ddfe6612ae5ccd840be40cf77c63a489b9db125c0432117",
     "thumb": "/references/software-music-player-brutal-raw-thumb.png",
     "preview": "/references/software-music-player-brutal-raw.png",
     "previewWidth": 360,
@@ -4787,7 +5327,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-brutal-raw.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Brutal raw procedural preview on music-library-player"
+      "alt": "Music player — Brutal raw procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "0c6295bdf63dac1c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "0c6295bdf63dac1c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -4892,7 +5450,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ec32319b695b86bfa494aaef733fc4a4f084659a040c483982361af23a016136",
+    "imageHash": "8eb3e4a7ab98bf2948275846540d7137a79f88130a50a0157f7324c0b3b954f0",
     "thumb": "/references/software-booking-flow-brutal-raw-thumb.png",
     "preview": "/references/software-booking-flow-brutal-raw.png",
     "previewWidth": 360,
@@ -4943,7 +5501,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-brutal-raw.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Brutal raw procedural preview on booking-flow"
+      "alt": "Booking flow — Brutal raw procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "5184ca9759697ef9"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "5184ca9759697ef9"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -5049,7 +5625,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "16db70b1004f1a746a2dcdbc276c4bc9010439300fde4b465756428a7b921a8d",
+    "imageHash": "dd4fcc4315f0092e76b5cf8ca5978b0543e97a1a33d46d9626cd3286abc6d50a",
     "thumb": "/references/software-analytics-dashboard-brutal-raw-thumb.png",
     "preview": "/references/software-analytics-dashboard-brutal-raw.png",
     "previewWidth": 360,
@@ -5100,7 +5676,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-brutal-raw.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Brutal raw procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Brutal raw procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "ab8c6e6b09da3e24"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "ab8c6e6b09da3e24"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -5206,7 +5800,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b6cbb951beb93a065a589a9637ed6bfa7cd28c9c4035d27ea2273d9e7ed1094d",
+    "imageHash": "62cd13c7427d26b9ad806afd6473e7c4b1927eca6aa336b29a998fe10a36f859",
     "thumb": "/references/software-editorial-reader-brutal-raw-thumb.png",
     "preview": "/references/software-editorial-reader-brutal-raw.png",
     "previewWidth": 360,
@@ -5257,7 +5851,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-brutal-raw.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Brutal raw procedural preview on editorial-article"
+      "alt": "Editorial reader — Brutal raw procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "b59870f2ac7f1026"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "b59870f2ac7f1026"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -5363,7 +5975,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1ee952427e179729a71b83e0acd4ae166a8e733affde6ddfc22c536ac1563bb5",
+    "imageHash": "36f44039be0ffafc36b9643fc777aa740cd5092bc8f25a08dc9c452fe7beee71",
     "thumb": "/references/software-commerce-product-page-brutal-raw-thumb.png",
     "preview": "/references/software-commerce-product-page-brutal-raw.png",
     "previewWidth": 360,
@@ -5414,7 +6026,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-brutal-raw.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Brutal raw procedural preview on commerce-product"
+      "alt": "Commerce product page — Brutal raw procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "cb5bba66de9bedaf"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "cb5bba66de9bedaf"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -5479,7 +6109,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the raw stacked blocks with exposed borders rhythm, heavy grotesque headline with plain body, and flat ink and paper blocks treatment from commerce product page study; keep the palette anchors #FFFFFF / #000000 / #FFE600. Build original UI with the user's content.",
@@ -5520,7 +6150,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "df7eb4fb51eba593f077e5914a1c3f9e04bc4960944bb0ef696dd3184d0fa90e",
+    "imageHash": "73c9e70ebe7b3134f79f910d68c14258623c511dfba66ffd42fe5fa8c4f47074",
     "thumb": "/references/software-social-feed-brutal-raw-thumb.png",
     "preview": "/references/software-social-feed-brutal-raw.png",
     "previewWidth": 360,
@@ -5571,7 +6201,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-brutal-raw.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Brutal raw procedural preview on social-feed"
+      "alt": "Social feed — Brutal raw procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "873f6bbea7008eee"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "873f6bbea7008eee"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -5677,7 +6325,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "007b120cc7a5b4555f5459b82a2487878a943dab855d6302e5957eb1ffbb4270",
+    "imageHash": "6b206447c996e147a1e426713b51e66fde40c602ea3934e7032d986a20f8210a",
     "thumb": "/references/software-document-editor-brutal-raw-thumb.png",
     "preview": "/references/software-document-editor-brutal-raw.png",
     "previewWidth": 360,
@@ -5728,7 +6376,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-brutal-raw.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Brutal raw procedural preview on tool-editor"
+      "alt": "Document editor — Brutal raw procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "af8da38d80d8960e"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "af8da38d80d8960e"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -5833,7 +6499,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "a423bf357d7fe2d6e4a81bb5d6bcfeda9b66871c75cce438b74bec73df4f784f",
+    "imageHash": "72105656eec00f1471553079e92eb210039159babe1b2232363da25c2dd27154",
     "thumb": "/references/software-mobile-list-detail-brutal-raw-thumb.png",
     "preview": "/references/software-mobile-list-detail-brutal-raw.png",
     "previewWidth": 360,
@@ -5884,7 +6550,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-brutal-raw.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Brutal raw procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Brutal raw procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "97f491b82baeb72d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "97f491b82baeb72d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -5990,7 +6674,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "2061ea0396620945d17e3095d77d84fe2e27815bfc162879859ab7565a1e2381",
+    "imageHash": "9e8fee30ed392bed300510ba185d5197d22860ffae0db79a95236e47e096b0e7",
     "thumb": "/references/software-generic-form-brutal-raw-thumb.png",
     "preview": "/references/software-generic-form-brutal-raw.png",
     "previewWidth": 360,
@@ -6041,7 +6725,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-brutal-raw.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Brutal raw procedural preview on generic-form"
+      "alt": "Generic form — Brutal raw procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "f8802fd817c939db"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "f8802fd817c939db"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -6147,7 +6849,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "cb29840ed8d6be6fa0cc427ea7513dd86f2b2ab430b63e8ce8dcf4b194eb7832",
+    "imageHash": "1ce7414751752d0ce3acacfba94866cc2fc327cf3e7c6049d5a9cc69846cdc0d",
     "thumb": "/references/software-operations-table-brutal-raw-thumb.png",
     "preview": "/references/software-operations-table-brutal-raw.png",
     "previewWidth": 360,
@@ -6198,7 +6900,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-brutal-raw.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Brutal raw procedural preview on dashboard-table"
+      "alt": "Operations table — Brutal raw procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "f94a004cea8d45ae"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "f94a004cea8d45ae"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -6305,7 +7025,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ecc0ddf255aa9808665e01904c22944b9651a9196242ed92b2a6b2dfd5db43ef",
+    "imageHash": "f78d0581fee28cc466f7bf6b834928061d4894cf0aada36db8aa0d4b9f22d81b",
     "thumb": "/references/software-music-player-gloss-dark-thumb.png",
     "preview": "/references/software-music-player-gloss-dark.png",
     "previewWidth": 360,
@@ -6356,7 +7076,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-gloss-dark.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Gloss dark procedural preview on music-library-player"
+      "alt": "Music player — Gloss dark procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "5970ae5e9051d2d7"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "5970ae5e9051d2d7"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -6421,7 +7159,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the orbit hero with floating panel rhythm, wide geometric headline with light body, and satin dark panel with narrow highlight treatment from music player study; keep the palette anchors #0C1729 / #EAF6FF / #7DD3FC. Build original UI with the user's content.",
@@ -6461,7 +7199,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b8dc77b66fc44c5e473db450f61685b269d061af93adc5d08b4d0135a1bb775f",
+    "imageHash": "5bf50ccccf683311e1c87934ab18e1be9fe7cb6b84f3bc08a0660493eac55a84",
     "thumb": "/references/software-booking-flow-gloss-dark-thumb.png",
     "preview": "/references/software-booking-flow-gloss-dark.png",
     "previewWidth": 360,
@@ -6512,7 +7250,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-gloss-dark.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Gloss dark procedural preview on booking-flow"
+      "alt": "Booking flow — Gloss dark procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "51970a7e94207c4d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "51970a7e94207c4d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -6619,7 +7375,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "38ea3e046017c81a013c2d7873ce558d28a8a862d5075475d52d386ada879ecd",
+    "imageHash": "c555f96bd5b8b42702e7dd895822b4ad5c04531fc1694fa7a15854aaacf6ec7e",
     "thumb": "/references/software-analytics-dashboard-gloss-dark-thumb.png",
     "preview": "/references/software-analytics-dashboard-gloss-dark.png",
     "previewWidth": 360,
@@ -6670,7 +7426,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-gloss-dark.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Gloss dark procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Gloss dark procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "4c724f3087f92ea0"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "4c724f3087f92ea0"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -6775,7 +7549,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c6e65d64da9f43ef1a0f15449d51421e78f75f5637062f0ad4fb900d0e5654fd",
+    "imageHash": "c587a6dee86d2230b99e42011ac5a193546ff89b7b624d610341f136a8d17820",
     "thumb": "/references/software-editorial-reader-gloss-dark-thumb.png",
     "preview": "/references/software-editorial-reader-gloss-dark.png",
     "previewWidth": 360,
@@ -6826,7 +7600,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-gloss-dark.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Gloss dark procedural preview on editorial-article"
+      "alt": "Editorial reader — Gloss dark procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "54790fb9ea784cf0"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "54790fb9ea784cf0"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -6932,7 +7724,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "64dfc7ca2e160b935596197f1cf40613b35a9523909be08e7bec3d849c15e563",
+    "imageHash": "145e91373af6b4958a785cb9c128ff4081eea1f5ffea3513bcf6e18d4a0c7700",
     "thumb": "/references/software-commerce-product-page-gloss-dark-thumb.png",
     "preview": "/references/software-commerce-product-page-gloss-dark.png",
     "previewWidth": 360,
@@ -6983,7 +7775,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-gloss-dark.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Gloss dark procedural preview on commerce-product"
+      "alt": "Commerce product page — Gloss dark procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "c4b8e6a146649d3a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "c4b8e6a146649d3a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -7048,7 +7858,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the orbit hero with floating panel rhythm, wide geometric headline with light body, and satin dark panel with narrow highlight treatment from commerce product page study; keep the palette anchors #0C1729 / #EAF6FF / #7DD3FC. Build original UI with the user's content.",
@@ -7090,7 +7900,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "08b8871d42bfb6a26a67fd3a76ecbb105d30ebd3b13ba7c74a674f99a7d156c4",
+    "imageHash": "a3e3d0afde659303574f3ebae810d6516ac455e39c6d0d1ecce6327f67773ad7",
     "thumb": "/references/software-social-feed-gloss-dark-thumb.png",
     "preview": "/references/software-social-feed-gloss-dark.png",
     "previewWidth": 360,
@@ -7141,7 +7951,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-gloss-dark.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Gloss dark procedural preview on social-feed"
+      "alt": "Social feed — Gloss dark procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "508d5b5d196cc90f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "508d5b5d196cc90f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -7247,7 +8075,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "fd213f150ca239636034c67969c1d0778e32868bb0248e49d56bcd93b8b83080",
+    "imageHash": "79220b1fb6bde536911a315891a949fe023ec9396f69dece83828d73bce2d4f0",
     "thumb": "/references/software-document-editor-gloss-dark-thumb.png",
     "preview": "/references/software-document-editor-gloss-dark.png",
     "previewWidth": 360,
@@ -7298,7 +8126,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-gloss-dark.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Gloss dark procedural preview on tool-editor"
+      "alt": "Document editor — Gloss dark procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "5742554cfb9eb632"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "5742554cfb9eb632"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -7403,7 +8249,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c6eebce5ef96b3c14f78af71f685c9e85720e90b6dfad80bf54ca40bb57dc5b3",
+    "imageHash": "3e263af1d53710ac2e5a4894047a49b639d814618bb4a50b8b47d30ba99a262c",
     "thumb": "/references/software-mobile-list-detail-gloss-dark-thumb.png",
     "preview": "/references/software-mobile-list-detail-gloss-dark.png",
     "previewWidth": 360,
@@ -7454,7 +8300,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-gloss-dark.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Gloss dark procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Gloss dark procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "94b86bea07de79bc"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "94b86bea07de79bc"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -7561,7 +8425,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "3b4fbefef8cf396fb3b61351d45f63815e7288befd6e43e686ae7e1406a48779",
+    "imageHash": "70179b17cab29bfe5b2ddbe5a11432d4e7758bc8eac7bacfed5debcd77c17cc9",
     "thumb": "/references/software-generic-form-gloss-dark-thumb.png",
     "preview": "/references/software-generic-form-gloss-dark.png",
     "previewWidth": 360,
@@ -7612,7 +8476,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-gloss-dark.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Gloss dark procedural preview on generic-form"
+      "alt": "Generic form — Gloss dark procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "0b530bb3a7d0c28c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "0b530bb3a7d0c28c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -7717,7 +8599,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "100cd5a4b4f361343d9360da42a5f8179c04b6c85e1a75d9d96218f7f3576cab",
+    "imageHash": "26d7a41bc1530d564930c8510eef692ee1a0034161fa884192fe396a2e326a22",
     "thumb": "/references/software-operations-table-gloss-dark-thumb.png",
     "preview": "/references/software-operations-table-gloss-dark.png",
     "previewWidth": 360,
@@ -7768,7 +8650,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-gloss-dark.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Gloss dark procedural preview on dashboard-table"
+      "alt": "Operations table — Gloss dark procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "64f658fe198d8af3"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "64f658fe198d8af3"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -7875,7 +8775,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "4540271e1ace7d65d8ef2eb454772e9780c4d2c89993e925023120baaf4095c8",
+    "imageHash": "b4dbdcfd9bfe29277f7878c3b6c4dad3acd6cf5abb6dca2770d6ab2865bea46f",
     "thumb": "/references/software-music-player-craft-warm-thumb.png",
     "preview": "/references/software-music-player-craft-warm.png",
     "previewWidth": 360,
@@ -7926,7 +8826,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-craft-warm.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Craft warm procedural preview on music-library-player"
+      "alt": "Music player — Craft warm procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "858737fc185f68d7"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "858737fc185f68d7"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -7991,7 +8909,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from music player study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -8032,7 +8950,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "98259b7ffe19cc37ab572d677da9f8a6f0579c88a42e5d3628e32c378918c6e5",
+    "imageHash": "c1bb37919385c5393fdbf88aca576c7e7dee19531440c800c7a5c3e20648928e",
     "thumb": "/references/software-booking-flow-craft-warm-thumb.png",
     "preview": "/references/software-booking-flow-craft-warm.png",
     "previewWidth": 360,
@@ -8083,7 +9001,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-craft-warm.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Craft warm procedural preview on booking-flow"
+      "alt": "Booking flow — Craft warm procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "bb1dd3dd6834adc8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "bb1dd3dd6834adc8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -8189,7 +9125,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "70f3d11b33996f7b816b04c7eb45f8b99ff49184806bef4f2ee8c560e4b62036",
+    "imageHash": "6c6a8538ce93f2e6470f738e61aebdfbbd3bb648a35a38ea057e2c42b9031fa4",
     "thumb": "/references/software-analytics-dashboard-craft-warm-thumb.png",
     "preview": "/references/software-analytics-dashboard-craft-warm.png",
     "previewWidth": 360,
@@ -8240,7 +9176,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-craft-warm.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Craft warm procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Craft warm procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "fdc4647ffc44f93d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "fdc4647ffc44f93d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -8345,7 +9299,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e9361f9705ffade9319281de74865c69a8158a447f53c61aac6d4a1933ff6d42",
+    "imageHash": "e0329f3cb855930198f5d6370e645e5b538c7ebfa33f45850ea7bcbeabf91744",
     "thumb": "/references/software-editorial-reader-craft-warm-thumb.png",
     "preview": "/references/software-editorial-reader-craft-warm.png",
     "previewWidth": 360,
@@ -8396,7 +9350,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-craft-warm.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Craft warm procedural preview on editorial-article"
+      "alt": "Editorial reader — Craft warm procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "d75bf7d8226477fa"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "d75bf7d8226477fa"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -8502,7 +9474,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7762cfe87ec73e9ce72751ebc806bb644cbbe29c4e33f5eb76d7e61090423549",
+    "imageHash": "60b7b2f4d37ae73c6f7a4b2c83727cf424769c58d5d937a5d1d57a1a39a9ea8a",
     "thumb": "/references/software-commerce-product-page-craft-warm-thumb.png",
     "preview": "/references/software-commerce-product-page-craft-warm.png",
     "previewWidth": 360,
@@ -8553,7 +9525,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-craft-warm.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Craft warm procedural preview on commerce-product"
+      "alt": "Commerce product page — Craft warm procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "eeefdad2e67b86f8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "eeefdad2e67b86f8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -8618,7 +9608,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from commerce product page study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -8659,7 +9649,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "a90c3087b730c882f6eac233d462f0964fd9246a462d26bb492b3775188e56e9",
+    "imageHash": "5dea3f549f1393e5a485643a4864b829002afe4b0b3d5cba76f61203528f59a2",
     "thumb": "/references/software-social-feed-craft-warm-thumb.png",
     "preview": "/references/software-social-feed-craft-warm.png",
     "previewWidth": 360,
@@ -8710,7 +9700,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-craft-warm.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Craft warm procedural preview on social-feed"
+      "alt": "Social feed — Craft warm procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "c5bfaee8ba264ab5"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "c5bfaee8ba264ab5"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -8816,7 +9824,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e1ad1c3b5e277e78066f57a79f4b70999d89548314d3863cbc60e9f74dc05be6",
+    "imageHash": "2b757eee2cd5314c46e63f8ecd19a4e8145bb17bd5409a9e772867fc70fe3964",
     "thumb": "/references/software-document-editor-craft-warm-thumb.png",
     "preview": "/references/software-document-editor-craft-warm.png",
     "previewWidth": 360,
@@ -8867,7 +9875,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-craft-warm.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Craft warm procedural preview on tool-editor"
+      "alt": "Document editor — Craft warm procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "4e61d749eea6a62b"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "4e61d749eea6a62b"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -8973,7 +9999,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "59e627fb7eed0b06edc7f4f43d41efab34b969bd6f6eafaf1778307889be6db5",
+    "imageHash": "a46724ce8148167bc471ae6cab3a2d18827aa4a760c3fc1aaf3fce1924f56a9d",
     "thumb": "/references/software-mobile-list-detail-craft-warm-thumb.png",
     "preview": "/references/software-mobile-list-detail-craft-warm.png",
     "previewWidth": 360,
@@ -9024,7 +10050,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-craft-warm.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Craft warm procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Craft warm procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "af36d521fad69992"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "af36d521fad69992"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -9130,7 +10174,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c8a3546a80ca25385e3b00e173d387185f5af1add1791e62be336148ba9ef50e",
+    "imageHash": "70ffc408dfc541770234ac712d99820a6e5af5f2e7cde650dfb2fbe49b94e104",
     "thumb": "/references/software-generic-form-craft-warm-thumb.png",
     "preview": "/references/software-generic-form-craft-warm.png",
     "previewWidth": 360,
@@ -9181,7 +10225,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-craft-warm.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Craft warm procedural preview on generic-form"
+      "alt": "Generic form — Craft warm procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "ee77f5a516d3d273"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "ee77f5a516d3d273"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -9286,7 +10348,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ba4f1235af9d444a4ceb172595bbcd5985c2ad8ef7c04870ab1f45e85e2a9882",
+    "imageHash": "a0547ac19a0c36a2723618e598ea8ec027e5f3f29c3bcf7d17c586c41ce706f4",
     "thumb": "/references/software-operations-table-craft-warm-thumb.png",
     "preview": "/references/software-operations-table-craft-warm.png",
     "previewWidth": 360,
@@ -9337,7 +10399,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-craft-warm.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Craft warm procedural preview on dashboard-table"
+      "alt": "Operations table — Craft warm procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "eead93ef4dd53429"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "eead93ef4dd53429"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -9445,7 +10525,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "26f1ce40957637b076d952a212bb8d8c3b0156ab9b0462e51a9782819bad1a86",
+    "imageHash": "7c8317e10e98dea507cb9f41db195954cb3f66942f71a1e40ceb4cfe211e4912",
     "thumb": "/references/software-music-player-pixel-grid-thumb.png",
     "preview": "/references/software-music-player-pixel-grid.png",
     "previewWidth": 360,
@@ -9496,7 +10576,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-pixel-grid.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Pixel grid procedural preview on music-library-player"
+      "alt": "Music player — Pixel grid procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "f2bcb2ee43713a91"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "f2bcb2ee43713a91"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -9561,7 +10659,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from music player study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -9601,7 +10699,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "bdbe36f1d9feb114beee63841d976c6f23ee87a719ad67a853f130d46b0c46f9",
+    "imageHash": "7fbff1ef578e0c9cfd4b0c444da12eefe24853cd3e9f0aab4acaccd5181fd2b8",
     "thumb": "/references/software-booking-flow-pixel-grid-thumb.png",
     "preview": "/references/software-booking-flow-pixel-grid.png",
     "previewWidth": 360,
@@ -9652,7 +10750,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-pixel-grid.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Pixel grid procedural preview on booking-flow"
+      "alt": "Booking flow — Pixel grid procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "303e3df21ab5d830"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "303e3df21ab5d830"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -9758,7 +10874,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "d3cb1d34a27e6110f724accbbaaad2e103106a2b6b3a00d5d53cf169cb682ec1",
+    "imageHash": "a622e5129faeefc05091a925701cdef49b93ca5b5e68ec364fa24682498e6133",
     "thumb": "/references/software-analytics-dashboard-pixel-grid-thumb.png",
     "preview": "/references/software-analytics-dashboard-pixel-grid.png",
     "previewWidth": 360,
@@ -9809,7 +10925,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-pixel-grid.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Pixel grid procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Pixel grid procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "52cd84a175a7156b"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "52cd84a175a7156b"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -9915,7 +11049,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ba81398f90232e5e27e198aa9c23d6db8b1208adf8a964fe5e062ece963e6495",
+    "imageHash": "0a4c9678896557e02862c14c35713d15ddb09b2cf852703fb66795b2dc14c4c7",
     "thumb": "/references/software-editorial-reader-pixel-grid-thumb.png",
     "preview": "/references/software-editorial-reader-pixel-grid.png",
     "previewWidth": 360,
@@ -9966,7 +11100,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-pixel-grid.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Pixel grid procedural preview on editorial-article"
+      "alt": "Editorial reader — Pixel grid procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "820111cf0947f442"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "820111cf0947f442"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -10072,7 +11224,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c13ae5da0c3b52441d3be4601e0910414ed4b277f5848b7b5df3d48e451057aa",
+    "imageHash": "447a5f625e1db848ca38954876323abc6554d6ae3361e429b27ffa73556475ed",
     "thumb": "/references/software-commerce-product-page-pixel-grid-thumb.png",
     "preview": "/references/software-commerce-product-page-pixel-grid.png",
     "previewWidth": 360,
@@ -10123,7 +11275,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-pixel-grid.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Pixel grid procedural preview on commerce-product"
+      "alt": "Commerce product page — Pixel grid procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "7fe5b75b32d526f3"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "7fe5b75b32d526f3"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -10188,7 +11358,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from commerce product page study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -10228,7 +11398,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1035281ff9ad9a3e296704654e049dba9869a6c5d03b8b1188e387a1514801bd",
+    "imageHash": "f459b8064ad0ab462b86f715f76aa4496b993f2739faad0548f4a231f22b24f4",
     "thumb": "/references/software-social-feed-pixel-grid-thumb.png",
     "preview": "/references/software-social-feed-pixel-grid.png",
     "previewWidth": 360,
@@ -10279,7 +11449,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-pixel-grid.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Pixel grid procedural preview on social-feed"
+      "alt": "Social feed — Pixel grid procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "3a9e80671d122781"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "3a9e80671d122781"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -10386,7 +11574,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "583eb8e0dec4c1653f939956897eea319416b101d2beb9c9653c7dec8662abad",
+    "imageHash": "b3a055b82a487b6d1d5b55e59653a8d79ecc32d5053f883e2de1ff6e89cc737e",
     "thumb": "/references/software-document-editor-pixel-grid-thumb.png",
     "preview": "/references/software-document-editor-pixel-grid.png",
     "previewWidth": 360,
@@ -10437,7 +11625,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-pixel-grid.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Pixel grid procedural preview on tool-editor"
+      "alt": "Document editor — Pixel grid procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "1521b4b87f45970f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "1521b4b87f45970f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -10542,7 +11748,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "6c86c7478d59fdb8c6f7aaaae5056a02b1671ec08b9ddb79b9031b4af80b905a",
+    "imageHash": "d457ea75a25f365fe212162fbce4ab32a6929909dcc9572042836b4a8c5d977b",
     "thumb": "/references/software-mobile-list-detail-pixel-grid-thumb.png",
     "preview": "/references/software-mobile-list-detail-pixel-grid.png",
     "previewWidth": 360,
@@ -10593,7 +11799,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-pixel-grid.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Pixel grid procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Pixel grid procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "a0637645f5469677"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "a0637645f5469677"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -10699,7 +11923,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "be6ea3ee96990e8836fb168fbf23340d2346247858e2dc87c414c5c20459d5d7",
+    "imageHash": "c105a79600fcf0447469fc9e1f997f4e73fb225718f76e731672fe7bc963b2c7",
     "thumb": "/references/software-generic-form-pixel-grid-thumb.png",
     "preview": "/references/software-generic-form-pixel-grid.png",
     "previewWidth": 360,
@@ -10750,7 +11974,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-pixel-grid.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Pixel grid procedural preview on generic-form"
+      "alt": "Generic form — Pixel grid procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "487ddb2b74950dfe"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "487ddb2b74950dfe"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -10856,7 +12098,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b748c0ba7bd8ceeafa923a7b93cc9632b72b67e66dc03c785ca5ec9ab1270531",
+    "imageHash": "fb4efef65cd9c73fbbd5bbe6cccb70eb69cba30156f86ee17de587fad084f921",
     "thumb": "/references/software-operations-table-pixel-grid-thumb.png",
     "preview": "/references/software-operations-table-pixel-grid.png",
     "previewWidth": 360,
@@ -10907,7 +12149,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-pixel-grid.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Pixel grid procedural preview on dashboard-table"
+      "alt": "Operations table — Pixel grid procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "a31790d2e60cf726"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "a31790d2e60cf726"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -11014,7 +12274,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "fad53ef878eae283a9b7a8ef42a9f456cec0b88e33c1531b6ebcb0e95112033e",
+    "imageHash": "eb84f6551fb13ca9fde82eba3f9eee8aa4a1c5716816e9c046428ed41cdfb1b8",
     "thumb": "/references/software-music-player-luxe-serif-thumb.png",
     "preview": "/references/software-music-player-luxe-serif.png",
     "previewWidth": 360,
@@ -11065,7 +12325,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-music-player-luxe-serif.png",
       "archetype": "music-library-player",
-      "alt": "Music player — Luxe serif procedural preview on music-library-player"
+      "alt": "Music player — Luxe serif procedural preview on music-library-player",
+      "structure": {
+        "archetype": "music-library-player",
+        "elements": [
+          "artwork",
+          "track-list",
+          "transport"
+        ],
+        "signature": "b65cd80f2c10bc43"
+      }
+    },
+    "previewStructure": {
+      "archetype": "music-library-player",
+      "elements": [
+        "artwork",
+        "track-list",
+        "transport"
+      ],
+      "signature": "b65cd80f2c10bc43"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -11130,7 +12408,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from music player study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -11170,7 +12448,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7c9204e17bcf8d444b7baa365f95a42c3ed780bf67e7aad04b88aec7e5af5cef",
+    "imageHash": "71b7962571b7e629412ed54d01349f7c3ae2d4d9fd300b0d33e53ec161d73dbd",
     "thumb": "/references/software-booking-flow-luxe-serif-thumb.png",
     "preview": "/references/software-booking-flow-luxe-serif.png",
     "previewWidth": 360,
@@ -11221,7 +12499,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-booking-flow-luxe-serif.png",
       "archetype": "booking-flow",
-      "alt": "Booking flow — Luxe serif procedural preview on booking-flow"
+      "alt": "Booking flow — Luxe serif procedural preview on booking-flow",
+      "structure": {
+        "archetype": "booking-flow",
+        "elements": [
+          "calendar",
+          "slots",
+          "confirm"
+        ],
+        "signature": "fb0ece7f65958f1e"
+      }
+    },
+    "previewStructure": {
+      "archetype": "booking-flow",
+      "elements": [
+        "calendar",
+        "slots",
+        "confirm"
+      ],
+      "signature": "fb0ece7f65958f1e"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -11327,7 +12623,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c0d3716813607b6dd86df1767178c7d681b47f5c9fd514c8245a253b2ee6c70e",
+    "imageHash": "25e733f004e5f01204fbdacb009d2d90eef0929a6daeeff5c966b0f561841f51",
     "thumb": "/references/software-analytics-dashboard-luxe-serif-thumb.png",
     "preview": "/references/software-analytics-dashboard-luxe-serif.png",
     "previewWidth": 360,
@@ -11378,7 +12674,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-analytics-dashboard-luxe-serif.png",
       "archetype": "dashboard-table",
-      "alt": "Analytics dashboard — Luxe serif procedural preview on dashboard-table"
+      "alt": "Analytics dashboard — Luxe serif procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "3e4a84256381c631"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "3e4a84256381c631"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -11483,7 +12797,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "a470984f43de6489610651a3b38f4188270ec52ec55687016102429b9ea942a8",
+    "imageHash": "288eaf44f5e51255fc8b9aaed73f94458c23868ab862c032d3753ae98c8e1df8",
     "thumb": "/references/software-editorial-reader-luxe-serif-thumb.png",
     "preview": "/references/software-editorial-reader-luxe-serif.png",
     "previewWidth": 360,
@@ -11534,7 +12848,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-editorial-reader-luxe-serif.png",
       "archetype": "editorial-article",
-      "alt": "Editorial reader — Luxe serif procedural preview on editorial-article"
+      "alt": "Editorial reader — Luxe serif procedural preview on editorial-article",
+      "structure": {
+        "archetype": "editorial-article",
+        "elements": [
+          "masthead",
+          "columns",
+          "pull-quote"
+        ],
+        "signature": "6114947a1570cd63"
+      }
+    },
+    "previewStructure": {
+      "archetype": "editorial-article",
+      "elements": [
+        "masthead",
+        "columns",
+        "pull-quote"
+      ],
+      "signature": "6114947a1570cd63"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -11640,7 +12972,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "8996e5d4eebc1e311df9e4daa06755815264232797483db55a3f4d8716f8488e",
+    "imageHash": "91765da63a1128fe45975dedb3fd8001ac91e687831b483933b5ab4c8f4f8d78",
     "thumb": "/references/software-commerce-product-page-luxe-serif-thumb.png",
     "preview": "/references/software-commerce-product-page-luxe-serif.png",
     "previewWidth": 360,
@@ -11691,7 +13023,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-commerce-product-page-luxe-serif.png",
       "archetype": "commerce-product",
-      "alt": "Commerce product page — Luxe serif procedural preview on commerce-product"
+      "alt": "Commerce product page — Luxe serif procedural preview on commerce-product",
+      "structure": {
+        "archetype": "commerce-product",
+        "elements": [
+          "product-grid",
+          "price",
+          "cart"
+        ],
+        "signature": "c4311c83abdd36b0"
+      }
+    },
+    "previewStructure": {
+      "archetype": "commerce-product",
+      "elements": [
+        "product-grid",
+        "price",
+        "cart"
+      ],
+      "signature": "c4311c83abdd36b0"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -11756,7 +13106,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from commerce product page study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -11798,7 +13148,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f50c84a0f9965b129a64a2a31fa472b1cfa611ea1c8795494d043e50aa3d8655",
+    "imageHash": "6428eee82a3a34c3e0b4641397e53c78778f2fd4fd7ec4fdd013544d785d8230",
     "thumb": "/references/software-social-feed-luxe-serif-thumb.png",
     "preview": "/references/software-social-feed-luxe-serif.png",
     "previewWidth": 360,
@@ -11849,7 +13199,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-social-feed-luxe-serif.png",
       "archetype": "social-feed",
-      "alt": "Social feed — Luxe serif procedural preview on social-feed"
+      "alt": "Social feed — Luxe serif procedural preview on social-feed",
+      "structure": {
+        "archetype": "social-feed",
+        "elements": [
+          "avatars",
+          "post-cards",
+          "action-row"
+        ],
+        "signature": "633d6e3535dd924a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "social-feed",
+      "elements": [
+        "avatars",
+        "post-cards",
+        "action-row"
+      ],
+      "signature": "633d6e3535dd924a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -11955,7 +13323,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "22bbef3cf9d6e74957f70ecd224e728632f3e35feb51c65b51bbe41d1367a4d8",
+    "imageHash": "ff2a00083147d1dd45e3e6c97172d2fa912d1929e97522ef520e3137968e0ccc",
     "thumb": "/references/software-document-editor-luxe-serif-thumb.png",
     "preview": "/references/software-document-editor-luxe-serif.png",
     "previewWidth": 360,
@@ -12006,7 +13374,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-document-editor-luxe-serif.png",
       "archetype": "tool-editor",
-      "alt": "Document editor — Luxe serif procedural preview on tool-editor"
+      "alt": "Document editor — Luxe serif procedural preview on tool-editor",
+      "structure": {
+        "archetype": "tool-editor",
+        "elements": [
+          "toolbar",
+          "document-canvas",
+          "inspector"
+        ],
+        "signature": "02671a48bb6641e0"
+      }
+    },
+    "previewStructure": {
+      "archetype": "tool-editor",
+      "elements": [
+        "toolbar",
+        "document-canvas",
+        "inspector"
+      ],
+      "signature": "02671a48bb6641e0"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -12111,7 +13497,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "07da0b1a80f1c7c5ea538be99edebb4db3fc45c4d69362130f9f32b03033d244",
+    "imageHash": "bbcb747b399008d9b394d535c7e3bef6a34b68bdb29f13eb7bed17eca40fb6f3",
     "thumb": "/references/software-mobile-list-detail-luxe-serif-thumb.png",
     "preview": "/references/software-mobile-list-detail-luxe-serif.png",
     "previewWidth": 360,
@@ -12162,7 +13548,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-mobile-list-detail-luxe-serif.png",
       "archetype": "mobile-list-detail",
-      "alt": "Mobile list detail — Luxe serif procedural preview on mobile-list-detail"
+      "alt": "Mobile list detail — Luxe serif procedural preview on mobile-list-detail",
+      "structure": {
+        "archetype": "mobile-list-detail",
+        "elements": [
+          "phone-frame",
+          "list-rows",
+          "detail-panel"
+        ],
+        "signature": "b17a712cc176e9a8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mobile-list-detail",
+      "elements": [
+        "phone-frame",
+        "list-rows",
+        "detail-panel"
+      ],
+      "signature": "b17a712cc176e9a8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -12269,7 +13673,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1004a9e2fe62a5ceddb250452fd61837cc504aae5da31858ec965d1f38f86944",
+    "imageHash": "4f4b42e5f231a37b18557cd514422a294bf5d84e3fdcf8697ed65aaf18af080f",
     "thumb": "/references/software-generic-form-luxe-serif-thumb.png",
     "preview": "/references/software-generic-form-luxe-serif.png",
     "previewWidth": 360,
@@ -12320,7 +13724,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-generic-form-luxe-serif.png",
       "archetype": "generic-form",
-      "alt": "Generic form — Luxe serif procedural preview on generic-form"
+      "alt": "Generic form — Luxe serif procedural preview on generic-form",
+      "structure": {
+        "archetype": "generic-form",
+        "elements": [
+          "input-fields",
+          "labels",
+          "submit"
+        ],
+        "signature": "10e940be397d3a3a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "generic-form",
+      "elements": [
+        "input-fields",
+        "labels",
+        "submit"
+      ],
+      "signature": "10e940be397d3a3a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -12425,7 +13847,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e2c92ffa7811c02f1fdc8056d25a5395d029c8cb4747d1dcf8c697ac78f71c0e",
+    "imageHash": "7a8d4f962ba70b0d38929ee5ca0ea67003c29ef199f15e0f3353d4dc820d1cc8",
     "thumb": "/references/software-operations-table-luxe-serif-thumb.png",
     "preview": "/references/software-operations-table-luxe-serif.png",
     "previewWidth": 360,
@@ -12476,7 +13898,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/software-operations-table-luxe-serif.png",
       "archetype": "dashboard-table",
-      "alt": "Operations table — Luxe serif procedural preview on dashboard-table"
+      "alt": "Operations table — Luxe serif procedural preview on dashboard-table",
+      "structure": {
+        "archetype": "dashboard-table",
+        "elements": [
+          "metric-row",
+          "charts",
+          "table"
+        ],
+        "signature": "66c5da576e7d1389"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dashboard-table",
+      "elements": [
+        "metric-row",
+        "charts",
+        "table"
+      ],
+      "signature": "66c5da576e7d1389"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -12583,7 +14023,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "fadcb8079001bf48f46a13739958aeee54c1e2ba37988461dd82e568cb9aa921",
+    "imageHash": "5050f3017b6acb1e8d952fe2213df61c34e4ded73b089bd51a12dcbac6586982",
     "thumb": "/references/games-quest-map-pixel-grid-thumb.png",
     "preview": "/references/games-quest-map-pixel-grid.png",
     "previewWidth": 360,
@@ -12634,7 +14074,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-quest-map-pixel-grid.png",
       "archetype": "game-quest-map",
-      "alt": "Quest map — Pixel grid procedural preview on game-quest-map"
+      "alt": "Quest map — Pixel grid procedural preview on game-quest-map",
+      "structure": {
+        "archetype": "game-quest-map",
+        "elements": [
+          "play-field",
+          "hud",
+          "map-nodes",
+          "sprite"
+        ],
+        "signature": "aab1f82226ace739"
+      }
+    },
+    "previewStructure": {
+      "archetype": "game-quest-map",
+      "elements": [
+        "play-field",
+        "hud",
+        "map-nodes",
+        "sprite"
+      ],
+      "signature": "aab1f82226ace739"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -12699,7 +14159,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from quest map study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -12740,7 +14200,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "42a302d2ac0ad311779a95db694592481e43de1bea1ec8bd404e568309e3e7f8",
+    "imageHash": "ce43b583a09912ca534c4c0057ad85ea63934be94855cd4dce795a8a2ff986df",
     "thumb": "/references/games-inventory-grid-pixel-grid-thumb.png",
     "preview": "/references/games-inventory-grid-pixel-grid.png",
     "previewWidth": 360,
@@ -12791,7 +14251,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-inventory-grid-pixel-grid.png",
       "archetype": "inventory-grid",
-      "alt": "Inventory grid — Pixel grid procedural preview on inventory-grid"
+      "alt": "Inventory grid — Pixel grid procedural preview on inventory-grid",
+      "structure": {
+        "archetype": "inventory-grid",
+        "elements": [
+          "item-grid",
+          "item-detail",
+          "equip-slots"
+        ],
+        "signature": "2ba8f77a1f9b368e"
+      }
+    },
+    "previewStructure": {
+      "archetype": "inventory-grid",
+      "elements": [
+        "item-grid",
+        "item-detail",
+        "equip-slots"
+      ],
+      "signature": "2ba8f77a1f9b368e"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -12856,7 +14334,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from inventory grid study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -12897,7 +14375,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7a30ea7bbae0444affc118c56f271db1c058ba92e69c909d8d940b5636cd1db0",
+    "imageHash": "09ec672769899b7b6278c0217bdd964dc0c5bb0275e8385d4b2dedfd1f1e249a",
     "thumb": "/references/games-combat-hud-pixel-grid-thumb.png",
     "preview": "/references/games-combat-hud-pixel-grid.png",
     "previewWidth": 360,
@@ -12948,7 +14426,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-combat-hud-pixel-grid.png",
       "archetype": "game-hud",
-      "alt": "Combat HUD — Pixel grid procedural preview on game-hud"
+      "alt": "Combat HUD — Pixel grid procedural preview on game-hud",
+      "structure": {
+        "archetype": "game-hud",
+        "elements": [
+          "play-field",
+          "health-bar",
+          "score",
+          "minimap"
+        ],
+        "signature": "63e0a58026258afd"
+      }
+    },
+    "previewStructure": {
+      "archetype": "game-hud",
+      "elements": [
+        "play-field",
+        "health-bar",
+        "score",
+        "minimap"
+      ],
+      "signature": "63e0a58026258afd"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -13053,7 +14551,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b4c48b85ffec8f32c4fb51aba30083ee11289e506824e265db9806246a9e9954",
+    "imageHash": "2427afdd4f5ae476e6dc0ce16086c431dc106101b4c692faedf6340d1f5f6782",
     "thumb": "/references/games-dialogue-panel-pixel-grid-thumb.png",
     "preview": "/references/games-dialogue-panel-pixel-grid.png",
     "previewWidth": 360,
@@ -13104,7 +14602,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-dialogue-panel-pixel-grid.png",
       "archetype": "dialogue-panel",
-      "alt": "Dialogue panel — Pixel grid procedural preview on dialogue-panel"
+      "alt": "Dialogue panel — Pixel grid procedural preview on dialogue-panel",
+      "structure": {
+        "archetype": "dialogue-panel",
+        "elements": [
+          "portrait",
+          "dialogue-box",
+          "choices"
+        ],
+        "signature": "b27ebf8ac251f8e4"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dialogue-panel",
+      "elements": [
+        "portrait",
+        "dialogue-box",
+        "choices"
+      ],
+      "signature": "b27ebf8ac251f8e4"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -13211,7 +14727,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "72dae2daa8450a2599250446f93a55117017eb15660242c806373da02d479e90",
+    "imageHash": "7bb67b2918c516dec142df8075bcb8a0f85e94312e0fbaec019774dd05b67b4e",
     "thumb": "/references/games-character-sheet-pixel-grid-thumb.png",
     "preview": "/references/games-character-sheet-pixel-grid.png",
     "previewWidth": 360,
@@ -13262,7 +14778,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-character-sheet-pixel-grid.png",
       "archetype": "character-sheet",
-      "alt": "Character sheet — Pixel grid procedural preview on character-sheet"
+      "alt": "Character sheet — Pixel grid procedural preview on character-sheet",
+      "structure": {
+        "archetype": "character-sheet",
+        "elements": [
+          "portrait",
+          "stat-bars",
+          "equipment"
+        ],
+        "signature": "87071651a8d0fae3"
+      }
+    },
+    "previewStructure": {
+      "archetype": "character-sheet",
+      "elements": [
+        "portrait",
+        "stat-bars",
+        "equipment"
+      ],
+      "signature": "87071651a8d0fae3"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -13368,7 +14902,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "89d15f19bf655b5c014401253204d870ba2e95589a47cfd9daf60a84d175ec8c",
+    "imageHash": "0d7d21fda7b65ad25a81351962c5b346e1fc942625d858b6034f43a572f0cad0",
     "thumb": "/references/games-level-select-pixel-grid-thumb.png",
     "preview": "/references/games-level-select-pixel-grid.png",
     "previewWidth": 360,
@@ -13419,7 +14953,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-level-select-pixel-grid.png",
       "archetype": "level-select",
-      "alt": "Level select — Pixel grid procedural preview on level-select"
+      "alt": "Level select — Pixel grid procedural preview on level-select",
+      "structure": {
+        "archetype": "level-select",
+        "elements": [
+          "level-tiles",
+          "stars",
+          "path"
+        ],
+        "signature": "42ddafdea2709e7f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "level-select",
+      "elements": [
+        "level-tiles",
+        "stars",
+        "path"
+      ],
+      "signature": "42ddafdea2709e7f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -13484,7 +15036,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from level select study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -13525,7 +15077,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e3cc014f2b51c9103918f58b6417c7abd943801222e8e704dc296302716f6605",
+    "imageHash": "a07b2959b75a6f58e2f56aef9c96d10868c1a29655c461546200ac61e617257e",
     "thumb": "/references/games-victory-recap-pixel-grid-thumb.png",
     "preview": "/references/games-victory-recap-pixel-grid.png",
     "previewWidth": 360,
@@ -13576,7 +15128,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-victory-recap-pixel-grid.png",
       "archetype": "victory-recap",
-      "alt": "Victory recap — Pixel grid procedural preview on victory-recap"
+      "alt": "Victory recap — Pixel grid procedural preview on victory-recap",
+      "structure": {
+        "archetype": "victory-recap",
+        "elements": [
+          "trophy",
+          "stats",
+          "continue-button"
+        ],
+        "signature": "45a814aa7522e0a0"
+      }
+    },
+    "previewStructure": {
+      "archetype": "victory-recap",
+      "elements": [
+        "trophy",
+        "stats",
+        "continue-button"
+      ],
+      "signature": "45a814aa7522e0a0"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -13682,7 +15252,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "4e30132d48fa098fb306b8d26e0c9f06599a91b561f7ae60882a5240b0692b03",
+    "imageHash": "b9ec1f329dd884b53e1834e94ca6ccba3fb33a4dbdce0b6a55a2f5a988971929",
     "thumb": "/references/games-shop-screen-pixel-grid-thumb.png",
     "preview": "/references/games-shop-screen-pixel-grid.png",
     "previewWidth": 360,
@@ -13733,7 +15303,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-shop-screen-pixel-grid.png",
       "archetype": "shop-screen",
-      "alt": "Shop screen — Pixel grid procedural preview on shop-screen"
+      "alt": "Shop screen — Pixel grid procedural preview on shop-screen",
+      "structure": {
+        "archetype": "shop-screen",
+        "elements": [
+          "item-grid",
+          "coins",
+          "buy-buttons"
+        ],
+        "signature": "81d85e28877f3316"
+      }
+    },
+    "previewStructure": {
+      "archetype": "shop-screen",
+      "elements": [
+        "item-grid",
+        "coins",
+        "buy-buttons"
+      ],
+      "signature": "81d85e28877f3316"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -13798,7 +15386,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from shop screen study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -13839,7 +15427,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e8792216156ae91d414c32da75ca5d7110034cdc6309a1db25863bb54f443411",
+    "imageHash": "3793941d74ae9521453aba90c7d284e877b89cdd6d733ec6dea8db6497ab64ab",
     "thumb": "/references/games-codex-page-pixel-grid-thumb.png",
     "preview": "/references/games-codex-page-pixel-grid.png",
     "previewWidth": 360,
@@ -13890,7 +15478,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-codex-page-pixel-grid.png",
       "archetype": "codex-page",
-      "alt": "Codex page — Pixel grid procedural preview on codex-page"
+      "alt": "Codex page — Pixel grid procedural preview on codex-page",
+      "structure": {
+        "archetype": "codex-page",
+        "elements": [
+          "tabs",
+          "illustration",
+          "two-columns"
+        ],
+        "signature": "a9cab0aa296e5810"
+      }
+    },
+    "previewStructure": {
+      "archetype": "codex-page",
+      "elements": [
+        "tabs",
+        "illustration",
+        "two-columns"
+      ],
+      "signature": "a9cab0aa296e5810"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -13995,7 +15601,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f3b6bb83dcc8cc26a7b6cf92e23c9661109f512a15544af8b8a1f067b2ed4eba",
+    "imageHash": "6285b78683ca8828e334716205a530bf9afbf6b48c7f1656f7adb33f60a6f720",
     "thumb": "/references/games-mini-map-pixel-grid-thumb.png",
     "preview": "/references/games-mini-map-pixel-grid.png",
     "previewWidth": 360,
@@ -14046,7 +15652,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-mini-map-pixel-grid.png",
       "archetype": "mini-map",
-      "alt": "Mini-map — Pixel grid procedural preview on mini-map"
+      "alt": "Mini-map — Pixel grid procedural preview on mini-map",
+      "structure": {
+        "archetype": "mini-map",
+        "elements": [
+          "map-field",
+          "route-line",
+          "markers"
+        ],
+        "signature": "942b4ae96eaf5abc"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mini-map",
+      "elements": [
+        "map-field",
+        "route-line",
+        "markers"
+      ],
+      "signature": "942b4ae96eaf5abc"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -14111,7 +15735,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from mini-map study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -14153,7 +15777,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e15304901a0b5bd6f5c3dd04829c8d23842b253db9ff2fe08e8056eee11cde0d",
+    "imageHash": "f994078af5f8a5379439b3f527b597dc3f3b2b415ad4fc30f135a7b3200b25fd",
     "thumb": "/references/games-quest-map-craft-warm-thumb.png",
     "preview": "/references/games-quest-map-craft-warm.png",
     "previewWidth": 360,
@@ -14204,7 +15828,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-quest-map-craft-warm.png",
       "archetype": "game-quest-map",
-      "alt": "Quest map — Craft warm procedural preview on game-quest-map"
+      "alt": "Quest map — Craft warm procedural preview on game-quest-map",
+      "structure": {
+        "archetype": "game-quest-map",
+        "elements": [
+          "play-field",
+          "hud",
+          "map-nodes",
+          "sprite"
+        ],
+        "signature": "88fff85550ec25ed"
+      }
+    },
+    "previewStructure": {
+      "archetype": "game-quest-map",
+      "elements": [
+        "play-field",
+        "hud",
+        "map-nodes",
+        "sprite"
+      ],
+      "signature": "88fff85550ec25ed"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -14269,7 +15913,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from quest map study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -14309,7 +15953,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e7b2db25d8bc4beea2f26f502fd7770efee1987b6282dbe2434f945ad9d28139",
+    "imageHash": "e537fb45cb38bef8dae5557bec29c7ccc2ed74d609c9cf725e2c2056082d123d",
     "thumb": "/references/games-inventory-grid-craft-warm-thumb.png",
     "preview": "/references/games-inventory-grid-craft-warm.png",
     "previewWidth": 360,
@@ -14360,7 +16004,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-inventory-grid-craft-warm.png",
       "archetype": "inventory-grid",
-      "alt": "Inventory grid — Craft warm procedural preview on inventory-grid"
+      "alt": "Inventory grid — Craft warm procedural preview on inventory-grid",
+      "structure": {
+        "archetype": "inventory-grid",
+        "elements": [
+          "item-grid",
+          "item-detail",
+          "equip-slots"
+        ],
+        "signature": "cca488d8861d073e"
+      }
+    },
+    "previewStructure": {
+      "archetype": "inventory-grid",
+      "elements": [
+        "item-grid",
+        "item-detail",
+        "equip-slots"
+      ],
+      "signature": "cca488d8861d073e"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -14425,7 +16087,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from inventory grid study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -14466,7 +16128,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1a3820f8390d1601f787a67a3a6da9208d2c3e32f58bdfc7e45653b1ffa0f54b",
+    "imageHash": "8aba083f51314e6f2c3d19cf55b4c3d213cf6acb709877661acc53446c72e614",
     "thumb": "/references/games-combat-hud-craft-warm-thumb.png",
     "preview": "/references/games-combat-hud-craft-warm.png",
     "previewWidth": 360,
@@ -14517,7 +16179,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-combat-hud-craft-warm.png",
       "archetype": "game-hud",
-      "alt": "Combat HUD — Craft warm procedural preview on game-hud"
+      "alt": "Combat HUD — Craft warm procedural preview on game-hud",
+      "structure": {
+        "archetype": "game-hud",
+        "elements": [
+          "play-field",
+          "health-bar",
+          "score",
+          "minimap"
+        ],
+        "signature": "aaf2bcf18c2c644c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "game-hud",
+      "elements": [
+        "play-field",
+        "health-bar",
+        "score",
+        "minimap"
+      ],
+      "signature": "aaf2bcf18c2c644c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -14623,7 +16305,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "2d8794259184313e9125c658700d140b73598e4be6c932bc3ef69e8db2b30541",
+    "imageHash": "a84bb9d49044fb9e2b302d3a2fb06032490fefed8dcf4b9b5910de1dff4d85d7",
     "thumb": "/references/games-dialogue-panel-craft-warm-thumb.png",
     "preview": "/references/games-dialogue-panel-craft-warm.png",
     "previewWidth": 360,
@@ -14674,7 +16356,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-dialogue-panel-craft-warm.png",
       "archetype": "dialogue-panel",
-      "alt": "Dialogue panel — Craft warm procedural preview on dialogue-panel"
+      "alt": "Dialogue panel — Craft warm procedural preview on dialogue-panel",
+      "structure": {
+        "archetype": "dialogue-panel",
+        "elements": [
+          "portrait",
+          "dialogue-box",
+          "choices"
+        ],
+        "signature": "2f4372fb1f0a2c33"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dialogue-panel",
+      "elements": [
+        "portrait",
+        "dialogue-box",
+        "choices"
+      ],
+      "signature": "2f4372fb1f0a2c33"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -14780,7 +16480,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "53a05f32af2af155a90b9ce5282a299f5a2ead2492bb2ec754ece686645cd1f3",
+    "imageHash": "312cb0bbd24fac6df44559e91b3ba629eb0a8d61d5597bdb1a4af0b05c9cfae6",
     "thumb": "/references/games-character-sheet-craft-warm-thumb.png",
     "preview": "/references/games-character-sheet-craft-warm.png",
     "previewWidth": 360,
@@ -14831,7 +16531,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-character-sheet-craft-warm.png",
       "archetype": "character-sheet",
-      "alt": "Character sheet — Craft warm procedural preview on character-sheet"
+      "alt": "Character sheet — Craft warm procedural preview on character-sheet",
+      "structure": {
+        "archetype": "character-sheet",
+        "elements": [
+          "portrait",
+          "stat-bars",
+          "equipment"
+        ],
+        "signature": "2c49605e84e93f0c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "character-sheet",
+      "elements": [
+        "portrait",
+        "stat-bars",
+        "equipment"
+      ],
+      "signature": "2c49605e84e93f0c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -14937,7 +16655,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "38e7f9f64abe5ef77b227cf28624feb5eb9dbce4edde199acb10f39f3347530f",
+    "imageHash": "ab044cb09ed63d740b66518b811d0b69162d41461736c0b80ab47c38035582e0",
     "thumb": "/references/games-level-select-craft-warm-thumb.png",
     "preview": "/references/games-level-select-craft-warm.png",
     "previewWidth": 360,
@@ -14988,7 +16706,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-level-select-craft-warm.png",
       "archetype": "level-select",
-      "alt": "Level select — Craft warm procedural preview on level-select"
+      "alt": "Level select — Craft warm procedural preview on level-select",
+      "structure": {
+        "archetype": "level-select",
+        "elements": [
+          "level-tiles",
+          "stars",
+          "path"
+        ],
+        "signature": "6ba18d62c63a976f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "level-select",
+      "elements": [
+        "level-tiles",
+        "stars",
+        "path"
+      ],
+      "signature": "6ba18d62c63a976f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -15053,7 +16789,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from level select study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -15095,7 +16831,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "decdda922834635d8a358785366199bb2a0c35ab125e287cfe33fc8592ddfc72",
+    "imageHash": "a682ed289f0db65c99fab952a5cce086200439ffc8b578e44e3ec57ab056f9c3",
     "thumb": "/references/games-victory-recap-craft-warm-thumb.png",
     "preview": "/references/games-victory-recap-craft-warm.png",
     "previewWidth": 360,
@@ -15146,7 +16882,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-victory-recap-craft-warm.png",
       "archetype": "victory-recap",
-      "alt": "Victory recap — Craft warm procedural preview on victory-recap"
+      "alt": "Victory recap — Craft warm procedural preview on victory-recap",
+      "structure": {
+        "archetype": "victory-recap",
+        "elements": [
+          "trophy",
+          "stats",
+          "continue-button"
+        ],
+        "signature": "16ccadb9431eed8c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "victory-recap",
+      "elements": [
+        "trophy",
+        "stats",
+        "continue-button"
+      ],
+      "signature": "16ccadb9431eed8c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -15211,7 +16965,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from victory recap study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -15251,7 +17005,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "91019e070bfbedcea80ef17b1f1dfb0620e3721100350090fb8a2bcd6f833753",
+    "imageHash": "b00cebf834b87a3a00d4e4702ca65a555c6318107165e73d10e61932176754a6",
     "thumb": "/references/games-shop-screen-craft-warm-thumb.png",
     "preview": "/references/games-shop-screen-craft-warm.png",
     "previewWidth": 360,
@@ -15302,7 +17056,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-shop-screen-craft-warm.png",
       "archetype": "shop-screen",
-      "alt": "Shop screen — Craft warm procedural preview on shop-screen"
+      "alt": "Shop screen — Craft warm procedural preview on shop-screen",
+      "structure": {
+        "archetype": "shop-screen",
+        "elements": [
+          "item-grid",
+          "coins",
+          "buy-buttons"
+        ],
+        "signature": "d5b23b916b498eef"
+      }
+    },
+    "previewStructure": {
+      "archetype": "shop-screen",
+      "elements": [
+        "item-grid",
+        "coins",
+        "buy-buttons"
+      ],
+      "signature": "d5b23b916b498eef"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -15367,7 +17139,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from shop screen study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -15408,7 +17180,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "a598d78af6836b57715b1dc33eda2e16451540512fcb325eba3091cf1c312a33",
+    "imageHash": "f6cb61a41171a7d3b8dfc82d64e0cdcc8ba2858c6ac382e5eff1593ad4380ca6",
     "thumb": "/references/games-codex-page-craft-warm-thumb.png",
     "preview": "/references/games-codex-page-craft-warm.png",
     "previewWidth": 360,
@@ -15459,7 +17231,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-codex-page-craft-warm.png",
       "archetype": "codex-page",
-      "alt": "Codex page — Craft warm procedural preview on codex-page"
+      "alt": "Codex page — Craft warm procedural preview on codex-page",
+      "structure": {
+        "archetype": "codex-page",
+        "elements": [
+          "tabs",
+          "illustration",
+          "two-columns"
+        ],
+        "signature": "2cc5a18518ebef0f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "codex-page",
+      "elements": [
+        "tabs",
+        "illustration",
+        "two-columns"
+      ],
+      "signature": "2cc5a18518ebef0f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -15565,7 +17355,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7fe7423af656d2d79067b6109d19b8809257c627f555da510a2f118cb55dcf15",
+    "imageHash": "e5e112f41c537abc797dbddeebf9390d0449bcf721159d641ecec84f4ccd8269",
     "thumb": "/references/games-mini-map-craft-warm-thumb.png",
     "preview": "/references/games-mini-map-craft-warm.png",
     "previewWidth": 360,
@@ -15616,7 +17406,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-mini-map-craft-warm.png",
       "archetype": "mini-map",
-      "alt": "Mini-map — Craft warm procedural preview on mini-map"
+      "alt": "Mini-map — Craft warm procedural preview on mini-map",
+      "structure": {
+        "archetype": "mini-map",
+        "elements": [
+          "map-field",
+          "route-line",
+          "markers"
+        ],
+        "signature": "d0da43ba99778c3e"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mini-map",
+      "elements": [
+        "map-field",
+        "route-line",
+        "markers"
+      ],
+      "signature": "d0da43ba99778c3e"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -15681,7 +17489,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from mini-map study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -15723,7 +17531,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "042bb74e4576d4dec79ae848aa29023a0125c73ef07978c3743ef44b9549376a",
+    "imageHash": "4909b34fc8fd586e7db475d7ffc63b27c9b8b63320eb09a211b4f5176e26ce91",
     "thumb": "/references/games-quest-map-luxe-serif-thumb.png",
     "preview": "/references/games-quest-map-luxe-serif.png",
     "previewWidth": 360,
@@ -15774,7 +17582,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-quest-map-luxe-serif.png",
       "archetype": "game-quest-map",
-      "alt": "Quest map — Luxe serif procedural preview on game-quest-map"
+      "alt": "Quest map — Luxe serif procedural preview on game-quest-map",
+      "structure": {
+        "archetype": "game-quest-map",
+        "elements": [
+          "play-field",
+          "hud",
+          "map-nodes",
+          "sprite"
+        ],
+        "signature": "1793138117638d63"
+      }
+    },
+    "previewStructure": {
+      "archetype": "game-quest-map",
+      "elements": [
+        "play-field",
+        "hud",
+        "map-nodes",
+        "sprite"
+      ],
+      "signature": "1793138117638d63"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -15839,7 +17667,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from quest map study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -15879,7 +17707,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "8645bc9ebe5e1da48ff5784c851f77b1bc42251649aae2f72f2a1b6d6c4fa75d",
+    "imageHash": "ea2c7911c73d235f505c47b0c10f306ea63137c1d8aec2316b3305abdaa0b2e8",
     "thumb": "/references/games-inventory-grid-luxe-serif-thumb.png",
     "preview": "/references/games-inventory-grid-luxe-serif.png",
     "previewWidth": 360,
@@ -15930,7 +17758,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-inventory-grid-luxe-serif.png",
       "archetype": "inventory-grid",
-      "alt": "Inventory grid — Luxe serif procedural preview on inventory-grid"
+      "alt": "Inventory grid — Luxe serif procedural preview on inventory-grid",
+      "structure": {
+        "archetype": "inventory-grid",
+        "elements": [
+          "item-grid",
+          "item-detail",
+          "equip-slots"
+        ],
+        "signature": "85093b2474decc74"
+      }
+    },
+    "previewStructure": {
+      "archetype": "inventory-grid",
+      "elements": [
+        "item-grid",
+        "item-detail",
+        "equip-slots"
+      ],
+      "signature": "85093b2474decc74"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -15995,7 +17841,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from inventory grid study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -16037,7 +17883,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "af301e84aa06e6996d7ae4a94ec8564b40df45a70007de60187c2a927f0a2539",
+    "imageHash": "58847f8abe503e4cfdbd7e7c270cb79dd89c366aef48dcd0688150f9a10482f1",
     "thumb": "/references/games-combat-hud-luxe-serif-thumb.png",
     "preview": "/references/games-combat-hud-luxe-serif.png",
     "previewWidth": 360,
@@ -16088,7 +17934,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-combat-hud-luxe-serif.png",
       "archetype": "game-hud",
-      "alt": "Combat HUD — Luxe serif procedural preview on game-hud"
+      "alt": "Combat HUD — Luxe serif procedural preview on game-hud",
+      "structure": {
+        "archetype": "game-hud",
+        "elements": [
+          "play-field",
+          "health-bar",
+          "score",
+          "minimap"
+        ],
+        "signature": "193ecdabcd6988e8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "game-hud",
+      "elements": [
+        "play-field",
+        "health-bar",
+        "score",
+        "minimap"
+      ],
+      "signature": "193ecdabcd6988e8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -16193,7 +18059,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "38e9516b1f2074cc91cbd881bbe4bc8990b94913e8ed3d0bc08f6fa6a71f3ecb",
+    "imageHash": "8874724309651652a99afdbf55a368c8fe71b2bb185fc7b3b5b6fcf7f78a7d4c",
     "thumb": "/references/games-dialogue-panel-luxe-serif-thumb.png",
     "preview": "/references/games-dialogue-panel-luxe-serif.png",
     "previewWidth": 360,
@@ -16244,7 +18110,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-dialogue-panel-luxe-serif.png",
       "archetype": "dialogue-panel",
-      "alt": "Dialogue panel — Luxe serif procedural preview on dialogue-panel"
+      "alt": "Dialogue panel — Luxe serif procedural preview on dialogue-panel",
+      "structure": {
+        "archetype": "dialogue-panel",
+        "elements": [
+          "portrait",
+          "dialogue-box",
+          "choices"
+        ],
+        "signature": "afe1f8ef4946f077"
+      }
+    },
+    "previewStructure": {
+      "archetype": "dialogue-panel",
+      "elements": [
+        "portrait",
+        "dialogue-box",
+        "choices"
+      ],
+      "signature": "afe1f8ef4946f077"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -16350,7 +18234,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "6adffaba4456501b5648e13d6426faffb07f7b65b931c7b828cbaffe057e309e",
+    "imageHash": "3edc5ec5646a50c15d20087e165ac25f1cab2957c8c36d91cebee188794253f3",
     "thumb": "/references/games-character-sheet-luxe-serif-thumb.png",
     "preview": "/references/games-character-sheet-luxe-serif.png",
     "previewWidth": 360,
@@ -16401,7 +18285,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-character-sheet-luxe-serif.png",
       "archetype": "character-sheet",
-      "alt": "Character sheet — Luxe serif procedural preview on character-sheet"
+      "alt": "Character sheet — Luxe serif procedural preview on character-sheet",
+      "structure": {
+        "archetype": "character-sheet",
+        "elements": [
+          "portrait",
+          "stat-bars",
+          "equipment"
+        ],
+        "signature": "02e644aad5c73024"
+      }
+    },
+    "previewStructure": {
+      "archetype": "character-sheet",
+      "elements": [
+        "portrait",
+        "stat-bars",
+        "equipment"
+      ],
+      "signature": "02e644aad5c73024"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -16508,7 +18410,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "21c6f76eefae3b8da7e64928965311ccf83660ee49b13dbbec9abeee01eb3838",
+    "imageHash": "f69805330e4e7f67100e944ae713290be5dfce76cc6e2f028b189e16b44e2d2a",
     "thumb": "/references/games-level-select-luxe-serif-thumb.png",
     "preview": "/references/games-level-select-luxe-serif.png",
     "previewWidth": 360,
@@ -16559,7 +18461,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-level-select-luxe-serif.png",
       "archetype": "level-select",
-      "alt": "Level select — Luxe serif procedural preview on level-select"
+      "alt": "Level select — Luxe serif procedural preview on level-select",
+      "structure": {
+        "archetype": "level-select",
+        "elements": [
+          "level-tiles",
+          "stars",
+          "path"
+        ],
+        "signature": "e1ce58c198531a3a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "level-select",
+      "elements": [
+        "level-tiles",
+        "stars",
+        "path"
+      ],
+      "signature": "e1ce58c198531a3a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -16624,7 +18544,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from level select study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -16665,7 +18585,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "705fb43567ccd25dcbd2cc7c4ba1ea83d0b169990fd03dc8a5df6012869f4f16",
+    "imageHash": "3433b219512e00fc708302eefa2cfa48bfafcb51349b837f6780f763951f8b58",
     "thumb": "/references/games-victory-recap-luxe-serif-thumb.png",
     "preview": "/references/games-victory-recap-luxe-serif.png",
     "previewWidth": 360,
@@ -16716,7 +18636,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-victory-recap-luxe-serif.png",
       "archetype": "victory-recap",
-      "alt": "Victory recap — Luxe serif procedural preview on victory-recap"
+      "alt": "Victory recap — Luxe serif procedural preview on victory-recap",
+      "structure": {
+        "archetype": "victory-recap",
+        "elements": [
+          "trophy",
+          "stats",
+          "continue-button"
+        ],
+        "signature": "b3d39ef852009387"
+      }
+    },
+    "previewStructure": {
+      "archetype": "victory-recap",
+      "elements": [
+        "trophy",
+        "stats",
+        "continue-button"
+      ],
+      "signature": "b3d39ef852009387"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -16821,7 +18759,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "6ec0e0ea4c392adef2e64b36b181faf79844c16ff22cddfb3b88d5647e609f46",
+    "imageHash": "19be6a220bec26ed653212e492c31a7a0ae7d0afa21d6caec10fc29de914aaf4",
     "thumb": "/references/games-shop-screen-luxe-serif-thumb.png",
     "preview": "/references/games-shop-screen-luxe-serif.png",
     "previewWidth": 360,
@@ -16872,7 +18810,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-shop-screen-luxe-serif.png",
       "archetype": "shop-screen",
-      "alt": "Shop screen — Luxe serif procedural preview on shop-screen"
+      "alt": "Shop screen — Luxe serif procedural preview on shop-screen",
+      "structure": {
+        "archetype": "shop-screen",
+        "elements": [
+          "item-grid",
+          "coins",
+          "buy-buttons"
+        ],
+        "signature": "5226114c5968d0e8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "shop-screen",
+      "elements": [
+        "item-grid",
+        "coins",
+        "buy-buttons"
+      ],
+      "signature": "5226114c5968d0e8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -16937,7 +18893,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from shop screen study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -16978,7 +18934,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f5f39bbe3e7c7e59b0d66c3d4940188637b676ef0e85ced208c55fcf8909b2a1",
+    "imageHash": "e7d435fc418cafd5dcbd716fce489ecb8a8c554fed25167e37a27097cfd7ed23",
     "thumb": "/references/games-codex-page-luxe-serif-thumb.png",
     "preview": "/references/games-codex-page-luxe-serif.png",
     "previewWidth": 360,
@@ -17029,7 +18985,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-codex-page-luxe-serif.png",
       "archetype": "codex-page",
-      "alt": "Codex page — Luxe serif procedural preview on codex-page"
+      "alt": "Codex page — Luxe serif procedural preview on codex-page",
+      "structure": {
+        "archetype": "codex-page",
+        "elements": [
+          "tabs",
+          "illustration",
+          "two-columns"
+        ],
+        "signature": "97bf2b12ac0d5c17"
+      }
+    },
+    "previewStructure": {
+      "archetype": "codex-page",
+      "elements": [
+        "tabs",
+        "illustration",
+        "two-columns"
+      ],
+      "signature": "97bf2b12ac0d5c17"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -17134,7 +19108,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "2a344aba681e4f1b7536806e55335055887edb89c2d47e9c91c89f997d85910b",
+    "imageHash": "6d1932cd88ce2c2ff37c12f7f09b53b2f97c638241265bac72bea392221931ab",
     "thumb": "/references/games-mini-map-luxe-serif-thumb.png",
     "preview": "/references/games-mini-map-luxe-serif.png",
     "previewWidth": 360,
@@ -17185,7 +19159,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/games-mini-map-luxe-serif.png",
       "archetype": "mini-map",
-      "alt": "Mini-map — Luxe serif procedural preview on mini-map"
+      "alt": "Mini-map — Luxe serif procedural preview on mini-map",
+      "structure": {
+        "archetype": "mini-map",
+        "elements": [
+          "map-field",
+          "route-line",
+          "markers"
+        ],
+        "signature": "7e329b66231d6955"
+      }
+    },
+    "previewStructure": {
+      "archetype": "mini-map",
+      "elements": [
+        "map-field",
+        "route-line",
+        "markers"
+      ],
+      "signature": "7e329b66231d6955"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -17250,7 +19242,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from mini-map study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -17291,7 +19283,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "12716fa1101bf6da8a769a5a5f2a60fa22907186e295c19dde3c540bc29426fb",
+    "imageHash": "7cb5d4571e8c9a3a39b88390c5eba9ccffc98091eb54994b07be4d59b5c88d18",
     "thumb": "/references/editorial-print-album-sleeve-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-album-sleeve-ink-broadsheet.png",
     "previewWidth": 360,
@@ -17342,7 +19334,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-album-sleeve-ink-broadsheet.png",
       "archetype": "album-sleeve",
-      "alt": "Album sleeve — Broadsheet ink procedural preview on album-sleeve"
+      "alt": "Album sleeve — Broadsheet ink procedural preview on album-sleeve",
+      "structure": {
+        "archetype": "album-sleeve",
+        "elements": [
+          "cover-art",
+          "title-block",
+          "catalog"
+        ],
+        "signature": "7a4a527b52d857f0"
+      }
+    },
+    "previewStructure": {
+      "archetype": "album-sleeve",
+      "elements": [
+        "cover-art",
+        "title-block",
+        "catalog"
+      ],
+      "signature": "7a4a527b52d857f0"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -17408,7 +19418,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the three-column editorial grid with drop head rhythm, condensed serif headline with sans labels, and uncoated newsprint treatment from album sleeve study; keep the palette anchors #F4EFE5 / #1C1A17 / #8C2F1F. Build original UI with the user's content.",
@@ -17449,7 +19459,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ea353b4a9263f093acbe523333f0568e6f956bd0dbb6a42f8d1d8f35e1155d46",
+    "imageHash": "af25301c275fded2f823fb540837ca6ae74e6c9b201a2b1558fe8869986b8f5f",
     "thumb": "/references/editorial-print-film-title-card-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-film-title-card-ink-broadsheet.png",
     "previewWidth": 360,
@@ -17500,7 +19510,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-film-title-card-ink-broadsheet.png",
       "archetype": "film-title-card",
-      "alt": "Film title card — Broadsheet ink procedural preview on film-title-card"
+      "alt": "Film title card — Broadsheet ink procedural preview on film-title-card",
+      "structure": {
+        "archetype": "film-title-card",
+        "elements": [
+          "letterbox",
+          "title-credit",
+          "rating"
+        ],
+        "signature": "17e97f688ca1ec66"
+      }
+    },
+    "previewStructure": {
+      "archetype": "film-title-card",
+      "elements": [
+        "letterbox",
+        "title-credit",
+        "rating"
+      ],
+      "signature": "17e97f688ca1ec66"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -17607,7 +19635,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "a5c19b0692df6fcf212a856f578507d69791531f19561848503f6d7642e59492",
+    "imageHash": "c95c66ed56b46510eeb375aa89961f5092348a2547b7dc5aef046bf6ba2ca845",
     "thumb": "/references/editorial-print-exhibition-poster-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-exhibition-poster-ink-broadsheet.png",
     "previewWidth": 360,
@@ -17658,7 +19686,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-exhibition-poster-ink-broadsheet.png",
       "archetype": "exhibition-poster",
-      "alt": "Exhibition poster — Broadsheet ink procedural preview on exhibition-poster"
+      "alt": "Exhibition poster — Broadsheet ink procedural preview on exhibition-poster",
+      "structure": {
+        "archetype": "exhibition-poster",
+        "elements": [
+          "headline",
+          "art-block",
+          "date-line"
+        ],
+        "signature": "54e4d6077f9b23d0"
+      }
+    },
+    "previewStructure": {
+      "archetype": "exhibition-poster",
+      "elements": [
+        "headline",
+        "art-block",
+        "date-line"
+      ],
+      "signature": "54e4d6077f9b23d0"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -17764,7 +19810,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f80f3341344c962da7dd4fab855105d9633adbc8d32c6da2e3f5fcf4e26b825f",
+    "imageHash": "afa01e10e6e17d857fd88c3b24758546eb9f650d31a19e1ddc8494c2c40ed55a",
     "thumb": "/references/editorial-print-book-cover-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-book-cover-ink-broadsheet.png",
     "previewWidth": 360,
@@ -17815,7 +19861,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-book-cover-ink-broadsheet.png",
       "archetype": "book-cover",
-      "alt": "Book cover — Broadsheet ink procedural preview on book-cover"
+      "alt": "Book cover — Broadsheet ink procedural preview on book-cover",
+      "structure": {
+        "archetype": "book-cover",
+        "elements": [
+          "cover-frame",
+          "title-block",
+          "author-line"
+        ],
+        "signature": "0b820e66be3d9803"
+      }
+    },
+    "previewStructure": {
+      "archetype": "book-cover",
+      "elements": [
+        "cover-frame",
+        "title-block",
+        "author-line"
+      ],
+      "signature": "0b820e66be3d9803"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -17923,7 +19987,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1ae81eea6bcb328e9018d476e232ea885b14871b4247f8f3a0687f4890761b5f",
+    "imageHash": "1e1f440d1e6ebf64ad5a4b8be08f7ca21916136f7ea8aaf0db238dcbaa1195ac",
     "thumb": "/references/editorial-print-comic-spread-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-comic-spread-ink-broadsheet.png",
     "previewWidth": 360,
@@ -17974,7 +20038,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-comic-spread-ink-broadsheet.png",
       "archetype": "comic-spread",
-      "alt": "Comic spread — Broadsheet ink procedural preview on comic-spread"
+      "alt": "Comic spread — Broadsheet ink procedural preview on comic-spread",
+      "structure": {
+        "archetype": "comic-spread",
+        "elements": [
+          "comic-panels",
+          "speech-bubbles",
+          "gutter"
+        ],
+        "signature": "31e7480a1d3fd6a2"
+      }
+    },
+    "previewStructure": {
+      "archetype": "comic-spread",
+      "elements": [
+        "comic-panels",
+        "speech-bubbles",
+        "gutter"
+      ],
+      "signature": "31e7480a1d3fd6a2"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -18081,7 +20163,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e9940908b62402ed9396d4ae5b0699d209ba1f9e9c060ec1cef22df0c9ad0db2",
+    "imageHash": "993a924a11f011343609e91c529b9e9ec7e570b30460ed85a5135e6885963eb9",
     "thumb": "/references/editorial-print-magazine-spread-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-magazine-spread-ink-broadsheet.png",
     "previewWidth": 360,
@@ -18132,7 +20214,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-magazine-spread-ink-broadsheet.png",
       "archetype": "magazine-spread",
-      "alt": "Magazine spread — Broadsheet ink procedural preview on magazine-spread"
+      "alt": "Magazine spread — Broadsheet ink procedural preview on magazine-spread",
+      "structure": {
+        "archetype": "magazine-spread",
+        "elements": [
+          "masthead",
+          "feature-image",
+          "columns"
+        ],
+        "signature": "a665ddf7f0963b07"
+      }
+    },
+    "previewStructure": {
+      "archetype": "magazine-spread",
+      "elements": [
+        "masthead",
+        "feature-image",
+        "columns"
+      ],
+      "signature": "a665ddf7f0963b07"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -18239,7 +20339,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "cc92c47ba51548b1f86bea9f89ec2d8aa91d83a5859d2ff5ff15e37f1f597abd",
+    "imageHash": "f4fe63e88804d90533b30eabcaa8ba7120b127737d27b991ec45d4ff4422071b",
     "thumb": "/references/editorial-print-newspaper-front-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-newspaper-front-ink-broadsheet.png",
     "previewWidth": 360,
@@ -18290,7 +20390,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-newspaper-front-ink-broadsheet.png",
       "archetype": "newspaper-front",
-      "alt": "Newspaper front — Broadsheet ink procedural preview on newspaper-front"
+      "alt": "Newspaper front — Broadsheet ink procedural preview on newspaper-front",
+      "structure": {
+        "archetype": "newspaper-front",
+        "elements": [
+          "masthead",
+          "headline",
+          "columns",
+          "photo"
+        ],
+        "signature": "b6cc90ac1cc65d27"
+      }
+    },
+    "previewStructure": {
+      "archetype": "newspaper-front",
+      "elements": [
+        "masthead",
+        "headline",
+        "columns",
+        "photo"
+      ],
+      "signature": "b6cc90ac1cc65d27"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -18397,7 +20517,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "5c29bf692a5d6467b83f526cd692f2957437558fe3bfa3df3c8e14b397a05a3a",
+    "imageHash": "f88e9cb43c6c23fddaf1f4130d6af2d10911a11eff9599e4488a7643bf6868fe",
     "thumb": "/references/editorial-print-zine-cover-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-zine-cover-ink-broadsheet.png",
     "previewWidth": 360,
@@ -18448,7 +20568,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-zine-cover-ink-broadsheet.png",
       "archetype": "zine-cover",
-      "alt": "Zine cover — Broadsheet ink procedural preview on zine-cover"
+      "alt": "Zine cover — Broadsheet ink procedural preview on zine-cover",
+      "structure": {
+        "archetype": "zine-cover",
+        "elements": [
+          "collage-block",
+          "issue-line",
+          "title-block"
+        ],
+        "signature": "6f5d30c26e407444"
+      }
+    },
+    "previewStructure": {
+      "archetype": "zine-cover",
+      "elements": [
+        "collage-block",
+        "issue-line",
+        "title-block"
+      ],
+      "signature": "6f5d30c26e407444"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -18555,7 +20693,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "3a4585f2b17a5658e73fbb47f8d9f3b68f83a0b16c8ac48fa30fb68ca2539d7a",
+    "imageHash": "84867b0a1be55c1a1a74ba1a8e30161e22939099766f1c80f7472667bda812c2",
     "thumb": "/references/editorial-print-playbill-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-playbill-ink-broadsheet.png",
     "previewWidth": 360,
@@ -18606,7 +20744,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-playbill-ink-broadsheet.png",
       "archetype": "playbill",
-      "alt": "Playbill — Broadsheet ink procedural preview on playbill"
+      "alt": "Playbill — Broadsheet ink procedural preview on playbill",
+      "structure": {
+        "archetype": "playbill",
+        "elements": [
+          "billing",
+          "cast-list",
+          "date"
+        ],
+        "signature": "23d06a26febf6e61"
+      }
+    },
+    "previewStructure": {
+      "archetype": "playbill",
+      "elements": [
+        "billing",
+        "cast-list",
+        "date"
+      ],
+      "signature": "23d06a26febf6e61"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -18712,7 +20868,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1784c3ad97d52e75db72095b9d97699343dbfb32198fe12402718d9395983855",
+    "imageHash": "9869b61b4c9ee145d3c912560798dd234dc49ee053ebad79bae2cadb7839f119",
     "thumb": "/references/editorial-print-festival-poster-ink-broadsheet-thumb.png",
     "preview": "/references/editorial-print-festival-poster-ink-broadsheet.png",
     "previewWidth": 360,
@@ -18763,7 +20919,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-festival-poster-ink-broadsheet.png",
       "archetype": "festival-poster",
-      "alt": "Festival poster — Broadsheet ink procedural preview on festival-poster"
+      "alt": "Festival poster — Broadsheet ink procedural preview on festival-poster",
+      "structure": {
+        "archetype": "festival-poster",
+        "elements": [
+          "lineup",
+          "date-block",
+          "art-block"
+        ],
+        "signature": "c1452ebc2fec08a4"
+      }
+    },
+    "previewStructure": {
+      "archetype": "festival-poster",
+      "elements": [
+        "lineup",
+        "date-block",
+        "art-block"
+      ],
+      "signature": "c1452ebc2fec08a4"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -18872,7 +21046,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "d85475859cdf8d54d46b0e5a9299842fca2ee4dc5668730af60df2ed4cd6ca47",
+    "imageHash": "d5b2fd411d984e0c3110bb88f746e3060d37f8cbb1db00915686e574e81a4fed",
     "thumb": "/references/editorial-print-album-sleeve-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-album-sleeve-brutal-raw.png",
     "previewWidth": 360,
@@ -18923,7 +21097,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-album-sleeve-brutal-raw.png",
       "archetype": "album-sleeve",
-      "alt": "Album sleeve — Brutal raw procedural preview on album-sleeve"
+      "alt": "Album sleeve — Brutal raw procedural preview on album-sleeve",
+      "structure": {
+        "archetype": "album-sleeve",
+        "elements": [
+          "cover-art",
+          "title-block",
+          "catalog"
+        ],
+        "signature": "2a7507fd4f7bc6dc"
+      }
+    },
+    "previewStructure": {
+      "archetype": "album-sleeve",
+      "elements": [
+        "cover-art",
+        "title-block",
+        "catalog"
+      ],
+      "signature": "2a7507fd4f7bc6dc"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -18989,7 +21181,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the raw stacked blocks with exposed borders rhythm, heavy grotesque headline with plain body, and flat ink and paper blocks treatment from album sleeve study; keep the palette anchors #FFFFFF / #000000 / #FFE600. Build original UI with the user's content.",
@@ -19029,7 +21221,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "8f3417025a84ce48427fbc939e72b5da28671913624a8e6a378f59437aa716c9",
+    "imageHash": "281c212e475f43defa48c0f0aca5124324241ab7c7457bd4e6bde16c5c883ee9",
     "thumb": "/references/editorial-print-film-title-card-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-film-title-card-brutal-raw.png",
     "previewWidth": 360,
@@ -19080,7 +21272,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-film-title-card-brutal-raw.png",
       "archetype": "film-title-card",
-      "alt": "Film title card — Brutal raw procedural preview on film-title-card"
+      "alt": "Film title card — Brutal raw procedural preview on film-title-card",
+      "structure": {
+        "archetype": "film-title-card",
+        "elements": [
+          "letterbox",
+          "title-credit",
+          "rating"
+        ],
+        "signature": "465bbad145644d65"
+      }
+    },
+    "previewStructure": {
+      "archetype": "film-title-card",
+      "elements": [
+        "letterbox",
+        "title-credit",
+        "rating"
+      ],
+      "signature": "465bbad145644d65"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -19187,7 +21397,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7f2de4fd10aefec21ad8777edcfb7cfb4a1a8992a1237eb96a3a6dfeff631b73",
+    "imageHash": "ec9f4b3e5550c14c18dc67df7d427e1dd6e7025609c2ad13f8447725cd01d85c",
     "thumb": "/references/editorial-print-exhibition-poster-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-exhibition-poster-brutal-raw.png",
     "previewWidth": 360,
@@ -19238,7 +21448,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-exhibition-poster-brutal-raw.png",
       "archetype": "exhibition-poster",
-      "alt": "Exhibition poster — Brutal raw procedural preview on exhibition-poster"
+      "alt": "Exhibition poster — Brutal raw procedural preview on exhibition-poster",
+      "structure": {
+        "archetype": "exhibition-poster",
+        "elements": [
+          "headline",
+          "art-block",
+          "date-line"
+        ],
+        "signature": "7f5d6a4b63b2a721"
+      }
+    },
+    "previewStructure": {
+      "archetype": "exhibition-poster",
+      "elements": [
+        "headline",
+        "art-block",
+        "date-line"
+      ],
+      "signature": "7f5d6a4b63b2a721"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -19345,7 +21573,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ce3c3daafd11145558768ab4ad474d31c789774ff4f9674fb8e4e8447ddbbb19",
+    "imageHash": "bb6e9a8caa13d8bd41a32f2a3d971a8317e428ddbc4a99d1d0f8aeaa5ccc15fe",
     "thumb": "/references/editorial-print-book-cover-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-book-cover-brutal-raw.png",
     "previewWidth": 360,
@@ -19396,7 +21624,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-book-cover-brutal-raw.png",
       "archetype": "book-cover",
-      "alt": "Book cover — Brutal raw procedural preview on book-cover"
+      "alt": "Book cover — Brutal raw procedural preview on book-cover",
+      "structure": {
+        "archetype": "book-cover",
+        "elements": [
+          "cover-frame",
+          "title-block",
+          "author-line"
+        ],
+        "signature": "8ee16b7434102dc6"
+      }
+    },
+    "previewStructure": {
+      "archetype": "book-cover",
+      "elements": [
+        "cover-frame",
+        "title-block",
+        "author-line"
+      ],
+      "signature": "8ee16b7434102dc6"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -19503,7 +21749,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b81c6ffa2bdd6eca25414ba3beecd9ea51c43040a7844d18b85503ff918d29d2",
+    "imageHash": "7e4408bfa6d0ba7f4b040868270a813e72d993506faf9ab7b88dee72fd3fc092",
     "thumb": "/references/editorial-print-comic-spread-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-comic-spread-brutal-raw.png",
     "previewWidth": 360,
@@ -19554,7 +21800,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-comic-spread-brutal-raw.png",
       "archetype": "comic-spread",
-      "alt": "Comic spread — Brutal raw procedural preview on comic-spread"
+      "alt": "Comic spread — Brutal raw procedural preview on comic-spread",
+      "structure": {
+        "archetype": "comic-spread",
+        "elements": [
+          "comic-panels",
+          "speech-bubbles",
+          "gutter"
+        ],
+        "signature": "43b11b44c1523672"
+      }
+    },
+    "previewStructure": {
+      "archetype": "comic-spread",
+      "elements": [
+        "comic-panels",
+        "speech-bubbles",
+        "gutter"
+      ],
+      "signature": "43b11b44c1523672"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -19661,7 +21925,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e75d66703f391b83933106c91f867ac4527746239b9f4b1f2d244bf5daa30c7a",
+    "imageHash": "5d0d9a1ad375049f5506535e08c229e3740b122e093dfa192b9afd681fb0fe48",
     "thumb": "/references/editorial-print-magazine-spread-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-magazine-spread-brutal-raw.png",
     "previewWidth": 360,
@@ -19712,7 +21976,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-magazine-spread-brutal-raw.png",
       "archetype": "magazine-spread",
-      "alt": "Magazine spread — Brutal raw procedural preview on magazine-spread"
+      "alt": "Magazine spread — Brutal raw procedural preview on magazine-spread",
+      "structure": {
+        "archetype": "magazine-spread",
+        "elements": [
+          "masthead",
+          "feature-image",
+          "columns"
+        ],
+        "signature": "fd7ff89f6e55c10d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "magazine-spread",
+      "elements": [
+        "masthead",
+        "feature-image",
+        "columns"
+      ],
+      "signature": "fd7ff89f6e55c10d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -19819,7 +22101,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "43e275c050f76da89255dd2f46c96d408a81aa1fdcd556e0b3eb3163b90e67e9",
+    "imageHash": "a5db0399e6669fe49f5f9a48a684269e0857dfa92a605fa10c3891bdfa4e1470",
     "thumb": "/references/editorial-print-newspaper-front-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-newspaper-front-brutal-raw.png",
     "previewWidth": 360,
@@ -19870,7 +22152,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-newspaper-front-brutal-raw.png",
       "archetype": "newspaper-front",
-      "alt": "Newspaper front — Brutal raw procedural preview on newspaper-front"
+      "alt": "Newspaper front — Brutal raw procedural preview on newspaper-front",
+      "structure": {
+        "archetype": "newspaper-front",
+        "elements": [
+          "masthead",
+          "headline",
+          "columns",
+          "photo"
+        ],
+        "signature": "991b47c78edf0c09"
+      }
+    },
+    "previewStructure": {
+      "archetype": "newspaper-front",
+      "elements": [
+        "masthead",
+        "headline",
+        "columns",
+        "photo"
+      ],
+      "signature": "991b47c78edf0c09"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -19976,7 +22278,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "362ad4a4a16a993b715d72fba0c3d0482cd1af1b2048c3b664d3ea8c210b3da3",
+    "imageHash": "652204fdbd7df6820b9c95315e66eca1ae46b9eaee7122d5b9853b3a62a59f1e",
     "thumb": "/references/editorial-print-zine-cover-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-zine-cover-brutal-raw.png",
     "previewWidth": 360,
@@ -20027,7 +22329,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-zine-cover-brutal-raw.png",
       "archetype": "zine-cover",
-      "alt": "Zine cover — Brutal raw procedural preview on zine-cover"
+      "alt": "Zine cover — Brutal raw procedural preview on zine-cover",
+      "structure": {
+        "archetype": "zine-cover",
+        "elements": [
+          "collage-block",
+          "issue-line",
+          "title-block"
+        ],
+        "signature": "8f1adbc4e4b4ad95"
+      }
+    },
+    "previewStructure": {
+      "archetype": "zine-cover",
+      "elements": [
+        "collage-block",
+        "issue-line",
+        "title-block"
+      ],
+      "signature": "8f1adbc4e4b4ad95"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -20134,7 +22454,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f042fe25f68ece8fa618294b5139483636562f59791cc8e6e4e9b14fbd4b3f1b",
+    "imageHash": "b7858ed9e487c1f417b78878ffb1e4cb8940b89dfb6d12faf2bab3a9148b8092",
     "thumb": "/references/editorial-print-playbill-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-playbill-brutal-raw.png",
     "previewWidth": 360,
@@ -20185,7 +22505,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-playbill-brutal-raw.png",
       "archetype": "playbill",
-      "alt": "Playbill — Brutal raw procedural preview on playbill"
+      "alt": "Playbill — Brutal raw procedural preview on playbill",
+      "structure": {
+        "archetype": "playbill",
+        "elements": [
+          "billing",
+          "cast-list",
+          "date"
+        ],
+        "signature": "dd2ddb35b64eacf2"
+      }
+    },
+    "previewStructure": {
+      "archetype": "playbill",
+      "elements": [
+        "billing",
+        "cast-list",
+        "date"
+      ],
+      "signature": "dd2ddb35b64eacf2"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -20292,7 +22630,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7502c96a6f89a6e87026946e5d3eb3f533383305e5b5722c6320f978b58af6dd",
+    "imageHash": "072aa532eef84414ef7d746fb8f8304b575ffd501ac269055631fb715f2d393b",
     "thumb": "/references/editorial-print-festival-poster-brutal-raw-thumb.png",
     "preview": "/references/editorial-print-festival-poster-brutal-raw.png",
     "previewWidth": 360,
@@ -20343,7 +22681,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-festival-poster-brutal-raw.png",
       "archetype": "festival-poster",
-      "alt": "Festival poster — Brutal raw procedural preview on festival-poster"
+      "alt": "Festival poster — Brutal raw procedural preview on festival-poster",
+      "structure": {
+        "archetype": "festival-poster",
+        "elements": [
+          "lineup",
+          "date-block",
+          "art-block"
+        ],
+        "signature": "59d9ada5c075a51d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "festival-poster",
+      "elements": [
+        "lineup",
+        "date-block",
+        "art-block"
+      ],
+      "signature": "59d9ada5c075a51d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -20451,7 +22807,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ba309427bf14ffd9bbf2b47b0ce3616688072ca25bc6c849cd3f2b18343f2b85",
+    "imageHash": "2e01daaef6b0aae113043443965bb4468c7112a34855a1ac17e7040e1e406918",
     "thumb": "/references/editorial-print-album-sleeve-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-album-sleeve-luxe-serif.png",
     "previewWidth": 360,
@@ -20502,7 +22858,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-album-sleeve-luxe-serif.png",
       "archetype": "album-sleeve",
-      "alt": "Album sleeve — Luxe serif procedural preview on album-sleeve"
+      "alt": "Album sleeve — Luxe serif procedural preview on album-sleeve",
+      "structure": {
+        "archetype": "album-sleeve",
+        "elements": [
+          "cover-art",
+          "title-block",
+          "catalog"
+        ],
+        "signature": "2877e15f2fda35de"
+      }
+    },
+    "previewStructure": {
+      "archetype": "album-sleeve",
+      "elements": [
+        "cover-art",
+        "title-block",
+        "catalog"
+      ],
+      "signature": "2877e15f2fda35de"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -20568,7 +22942,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from album sleeve study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -20608,7 +22982,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1c5ef69b246305d6d26c5d49124ea02d5e3262c3328a48057e4f103efe07f2b4",
+    "imageHash": "7738039dd4361e8a150644f090e9eab739be0cea651b528c357fcd0d1451e78c",
     "thumb": "/references/editorial-print-film-title-card-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-film-title-card-luxe-serif.png",
     "previewWidth": 360,
@@ -20659,7 +23033,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-film-title-card-luxe-serif.png",
       "archetype": "film-title-card",
-      "alt": "Film title card — Luxe serif procedural preview on film-title-card"
+      "alt": "Film title card — Luxe serif procedural preview on film-title-card",
+      "structure": {
+        "archetype": "film-title-card",
+        "elements": [
+          "letterbox",
+          "title-credit",
+          "rating"
+        ],
+        "signature": "37c16fc30fd58a77"
+      }
+    },
+    "previewStructure": {
+      "archetype": "film-title-card",
+      "elements": [
+        "letterbox",
+        "title-credit",
+        "rating"
+      ],
+      "signature": "37c16fc30fd58a77"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -20767,7 +23159,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "eefe77912030d717b2376b69b1d119ac03ffaaddcc0f396f29f22e95509bf381",
+    "imageHash": "4b51ee2f6150d0f03841be1413e50c67bd0c06e621d365e1302b027692cac17b",
     "thumb": "/references/editorial-print-exhibition-poster-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-exhibition-poster-luxe-serif.png",
     "previewWidth": 360,
@@ -20818,7 +23210,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-exhibition-poster-luxe-serif.png",
       "archetype": "exhibition-poster",
-      "alt": "Exhibition poster — Luxe serif procedural preview on exhibition-poster"
+      "alt": "Exhibition poster — Luxe serif procedural preview on exhibition-poster",
+      "structure": {
+        "archetype": "exhibition-poster",
+        "elements": [
+          "headline",
+          "art-block",
+          "date-line"
+        ],
+        "signature": "e6e6673c5c7d044d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "exhibition-poster",
+      "elements": [
+        "headline",
+        "art-block",
+        "date-line"
+      ],
+      "signature": "e6e6673c5c7d044d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -20924,7 +23334,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f215b6a6062a1ef6e70a06cc15cadfe475d5b79f0e24239e8075651a288105af",
+    "imageHash": "d54c3985917dbf72e5a735a615af125c9434988296280e8ffddd228100af74df",
     "thumb": "/references/editorial-print-book-cover-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-book-cover-luxe-serif.png",
     "previewWidth": 360,
@@ -20975,7 +23385,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-book-cover-luxe-serif.png",
       "archetype": "book-cover",
-      "alt": "Book cover — Luxe serif procedural preview on book-cover"
+      "alt": "Book cover — Luxe serif procedural preview on book-cover",
+      "structure": {
+        "archetype": "book-cover",
+        "elements": [
+          "cover-frame",
+          "title-block",
+          "author-line"
+        ],
+        "signature": "82fc368c936e9586"
+      }
+    },
+    "previewStructure": {
+      "archetype": "book-cover",
+      "elements": [
+        "cover-frame",
+        "title-block",
+        "author-line"
+      ],
+      "signature": "82fc368c936e9586"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -21082,7 +23510,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "1b386bb75b1b162da84ccee5c5242b87eee48756dd190e80da7b61f0cbfbba01",
+    "imageHash": "d7804e9a4399df4dbf1ca57eeebf1a34073a0f952fed359d30f7c9bc54c10b2f",
     "thumb": "/references/editorial-print-comic-spread-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-comic-spread-luxe-serif.png",
     "previewWidth": 360,
@@ -21133,7 +23561,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-comic-spread-luxe-serif.png",
       "archetype": "comic-spread",
-      "alt": "Comic spread — Luxe serif procedural preview on comic-spread"
+      "alt": "Comic spread — Luxe serif procedural preview on comic-spread",
+      "structure": {
+        "archetype": "comic-spread",
+        "elements": [
+          "comic-panels",
+          "speech-bubbles",
+          "gutter"
+        ],
+        "signature": "7647dce15e1c06fc"
+      }
+    },
+    "previewStructure": {
+      "archetype": "comic-spread",
+      "elements": [
+        "comic-panels",
+        "speech-bubbles",
+        "gutter"
+      ],
+      "signature": "7647dce15e1c06fc"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -21241,7 +23687,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "33638ada14b6b116b143b5e8cea5001a71a430a0c675f66ec28adf7f0e692e0a",
+    "imageHash": "55877341c09d5b55d1967bbab9763ffdfd64fa450418a9c2d9462fdc9852ae56",
     "thumb": "/references/editorial-print-magazine-spread-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-magazine-spread-luxe-serif.png",
     "previewWidth": 360,
@@ -21292,7 +23738,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-magazine-spread-luxe-serif.png",
       "archetype": "magazine-spread",
-      "alt": "Magazine spread — Luxe serif procedural preview on magazine-spread"
+      "alt": "Magazine spread — Luxe serif procedural preview on magazine-spread",
+      "structure": {
+        "archetype": "magazine-spread",
+        "elements": [
+          "masthead",
+          "feature-image",
+          "columns"
+        ],
+        "signature": "5595fc178a0de3e1"
+      }
+    },
+    "previewStructure": {
+      "archetype": "magazine-spread",
+      "elements": [
+        "masthead",
+        "feature-image",
+        "columns"
+      ],
+      "signature": "5595fc178a0de3e1"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -21399,7 +23863,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e2df44c8ebce1d86f8ea97851abb40d84be77c69eb08b42dbfd2e2daf35ca4a7",
+    "imageHash": "f9c4037ca19cab1d3c921f4edc2a5bd8e08faa9cfe77d248245eb21b95fc8e75",
     "thumb": "/references/editorial-print-newspaper-front-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-newspaper-front-luxe-serif.png",
     "previewWidth": 360,
@@ -21450,7 +23914,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-newspaper-front-luxe-serif.png",
       "archetype": "newspaper-front",
-      "alt": "Newspaper front — Luxe serif procedural preview on newspaper-front"
+      "alt": "Newspaper front — Luxe serif procedural preview on newspaper-front",
+      "structure": {
+        "archetype": "newspaper-front",
+        "elements": [
+          "masthead",
+          "headline",
+          "columns",
+          "photo"
+        ],
+        "signature": "dc85e350c895c6d4"
+      }
+    },
+    "previewStructure": {
+      "archetype": "newspaper-front",
+      "elements": [
+        "masthead",
+        "headline",
+        "columns",
+        "photo"
+      ],
+      "signature": "dc85e350c895c6d4"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -21556,7 +24040,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "a213803a252be69ba9e8487b1aa32cb2c5be6db6504ba731c842bb2eb5790b39",
+    "imageHash": "7678515f275161032501d5a8d3fb793c953d032229d5dce5c8d6167d988e30c6",
     "thumb": "/references/editorial-print-zine-cover-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-zine-cover-luxe-serif.png",
     "previewWidth": 360,
@@ -21607,7 +24091,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-zine-cover-luxe-serif.png",
       "archetype": "zine-cover",
-      "alt": "Zine cover — Luxe serif procedural preview on zine-cover"
+      "alt": "Zine cover — Luxe serif procedural preview on zine-cover",
+      "structure": {
+        "archetype": "zine-cover",
+        "elements": [
+          "collage-block",
+          "issue-line",
+          "title-block"
+        ],
+        "signature": "1b0420756164df22"
+      }
+    },
+    "previewStructure": {
+      "archetype": "zine-cover",
+      "elements": [
+        "collage-block",
+        "issue-line",
+        "title-block"
+      ],
+      "signature": "1b0420756164df22"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -21715,7 +24217,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "77fe091bd0b148b0beb715d0975d7ed14b8944d021391d02aa5d0f7b0c4e9235",
+    "imageHash": "5fea40fbfa1d8826ae41f46edb84f4ec215f991a9fae32f00183ef51c82b04f5",
     "thumb": "/references/editorial-print-playbill-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-playbill-luxe-serif.png",
     "previewWidth": 360,
@@ -21766,7 +24268,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-playbill-luxe-serif.png",
       "archetype": "playbill",
-      "alt": "Playbill — Luxe serif procedural preview on playbill"
+      "alt": "Playbill — Luxe serif procedural preview on playbill",
+      "structure": {
+        "archetype": "playbill",
+        "elements": [
+          "billing",
+          "cast-list",
+          "date"
+        ],
+        "signature": "a45a846daf6c7bf8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "playbill",
+      "elements": [
+        "billing",
+        "cast-list",
+        "date"
+      ],
+      "signature": "a45a846daf6c7bf8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -21872,7 +24392,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ea2354329d843947710f5a103bbe938f179b1e6757a44776602e4e592e5629f0",
+    "imageHash": "9e632ef8b631cbe4edb337794d1819001aef6dc6a6b470e4f82a09f3f7c0b683",
     "thumb": "/references/editorial-print-festival-poster-luxe-serif-thumb.png",
     "preview": "/references/editorial-print-festival-poster-luxe-serif.png",
     "previewWidth": 360,
@@ -21923,7 +24443,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/editorial-print-festival-poster-luxe-serif.png",
       "archetype": "festival-poster",
-      "alt": "Festival poster — Luxe serif procedural preview on festival-poster"
+      "alt": "Festival poster — Luxe serif procedural preview on festival-poster",
+      "structure": {
+        "archetype": "festival-poster",
+        "elements": [
+          "lineup",
+          "date-block",
+          "art-block"
+        ],
+        "signature": "9e1d3fe3e0b59dd8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "festival-poster",
+      "elements": [
+        "lineup",
+        "date-block",
+        "art-block"
+      ],
+      "signature": "9e1d3fe3e0b59dd8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -22031,7 +24569,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "d4ba0150adc27cd819abf84a269630f09b7e7d084b46f70ecf59b05e957b9d61",
+    "imageHash": "0ead3518aaadf24d718ed630a6b98d47a9452ea18ae7a606279b7855e24af6b5",
     "thumb": "/references/other-non-software-analog-synth-panel-craft-warm-thumb.png",
     "preview": "/references/other-non-software-analog-synth-panel-craft-warm.png",
     "previewWidth": 360,
@@ -22082,7 +24620,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-analog-synth-panel-craft-warm.png",
       "archetype": "hardware-panel",
-      "alt": "Analog synth panel — Craft warm procedural preview on hardware-panel"
+      "alt": "Analog synth panel — Craft warm procedural preview on hardware-panel",
+      "structure": {
+        "archetype": "hardware-panel",
+        "elements": [
+          "knobs",
+          "sliders",
+          "switches",
+          "screen"
+        ],
+        "signature": "a512af65a51da2bd"
+      }
+    },
+    "previewStructure": {
+      "archetype": "hardware-panel",
+      "elements": [
+        "knobs",
+        "sliders",
+        "switches",
+        "screen"
+      ],
+      "signature": "a512af65a51da2bd"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -22151,7 +24709,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from analog synth panel study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -22192,7 +24750,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "8602f40143b65b3e43ce4346ea35c70cf902737b9bf915f571cabb75ed663572",
+    "imageHash": "bfeda9809498982200e42ab43c13fddbdd9266447a1ab112553fc3f5660e4933",
     "thumb": "/references/other-non-software-airport-signage-craft-warm-thumb.png",
     "preview": "/references/other-non-software-airport-signage-craft-warm.png",
     "previewWidth": 360,
@@ -22243,7 +24801,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-airport-signage-craft-warm.png",
       "archetype": "civic-wayfinding",
-      "alt": "Airport signage — Craft warm procedural preview on civic-wayfinding"
+      "alt": "Airport signage — Craft warm procedural preview on civic-wayfinding",
+      "structure": {
+        "archetype": "civic-wayfinding",
+        "elements": [
+          "sign-panels",
+          "arrows",
+          "labels"
+        ],
+        "signature": "fa079d761bf0acdc"
+      }
+    },
+    "previewStructure": {
+      "archetype": "civic-wayfinding",
+      "elements": [
+        "sign-panels",
+        "arrows",
+        "labels"
+      ],
+      "signature": "fa079d761bf0acdc"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -22353,7 +24929,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c9b4d8f62d36d32463ccfe481b8921ebc2229d62ca656eb2c295eef5e86d2502",
+    "imageHash": "67672c36ca4372b65ad1b24a0f10d2d930f0a8213be0dde386a4e0cdc4dc0834",
     "thumb": "/references/other-non-software-ceramic-studio-label-craft-warm-thumb.png",
     "preview": "/references/other-non-software-ceramic-studio-label-craft-warm.png",
     "previewWidth": 360,
@@ -22404,7 +24980,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-ceramic-studio-label-craft-warm.png",
       "archetype": "studio-label",
-      "alt": "Ceramic studio label — Craft warm procedural preview on studio-label"
+      "alt": "Ceramic studio label — Craft warm procedural preview on studio-label",
+      "structure": {
+        "archetype": "studio-label",
+        "elements": [
+          "stamp",
+          "label-panel",
+          "maker-lines"
+        ],
+        "signature": "79da2d7e37b86ef9"
+      }
+    },
+    "previewStructure": {
+      "archetype": "studio-label",
+      "elements": [
+        "stamp",
+        "label-panel",
+        "maker-lines"
+      ],
+      "signature": "79da2d7e37b86ef9"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -22513,7 +25107,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c8f379d4ec272bc7dbd2fdc7a91753a35286719915a2e06579da583bf7aa44ae",
+    "imageHash": "fd960b79fea74a55939f09241c6599242bf3e786cfd74f8cac82ec538db4769f",
     "thumb": "/references/other-non-software-botanical-field-guide-craft-warm-thumb.png",
     "preview": "/references/other-non-software-botanical-field-guide-craft-warm.png",
     "previewWidth": 360,
@@ -22564,7 +25158,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-botanical-field-guide-craft-warm.png",
       "archetype": "field-guide",
-      "alt": "Botanical field guide — Craft warm procedural preview on field-guide"
+      "alt": "Botanical field guide — Craft warm procedural preview on field-guide",
+      "structure": {
+        "archetype": "field-guide",
+        "elements": [
+          "specimen-plate",
+          "labels",
+          "grid"
+        ],
+        "signature": "e59a9e3033747741"
+      }
+    },
+    "previewStructure": {
+      "archetype": "field-guide",
+      "elements": [
+        "specimen-plate",
+        "labels",
+        "grid"
+      ],
+      "signature": "e59a9e3033747741"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -22674,7 +25286,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "5ecf11ffcf34320b9876d8c66b464f60061db75d0a17d57501e26de2a2bb7b1a",
+    "imageHash": "cd1870d97fb1173f90e88177f52202ef80e60175fa1e2376ff0f8926753bdfc9",
     "thumb": "/references/other-non-software-packaging-label-craft-warm-thumb.png",
     "preview": "/references/other-non-software-packaging-label-craft-warm.png",
     "previewWidth": 360,
@@ -22725,7 +25337,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-packaging-label-craft-warm.png",
       "archetype": "packaging-label",
-      "alt": "Packaging label — Craft warm procedural preview on packaging-label"
+      "alt": "Packaging label — Craft warm procedural preview on packaging-label",
+      "structure": {
+        "archetype": "packaging-label",
+        "elements": [
+          "label-panel",
+          "barcode",
+          "ingredient-lines"
+        ],
+        "signature": "838501e292344b7c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "packaging-label",
+      "elements": [
+        "label-panel",
+        "barcode",
+        "ingredient-lines"
+      ],
+      "signature": "838501e292344b7c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -22835,7 +25465,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "0bf63a0ab25cb574863bc89dbf13eccd5116f527ab0137a626b32da0e62b4418",
+    "imageHash": "622428314823589d13c7b6c75b16501e8d9e5c8dfd7300d1e5cd770a6b6a63f6",
     "thumb": "/references/other-non-software-transit-map-craft-warm-thumb.png",
     "preview": "/references/other-non-software-transit-map-craft-warm.png",
     "previewWidth": 360,
@@ -22886,7 +25516,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-transit-map-craft-warm.png",
       "archetype": "transit-map",
-      "alt": "Transit map — Craft warm procedural preview on transit-map"
+      "alt": "Transit map — Craft warm procedural preview on transit-map",
+      "structure": {
+        "archetype": "transit-map",
+        "elements": [
+          "route-lines",
+          "stations",
+          "interchange"
+        ],
+        "signature": "1afdf6a80b9456d8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "transit-map",
+      "elements": [
+        "route-lines",
+        "stations",
+        "interchange"
+      ],
+      "signature": "1afdf6a80b9456d8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -22955,7 +25603,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from transit map study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -22996,7 +25644,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "d376138653b7c368da250e73c3a172eb7de5768f9856d649b4370799d15a69df",
+    "imageHash": "8baa300ad0abfa5b9ce6a3fe964b18e798c60f9d7aa8184690e79fd6062e7864",
     "thumb": "/references/other-non-software-architectural-facade-craft-warm-thumb.png",
     "preview": "/references/other-non-software-architectural-facade-craft-warm.png",
     "previewWidth": 360,
@@ -23047,7 +25695,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-architectural-facade-craft-warm.png",
       "archetype": "architectural-facade",
-      "alt": "Architectural facade — Craft warm procedural preview on architectural-facade"
+      "alt": "Architectural facade — Craft warm procedural preview on architectural-facade",
+      "structure": {
+        "archetype": "architectural-facade",
+        "elements": [
+          "window-grid",
+          "entrance",
+          "roofline"
+        ],
+        "signature": "de4381a973e99cb5"
+      }
+    },
+    "previewStructure": {
+      "archetype": "architectural-facade",
+      "elements": [
+        "window-grid",
+        "entrance",
+        "roofline"
+      ],
+      "signature": "de4381a973e99cb5"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -23157,7 +25823,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "9b78c8d8087f6f1c0f19014c7c5d7222c9265a62a60a00990d4bb9c20eec8a5b",
+    "imageHash": "c6b70ba3ea54f937a95dd743637270672f16211a0ad2e3b3adfb9e499302205a",
     "thumb": "/references/other-non-software-fashion-lookbook-craft-warm-thumb.png",
     "preview": "/references/other-non-software-fashion-lookbook-craft-warm.png",
     "previewWidth": 360,
@@ -23208,7 +25874,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-fashion-lookbook-craft-warm.png",
       "archetype": "fashion-lookbook",
-      "alt": "Fashion lookbook — Craft warm procedural preview on fashion-lookbook"
+      "alt": "Fashion lookbook — Craft warm procedural preview on fashion-lookbook",
+      "structure": {
+        "archetype": "fashion-lookbook",
+        "elements": [
+          "figure-plate",
+          "caption",
+          "page-number"
+        ],
+        "signature": "4e3421ec2e0c2736"
+      }
+    },
+    "previewStructure": {
+      "archetype": "fashion-lookbook",
+      "elements": [
+        "figure-plate",
+        "caption",
+        "page-number"
+      ],
+      "signature": "4e3421ec2e0c2736"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -23318,7 +26002,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f0e3e9e6d1ccea9ab488310a55a424e430f13def03cc41c8e0b8090cb53bb8e3",
+    "imageHash": "fe08fe4b006cecd40317493abd443bfbb6d9e6b1d2df3a53c69753f00d8c9688",
     "thumb": "/references/other-non-software-toy-block-manual-craft-warm-thumb.png",
     "preview": "/references/other-non-software-toy-block-manual-craft-warm.png",
     "previewWidth": 360,
@@ -23369,7 +26053,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-toy-block-manual-craft-warm.png",
       "archetype": "toy-manual",
-      "alt": "Toy block manual — Craft warm procedural preview on toy-manual"
+      "alt": "Toy block manual — Craft warm procedural preview on toy-manual",
+      "structure": {
+        "archetype": "toy-manual",
+        "elements": [
+          "step-panels",
+          "diagrams",
+          "step-numbers"
+        ],
+        "signature": "df956435beb147d8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "toy-manual",
+      "elements": [
+        "step-panels",
+        "diagrams",
+        "step-numbers"
+      ],
+      "signature": "df956435beb147d8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -23438,7 +26140,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the cut-paper cards with typed labels rhythm, humanist display with clear body, and soft paper with stamped ink treatment from toy block manual study; keep the palette anchors #F1E4CD / #3E2B20 / #B5442E. Build original UI with the user's content.",
@@ -23478,7 +26180,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "22c58ac8fe388127c4fe8bfabd2b4edb0a06fd41ea2e89f64ec242761e4a80e0",
+    "imageHash": "ef8d1b5ee86dcb00b088449749e41370ce394ea3bb28e381fbe770933213bfb9",
     "thumb": "/references/other-non-software-museum-wall-label-craft-warm-thumb.png",
     "preview": "/references/other-non-software-museum-wall-label-craft-warm.png",
     "previewWidth": 360,
@@ -23529,7 +26231,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-museum-wall-label-craft-warm.png",
       "archetype": "museum-wall",
-      "alt": "Museum wall label — Craft warm procedural preview on museum-wall"
+      "alt": "Museum wall label — Craft warm procedural preview on museum-wall",
+      "structure": {
+        "archetype": "museum-wall",
+        "elements": [
+          "art-frame",
+          "wall-label",
+          "title-line"
+        ],
+        "signature": "fa14822d06c22f96"
+      }
+    },
+    "previewStructure": {
+      "archetype": "museum-wall",
+      "elements": [
+        "art-frame",
+        "wall-label",
+        "title-line"
+      ],
+      "signature": "fa14822d06c22f96"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -23641,7 +26361,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "44f7e696cbfa6c41aa21622fdd0ec4c271032fecc5abefbd965a8139a5052dd2",
+    "imageHash": "d5c148a234ec991d4357f367438a41ec900a4f12f26db513297de301da68ff70",
     "thumb": "/references/other-non-software-analog-synth-panel-paper-calm-thumb.png",
     "preview": "/references/other-non-software-analog-synth-panel-paper-calm.png",
     "previewWidth": 360,
@@ -23692,7 +26412,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-analog-synth-panel-paper-calm.png",
       "archetype": "hardware-panel",
-      "alt": "Analog synth panel — Warm paper calm procedural preview on hardware-panel"
+      "alt": "Analog synth panel — Warm paper calm procedural preview on hardware-panel",
+      "structure": {
+        "archetype": "hardware-panel",
+        "elements": [
+          "knobs",
+          "sliders",
+          "switches",
+          "screen"
+        ],
+        "signature": "9eb0bafab9b447e3"
+      }
+    },
+    "previewStructure": {
+      "archetype": "hardware-panel",
+      "elements": [
+        "knobs",
+        "sliders",
+        "switches",
+        "screen"
+      ],
+      "signature": "9eb0bafab9b447e3"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -23761,7 +26501,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the single calm column with open spacing rhythm, modest serif headline with neutral body, and matte warm paper treatment from analog synth panel study; keep the palette anchors #F4EFE6 / #2A2520 / #3F6B5E. Build original UI with the user's content.",
@@ -23801,7 +26541,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "9d92f26e290240f9f0ce2359e1d00405d7ec14ab88fc5e0a165fdcf3f76276b1",
+    "imageHash": "5b24b35fdbcdd34bc57e42a5efbc81d21c746552707691ed0067248efb78514f",
     "thumb": "/references/other-non-software-airport-signage-paper-calm-thumb.png",
     "preview": "/references/other-non-software-airport-signage-paper-calm.png",
     "previewWidth": 360,
@@ -23852,7 +26592,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-airport-signage-paper-calm.png",
       "archetype": "civic-wayfinding",
-      "alt": "Airport signage — Warm paper calm procedural preview on civic-wayfinding"
+      "alt": "Airport signage — Warm paper calm procedural preview on civic-wayfinding",
+      "structure": {
+        "archetype": "civic-wayfinding",
+        "elements": [
+          "sign-panels",
+          "arrows",
+          "labels"
+        ],
+        "signature": "7e11fbab53565102"
+      }
+    },
+    "previewStructure": {
+      "archetype": "civic-wayfinding",
+      "elements": [
+        "sign-panels",
+        "arrows",
+        "labels"
+      ],
+      "signature": "7e11fbab53565102"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -23962,7 +26720,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7662c1424c6e7147c751301ca20cf8ca5692210c4888cac4737b0040c6faa1b0",
+    "imageHash": "d59cb8ccf34dd68e620dce7e3c2f93d86fd402fe6e97e299360afb51825b8012",
     "thumb": "/references/other-non-software-ceramic-studio-label-paper-calm-thumb.png",
     "preview": "/references/other-non-software-ceramic-studio-label-paper-calm.png",
     "previewWidth": 360,
@@ -24013,7 +26771,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-ceramic-studio-label-paper-calm.png",
       "archetype": "studio-label",
-      "alt": "Ceramic studio label — Warm paper calm procedural preview on studio-label"
+      "alt": "Ceramic studio label — Warm paper calm procedural preview on studio-label",
+      "structure": {
+        "archetype": "studio-label",
+        "elements": [
+          "stamp",
+          "label-panel",
+          "maker-lines"
+        ],
+        "signature": "f7c14879faa9babc"
+      }
+    },
+    "previewStructure": {
+      "archetype": "studio-label",
+      "elements": [
+        "stamp",
+        "label-panel",
+        "maker-lines"
+      ],
+      "signature": "f7c14879faa9babc"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -24123,7 +26899,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "154651307c551905ef1497147cdaee0574abac07d7252e88270c4763632595e2",
+    "imageHash": "bb1f8ea34690b34b8bfec45274c6f920286b374504aebc1f1f5e97f8f2355d40",
     "thumb": "/references/other-non-software-botanical-field-guide-paper-calm-thumb.png",
     "preview": "/references/other-non-software-botanical-field-guide-paper-calm.png",
     "previewWidth": 360,
@@ -24174,7 +26950,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-botanical-field-guide-paper-calm.png",
       "archetype": "field-guide",
-      "alt": "Botanical field guide — Warm paper calm procedural preview on field-guide"
+      "alt": "Botanical field guide — Warm paper calm procedural preview on field-guide",
+      "structure": {
+        "archetype": "field-guide",
+        "elements": [
+          "specimen-plate",
+          "labels",
+          "grid"
+        ],
+        "signature": "71bca048dac6a0bd"
+      }
+    },
+    "previewStructure": {
+      "archetype": "field-guide",
+      "elements": [
+        "specimen-plate",
+        "labels",
+        "grid"
+      ],
+      "signature": "71bca048dac6a0bd"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -24284,7 +27078,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "5730300f7425d3ac0926565d7bd3c3fea0e23bde4ed6600bb9e843a66a93081a",
+    "imageHash": "40768e7532a2e023495f5adf907bb3ad259873d8fa4c88998320648c0c944d8c",
     "thumb": "/references/other-non-software-packaging-label-paper-calm-thumb.png",
     "preview": "/references/other-non-software-packaging-label-paper-calm.png",
     "previewWidth": 360,
@@ -24335,7 +27129,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-packaging-label-paper-calm.png",
       "archetype": "packaging-label",
-      "alt": "Packaging label — Warm paper calm procedural preview on packaging-label"
+      "alt": "Packaging label — Warm paper calm procedural preview on packaging-label",
+      "structure": {
+        "archetype": "packaging-label",
+        "elements": [
+          "label-panel",
+          "barcode",
+          "ingredient-lines"
+        ],
+        "signature": "5caf2dba98f32b30"
+      }
+    },
+    "previewStructure": {
+      "archetype": "packaging-label",
+      "elements": [
+        "label-panel",
+        "barcode",
+        "ingredient-lines"
+      ],
+      "signature": "5caf2dba98f32b30"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -24444,7 +27256,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "68972e95ce11bb67dd165e8692514ad1448e3c1303bf23a9db89eff348c4d98a",
+    "imageHash": "32d18b676b8e99027a7ec210d4c6373f1b443a67235d050fedf32c18075993ed",
     "thumb": "/references/other-non-software-transit-map-paper-calm-thumb.png",
     "preview": "/references/other-non-software-transit-map-paper-calm.png",
     "previewWidth": 360,
@@ -24495,7 +27307,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-transit-map-paper-calm.png",
       "archetype": "transit-map",
-      "alt": "Transit map — Warm paper calm procedural preview on transit-map"
+      "alt": "Transit map — Warm paper calm procedural preview on transit-map",
+      "structure": {
+        "archetype": "transit-map",
+        "elements": [
+          "route-lines",
+          "stations",
+          "interchange"
+        ],
+        "signature": "ebf1ab0dfd92d7ef"
+      }
+    },
+    "previewStructure": {
+      "archetype": "transit-map",
+      "elements": [
+        "route-lines",
+        "stations",
+        "interchange"
+      ],
+      "signature": "ebf1ab0dfd92d7ef"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -24564,7 +27394,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the single calm column with open spacing rhythm, modest serif headline with neutral body, and matte warm paper treatment from transit map study; keep the palette anchors #F4EFE6 / #2A2520 / #3F6B5E. Build original UI with the user's content.",
@@ -24606,7 +27436,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7415aa5fc9496b98298d5a3b6d671eb86cd2aae412a63f1e1cb4189c8431ae41",
+    "imageHash": "38889e0073b373b34be54d6ddb784d0d04b98e311c8d8a6193679e92c931f21b",
     "thumb": "/references/other-non-software-architectural-facade-paper-calm-thumb.png",
     "preview": "/references/other-non-software-architectural-facade-paper-calm.png",
     "previewWidth": 360,
@@ -24657,7 +27487,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-architectural-facade-paper-calm.png",
       "archetype": "architectural-facade",
-      "alt": "Architectural facade — Warm paper calm procedural preview on architectural-facade"
+      "alt": "Architectural facade — Warm paper calm procedural preview on architectural-facade",
+      "structure": {
+        "archetype": "architectural-facade",
+        "elements": [
+          "window-grid",
+          "entrance",
+          "roofline"
+        ],
+        "signature": "4de13c94cc920c5c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "architectural-facade",
+      "elements": [
+        "window-grid",
+        "entrance",
+        "roofline"
+      ],
+      "signature": "4de13c94cc920c5c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -24766,7 +27614,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e814cfef309c2c8591cfb0d6b8e145fa4041b7bd05f60f3b469ff8ee4e130e32",
+    "imageHash": "5148447bf7a2e1abfc60ac416730020bafd3f27c6ef9a49933b820f66f0dc7a4",
     "thumb": "/references/other-non-software-fashion-lookbook-paper-calm-thumb.png",
     "preview": "/references/other-non-software-fashion-lookbook-paper-calm.png",
     "previewWidth": 360,
@@ -24817,7 +27665,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-fashion-lookbook-paper-calm.png",
       "archetype": "fashion-lookbook",
-      "alt": "Fashion lookbook — Warm paper calm procedural preview on fashion-lookbook"
+      "alt": "Fashion lookbook — Warm paper calm procedural preview on fashion-lookbook",
+      "structure": {
+        "archetype": "fashion-lookbook",
+        "elements": [
+          "figure-plate",
+          "caption",
+          "page-number"
+        ],
+        "signature": "8969194d9dd7f6c1"
+      }
+    },
+    "previewStructure": {
+      "archetype": "fashion-lookbook",
+      "elements": [
+        "figure-plate",
+        "caption",
+        "page-number"
+      ],
+      "signature": "8969194d9dd7f6c1"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -24927,7 +27793,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "10ecc25998287cdd75f9024fd1b47c7f98bfce1996895f9f9a444750e750e768",
+    "imageHash": "6ab557e0b9ff06f4b037c3636d37673ffada0262a38d518e3f79176df068d4ca",
     "thumb": "/references/other-non-software-toy-block-manual-paper-calm-thumb.png",
     "preview": "/references/other-non-software-toy-block-manual-paper-calm.png",
     "previewWidth": 360,
@@ -24978,7 +27844,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-toy-block-manual-paper-calm.png",
       "archetype": "toy-manual",
-      "alt": "Toy block manual — Warm paper calm procedural preview on toy-manual"
+      "alt": "Toy block manual — Warm paper calm procedural preview on toy-manual",
+      "structure": {
+        "archetype": "toy-manual",
+        "elements": [
+          "step-panels",
+          "diagrams",
+          "step-numbers"
+        ],
+        "signature": "a37ffcf2b76bbbfb"
+      }
+    },
+    "previewStructure": {
+      "archetype": "toy-manual",
+      "elements": [
+        "step-panels",
+        "diagrams",
+        "step-numbers"
+      ],
+      "signature": "a37ffcf2b76bbbfb"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -25047,7 +27931,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the single calm column with open spacing rhythm, modest serif headline with neutral body, and matte warm paper treatment from toy block manual study; keep the palette anchors #F4EFE6 / #2A2520 / #3F6B5E. Build original UI with the user's content.",
@@ -25088,7 +27972,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "3be590e2ed2dc0c0b09ebe56da05e21ed901d855469bdf36cf40cd105a6c8e25",
+    "imageHash": "b747324c09249eb0bbbd895497ca70d66db72464af96af53e8284e26a6d5bd11",
     "thumb": "/references/other-non-software-museum-wall-label-paper-calm-thumb.png",
     "preview": "/references/other-non-software-museum-wall-label-paper-calm.png",
     "previewWidth": 360,
@@ -25139,7 +28023,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-museum-wall-label-paper-calm.png",
       "archetype": "museum-wall",
-      "alt": "Museum wall label — Warm paper calm procedural preview on museum-wall"
+      "alt": "Museum wall label — Warm paper calm procedural preview on museum-wall",
+      "structure": {
+        "archetype": "museum-wall",
+        "elements": [
+          "art-frame",
+          "wall-label",
+          "title-line"
+        ],
+        "signature": "e641fe7e79f73c94"
+      }
+    },
+    "previewStructure": {
+      "archetype": "museum-wall",
+      "elements": [
+        "art-frame",
+        "wall-label",
+        "title-line"
+      ],
+      "signature": "e641fe7e79f73c94"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -25250,7 +28152,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b2ccdba61c58fe06e82ca0e7870aaf0326a511a798b400d8917cb375fa55cfe5",
+    "imageHash": "80df3aede2e07e49b139d210d7d540a2cdf531f2e919fd05402116e86b3941f8",
     "thumb": "/references/other-non-software-analog-synth-panel-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-analog-synth-panel-pixel-grid.png",
     "previewWidth": 360,
@@ -25301,7 +28203,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-analog-synth-panel-pixel-grid.png",
       "archetype": "hardware-panel",
-      "alt": "Analog synth panel — Pixel grid procedural preview on hardware-panel"
+      "alt": "Analog synth panel — Pixel grid procedural preview on hardware-panel",
+      "structure": {
+        "archetype": "hardware-panel",
+        "elements": [
+          "knobs",
+          "sliders",
+          "switches",
+          "screen"
+        ],
+        "signature": "2e47600ba1df9182"
+      }
+    },
+    "previewStructure": {
+      "archetype": "hardware-panel",
+      "elements": [
+        "knobs",
+        "sliders",
+        "switches",
+        "screen"
+      ],
+      "signature": "2e47600ba1df9182"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -25370,7 +28292,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from analog synth panel study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -25410,7 +28332,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "3baae0a35db53fe87d2bf77f8488f03833442628443daf719ac7968c770aa454",
+    "imageHash": "7d11a6d1bb8c27ac9e33fe0ba6867db24c89f5a4cf730384026ec9770aee420c",
     "thumb": "/references/other-non-software-airport-signage-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-airport-signage-pixel-grid.png",
     "previewWidth": 360,
@@ -25461,7 +28383,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-airport-signage-pixel-grid.png",
       "archetype": "civic-wayfinding",
-      "alt": "Airport signage — Pixel grid procedural preview on civic-wayfinding"
+      "alt": "Airport signage — Pixel grid procedural preview on civic-wayfinding",
+      "structure": {
+        "archetype": "civic-wayfinding",
+        "elements": [
+          "sign-panels",
+          "arrows",
+          "labels"
+        ],
+        "signature": "cbf6acd4bd74525d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "civic-wayfinding",
+      "elements": [
+        "sign-panels",
+        "arrows",
+        "labels"
+      ],
+      "signature": "cbf6acd4bd74525d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -25571,7 +28511,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c29e48505e88b871b2eb509ca985330bbdba483301ddf4922d723556b4c90dd9",
+    "imageHash": "328c9286592712646a07ac1ce952bf854af331c874e4745a4bb06d468bf593e3",
     "thumb": "/references/other-non-software-ceramic-studio-label-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-ceramic-studio-label-pixel-grid.png",
     "previewWidth": 360,
@@ -25622,7 +28562,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-ceramic-studio-label-pixel-grid.png",
       "archetype": "studio-label",
-      "alt": "Ceramic studio label — Pixel grid procedural preview on studio-label"
+      "alt": "Ceramic studio label — Pixel grid procedural preview on studio-label",
+      "structure": {
+        "archetype": "studio-label",
+        "elements": [
+          "stamp",
+          "label-panel",
+          "maker-lines"
+        ],
+        "signature": "5326aa3983bda511"
+      }
+    },
+    "previewStructure": {
+      "archetype": "studio-label",
+      "elements": [
+        "stamp",
+        "label-panel",
+        "maker-lines"
+      ],
+      "signature": "5326aa3983bda511"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -25731,7 +28689,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e2084d838d91f488f56aee72936f7299b5db595289348fa4d101792046734480",
+    "imageHash": "bc47d431d0f7f939f6b597a4cd59d066202ea0c1ff26319c14efc064cbe94a36",
     "thumb": "/references/other-non-software-botanical-field-guide-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-botanical-field-guide-pixel-grid.png",
     "previewWidth": 360,
@@ -25782,7 +28740,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-botanical-field-guide-pixel-grid.png",
       "archetype": "field-guide",
-      "alt": "Botanical field guide — Pixel grid procedural preview on field-guide"
+      "alt": "Botanical field guide — Pixel grid procedural preview on field-guide",
+      "structure": {
+        "archetype": "field-guide",
+        "elements": [
+          "specimen-plate",
+          "labels",
+          "grid"
+        ],
+        "signature": "028036b1dc5c1a20"
+      }
+    },
+    "previewStructure": {
+      "archetype": "field-guide",
+      "elements": [
+        "specimen-plate",
+        "labels",
+        "grid"
+      ],
+      "signature": "028036b1dc5c1a20"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -25892,7 +28868,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "06857168343e5036fe490f0a809c7ced47ed55395317c95b485f9434d8718b39",
+    "imageHash": "39e5c698da2d1aed56dd71814791dd994467c4eeaca4b521293343447776c134",
     "thumb": "/references/other-non-software-packaging-label-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-packaging-label-pixel-grid.png",
     "previewWidth": 360,
@@ -25943,7 +28919,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-packaging-label-pixel-grid.png",
       "archetype": "packaging-label",
-      "alt": "Packaging label — Pixel grid procedural preview on packaging-label"
+      "alt": "Packaging label — Pixel grid procedural preview on packaging-label",
+      "structure": {
+        "archetype": "packaging-label",
+        "elements": [
+          "label-panel",
+          "barcode",
+          "ingredient-lines"
+        ],
+        "signature": "499e16d82487a31e"
+      }
+    },
+    "previewStructure": {
+      "archetype": "packaging-label",
+      "elements": [
+        "label-panel",
+        "barcode",
+        "ingredient-lines"
+      ],
+      "signature": "499e16d82487a31e"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -26054,7 +29048,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "15c52316380b167caa6a130f971dea8339ba4e8509ea14b617a1668e7103c1a8",
+    "imageHash": "df181aa465a989a8fab0358d5b03e2afd54b467480fa2c7df16f0860cf4c471b",
     "thumb": "/references/other-non-software-transit-map-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-transit-map-pixel-grid.png",
     "previewWidth": 360,
@@ -26105,7 +29099,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-transit-map-pixel-grid.png",
       "archetype": "transit-map",
-      "alt": "Transit map — Pixel grid procedural preview on transit-map"
+      "alt": "Transit map — Pixel grid procedural preview on transit-map",
+      "structure": {
+        "archetype": "transit-map",
+        "elements": [
+          "route-lines",
+          "stations",
+          "interchange"
+        ],
+        "signature": "d393383a56c45a34"
+      }
+    },
+    "previewStructure": {
+      "archetype": "transit-map",
+      "elements": [
+        "route-lines",
+        "stations",
+        "interchange"
+      ],
+      "signature": "d393383a56c45a34"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -26174,7 +29186,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from transit map study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -26215,7 +29227,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "65b739249a46c9a01bb5b86b4d256df01f1e3a363d623bc5189290beed3e67d3",
+    "imageHash": "81a616a176f957a9766dabd1136c2ddce4a6b4391a8f5d0b6a5ef1c35fe0aaa6",
     "thumb": "/references/other-non-software-architectural-facade-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-architectural-facade-pixel-grid.png",
     "previewWidth": 360,
@@ -26266,7 +29278,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-architectural-facade-pixel-grid.png",
       "archetype": "architectural-facade",
-      "alt": "Architectural facade — Pixel grid procedural preview on architectural-facade"
+      "alt": "Architectural facade — Pixel grid procedural preview on architectural-facade",
+      "structure": {
+        "archetype": "architectural-facade",
+        "elements": [
+          "window-grid",
+          "entrance",
+          "roofline"
+        ],
+        "signature": "7361276a794f7a5d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "architectural-facade",
+      "elements": [
+        "window-grid",
+        "entrance",
+        "roofline"
+      ],
+      "signature": "7361276a794f7a5d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -26375,7 +29405,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "e41e7d97d08c52aa9382a244fe0a33dd9382e908f66606514d2b53c02750e3c3",
+    "imageHash": "fc93b1c9bc908c9a2f9f68fa26007852d12244f7dcc1fbd65e101400513fa6c6",
     "thumb": "/references/other-non-software-fashion-lookbook-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-fashion-lookbook-pixel-grid.png",
     "previewWidth": 360,
@@ -26426,7 +29456,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-fashion-lookbook-pixel-grid.png",
       "archetype": "fashion-lookbook",
-      "alt": "Fashion lookbook — Pixel grid procedural preview on fashion-lookbook"
+      "alt": "Fashion lookbook — Pixel grid procedural preview on fashion-lookbook",
+      "structure": {
+        "archetype": "fashion-lookbook",
+        "elements": [
+          "figure-plate",
+          "caption",
+          "page-number"
+        ],
+        "signature": "008a5994fd351acd"
+      }
+    },
+    "previewStructure": {
+      "archetype": "fashion-lookbook",
+      "elements": [
+        "figure-plate",
+        "caption",
+        "page-number"
+      ],
+      "signature": "008a5994fd351acd"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -26537,7 +29585,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "fdb3216d5c0231e81ab2c1081e069c8bfb38616b2166fe860fb68648c921d519",
+    "imageHash": "a00e8da8c9eacd74a702beff981acc089914496acc0f464781d8cd7f42f38ceb",
     "thumb": "/references/other-non-software-toy-block-manual-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-toy-block-manual-pixel-grid.png",
     "previewWidth": 360,
@@ -26588,7 +29636,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-toy-block-manual-pixel-grid.png",
       "archetype": "toy-manual",
-      "alt": "Toy block manual — Pixel grid procedural preview on toy-manual"
+      "alt": "Toy block manual — Pixel grid procedural preview on toy-manual",
+      "structure": {
+        "archetype": "toy-manual",
+        "elements": [
+          "step-panels",
+          "diagrams",
+          "step-numbers"
+        ],
+        "signature": "88a884b9036d72b2"
+      }
+    },
+    "previewStructure": {
+      "archetype": "toy-manual",
+      "elements": [
+        "step-panels",
+        "diagrams",
+        "step-numbers"
+      ],
+      "signature": "88a884b9036d72b2"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -26657,7 +29723,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the 8px tile grid with chunky HUD frame rhythm, pixel display with readable mono body, and hard pixel tiles with no blur treatment from toy block manual study; keep the palette anchors #10162E / #F8F1FF / #FFCC33. Build original UI with the user's content.",
@@ -26697,7 +29763,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b153553325c654d8c51e4e99a38ce10480e2a781c9923e853e8efab4962a3502",
+    "imageHash": "e7e53c83dec7745ffd9d63b54e5d110aebed1d781b0864fd8316dde6d43402ae",
     "thumb": "/references/other-non-software-museum-wall-label-pixel-grid-thumb.png",
     "preview": "/references/other-non-software-museum-wall-label-pixel-grid.png",
     "previewWidth": 360,
@@ -26748,7 +29814,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-museum-wall-label-pixel-grid.png",
       "archetype": "museum-wall",
-      "alt": "Museum wall label — Pixel grid procedural preview on museum-wall"
+      "alt": "Museum wall label — Pixel grid procedural preview on museum-wall",
+      "structure": {
+        "archetype": "museum-wall",
+        "elements": [
+          "art-frame",
+          "wall-label",
+          "title-line"
+        ],
+        "signature": "66a6ec33f5163684"
+      }
+    },
+    "previewStructure": {
+      "archetype": "museum-wall",
+      "elements": [
+        "art-frame",
+        "wall-label",
+        "title-line"
+      ],
+      "signature": "66a6ec33f5163684"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -26859,7 +29943,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "c840105487df61a8a3a7b82291d2be86bf0e0ef79ed2518f4c694884a2bf9824",
+    "imageHash": "0d4b22e74b0d5b87869e3348e165d7f9a200d735dbea9830643862779cba56e1",
     "thumb": "/references/other-non-software-analog-synth-panel-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-analog-synth-panel-brutal-raw.png",
     "previewWidth": 360,
@@ -26910,7 +29994,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-analog-synth-panel-brutal-raw.png",
       "archetype": "hardware-panel",
-      "alt": "Analog synth panel — Brutal raw procedural preview on hardware-panel"
+      "alt": "Analog synth panel — Brutal raw procedural preview on hardware-panel",
+      "structure": {
+        "archetype": "hardware-panel",
+        "elements": [
+          "knobs",
+          "sliders",
+          "switches",
+          "screen"
+        ],
+        "signature": "7994b9b66622dee3"
+      }
+    },
+    "previewStructure": {
+      "archetype": "hardware-panel",
+      "elements": [
+        "knobs",
+        "sliders",
+        "switches",
+        "screen"
+      ],
+      "signature": "7994b9b66622dee3"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -27020,7 +30124,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "181127d4dcfdf2dbb352ed408b408c45497656665ccade3347eb9dbbbe4de634",
+    "imageHash": "9ebb60a927a77ed2374a0d05fb24f3b4ec19931d95df30dfc85af8e18b0b88a8",
     "thumb": "/references/other-non-software-airport-signage-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-airport-signage-brutal-raw.png",
     "previewWidth": 360,
@@ -27071,7 +30175,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-airport-signage-brutal-raw.png",
       "archetype": "civic-wayfinding",
-      "alt": "Airport signage — Brutal raw procedural preview on civic-wayfinding"
+      "alt": "Airport signage — Brutal raw procedural preview on civic-wayfinding",
+      "structure": {
+        "archetype": "civic-wayfinding",
+        "elements": [
+          "sign-panels",
+          "arrows",
+          "labels"
+        ],
+        "signature": "25e9e4b1042bd709"
+      }
+    },
+    "previewStructure": {
+      "archetype": "civic-wayfinding",
+      "elements": [
+        "sign-panels",
+        "arrows",
+        "labels"
+      ],
+      "signature": "25e9e4b1042bd709"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -27181,7 +30303,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "3634e70297c7494cb13b9159e06f0af7251ab38e8febe28c59814f0be4174098",
+    "imageHash": "9e9e22ed7051798b305084f380f0c3c27e3d9dc8df229eca01057dcef2466e4f",
     "thumb": "/references/other-non-software-ceramic-studio-label-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-ceramic-studio-label-brutal-raw.png",
     "previewWidth": 360,
@@ -27232,7 +30354,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-ceramic-studio-label-brutal-raw.png",
       "archetype": "studio-label",
-      "alt": "Ceramic studio label — Brutal raw procedural preview on studio-label"
+      "alt": "Ceramic studio label — Brutal raw procedural preview on studio-label",
+      "structure": {
+        "archetype": "studio-label",
+        "elements": [
+          "stamp",
+          "label-panel",
+          "maker-lines"
+        ],
+        "signature": "ccb61f177e888a27"
+      }
+    },
+    "previewStructure": {
+      "archetype": "studio-label",
+      "elements": [
+        "stamp",
+        "label-panel",
+        "maker-lines"
+      ],
+      "signature": "ccb61f177e888a27"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -27341,7 +30481,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "2cdd50cc8f5a06d4359786ca532d8c70b183ab867193c460f91216cab8015ef8",
+    "imageHash": "4344bd091c0d7c78a82ddd7d871e5c1e917e7d0b71bc7289b43f3e1fcf984c60",
     "thumb": "/references/other-non-software-botanical-field-guide-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-botanical-field-guide-brutal-raw.png",
     "previewWidth": 360,
@@ -27392,7 +30532,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-botanical-field-guide-brutal-raw.png",
       "archetype": "field-guide",
-      "alt": "Botanical field guide — Brutal raw procedural preview on field-guide"
+      "alt": "Botanical field guide — Brutal raw procedural preview on field-guide",
+      "structure": {
+        "archetype": "field-guide",
+        "elements": [
+          "specimen-plate",
+          "labels",
+          "grid"
+        ],
+        "signature": "1a3a9b77d71a4e6a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "field-guide",
+      "elements": [
+        "specimen-plate",
+        "labels",
+        "grid"
+      ],
+      "signature": "1a3a9b77d71a4e6a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -27503,7 +30661,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "241472f1290e78ea482ed62822caf85cdeeabb28a76620ba6b228b573235a633",
+    "imageHash": "68e732bf19029a1b87daabc7176c9db0a17ce0e45fabfc05623d16c3382924e4",
     "thumb": "/references/other-non-software-packaging-label-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-packaging-label-brutal-raw.png",
     "previewWidth": 360,
@@ -27554,7 +30712,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-packaging-label-brutal-raw.png",
       "archetype": "packaging-label",
-      "alt": "Packaging label — Brutal raw procedural preview on packaging-label"
+      "alt": "Packaging label — Brutal raw procedural preview on packaging-label",
+      "structure": {
+        "archetype": "packaging-label",
+        "elements": [
+          "label-panel",
+          "barcode",
+          "ingredient-lines"
+        ],
+        "signature": "a28df4895467915b"
+      }
+    },
+    "previewStructure": {
+      "archetype": "packaging-label",
+      "elements": [
+        "label-panel",
+        "barcode",
+        "ingredient-lines"
+      ],
+      "signature": "a28df4895467915b"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -27664,7 +30840,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "bf04b6692d8d1c1a162f60958b5758ef39784e81d9c043fe8b75dc0e240e2496",
+    "imageHash": "4e6b135060789b5cff6079d334550ef06349f62fe733375e29df78c8ed401e10",
     "thumb": "/references/other-non-software-transit-map-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-transit-map-brutal-raw.png",
     "previewWidth": 360,
@@ -27715,7 +30891,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-transit-map-brutal-raw.png",
       "archetype": "transit-map",
-      "alt": "Transit map — Brutal raw procedural preview on transit-map"
+      "alt": "Transit map — Brutal raw procedural preview on transit-map",
+      "structure": {
+        "archetype": "transit-map",
+        "elements": [
+          "route-lines",
+          "stations",
+          "interchange"
+        ],
+        "signature": "bbe8cbb9cf6633d7"
+      }
+    },
+    "previewStructure": {
+      "archetype": "transit-map",
+      "elements": [
+        "route-lines",
+        "stations",
+        "interchange"
+      ],
+      "signature": "bbe8cbb9cf6633d7"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -27784,7 +30978,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the raw stacked blocks with exposed borders rhythm, heavy grotesque headline with plain body, and flat ink and paper blocks treatment from transit map study; keep the palette anchors #FFFFFF / #000000 / #FFE600. Build original UI with the user's content.",
@@ -27825,7 +31019,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "4761699d607adaf58219a29a0f18ea729219dff555a59fcf0cf3a958bae63e7f",
+    "imageHash": "9d9545ce6046967ad7f3b0ca2f9d66e950957b3062205d0865a9c1ee33cc2b55",
     "thumb": "/references/other-non-software-architectural-facade-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-architectural-facade-brutal-raw.png",
     "previewWidth": 360,
@@ -27876,7 +31070,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-architectural-facade-brutal-raw.png",
       "archetype": "architectural-facade",
-      "alt": "Architectural facade — Brutal raw procedural preview on architectural-facade"
+      "alt": "Architectural facade — Brutal raw procedural preview on architectural-facade",
+      "structure": {
+        "archetype": "architectural-facade",
+        "elements": [
+          "window-grid",
+          "entrance",
+          "roofline"
+        ],
+        "signature": "375cd4edce38683c"
+      }
+    },
+    "previewStructure": {
+      "archetype": "architectural-facade",
+      "elements": [
+        "window-grid",
+        "entrance",
+        "roofline"
+      ],
+      "signature": "375cd4edce38683c"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -27986,7 +31198,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ab758bd6efc4c548a10f3fd6bdf29c8b34771a1f09206a73d97db06f40921ac9",
+    "imageHash": "992594e950d837b6fc823c2429545c745686f842dc7125145e305c35ba1c8a3d",
     "thumb": "/references/other-non-software-fashion-lookbook-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-fashion-lookbook-brutal-raw.png",
     "previewWidth": 360,
@@ -28037,7 +31249,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-fashion-lookbook-brutal-raw.png",
       "archetype": "fashion-lookbook",
-      "alt": "Fashion lookbook — Brutal raw procedural preview on fashion-lookbook"
+      "alt": "Fashion lookbook — Brutal raw procedural preview on fashion-lookbook",
+      "structure": {
+        "archetype": "fashion-lookbook",
+        "elements": [
+          "figure-plate",
+          "caption",
+          "page-number"
+        ],
+        "signature": "2a9e12d158651f2f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "fashion-lookbook",
+      "elements": [
+        "figure-plate",
+        "caption",
+        "page-number"
+      ],
+      "signature": "2a9e12d158651f2f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -28147,7 +31377,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "8dbc0f026f7222a9f1646b1bf909a6656715db6798a319a5e2f9c7e8206379b9",
+    "imageHash": "4bd11e342a2d9d152d54a7fc946012e8a50851bcb76bb1d59b803b26e8721d9c",
     "thumb": "/references/other-non-software-toy-block-manual-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-toy-block-manual-brutal-raw.png",
     "previewWidth": 360,
@@ -28198,7 +31428,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-toy-block-manual-brutal-raw.png",
       "archetype": "toy-manual",
-      "alt": "Toy block manual — Brutal raw procedural preview on toy-manual"
+      "alt": "Toy block manual — Brutal raw procedural preview on toy-manual",
+      "structure": {
+        "archetype": "toy-manual",
+        "elements": [
+          "step-panels",
+          "diagrams",
+          "step-numbers"
+        ],
+        "signature": "581c1e3088c44143"
+      }
+    },
+    "previewStructure": {
+      "archetype": "toy-manual",
+      "elements": [
+        "step-panels",
+        "diagrams",
+        "step-numbers"
+      ],
+      "signature": "581c1e3088c44143"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -28307,7 +31555,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "9c0ecc99bf9190c71f6c647c7505674508aab9b369d4068aa53f64d28da1eba4",
+    "imageHash": "8efb8d667abfdf639e4360b53d967e744b9696bda99547b1bf00d4bd827778d1",
     "thumb": "/references/other-non-software-museum-wall-label-brutal-raw-thumb.png",
     "preview": "/references/other-non-software-museum-wall-label-brutal-raw.png",
     "previewWidth": 360,
@@ -28358,7 +31606,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-museum-wall-label-brutal-raw.png",
       "archetype": "museum-wall",
-      "alt": "Museum wall label — Brutal raw procedural preview on museum-wall"
+      "alt": "Museum wall label — Brutal raw procedural preview on museum-wall",
+      "structure": {
+        "archetype": "museum-wall",
+        "elements": [
+          "art-frame",
+          "wall-label",
+          "title-line"
+        ],
+        "signature": "d583dd3439fa5b50"
+      }
+    },
+    "previewStructure": {
+      "archetype": "museum-wall",
+      "elements": [
+        "art-frame",
+        "wall-label",
+        "title-line"
+      ],
+      "signature": "d583dd3439fa5b50"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -28469,7 +31735,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "7f7237e80f34be84bf380bd935053b02dd2ca5333069ef6312d6bedb3738fb0d",
+    "imageHash": "4cd23be4556da060bbb4a088c5f719fe73db676858975a5bd775f8b96aa89ee4",
     "thumb": "/references/other-non-software-analog-synth-panel-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-analog-synth-panel-luxe-serif.png",
     "previewWidth": 360,
@@ -28520,7 +31786,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-analog-synth-panel-luxe-serif.png",
       "archetype": "hardware-panel",
-      "alt": "Analog synth panel — Luxe serif procedural preview on hardware-panel"
+      "alt": "Analog synth panel — Luxe serif procedural preview on hardware-panel",
+      "structure": {
+        "archetype": "hardware-panel",
+        "elements": [
+          "knobs",
+          "sliders",
+          "switches",
+          "screen"
+        ],
+        "signature": "184dc7a296a13f66"
+      }
+    },
+    "previewStructure": {
+      "archetype": "hardware-panel",
+      "elements": [
+        "knobs",
+        "sliders",
+        "switches",
+        "screen"
+      ],
+      "signature": "184dc7a296a13f66"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -28589,7 +31875,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from analog synth panel study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -28629,7 +31915,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "556d9db7bd5fb351b2b70cb853dfa36302e3d17cfc021791e4903411fa9a52fa",
+    "imageHash": "c4365a634c6b059425e26af71b6e15cae4a96291716e2283d328856a988ade2b",
     "thumb": "/references/other-non-software-airport-signage-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-airport-signage-luxe-serif.png",
     "previewWidth": 360,
@@ -28680,7 +31966,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-airport-signage-luxe-serif.png",
       "archetype": "civic-wayfinding",
-      "alt": "Airport signage — Luxe serif procedural preview on civic-wayfinding"
+      "alt": "Airport signage — Luxe serif procedural preview on civic-wayfinding",
+      "structure": {
+        "archetype": "civic-wayfinding",
+        "elements": [
+          "sign-panels",
+          "arrows",
+          "labels"
+        ],
+        "signature": "b3a2f395746ddf51"
+      }
+    },
+    "previewStructure": {
+      "archetype": "civic-wayfinding",
+      "elements": [
+        "sign-panels",
+        "arrows",
+        "labels"
+      ],
+      "signature": "b3a2f395746ddf51"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -28790,7 +32094,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "aebe8d0329a27f487053395c7f1df703f152940eecb69b30033d26872bb437ed",
+    "imageHash": "1a4b33b2a1299a14ffd12f6760c734df694040faeb39a80928349c605a06665e",
     "thumb": "/references/other-non-software-ceramic-studio-label-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-ceramic-studio-label-luxe-serif.png",
     "previewWidth": 360,
@@ -28841,7 +32145,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-ceramic-studio-label-luxe-serif.png",
       "archetype": "studio-label",
-      "alt": "Ceramic studio label — Luxe serif procedural preview on studio-label"
+      "alt": "Ceramic studio label — Luxe serif procedural preview on studio-label",
+      "structure": {
+        "archetype": "studio-label",
+        "elements": [
+          "stamp",
+          "label-panel",
+          "maker-lines"
+        ],
+        "signature": "2e0d2327b291607d"
+      }
+    },
+    "previewStructure": {
+      "archetype": "studio-label",
+      "elements": [
+        "stamp",
+        "label-panel",
+        "maker-lines"
+      ],
+      "signature": "2e0d2327b291607d"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -28951,7 +32273,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "db90bc5f898d8429254677bb4aafd4ce805c75a2c1ff5194a8b53330209c5f55",
+    "imageHash": "ed2ba8f30c19f29bac45a59b1361c6f9a150fd70d8e8203bb2da6b98384a26e4",
     "thumb": "/references/other-non-software-botanical-field-guide-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-botanical-field-guide-luxe-serif.png",
     "previewWidth": 360,
@@ -29002,7 +32324,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-botanical-field-guide-luxe-serif.png",
       "archetype": "field-guide",
-      "alt": "Botanical field guide — Luxe serif procedural preview on field-guide"
+      "alt": "Botanical field guide — Luxe serif procedural preview on field-guide",
+      "structure": {
+        "archetype": "field-guide",
+        "elements": [
+          "specimen-plate",
+          "labels",
+          "grid"
+        ],
+        "signature": "c6485dd320b4c12a"
+      }
+    },
+    "previewStructure": {
+      "archetype": "field-guide",
+      "elements": [
+        "specimen-plate",
+        "labels",
+        "grid"
+      ],
+      "signature": "c6485dd320b4c12a"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -29112,7 +32452,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "3ec0292538da28725c2815c338ee28ebc2aac68b98150effa45020fadaab515c",
+    "imageHash": "48d0748fb1f58822c34f906cd84bdb9355e1ecf30775d7fcfc1cdd5fc3f06810",
     "thumb": "/references/other-non-software-packaging-label-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-packaging-label-luxe-serif.png",
     "previewWidth": 360,
@@ -29163,7 +32503,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-packaging-label-luxe-serif.png",
       "archetype": "packaging-label",
-      "alt": "Packaging label — Luxe serif procedural preview on packaging-label"
+      "alt": "Packaging label — Luxe serif procedural preview on packaging-label",
+      "structure": {
+        "archetype": "packaging-label",
+        "elements": [
+          "label-panel",
+          "barcode",
+          "ingredient-lines"
+        ],
+        "signature": "8d450695bad1dce2"
+      }
+    },
+    "previewStructure": {
+      "archetype": "packaging-label",
+      "elements": [
+        "label-panel",
+        "barcode",
+        "ingredient-lines"
+      ],
+      "signature": "8d450695bad1dce2"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -29273,7 +32631,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "b5bc0f3192329c00782bc762fea0cafd65519245d248ed77b32f63af832b3f4f",
+    "imageHash": "d30f05edb868d2efb5a11c0af365c1cfeea6c1785d8e773e24962e1da638453a",
     "thumb": "/references/other-non-software-transit-map-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-transit-map-luxe-serif.png",
     "previewWidth": 360,
@@ -29324,7 +32682,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-transit-map-luxe-serif.png",
       "archetype": "transit-map",
-      "alt": "Transit map — Luxe serif procedural preview on transit-map"
+      "alt": "Transit map — Luxe serif procedural preview on transit-map",
+      "structure": {
+        "archetype": "transit-map",
+        "elements": [
+          "route-lines",
+          "stations",
+          "interchange"
+        ],
+        "signature": "8f288f18b75e3111"
+      }
+    },
+    "previewStructure": {
+      "archetype": "transit-map",
+      "elements": [
+        "route-lines",
+        "stations",
+        "interchange"
+      ],
+      "signature": "8f288f18b75e3111"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -29393,7 +32769,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from transit map study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -29435,7 +32811,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "ad2edeab8943dc3b4c38000adfc56ab3b73e47f077d29c8ce46c42123cd638fa",
+    "imageHash": "8aae6d975581f707b3b8e014ba9ef3a962760545e939c4462bd8188f7ab271f4",
     "thumb": "/references/other-non-software-architectural-facade-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-architectural-facade-luxe-serif.png",
     "previewWidth": 360,
@@ -29486,7 +32862,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-architectural-facade-luxe-serif.png",
       "archetype": "architectural-facade",
-      "alt": "Architectural facade — Luxe serif procedural preview on architectural-facade"
+      "alt": "Architectural facade — Luxe serif procedural preview on architectural-facade",
+      "structure": {
+        "archetype": "architectural-facade",
+        "elements": [
+          "window-grid",
+          "entrance",
+          "roofline"
+        ],
+        "signature": "9363b07519740091"
+      }
+    },
+    "previewStructure": {
+      "archetype": "architectural-facade",
+      "elements": [
+        "window-grid",
+        "entrance",
+        "roofline"
+      ],
+      "signature": "9363b07519740091"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -29595,7 +32989,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "29312c26691544fefa05754f6ee0309fa9880fb98fb86fb437cffe2250c5c042",
+    "imageHash": "4a27da7fe8153cceb6af7ccb968f7b34351b7826843b6a5cc0f4ab3667ef315b",
     "thumb": "/references/other-non-software-fashion-lookbook-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-fashion-lookbook-luxe-serif.png",
     "previewWidth": 360,
@@ -29646,7 +33040,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-fashion-lookbook-luxe-serif.png",
       "archetype": "fashion-lookbook",
-      "alt": "Fashion lookbook — Luxe serif procedural preview on fashion-lookbook"
+      "alt": "Fashion lookbook — Luxe serif procedural preview on fashion-lookbook",
+      "structure": {
+        "archetype": "fashion-lookbook",
+        "elements": [
+          "figure-plate",
+          "caption",
+          "page-number"
+        ],
+        "signature": "80264a1e6480a33f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "fashion-lookbook",
+      "elements": [
+        "figure-plate",
+        "caption",
+        "page-number"
+      ],
+      "signature": "80264a1e6480a33f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -29756,7 +33168,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "332c1d862c2e47fade9155d36c014c9c6c6fdbc977e1b8a73de7f8a555b323a6",
+    "imageHash": "39580fdaa0555899f2a98e686e734325a181ca718228152dd10447460aa6c487",
     "thumb": "/references/other-non-software-toy-block-manual-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-toy-block-manual-luxe-serif.png",
     "previewWidth": 360,
@@ -29807,7 +33219,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-toy-block-manual-luxe-serif.png",
       "archetype": "toy-manual",
-      "alt": "Toy block manual — Luxe serif procedural preview on toy-manual"
+      "alt": "Toy block manual — Luxe serif procedural preview on toy-manual",
+      "structure": {
+        "archetype": "toy-manual",
+        "elements": [
+          "step-panels",
+          "diagrams",
+          "step-numbers"
+        ],
+        "signature": "ddee2d0e1eee1b0f"
+      }
+    },
+    "previewStructure": {
+      "archetype": "toy-manual",
+      "elements": [
+        "step-panels",
+        "diagrams",
+        "step-numbers"
+      ],
+      "signature": "ddee2d0e1eee1b0f"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -29876,7 +33306,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the centered display with narrow measure rhythm, high-contrast serif with small caps labels, and deep ink with brass rule treatment from toy block manual study; keep the palette anchors #14120F / #F6F0E5 / #C9A45C. Build original UI with the user's content.",
@@ -29917,7 +33347,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "f88cdc7a459b9da24a1c2df7b60a55dcaa409bd83b2a6f33d1fac759982b0916",
+    "imageHash": "ad16bbf5184738c9dcccae08d0b906bbc14e9481060316566ff2f68f0b96ed00",
     "thumb": "/references/other-non-software-museum-wall-label-luxe-serif-thumb.png",
     "preview": "/references/other-non-software-museum-wall-label-luxe-serif.png",
     "previewWidth": 360,
@@ -29968,7 +33398,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-museum-wall-label-luxe-serif.png",
       "archetype": "museum-wall",
-      "alt": "Museum wall label — Luxe serif procedural preview on museum-wall"
+      "alt": "Museum wall label — Luxe serif procedural preview on museum-wall",
+      "structure": {
+        "archetype": "museum-wall",
+        "elements": [
+          "art-frame",
+          "wall-label",
+          "title-line"
+        ],
+        "signature": "0ceb06473bdf1fbc"
+      }
+    },
+    "previewStructure": {
+      "archetype": "museum-wall",
+      "elements": [
+        "art-frame",
+        "wall-label",
+        "title-line"
+      ],
+      "signature": "0ceb06473bdf1fbc"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -30079,7 +33527,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "d244a8049604e6ccc28061baa389d8db0f0c015178c347dadef64663134a15ec",
+    "imageHash": "8d188151933a729faec3abdfee04b35b50c00f025178aad3e7bc9b30f46fc9dc",
     "thumb": "/references/other-non-software-analog-synth-panel-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-analog-synth-panel-gloss-dark.png",
     "previewWidth": 360,
@@ -30130,7 +33578,27 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-analog-synth-panel-gloss-dark.png",
       "archetype": "hardware-panel",
-      "alt": "Analog synth panel — Gloss dark procedural preview on hardware-panel"
+      "alt": "Analog synth panel — Gloss dark procedural preview on hardware-panel",
+      "structure": {
+        "archetype": "hardware-panel",
+        "elements": [
+          "knobs",
+          "sliders",
+          "switches",
+          "screen"
+        ],
+        "signature": "94a3458dadb808fb"
+      }
+    },
+    "previewStructure": {
+      "archetype": "hardware-panel",
+      "elements": [
+        "knobs",
+        "sliders",
+        "switches",
+        "screen"
+      ],
+      "signature": "94a3458dadb808fb"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -30199,7 +33667,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the orbit hero with floating panel rhythm, wide geometric headline with light body, and satin dark panel with narrow highlight treatment from analog synth panel study; keep the palette anchors #0C1729 / #EAF6FF / #7DD3FC. Build original UI with the user's content.",
@@ -30239,7 +33707,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "14e2a7adfbe2a7894fb505b12e923e5413c7b3abc3ca440853b60bbf522eb98b",
+    "imageHash": "76685f67560c12dffebf2660c6385d13a69a2f3b7e83b06bd3dbd9466f88357f",
     "thumb": "/references/other-non-software-airport-signage-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-airport-signage-gloss-dark.png",
     "previewWidth": 360,
@@ -30290,7 +33758,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-airport-signage-gloss-dark.png",
       "archetype": "civic-wayfinding",
-      "alt": "Airport signage — Gloss dark procedural preview on civic-wayfinding"
+      "alt": "Airport signage — Gloss dark procedural preview on civic-wayfinding",
+      "structure": {
+        "archetype": "civic-wayfinding",
+        "elements": [
+          "sign-panels",
+          "arrows",
+          "labels"
+        ],
+        "signature": "339bb08eec3f8114"
+      }
+    },
+    "previewStructure": {
+      "archetype": "civic-wayfinding",
+      "elements": [
+        "sign-panels",
+        "arrows",
+        "labels"
+      ],
+      "signature": "339bb08eec3f8114"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -30401,7 +33887,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "0d52d4e4f34fec35c4ae5a76fea0ca53a03b1e8b8634619d3084f33d6b8eea29",
+    "imageHash": "9a1b98041a8051bbc8195afdd1c7130c63bab78ab965c8dee06a6d6d56b8b9dd",
     "thumb": "/references/other-non-software-ceramic-studio-label-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-ceramic-studio-label-gloss-dark.png",
     "previewWidth": 360,
@@ -30452,7 +33938,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-ceramic-studio-label-gloss-dark.png",
       "archetype": "studio-label",
-      "alt": "Ceramic studio label — Gloss dark procedural preview on studio-label"
+      "alt": "Ceramic studio label — Gloss dark procedural preview on studio-label",
+      "structure": {
+        "archetype": "studio-label",
+        "elements": [
+          "stamp",
+          "label-panel",
+          "maker-lines"
+        ],
+        "signature": "f01cc20046c142af"
+      }
+    },
+    "previewStructure": {
+      "archetype": "studio-label",
+      "elements": [
+        "stamp",
+        "label-panel",
+        "maker-lines"
+      ],
+      "signature": "f01cc20046c142af"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -30561,7 +34065,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "5a54a5abac7229367d8f1933cf468cb715a8be3e0ff6e08e11d8afc174719c4f",
+    "imageHash": "0bf606d9f0cb0c0feb4e54b862480a85c0958e085d14ce3bd809e9ba70643d55",
     "thumb": "/references/other-non-software-botanical-field-guide-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-botanical-field-guide-gloss-dark.png",
     "previewWidth": 360,
@@ -30612,7 +34116,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-botanical-field-guide-gloss-dark.png",
       "archetype": "field-guide",
-      "alt": "Botanical field guide — Gloss dark procedural preview on field-guide"
+      "alt": "Botanical field guide — Gloss dark procedural preview on field-guide",
+      "structure": {
+        "archetype": "field-guide",
+        "elements": [
+          "specimen-plate",
+          "labels",
+          "grid"
+        ],
+        "signature": "a7e395343b15f914"
+      }
+    },
+    "previewStructure": {
+      "archetype": "field-guide",
+      "elements": [
+        "specimen-plate",
+        "labels",
+        "grid"
+      ],
+      "signature": "a7e395343b15f914"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -30722,7 +34244,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "305e1220f2ee3cc9f76192a882ec87c92e3ebf9d6a5cbd51cdece2187e61737c",
+    "imageHash": "6207f59270619d8dba0cd455dff9440e2f8ccf74f1efcdfde9b103bdf29fa3a6",
     "thumb": "/references/other-non-software-packaging-label-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-packaging-label-gloss-dark.png",
     "previewWidth": 360,
@@ -30773,7 +34295,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-packaging-label-gloss-dark.png",
       "archetype": "packaging-label",
-      "alt": "Packaging label — Gloss dark procedural preview on packaging-label"
+      "alt": "Packaging label — Gloss dark procedural preview on packaging-label",
+      "structure": {
+        "archetype": "packaging-label",
+        "elements": [
+          "label-panel",
+          "barcode",
+          "ingredient-lines"
+        ],
+        "signature": "f3ba7f8de63c3266"
+      }
+    },
+    "previewStructure": {
+      "archetype": "packaging-label",
+      "elements": [
+        "label-panel",
+        "barcode",
+        "ingredient-lines"
+      ],
+      "signature": "f3ba7f8de63c3266"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -30884,7 +34424,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "09275a80369ddc14ed45fd545428fa43bcefa0e83fa9d080ea497bf9acf85573",
+    "imageHash": "24e2c129b064a6a328e2afb54730989132259bbea967ac0b591d3c5337c28df7",
     "thumb": "/references/other-non-software-transit-map-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-transit-map-gloss-dark.png",
     "previewWidth": 360,
@@ -30935,7 +34475,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-transit-map-gloss-dark.png",
       "archetype": "transit-map",
-      "alt": "Transit map — Gloss dark procedural preview on transit-map"
+      "alt": "Transit map — Gloss dark procedural preview on transit-map",
+      "structure": {
+        "archetype": "transit-map",
+        "elements": [
+          "route-lines",
+          "stations",
+          "interchange"
+        ],
+        "signature": "9438b972cd9e63e8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "transit-map",
+      "elements": [
+        "route-lines",
+        "stations",
+        "interchange"
+      ],
+      "signature": "9438b972cd9e63e8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -31004,7 +34562,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the orbit hero with floating panel rhythm, wide geometric headline with light body, and satin dark panel with narrow highlight treatment from transit map study; keep the palette anchors #0C1729 / #EAF6FF / #7DD3FC. Build original UI with the user's content.",
@@ -31045,7 +34603,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "0a589895e1e87f563ac3636ca18c553bad0f3b44f77470c2f772c6be48af558e",
+    "imageHash": "18e03af0d3cbd895b79eae31ed72f6df1fb2bfb71ae5d59609d902a41f80dc7d",
     "thumb": "/references/other-non-software-architectural-facade-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-architectural-facade-gloss-dark.png",
     "previewWidth": 360,
@@ -31096,7 +34654,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-architectural-facade-gloss-dark.png",
       "archetype": "architectural-facade",
-      "alt": "Architectural facade — Gloss dark procedural preview on architectural-facade"
+      "alt": "Architectural facade — Gloss dark procedural preview on architectural-facade",
+      "structure": {
+        "archetype": "architectural-facade",
+        "elements": [
+          "window-grid",
+          "entrance",
+          "roofline"
+        ],
+        "signature": "89c8640afec26b17"
+      }
+    },
+    "previewStructure": {
+      "archetype": "architectural-facade",
+      "elements": [
+        "window-grid",
+        "entrance",
+        "roofline"
+      ],
+      "signature": "89c8640afec26b17"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -31205,7 +34781,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "5e0fd4524b88a53657215310351debb1b7abb866242f0feba44e5a5866e0e25f",
+    "imageHash": "68de3fedff079edddfe176d64871fa4d0556bf8042c5c723888ef164833cb6e6",
     "thumb": "/references/other-non-software-fashion-lookbook-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-fashion-lookbook-gloss-dark.png",
     "previewWidth": 360,
@@ -31256,7 +34832,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-fashion-lookbook-gloss-dark.png",
       "archetype": "fashion-lookbook",
-      "alt": "Fashion lookbook — Gloss dark procedural preview on fashion-lookbook"
+      "alt": "Fashion lookbook — Gloss dark procedural preview on fashion-lookbook",
+      "structure": {
+        "archetype": "fashion-lookbook",
+        "elements": [
+          "figure-plate",
+          "caption",
+          "page-number"
+        ],
+        "signature": "691e9f09af7a1051"
+      }
+    },
+    "previewStructure": {
+      "archetype": "fashion-lookbook",
+      "elements": [
+        "figure-plate",
+        "caption",
+        "page-number"
+      ],
+      "signature": "691e9f09af7a1051"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -31366,7 +34960,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "eaad95a971ac522cc2a29b580b86d971d7bf86e14940943c04386aca7768885e",
+    "imageHash": "11e4fe172636a74fd04860d1d31dabe83cdb64934faf762274038fdeca6b951f",
     "thumb": "/references/other-non-software-toy-block-manual-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-toy-block-manual-gloss-dark.png",
     "previewWidth": 360,
@@ -31417,7 +35011,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-toy-block-manual-gloss-dark.png",
       "archetype": "toy-manual",
-      "alt": "Toy block manual — Gloss dark procedural preview on toy-manual"
+      "alt": "Toy block manual — Gloss dark procedural preview on toy-manual",
+      "structure": {
+        "archetype": "toy-manual",
+        "elements": [
+          "step-panels",
+          "diagrams",
+          "step-numbers"
+        ],
+        "signature": "b00de41feee3f2e8"
+      }
+    },
+    "previewStructure": {
+      "archetype": "toy-manual",
+      "elements": [
+        "step-panels",
+        "diagrams",
+        "step-numbers"
+      ],
+      "signature": "b00de41feee3f2e8"
     },
     "provenance": "generated-procedural",
     "rights": {
@@ -31486,7 +35098,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "accessibility": "Body text keeps 4.5:1 contrast on the palette; focus ring stays visible; color is never the only cue.",
     "performance": {
       "cost": "low",
-      "note": "Local 1 KB preview and 1 KB thumb PNG; no external fetch.",
+      "note": "Local 2 KB preview and 1 KB thumb PNG; no external fetch.",
       "fallback": "Use the trait text if images are unavailable."
     },
     "implementation": "Use this reference lesson only: Take the orbit hero with floating panel rhythm, wide geometric headline with light body, and satin dark panel with narrow highlight treatment from toy block manual study; keep the palette anchors #0C1729 / #EAF6FF / #7DD3FC. Build original UI with the user's content.",
@@ -31526,7 +35138,7 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
     "allowedUse": "Internal library and builder reference-pack export; adapt traits, never copy identity",
     "attribution": "Vortex procedural reference generator, 2026-12-28",
     "expiryNote": "No expiry; regenerate from scripts/generate-slice3-references.mjs if palette rules change",
-    "imageHash": "79e3d19f671058efabedcbfe9bb080d0cb5eee66c7811624c37716276e30b0df",
+    "imageHash": "f6bed0cbc7bd4c892b30fd0f0d1522563e2f6ccdb67690e585d7ba99a19c386d",
     "thumb": "/references/other-non-software-museum-wall-label-gloss-dark-thumb.png",
     "preview": "/references/other-non-software-museum-wall-label-gloss-dark.png",
     "previewWidth": 360,
@@ -31577,7 +35189,25 @@ export const REFERENCE_RECORDS: ReferenceRecord[] = [
       "kind": "image",
       "asset": "/references/other-non-software-museum-wall-label-gloss-dark.png",
       "archetype": "museum-wall",
-      "alt": "Museum wall label — Gloss dark procedural preview on museum-wall"
+      "alt": "Museum wall label — Gloss dark procedural preview on museum-wall",
+      "structure": {
+        "archetype": "museum-wall",
+        "elements": [
+          "art-frame",
+          "wall-label",
+          "title-line"
+        ],
+        "signature": "6141465bd31e7696"
+      }
+    },
+    "previewStructure": {
+      "archetype": "museum-wall",
+      "elements": [
+        "art-frame",
+        "wall-label",
+        "title-line"
+      ],
+      "signature": "6141465bd31e7696"
     },
     "provenance": "generated-procedural",
     "rights": {

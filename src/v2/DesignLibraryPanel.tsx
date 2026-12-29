@@ -654,7 +654,7 @@ export default function DesignLibraryPanel({
         {selections.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="library-clear" onClick={onClearSelections}>Clear selections</button>}
       </div>
       </>)}
-      <p className="s0-note">Library truth after Slice 4: 589 quality-gated options of 679 pilot across 12 categories (289 Slice 2 + 100 palette presets + 200 image-backed references). Palettes: 100/100 quality-gated + 13 legacy raw; 10 families, search, filters, custom anchors, describe/extract/mix, harmony, lock-safe contrast repair, role assignment, token export and limited mode. References: 200/200 image-backed; exportable 200/200 and inspiration-only 0/200 as separate denominators; legacy 87 audited, 0 passed / 87 failed. Components and imagery stay 0 until Slice 6.</p>
+      <p className="s0-note" data-testid="library-truth">Library truth (quality-gated only): 589 quality-gated options of 679 pilot = 289 Slice 2 categories + 100 palette presets + 200 references (archetype preview gate passed). References: image-backed 200, exportable 200 and inspiration-only 0 as separate denominators. Components 0/60 and imagery 0/30 stay ungated until their own visual/dedupe gate is proven; 728 raw records, 679 pilot.</p>
 
       {tab === 'references' && (
         <ReferenceRepositoryPanel selections={referenceSelections} onChange={onReferenceChange} onCustomAdded={onCustomReferenceAdded} customRecords={customReferenceRecords} />

@@ -4,6 +4,7 @@ import { buildAllCurrentOptions } from './current.ts';
 import { buildMigrationPlan } from './migration.ts';
 import { validateOptionCatalog, type CategoryId } from './schema.ts';
 import { referenceRightsLedger } from './slice3References.ts';
+import { referencePreviewGateFailures, referenceQualityGatedCount, slice6GatedCount, type ReferencePreviewStructure } from './referencePreviewGate.ts';
 
 export interface CategoryManifest {
   id: CategoryId;
@@ -79,7 +80,12 @@ export function buildCountManifest(options: { completionMode?: boolean } = {}): 
 
   const categories: CategoryManifest[] = CATEGORY_REGISTRY.map((definition) => {
     const records = currentOptions.filter((option) => option.category === definition.id);
-    const qualityGated = records.filter((record) => !catalog.qualityGateFailures.some((item) => item.id === record.id)).length;
+    const catalogGated = records.filter((record) => !catalog.qualityGateFailures.some((item) => item.id === record.id));
+    const qualityGated = definition.id === 'references'
+      ? referenceQualityGatedCount(catalogGated as unknown as Array<{ id: string; preview?: { kind?: string; asset?: string; archetype?: string; structure?: ReferencePreviewStructure }; previewStructure?: ReferencePreviewStructure }>)
+      : definition.id === 'components' || definition.id === 'imagery'
+        ? slice6GatedCount(catalogGated as unknown as Array<{ qualityGate?: { pass?: boolean; dedupePass?: boolean; previewPass?: boolean } }>)
+        : catalogGated.length;
     const legacyDisconnected = definition.id === 'references' ? migration.references.total : definition.id === 'libraries' ? migration.libraries.total : 0;
     const integrated = records.filter((record) => record.sourceKind !== 'legacy-taste-card' && record.sourceKind !== 'text-fixture' && !catalog.qualityGateFailures.some((item) => item.id === record.id)).length;
     const textFixtures = definition.id === 'references' ? records.filter((record) => record.sourceKind === 'text-fixture').length : 0;

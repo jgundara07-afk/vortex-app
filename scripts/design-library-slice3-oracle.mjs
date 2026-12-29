@@ -59,7 +59,7 @@ check('roles cover base, accent, colour-only, layout-only, type-only', requiredR
 const manifest = buildCountManifest();
 const refs = manifest.categories.find((category) => category.id === 'references');
 check('manifest references 200/200 quality-gated and image-backed', refs && refs.qualityGated === 200 && refs.currentBreakdown.imageBacked === 200 && refs.currentBreakdown.exportable + refs.currentBreakdown.inspirationOnly === 200, `current ${refs?.current}, qualityGated ${refs?.qualityGated}, breakdown ${JSON.stringify(refs?.currentBreakdown)}`);
-check('manifest pilot total stays 679 and summary totals 728 current / 679 quality-gated after Slice 6', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 728 && manifest.summary.qualityGatedTotal === 679, JSON.stringify(manifest.summary));
+check('manifest pilot total stays 679 and honest summary is 728 current / 589 quality-gated (components/imagery gates pending)', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 728 && manifest.summary.qualityGatedTotal === 589, JSON.stringify(manifest.summary));
 const onDiskManifest = JSON.parse(readFileSync(join(root, 'docs/design-library/count-manifest.json'), 'utf8'));
 check('checked-in count-manifest equals generated manifest', JSON.stringify(onDiskManifest) === JSON.stringify(manifest));
 

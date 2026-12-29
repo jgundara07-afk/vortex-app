@@ -93,7 +93,7 @@ describe('Slice 1: count manifest generated from data', () => {
     });
     expect(manifest.summary.pilotTotal).toBe(679);
     expect(manifest.summary.currentTotal).toBe(728);
-    expect(manifest.summary.qualityGatedTotal).toBe(679);
+    expect(manifest.summary.qualityGatedTotal).toBe(589);
     expect(manifest.summary.integratedTotal).toBe(679);
     const refs = manifest.categories.find((c) => c.id === 'references')!;
     expect(refs.currentBreakdown.textFixtures).toBe(36);
@@ -112,16 +112,21 @@ describe('Slice 1: count manifest generated from data', () => {
     }
   });
 
-  it('passes in completion mode only after Slice 6 reaches 679/679 quality-gated', () => {
+  it('keeps completion mode failed while components and imagery visual gates are unproven (589/679)', () => {
     const manifest = buildCountManifest({ completionMode: true });
     expect(manifest.mode).toBe('completion');
-    expect(manifest.completionMode.pass).toBe(true);
-    expect(manifest.completionMode.failures).toEqual(['pilot denominator is 679; completion requires 679 quality-gated options']);
+    expect(manifest.completionMode.pass).toBe(false);
+    expect(manifest.completionMode.failures).toEqual([
+      'components: 0 quality-gated of 60 pilot',
+      'imagery: 0 quality-gated of 30 pilot',
+      'pilot denominator is 679; completion requires 679 quality-gated options',
+    ]);
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.qualityGatedTotal).toBe(679);
-    expect(manifest.categories.every((category) => category.completionModePass)).toBe(true);
-    expect(manifest.categories.find((category) => category.id === 'components')!.qualityGated).toBe(60);
-    expect(manifest.categories.find((category) => category.id === 'imagery')!.qualityGated).toBe(30);
+    expect(manifest.summary.qualityGatedTotal).toBe(589);
+    expect(manifest.categories.every((category) => category.completionModePass)).toBe(false);
+    expect(manifest.categories.find((category) => category.id === 'components')!.qualityGated).toBe(0);
+    expect(manifest.categories.find((category) => category.id === 'imagery')!.qualityGated).toBe(0);
+    expect(manifest.categories.find((category) => category.id === 'references')!.qualityGated).toBe(200);
   });
 
   it('checked-in count manifest equals the generated data, with no duplicate ids or near duplicates', () => {

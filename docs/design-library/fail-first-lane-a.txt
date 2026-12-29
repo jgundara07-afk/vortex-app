@@ -1,0 +1,6 @@
+Lane A fail-first record (baseline main 5af1485, before renderer/gate fix)
+- Old checked-in manifest at 5af1485: references qualityGated = 200/200 with no structural preview metadata. `git show 5af1485:docs/design-library/count-manifest.json` summary qualityGatedTotal = 679; this was count theater because all 200 PNGs shared one abstract cream template plus a moved small marker.
+- New gate contract `tests/lane-a-reference-previews.test.ts` fails the old cream-template fixture (`OLD_CREAM_TEMPLATE_PREVIEW`) with "missing structural preview metadata" / "misses structural elements", returns 0 quality-gated for it, and fails a planted duplicate signature.
+- At baseline 5af1485 the gate returns 0/200 references because no preview has `previewStructure`; honest pre-fix total is 389/679 (289 Slice 2 + 100 palettes), with components 0/60 and imagery 0/30 ungated.
+- After the archetype renderer + generator + gate fix: references pass 200/200, total is 589/679; components 60 and imagery 30 remain 0 until Lane C proves their visual/dedupe gate.
+- Blind pixel-only classifier output before the outline fixes (12x8 edge map): sample 16/20, all 146/200; final artifact `docs/design-library/contact-sheets/lane-a/blind-check.json`: sample 20/20, all 176/200 on 200 records, titles hidden.
