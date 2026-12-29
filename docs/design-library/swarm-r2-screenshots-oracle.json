@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-12-29T02:18:26.977Z",
+  "source": "merged main R2 + Lane D repairs",
+  "checks": 12,
+  "pass": true,
+  "uniqueHashes": 12,
+  "viewportOrder": [
+    "1440x900 first, then 375x812"
+  ],
+  "browserProbe": {
+    "pageErrors": 0,
+    "horizontalOverflow": false,
+    "desktopScrollWidthMinusInnerWidth": -15,
+    "mobileLookScrollWidth": 360,
+    "mobileLibraryScrollWidthAfterFix": 371,
+    "mobileInnerWidth": 375,
+    "proTrait": {
+      "key": "material:frosted-glass",
+      "backdropFilter": "blur(14px) saturate(1.4)",
+      "surfaceOpacity": 0.55,
+      "highlight": "rgba(255,255,255,0.72)",
+      "traitFailures": 0
+    }
+  },
+  "contrastAssertion": {
+    "where": "scripts/design-library-slice5-oracle.mjs",
+    "fixtures": 7,
+    "tiers": 3,
+    "failures": 0,
+    "note": "Token/model contrast assertion; screenshot oracle does not sample pixels."
+  },
+  "screenshots": [
+    {
+      "name": "desktop-direction-beginner",
+      "file": "docs/design-library/screenshots/swarm-r2/desktop/01-direction-beginner-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "2085e7fa06374d4318855e8fdb0abd59638c92f2f6f119400e02453ec09e5550",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-5 beginner surface: Accept all, axis Mix/Lock, More/Less; counts/axis detail behind Pro"
+    },
+    {
+      "name": "desktop-direction-previews",
+      "file": "docs/design-library/screenshots/swarm-r2/desktop/02-direction-previews-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "8cc951bf88d00e2075059f59d4b769ad466a0d3be0bb76e433b9ef1c68c504aa",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-4 three tiers Safe/Bold/Wild previews; Bold trade-off copy describes Bold; text contrast asserted in Slice 5 oracle (7 fixtures x 3 tiers, 0 failures)"
+    },
+    {
+      "name": "desktop-direction-pro-details",
+      "file": "docs/design-library/screenshots/swarm-r2/desktop/03-direction-pro-details-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "f19640d48e2fbedc309e81d750e7c15c5bf33f0cae3fed5c67f2b17837f5ea65",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-5 direction Pro details open: counts, search, ban, feedback, custom aesthetic"
+    },
+    {
+      "name": "desktop-pro-frosted-glass",
+      "file": "docs/design-library/screenshots/swarm-r2/desktop/04-pro-frosted-glass-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "36c42bccb1746a1ba86e7fecd5a5931d169270964129320a67a2795e721f95dc",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-6 Pro material Frosted Glass preview with blur(14px) saturate(1.4), 55% opacity, bright highlight; proAxisTraitFailures []"
+    },
+    {
+      "name": "desktop-pro-details-open",
+      "file": "docs/design-library/screenshots/swarm-r2/desktop/05-pro-details-open-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "3bd9ec1e90d8f5f0ca2daa63bde7b83d8d9b3e82035d644e7d8b5397f3347176",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-5 Pro axis details open: swatches, tokens, counts, ban controls behind Pro details"
+    },
+    {
+      "name": "desktop-library-plain",
+      "file": "docs/design-library/screenshots/swarm-r2/desktop/06-library-plain-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "fa8b0ba47f0c49b4a5652b3ead7865fa7f2a75f2a45be4b5601a6bc7d6c80aec",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P0-1/P1-7 library plain line shows 678 of 679 quality-gated; Pro details holds exact denominators"
+    },
+    {
+      "name": "mobile-direction-beginner",
+      "file": "docs/design-library/screenshots/swarm-r2/mobile/01-direction-beginner-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "2243fe97058433584917259c9a526086e098644e4ce78b884c53e4093b31c5fe",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-5 beginner surface: Accept all, axis Mix/Lock, More/Less; counts/axis detail behind Pro"
+    },
+    {
+      "name": "mobile-direction-previews",
+      "file": "docs/design-library/screenshots/swarm-r2/mobile/02-direction-previews-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "cfa47f72c7f7c3897d03013cd447fefa1358106646782f97366afc03d7ae5d88",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-4 three tiers Safe/Bold/Wild previews; Bold trade-off copy describes Bold; text contrast asserted in Slice 5 oracle (7 fixtures x 3 tiers, 0 failures)"
+    },
+    {
+      "name": "mobile-direction-pro-details",
+      "file": "docs/design-library/screenshots/swarm-r2/mobile/03-direction-pro-details-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "1a4144b131beea6e5e494333de255871396be11b5567755fff2ff2a19a0dd65d",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-5 direction Pro details open: counts, search, ban, feedback, custom aesthetic"
+    },
+    {
+      "name": "mobile-pro-frosted-glass",
+      "file": "docs/design-library/screenshots/swarm-r2/mobile/04-pro-frosted-glass-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "9385a4737562a55cecf2827f35a297f50be67004ddf901fbb0cf92e6a82f391e",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-6 Pro material Frosted Glass preview with blur(14px) saturate(1.4), 55% opacity, bright highlight; proAxisTraitFailures []"
+    },
+    {
+      "name": "mobile-pro-details-open",
+      "file": "docs/design-library/screenshots/swarm-r2/mobile/05-pro-details-open-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "c73a709b536a5c7c61901498ebc75b44bc0c9da8754c11303bd138ebd90cfc39",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-5 Pro axis details open: swatches, tokens, counts, ban controls behind Pro details"
+    },
+    {
+      "name": "mobile-library-plain",
+      "file": "docs/design-library/screenshots/swarm-r2/mobile/06-library-plain-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "5102a822946e099d55642801cf3f1cf253e3f65c3d6b0761865ea41f9f62c591",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P0-1/P1-7 library plain line shows 678 of 679 quality-gated; Pro details holds exact denominators"
+    }
+  ]
+}
