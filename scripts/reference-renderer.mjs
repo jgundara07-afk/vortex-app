@@ -279,19 +279,24 @@ export function renderReferencePixels(width, height, palette, system, archetype,
     fillRect(42, 190, 100, 16, ink); lineRow(52, 196, 60, 5, bg);
     fillRect(32, 224, 296, 3, ink);
   } else if (A === 'film-title-card') {
+    // Cinema letterbox: sprocket filmstrip sides, stacked title panel and a large play badge.
     fillRect(0, 0, 360, 36, ink); fillRect(0, 204, 360, 36, ink);
-    for (let i = 0; i < 6; i += 1) fillRect(36 + i * 50, 48, 18, 140, i % 2 ? line : soft);
-    panel(96, 84, 168, 34, bg, ink, 2); lineRow(122, 96, 116, 12, ink);
-    lineRow(136, 128, 88, 5, accent);
-    lineRow(22, 56, 48, 5, accent); circle(322, 58, 10, accent);
-    lineRow(118, 182, 124, 5, soft);
+    for (let y = 46; y < 198; y += 16) { fillRect(10, y, 10, 8, line); fillRect(340, y, 10, 8, line); }
+    for (let i = 0; i < 4; i += 1) fillRect(54 + i * 68, 48, 16, 152, i % 2 ? line : soft);
+    panel(92, 58, 176, 40, bg, ink, 3); lineRow(116, 68, 126, 12, ink); lineRow(132, 84, 86, 5, accent);
+    circle(180, 146, 30, accent); tri(180, 146, 16, ink, 'right');
+    lineRow(118, 184, 124, 5, soft);
   } else if (A === 'exhibition-poster') {
-    // Oversized stacked headline on top; full-width art band below; date strip at the foot.
-    fillRect(20, 18, 320, 42, ink); lineRow(32, 28, 180, 12, bg); lineRow(32, 44, 96, 8, accent);
-    fillRect(20, 70, 320, 116, accent);
-    for (let r = 0; r < 4; r += 1) fillRect(32 + r * 78, 82, 58, 92, r % 2 ? bg : ink);
-    circle(70, 128, 26, ink); circle(188, 128, 26, bg); circle(306, 128, 26, ink);
-    fillRect(20, 198, 320, 26, line); lineRow(30, 207, 120, 7, ink); lineRow(170, 207, 70, 7, ink); lineRow(266, 207, 56, 7, accent);
+    // Poster frame with a stacked headline, three framed artwork cards and a date strip.
+    panel(14, 12, 332, 216, soft, ink, 3);
+    fillRect(22, 20, 316, 40, ink); lineRow(34, 30, 176, 12, bg); lineRow(34, 46, 96, 7, accent);
+    fillRect(22, 68, 316, 118, accent);
+    for (let r = 0; r < 3; r += 1) {
+      const x = 34 + r * 100; const y = 78 + (r === 1 ? 10 : 0);
+      fillRect(x + 4, y + 4, 86, 92, line); panel(x, y, 86, 92, r % 2 ? bg : ink, ink, 2);
+      circle(x + 43, y + 40, 20, r % 2 ? ink : bg); lineRow(x + 16, y + 72, 54, 5, r % 2 ? ink : bg);
+    }
+    fillRect(22, 196, 316, 24, line); lineRow(32, 204, 120, 7, ink); lineRow(170, 204, 70, 7, ink); lineRow(266, 204, 56, 7, accent);
   } else if (A === 'book-cover') {
     panel(96, 16, 168, 208, soft, ink, 3); fillRect(106, 26, 148, 188, accent);
     lineRow(122, 46, 116, 14, bg); lineRow(122, 68, 78, 8, bg); fillRect(122, 92, 70, 2, bg);
@@ -335,16 +340,27 @@ export function renderReferencePixels(width, height, palette, system, archetype,
     lineRow(222, 150, 96, 22, ink); lineRow(222, 180, 64, 6, bg);
     lineRow(32, 202, 140, 5, ink);
   } else if (A === 'hardware-panel') {
-    panel(16, 16, 328, 208, ink, ink, 3);
-    panel(28, 28, 104, 66, bg, line, 2); lineRow(38, 40, 72, 5, accent); lineRow(38, 54, 50, 4, soft); lineRow(38, 66, 78, 4, soft);
-    for (let k = 0; k < 3; k += 1) { circle(162 + k * 54, 58, 21, soft); circle(162 + k * 54, 58, 15, bg); lineRow(177, 46, 3, 14, accent); }
-    for (let s = 0; s < 4; s += 1) { fillRect(32, 110 + s * 25, 220, 3, soft); panel(52 + ((s * 43 + variant * 17) % 150), 103 + s * 25, 16, 16, accent, bg, 2); }
-    for (let t = 0; t < 3; t += 1) { panel(274, 112 + t * 30, 50, 18, t === 0 ? accent : soft, bg, 2); circle(t === 0 ? 286 : 310, 121 + t * 30, 6, ink); }
+    // Synth control panel: display, three big labelled knobs, four faders and output switches.
+    panel(12, 12, 336, 216, ink, ink, 3);
+    panel(26, 26, 100, 64, bg, line, 2); lineRow(36, 38, 72, 6, accent); lineRow(36, 52, 50, 4, soft); lineRow(36, 64, 78, 4, soft);
+    for (let k = 0; k < 3; k += 1) {
+      const cx = 158 + k * 58; circle(cx, 56, 26, bg); circle(cx, 56, 20, soft); circle(cx, 56, 18, bg); lineRow(cx - 2, 41, 4, 14, accent);
+      circle(cx, 88, 4, k === 0 ? accent : line);
+    }
+    for (let s = 0; s < 4; s += 1) {
+      const sx = 32 + s * 54; fillRect(sx, 112, 5, 84, soft);
+      panel(sx - 6, 122 + ((s * 13 + variant * 7) % 44), 17, 18, accent, bg, 2);
+      lineRow(sx - 10, 204, 34, 4, line);
+    }
+    for (let t = 0; t < 3; t += 1) { panel(274, 112 + t * 30, 52, 20, t === 0 ? accent : soft, bg, 2); circle(t === 0 ? 286 : 312, 122 + t * 30, 6, ink); lineRow(294, 120 + t * 30, 24, 4, ink); }
   } else if (A === 'civic-wayfinding') {
-    panel(22, 26, 200, 56, accent, ink, 2); lineRow(38, 46, 100, 12, bg); tri(188, 54, 12, bg, 'right'); lineRow(220, 48, 112, 8, ink); lineRow(220, 64, 74, 5, soft);
-    panel(22, 98, 170, 48, soft, ink, 2); lineRow(38, 114, 84, 9, ink); fillRect(152, 108, 20, 28, accent);
-    panel(22, 162, 240, 44, ink, ink, 2); lineRow(38, 176, 120, 7, bg); tri(236, 184, 9, accent, 'right');
-    panel(290, 98, 48, 108, soft, line, 2); for (let i = 0; i < 5; i += 1) fillRect(298, 108 + i * 18, 32, 9, i === 2 ? accent : line);
+    // Signpost with three stacked directional boards and an arrow map legend.
+    fillRect(20, 20, 6, 196, line);
+    panel(32, 26, 220, 54, accent, ink, 2); lineRow(48, 44, 104, 12, bg); tri(212, 52, 13, bg, 'right');
+    panel(32, 94, 250, 50, soft, ink, 2); lineRow(48, 112, 100, 10, ink); tri(240, 119, 12, ink, 'right'); fillRect(166, 108, 24, 24, accent);
+    panel(32, 158, 196, 46, ink, ink, 2); lineRow(48, 174, 96, 8, bg); tri(196, 181, 10, accent, 'left');
+    panel(290, 32, 50, 74, soft, line, 2); circle(315, 54, 13, accent); lineRow(306, 76, 18, 6, ink); lineRow(303, 90, 24, 4, line);
+    panel(290, 122, 50, 82, soft, line, 2); for (let i = 0; i < 4; i += 1) { fillRect(300, 132 + i * 17, 30, 9, i === 1 ? accent : line); tri(344, 136 + i * 17, 4, ink, 'right'); }
   } else if (A === 'studio-label') {
     panel(54, 32, 252, 176, soft, line, 2); fillRect(54, 32, 252, 8, accent);
     circle(108, 92, 34, accent); circle(108, 92, 20, bg); circle(108, 92, 8, ink);
@@ -366,19 +382,20 @@ export function renderReferencePixels(width, height, palette, system, archetype,
     panel(232, 92, 52, 54, bg, ink, 2); for (let i = 0; i < 7; i += 1) fillRect(240 + i * 6, 100, i % 2 ? 2 : 4, 38, ink);
     lineRow(72, 168, 160, 6, ink); lineRow(72, 182, 120, 4, soft); lineRow(72, 194, 90, 4, soft);
   } else if (A === 'transit-map') {
-    panel(16, 16, 328, 208, soft, line, 2);
+    // Transit diagram: three bold colored lines, interchange rings and a station legend.
+    panel(12, 12, 336, 216, soft, line, 3);
     const routes = [
-      { c: accent, pts: [[30, 190], [110, 160], [180, 170], [260, 90], [330, 70]] },
-      { c: ink, pts: [[40, 70], [120, 100], [180, 170], [210, 220]] },
-      { c: line, pts: [[90, 220], [140, 130], [250, 140], [320, 190]] },
+      { c: accent, pts: [[28, 184], [100, 150], [170, 170], [250, 84], [328, 62]] },
+      { c: ink, pts: [[36, 62], [112, 96], [170, 170], [206, 214]] },
+      { c: line, pts: [[76, 216], [138, 126], [246, 136], [322, 190]] },
     ];
     for (const route of routes) for (let p = 0; p < route.pts.length - 1; p += 1) {
       const [x1, y1] = route.pts[p]; const [x2, y2] = route.pts[p + 1];
-      for (let t = 0; t <= 1; t += 0.025) fillRect(x1 + (x2 - x1) * t - 3, y1 + (y2 - y1) * t - 3, 7, 7, route.c);
+      for (let t = 0; t <= 1; t += 0.02) fillRect(x1 + (x2 - x1) * t - 4, y1 + (y2 - y1) * t - 4, 9, 9, route.c);
     }
-    for (const route of routes) for (const [x, y] of route.pts) { circle(x, y, 7, bg); circle(x, y, 4, route.c); }
-    circle(180, 170, 12, ink); circle(180, 170, 7, accent);
-    fillRect(20, 20, 72, 20, ink); lineRow(28, 27, 54, 5, bg);
+    for (const route of routes) for (const [x, y] of route.pts) { circle(x, y, 9, bg); circle(x, y, 6, route.c); circle(x, y, 2, ink); }
+    circle(170, 170, 15, ink); circle(170, 170, 10, bg); circle(170, 170, 5, accent);
+    panel(22, 22, 92, 58, bg, ink, 2); for (let i = 0; i < 3; i += 1) { circle(34, 34 + i * 15, 4, i === 0 ? accent : i === 1 ? ink : line); lineRow(46, 31 + i * 15, 52, 5, ink); }
   } else if (A === 'architectural-facade') {
     fillRect(22, 22, 316, 10, ink); fillRect(22, 32, 316, 188, soft); fillRect(22, 32, 12, 188, line); fillRect(326, 32, 12, 188, line);
     for (let r = 0; r < 4; r += 1) for (let c = 0; c < 6; c += 1) {
