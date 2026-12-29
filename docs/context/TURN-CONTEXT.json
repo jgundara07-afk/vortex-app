@@ -172,28 +172,28 @@
       "rowId": "V14-A10",
       "source": "V14-STANDALONE-APP.md section 15 / DELTA-REVIEW-R3-V14 row 5",
       "section": "V14 acceptance row A10",
-      "requirement": "Live loop labels orchestrator, subagents or stages honestly, percentage boxes come from verified checks, states auto/manual are plain, blocked/decision copy is plain, and real or demo is labeled honestly.",
+      "requirement": "Live loop: orchestrator, subagents or stages honestly labeled, percentage boxes from verified checks, states, auto and manual, blocked and decision plain, honest real or demo label.",
       "denominator": "1 row; live run unreachable; local demo/stub preview proof only",
       "state": "PARTIAL",
       "files": [
+        "src/v14/V14StubRun.tsx",
+        "src/v14/v14StubRunData.ts",
+        "src/v14/r6-stubrun.css",
         "src/v2/Slice2App.tsx",
-        "src/v2/App.tsx",
-        "src/v2/runAdapter.ts",
-        "tests/build-loop.test.ts"
+        "docs/v14/screenshots/a10-stub-run-1440x900.png",
+        "docs/v14/screenshots/a10-stub-run-375x812.png",
+        "tests/v14-a10-stub-run.test.ts"
       ],
       "testIds": [
-        "tests/build-loop.test.ts",
-        "tests/v14-local-preview-proof.test.ts",
-        "tests/desktop.test.ts",
-        "tests/export.test.ts"
+        "tests/v14-a10-stub-run.test.ts"
       ],
       "screenshotIds": [
-        "docs/v14/screenshots/a15-build-1440x900.png",
-        "docs/v14/screenshots/a15-delta-1440x900.png"
+        "a10-stub-run-1440x900.png",
+        "a10-stub-run-375x812.png"
       ],
-      "blocker": "No live run and browser demo cannot open a real project folder; local-preview labels only. Stronger local-preview proof added at 404fbae (docs/v14/LOCAL-PREVIEW-PROOF.md); live proof still missing.",
+      "blocker": "No live run or real project folder; local demo/label/percentage proof at 404fbae; labelled stub-run screenshots at 1440/375 (orchestrator/stages, percent boxes, plain log, checkpoint, auto/manual, blocked/decision) added R6; A10 stays PARTIAL.",
       "lane": "D",
-      "lastEvidenceCommit": "404fbae"
+      "lastEvidenceCommit": "pending R6 A10 commit"
     },
     {
       "rowId": "V14-A12",
@@ -243,21 +243,21 @@
     }
   ],
   "closedRows": [
-    "V14-A03 PASS f75e9e5 — exact 9 questions, collapsed specifics; tests/v14-a03-questions.test.ts 4/4, lane-b-flow; screenshots swarm-r4 a03 1440/375 + A15 1440/768/375; verifier R4 addendum OK.",
-    "V14-A04 PASS f2cdaca — readback skipped look/conflicts/editable assumptions/re-rank/re-lint/clarify cap 3; tests/v14-a04-readback.test.ts 4/4; screenshots a04 1440/375 + A15.",
-    "V14-A05 PASS 3ca6b6b — clarity board 9 groups, budgets 6/8/9, actions, refs, specimens, palette, material; tests/v14-a05-clarity.test.ts 4/4; screenshots a05 1440/375 + A15.",
-    "V14-A06 PASS 9941937 — plan stream edit delta, Write spec, Copy prompt, primary Export, collapsed Pro tweaks; tests/v14-a06-plan.test.ts 3/3; screenshots a06 1440/375 + A15.",
-    "V14-A07 PASS (R3) — prompt compiles >12k chars with PRD, developer prompt, tokens, references, anti-slop, acceptance; tests/v14-a07-prompt.test.ts.",
-    "V14-A08 PASS with disclosed live-vision limit (R3) — five PNGs, manifest, REFERENCES.md, vision-first/unavailable text; tests/v14-a08-reference-pack.test.ts.",
-    "V14-A11 PASS with disclosed local-preview limit e3a0251 — iteration dump/chips/Now-Next-Later/before-after/Keep/Send back/Undo/history; tests/v14-a11-iteration.test.ts 3/3; screenshots a11 1440/375 + A15.",
-    "V14-A14 PASS (contrast limit lifted) adcec70/fd34a67 — check:contrast exit 0 (legacy 22 screens min 4.63:1 + V14 20 screens min 4.87:1); typecheck/lint/build/full suite 80/642 green; chromium 8/8, firefox 8/8; webkit partial (VM shim); e2e command does not pass WebKit in this VM.",
-    "V14-A15 PASS with disclosed automated limit cea2024/adcec70 — 30 screenshots (10 screens x 1440/768/375), focus-visible/reduced-motion, aria/alt, 150% text scaling probe, real Chromium/Firefox e2e; no human pixel-overlap audit.",
-    "V14-A16 PASS with disclosed VM limit (R3) — secret scan, no destructive git, project scope, snapshot/Undo/stop tests; tests/v14-a16-security.test.ts.",
-    "R2-01 PARTIAL — carried; exact gap unchanged until live/window proof.",
-    "S2-21 PARTIAL — Slice 6 fail-first base-tree/disclosure only; expanded fields retrofitted.",
-    "D2-11 PARTIAL — requires R2-01 partial; do not rename pass.",
-    "D2-05 PASS with disclosed seed limit — RULING-D2-05-SEED.md; tests/r4-d2-05-identity.test.ts 2/2; fallback non-palette values seed from starting suggestion but no canonical stylePackId.",
-    "V14-A01 PASS with disclosed virtual-display limit ea288fc — real Electron 45.8.2 window via VORTEX_DESKTOP_HEADLESS=1 headless ozone + CDP audit (Home, V mark rgb(139,92,246), Start, no localhost/terminal); screenshots docs/v14/screenshots/a01-window-{1440x900,768x900}.png; tests/v14-a01-window-proof.test.ts + desktop 6/6; Windows Tauri/NSIS still Jatin-side."
+    "V14-A03 PASS f75e9e5 \u2014 exact 9 questions, collapsed specifics; tests/v14-a03-questions.test.ts 4/4, lane-b-flow; screenshots swarm-r4 a03 1440/375 + A15 1440/768/375; verifier R4 addendum OK.",
+    "V14-A04 PASS f2cdaca \u2014 readback skipped look/conflicts/editable assumptions/re-rank/re-lint/clarify cap 3; tests/v14-a04-readback.test.ts 4/4; screenshots a04 1440/375 + A15.",
+    "V14-A05 PASS 3ca6b6b \u2014 clarity board 9 groups, budgets 6/8/9, actions, refs, specimens, palette, material; tests/v14-a05-clarity.test.ts 4/4; screenshots a05 1440/375 + A15.",
+    "V14-A06 PASS 9941937 \u2014 plan stream edit delta, Write spec, Copy prompt, primary Export, collapsed Pro tweaks; tests/v14-a06-plan.test.ts 3/3; screenshots a06 1440/375 + A15.",
+    "V14-A07 PASS (R3) \u2014 prompt compiles >12k chars with PRD, developer prompt, tokens, references, anti-slop, acceptance; tests/v14-a07-prompt.test.ts.",
+    "V14-A08 PASS with disclosed live-vision limit (R3) \u2014 five PNGs, manifest, REFERENCES.md, vision-first/unavailable text; tests/v14-a08-reference-pack.test.ts.",
+    "V14-A11 PASS with disclosed local-preview limit e3a0251 \u2014 iteration dump/chips/Now-Next-Later/before-after/Keep/Send back/Undo/history; tests/v14-a11-iteration.test.ts 3/3; screenshots a11 1440/375 + A15.",
+    "V14-A14 PASS (contrast limit lifted) adcec70/fd34a67 \u2014 check:contrast exit 0 (legacy 22 screens min 4.63:1 + V14 20 screens min 4.87:1); typecheck/lint/build/full suite 80/642 green; chromium 8/8, firefox 8/8; webkit partial (VM shim); e2e command does not pass WebKit in this VM.",
+    "V14-A15 PASS with disclosed automated limit cea2024/adcec70 \u2014 30 screenshots (10 screens x 1440/768/375), focus-visible/reduced-motion, aria/alt, 150% text scaling probe, real Chromium/Firefox e2e; no human pixel-overlap audit.",
+    "V14-A16 PASS with disclosed VM limit (R3) \u2014 secret scan, no destructive git, project scope, snapshot/Undo/stop tests; tests/v14-a16-security.test.ts.",
+    "R2-01 PARTIAL \u2014 carried; exact gap unchanged until live/window proof.",
+    "S2-21 PARTIAL \u2014 Slice 6 fail-first base-tree/disclosure only; expanded fields retrofitted.",
+    "D2-11 PARTIAL \u2014 requires R2-01 partial; do not rename pass.",
+    "D2-05 PASS with disclosed seed limit \u2014 RULING-D2-05-SEED.md; tests/r4-d2-05-identity.test.ts 2/2; fallback non-palette values seed from starting suggestion but no canonical stylePackId.",
+    "V14-A01 PASS with disclosed virtual-display limit ea288fc \u2014 real Electron 45.8.2 window via VORTEX_DESKTOP_HEADLESS=1 headless ozone + CDP audit (Home, V mark rgb(139,92,246), Start, no localhost/terminal); screenshots docs/v14/screenshots/a01-window-{1440x900,768x900}.png; tests/v14-a01-window-proof.test.ts + desktop 6/6; Windows Tauri/NSIS still Jatin-side."
   ],
   "settledDecisions": [
     "Current V14 UI entry is src/v2/main.tsx -> Slice2App.tsx; screens route via ?screen=<name>&demo=1. Legacy v3 App.tsx remains at src/App.tsx and is not the V14 shell.",
@@ -641,7 +641,8 @@
       "docs/design-library/R5-BROWSER-CONTRAST.md",
       "docs/v14/LOCAL-PREVIEW-PROOF.md",
       "docs/design-library/A01-WINDOW-PROOF.md"
-    ]
+    ],
+    "r6A10StubRun": "docs/v14/screenshots/a10-stub-run-1440x900.png; docs/v14/screenshots/a10-stub-run-375x812.png; docs/v14/A10-STUB-RUN.md; no live run, A10 stays PARTIAL"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",

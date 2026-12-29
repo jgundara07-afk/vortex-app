@@ -1,0 +1,63 @@
+/* R6 A10 stub-run evidence screen. Design-library tokens only; dark ground, flat cards, one accent. */
+.a10-run { display: grid; gap: 14px; padding: 20px 22px; max-width: 1180px; margin: 0 auto; }
+.a10-demo { margin: 0; padding: 8px 12px; border: 1px solid var(--s0-line-strong); border-radius: 6px; color: var(--v2-ink); background: var(--s0-raised); font: 600 12.5px/1.4 var(--v2-sans); }
+.a10-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.a10-head .s0-h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.a10-score { display: flex; gap: 10px; }
+.a10-box { display: grid; gap: 2px; min-width: 132px; padding: 10px 12px; border: 1px solid var(--s0-line); border-radius: 8px; background: var(--s0-raised); }
+.a10-box--done { border-color: var(--s0-accent); }
+.a10-box strong { font: 700 24px/1 var(--v2-sans); color: var(--v2-ink); }
+.a10-box span { font: 500 11.5px/1.3 var(--v2-mono); color: var(--v2-soft); }
+.a10-stages { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--s0-line); border-radius: 8px; background: var(--s0-raised); }
+.a10-stages ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.a10-stage { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--s0-line); border-radius: 6px; background: var(--s0-card); }
+.a10-stage strong { color: var(--v2-ink); font: 600 13.5px/1.2 var(--v2-sans); }
+.a10-stage span { color: var(--v2-soft); font: 500 11.5px/1.3 var(--v2-sans); }
+.a10-stage em { color: var(--v2-soft); font: 600 10px/1.2 var(--v2-mono); font-style: normal; letter-spacing: .04em; }
+.a10-stage.is-active { border-color: var(--s0-accent); }
+.a10-stage.is-done em { color: var(--s0-accent); }
+.a10-stage.is-waiting em { color: var(--v2-ink); }
+.a10-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 12px; align-items: start; }
+.a10-side { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+.a10-panel { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--s0-line); border-radius: 8px; background: var(--s0-raised); }
+.a10-panel strong { color: var(--v2-ink); font: 600 14px/1.3 var(--v2-sans); }
+.a10-panel p { margin: 0; color: var(--v2-soft); font: 400 12.5px/1.45 var(--v2-sans); }
+.a10-checkpoint { border-color: var(--s0-accent); }
+.a10-log { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.a10-log li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; }
+.a10-log span { color: var(--v2-soft); font: 500 11px/1.5 var(--v2-mono); }
+.a10-log p { margin: 0; color: var(--v2-ink); font: 400 12.5px/1.45 var(--v2-sans); }
+.a10-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.a10-actions .s0-btn { min-height: 34px; padding: 0 12px; }
+.a10-toggle { display: flex; gap: 8px; }
+.a10-toggle .s0-btn { min-height: 34px; padding: 0 14px; }
+@media (max-width: 760px) {
+  .a10-run { padding: 3px 10px; gap: 4px; }
+  .a10-demo { padding: 4px 7px; font-size: 10.5px; line-height: 1.3; }
+  .a10-head { gap: 4px; align-items: flex-start; flex-wrap: wrap; }
+  .a10-head .s0-meta { font-size: 9px; }
+  .a10-head .s0-h2 { font-size: 18px; }
+  .a10-score { gap: 4px; width: 100%; }
+  .a10-box { flex: 1; min-width: 0; padding: 4px 6px; }
+  .a10-box strong { font-size: 16px; }
+  .a10-box span { font-size: 9px; line-height: 1.2; }
+  .a10-stages { padding: 5px 6px; gap: 4px; }
+  .a10-stages ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+  .a10-stage { padding: 4px 3px; gap: 1px; }
+  .a10-stage strong { font-size: 10.5px; }
+  .a10-stage span { display: none; }
+  .a10-stage em { font-size: 8px; }
+  .a10-grid { grid-template-columns: 1fr; gap: 6px; }
+  .a10-side { grid-template-columns: 1fr 1fr; gap: 5px; }
+  .a10-panel { padding: 5px 6px; gap: 3px; }
+  .a10-panel .s0-meta { font-size: 9px; }
+  .a10-panel strong { font-size: 11px; line-height: 1.25; }
+  .a10-panel p { font-size: 10px; line-height: 1.28; }
+  .a10-log { gap: 1px; }
+  .a10-log li { grid-template-columns: 16px 1fr; gap: 4px; }
+  .a10-log li:nth-child(n+6) { display: none; }
+  .a10-log span { font-size: 9px; line-height: 1.3; }
+  .a10-log p { font-size: 10px; line-height: 1.3; }
+  .a10-actions { gap: 4px; }
+  .a10-actions .s0-btn, .a10-toggle .s0-btn { min-height: 28px; font-size: 10px; padding: 0 7px; }
+}

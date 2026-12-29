@@ -46,7 +46,8 @@
     "design:manifest": "node --experimental-strip-types scripts/design-library-manifest.mjs",
     "shots:v5": "node scripts/v5-shots.mjs",
     "shots:simplify": "node scripts/simplify-shots.mjs",
-    "desktop:dist:win": "node scripts/make-icons.mjs && electron-builder --win nsis --config desktop/electron/electron-builder.yml"
+    "desktop:dist:win": "node scripts/make-icons.mjs && electron-builder --win nsis --config desktop/electron/electron-builder.yml",
+    "shots:a10": "node scripts/a10-stub-shots.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.4",

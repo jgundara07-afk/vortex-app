@@ -5,83 +5,185 @@
     {
       "id": "turn-speed-infra",
       "kind": "test",
-      "lanes": ["G"],
+      "lanes": [
+        "G"
+      ],
       "files": "scripts/cache-lib.mjs,scripts/cached-test.mjs,scripts/cached-screenshot.mjs,scripts/lane-cache.mjs,scripts/gen-row-packet.mjs,scripts/gen-verifier-packet.mjs,scripts/gen-receipt.mjs,docs/context/TURN-CONTEXT.json,docs/context/TURN-CONTEXT.md,docs/context/QUARANTINE.json,docs/context/LANE-CACHE.json",
       "tests": "tests/turn-speed-infra.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/turn-speed-infra.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/turn-speed-infra.test.ts"
+      ]
     },
     {
       "id": "local-preview-a02-a09-a10",
       "kind": "test",
-      "lanes": ["F", "D"],
+      "lanes": [
+        "F",
+        "D"
+      ],
       "files": "src/v13/adapters.ts,src/engine/loop.ts,src/v2/run.ts,src/v2/runAdapter.ts,src/v2/BuildFlow.tsx,src/v2/App.tsx,src/v2/Slice4Flow.tsx,src/v14/V14StubRun.tsx,src/v2/Slice2App.tsx",
       "tests": "tests/v14-local-preview-proof.test.ts",
       "row": "R6-A10-STUB",
-      "command": ["npx", "vitest", "run", "tests/v14-local-preview-proof.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/v14-local-preview-proof.test.ts"
+      ]
     },
     {
       "id": "build-loop",
       "kind": "test",
-      "lanes": ["F", "D"],
+      "lanes": [
+        "F",
+        "D"
+      ],
       "files": "src/engine/loop.ts,src/v2/run.ts,src/v13/adapters.ts,src/desktop/project.ts,src/desktop/snapshot.ts,src/desktop/runner.ts,src/desktop/index.ts,src/desktop.ts",
       "tests": "tests/build-loop.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/build-loop.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/build-loop.test.ts"
+      ]
     },
     {
       "id": "desktop",
       "kind": "test",
-      "lanes": ["A", "F"],
+      "lanes": [
+        "A",
+        "F"
+      ],
       "files": "src/v2/desktop.ts,src/v2/runAdapter.ts,src/v2/DesktopShell.tsx,desktop/electron/main.cjs,bin/cli-src.mjs,bin/vortex.mjs",
       "tests": "tests/desktop.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/desktop.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/desktop.test.ts"
+      ]
     },
     {
       "id": "a01-window-proof",
       "kind": "test",
-      "lanes": ["A"],
+      "lanes": [
+        "A"
+      ],
       "files": "scripts/a01-electron-proof.mjs,desktop/electron/main.cjs,bin/cli-src.mjs,tests/v14-a01-window-proof.test.ts,docs/design-library/A01-WINDOW-PROOF.md",
       "tests": "tests/v14-a01-window-proof.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/v14-a01-window-proof.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/v14-a01-window-proof.test.ts"
+      ]
     },
     {
       "id": "questions-b",
       "kind": "test",
-      "lanes": ["B"],
+      "lanes": [
+        "B"
+      ],
       "files": "src/v14/v14Questions.ts,src/v14/V14SpecificsDetails.tsx,src/v14/v14Readback.tsx,src/v2/Slice2App.tsx",
       "tests": "tests/v14-a03-questions.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/v14-a03-questions.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/v14-a03-questions.test.ts"
+      ]
     },
     {
       "id": "plan-c",
       "kind": "test",
-      "lanes": ["C"],
+      "lanes": [
+        "C"
+      ],
       "files": "src/v14/v14Plan.ts,src/v14/V14Plan.tsx,src/v14/r4-plan.css,src/compiler/index.ts",
       "tests": "tests/v14-a06-plan.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/v14-a06-plan.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/v14-a06-plan.test.ts"
+      ]
     },
     {
       "id": "iteration-e",
       "kind": "test",
-      "lanes": ["E"],
+      "lanes": [
+        "E"
+      ],
       "files": "src/v14/V14Iteration.tsx,src/v14/v14Iteration.ts,src/v2/Slice2App.tsx",
       "tests": "tests/v14-a11-iteration.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/v14-a11-iteration.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/v14-a11-iteration.test.ts"
+      ]
     },
     {
       "id": "export-prompt",
       "kind": "test",
-      "lanes": ["G"],
+      "lanes": [
+        "G"
+      ],
       "files": "src/compiler/index.ts,src/v14/v14Plan.ts,src/v2/BuildFlow.tsx,src/v13/core.ts",
       "tests": "tests/export.test.ts",
       "row": "R6-SPEED-CACHE",
-      "command": ["npx", "vitest", "run", "tests/export.test.ts"]
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/export.test.ts"
+      ]
+    },
+    {
+      "id": "a10-stub-run-1440",
+      "kind": "screenshot",
+      "lanes": [
+        "D"
+      ],
+      "route": "/?screen=stub-run&demo=1&idea=a%20private%20galaxy%20music%20library",
+      "viewport": "1440x900",
+      "fixture": "galaxy-music-library",
+      "state": "stub-run-checkpoint-auto",
+      "file": "docs/v14/screenshots/a10-stub-run-1440x900.png",
+      "requirement": "V14-A10",
+      "sources": "src/v14/V14StubRun.tsx,src/v14/v14StubRunData.ts,src/v14/r6-stubrun.css,src/v2/Slice2App.tsx,src/v2/v2.css,src/v2/desktop.css,src/v2/slice2.css,src/v2/slice3.css,src/v2/slice4.css,src/v2/slice5.css,src/v2/slice6.css,src/v2/slice0.css,src/styles/index.css,src/styles/v3.css,index.html,public/fonts/fonts.css",
+      "fonts": "public/fonts",
+      "browser-version": "Chromium 147",
+      "device-scale": 1,
+      "reduced-motion": "no-preference"
+    },
+    {
+      "id": "a10-stub-run-375",
+      "kind": "screenshot",
+      "lanes": [
+        "D"
+      ],
+      "route": "/?screen=stub-run&demo=1&idea=a%20private%20galaxy%20music%20library",
+      "viewport": "375x812",
+      "fixture": "galaxy-music-library",
+      "state": "stub-run-checkpoint-auto",
+      "file": "docs/v14/screenshots/a10-stub-run-375x812.png",
+      "requirement": "V14-A10",
+      "sources": "src/v14/V14StubRun.tsx,src/v14/v14StubRunData.ts,src/v14/r6-stubrun.css,src/v2/Slice2App.tsx,src/v2/v2.css,src/v2/desktop.css,src/v2/slice2.css,src/v2/slice3.css,src/v2/slice4.css,src/v2/slice5.css,src/v2/slice6.css,src/v2/slice0.css,src/styles/index.css,src/styles/v3.css,index.html,public/fonts/fonts.css",
+      "fonts": "public/fonts",
+      "browser-version": "Chromium 147",
+      "device-scale": 1,
+      "reduced-motion": "no-preference"
     }
   ]
 }

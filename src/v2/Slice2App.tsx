@@ -34,6 +34,7 @@ import type { AppShot } from './annotate.ts';
 import { CATALOG } from '../v3/catalog.ts';
 import { readDesktopContext } from './desktop.ts';
 import BuildFlow, { type BuildScreen, type CompiledBundle } from './BuildFlow.tsx';
+import V14StubRun from '../v14/V14StubRun.tsx';
 import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
 import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections, proAxesFor } from '../compiler/index.ts';
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
@@ -62,8 +63,8 @@ type Screen =
   | 'home' | 'settings'
   | 'idea' | 'question' | 'readback' | 'clarity' | 'look' | 'library' | 'font' | 'colour' | 'material' | 'taste'
   | 'plan' | 'build' | 'progress' | 'stopped' | 'checkpoint' | 'sendback' | 'undo' | 'history' | 'export' | 'finished'
-  | 'design' | 'ending' | 'nextmoves' | 'dump' | 'parts' | 'delta' | 'sent' | 'editcheckpoint' | 'editundo' | 'edithistory' | 'iteration';
-const SCREENS: Screen[] = ['home', 'settings', 'idea', 'question', 'readback', 'clarity', 'look', 'library', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory', 'iteration'];
+  | 'design' | 'ending' | 'nextmoves' | 'dump' | 'parts' | 'delta' | 'sent' | 'editcheckpoint' | 'editundo' | 'edithistory' | 'iteration' | 'stub-run';
+const SCREENS: Screen[] = ['home', 'settings', 'idea', 'question', 'readback', 'clarity', 'look', 'library', 'font', 'colour', 'material', 'taste', 'plan', 'build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory', 'iteration', 'stub-run'];
 const BUILD_SCREENS: Screen[] = ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design'];
 const SLICE4_SCREENS: Screen[] = ['ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 
@@ -79,11 +80,11 @@ const STEP_GROUPS: Array<{ label: string; screens: Screen[]; go: Screen }> = [
   { label: 'Review', screens: ['readback'], go: 'readback' },
   { label: 'Design', screens: ['look', 'library'], go: 'look' },
   { label: 'Plan', screens: ['plan'], go: 'plan' },
-  { label: 'Build', screens: ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory', 'iteration'], go: 'build' },
+  { label: 'Build', screens: ['build', 'progress', 'stopped', 'checkpoint', 'sendback', 'undo', 'history', 'export', 'finished', 'design', 'ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory', 'iteration', 'stub-run'], go: 'build' },
 ];
 
 const BACK_MAP: Partial<Record<Screen, Screen>> = {
-  question: 'idea', readback: 'question', clarity: 'readback', look: 'readback', library: 'look', plan: 'look', build: 'plan',
+  question: 'idea', readback: 'question', clarity: 'readback', look: 'readback', library: 'look', plan: 'look', build: 'plan', 'stub-run': 'build',
   progress: 'build', stopped: 'build', checkpoint: 'build', sendback: 'checkpoint', undo: 'checkpoint',
   history: 'checkpoint', export: 'history', finished: 'checkpoint', design: 'plan', iteration: 'plan',
   ending: 'finished', nextmoves: 'ending', dump: 'ending', parts: 'dump', delta: 'parts', sent: 'delta',
@@ -1539,6 +1540,8 @@ export default function Slice2App() {
             {screen === 'iteration' && (
               <V14Iteration onBack={() => go('plan')} />
             )}
+
+            {screen === 'stub-run' && <V14StubRun />}
 
             {BUILD_SCREENS.includes(screen) && screen !== 'design' && (
               <BuildFlow

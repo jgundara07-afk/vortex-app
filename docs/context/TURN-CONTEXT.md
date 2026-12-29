@@ -16,7 +16,7 @@ Machine-readable source: `docs/context/TURN-CONTEXT.json` (schema 1). Workers st
 |---|---|---|---|---|---|
 | V14-A02 | PARTIAL | F | 1 row; 4 host adapters local preview | No live host slash in VM; local adapter/fallback proof at `404fbae` | `404fbae` |
 | V14-A09 | PARTIAL | F | 1 row; live OpenCode turn unreachable | No live turn/checkpoint/cost cap/SENT proof; local stub/cancel/scope proof at `404fbae` | `404fbae` |
-| V14-A10 | PARTIAL | D | 1 row; live run unreachable | No live run or project folder; local demo/label/percentage proof at `404fbae` | `404fbae` |
+| V14-A10 | PARTIAL | D | 1 row; live run unreachable | No live run or project folder; local proof at `404fbae`; labelled stub-run screenshots at 1440/375 added R6; A10 stays PARTIAL | R6 A10 commit |
 | V14-A12 | PARTIAL | F | 1 row; 2 deltas not run on real Galaxy | No exported CLI turn changed Galaxy | `a6a9434` |
 | V14-A13 | PARTIAL | F | 1 row; Windows install proof | No Windows/PowerShell/NSIS/Tauri proof | `a6a9434` |
 
