@@ -54,6 +54,8 @@ function downloadJson(session: Session): void {
 
 export default function App() {
   const [session, setSession] = useState<Session>(() => loadSession());
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [changeOpen, setChangeOpen] = useState(false);
   const [sessionOpen, setSessionOpen] = useState(false);
@@ -86,20 +88,22 @@ export default function App() {
   /** Every user change goes through here so Undo can step back. Typing bursts merge into one undo step. */
   const applySession = useCallback(
     (next: Session) => {
-      if (next === session) return;
+      const current = sessionRef.current;
+      if (next === current) return;
       const now = Date.now();
       const typing =
-        session.step === 'dump' &&
+        current.step === 'dump' &&
         next.step === 'dump' &&
-        next.functions === session.functions &&
-        (next.raw !== session.raw || JSON.stringify(next.brief) !== JSON.stringify(session.brief));
+        next.functions === current.functions &&
+        (next.raw !== current.raw || JSON.stringify(next.brief) !== JSON.stringify(current.brief));
       if (!(typing && now - lastPush.current < 1000)) {
-        setPast((stack) => [...stack.slice(-29), session]);
+        setPast((stack) => [...stack.slice(-29), current]);
       }
       lastPush.current = now;
+      sessionRef.current = next;
       setSession(next);
     },
-    [session],
+    [],
   );
 
   const undo = useCallback(() => {
@@ -138,35 +142,36 @@ export default function App() {
       }
       if (mod && event.key === 'Enter' && !event.defaultPrevented) {
         event.preventDefault();
-        if (session.step === 'dump') {
-          const hasBrief = Boolean(session.brief.name || session.brief.problem || session.brief.users || session.brief.goal);
-          if (hasBrief && briefComplete(session.brief)) {
-            applySession(confirmExtraction(session));
-          } else if (session.raw.trim().length >= 8) {
-            applySession(extractDump(session));
+        const current = sessionRef.current;
+        if (current.step === 'dump') {
+          const hasBrief = Boolean(current.brief.name || current.brief.problem || current.brief.users || current.brief.goal);
+          if (hasBrief && briefComplete(current.brief)) {
+            applySession(confirmExtraction(current));
+          } else if (current.raw.trim().length >= 8) {
+            applySession(extractDump(current));
             notify('Idea read. Check the four lines, then press Ctrl+Enter again to continue.');
           } else {
             notify('Add a few more words so Vortex has something to read.');
           }
-        } else if (session.step === 'shape' && stepIsOpen(session, 'look')) {
-          applySession(goToStep(session, 'look'));
-        } else if (session.step === 'look') {
-          applySession(goToStep(session, 'decide'));
-        } else if (session.step === 'decide') {
-          if (stepIsOpen(session, 'ship')) {
-            applySession(goToStep(session, 'ship'));
+        } else if (current.step === 'shape' && stepIsOpen(current, 'look')) {
+          applySession(goToStep(current, 'look'));
+        } else if (current.step === 'look') {
+          applySession(goToStep(current, 'decide'));
+        } else if (current.step === 'decide') {
+          if (stepIsOpen(current, 'ship')) {
+            applySession(goToStep(current, 'ship'));
           } else if (evaluation.ask.some((f) => !f.resolved) || evaluation.probe.some((f) => !f.resolved)) {
-            applySession(acceptDefaults(session));
+            applySession(acceptDefaults(current));
             notify('Suggested answers filled in. Change any you like, then press Ctrl+Enter again to go to Ship.');
           } else {
             notify('Settle the conflict above, then press Ctrl+Enter again.');
           }
-        } else if (session.step === 'ship') {
+        } else if (current.step === 'ship') {
           void copyText(compiled.exports[session.build.tool]).then((ok) => {
             notify(ok ? `Copied prompt for ${TOOL_LABELS[session.build.tool]}. Paste it into your coding tool.` : 'Copy failed. Select the prompt text and copy it yourself.');
           });
-        } else if (session.step === 'loop') {
-          applySession(advanceLoop(session));
+        } else if (current.step === 'loop') {
+          applySession(advanceLoop(current));
         }
       }
     };

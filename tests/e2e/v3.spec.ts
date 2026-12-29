@@ -585,8 +585,12 @@ test('design law: tokens, fonts, no placeholder text, no gradients or blur, file
   expect(css).not.toMatch(/Inter/);
   const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
   expect(html).not.toContain('Inter');
-  expect(html).toContain('family=Archivo');
-  expect(html).toContain('family=IBM+Plex+Mono');
+  expect(html).toContain('./fonts/fonts.css');
+  expect(html).not.toContain('fonts.googleapis.com');
+  expect(html).not.toContain('fonts.gstatic.com');
+  const fontsCss = readFileSync(join(process.cwd(), 'public/fonts/fonts.css'), 'utf8');
+  expect(fontsCss).toContain("font-family: 'Archivo'");
+  expect(fontsCss).toContain("font-family: 'IBM Plex Mono'");
   expect(html).not.toContain('vortex.redesign.v1');
 
   // The idea box takes focus on load, so the first keypress starts typing. The skip link stays reachable.

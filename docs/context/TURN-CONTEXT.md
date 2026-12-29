@@ -76,7 +76,7 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 - Screens: `Slice2App.tsx`, `src/v14/v14Questions.ts`, `V14SpecificsDetails.tsx`, `v14Readback.tsx`, `v14Clarity.tsx`, `v14Plan.ts`, `V14Iteration.tsx`, `DirectionStudioPanel.tsx`, `BuildFlow.tsx`, `Slice4Flow.tsx`.
 - Compiler/library: `src/compiler/index.ts`, `directions.ts`, `src/designLibrary/slice3References.ts`, `slice4Palettes.ts`, `slice5Directions.ts`, `slice6Library.ts`, `src/v13/core.ts`.
 - Routes: `/?screen=<home|idea|question|readback|clarity|look|plan|iteration|build|delta>&demo=1&idea=...` (see JSON `repoMap.screenshotRoutes`).
-- Tests: focused `npx vitest run tests/<file>.test.ts` (~1s); full `npx vitest run` **80 files / 642 tests** (~70s R5); `npm run typecheck` (~4s); `npm run lint` (~10s); `npm run build` (~10s). Browser: `npm run check:contrast` exit 0 (~30s, both audits), Chromium e2e 8/8 (~50s), Firefox e2e 8/8 (~2.1m), WebKit partial under VM shim; `npm run proof:a01` real Electron headless window.
+- Tests: focused `npx vitest run tests/<file>.test.ts` (~1s); full `npx vitest run` **80 files / 642 tests** (~70s R5); `npm run typecheck` (~4s); `npm run lint` (~10s); `npm run build` (~10s). Browser: `npm run check:contrast` exit 0 (~30s, both audits), all-engine `npm run test:e2e` 24/24 exit 0 (~3.0m; Chromium, Firefox, WebKit), fonts bundled locally; `npm run proof:a01` real Electron headless window.
 - Oracles: slice3 38/38, slice4 31/31, slice5 23/23, slice6 20/20; blind 200/200; manifest 728 raw / 679/679 / refs 200/200; pixel 72/72; R4 screenshots 12/12. Run through `incremental-oracle.mjs` for cache/scope; measurements in R5 receipt.
 
 ## Evidence index
@@ -85,6 +85,7 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 - Acceptance/report: `docs/v14/V14-ACCEPTANCE.md`, `docs/REPORT-V14.md`.
 - Manifest/oracles: `docs/design-library/count-manifest.json`, `swarm-r4-screenshots-oracle.json`, `r3-pixel-contrast-oracle.json`; R5 tests 80/642, lint 0, typecheck 0, build 0; contrast audits PASS; Chromium/Firefox e2e 8/8 each; WebKit partial/VM shim; A01 window proof and local-preview proof added.
 - Partial reasons are kept in `TURN-CONTEXT.json.evidenceIndex.partialReasons`; no compressed row hides debt.
+- R6: A10 labelled stub-run evidence at 1440/375 (A10 stays PARTIAL); full all-engine e2e exit 0; local fonts; speed lane cache manifest + pre-warm.
 
 ## Worker startup contract
 

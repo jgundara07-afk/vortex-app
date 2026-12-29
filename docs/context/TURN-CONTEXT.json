@@ -271,7 +271,8 @@
     "Verifier lane V runs concurrently from the first row evidence packet, is never a builder on rows it verifies, gets no builder reasoning or pass claims, and issues repair rows at top priority without halting other lanes. Same row failing twice needs root-cause note and different approach.",
     "Row commits are single-row small commits with context packet update; shared files have a named integrator (orchestrator) and merge order. No multi-slice commits.",
     "Vault rules: pull before write, commit as agent(Freebuff): what changed, never move/rename/delete folders, append dated updates, no secrets.",
-    "R6 speed targets: lane tests/screenshots default to cached wrappers with pre-warm at lane start; Lane V starts from the first row evidence packet; full npm run test:e2e must exit 0 across Chromium, Firefox and WebKit; fonts bundle locally."
+    "R6 speed targets: lane tests/screenshots default to cached wrappers with pre-warm at lane start; Lane V starts from the first row evidence packet; full npm run test:e2e must exit 0 across Chromium, Firefox and WebKit; fonts bundle locally.",
+    "R6 e2e: npm run test:e2e exits 0 across all three engines (24/24) using bundled local fonts and staged /tmp/pwlibs WebKit libraries; no engine quarantine needed."
   ],
   "lanes": [
     {
@@ -493,7 +494,8 @@
         "measuredRuntime": "real Electron window headless ozone; writes 1440x900/768x900 screenshots"
       },
       "npm run lane:start -- --lane G (pre-warm keys at lane start)",
-      "npm run lane:check -- --lane G --min-rate 0.6 (warm reuse + real keys)"
+      "npm run lane:check -- --lane G --min-rate 0.6 (warm reuse + real keys)",
+      "npm run test:e2e (all 3 engines, 24 tests ~3.0m, exit 0 R6)"
     ],
     "oracleCommands": [
       {
@@ -616,7 +618,8 @@
       "WebKit e2e flaky/blocked by VM EGL/TLS shim",
       "npm run check:contrast (~30s both audits)",
       "incremental oracle cold run/--probe (~45s under lane load)"
-    ]
+    ],
+    "runtimes": {}
   },
   "evidenceIndex": {
     "latestCheckpoint": "docs/design-library/SWARM-CHECKPOINT-R5.md",
@@ -642,7 +645,8 @@
       "docs/v14/LOCAL-PREVIEW-PROOF.md",
       "docs/design-library/A01-WINDOW-PROOF.md"
     ],
-    "r6A10StubRun": "docs/v14/screenshots/a10-stub-run-1440x900.png; docs/v14/screenshots/a10-stub-run-375x812.png; docs/v14/A10-STUB-RUN.md; no live run, A10 stays PARTIAL"
+    "r6A10StubRun": "docs/v14/screenshots/a10-stub-run-1440x900.png; docs/v14/screenshots/a10-stub-run-375x812.png; docs/v14/A10-STUB-RUN.md; no live run, A10 stays PARTIAL",
+    "r6FullE2E": "npm run test:e2e exit 0: 24 passed (Chromium 8/8, Firefox 8/8, WebKit 8/8); fonts bundled under public/fonts; WebKit VM libs staged in /tmp/pwlibs; Firefox keyboard race fixed in src/App.tsx; docs/v14/R6-E2E-FONTS.md"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
