@@ -73,7 +73,8 @@ check('undo restores the prior DesignGraph snapshot', stateHash(undo) === stateH
 const reset = resetToRecommended(afterRegen);
 check('reset returns to the recommended direction', reset.selectedPackId === base.selectedPackId && reset.locks.length === 0 && reset.overrides && Object.keys(reset.overrides).length === 0);
 const accepted = acceptAll(base);
-check('accept-all auto-fills every category and goes to plan compile patch', accepted.accepted && accepted.autoFilled.length === DIRECTION_CATEGORIES.length && Boolean(directionCompilePatch(accepted).stylePackId), `${accepted.autoFilled.length} categories`);
+const acceptedPatch = directionCompilePatch(accepted);
+check('accept-all auto-fills every category and goes to plan compile patch', accepted.accepted && accepted.autoFilled.length === DIRECTION_CATEGORIES.length && (Boolean(acceptedPatch.stylePackId) || (acceptedPatch.customComposition.novelComposition && Boolean(acceptedPatch.customComposition.composedBase))), `${accepted.autoFilled.length} categories; ${acceptedPatch.stylePackId ? 'preset patch' : 'novel composed base'}`);
 const changed = changeOneCategory(base, 'typography', DIRECTION_CATEGORIES.includes('typography') ? 'typography:technical-mono' : 'x');
 check('change one category changes only that category', changed.overrides.typography !== undefined && JSON.stringify({ ...changed.overrides, typography: undefined }) === JSON.stringify({ ...base.overrides, typography: undefined }));
 const saved = saveCustomAesthetic(base, 'Oracle custom', 1);

@@ -1,7 +1,7 @@
 // Slice 5 direction studio: visual Safe/Bold/Wild previews on named product archetypes,
 // full direction controls, beginner Accept-all path and section 16 custom composition UI.
 // Built from Vortex rules. No model lane ran.
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import {
   DIRECTION_CATEGORIES,
   acceptAll,
@@ -200,6 +200,22 @@ export default function DirectionStudioPanel({
     setStudio(next);
   }
 
+  // Keyboard navigation: arrow keys move between enabled toolbar controls; native buttons keep Enter/Space.
+  function onToolbarKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+    if (!keys.includes(event.key)) return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+    if (!buttons.length) return;
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') nextIndex = index < 0 ? 0 : (index + 1) % buttons.length;
+    if (event.key === 'ArrowLeft') nextIndex = index <= 0 ? buttons.length - 1 : index - 1;
+    if (event.key === 'Home') nextIndex = 0;
+    if (event.key === 'End') nextIndex = buttons.length - 1;
+    event.preventDefault();
+    buttons[nextIndex].focus();
+  }
+
   function applyToBuild(state: DirectionStudioState, accept: boolean) {
     const patch = directionCompilePatch(state);
     onApplyDirection?.(patch, accept);
@@ -254,7 +270,7 @@ export default function DirectionStudioPanel({
         </div>
       </div>
 
-      <div className="s5-toolbar" role="toolbar" aria-label="Direction controls">
+      <div className="s5-toolbar" role="toolbar" aria-label="Direction controls" onKeyDown={onToolbarKeyDown}>
         <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="accept-all" onClick={() => { const next = acceptAll(studio); update(next); applyToBuild(next, true); }}>Accept all</button>
         <button type="button" className={`s0-btn s0-btn--ghost s0-btn--sm${panelMode === 'compare' ? ' is-on' : ''}`} data-testid="compare-toggle" aria-pressed={panelMode === 'compare'} onClick={() => { setPanelMode(panelMode === 'compare' ? 'cards' : 'compare'); }}>Compare</button>
         <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="undo-direction" onClick={() => update(undoDirection(studio))} disabled={studio.history.length === 0}>Undo</button>

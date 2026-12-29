@@ -336,5 +336,144 @@
       "pageErrors": [],
       "overflowNegativeAt375": true
     }
+  },
+  "laneB": {
+    "branch": "lane/b",
+    "failFirst": "docs/design-library/fail-first-lane-b.txt",
+    "tests": {
+      "file": "tests/lane-b-flow.test.ts",
+      "added": 15,
+      "passed": 15,
+      "fullSuite": "58 files / 559 tests passed"
+    },
+    "screenshots": {
+      "reused": [
+        {
+          "name": "01-dump-entry",
+          "file": "docs/design-library/screenshots/slice5/desktop/01-dump-entry-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "1eb3667bbb61e4cb8fc8694fcd9fcdfedb9159a29c3be3f869f46eee8775652f"
+        },
+        {
+          "name": "02-signal-readback",
+          "file": "docs/design-library/screenshots/slice5/desktop/02-signal-readback-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "f84a19484d5db7d151f6e476f7df281b48835fc5984abcde35ca9fb9dec0c930"
+        },
+        {
+          "name": "03-three-directions",
+          "file": "docs/design-library/screenshots/slice5/desktop/03-three-directions-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "2910dd5dad4a941c186effe3a018daca382bdcac105da815b970ad02724650e5"
+        },
+        {
+          "name": "04-compare-view",
+          "file": "docs/design-library/screenshots/slice5/desktop/04-compare-view-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "9fab0115796b21ec9032f6421409dd4c8afa671553d335b81f6713a4eda1166f"
+        },
+        {
+          "name": "05-change-category-search",
+          "file": "docs/design-library/screenshots/slice5/desktop/05-change-category-search-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "0fc5794e6eac28d567b7d17213c1f7ba8287b02125bb989d3af50d8c5eddffb4"
+        },
+        {
+          "name": "06-mix-result",
+          "file": "docs/design-library/screenshots/slice5/desktop/06-mix-result-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "e68b86e33238f7d5a32c795665e17b82c359828a00c1ff834a25f06cbd172b63"
+        },
+        {
+          "name": "07-lock-reject",
+          "file": "docs/design-library/screenshots/slice5/desktop/07-lock-reject-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "2449cc570a52e8cf49bc1d6ad56d17618ea6acc15fc866bf806fb1fa6d2fbbdd"
+        },
+        {
+          "name": "08-more-less",
+          "file": "docs/design-library/screenshots/slice5/desktop/08-more-less-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "5d0adf471b01cfe127af870f247cd6f79e86848346778ce7033716f79d56c824"
+        },
+        {
+          "name": "09-accept-all-plan",
+          "file": "docs/design-library/screenshots/slice5/desktop/09-accept-all-plan-1440x900.png",
+          "viewport": "1440x900",
+          "sha256": "9cc4ff86e6da4a92641c394edb19b52da00b7d4b7bc061c15670b5baa3031f56"
+        },
+        {
+          "name": "01-dump-entry",
+          "file": "docs/design-library/screenshots/slice5/mobile/01-dump-entry-375x812.png",
+          "viewport": "375x812",
+          "sha256": "7d945d9e0f3a3b4f06195a5b7fa6c006355cbd029902067cff01512f457ee677"
+        },
+        {
+          "name": "02-signal-readback",
+          "file": "docs/design-library/screenshots/slice5/mobile/02-signal-readback-375x812.png",
+          "viewport": "375x812",
+          "sha256": "f792b4ff95c0ec86a9f8635e27bb32cf068b494f6ebd5c55944fdd9a94374223"
+        },
+        {
+          "name": "03-three-directions",
+          "file": "docs/design-library/screenshots/slice5/mobile/03-three-directions-375x812.png",
+          "viewport": "375x812",
+          "sha256": "ddd0e8ad8d72144031b0611daf40b5cb01d9e22a72320cb9f45f807f72188c11"
+        },
+        {
+          "name": "04-compare-view",
+          "file": "docs/design-library/screenshots/slice5/mobile/04-compare-view-375x812.png",
+          "viewport": "375x812",
+          "sha256": "ea523eb3e20ff28f8c27eac576c6fcbf27cbeaae6fbc287a1c092f791e8d3dc5"
+        },
+        {
+          "name": "05-change-category-search",
+          "file": "docs/design-library/screenshots/slice5/mobile/05-change-category-search-375x812.png",
+          "viewport": "375x812",
+          "sha256": "7ebad6eb9ae61067bf8bcdd7ad70adc25eec26b15245ef963da41643c19b5a8c"
+        },
+        {
+          "name": "06-mix-result",
+          "file": "docs/design-library/screenshots/slice5/mobile/06-mix-result-375x812.png",
+          "viewport": "375x812",
+          "sha256": "b5274eabe14e5eb303d48d63eca4cac6bfc6e1b7258038b9fdd656d0a205564c"
+        },
+        {
+          "name": "07-lock-reject",
+          "file": "docs/design-library/screenshots/slice5/mobile/07-lock-reject-375x812.png",
+          "viewport": "375x812",
+          "sha256": "456955bef21c4a6dc01c45c7d35265fb226d0bda9934bbccf8b3831cc767a5b6"
+        },
+        {
+          "name": "08-more-less",
+          "file": "docs/design-library/screenshots/slice5/mobile/08-more-less-375x812.png",
+          "viewport": "375x812",
+          "sha256": "99422796219ca317a157ba91ac0b7469b00658000171404325db7a42c5575bdf"
+        },
+        {
+          "name": "09-accept-all-plan",
+          "file": "docs/design-library/screenshots/slice5/mobile/09-accept-all-plan-375x812.png",
+          "viewport": "375x812",
+          "sha256": "4da72fb1ad0b644119359895e75e4d1b0c46ee64ca097a46fae86d5a56e8a88a"
+        }
+      ],
+      "uniqueHashes": 18,
+      "oracle": "SLICE5 ORACLE PASS 23/23",
+      "newCapture": {
+        "attempted": true,
+        "url": "http://127.0.0.1:3018/?screen=look&demo=1",
+        "result": "ERR_BLOCKED_BY_ADMINISTRATOR: preview browser blocks localhost dev server in lane worktree; shared public URL points to main worktree only",
+        "pageErrors": 0,
+        "overflow": false
+      }
+    },
+    "limits": [
+      "Composed base defaults still seed from the selected starting direction pack; packId/aestheticId are novel-composition and the starting pack is labelled closest suggestion only.",
+      "Browser UI simulation was covered by source/model contracts; live preview browser on lane worktree was blocked by administrator localhost policy."
+    ],
+    "commits": [
+      "73f84fb",
+      "85c430e"
+    ]
   }
 }

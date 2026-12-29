@@ -7,6 +7,7 @@ import type { CompileInput } from '../compiler/types.ts';
 import { STYLE_SPECS, buildStylePack } from '../compiler/packs/style/index.ts';
 import { buildPixel16Bit } from '../compiler/packs/style/pixel16bit.ts';
 import { buildAllCurrentOptions } from './current.ts';
+import { buildReferenceRecords } from './slice3References.ts';
 import type { DesignOption } from './schema.ts';
 
 export type DirectionTier = 'Safe' | 'Bold' | 'Wild';
@@ -509,7 +510,9 @@ export function visualPreviewModel(direction: DirectionModel): VisualPreviewMode
 /* ---------- section 16 grounding and state ---------- */
 
 function roleFields(role: string): string[] {
-  const r = role.toLowerCase();
+  const r = role.trim().toLowerCase();
+  if (r === 'base' || r === 'accent') return ['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'];
+  if (r === 'reject' || r === 'avoid') return [];
   const fields: string[] = [];
   if (/colou?r|palette/.test(r)) fields.push('colour');
   if (/layout|grid|structure/.test(r)) fields.push('layout');
@@ -1261,7 +1264,100 @@ export function validateCustomComposition(cc: { origin: string; influences: Arra
   if (cc.customValues.length && (cc.origin === 'preset' || cc.origin === 'description-led' || cc.origin === 'category-led') && !cc.novelComposition) failures.push('custom composition marked as preset');
   if ((cc.origin === 'preset' || cc.origin === 'description-led' || cc.origin === 'category-led') && cc.novelComposition === false && cc.customValues.length) failures.push('novel composition forced to nearest preset');
   if ((cc.origin === 'hybrid' || cc.origin === 'custom-aesthetic' || cc.origin === 'mixed') && cc.novelComposition === false) failures.push('novel composition forced to nearest preset');
+  if (cc.novelComposition && !(cc as { composedBase?: unknown }).composedBase) failures.push('novel composition has no composed base');
   return failures;
+}
+
+function colourTokensFromStrings(tokens: string[], baseTokens: ReturnType<typeof designForPack>['tokens']) {
+  const byName = new Map(baseTokens.map((token) => [token.name.toLowerCase(), { ...token }]));
+  const hexes: string[] = [];
+  for (const raw of tokens) {
+    const trimmed = raw.trim();
+    const hexMatch = trimmed.match(/#[0-9a-fA-F]{6}/);
+    if (!hexMatch) continue;
+    const nameMatch = trimmed.match(/^([a-zA-Z][a-zA-Z0-9_-]*)\s*:/);
+    if (nameMatch) {
+      const key = nameMatch[1].toLowerCase();
+      if (byName.has(key)) byName.get(key)!.hex = hexMatch[0].toUpperCase();
+      else hexes.push(hexMatch[0].toUpperCase());
+    } else {
+      hexes.push(hexMatch[0].toUpperCase());
+    }
+  }
+  const order = ['ground', 'surface', 'ink', 'soft', 'accent', 'line'];
+  for (const hex of hexes) {
+    const next = order.find((name) => !tokens.some((raw) => raw.toLowerCase().includes(`${name}:`) && raw.toLowerCase().includes(hex.toLowerCase())) && byName.has(name) && !byName.get(name)!.hex.toUpperCase().includes(hex));
+    if (next) byName.get(next)!.hex = hex;
+  }
+  return [...byName.values()];
+}
+
+function composedBaseFor(state: DirectionStudioState, novel: boolean) {
+  if (!novel) return undefined;
+  const selectedId = state.selectedPackId || state.directions[0]?.packId || 'minimal-utility';
+  const baseDesign = designForPack(selectedId);
+  const assignmentList = state.grounding.referenceTraitAssignments ?? [];
+  const records = buildReferenceRecords();
+  let paletteSource = state.grounding.origin === 'hybrid'
+    ? `weighted hybrid: ${state.grounding.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ')}`
+    : `composed from ${state.grounding.origin} signals; starting traits: ${selectedId}`;
+  let paletteName = baseDesign.paletteName;
+  let tokens = baseDesign.tokens.map((token) => ({ ...token }));
+  const paletteOverride = state.overrides.palette;
+  if (paletteOverride && paletteOverride.provenance !== 'library') {
+    if (paletteOverride.tokens.some((token) => /#[0-9a-fA-F]{6}/.test(token))) {
+      tokens = colourTokensFromStrings(paletteOverride.tokens, tokens);
+      const prefix = paletteOverride.provenance === 'custom' ? `custom axis palette: ${paletteOverride.name}` : `palette override: ${paletteOverride.name}`;
+      paletteSource = state.grounding.origin === 'hybrid' ? `${paletteSource}; ${prefix}` : prefix;
+      paletteName = paletteOverride.name;
+    }
+  }
+  const colourAssignments = assignmentList.filter((item) => item.fields.includes('colour') && !/reject|avoid/i.test(item.role));
+  const colourSources: string[] = [];
+  for (const assignment of colourAssignments) {
+    const record = records.find((item) => item.id === assignment.referenceId);
+    if (!record) continue;
+    tokens = colourTokensFromStrings(record.tokens, tokens);
+    paletteName = `${record.name} (${assignment.role})`;
+    colourSources.push(`reference ${record.id} role ${assignment.role} (${assignment.fields.includes('colour') && assignment.fields.length === 1 ? 'colour only' : 'colour traits'}): ${record.name}`);
+  }
+  if (colourSources.length) paletteSource = colourSources.join('; ');
+  const layoutAssignments = assignmentList.filter((item) => item.fields.includes('layout') && !/reject|avoid/i.test(item.role));
+  const layout = [...baseDesign.layout];
+  for (const assignment of layoutAssignments) {
+    const record = records.find((item) => item.id === assignment.referenceId);
+    if (record) layout.push(`Reference layout-only ${record.id} (${assignment.role}): ${record.traits.layoutShape}`);
+  }
+  const customOrPackTokens = (category: DirectionCategory, fallback: string[]) => {
+    const override = state.overrides[category];
+    if (!override) return fallback;
+    if (override.provenance === 'custom') return [override.name, ...override.tokens.filter((token) => token !== override.name)];
+    if (String(override.optionId).startsWith('pack:') || String(override.optionId).startsWith('mix:') || String(override.optionId).startsWith('hybrid:')) {
+      return override.tokens.length ? override.tokens : fallback;
+    }
+    return fallback;
+  };
+  const material = customOrPackTokens('material', baseDesign.material);
+  const motion = customOrPackTokens('motion', baseDesign.motion);
+  const effects = customOrPackTokens('effects', baseDesign.effects);
+  const typographyOverride = state.overrides.typography;
+  const typography = baseDesign.typography.map((role) => ({ ...role }));
+  if (typographyOverride && typographyOverride.provenance === 'custom') {
+    const display = typography.find((role) => /display/i.test(role.role));
+    if (display) display.font = typographyOverride.name;
+  }
+  return {
+    aestheticName: `Custom composition (${state.grounding.origin})`,
+    paletteName,
+    paletteSource,
+    startingSuggestion: state.directions[0]?.name ?? baseDesign.aestheticName,
+    tokens,
+    typography,
+    layout,
+    material,
+    motion,
+    effects,
+  };
 }
 
 /** Build a compile input patch from the resolved studio state for direction-aware compilation. */
@@ -1277,6 +1373,7 @@ export function directionCompilePatch(state: DirectionStudioState): {
     closestStartingPoint: string;
     customAestheticId?: string;
     novelComposition: boolean;
+    composedBase?: ReturnType<typeof composedBaseFor>;
     provenance: string[];
   };
 } {
@@ -1299,8 +1396,10 @@ export function directionCompilePatch(state: DirectionStudioState): {
   const assignments = state.grounding.referenceTraitAssignments?.length
     ? state.grounding.referenceTraitAssignments
     : refs.map((item: any) => ({ referenceId: item.id, role: item.role, fields: roleFields(item.role) }));
+  const novel = state.grounding.novelComposition ?? state.grounding.origin !== 'preset';
+  const composedBase = composedBaseFor(state, novel);
   return {
-    ...(state.selectedPackId ? { stylePackId: state.selectedPackId } : {}),
+    ...(state.selectedPackId && !novel ? { stylePackId: state.selectedPackId } : {}),
     librarySelections,
     customComposition: {
       origin: state.grounding.origin,
@@ -1310,7 +1409,8 @@ export function directionCompilePatch(state: DirectionStudioState): {
       customValues,
       closestStartingPoint: state.grounding.closestStartingPoint,
       ...(state.grounding.savedCustomAestheticId ? { customAestheticId: state.grounding.savedCustomAestheticId } : {}),
-      novelComposition: state.grounding.novelComposition ?? state.grounding.origin !== 'preset',
+      novelComposition: novel,
+      ...(composedBase ? { composedBase } : {}),
       provenance: ['composition-origin', ...customValues.map((item) => `${item.axis}:${item.provenance}`), ...assignments.map((item) => `reference:${item.referenceId}:${item.role}`)],
     },
   };

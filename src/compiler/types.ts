@@ -553,6 +553,19 @@ export interface CompilePicks {
 
 import type { ReferenceRecord } from '../designLibrary/slice3References.ts';
 
+export interface ComposedBasePayload {
+  aestheticName: string;
+  paletteName: string;
+  paletteSource: string;
+  startingSuggestion: string;
+  tokens: PaletteToken[];
+  typography: TypeRole[];
+  layout: string[];
+  material: string[];
+  motion: string[];
+  effects: string[];
+}
+
 export interface CustomCompositionPayload {
   origin: string;
   creationPath?: string;
@@ -562,6 +575,7 @@ export interface CustomCompositionPayload {
   closestStartingPoint?: string;
   customAestheticId?: string;
   novelComposition?: boolean;
+  composedBase?: ComposedBasePayload;
   provenance?: string[];
 }
 
