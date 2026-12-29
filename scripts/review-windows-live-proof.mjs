@@ -20,6 +20,20 @@ const SECRET_PATTERNS = [
 ];
 
 const GLOBAL_TEXT = ['RESULT.md', 'summary.json', 'logs/01-build.log', 'logs/01-install-adapters.log', 'logs/doctor.json'];
+const CRC_TABLE = (() => {
+  const table = [];
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (const byte of buf) c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
 const ROW_SPECS = {
   A02: {
     files: ['screenshots/A02-host-slash.png', 'fixture-project/.vortex/VORTEX-PROMPT.md', 'logs/a02-launch.txt'],
@@ -112,6 +126,7 @@ function readZip(file) {
     if (pos + 46 > buf.length || buf.readUInt32LE(pos) !== 0x02014b50) throw new Error('bad zip central directory');
     const flags = buf.readUInt16LE(pos + 8);
     const method = buf.readUInt16LE(pos + 10);
+    const expectedCrc = buf.readUInt32LE(pos + 16);
     const compSize = buf.readUInt32LE(pos + 20);
     const uncompSize = buf.readUInt32LE(pos + 24);
     const nameLen = buf.readUInt16LE(pos + 28);
@@ -134,6 +149,7 @@ function readZip(file) {
     else if (method === 8) out = inflateRawSync(data);
     else throw new Error(`unsupported zip compression method ${method} for ${name}`);
     if (out.length !== uncompSize) throw new Error('zip entry size mismatch');
+    if (crc32(out) !== expectedCrc) throw new Error(`zip entry CRC mismatch for ${name}`);
     entries.set(name.replace(/^\.?\//, ''), out);
   }
   return entries;
@@ -215,8 +231,9 @@ function checkSteps(steps, label, results, summary, missing, failed) {
     }
     const summaryRows = summary ? summary.get(step.id) : null;
     if (summary && !summaryRows) missing.push(`summary.json entry ${step.id}`);
-    else if (summaryRows && summaryRows.some((entry) => !step.ok.includes(entry.status))) {
-      if (summaryRows.some((entry) => entry.status === 'FAILED')) failed.push(`summary.json ${step.id} status FAILED`);
+    else if (summaryRows) {
+      const badSummary = summaryRows.filter((entry) => !step.ok.includes(entry.status));
+      if (badSummary.length) failed.push(`summary.json ${step.id} status ${badSummary.map((entry) => entry.status).join('/')} (expected ${step.ok.join('/')})`);
     }
   }
 }

@@ -18,6 +18,21 @@ function collect(dir: string, base = dir, out = new Map<string, Buffer>()): Map<
   return out;
 }
 
+const CRC_TABLE = (() => {
+  const table: number[] = [];
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+function crc32(buf: Buffer): number {
+  let c = 0xffffffff;
+  for (const byte of buf) c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
 // Minimal deflated ZIP writer (PowerShell Compress-Archive uses deflate too).
 function makeZip(entries: Map<string, Buffer>, prefix = ''): Buffer {
   const locals: Buffer[] = [];
@@ -31,6 +46,7 @@ function makeZip(entries: Map<string, Buffer>, prefix = ''): Buffer {
     local.writeUInt16LE(20, 4);
     local.writeUInt16LE(0x800, 6);
     local.writeUInt16LE(8, 8);
+    local.writeUInt32LE(crc32(data), 14);
     local.writeUInt32LE(comp.length, 18);
     local.writeUInt32LE(data.length, 22);
     local.writeUInt16LE(name.length, 26);
@@ -41,6 +57,7 @@ function makeZip(entries: Map<string, Buffer>, prefix = ''): Buffer {
     central.writeUInt16LE(20, 6);
     central.writeUInt16LE(0x800, 8);
     central.writeUInt16LE(8, 10);
+    central.writeUInt32LE(crc32(data), 16);
     central.writeUInt32LE(comp.length, 20);
     central.writeUInt32LE(data.length, 24);
     central.writeUInt16LE(name.length, 28);
@@ -142,6 +159,40 @@ describe('R7 reviewer-side Windows live proof checker', () => {
     expect(verdict(result.stdout, 'A09')).toContain('SENT.md missing text field');
     expect(verdict(result.stdout, 'A13')).toContain('| A13 | FAIL |');
     expect(verdict(result.stdout, 'A13')).toContain('A13-NSIS status FAILED');
+  });
+
+  it('fails a summary.json status mismatch even when RESULT.md looks correct', () => {
+    const entries = collect(FIXTURE);
+    const summary = JSON.parse(entries.get('summary.json')!.toString('utf8')) as Array<{ id: string; status: string; note: string }>;
+    const row = summary.find((entry) => entry.id === 'A13-NSIS');
+    if (!row) throw new Error('fixture summary row missing');
+    row.status = 'CAPTURED';
+    entries.set('summary.json', Buffer.from(JSON.stringify(summary, null, 2) + '\n'));
+    const result = runZip(entries);
+    expect(result.status).toBe(1);
+    expect(verdict(result.stdout, 'A13')).toContain('| A13 | FAIL |');
+    expect(verdict(result.stdout, 'A13')).toContain('summary.json A13-NSIS status CAPTURED (expected BUILT)');
+    expect(result.stdout).not.toContain('Summary: 5 CLOSED');
+  });
+
+  it('rejects a zip whose entry CRC does not match', () => {
+    const zip = readFileSync(join(ROOT, 'tests/fixtures/live-proof/windows-synthetic.zip'));
+    const name = Buffer.from('logs/a02-launch.txt', 'utf8');
+    const at = zip.indexOf(name);
+    if (at < 0) throw new Error('zip entry name not found');
+    const corrupted = Buffer.from(zip);
+    corrupted[at + name.length + 2] ^= 0xff;
+    const dir = mkdtempSync(join(tmpdir(), 'vortex-live-crc-'));
+    try {
+      const badZip = join(dir, 'windows-crc-bad.zip');
+      writeFileSync(badZip, corrupted);
+      const proc = spawnSync(process.execPath, [SCRIPT, '--zip', badZip], { cwd: ROOT, encoding: 'utf8' });
+      expect(proc.status).toBe(2);
+      for (const row of ['A02', 'A09', 'A10', 'A12', 'A13']) expect(verdict(proc.stdout, row), row).toContain(`| ${row} | FAIL |`);
+      expect(proc.stdout + proc.stderr).not.toContain('CLOSED');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('never prints secret-like values found in the zip', () => {

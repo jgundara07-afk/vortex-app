@@ -283,7 +283,8 @@
     "R6 e2e: npm run test:e2e exits 0 across all three engines (24/24) using bundled local fonts and staged /tmp/pwlibs WebKit libraries; no engine quarantine needed.",
     "R6 Windows live proof packet: docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1 cover A01, A02, A09, A10, A12, A13 in one sitting; no secrets; rows stay PARTIAL until live artifacts are reviewed.",
     "R7 docs truth: REPORT-V14.md and V14-ACCEPTANCE.md carry one truth with today evidence; A14 PASS with disclosed VM-library /tmp/pwlibs limit and full e2e 24/24; A13 stays PARTIAL with Linux install + virtual-display Electron window only; guard test bans known-stale phrases.",
-    "R7 live proof reviewer: scripts/review-windows-live-proof.mjs reads windows-<timestamp>.zip without extracting; missing/empty artifact => PARTIAL with exact path, unreadable/invalid artifact => FAIL, all required valid + RESULT/summary matched => CLOSED; never prints secrets; synthetic fixture proves all paths; rows stay PARTIAL until real zip reviewed."
+    "R7 live proof reviewer: scripts/review-windows-live-proof.mjs reads windows-<timestamp>.zip without extracting; missing/empty artifact => PARTIAL with exact path, unreadable/invalid artifact => FAIL, all required valid + RESULT/summary matched => CLOSED; never prints secrets; synthetic fixture proves all paths; rows stay PARTIAL until real zip reviewed.",
+    "R7 Lane V repair: reviewer verifies ZIP CRC32 and rejects non-FAILED summary.json status mismatches; synthetic zip rebuilt with real CRCs (unzip -t and Python zipfile clean, 27 entries)."
   ],
   "lanes": [
     {
@@ -640,7 +641,7 @@
     "manifest": "docs/design-library/count-manifest.json (728 raw, quality-gated 679/679, references 200/200)",
     "screenshotOracle": "docs/design-library/swarm-r4-screenshots-oracle.json (12/12 unique hashes, exact 1440/375 dimensions)",
     "pixelOracle": "docs/design-library/r3-pixel-contrast-oracle.json (72/72 text boxes, min Safe 4.98 / Bold 5.91 / Wild 5.50)",
-    "testSummary": "R7: 85 files / 661 tests pass; lint exit 0; typecheck exit 0; R6 code checks unchanged (full e2e 24/24, contrast exit 0, oracle probe caught); R7 adds docs-truth guard 4 tests and reviewer 6 tests",
+    "testSummary": "R7: 85 files / 663 tests pass; lint exit 0; typecheck exit 0; R6 code checks unchanged (full e2e 24/24, contrast exit 0, oracle probe caught); R7 adds docs-truth guard 4 tests and reviewer 8 tests",
     "partialReasons": {
       "V14-A02": "No live OpenCode/Claude/Codex/Freebuff host slash; local adapter/fallback proof added",
       "V14-A09": "No live OpenCode background turn/checkpoint/cost cap/SENT accuracy; local stub/cancel/scope proof added",
@@ -661,7 +662,8 @@
     "windowsLiveProofPacket": "docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1; one Windows sitting for A01/A02/A09/A10/A12/A13; expected screenshots and artifacts in docs/v14/live-proof/windows-<timestamp>; A02/A09/A10/A12/A13 stay PARTIAL until artifacts reviewed",
     "r6EfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R6.md: all nine fields, targets all MET; post-warm cache tests 100% (12/12), screenshots 100% (2/2), warm-up misses 9+2 separate; verifier concurrent rows 4, end-loaded 0",
     "r7DocsTruth": "REPORT-V14.md + V14-ACCEPTANCE.md audited line by line; guard tests/v14-report-truth.test.ts fails on known-stale phrases; both mirrored to The-Valut Freebuff messages/Vortex; vault hash in vaultHead",
-    "r7LiveProofReview": "scripts/review-windows-live-proof.mjs + docs/v14/LIVE-PROOF-REVIEW.md + tests/review-windows-live-proof.test.ts (6 tests) + synthetic fixture tests/fixtures/live-proof/windows-synthetic/ and windows-synthetic.zip; checks required artifacts, PNG real sizes, RESULT/summary lines, SENT fields, real galaxy diff, secret redaction; prints A02/A09/A10/A12/A13 CLOSED/PARTIAL/FAIL; Windows script now records logs/a02-launch.txt and logs/a10-loop.txt via prompts"
+    "r7LiveProofReview": "scripts/review-windows-live-proof.mjs + docs/v14/LIVE-PROOF-REVIEW.md + tests/review-windows-live-proof.test.ts (8 tests) + synthetic fixture tests/fixtures/live-proof/windows-synthetic/ and windows-synthetic.zip; checks required artifacts, PNG real sizes, RESULT/summary lines, SENT fields, real galaxy diff, secret redaction; prints A02/A09/A10/A12/A13 CLOSED/PARTIAL/FAIL; Windows script now records logs/a02-launch.txt and logs/a10-loop.txt via prompts",
+    "r7LaneVVerifier": "docs/design-library/VERIFIER-R7-CONCURRENT.md: no P0; 2 P1 found (summary.json mismatch ignored; synthetic zip CRC 0); both repaired and covered by tests"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
