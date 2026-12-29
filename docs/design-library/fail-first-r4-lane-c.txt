@@ -1,0 +1,10 @@
+R4 Lane C fail-first record (baseline main 0896b3a)
+
+A04 readback: `npx vitest run tests/v14-a04-readback.test.ts` on the pre-integration tree exited 1 with 3 failed / 1 passed:
+- `v14-readback-conflict` missing from the V14 panel markup (conflicts were not surfaced with the V14 test id).
+- ranking did not change after assumption edit for the first fixture (fixed to use a booking fixture; edited assumption now moves ranking booking -> music).
+- `Slice2App.tsx` did not contain `ReadbackV14Panel`; readback screen lacked the V14 panel.
+
+A05 clarity board: on baseline main the same baseline run failed the screen assertion because `const ALIASES` still mapped `clarity: 'readback'` and `Slice2App.tsx` had no `screen === 'clarity'` branch or `ClarityBoardV14`. After adding `tests/v14-a05-clarity.test.ts`, both new files pass.
+
+Final lane checks (after implementation): `npx vitest run tests/v14-a04-readback.test.ts tests/v14-a05-clarity.test.ts` -> 8/8 passed; typecheck exit 0; build exit 0; full suite 72 files / 606 tests passed (lane-local, includes 8 new tests); eslint on new files exit 0.
