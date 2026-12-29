@@ -43,7 +43,7 @@ import {
   type FeedbackKind,
 } from '../designLibrary/slice5Directions.ts';
 import { PALETTE_ROLES, normalizeHex, type PaletteColors } from '../designLibrary/slice4Palettes.ts';
-import type { AppliedPalette } from './PaletteStudioPanel.tsx';
+import type { AppliedPalette } from './paletteTypes.ts';
 import {
   DEFAULT_COLORS,
   deletePaletteTemplate,

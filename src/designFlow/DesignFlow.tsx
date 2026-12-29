@@ -3,15 +3,7 @@
 // shows the same content so Jatin judges design, not copy. Every choice compiles through the
 // existing compiler (palette studio, library selections, reference roles, custom composition).
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { PALETTE_ROLES, type PaletteColors } from '../designLibrary/slice4Palettes.ts';
-import {
-  loadPaletteTemplates,
-  deletePaletteTemplate,
-  duplicatePaletteTemplate,
-  renamePaletteTemplate,
-  savePaletteTemplate,
-  type PaletteTemplate,
-} from '../v2/customTemplates.ts';
+import type { PaletteColors } from '../designLibrary/slice4Palettes.ts';
 import {
   FINE_TUNE_CATEGORIES,
   IMAGERY_OPTIONS,
@@ -31,24 +23,8 @@ import {
   scaledDuration,
   type MotionFamily,
 } from './motions.ts';
-import {
-  HARMONY_MODES,
-  PRIMARY_ROLES,
-  accentTextRisk,
-  bestOnAccent,
-  contrastReport,
-  describeColors,
-  extractColorsFromReference,
-  paletteFamiliesList,
-  previewContrast,
-  randomizeHarmony,
-  regenerateUnlocked,
-  searchPaletteRepository,
-  setRoleColor,
-  swapRoleColors,
-  toggleRoleLock,
-  type PrimaryRole,
-} from './colors.ts';
+import ColorStudio from './ColorStudio.tsx';
+import { bestOnAccent } from './colors.ts';
 import { ALL_OPTIONS, buildPatch, loadState, optionFor, PREVIEW_STATES, STORAGE_KEY, type DesignFlowPatch, type FlowState, type PreviewState } from './patch.ts';
 import './designFlow.css';
 
@@ -259,7 +235,7 @@ function MotionStage({
 export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibrary }: DesignFlowProps) {
   const signal = `${idea} ${Object.values(answers ?? {}).join(' ')}`;
   const rec = useMemo(() => recommendAesthetics(signal), [signal]);
-  const [state, setState] = useState<FlowState>(() => loadState(rec.recommendedId));
+  const [state, setState] = useState<FlowState>(() => ({ ...loadState(rec.recommendedId, idea), ideaKey: idea }));
   const [history, setHistory] = useState<FlowState[]>([]);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -323,38 +299,6 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
       };
     });
   };
-
-  /* ---------------- colors ---------------- */
-  const [activeRole, setActiveRole] = useState<PrimaryRole>('accent');
-  const [pickerHsl, setPickerHsl] = useState<{ h: number; s: number; l: number }>(() => hexToHslLocal(state.colors.accent));
-  const [swapFrom, setSwapFrom] = useState<PrimaryRole>('accent');
-  const [swapTo, setSwapTo] = useState<PrimaryRole>('soft');
-  const [describeText, setDescribeText] = useState('warm paper with a deep teal and soft night blue');
-  const [describeNote, setDescribeNote] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchFamily, setSearchFamily] = useState('');
-  const [extractNote, setExtractNote] = useState('');
-  const [repairNote, setRepairNote] = useState('');
-  const [templates, setTemplates] = useState<PaletteTemplate[]>(() => loadPaletteTemplates());
-  const [templateName, setTemplateName] = useState(state.templateName || 'My palette');
-  const families = useMemo(() => paletteFamiliesList(), []);
-  const paletteResults = useMemo(() => searchPaletteRepository(searchQuery, searchFamily || undefined), [searchQuery, searchFamily]);
-  const contrast = useMemo(() => contrastReport(state.colors, state.lockedRoles), [state.colors, state.lockedRoles]);
-  const contrastRows = useMemo(() => previewContrast(state.colors), [state.colors]);
-  const risk = accentTextRisk(state.colors);
-
-  const updateColor = (role: PrimaryRole, hex: string) => {
-    commit((prev) => ({ ...prev, ...setRoleColor(prev.colors, role, hex, prev.lockedRoles), colorSource: 'custom' as const, colorSourceLabel: 'Hand-picked colors', templateName: '' }));
-  };
-  const editHsl = (part: 'h' | 's' | 'l', value: number) => {
-    const base = pickerHsl ?? hexToHslLocal(state.colors[activeRole]);
-    const next = { ...base, [part]: value };
-    setPickerHsl(next);
-    updateColor(activeRole, hslToHexLocal(next.h, next.s, next.l));
-  };
-  useEffect(() => {
-    setPickerHsl(hexToHslLocal(state.colors[activeRole]));
-  }, [activeRole, state.colors]);
 
   /* ---------------- motion ---------------- */
   const [playMap, setPlayMap] = useState<Record<string, number>>({});
@@ -490,156 +434,19 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
             )}
           </section>
 
-          {/* 2. Five-color selector: primary surface */}
-          <section className="df-section df-colors" data-testid="five-color-selector">
-            <div className="df-section__head">
-              <h3>Pick your five colors</h3>
-              <p>Tap a color to edit it. Every change shows in the preview at once. Lock the ones you love.</p>
-            </div>
-            <div className="df-roles">
-              {PRIMARY_ROLES.map((info) => {
-                const locked = state.lockedRoles.includes(info.role);
-                return (
-                  <div key={info.role} className={`df-role${activeRole === info.role ? ' is-active' : ''}${locked ? ' is-locked' : ''}`} data-testid="color-role" data-role={info.role} data-locked={locked ? 'true' : 'false'} onClick={() => setActiveRole(info.role)}>
-                    <label className="df-role__swatch" style={{ background: state.colors[info.role] }}>
-                      <input type="color" value={state.colors[info.role]} data-testid={`color-pick-${info.role}`} aria-label={`Pick ${info.label} color`} onChange={(event) => { setActiveRole(info.role); updateColor(info.role, event.target.value); }} />
-                      <span className="df-role__hex">{state.colors[info.role]}</span>
-                    </label>
-                    <div className="df-role__body">
-                      <strong>{info.label}</strong>
-                      <span>{info.job}</span>
-                      <span className="df-role__use">Shows on: {info.previewUse}</span>
-                      <div className="df-role__controls">
-                        <input className="df-input df-input--sm" data-testid={`color-hex-${info.role}`} value={state.colors[info.role]} aria-label={`${info.label} hex value`} onChange={(event) => { setActiveRole(info.role); updateColor(info.role, event.target.value); }} onFocus={() => setActiveRole(info.role)} />
-                        <button type="button" className={`df-chip${locked ? ' is-on' : ''}`} data-testid={`color-lock-${info.role}`} aria-pressed={locked} onClick={() => commit((prev) => ({ ...prev, lockedRoles: toggleRoleLock(prev.lockedRoles, info.role) }))}>{locked ? 'Locked' : 'Lock'}</button>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="df-picker" data-testid="color-picker">
-              <div className="df-picker__head">
-                <strong>Editing {PRIMARY_ROLES.find((item) => item.role === activeRole)?.label}</strong>
-                <span>Use the sliders, the color wheel in the swatch, or type a hex value.</span>
-              </div>
-              <div className="df-sliders">
-                  <label>Hue <input type="range" min={0} max={360} value={Math.round(pickerHsl.h)} data-testid="color-slider-h" onChange={(event) => editHsl('h', Number(event.target.value))} /></label>
-                  <label>Saturation <input type="range" min={0} max={100} value={Math.round(pickerHsl.s * 100)} data-testid="color-slider-s" onChange={(event) => editHsl('s', Number(event.target.value) / 100)} /></label>
-                  <label>Lightness <input type="range" min={4} max={96} value={Math.round(pickerHsl.l * 100)} data-testid="color-slider-l" onChange={(event) => editHsl('l', Number(event.target.value) / 100)} /></label>
-                </div>
-            </div>
-
-            <div className="df-tools">
-              <div className="df-tool">
-                <label htmlFor="df-swap-from">Swap roles</label>
-                <div className="df-row">
-                  <select id="df-swap-from" className="df-input" data-testid="color-swap-from" value={swapFrom} onChange={(event) => setSwapFrom(event.target.value as PrimaryRole)}>{PRIMARY_ROLES.map((item) => <option key={item.role} value={item.role}>{item.label}</option>)}</select>
-                  <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="color-swap" onClick={() => commit((prev) => ({ ...prev, ...swapRoleColors(prev.colors, prev.lockedRoles, swapFrom, swapTo), colorSource: 'custom' as const, colorSourceLabel: 'Hand-picked colors', templateName: '' }))}>Swap with</button>
-                  <select className="df-input" data-testid="color-swap-to" value={swapTo} onChange={(event) => setSwapTo(event.target.value as PrimaryRole)}>{PRIMARY_ROLES.map((item) => <option key={item.role} value={item.role}>{item.label}</option>)}</select>
-                </div>
-              </div>
-              <div className="df-tool">
-                <label htmlFor="df-harmony">Colour harmony</label>
-                <div className="df-row">
-                  <select id="df-harmony" className="df-input" data-testid="color-harmony" value={state.harmonyMode} onChange={(event) => commit((prev) => ({ ...prev, harmonyMode: event.target.value as FlowState['harmonyMode'] }))}>
-                    {HARMONY_MODES.map((mode) => <option key={mode.id} value={mode.id}>{mode.label}</option>)}
-                  </select>
-                  <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="color-regenerate" onClick={() => { const result = regenerateUnlocked(state.colors, state.lockedRoles, state.harmonyMode, history.length); commit((prev) => ({ ...prev, colors: result.colors, colorSource: 'harmony' as const, colorSourceLabel: `Harmony: ${HARMONY_MODES.find((mode) => mode.id === prev.harmonyMode)?.label ?? ''}`, templateName: '' })); }}>Regenerate unlocked</button>
-                  <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="color-randomize" onClick={() => { const result = randomizeHarmony(state.colors, state.lockedRoles, state.harmonyMode, history.length + Math.floor(Date.now() % 997)); commit((prev) => ({ ...prev, colors: result.colors, colorSource: 'harmony' as const, colorSourceLabel: 'Harmony: surprise variant', templateName: '' })); }}>Surprise me</button>
-                </div>
-                <p className="df-note">{HARMONY_MODES.find((mode) => mode.id === state.harmonyMode)?.plain} Technical name: {state.harmonyMode}.</p>
-              </div>
-            </div>
-
-            <div className="df-tools">
-              <div className="df-tool">
-                <label htmlFor="df-describe">Describe colors in words</label>
-                <div className="df-row">
-                  <input id="df-describe" className="df-input" data-testid="color-describe-input" value={describeText} onChange={(event) => setDescribeText(event.target.value)} placeholder="warm paper, deep teal, soft night blue" />
-                  <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="color-describe-apply" onClick={() => { const result = describeColors(describeText, state.colors); setDescribeNote(result.label); commit((prev) => ({ ...prev, colors: result.colors, lockedRoles: [], colorSource: 'describe' as const, colorSourceLabel: 'Described colors', templateName: '' })); }}>Make five colors</button>
-                </div>
-                {describeNote && <p className="df-note" role="status">{describeNote}. Assumption: colors you did not name kept their current role.</p>}
-              </div>
-              <div className="df-tool">
-                <label>From a picture</label>
-                <div className="df-row">
-                  <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="color-extract" onClick={() => { const result = extractColorsFromReference({ ground: card.imagePalette[0], ink: card.imagePalette[1], soft: card.imagePalette[2], accent: card.imagePalette[3], line: card.imagePalette[4] }); setExtractNote(result.note); commit((prev) => ({ ...prev, colors: result.colors, lockedRoles: [], colorSource: 'extract' as const, colorSourceLabel: `Colors from ${card.name}`, templateName: '' })); }}>Take colors from {card.name}</button>
-                  <span className="df-note">{extractNote || 'Uses the colors recorded from the real image pixels of the chosen world.'}</span>
-                </div>
-              </div>
-              <div className="df-tool">
-                <label htmlFor="df-palette-search">Search ready-made schemes</label>
-                <div className="df-row">
-                  <input id="df-palette-search" className="df-input" data-testid="color-search" type="search" placeholder="sage, night, paper, rust" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} />
-                  <select className="df-input" data-testid="color-family" value={searchFamily} onChange={(event) => setSearchFamily(event.target.value)} aria-label="Scheme family">
-                    <option value="">All families</option>
-                    {families.map((family) => <option key={family} value={family}>{family}</option>)}
-                  </select>
-                </div>
-                <div className="df-results" data-testid="color-search-results">
-                  {paletteResults.map((preset) => (
-                    <button key={preset.id} type="button" className="df-result" data-testid="color-search-result" onClick={() => commit((prev) => ({ ...prev, colors: { ...preset.colors }, lockedRoles: [], colorSource: 'preset' as const, colorSourceLabel: preset.name, templateName: '' }))}>
-                      <span className="df-result__swatches">{PALETTE_ROLES.map((role) => <i key={role} style={{ background: preset.colors[role] }} />)}</span>
-                      <span>{preset.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="df-contrast" data-testid="color-contrast">
-              <div>
-                <strong>Readability check</strong>
-                <ul>
-                  {contrastRows.map((row) => (
-                    <li key={row.label} className={row.pass ? 'is-pass' : 'is-fail'}>
-                      <span>{row.label}</span>
-                      <b>{row.ratio.toFixed(2)}:1 {row.pass ? 'Pass' : 'Fail'}</b>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="df-contrast__action">
-                <p className={risk.risky || !contrast.ok ? 'df-risk' : 'df-pass'} data-testid="color-contrast-note">{risk.risky ? risk.plain : !contrast.ok ? `Some text is hard to read: ${contrastRows.filter((row) => !row.pass).map((row) => `${row.label} (${row.ratio.toFixed(2)}:1, needs ${row.min}:1)`).join('; ')}. Fix it with the button below, or change one of those colors by hand.` : risk.plain}</p>
-                {!contrast.ok && (
-                  <>
-                    <p className="df-note">{contrast.message}</p>
-                    <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="color-repair" onClick={() => { const result = contrastReport(state.colors, state.lockedRoles); setRepairNote(result.message); commit((prev) => ({ ...prev, colors: result.colors, colorSource: 'custom' as const, colorSourceLabel: 'Contrast repaired', templateName: '' })); }}>Fix contrast without touching locked colors</button>
-                  </>
-                )}
-                {repairNote && <p className="df-note" role="status">{repairNote}</p>}
-              </div>
-            </div>
-
-            <div className="df-templates" data-testid="color-templates">
-              <div className="df-section__head">
-                <h3>Save your own color template</h3>
-                <p>Name this scheme, keep it, and pick it again here or on your next project.</p>
-              </div>
-              <div className="df-row">
-                <input className="df-input" data-testid="color-template-name" value={templateName} placeholder="Name this color scheme" onChange={(event) => setTemplateName(event.target.value)} aria-label="Template name" />
-                <button type="button" className="df-btn df-btn--primary df-btn--sm" data-testid="color-template-save" onClick={() => { const saved = savePaletteTemplate({ name: templateName, colors: state.colors, lockedRoles: state.lockedRoles }); setTemplates(loadPaletteTemplates()); setTemplateName(saved.name); commit((prev) => ({ ...prev, templateName: saved.name, colorSourceLabel: `${saved.name} (Yours)`, colorSource: 'template' as const })); }}>Save template</button>
-              </div>
-              {templates.length === 0 && <p className="df-note">No saved templates yet.</p>}
-              <ul className="df-template-list">
-                {templates.map((template) => (
-                  <li key={template.id} className="df-template" data-testid="color-template-row" data-template-name={template.name}>
-                    <span className="df-template__swatches">{PRIMARY_ROLES.map((info) => <i key={info.role} style={{ background: template.colors[info.role] }} />)}</span>
-                    <strong>{template.name}</strong>
-                    <span className="df-template__yours">Yours</span>
-                    <div className="df-card__actions">
-                      <button type="button" className="df-chip" data-testid="color-template-apply" onClick={() => { commit((prev) => ({ ...prev, colors: { ...template.colors }, lockedRoles: (template.lockedRoles ?? []).filter((role): role is PrimaryRole => PRIMARY_ROLES.some((item) => item.role === role)), templateName: template.name, colorSource: 'template' as const, colorSourceLabel: `${template.name} (Yours)` })); setTemplateName(template.name); }}>Use</button>
-                      <button type="button" className="df-chip" data-testid="color-template-rename" onClick={() => { const next = window.prompt('New template name', template.name); if (next) { renamePaletteTemplate(template.id, next); setTemplates(loadPaletteTemplates()); if (state.templateName === template.name) setTemplateName(next); } }}>Rename</button>
-                      <button type="button" className="df-chip" data-testid="color-template-duplicate" onClick={() => { const list = duplicatePaletteTemplate(template.id); setTemplates(list); }}>Duplicate</button>
-                      <button type="button" className="df-chip" data-testid="color-template-delete" onClick={() => { deletePaletteTemplate(template.id); setTemplates(loadPaletteTemplates()); }}>Delete</button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          {/* 2. Five-color selector: primary surface (shared with the design library) */}
+          <ColorStudio
+            colors={state.colors}
+            lockedRoles={state.lockedRoles}
+            templateName={state.templateName}
+            harmonyMode={state.harmonyMode}
+            source={state.colorSource}
+            sourceLabel={state.colorSourceLabel}
+            variationSeed={history.length}
+            extractSource={{ name: card.name, imagePalette: card.imagePalette }}
+            onHarmonyChange={(mode) => commit((prev) => ({ ...prev, harmonyMode: mode as FlowState['harmonyMode'] }))}
+            onChange={(next) => commit((prev) => ({ ...prev, colors: next.colors, lockedRoles: next.lockedRoles, templateName: next.templateName, colorSource: next.source, colorSourceLabel: next.sourceLabel }))}
+          />
 
           {/* 3. Motion selector */}
           <section className="df-section" data-testid="motion-selector">
@@ -860,40 +667,3 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
 }
 
 /* small local HSL helpers for the sliders (kept here so the slider state stays in sync) */
-function hexToHslLocal(hex: string): { h: number; s: number; l: number } {
-  const value = hex.replace('#', '');
-  const full = value.length === 3 ? value.split('').map((c) => c + c).join('') : value.padEnd(6, '0').slice(0, 6);
-  const r = parseInt(full.slice(0, 2), 16) / 255;
-  const g = parseInt(full.slice(2, 4), 16) / 255;
-  const b = parseInt(full.slice(4, 6), 16) / 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const l = (max + min) / 2;
-  const d = max - min;
-  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-  let h = 0;
-  if (d !== 0) {
-    if (max === r) h = ((g - b) / d) % 6;
-    else if (max === g) h = (b - r) / d + 2;
-    else h = (r - g) / d + 4;
-    h *= 60;
-    if (h < 0) h += 360;
-  }
-  return { h, s, l };
-}
-
-function hslToHexLocal(h: number, s: number, l: number): string {
-  const c = (1 - Math.abs(2 * l - 1)) * s;
-  const hp = ((h % 360) + 360) % 360 / 60;
-  const x = c * (1 - Math.abs((hp % 2) - 1));
-  const m = l - c / 2;
-  let r = 0, g = 0, b = 0;
-  if (hp < 1) [r, g, b] = [c, x, 0];
-  else if (hp < 2) [r, g, b] = [x, c, 0];
-  else if (hp < 3) [r, g, b] = [0, c, x];
-  else if (hp < 4) [r, g, b] = [0, x, c];
-  else if (hp < 5) [r, g, b] = [x, 0, c];
-  else [r, g, b] = [c, 0, x];
-  const to = (v: number) => Math.round((v + m) * 255).toString(16).padStart(2, '0');
-  return `#${to(r)}${to(g)}${to(b)}`.toUpperCase();
-}

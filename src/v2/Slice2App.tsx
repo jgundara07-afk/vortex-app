@@ -40,7 +40,7 @@ import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, b
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
 import { lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
-import type { AppliedPalette } from './PaletteStudioPanel.tsx';
+import type { AppliedPalette } from './paletteTypes.ts';
 import { copyText, downloadText } from '../engine/download.ts';
 import { buildSpecText, streamDelta } from '../v14/v14Plan.ts';
 import V14Iteration from '../v14/V14Iteration.tsx';
@@ -48,6 +48,7 @@ import '../v14/r4-plan.css';
 import type { CompileInput, DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
 import DesignFlow, { type DesignFlowPatch } from '../designFlow/DesignFlow.tsx';
+import { AESTHETIC_CARDS } from '../designFlow/data.ts';
 import ProAxesPanel from './ProAxesPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
@@ -1259,8 +1260,16 @@ export default function Slice2App() {
                 onReferenceChange={setReferenceSelections}
                 onCustomReferenceAdded={(record) => setCustomReferences((prev) => [...prev.filter((item) => item.id !== record.id), record])}
                 customReferenceRecords={customReferences}
-                onApplyPalette={setStudioPalette}
+                onApplyPalette={(palette) => {
+                  setStudioPalette(palette);
+                  setDesignFlowPatch((prev) => (prev ? { ...prev, palette } : prev));
+                }}
                 appliedPalette={studioPalette}
+                extractSource={(() => {
+                  const refId = designFlowPatch?.referenceSelections[0]?.id;
+                  const found = AESTHETIC_CARDS.find((item) => item.referenceId === refId) ?? AESTHETIC_CARDS[0];
+                  return { name: found.name, imagePalette: found.imagePalette };
+                })()}
               />
             )}
 
