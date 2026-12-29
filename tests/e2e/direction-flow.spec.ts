@@ -16,13 +16,21 @@ async function fits(page: Page): Promise<{ sw: number; iw: number }> {
   return page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
 }
 
+async function openCardPro(page: Page): Promise<void> {
+  await page.locator('[data-testid="direction-card-pro"]').evaluateAll((els) => {
+    for (const el of els) el.setAttribute('open', '');
+  });
+}
+
 test('direction flow: visual previews, compare, change, mix, lock, reject, more/less, undo, reset, save, accept all', async ({ page }) => {
   const errors = trackErrors(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(LOOK_URL);
   const studio = page.locator('[data-testid="direction-studio"]');
   await expect(studio).toBeVisible();
-  const previews = page.locator('[data-testid="direction-card"] [data-testid="direction-preview"]');
+  const proDetails = page.locator('[data-testid="direction-pro-details"]');
+  if (!(await proDetails.evaluate((el) => el.hasAttribute('open')))) await proDetails.locator('summary').click();
+  const previews = page.locator('[data-direction-card] [data-testid="direction-preview"]');
   await expect(previews).toHaveCount(3);
   const archetypes = await previews.evaluateAll((els) => els.map((el) => el.getAttribute('data-archetype')));
   expect(new Set(archetypes).size).toBe(1);
@@ -72,6 +80,7 @@ test('direction flow: visual previews, compare, change, mix, lock, reject, more/
   await expect(page.locator('[data-testid="direction-status"]')).toContainText('Mixed only effects');
 
   // Reject removes the pack from the cards; ban removes traits from later recommendations.
+  await openCardPro(page);
   await page.locator('[data-testid="reject-direction"]').first().click();
   await expect(page.locator('[data-direction-card]')).toHaveCount(3);
   const afterReject = await page.locator('[data-direction-card]').evaluateAll((els) => els.map((el) => el.getAttribute('data-pack')));
@@ -81,12 +90,15 @@ test('direction flow: visual previews, compare, change, mix, lock, reject, more/
   await expect(page.locator('[data-testid="direction-status"]')).toContainText('Banned trait "brutalist"');
 
   // More/less reranks without resetting locked choices; weights are labelled as passed to Gate 2.
+  await openCardPro(page);
   await page.locator('[data-testid="more-like-this"]').first().click();
   await expect(page.locator('[data-testid="direction-status"]')).toContainText('locks and chosen categories stayed exact');
-  await page.locator('[data-testid="less-like-this"]').first().click();
+  expect(await page.locator('[data-testid="direction-weight"]').evaluateAll((els) => els.map((el) => el.textContent ?? '').join(' '))).toMatch(/\+1/);
+  await openCardPro(page);
+  await page.locator('[data-testid="less-like-this"]').nth(1).click();
   await expect(page.locator('[data-testid="direction-status"]')).toContainText('locks and chosen categories stayed exact');
   await expect(page.locator('[data-testid="direction-locks"]')).toContainText('Palette');
-  expect(await page.locator('[data-testid="direction-weight"]').evaluateAll((els) => els.map((el) => el.textContent ?? '').join(' '))).toMatch(/[+-]1/);
+  expect(await page.locator('[data-testid="direction-weight"]').evaluateAll((els) => els.map((el) => el.textContent ?? '').join(' '))).toMatch(/-1/);
 
   // Undo restores the prior graph; reset returns to the recommended direction.
   await page.locator('[data-testid="undo-direction"]').click();

@@ -3,5 +3,7 @@
 .s2-clarity-reference { min-width: 0; margin: 0; }
 .s2-clarity-reference img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; }
 .s2-clarity-groups, .s2-clarity-choices { min-width: 0; }
-.s2-clarity-choice { min-width: 0; }
+.s2-clarity-choice { min-width: 0; display: grid; gap: 6px; padding: 10px; text-align: left; border: 1px solid #74728f; border-radius: 8px; background: #14131d; color: #f2f0ea; }
+.s2-clarity-choice.is-on { border-color: #b9a7ff; }
+.s2-clarity-choice .s0-note { color: #c9c6d4; }
 .s2-clarity-v14 img { max-width: 100%; height: auto; }

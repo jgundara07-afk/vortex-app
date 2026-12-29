@@ -2,6 +2,8 @@
 .s6-pro { display: grid; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid #3d3a4f; border-radius: 12px; background: #171622; color: #f2ede5; min-width: 0; }
 .s6-pro * { min-width: 0; }
 .s6-pro h3, .s6-pro p { color: #f2ede5; overflow-wrap: anywhere; }
+.s6-pro p.s5-status { color: #1f3d33; }
+.s6-pro p.s5-status .s0-meta { color: #3f5a50; }
 .s6-pro__axes { display: flex; flex-wrap: wrap; gap: 5px; }
 .s6-chip { padding: 5px 8px; border: 1px solid #4b4760; border-radius: 999px; background: #211f30; color: #ece6dc; font: inherit; font-size: 11px; cursor: pointer; }
 .s6-chip.is-on { background: #b9a7ff; color: #17131f; border-color: #b9a7ff; font-weight: 700; }
@@ -29,6 +31,7 @@
 @media (max-width: 900px) { .s6-pro__grid { grid-template-columns: minmax(0, 1fr); } }
 
 .s6-pro__trait { display: grid; gap: 5px; padding: 9px; border: 1px solid rgba(0,0,0,0.25); border-radius: 8px; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); color: #1E1B18; font-size: 11px; overflow: hidden; }
+.s6-pro__trait .s0-meta { color: #4a453e; }
 .s6-pro__trait-label { font-weight: 800; font-size: 12px; letter-spacing: 0.01em; }
 .s6-pro__trait-note { opacity: 0.78; }
 .s6-pro__waveform { display: inline-flex; align-items: flex-end; gap: 3px; height: 28px; }

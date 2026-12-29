@@ -207,7 +207,7 @@ function PalettePreview({ picks }: { picks: DesignPicks }) {
         <span className="s0-preview__eyebrow" style={{ fontFamily: font.labelFamily, color: palette.soft }}>{card.name} · {CATEGORY_LABELS[card.category as Category]}</span>
         <strong style={{ fontFamily: font.displayFamily }}>{font.specimen}</strong>
         <p style={{ color: palette.soft }}>{palette.name}. {material.name}.</p>
-        <span className="s0-preview__btn" style={{ background: palette.accent, color: contrastRatio(palette.ink, palette.accent) > 3 ? palette.ink : palette.ground }}>Primary action</span>
+        <span className="s0-preview__btn" style={{ background: palette.accent, color: contrastRatio(palette.ink, palette.accent) > 4.5 ? palette.ink : palette.ground }}>Primary action</span>
       </div>
     </aside>
   );

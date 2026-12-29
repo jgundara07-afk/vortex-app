@@ -15,7 +15,7 @@ function trackErrors(page: Page): string[] {
 }
 
 async function reset(page: Page): Promise<void> {
-  await page.goto('/');
+  await page.goto('/?app=v3');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 }

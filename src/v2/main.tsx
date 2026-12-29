@@ -12,11 +12,23 @@ import './slice5.css';
 import './slice6.css';
 import './slice0.css';
 
-const desktop = prepareDesktopLaunch(readDesktopContext());
+const root = createRoot(document.getElementById('root')!);
+const legacyV3 = new URLSearchParams(window.location.search).get('app') === 'v3';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Slice2App />
-    <DesktopChrome context={desktop} />
-  </StrictMode>,
-);
+if (legacyV3) {
+  void Promise.all([import('../App.tsx'), import('../styles/v3.css')]).then(([{ default: LegacyApp }]) => {
+    root.render(
+      <StrictMode>
+        <LegacyApp />
+      </StrictMode>,
+    );
+  });
+} else {
+  const desktop = prepareDesktopLaunch(readDesktopContext());
+  root.render(
+    <StrictMode>
+      <Slice2App />
+      <DesktopChrome context={desktop} />
+    </StrictMode>,
+  );
+}

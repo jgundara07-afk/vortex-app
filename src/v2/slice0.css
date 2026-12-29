@@ -87,7 +87,7 @@
 .s0-rail { display: flex; flex-direction: column; gap: 2px; padding: 28px 14px 24px 24px; align-self: start; }
 .s0-parts-side { flex: none; display: flex; align-items: flex-start; }
 .s0-rail button { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-left: 2px solid transparent; border-radius: 0 4px 4px 0; background: transparent; color: #a5a3b0; font: 500 14px var(--v2-sans); text-align: left; cursor: pointer; }
-.s0-rail button span { font: 500 11px var(--v2-mono); color: #77758a; width: 14px; }
+.s0-rail button span { font: 500 11px var(--v2-mono); color: #9492a6; width: 14px; }
 .s0-rail button:hover { color: var(--v2-ink); background: #111118; }
 .s0-rail button.is-on { color: var(--v2-ink); border-left-color: var(--s0-accent); background: #12121a; }
 .s0-rail button.is-on span { color: #c9a9dc; }

@@ -24,7 +24,7 @@
     "test:e2e:chromium": "bash scripts/run-e2e.sh --project=chromium",
     "test:e2e:firefox": "bash scripts/run-e2e.sh --project=firefox",
     "test:e2e:webkit": "bash scripts/run-e2e.sh --project=webkit",
-    "check:contrast": "node scripts/contrast-audit.mjs",
+    "check:contrast": "node scripts/contrast-audit.mjs && node scripts/contrast-audit-v14.mjs",
     "qa:shots": "node scripts/qa-shots.mjs",
     "refs:render": "node scripts/ref-renders.mjs",
     "shots:v2": "node scripts/v2-shots.mjs",

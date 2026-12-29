@@ -284,7 +284,7 @@ for (const vp of [
   const page = await context.newPage();
   for (const state of STATES) {
     await page.setViewportSize(vp);
-    await page.goto(BASE + '/');
+    await page.goto(BASE + '/?app=v3');
     await page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [KEY, state.session]);
     await page.reload();
     await page.evaluate(() => document.fonts.ready);

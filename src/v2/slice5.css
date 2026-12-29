@@ -3,10 +3,12 @@
 .s5-studio { display: grid; gap: 12px; min-width: 0; margin-top: 12px; }
 .s5-studio * { min-width: 0; }
 .s5-grounding, .s5-shared { margin: 6px 0; padding: 8px 10px; border: 1px solid #d8d2c6; border-radius: 8px; background: #f7f4ec; color: #2a2520; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.s5-grounding .s0-meta, .s5-shared .s0-meta { color: #4a453e; }
 .s5-toolbar, .s5-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; }
 .s5-field { display: grid; gap: 3px; min-width: 130px; flex: 1 1 160px; }
 .s5-field select, .s5-field input { width: 100%; }
 .s5-status { margin: 0; padding: 7px 9px; border-left: 3px solid #3f6b5e; background: #edf4ee; color: #1f3d33; font-size: 12px; overflow-wrap: anywhere; }
+.s5-status .s0-meta { color: #3f5a50; }
 .s5-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
 .s5-card { display: grid; gap: 8px; padding: 10px; border: 1px solid #4a3f3a; border-radius: 12px; background: #14131d; color: #f2ede5; min-width: 0; }
 .s5-card.is-on { outline: 2px solid #b9a7ff; outline-offset: 1px; }
@@ -60,7 +62,8 @@
 .s5-result { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; padding: 6px 8px; text-align: left; border: 1px solid #d8d2c6; border-radius: 7px; background: #fffdf8; color: #2a2520; font: inherit; font-size: 11px; cursor: pointer; }
 .s5-result .s0-meta { color: #5d534b; }
 .s5-custom { display: grid; gap: 6px; padding: 10px; border: 1px solid #d8d2c6; border-radius: 10px; background: #f7f4ec; color: #2a2520; }
-.s5-custom h3, .s5-custom p { color: #2a2520; }
+.s5-custom h3, .s5-custom p, .s5-custom .s0-sub, .s5-custom .s0-note, .s5-custom .s0-meta, .s5-custom strong, .s5-custom label, .s5-custom .s0-input { color: #2a2520; }
+.s5-custom .s0-btn--ghost { color: #2a2520; border-color: #7a7065; background: #fffdf8; }
 .s5-custom__row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .s5-custom__row input { flex: 1 1 200px; }
 .s5-selected-line { margin: 0; font-size: 12px; color: #e9e2d8; overflow-wrap: anywhere; }
@@ -68,7 +71,10 @@
   .s5-cards, .s5-compare, .s5-choice-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.s5-beginner { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 10px 12px; border: 1px solid #d8d2c6; border-radius: 10px; background: #fbf8f1; }
+.s5-beginner { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 10px 12px; border: 1px solid #d8d2c6; border-radius: 10px; background: #fbf8f1; color: #2a2520; }
+.s5-beginner .s0-meta, .s5-beginner .s0-hint, .s5-beginner label { color: #4a453e; }
+.s5-beginner .s0-btn--ghost { color: #2a2520; border-color: #7a7065; background: #fffdf8; }
+.s5-beginner .s0-input, .s5-beginner select { color: #2a2520; background: #fffdf8; border-color: #7a7065; }
 .s5-pro { margin: 10px 0; border: 1px dashed #d8d2c6; border-radius: 10px; padding: 8px 12px; }
 .s5-pro > summary, .s5-card__pro > summary { cursor: pointer; font-weight: 700; }
 .s5-card__pro { margin-top: 8px; }
