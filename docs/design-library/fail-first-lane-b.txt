@@ -1,0 +1,18 @@
+Lane B fail-first evidence (tests declared before implementation, worktree wt-lane-b, branch lane/b)
+
+Baseline commit: 5af1485 (main before Lane B)
+Command: npx vitest run tests/lane-b-flow.test.ts
+Result on baseline: 4 failed | 10 passed (14 tests)
+
+Intended product failures (D2-05 novel base gap):
+- FAIL novel description compile: expected directionCompilePatch().stylePackId to be undefined, received "minimal-utility".
+- FAIL novel description composed base: composedBase truthy check failed (undefined on baseline).
+- FAIL weighted hybrid composed base: composedBase truthy check failed (undefined on baseline); packet also lacked a novel base pack.
+
+Contract test bug fixed before implementation (not product proof):
+- reference-led palette source assertion and ANSWER_IDS import were test-contract errors corrected before implementation.
+- Question order: initial import used ANSWER_IDS from compiler index; switched to signals.ts + designEngine QUESTION_IDS.
+
+Post-fix command: npx vitest run tests/lane-b-flow.test.ts
+Post-fix result: 15 passed | 0 failed (15 tests).
+Existing already-passing contracts (labeled regression protection, not new proof): slice5-directions.test.ts 13/13, slice5-section16.test.ts 7/7.
