@@ -48,6 +48,7 @@ import ProAxesPanel from './ProAxesPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 import '../v14/r4-home.css';
+import { ReadbackV14Panel } from '../v14/v14Readback.tsx';
 
 type NameStatus = 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped';
 const DUMP_IDS: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
@@ -1090,6 +1091,7 @@ export default function Slice2App() {
               <section className="s0-card" data-testid="signal-readback">
                 <h2 className="s0-h2">Signal readback</h2>
                 <p className="s0-hint">Plain-language readback before any design direction. Each line names its provenance. Correct any line and the plan and graphs recompile ({compiled.lint.checks.filter((c) => c.pass).length} of {compiled.lint.checks.length} gates pass now).</p>
+                <ReadbackV14Panel answers={answers} idea={activeIdea} picks={picks} />
                 <div className="s2-closing-readback" data-testid="readback-closing">
                   <div className="s2-closing-readback__block">
                     <h3 className="s0-sub">Name</h3>

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T03:50:29.429Z",
+  "generatedAt": "2026-12-29T03:51:25.139Z",
   "source": "merged main R4 V14 screens",
-  "checks": 4,
+  "checks": 6,
   "pass": true,
-  "uniqueHashes": 4,
+  "uniqueHashes": 6,
   "viewportOrder": [
     "1440x900 first, then 375x812"
   ],
@@ -55,6 +55,28 @@
       "dimensionPass": true,
       "pageErrors": 0,
       "requirements": "V14-A03 exact 9 questions with collapsed specifics detail"
+    },
+    {
+      "name": "desktop-a04-readback",
+      "file": "docs/design-library/screenshots/swarm-r4/desktop/a04-readback-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "0dbbd4fe557d5c0f5ec309e76fef5b36ece6ddc60fd16a2dd08f73af53ef7c56",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A04 readback: skipped look detection, conflicts, editable assumptions re-rank/re-lint, clarify cap 3"
+    },
+    {
+      "name": "mobile-a04-readback",
+      "file": "docs/design-library/screenshots/swarm-r4/mobile/a04-readback-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "dd63b117ee11e4be85095c50397325ff2704deaab376499f18c32f5ef5cfb4eb",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A04 readback: skipped look detection, conflicts, editable assumptions re-rank/re-lint, clarify cap 3"
     }
   ]
 }
