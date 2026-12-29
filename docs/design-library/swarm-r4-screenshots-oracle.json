@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T03:51:25.139Z",
+  "generatedAt": "2026-12-29T03:53:24.220Z",
   "source": "merged main R4 V14 screens",
-  "checks": 6,
+  "checks": 8,
   "pass": true,
-  "uniqueHashes": 6,
+  "uniqueHashes": 8,
   "viewportOrder": [
     "1440x900 first, then 375x812"
   ],
@@ -77,6 +77,28 @@
       "dimensionPass": true,
       "pageErrors": 0,
       "requirements": "V14-A04 readback: skipped look detection, conflicts, editable assumptions re-rank/re-lint, clarify cap 3"
+    },
+    {
+      "name": "desktop-a05-clarity",
+      "file": "docs/design-library/screenshots/swarm-r4/desktop/a05-clarity-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "bc26c194da94c8f2f461de89669bc9f5aaa54dddacc20fcd8126a83a08215784",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A05 clarity board: groups, budgets 6/8/9, actions, reference image grid, font specimens, palette on surface, material recipe"
+    },
+    {
+      "name": "mobile-a05-clarity",
+      "file": "docs/design-library/screenshots/swarm-r4/mobile/a05-clarity-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "0c719853483e38348ccabba4428f7044d0a399e3af0c78729a0927df8bad3752",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A05 clarity board: groups, budgets 6/8/9, actions, reference image grid, font specimens, palette on surface, material recipe; no horizontal overflow"
     }
   ]
 }

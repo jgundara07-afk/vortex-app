@@ -1,0 +1,7 @@
+.s2-clarity-v14 { min-width: 0; max-width: 100%; }
+.s2-clarity-reference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; min-width: 0; }
+.s2-clarity-reference { min-width: 0; margin: 0; }
+.s2-clarity-reference img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; }
+.s2-clarity-groups, .s2-clarity-choices { min-width: 0; }
+.s2-clarity-choice { min-width: 0; }
+.s2-clarity-v14 img { max-width: 100%; height: auto; }
