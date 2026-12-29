@@ -236,6 +236,7 @@ export function ClarityBoardV14({
                     data-testid="v14-clarity-choice"
                     data-choice-id={choice.id}
                     data-choice-index={index}
+                    aria-label={`Choose ${group.label}: ${choice.name}`}
                     aria-pressed={selectedId === choice.id}
                     onClick={() => choose(group.id, choice.id)}
                   >
