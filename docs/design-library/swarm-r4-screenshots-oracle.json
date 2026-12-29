@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-29T03:49:36.347Z",
+  "source": "merged main R4 V14 screens",
+  "checks": 2,
+  "pass": true,
+  "uniqueHashes": 2,
+  "viewportOrder": [
+    "1440x900 first, then 375x812"
+  ],
+  "browserProbe": {
+    "pageErrors": 0,
+    "horizontalOverflow": false
+  },
+  "screenshots": [
+    {
+      "name": "desktop-a01-home",
+      "file": "docs/design-library/screenshots/swarm-r4/desktop/a01-home-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "0571b5a26c255386e9c6ce27ea3cd093f92df2e80da98a02dfa1a0ca28e0602a",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A01 Home screen: VORTEX logo, muted purple, Home, Start a new build, recent projects; PARTIAL only for VM window launch"
+    },
+    {
+      "name": "mobile-a01-home",
+      "file": "docs/design-library/screenshots/swarm-r4/mobile/a01-home-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "4b56480700809fa0e31a09040fb37841dd90461ef841eb745f364ff9db794495",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A01 Home screen: VORTEX logo, muted purple, Home, Start a new build, recent projects; PARTIAL only for VM window launch"
+    }
+  ]
+}

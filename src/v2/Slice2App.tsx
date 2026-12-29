@@ -41,6 +41,7 @@ import DirectionStudioPanel from './DirectionStudioPanel.tsx';
 import ProAxesPanel from './ProAxesPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
+import '../v14/r4-home.css';
 
 type NameStatus = 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped';
 const DUMP_IDS: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
@@ -773,12 +774,17 @@ export default function Slice2App() {
       </header>
 
       {screen === 'home' && (
-        <main className="s0-home">
-          <h1 className="s0-h1">{projects.length > 0 ? 'Welcome back' : 'What do you want to build?'}</h1>
-          <p className="s0-lede">{projects.length > 0 ? 'Open a project you started, or start a new idea.' : 'One line is enough. Start a new idea, and it shows up here next time.'}</p>
-          <div className="s0-actions">
-            <button type="button" id="s6-new-idea" className="s0-btn s0-btn--primary" onClick={startNewIdea}>Start a new idea</button>
+        <main className="s0-home v14-home" data-testid="v14-home" data-v14-screen="home">
+          <div className="v14-home__hero">
+            <span className="v14-home__mark" aria-hidden="true">V</span>
+            <p className="v14-home__eyebrow">Home · Vortex 14</p>
+            <h1 className="s0-h1">{projects.length > 0 ? 'Welcome back' : 'What do you want to build?'}</h1>
+            <p className="s0-lede">{projects.length > 0 ? 'Open a project you started, or start a new build.' : 'One line is enough. Start a new build, and it shows up here next time.'}</p>
+            <div className="s0-actions">
+              <button type="button" id="s6-new-idea" className="s0-btn s0-btn--primary v14-home__start" data-testid="v14-home-start" aria-label="Start a new build" onClick={startNewIdea}>Start a new build</button>
+            </div>
           </div>
+          <div data-testid="v14-home-recent" className="v14-home__recent">
           {projects.length > 0 ? (
             <>
               <h2 className="s0-sub s0-home__sub">Recent projects</h2>
@@ -798,8 +804,9 @@ export default function Slice2App() {
               </ul>
             </>
           ) : (
-            <p className="s0-note s0-home__empty">No projects yet. Start a new idea and it will show up here.</p>
+            <p className="s0-note s0-home__empty">No projects yet. Start a new build and it will show up here.</p>
           )}
+          </div>
           <section className="s0-local" data-testid="disk-history">
             <div className="s0-home__row">
               <h2 className="s0-sub s0-home__sub">Past compiled projects</h2>
