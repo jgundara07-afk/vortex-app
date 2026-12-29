@@ -283,6 +283,7 @@ function findDesktopShell() {
   if (existsSync(electronMain) && existsSync(join(root, 'dist', 'index.html'))) {
     if (existsSync(electronBin)) {
       const prefix = [];
+      if (process.env.VORTEX_DESKTOP_HEADLESS === '1') prefix.push('--ozone-platform=headless', '--disable-gpu');
       if (process.platform !== 'win32' && process.env.VORTEX_DESKTOP_NO_SANDBOX === '1') prefix.push('--no-sandbox');
       prefix.push(electronMain);
       return { kind: 'electron-fallback', bin: electronBin, prefix, label: 'Electron fallback window', foundAt: electronBin };
@@ -291,7 +292,11 @@ function findDesktopShell() {
     // global npm install can still open the window without a separate electron install step.
     const electronCli = join(root, 'node_modules', 'electron', 'cli.js');
     if (existsSync(electronCli)) {
-      return { kind: 'electron-fallback', bin: process.execPath, prefix: [electronCli, electronMain], label: 'Electron fallback window (runtime downloads on first launch)', foundAt: electronCli };
+      const cliPrefix = [electronCli];
+      if (process.env.VORTEX_DESKTOP_HEADLESS === '1') cliPrefix.push('--ozone-platform=headless', '--disable-gpu');
+      if (process.platform !== 'win32' && process.env.VORTEX_DESKTOP_NO_SANDBOX === '1') cliPrefix.push('--no-sandbox');
+      cliPrefix.push(electronMain);
+      return { kind: 'electron-fallback', bin: process.execPath, prefix: cliPrefix, label: 'Electron fallback window (runtime downloads on first launch)', foundAt: electronCli };
     }
   }
   return null;

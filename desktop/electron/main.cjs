@@ -51,6 +51,10 @@ function markCancelled() {
 }
 
 if (screenshotMode) app.commandLine.appendSwitch('force-device-scale-factor', '1');
+if (process.env.VORTEX_DESKTOP_HEADLESS === '1') {
+  app.commandLine.appendSwitch('ozone-platform', 'headless');
+  app.commandLine.appendSwitch('disable-gpu');
+}
 if (process.env.VORTEX_DESKTOP_NO_SANDBOX === '1') app.commandLine.appendSwitch('no-sandbox');
 // Manual proof hook only: lets scripts/slice1-window-proof.mjs inspect and click the real window.
 if (process.env.VORTEX_DESKTOP_DEBUG_PORT) {
@@ -459,6 +463,9 @@ app.whenReady().then(async () => {
   if (!screenshotMode) return;
 
   try {
+    // Headless ozone can clamp the first window size; set the exact proof size before capture.
+    win.setContentSize(shotWidth, shotHeight);
+    await new Promise((resolve) => setTimeout(resolve, 300));
     await win.webContents.executeJavaScript(
       `(async () => { await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 3000))]); await new Promise((resolve) => setTimeout(resolve, 600)); return true; })()`,
     );
