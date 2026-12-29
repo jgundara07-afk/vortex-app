@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T08:05:00.000Z",
+  "generatedAt": "2026-12-29T08:15:00.000Z",
   "purpose": "Startup context packet for Vortex remaining turns. Workers start here plus only the active row sections cited. Full-spec rereads need a logged reason.",
-  "vortexAppHead": "814d0f4115c582942e520fe175c1d75fe2035047",
-  "vortexAppHeadShort": "814d0f4",
-  "vaultHead": "5f075604db34c1c429dcdddbb32f4edc674d135a",
+  "vortexAppHead": "f41d42ca190017c517a3e7ebe8cd755e29e0ec09",
+  "vortexAppHeadShort": "f41d42c",
+  "vaultHead": "3bb72b7535df75ebb5f58d06292152593e49ed99",
   "vaultActiveDeltaCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
   "baselineSerial": {
     "note": "R4 merged-main baseline used for rows-closed-per-hour comparison.",
@@ -665,7 +665,8 @@
     "r7LiveProofReview": "scripts/review-windows-live-proof.mjs + docs/v14/LIVE-PROOF-REVIEW.md + tests/review-windows-live-proof.test.ts (8 tests) + synthetic fixture tests/fixtures/live-proof/windows-synthetic/ and windows-synthetic.zip; checks required artifacts, PNG real sizes, RESULT/summary lines, SENT fields, real galaxy diff, secret redaction; prints A02/A09/A10/A12/A13 CLOSED/PARTIAL/FAIL; Windows script now records logs/a02-launch.txt and logs/a10-loop.txt via prompts",
     "r7LaneVVerifier": "docs/design-library/VERIFIER-R7-CONCURRENT.md: no P0; 2 P1 found (summary.json mismatch ignored; synthetic zip CRC 0); both repaired and covered by tests",
     "latestEfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R7.md: cache tests 4/4 (100%), screenshots 2/2 (100%), warm-up 1 miss separate; verifier concurrent 4, end-loaded 0; rows/hour 4.00 vs 5.30 MISSED with reason",
-    "r7R6ReviewFixes": "DELTA-REVIEW-R6 items 1-4: REPORT/ACCEPTANCE stale lines and A13/A14 restated; R6 checkpoint cites DELTA-REVIEW-R5-V14 c8c79fa + actual heads 638b024/5f07560; R6 vault context snapshot R6 heads corrected; TURN-CONTEXT-R7 has actual R7 heads after docs commit (vaultHead after vault push). DELTA-FINAL-V14 checked: 11 PASS / 5 PARTIAL / 0 FAIL, slices 0/7, 85 files / 663 tests, e2e 24/24, no new scope."
+    "r7R6ReviewFixes": "DELTA-REVIEW-R6 items 1-4: REPORT/ACCEPTANCE stale lines and A13/A14 restated; R6 checkpoint cites DELTA-REVIEW-R5-V14 c8c79fa + actual heads 638b024/5f07560; R6 vault context snapshot R6 heads corrected; TURN-CONTEXT-R7 has actual R7 heads after docs commit (vaultHead after vault push). DELTA-FINAL-V14 checked: 11 PASS / 5 PARTIAL / 0 FAIL, slices 0/7, 85 files / 663 tests, e2e 24/24, no new scope.",
+    "r7MirrorHeads": "R7 vortex-app docs head before hash-record sync: f41d42ca190017c517a3e7ebe8cd755e29e0ec09 (f41d42c); R7 vault mirror base: 3bb72b7535df75ebb5f58d06292152593e49ed99 (3bb72b7); hash-record sync commit follows in both repos; live rows A02/A09/A10/A12/A13 remain PARTIAL; no new scope."
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
@@ -721,5 +722,5 @@
     "hitRateTarget": 0.6,
     "verifierStart": "first row evidence packet, concurrent with builder lanes"
   },
-  "vaultHeadShort": "5f07560"
+  "vaultHeadShort": "3bb72b7"
 }

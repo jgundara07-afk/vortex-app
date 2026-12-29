@@ -3,7 +3,7 @@
 - Date: 2026-12-29.
 - Scope: Muse R5 item 1 (report and acceptance audit, stale-phrase guard) and reviewer-side checker for Jatin's Windows live proof zip. No screen changed. No V15.
 - Main commits: `bf96c65` docs truth audit + guard; `d6382ed` reviewer checker + synthetic fixture + matching report/acceptance counts; `998dd0d` P1 repair from Lane V (summary mismatch + zip CRC) + verifier report; docs/receipt commit follows.
-- Vault mirror: `Freebuff messages/Vortex/`; the R7 vault commit hash is recorded in `docs/context/TURN-CONTEXT.json` under `vaultHead` after the vault push.
+- R7 main head before hash-record sync: `f41d42c`. R7 vault mirror base: `3bb72b7535df75ebb5f58d06292152593e49ed99` (`3bb72b7`), containing the R7 packet and corrected R6/R7 context snapshots. A final hash-record sync commit follows in both repos; exact final heads are in `TURN-CONTEXT.json` and the final reply.
 
 ## Screenshots
 
@@ -30,7 +30,7 @@
 | Lane cache | post-warm **tests 4/4 HIT (100%)**, **screenshots 2/2 HIT (100%)** | lane D and G via default `lane:start`/`lane:check --min-rate 0.6`; G warm-up 1 miss reported separately. |
 | Reviewer checker | working, Lane V verified | Synthetic zip gives 5 CLOSED; missing/empty gives PARTIAL with exact path; bad PNG, no-diff patch, missing SENT fields, summary mismatch, bad CRC give FAIL; secrets redacted. |
 | Rows/hour | 4 rows / 1.00 h = **4.00 rows/h vs 5.30** | MISSED, named: small docs/tooling turn, 2 commits for one reviewer row including P1 repair; no inflated rows. |
-| Vault | copy pushed | hash recorded in `TURN-CONTEXT.json` `vaultHead` after push. |
+| Vault | copy pushed | R7 mirror base **`3bb72b7`** (`3bb72b7535df75ebb5f58d06292152593e49ed99`); hash-record sync commit follows; actual final vault head in `TURN-CONTEXT.json` `vaultHead` and final reply. |
 
 ## Done
 
@@ -69,8 +69,8 @@
 | `python3 -c "import zipfile; zipfile.ZipFile(...).testzip()"` | `None` (clean), 27 entries |
 | `npm run lane:start -- --lane D` / `lane:check -- --lane D --min-rate 0.6` | exit 0 / exit 0 — tests 2/2 HIT, screenshots 2/2 HIT, 100% |
 | `npm run lane:start -- --lane G` / `lane:check -- --lane G --min-rate 0.6` | exit 0 / exit 0 — prewarm 1 miss (turn-speed-infra new key) + 1 HIT; check 2/2 HIT 100% |
-| Push main | `638b024..998dd0d` plus docs commit, exit 0 |
-| Vault copy | pushed; hash in `TURN-CONTEXT.json` `vaultHead` |
+| Push main | `638b024..f41d42c`, exit 0; R7 hash-record sync commit follows |
+| Vault copy | R7 mirror base `3bb72b7` pushed; hash-record sync mirror follows |
 
 ## PARTIAL rows (unchanged)
 
