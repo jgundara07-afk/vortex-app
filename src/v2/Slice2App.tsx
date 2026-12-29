@@ -42,6 +42,7 @@ import ProAxesPanel from './ProAxesPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 import { ReadbackV14Panel } from '../v14/v14Readback.tsx';
+import { ClarityBoardV14 } from '../v14/v14Clarity.tsx';
 
 type NameStatus = 'explicit' | 'suggested-accepted' | 'working-title' | 'skipped';
 const DUMP_IDS: DumpAnswerId[] = ['idea', 'who', 'features', 'look', 'success', 'not', 'skill', 'time', 'specifics'];
@@ -56,7 +57,7 @@ const BUILD_SCREENS: Screen[] = ['build', 'progress', 'stopped', 'checkpoint', '
 const SLICE4_SCREENS: Screen[] = ['ending', 'nextmoves', 'dump', 'parts', 'delta', 'sent', 'editcheckpoint', 'editundo', 'edithistory'];
 
 /** Design picks are one screen now. Old links still land on it. */
-const ALIASES: Partial<Record<Screen, Screen>> = { clarity: 'readback', font: 'look', colour: 'look', material: 'look', taste: 'look' };
+const ALIASES: Partial<Record<Screen, Screen>> = { font: 'look', colour: 'look', material: 'look', taste: 'look' };
 function normalizeScreen(screen: Screen): Screen {
   return ALIASES[screen] ?? screen;
 }
@@ -71,7 +72,7 @@ const STEP_GROUPS: Array<{ label: string; screens: Screen[]; go: Screen }> = [
 ];
 
 const BACK_MAP: Partial<Record<Screen, Screen>> = {
-  question: 'idea', readback: 'question', look: 'readback', library: 'look', plan: 'look', build: 'plan',
+  question: 'idea', readback: 'question', clarity: 'readback', look: 'readback', library: 'look', plan: 'look', build: 'plan',
   progress: 'build', stopped: 'build', checkpoint: 'build', sendback: 'checkpoint', undo: 'checkpoint',
   history: 'checkpoint', export: 'history', finished: 'checkpoint', design: 'plan',
   ending: 'finished', nextmoves: 'ending', dump: 'ending', parts: 'dump', delta: 'parts', sent: 'delta',
@@ -1085,7 +1086,7 @@ export default function Slice2App() {
               <section className="s0-card" data-testid="signal-readback">
                 <h2 className="s0-h2">Signal readback</h2>
                 <p className="s0-hint">Plain-language readback before any design direction. Each line names its provenance. Correct any line and the plan and graphs recompile ({compiled.lint.checks.filter((c) => c.pass).length} of {compiled.lint.checks.length} gates pass now).</p>
-                <ReadbackV14Panel answers={answers} idea={activeIdea} picks={picks} />
+                <ReadbackV14Panel answers={answers} idea={activeIdea} picks={picks} onOpenClarity={() => go('clarity')} />
                 <div className="s2-closing-readback" data-testid="readback-closing">
                   <div className="s2-closing-readback__block">
                     <h3 className="s0-sub">Name</h3>
@@ -1194,6 +1195,15 @@ export default function Slice2App() {
                   <button type="button" className="s0-btn s0-btn--text" onClick={() => { const firstOpen = DUMP_IDS.findIndex((id) => !dumpFullIds.has(id)); const startQuestion = firstOpen < 0 || firstOpen >= 8 ? 8 : firstOpen; setQIndex(startQuestion); go('question'); }}>Change answers</button>
                 </div>
               </section>
+            )}
+
+            {screen === 'clarity' && (
+              <ClarityBoardV14
+                answers={answers}
+                idea={activeIdea}
+                picks={picks}
+                onApplyPicks={(next) => setPicks(next)}
+              />
             )}
 
             {screen === 'look' && (
