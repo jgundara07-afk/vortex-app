@@ -1,16 +1,16 @@
 {
-  "runAt": "2026-12-29T21:09:23.721Z",
-  "total": 52,
-  "passed": 52,
+  "runAt": "2026-12-29T21:48:50.675Z",
+  "total": 59,
+  "passed": 59,
   "failed": 0,
   "gateRows": {
-    "total": 104,
-    "pass": 104,
+    "total": 114,
+    "pass": 114,
     "fail": 0
   },
   "screenshotCounts": {
-    "375": 47,
-    "1440": 43
+    "375": 52,
+    "1440": 48
   },
   "results": [
     {
@@ -228,7 +228,7 @@
       "name": "design flow gate has zero failures",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "104/104 rows pass, 0 failed"
+      "detail": "114/114 rows pass, 0 failed"
     },
     {
       "gate": "COMPILER",
@@ -263,7 +263,7 @@
       "name": "screenshots exist at 1440x900 and 375x812 for every major state",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "1440: 43 shots; 375: 47 shots; missing prefixes: none; files under docs/design-flow/screens/"
+      "detail": "1440: 48 shots; 375: 52 shots; missing prefixes: none; files under docs/design-flow/screens/"
     },
     {
       "gate": "TRAITS",
@@ -347,7 +347,7 @@
       "name": "gate proves leading software suggestions, why lines, card labels, browse selection, full set reachability and trait separation in a real browser",
       "ok": true,
       "basis": "gate reuse",
-      "detail": "leading software suggestions for Galaxy prompt: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"\"music\": layout and player placement.\"; meta=\"Deezer. music library. Inspiration only.\"; image loaded=true; standard width=true | search music=8; shape booking=7; company Apple Music=software:apple-music; selected SoundCloud main then Audius accent role=accent; rejected BandLab shown=true; full set after one reject: 70 (63 wide + 7 narrow labelled=true); inventory=\"All 71 recovered software references: 64 wide at 1200px and up, 7 narrow below the standard\""
+      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true | search music=8; shape booking=7; company Apple Music=software:apple-music; selected SoundCloud main then Audius accent role=accent; rejected BandLab shown=true; full set after one reject: 70 (63 wide + 7 narrow labelled=true); inventory=\"All 71 recovered software references: 64 wide at 1200px and up, 7 narrow below the standard\""
     },
     {
       "gate": "SOFTWARE",
@@ -371,11 +371,60 @@
       "detail": "8/8 injected software-amendment defects caught: opening abstract-led, software buried outside primary lane, label mismatch, supplement overwrote locked palette, painting colour leak, from scratch forced preset, unlabelled nearest snapping, legacy image exported as asset; clean probe issues=0"
     },
     {
+      "gate": "THIRD",
+      "name": "opening leads with one preselected recommended set, one obvious Use this set primary, three secondary actions and the preview beside or under it on both widths",
+      "ok": true,
+      "basis": "gate reuse",
+      "detail": "recommended set \"Calm Evening Library\"; why=175 chars; primary \"Use this set\" visible=true h=58.09375px weight=700 font=18px; secondaries=change-one-part:44px see-other-sets:44px path-scratch:44px; equal cards at open=0+0; parts=7/7; clipped=none; preview in view=true (preview left 819 vs hero right 795); images=3/3 | 375: recommended set \"Calm Evening Library\"; why=175 chars; primary \"Use this set\" visible=true h=56.640625px weight=700 font=17px; secondaries=change-one-part:44px see-other-sets:44px path-scratch:44px; equal cards at open=0+0; parts=7/7; clipped=none; preview in view=true (preview left 33 vs hero right 342); images=3/3"
+    },
+    {
+      "gate": "THIRD",
+      "name": "opening first viewport word count is recorded with an honest method, not clipped or padded",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "1440 first viewport 268 visible words; 375 115 words; method: DOM visible-text intersection, whitespace tokens containing a letter or digit. Limit: excludes image alt text, aria-labels, text clipped outside the viewport, and pseudo-element content; counts repeated visible words separately."
+    },
+    {
+      "gate": "THIRD",
+      "name": "why explanations are complete human sentences, unique per card for the Galaxy prompt, and not clipped",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "six Galaxy software why lines are unique=6; primary label \"Use this set\"=true; old \"Use this look\" removed=true; clamp reset in CSS=true; example=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\""
+    },
+    {
+      "gate": "THIRD",
+      "name": "live preview reads as a music library and player and each part visibly drives the preview structure, type, material, motion, effects, sound, copy and accessibility",
+      "ok": true,
+      "basis": "gate reuse",
+      "detail": "Galaxy preview reads as music library (Galaxy Library, Evening Tide, Now playing)=true; supplement change moves preview image=true; change tabs=13; big swatches=5; motion updates preview=true (calm-fade->calm-fade); layout updates preview structure=true (default->layouts:split-calendar); material updates preview=true (default->materials:flat-matte)"
+    },
+    {
+      "gate": "THIRD",
+      "name": "recommended walk accepts the set in under one minute and the from-scratch walk selects every axis, saves/reuses a template and reaches plan, provider, folder and build start",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "recommended accept 616ms (<60000), first viewport 268/115 words; from scratch 17957ms, axes picked=12/12, preview moved on all=true, template accent restored #E0A23C, rows 2->1, plan 17588ms, providers 4, folder \"C:\\Users\\demo\\Projects\\galaxy-music\", start \"Build with OpenCode in galaxy-music\""
+    },
+    {
+      "gate": "THIRD",
+      "name": "custom aesthetic save, reuse, duplicate, rename and delete remain pickable in the direction studio panel; custom colour template lifecycle is picked and reused in the flow walk",
+      "ok": true,
+      "basis": "gate reuse",
+      "detail": "DirectionStudioPanel custom-aesthetic controls (panel, save, apply, duplicate, rename, delete) present=true; flow colour template rows reuse/lifecycle pass on gate; custom aesthetic lifecycle is in DirectionStudioPanel, not inside DesignFlow (limit named in report)"
+    },
+    {
+      "gate": "THIRD",
+      "name": "mutation probes catch text-dense first view, AI shorthand, repeated explanations, missing preselected set, weak primary, stuck preview, marketing top, truncation, phone overlap, abstract leading, style dictating colour, scratch preset forcing, buried software and returning ellipsis",
+      "ok": true,
+      "basis": "independent (manifest, source, screenshot file or compiler run)",
+      "detail": "15/15 injected third-packet regressions caught: text-dense first view, repeated explanations, tiny clutter, AI shorthand, no preselected set, primary not obvious, preview not updating, marketing page top for music prompt, truncated why text, phone overlap, abstract leading by default, style dictates colour, scratch forces preset, software buried, ellipsis text returns; clean probe issues=0"
+    },
+    {
       "gate": "EVIDENCE-IND",
       "name": "screenshot manifest names route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row for every required state",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "90 entries; missing fields/files=0; hash mismatches=0; covers rows Supplement picking, lightbox and reject, Amendment row 7 plan, provider, folder and build reachable, Amendment row 5 category substance states, Recommended template and five colour selector, Row 3 phone five colours and preview, Row 4 recommended five colours, Section 8 required state, Row 6 library Palettes tab cleanup, Amendment row 1 opening: software main first, then supplements, Section 7 motion choices, Amendment row 4 from scratch path, no preset required, Amendment row 2 browse and search over recovered software, Amendment row 3 software main plus painting supplement with custom palette, Amendment row 1 card labels and rights tiers, Row 3 mobile preview"
+      "detail": "100 entries; missing fields/files=0; hash mismatches=0; covers rows Supplement picking, lightbox and reject, Amendment row 7 plan, provider, folder and build reachable, Amendment row 5 category substance states, Recommended template and five colour selector, Row 3 phone five colours and preview, Row 4 recommended five colours, Section 8 required state, Row 6 library Palettes tab cleanup, Third row 1 recommended set first view with preview and Use this set, Section 7 motion choices, Amendment row 1 opening: software main first, then supplements, Amendment row 4 from scratch path, no preset required, Third row Change one part, Third row See other sets, Third row Galaxy preview end result, Third row Start from scratch selectors, Amendment row 2 browse and search over recovered software, Amendment row 3 software main plus painting supplement with custom palette, Amendment row 1 card labels and rights tiers, Row 3 mobile preview"
     }
   ]
 }

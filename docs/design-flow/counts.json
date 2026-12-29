@@ -61,8 +61,8 @@
     "fineTuneCategories": 9,
     "customTemplates": "unlimited; saved in localStorage and re-applicable in the same flow",
     "gateRows": {
-      "total": 104,
-      "pass": 104,
+      "total": 114,
+      "pass": 114,
       "fail": 0
     },
     "secondPacket": {
@@ -81,6 +81,17 @@
       "screenshotManifest": "docs/design-flow/screens-manifest.json (90 shots)",
       "samples": "docs/design-flow/samples, inspiration-only, painting-custom, from-scratch (lint 27/27 each)",
       "placeholders": "3 sourcing slots, countsAsReal=false, never counted in references or quality-gated totals"
+    },
+    "thirdPacket": {
+      "gateRows": "114/114",
+      "verifierRows": "59/59 (gate reuse tagged gate reuse)",
+      "screenshots": "100-shot manifest, all distinct hashes",
+      "recommendedWalk": "accept Use this set in 616ms simulated; first viewport 268 visible words (1440), 115 (375)",
+      "fromScratchWalk": "18.0s simulated across colours + 12 axes, preview moved on all 10 tracked attributes, template lifecycle 1->2->1, reached plan/provider/folder/build start",
+      "wordCountLimit": "DOM visible-text intersection, whitespace tokens; excludes alt text, aria-labels, clipped text and pseudo-elements; prior-packet first-viewport words not measured with this harness",
+      "samples": "lint 27/27 each x4",
+      "mutationProbes": "15 third-packet probes caught plus 8 software-amendment probes",
+      "partial": "custom aesthetic save/reuse/duplicate/rename/delete exists in DirectionStudioPanel but was not driven inside the DesignFlow walk; custom colour template was saved, reused, renamed, duplicated and deleted in the walk"
     }
   }
 }

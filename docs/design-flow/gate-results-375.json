@@ -1,9 +1,12 @@
 {
   "size": "375",
-  "tookSeconds": 84,
+  "tookSeconds": 61,
   "shots": [
     "design-flow-375-home.png",
     "design-flow-375-look-open.png",
+    "design-flow-375-p3-preview-end.png",
+    "design-flow-375-p3-change.png",
+    "design-flow-375-p3-other-sets.png",
     "design-flow-375-software-browse.png",
     "design-flow-375-worlds-rights.png",
     "design-flow-375-aesthetic-lightbox.png",
@@ -15,7 +18,7 @@
     "design-flow-375-mobile-preview.png",
     "design-flow-375-colors-open.png",
     "design-flow-375-colors-five-phone.png",
-    "design-flow-375-path-scratch.png",
+    "design-flow-375-p3-scratch.png",
     "design-flow-375-colors-picked.png",
     "design-flow-375-colors-contrast-fail.png",
     "design-flow-375-colors-template.png",
@@ -47,14 +50,34 @@
       "detail": "all 10 questions in order: 1=idea \"What do you want to build?\"; 2=who \"Who is it for?\"; 3=features \"What are the main things it should do?\"; 4=look \"What should it look and feel like?\"; 5=success \"What would make this successful?\"; 6=not \"What should this absolutely not be?\"; 7=skill \"How technical are you?\"; 8=time \"How much time do you want to spend building?\"; 9=name \"What would you like the name to be?\"; 10=specifics \"Anything else specific to add?\""
     },
     {
-      "row": "DF-FIRST-VIEW-375",
+      "row": "DF-P3-FIRST-VIEW-375",
       "ok": true,
-      "detail": "0 complete software cards in first view (software:deezer, software:audius, software:apple-music, software:soundcloud, software:bandlab, software:native-instruments); image 0px vs text block 0px; software before supplements=true; filters hidden=true"
+      "detail": "recommended set \"Calm Evening Library\"; why=175 chars; primary \"Use this set\" visible=true h=56.640625px weight=700 font=17px; secondaries=change-one-part:44px see-other-sets:44px path-scratch:44px; equal cards at open=0+0; parts=7/7; clipped=none; preview in view=true (preview left 33 vs hero right 342); images=3/3"
+    },
+    {
+      "row": "DF-P3-PHONE-NO-OVERLAP-375",
+      "ok": true,
+      "detail": "controls covering text/buttons/swatches=0; Previews button position=static; floating overlays=none"
+    },
+    {
+      "row": "DF-P3-PREVIEW-375",
+      "ok": true,
+      "detail": "Galaxy preview reads as music library (Galaxy Library, Evening Tide, Now playing)=true; supplement change moves preview image=true; change tabs=13; big swatches=5; motion updates preview=true (calm-fade->calm-fade); layout updates preview structure=true (default->layouts:split-calendar); material updates preview=true (default->materials:flat-matte)"
+    },
+    {
+      "row": "DF-P3-OTHER-SETS-375",
+      "ok": true,
+      "detail": "3 complete alternative sets with 6 loaded images: Audius web page with Starlit Landscape | Apple Music web page with Soft Silver Portrait | SoundCloud web page with Gilded Bookbinding"
+    },
+    {
+      "row": "DF-P3-OPENING-NO-EQUAL-GRID-375",
+      "ok": true,
+      "detail": "opening equal software cards=0; after See other sets=6 software cards and 12 supplements available"
     },
     {
       "row": "DF-SOFTWARE-MAIN-375",
       "ok": true,
-      "detail": "leading software suggestions for Galaxy prompt: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"\"music\": layout and player placement.\"; meta=\"Deezer. music library. Inspiration only.\"; image loaded=true; standard width=true"
+      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true"
     },
     {
       "row": "DF-SOFTWARE-BROWSE-375",
@@ -104,7 +127,7 @@
     {
       "row": "DF-MOTION-MOVES-375",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990358, 0, 0, 0.990358, 0, 4.85878) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41639)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990339, 0, 0, 0.990339, 0, 4.86361) -> matrix(1.02308, 0, 0, 1.02308, 0, -3.48499)"
     },
     {
       "row": "DF-MOTION-PAUSE-375",
@@ -147,6 +170,11 @@
       "detail": "from scratch is active, no preset world selected, colors and locks kept (#C24B2A); From scratch: no preset world is chosen. Pick only what you want, or leave parts blank for Vortex to suggest."
     },
     {
+      "row": "DF-P3-SCRATCH-SELECTORS-375",
+      "ok": true,
+      "detail": "scratch hub selectors: colors, software, supplement, motion, typography, layout, components, material, effects, sound, copyVoice, accessibility, imagery"
+    },
+    {
       "row": "DF-PATH-RECOMMENDED-375",
       "ok": true,
       "detail": "moving back to Recommended keeps locks, rejects and custom colors (accent #C24B2A, locked true)"
@@ -174,7 +202,7 @@
     {
       "row": "DF-COLORS-SWAP-375",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#A8ABBD -> #A8ABBD/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDAFA8 -> #BDAFA8/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-375",
@@ -284,12 +312,12 @@
     {
       "row": "DF-SCREEN-HASHES-375",
       "ok": true,
-      "detail": "37 screenshots, 37 distinct hashes"
+      "detail": "40 screenshots, 40 distinct hashes"
     },
     {
       "row": "DF-TIME-375",
       "ok": true,
-      "detail": "beginner walk took 84s (limit 300s)"
+      "detail": "beginner walk took 61s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-375",
