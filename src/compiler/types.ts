@@ -564,6 +564,7 @@ export interface ComposedBasePayload {
   material: string[];
   motion: string[];
   effects: string[];
+  axisSources?: Record<string, string>;
 }
 
 export interface CustomCompositionPayload {
