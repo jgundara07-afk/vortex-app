@@ -676,8 +676,8 @@ export default function Slice2App() {
     setNameStatus('working-title');
     setV14Sections({ build: '', who: '', features: '', look: '', success: '', not: '' });
     setV14OtherSpecifics(nextAnswers.specifics);
-    const firstOpen = DUMP_IDS.findIndex((id) => !merged.applied.some((f) => f.answerId === id));
-    const startQuestion = firstOpen < 0 || firstOpen >= 8 ? 8 : firstOpen;
+    const firstOpen = DUMP_IDS.findIndex((id, index) => index > 0 && index <= 7 && !merged.applied.some((f) => f.answerId === id));
+    const startQuestion = firstOpen < 0 ? 8 : firstOpen;
     setQIndex(startQuestion);
     remember('question', value, nextAnswers, picks);
     go('question');
@@ -711,7 +711,7 @@ export default function Slice2App() {
     let next = qIndex + 1;
     while (next < V14_QUESTION_IDS.length) {
       const dumpId = dumpIdAtQuestion(next);
-      if (dumpId && dumpFullIds.has(dumpId)) next += 1;
+      if (next <= 7 && dumpId && dumpFullIds.has(dumpId)) next += 1;
       else break;
     }
     if (next < V14_QUESTION_IDS.length) {
@@ -999,14 +999,7 @@ export default function Slice2App() {
                 <h2 className="s0-h2" data-testid="v14-question-title">{currentQuestion}</h2>
                 <p className="s0-hint">{V14_QUESTION_HINTS[qIndex]}</p>
                 {currentDumpFill && (
-                  <div className="s2-dump-evidence" data-testid="dump-evidence">
-                    <span className="s0-tag">From your paste</span>
-                    <p className="s0-note">Evidence quote: “{currentDumpFill.quote}”</p>
-                    <p className="s0-note">Rule: {currentDumpFill.rule}. Edit it if wrong.</p>
-                  </div>
-                )}
-                {dumpFills.length > 0 && (
-                  <p className="s0-meta" data-testid="dump-filled-summary">Filled by dump, not asked again: {dumpFills.map((f) => f.answerId).join(', ')}</p>
+                  <p className="s0-note" data-testid="dump-evidence">We filled this from your first sentence. Edit it if it is wrong.</p>
                 )}
                 {qIndex === 6 ? (
                   <div className="s0-choice-row" role="group" aria-label={currentQuestion}>
@@ -1021,23 +1014,39 @@ export default function Slice2App() {
                     ))}
                   </div>
                 ) : qIndex === 8 ? (
+                  <div className="v14-question__name" data-testid="v14-question-name">
+                    <label className="s0-select"><span className="s0-meta">Name</span>
+                      <input
+                        id="s2-answer-name"
+                        className="s0-input"
+                        value={answers.name}
+                        placeholder={projectNameFromIdea(activeIdea)}
+                        aria-label={currentQuestion}
+                        onChange={(event) => { setAnswer('name', event.target.value); setNameStatus(event.target.value.trim() ? 'explicit' : 'working-title'); }}
+                      />
+                    </label>
+                    <div className="s0-choice-row" role="group" aria-label="Name options">
+                      <button type="button" className={`s0-choice${nameStatus === 'suggested-accepted' ? ' is-on' : ''}`} aria-pressed={nameStatus === 'suggested-accepted'} onClick={() => { setAnswer('name', projectNameFromIdea(activeIdea)); setNameStatus('suggested-accepted'); }}>Use {projectNameFromIdea(activeIdea)}</button>
+                      <button type="button" className={`s0-choice${nameStatus === 'working-title' ? ' is-on' : ''}`} aria-pressed={nameStatus === 'working-title'} onClick={() => { setAnswer('name', ''); setNameStatus('working-title'); }}>Skip, use a working title</button>
+                    </div>
+                  </div>
+                ) : qIndex === 9 ? (
                   <div className="v14-question__specifics" data-testid="v14-question-specifics">
-                    <p className="v14-question__specifics-note">Open only the sections you need. Each section is collapsed by default.</p>
-                    <V14SpecificsDetails
-                      sections={V14_SECTION_ORDER}
-                      value={v14Sections}
-                      onChange={(next) => updateV14Sections({ ...v14Sections, ...next })}
-                      idPrefix="v14-answer"
-                    />
-                    <label className="v14-specifics__label" htmlFor="v14-answer-other">Other specifics</label>
+                    <label className="v14-specifics__label" htmlFor="v14-answer-other">Anything else specific to add?</label>
                     <textarea
                       id="v14-answer-other"
                       className="v14-specifics__input"
-                      rows={2}
+                      rows={4}
                       value={v14OtherSpecifics}
-                      aria-label="Other specifics"
-                      placeholder="Add must-haves, bans, links, files, edge cases or anything else specific."
+                      aria-label={currentQuestion}
+                      placeholder="Must-haves, bans, links, files, edge cases, or anything else. One box. Blank is fine."
                       onChange={(event) => updateV14OtherSpecifics(event.target.value)}
+                    />
+                    <V14SpecificsDetails
+                      sections={V14_SECTION_ORDER}
+                      value={v14Sections}
+                      onChange={(next) => updateV14Sections({ ...v14Sections, ...next } as Record<V14SectionKey, string>)}
+                      idPrefix="v14-answer"
                     />
                   </div>
                 ) : qIndex === 0 ? (
@@ -1065,36 +1074,13 @@ export default function Slice2App() {
                   <V14SpecificsDetails
                     sections={[currentV14Section]}
                     value={v14Sections}
-                    onChange={(next) => updateV14Sections({ ...v14Sections, ...next })}
+                    onChange={(next) => updateV14Sections({ ...v14Sections, ...next } as Record<V14SectionKey, string>)}
                     idPrefix="v14-section"
                   />
                 )}
-                {currentId === 'specifics' && (
-                  <div className="s2-specifics-preview" data-testid="specifics-preview">
-                    <p className="s0-meta">Specifics dump preview: {specificsTransform.items.length} typed {specificsTransform.items.length === 1 ? 'item' : 'items'}, {specificsTransform.assumptions.length} parked {specificsTransform.assumptions.length === 1 ? 'assumption' : 'assumptions'}, {specificsTransform.conflicts.length} {specificsTransform.conflicts.length === 1 ? 'conflict' : 'conflicts'}. Raw text is not echoed in the prompt.</p>
-                    {specificsTransform.items.length === 0 ? (
-                      <p className="s0-note">Nothing yet. Add only what matters; an empty answer is fine.</p>
-                    ) : (
-                      <ul className="s2-specifics-items">
-                        {specificsTransform.items.map((item) => (
-                          <li key={item.id} data-specific-kind={item.kind}>
-                            <span className="s0-tag">{item.kind}</span> <strong>{item.value}</strong>
-                            <p className="s0-note">{item.reason}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {specificsTransform.conflicts.map((conflict) => (
-                      <div key={conflict.id} className="s2-conflict-diff" data-testid="specifics-conflict-preview">
-                        <p className="s0-note"><strong>Conflict diff:</strong> {conflict.earlier} versus “{conflict.incoming}”. {conflict.resolution}</p>
-                        <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => { const reverted = revertSpecificsConflict(answers.specifics, conflict); setV14OtherSpecifics(reverted); setAnswer('specifics', reverted); }}>{conflict.revertLabel}</button>
-                      </div>
-                    ))}
-                  </div>
-                )}
                 <div className="s0-actions">
                   <button type="button" id="s2-question-next" data-testid="v14-question-next" className="s0-btn s0-btn--primary" onClick={finishQuestion}>{qIndex === V14_QUESTION_IDS.length - 1 ? 'See readback' : 'Next'}</button>
-                  {isTextQuestion && (
+                  {isTextQuestion && currentId !== 'name' && (
                     currentId === 'specifics' ? (
                       <button type="button" id="s2-skip-specifics" className="s0-btn s0-btn--ghost" onClick={() => { setV14Sections({ build: '', who: '', features: '', look: '', success: '', not: '' }); setV14OtherSpecifics(''); setAnswer('specifics', ''); finishQuestion(); }}>Skip</button>
                     ) : (
@@ -1108,8 +1094,8 @@ export default function Slice2App() {
 
             {screen === 'readback' && (
               <section className="s0-card" data-testid="signal-readback">
-                <h2 className="s0-h2">Signal readback</h2>
-                <p className="s0-hint">Plain-language readback before any design direction. Each line names its provenance. Correct any line and the plan and graphs recompile ({compiled.lint.checks.filter((c) => c.pass).length} of {compiled.lint.checks.length} gates pass now).</p>
+                <h2 className="s0-h2">Here is what I heard</h2>
+                <p className="s0-hint">Read it once. Change anything that is wrong. The plan updates as you edit.</p>
                 <ReadbackV14Panel answers={answers} idea={activeIdea} picks={picks} onOpenClarity={() => go('clarity')} />
                 <div className="s2-closing-readback" data-testid="readback-closing">
                   <div className="s2-closing-readback__block">
@@ -1140,7 +1126,7 @@ export default function Slice2App() {
                   </div>
                   <div className="s2-closing-readback__block">
                     <h3 className="s0-sub">Anything else specific</h3>
-                    <p className="s0-note" data-testid="readback-specifics-summary">Transformed into {specificsTransform.items.length} typed {specificsTransform.items.length === 1 ? 'item' : 'items'} and {specificsTransform.assumptions.length} parked {specificsTransform.assumptions.length === 1 ? 'assumption' : 'assumptions'}; {specificsTransform.conflicts.length} {specificsTransform.conflicts.length === 1 ? 'conflict' : 'conflicts'}. Raw dump is not echoed in the prompt.</p>
+                    <p className="s0-note" data-testid="readback-specifics-summary">{specificsTransform.items.length === 0 ? 'Nothing extra was added.' : `Added as ${specificsTransform.items.length === 1 ? 'one note' : `${specificsTransform.items.length} notes`} for the build.`}</p>
                     {specificsTransform.items.length > 0 && (
                       <ul className="s2-specifics-items" data-testid="specifics-items">
                         {specificsTransform.items.map((item) => (
@@ -1216,7 +1202,7 @@ export default function Slice2App() {
                 )}
                 <div className="s0-actions">
                   <button type="button" id="s2-readback-next" className="s0-btn s0-btn--primary" onClick={() => { if (!picksTouched.current) setPicks(defaultPicks(activeIdea, answers.look)); go(isNonSoftware ? 'plan' : 'look'); }}>{isNonSoftware ? 'See the real-world plan' : 'See three directions'}</button>
-                  <button type="button" className="s0-btn s0-btn--text" onClick={() => { const firstOpen = DUMP_IDS.findIndex((id) => !dumpFullIds.has(id)); const startQuestion = firstOpen < 0 || firstOpen >= 8 ? 8 : firstOpen; setQIndex(startQuestion); go('question'); }}>Change answers</button>
+                  <button type="button" className="s0-btn s0-btn--text" onClick={() => { const firstOpen = DUMP_IDS.findIndex((id, index) => index > 0 && index <= 7 && !dumpFullIds.has(id)); setQIndex(firstOpen < 0 ? 0 : firstOpen); go('question'); }}>Change answers</button>
                 </div>
               </section>
             )}

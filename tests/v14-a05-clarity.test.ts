@@ -34,7 +34,7 @@ describe('V14-A05 clarity board: groups, budgets, actions and reference image gr
     }));
     expect((html.match(/data-testid="v14-clarity-group"/g) ?? []).length).toBe(6);
     expect((html.match(/data-testid="v14-clarity-choice"/g) ?? []).length).toBe(6 * 3);
-    expect(html).toContain('See all 9 groups');
+    expect(html).toContain('See all');
     expect(html).toContain('Accept all');
     expect(html).toContain('Skip all');
     expect(html).toContain('data-testid="v14-clarity-change"');

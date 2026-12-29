@@ -157,22 +157,22 @@ export function ReadbackV14Panel({
     <section className="s2-readback-v14" data-testid="v14-readback" aria-label="V14 readback">
       <div className="s0-title-row">
         <div>
-          <h3 className="s0-sub">Readback and assumptions</h3>
-          <p className="s0-note">Check skipped look, conflicts and max three clarifying questions. Edit an assumption and the ranking and prompt lint update.</p>
+          <h3 className="s0-sub">Here is what I heard</h3>
+          <p className="s0-note">Plain words first. Change any line that is wrong.</p>
         </div>
         {onOpenClarity && (
           <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="v14-readback-open-clarity" onClick={onOpenClarity}>
-            Open clarity board
+            Open the choice board
           </button>
         )}
       </div>
       <p className="s0-note" data-testid="v14-readback-skipped-look" data-skipped={model.skippedLook ? 'true' : 'false'}>
-        {model.skippedLook ? 'Look is skipped or vague. Ask the clarifying question before building.' : 'Look answer is present and specific.'}
+        {model.skippedLook ? 'You did not say much about the look. Pick a direction next, or answer the question below.' : 'You told me the look. I will show three ways to make it real.'}
       </p>
       <div data-testid="v14-readback-conflicts">
-        <strong className="s0-micro">Conflicts: {model.conflicts.length}</strong>
+        <strong className="s0-micro">Things that clash</strong>
         {model.conflicts.length === 0 ? (
-          <p className="s0-note">No conflicts between look, bans and palette.</p>
+          <p className="s0-note">Nothing clashes.</p>
         ) : (
           model.conflicts.map((conflict) => (
             <p key={conflict} className="s0-note" data-testid="v14-readback-conflict">{conflict}</p>
@@ -180,7 +180,7 @@ export function ReadbackV14Panel({
         )}
       </div>
       <div className="s2-readback-assumptions" data-testid="v14-readback-assumptions">
-        <strong className="s0-micro">Editable assumptions</strong>
+        <strong className="s0-micro">What I assumed</strong>
         {model.assumptions.map((assumption) => (
           <label key={assumption.id} className="s0-select">
             <span className="s0-meta">{assumption.label}</span>
@@ -196,7 +196,7 @@ export function ReadbackV14Panel({
         ))}
       </div>
       <div data-testid="v14-readback-clarify">
-        <strong className="s0-micro">Clarifying questions ({model.clarify.length} of max {V14_MAX_CLARIFY})</strong>
+        <strong className="s0-micro">Questions left ({model.clarify.length})</strong>
         {model.clarify.length === 0 ? (
           <p className="s0-note">No clarifying questions needed.</p>
         ) : (

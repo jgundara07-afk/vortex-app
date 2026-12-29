@@ -196,8 +196,8 @@ export function ClarityBoardV14({
     <section className="s0-card s2-clarity-v14" data-testid="v14-clarity-board" data-budget={budget} data-accepted={accepted ? 'true' : 'false'} data-skipped={skipped ? 'true' : 'false'}>
       <div className="s0-title-row">
         <div>
-          <h2 className="s0-h2">Clarity board</h2>
-          <p className="s0-hint">Selected choices start collapsed; unclear groups start open. First 3 choices only. {answers.skill || 'Builder'} sees {budget} of {groups.length} groups.</p>
+          <h2 className="s0-h2">A few choices</h2>
+          <p className="s0-hint">Pick one in each group, or accept all. Open a group only if you want to change it.</p>
         </div>
         <span className="s0-tag">{answers.skill || 'Builder'}</span>
       </div>
@@ -214,7 +214,7 @@ export function ClarityBoardV14({
       </div>
       <div className="s0-actions">
         <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="v14-clarity-accept-all" onClick={acceptAll}>Accept all</button>
-        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="v14-clarity-see-all" aria-pressed={showAllGroups} onClick={() => setShowAllGroups((value) => !value)}>{showAllGroups ? `Show ${budget} groups` : `See all ${groups.length} groups`}</button>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="v14-clarity-see-all" aria-pressed={showAllGroups} onClick={() => setShowAllGroups((value) => !value)}>{showAllGroups ? 'Show fewer' : 'See all'}</button>
         <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="v14-clarity-skip-all" onClick={skipAll}>Skip all</button>
         <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-testid="v14-clarity-change" onClick={() => { setAccepted(false); setSkipped(false); setNote('Choose one option in any group to change it.'); }}>Change</button>
       </div>

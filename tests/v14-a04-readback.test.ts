@@ -60,7 +60,7 @@ describe('V14-A04 readback: skipped look, conflicts, editable assumptions, clari
       'v14-readback', 'v14-readback-skipped-look', 'v14-readback-assumption', 'v14-readback-conflict',
       'v14-readback-clarify', 'v14-readback-rank', 'v14-readback-lint',
     ]) expect(html, id).toContain(`data-testid="${id}"`);
-    expect(html).toContain('max 3');
+    expect(html).toContain('Questions left');
   });
 
   it('is wired into the app readback screen', () => {
