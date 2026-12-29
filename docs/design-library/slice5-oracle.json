@@ -1,8 +1,8 @@
 {
   "oracle": "design-library-slice5",
-  "passed": 22,
+  "passed": 23,
   "total": 23,
-  "failed": 1,
+  "failed": 0,
   "checks": [
     {
       "name": "7 acceptance fixtures each give Safe/Bold/Wild visual previews on their named archetype",
@@ -46,7 +46,7 @@
     },
     {
       "name": "reset returns to the recommended direction",
-      "pass": false,
+      "pass": true,
       "detail": ""
     },
     {

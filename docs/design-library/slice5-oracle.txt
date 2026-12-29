@@ -6,7 +6,7 @@ PASS reject removes the trait/pack from later recommendations
 PASS more/less reranks weights without resetting locked choices
 PASS wrong-era/colours/type/layout/motion feedback is recorded and changes direction state
 PASS undo restores the prior DesignGraph snapshot — c5e90a93 vs c5e90a93
-FAIL reset returns to the recommended direction
+PASS reset returns to the recommended direction
 PASS accept-all auto-fills every category and goes to plan compile patch — 14 categories; novel composed base
 PASS change one category changes only that category
 PASS save as custom aesthetic is versioned and not counted in canonical 50 — Oracle custom v1 -> v2
@@ -22,4 +22,4 @@ PASS all 18 screenshot files exist, are PNG, match 1440x900 or 375x812, and hash
 PASS screenshot hashes are unique (18/18) and cover all 9 required states at both sizes
 PASS desktop 1440x900 screenshots are ordered before mobile 375x812
 
-SLICE5 ORACLE FAIL 22/23
+SLICE5 ORACLE PASS 23/23

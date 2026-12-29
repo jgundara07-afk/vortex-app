@@ -964,7 +964,8 @@ export function resetToRecommended(state: DirectionStudioState): DirectionStudio
   const recommended = state.directions.find((direction) => direction.recommended) ?? state.directions[0];
   return {
     ...state,
-    selectedPackId: recommended?.packId ?? state.selectedPackId,
+    selectedPackId: state.grounding.novelComposition ? NOVEL_COMPOSITION_ID : (recommended?.packId ?? state.selectedPackId),
+    startingPackId: recommended?.packId ?? state.startingPackId,
     locks: [],
     overrides: {},
     rejectedPacks: [],
