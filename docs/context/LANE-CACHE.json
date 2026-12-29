@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "rule": "Lane tests and screenshot checks run only through scripts/cached-test.mjs and scripts/cached-screenshot.mjs. `lane-cache.mjs start --lane <id>` pre-warms keys at lane start; `lane-cache.mjs check --lane <id>` must reuse them and records real keys and hit rates. Warm-up misses are reported separately and are never counted as hits. Quarantined entries rerun uncached.",
+  "entries": [
+    {
+      "id": "turn-speed-infra",
+      "kind": "test",
+      "lanes": ["G"],
+      "files": "scripts/cache-lib.mjs,scripts/cached-test.mjs,scripts/cached-screenshot.mjs,scripts/lane-cache.mjs,scripts/gen-row-packet.mjs,scripts/gen-verifier-packet.mjs,scripts/gen-receipt.mjs,docs/context/TURN-CONTEXT.json,docs/context/TURN-CONTEXT.md,docs/context/QUARANTINE.json,docs/context/LANE-CACHE.json",
+      "tests": "tests/turn-speed-infra.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/turn-speed-infra.test.ts"]
+    },
+    {
+      "id": "local-preview-a02-a09-a10",
+      "kind": "test",
+      "lanes": ["F", "D"],
+      "files": "src/v13/adapters.ts,src/engine/loop.ts,src/v2/run.ts,src/v2/runAdapter.ts,src/v2/BuildFlow.tsx,src/v2/App.tsx,src/v2/Slice4Flow.tsx,src/v14/V14StubRun.tsx,src/v2/Slice2App.tsx",
+      "tests": "tests/v14-local-preview-proof.test.ts",
+      "row": "R6-A10-STUB",
+      "command": ["npx", "vitest", "run", "tests/v14-local-preview-proof.test.ts"]
+    },
+    {
+      "id": "build-loop",
+      "kind": "test",
+      "lanes": ["F", "D"],
+      "files": "src/engine/loop.ts,src/v2/run.ts,src/v13/adapters.ts,src/desktop/project.ts,src/desktop/snapshot.ts,src/desktop/runner.ts,src/desktop/index.ts,src/desktop.ts",
+      "tests": "tests/build-loop.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/build-loop.test.ts"]
+    },
+    {
+      "id": "desktop",
+      "kind": "test",
+      "lanes": ["A", "F"],
+      "files": "src/v2/desktop.ts,src/v2/runAdapter.ts,src/v2/DesktopShell.tsx,desktop/electron/main.cjs,bin/cli-src.mjs,bin/vortex.mjs",
+      "tests": "tests/desktop.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/desktop.test.ts"]
+    },
+    {
+      "id": "a01-window-proof",
+      "kind": "test",
+      "lanes": ["A"],
+      "files": "scripts/a01-electron-proof.mjs,desktop/electron/main.cjs,bin/cli-src.mjs,tests/v14-a01-window-proof.test.ts,docs/design-library/A01-WINDOW-PROOF.md",
+      "tests": "tests/v14-a01-window-proof.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/v14-a01-window-proof.test.ts"]
+    },
+    {
+      "id": "export-prompt",
+      "kind": "test",
+      "lanes": ["G"],
+      "files": "src/compiler/index.ts,src/v14/v14Plan.ts,src/v2/BuildFlow.tsx,src/v13/core.ts",
+      "tests": "tests/export.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/export.test.ts"]
+    }
+  ]
+}

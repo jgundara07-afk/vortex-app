@@ -31,6 +31,8 @@
     "gen:receipt": "node scripts/gen-receipt.mjs",
     "cache:test": "node scripts/cached-test.mjs",
     "cache:screenshot": "node scripts/cached-screenshot.mjs",
+    "lane:start": "node scripts/lane-cache.mjs start",
+    "lane:check": "node scripts/lane-cache.mjs check",
     "oracle:incremental": "node scripts/incremental-oracle.mjs",
     "test:e2e:chromium": "bash scripts/run-e2e.sh --project=chromium",
     "test:e2e:firefox": "bash scripts/run-e2e.sh --project=firefox",

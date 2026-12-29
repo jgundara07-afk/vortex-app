@@ -270,7 +270,8 @@
     "Fail-fast turn order: packet load + row restatement, static checks, contract test, smallest implementation, affected tests, screenshots only for changed states, incremental oracle + probe, verifier packet, row commit.",
     "Verifier lane V runs concurrently from the first row evidence packet, is never a builder on rows it verifies, gets no builder reasoning or pass claims, and issues repair rows at top priority without halting other lanes. Same row failing twice needs root-cause note and different approach.",
     "Row commits are single-row small commits with context packet update; shared files have a named integrator (orchestrator) and merge order. No multi-slice commits.",
-    "Vault rules: pull before write, commit as agent(Freebuff): what changed, never move/rename/delete folders, append dated updates, no secrets."
+    "Vault rules: pull before write, commit as agent(Freebuff): what changed, never move/rename/delete folders, append dated updates, no secrets.",
+    "R6 speed targets: lane tests/screenshots default to cached wrappers with pre-warm at lane start; Lane V starts from the first row evidence packet; full npm run test:e2e must exit 0 across Chromium, Firefox and WebKit; fonts bundle locally."
   ],
   "lanes": [
     {
@@ -490,7 +491,9 @@
       {
         "command": "npm run proof:a01",
         "measuredRuntime": "real Electron window headless ozone; writes 1440x900/768x900 screenshots"
-      }
+      },
+      "npm run lane:start -- --lane G (pre-warm keys at lane start)",
+      "npm run lane:check -- --lane G --min-rate 0.6 (warm reuse + real keys)"
     ],
     "oracleCommands": [
       {
@@ -679,6 +682,16 @@
       "vite": "5.4.21"
     },
     "quarantine": "docs/context/QUARANTINE.json",
-    "hitRateNote": "R5 receipts: cached-test miss then hit; cached-screenshot miss then hit then invalidation miss; incremental oracle warm 8 cached / 5 run / 1 skipped of 14. No dishonest hits."
+    "hitRateNote": "R5 receipts: cached-test miss then hit; cached-screenshot miss then hit then invalidation miss; incremental oracle warm 8 cached / 5 run / 1 skipped of 14. No dishonest hits.",
+    "laneManifest": "docs/context/LANE-CACHE.json"
+  },
+  "laneCache": {
+    "manifest": "docs/context/LANE-CACHE.json",
+    "defaults": "Every lane runs tests and screenshot checks through cached-test.mjs / cached-screenshot.mjs. npm run lane:start -- --lane <id> pre-warms keys at lane start; npm run lane:check -- --lane <id> --min-rate 0.6 must reuse keys after warm-up and writes .cache/hit-rate-<id>.json with real keys.",
+    "prewarmCommand": "npm run lane:start -- --lane <id>",
+    "checkCommand": "npm run lane:check -- --lane <id> --min-rate 0.6",
+    "hitRateRule": "Report post-warm-up hits and warm-up misses separately; misses are never counted as hits. Verifier Lane V starts from the first row evidence packet of the turn.",
+    "hitRateTarget": 0.6,
+    "verifierStart": "first row evidence packet, concurrent with builder lanes"
   }
 }

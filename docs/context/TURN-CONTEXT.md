@@ -31,6 +31,13 @@ Closed rows are compressed to one line each in `TURN-CONTEXT.json.closedRows` (A
 - Taste rules: no generic filler, design-library tokens only, no emoji in UI.
 - Vault: pull before write, commit `agent(Freebuff): ...`, never move/rename/delete folders, append dated updates, no secrets.
 
+## Lane cache defaults (R6)
+
+- Every lane test and screenshot check runs through `cached-test.mjs` / `cached-screenshot.mjs`. Manifest: `docs/context/LANE-CACHE.json`.
+- Lane start: `npm run lane:start -- --lane <id>` pre-warms test and existing screenshot keys.
+- Check after warm-up: `npm run lane:check -- --lane <id> --min-rate 0.6` reuses keys and writes `.cache/hit-rate-<id>.json` with real keys; warm-up misses are reported separately and never counted as hits.
+- Lane V starts from the first row evidence packet, concurrently with builder lanes.
+
 ## Lanes and shared-file integrator
 
 | Lane | Scope | Rows |
