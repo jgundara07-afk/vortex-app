@@ -164,7 +164,7 @@ function ArchetypePreview({ direction }: { direction: DirectionModel }) {
               {content.items.map((item, index) => <span key={item} data-knob><i style={{ background: index % 2 === 0 ? accent : soft }} />{item}</span>)}
             </div>
           )}
-          <button type="button" className="s5-preview__cta" style={{ background: accent, color: p.ctaText ?? ink }} tabIndex={-1}>{content.cta}</button>
+          <span className="s5-preview__cta" style={{ background: accent, color: p.ctaText ?? ink }} aria-hidden="true">{content.cta}</span>
         </div>
         <div className="s5-preview__type" style={{ borderColor: line, color: ink }}>
           <span style={{ fontFamily: p.fontFamily }}>Aa</span>
@@ -333,7 +333,6 @@ export default function DirectionStudioPanel({
         aria-label="Direction controls"
         onKeyDown={onToolbarKeyDown}
       >
-        <p className="s0-hint s5-beginner__hint">Three ways to build it. Pick one, or change any part.</p>
         <div className="s5-actions-row">
           <button
             type="button"
