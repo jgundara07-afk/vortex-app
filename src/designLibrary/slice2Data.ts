@@ -75,63 +75,139 @@ export const AESTHETIC_SEEDS: AestheticSeed[] = splitRows(AESTHETIC_ROWS).map((r
   };
 });
 
+function familyOfStack(stack: string): string {
+  return stack.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
+}
+
 export interface TypographySeed {
   id: string; name: string; personality: string; display: string; body: string; label: string;
   displaySize: number; bodySize: number; labelSize: number; lineHeight: number; letterSpacing: string; numeric: string; trait: string;
+  weights: string; loadingCost: string; fontLicence: string;
 }
 
 const TYPOGRAPHY_ROWS = `
-editorial-georgia|Editorial Georgia|editorial|Georgia, 'Times New Roman', serif|Arial, Helvetica, sans-serif|'Courier New', 'Courier New', monospace|46|17|12|1.5|-0.01em|lining tabular figures in tables|Warm Georgia headlines over plain Arial body and typewriter labels for long editorial reads.
-modern-grotesque|Modern Grotesque|clean|'Helvetica Neue', Helvetica, Arial, sans-serif|system-ui, 'Segoe UI', sans-serif|ui-monospace, Consolas, monospace|44|16|12|1.45|-0.02em|proportional lining figures for headings|Neutral neo-grotesque display with system body text for clean product interfaces.
-technical-mono|Technical Mono|technical|Consolas, 'Courier New', monospace|Verdana, Geneva, sans-serif|'Lucida Console', Monaco, monospace|38|16|12|1.55|0.01em|slashed zero and tabular figures for logs|Consolas headings over wide Verdana body for command logs and technical tables.
-newspaper-times|Newspaper Times|editorial|'Times New Roman', Times, serif|Georgia, serif|Arial, Helvetica, sans-serif|48|17|11|1.42|-0.015em|old-style figures for article dates|Times New Roman display with Georgia body for dense newspaper columns.
-swiss-arial|Swiss Arial|precise|Arial, Helvetica, sans-serif|Arial, Helvetica, sans-serif|'Arial Narrow', Arial, sans-serif|44|16|11|1.45|-0.025em|lining tabular figures in charts|One Arial family across all roles with narrow uppercase labels for strict Swiss grids.
-humanist-segoe|Humanist Segoe|friendly|'Segoe UI', Tahoma, sans-serif|Calibri, 'Segoe UI', sans-serif|Consolas, monospace|42|17|12|1.5|-0.01em|proportional old-style figures in prose|Open Segoe UI headings with Calibri body for friendly Windows-native tools.
-luxury-didone|Luxury Didone|premium|Baskerville, 'Times New Roman', serif|Optima, 'Segoe UI', sans-serif|Helvetica, Arial, sans-serif|52|16|11|1.55|0.01em|lining figures with generous letter spacing|High-contrast Baskerville display with Optima body and spaced Helvetica labels for premium brands.
-literary-palatino|Literary Palatino|editorial|'Palatino Linotype', Palatino, Georgia, serif|Georgia, serif|'Courier New', monospace|44|18|12|1.6|0em|old-style figures for chapter numbers|Palatino headings over generous Georgia reading text for literary journals.
-playful-trebuchet|Playful Trebuchet|playful|'Trebuchet MS', Verdana, sans-serif|Verdana, Geneva, sans-serif|'Courier New', monospace|40|16|12|1.5|0.005em|rounded proportional figures for counters|Trebuchet headings with wide Verdana body for friendly community apps.
-childrens-round|Children's Round|playful|'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif|'Comic Sans MS', 'Trebuchet MS', sans-serif|Verdana, sans-serif|44|19|14|1.65|0.01em|plain lining figures at large size|Rounded child-friendly display with tall 19px body and 14px labels for early readers.
-condensed-news|Condensed News|editorial|'Arial Narrow', Arial, sans-serif|Arial, Helvetica, sans-serif|Tahoma, sans-serif|50|16|12|1.4|-0.02em|condensed tabular figures in box scores|Condensed Arial Narrow headlines with compact Tahoma labels for tight news sidebars.
-impact-poster|Impact Poster|loud|Impact, 'Arial Black', sans-serif|Arial, Helvetica, sans-serif|'Arial Black', Arial, sans-serif|64|16|13|1.05|-0.03em|heavy lining figures for scores|Oversize Impact titles over plain Arial body for loud event posters.
-mono-system|Mono System|technical|ui-monospace, SFMono-Regular, Menlo, Consolas, monospace|system-ui, 'Segoe UI', sans-serif|ui-monospace, monospace|36|16|12|1.5|0em|tabular figures and slashed zero|Native monospace headings over system UI body for developer settings.
-tablet-serif|Tablet Serif|warm|Cambria, Georgia, serif|Calibri, 'Segoe UI', sans-serif|Consolas, monospace|44|17|12|1.55|-0.005em|lining figures aligned in tables|Cambria headings with Calibri body for warm document and tablet apps.
-antiqua-classic|Antiqua Classic|editorial|'Book Antiqua', Palatino, Georgia, serif|Georgia, serif|Arial, Helvetica, sans-serif|46|17|12|1.58|0em|old-style figures in footnotes|Book Antiqua headings with Georgia body and plain Arial labels for classical publishing.
-franklin-utility|Franklin Utility|practical|'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif|Arial, Helvetica, sans-serif|Arial, sans-serif|42|16|12|1.48|-0.01em|tabular lining figures in forms|Sturdy Franklin Gothic headings with Arial body for practical forms and service desks.
-verdana-accessible|Verdana Accessible|clear|Verdana, Geneva, sans-serif|Verdana, Geneva, sans-serif|Tahoma, sans-serif|40|18|14|1.6|0.01em|wide tabular figures for legibility|Wide Verdana at every role with 18px body and 14px labels for maximum on-screen clarity.
-tahoma-dense|Tahoma Dense|practical|Tahoma, Verdana, sans-serif|Tahoma, Verdana, sans-serif|'Arial Narrow', Arial, sans-serif|38|15|11|1.45|0em|compact tabular figures in lists|Tight Tahoma headings and body with narrow labels for dense list screens.
-century-geometric|Century Geometric|clean|'Century Gothic', 'Trebuchet MS', sans-serif|Arial, Helvetica, sans-serif|Verdana, sans-serif|46|16|12|1.5|0.02em|wide geometric lining figures|Rounded geometric headings with plain Arial body and wide tracking for design studios.
-garamond-book|Garamond Book|literary|Garamond, 'Book Antiqua', Georgia, serif|Georgia, serif|'Century Gothic', Arial, sans-serif|48|18|12|1.62|0em|old-style figures for book pages|Garamond display with calm Georgia body and light geometric labels for bookish sites.
-iowan-reading|Iowan Reading|editorial|'Iowan Old Style', Palatino, Georgia, serif|Georgia, serif|'Trebuchet MS', sans-serif|44|18|12|1.6|-0.005em|old-style figures for chapter lists|Iowan Old Style headings over Georgia body with soft labels for reading apps.
-hoefler-display|Hoefler Display|premium|'Hoefler Text', Baskerville, Georgia, serif|'Gill Sans', 'Segoe UI', sans-serif|'Courier New', monospace|50|17|12|1.55|0.005em|lining figures in captions|Hoefler Text display with Gill Sans body and typewriter labels for museum catalogues.
-gill-civic|Gill Sans Civic|clear|'Gill Sans', 'Segoe UI', sans-serif|'Segoe UI', Arial, sans-serif|Arial, Helvetica, sans-serif|42|17|12|1.5|0.01em|plain lining figures on signs|Gill Sans headings with Segoe UI body for civic and wayfinding interfaces.
-rockwell-slab|Rockwell Slab|sturdy|Rockwell, Georgia, serif|Verdana, Geneva, sans-serif|'Courier New', monospace|44|16|12|1.5|0em|slab tabular figures in ledgers|Rockwell slab headings over Verdana body for sturdy labels and ledgers.
-cooper-friendly|Cooper Friendly|warm|'Cooper Black', Georgia, serif|Arial, Helvetica, sans-serif|'Trebuchet MS', sans-serif|50|17|12|1.45|-0.01em|round lining figures for badges|Chunky Cooper Black headings with plain Arial body for warm neighbourhood brands.
-futura-system|Futura System|clean|Futura, 'Century Gothic', 'Trebuchet MS', sans-serif|Arial, Helvetica, sans-serif|Verdana, sans-serif|46|16|12|1.48|0.015em|geometric lining figures in prices|Century-style geometric display with Arial body for bright product pages.
-optima-humanist|Optima Humanist|premium|Optima, 'Gill Sans', 'Segoe UI', sans-serif|'Segoe UI', Arial, sans-serif|'Trebuchet MS', sans-serif|46|17|12|1.52|0.005em|lining figures with flared strokes|Optima display with Segoe UI body for calm premium service brands.
-courier-typewriter|Courier Typewriter|technical|'Courier New', Courier, monospace|Georgia, serif|'Courier New', monospace|40|17|12|1.55|0em|fixed-width tabular figures everywhere|Typewriter Courier headings with serif Georgia body for archival and report tools.
-lucida-console|Lucida Console Terminal|technical|'Lucida Console', Monaco, Consolas, monospace|Verdana, Geneva, sans-serif|'Lucida Console', monospace|34|16|12|1.5|0.005em|fixed-width figures and slashed zero|Lucida Console display and labels with wide Verdana body for dark terminals.
-menlo-code|Menlo Code|technical|Menlo, Monaco, Consolas, monospace|system-ui, 'Segoe UI', sans-serif|Menlo, monospace|36|16|12|1.5|0em|monospaced tabular figures for diffs|Menlo headings and labels with native system body for code review tools.
-chalkboard-school|Chalkboard School|playful|'Chalkboard SE', 'Comic Sans MS', sans-serif|'Comic Sans MS', 'Trebuchet MS', sans-serif|'Courier New', monospace|42|18|13|1.6|0.01em|plain lining figures for sums|Chalkboard headings with broad body text for classroom worksheets.
-bodoni-luxury|Bodoni Luxury|premium|'Bodoni 72', Baskerville, Georgia, serif|Baskerville, Georgia, serif|Helvetica, Arial, sans-serif|54|17|11|1.55|0.02em|thin contrast figures for prices|Bodoni display with Baskerville body and spaced Helvetica labels for couture brands.
-didot-fashion|Didot Fashion|premium|Didot, Baskerville, Georgia, serif|Arial, Helvetica, sans-serif|'Century Gothic', Arial, sans-serif|52|16|11|1.5|0.025em|large hairline figures for lookbooks|Didot display with plain Arial body for fashion lookbooks.
-palatino-editorial|Palatino Editorial|editorial|'Palatino Linotype', Palatino, serif|'Gill Sans', 'Segoe UI', sans-serif|'Courier New', monospace|45|17|12|1.55|-0.005em|old-style figures in pull quotes|Palatino headings with Gill Sans body for editorial pull quotes.
-georgia-data|Georgia Data|practical|Georgia, serif|Consolas, 'Courier New', monospace|Consolas, monospace|42|15|12|1.5|0em|monospaced tabular figures in reports|Georgia headings with monospaced body values for readable data reports.
-helvetica-technical|Helvetica Technical|technical|Helvetica, Arial, sans-serif|'Arial Narrow', Arial, sans-serif|Menlo, Consolas, monospace|42|16|12|1.45|-0.015em|tabular lining figures in status bars|Helvetica display with narrow Arial body for dense technical status screens.
-avenir-clean|Avenir Clean|clean|Avenir, 'Century Gothic', 'Segoe UI', sans-serif|'Segoe UI', Arial, sans-serif|Menlo, Consolas, monospace|44|16|12|1.5|-0.01em|even lining figures for dashboards|Geometric Avenir display with neutral Segoe UI body for modern dashboards.
-trebuchet-editorial|Trebuchet Editorial|friendly|'Trebuchet MS', Verdana, sans-serif|Georgia, serif|Consolas, monospace|44|17|12|1.55|-0.005em|proportional lining figures in captions|Trebuchet display with serif Georgia body for friendly long-form pages.
-times-report|Times Report|practical|'Times New Roman', Times, serif|'Arial Narrow', Arial, sans-serif|Arial, sans-serif|46|15|11|1.4|-0.01em|compact tabular figures in report tables|Times display with compact Arial Narrow body for printed-style reports.
-system-native|System Native|clean|system-ui, -apple-system, 'Segoe UI', sans-serif|system-ui, 'Segoe UI', sans-serif|ui-monospace, monospace|42|16|12|1.5|-0.015em|native tabular figures where supported|Native system UI headings and body for zero-download platform-native apps.
+editorial-georgia|Newsreader Editorial|editorial|'Newsreader', Georgia, serif|'Source Serif 4', Georgia, serif|'IBM Plex Mono', monospace|46|17|12|1.5|-0.01em|lining tabular figures in tables|OFL Newsreader headlines over Source Serif body and IBM Plex Mono labels for long editorial reads.
+modern-grotesque|Inter Grotesque|clean|'Inter', system-ui, sans-serif|'Inter', system-ui, sans-serif|'JetBrains Mono', monospace|44|16|12|1.45|-0.02em|proportional lining figures for headings|OFL Inter display and body with JetBrains Mono labels for neutral product interfaces.
+technical-mono|JetBrains Engineering|technical|'JetBrains Mono', monospace|'IBM Plex Sans', sans-serif|'JetBrains Mono', monospace|38|16|12|1.55|0.01em|slashed zero and tabular figures for logs|OFL JetBrains Mono headings and labels over IBM Plex Sans body for command logs and technical tables.
+newspaper-times|Playfair Broadsheet|editorial|'Playfair Display', Georgia, serif|'Lora', Georgia, serif|'Roboto Mono', monospace|48|17|11|1.42|-0.015em|old-style figures for article dates|OFL Playfair Display mastheads with Lora body and Roboto Mono datelines for dense newspaper columns.
+swiss-arial|Archivo Swiss|precise|'Archivo', sans-serif|'Inter', sans-serif|'Archivo', sans-serif|44|16|11|1.45|-0.025em|lining tabular figures in charts|OFL Archivo and Inter across all roles with narrow uppercase labels for strict Swiss grids.
+humanist-segoe|Public Humanist|friendly|'Public Sans', sans-serif|'Public Sans', sans-serif|'IBM Plex Mono', monospace|42|17|12|1.5|-0.01em|proportional old-style figures in prose|OFL Public Sans headings and body with IBM Plex Mono labels for friendly civic tools.
+luxury-didone|Playfair Luxe|premium|'Playfair Display', Georgia, serif|'Cormorant Garamond', Georgia, serif|'Montserrat', sans-serif|52|16|11|1.55|0.01em|lining figures with generous letter spacing|OFL Playfair Display display with Cormorant Garamond body and spaced Montserrat labels for premium brands.
+literary-palatino|Crimson Literary|editorial|'Crimson Pro', Georgia, serif|'Crimson Pro', Georgia, serif|'Spectral', Georgia, serif|44|18|12|1.6|0em|old-style figures for chapter numbers|OFL Crimson Pro headings and generous body with Spectral labels for literary journals.
+playful-trebuchet|Fredoka Playful|playful|'Fredoka', sans-serif|'Nunito', sans-serif|'Quicksand', sans-serif|40|16|12|1.5|0.005em|rounded proportional figures for counters|OFL Fredoka headings with Nunito body and Quicksand labels for friendly community apps.
+childrens-round|Baloo Children|playful|'Baloo 2', sans-serif|'Nunito', sans-serif|'Quicksand', sans-serif|44|19|14|1.65|0.01em|plain lining figures at large size|OFL Baloo 2 rounded display with tall Nunito body and 14px Quicksand labels for early readers.
+condensed-news|Barlow Condensed News|editorial|'Barlow Condensed', sans-serif|'Lora', Georgia, serif|'Roboto Mono', monospace|50|16|12|1.4|-0.02em|condensed tabular figures in box scores|OFL Barlow Condensed headlines with Lora body and Roboto Mono labels for tight news sidebars.
+impact-poster|Anton Poster|loud|'Anton', sans-serif|'Archivo', sans-serif|'Space Grotesk', sans-serif|64|16|13|1.05|-0.03em|heavy lining figures for scores|OFL Anton titles over Archivo body and Space Grotesk labels for loud event posters.
+mono-system|Sora Terminal|technical|'Sora', sans-serif|'IBM Plex Sans', sans-serif|'IBM Plex Mono', monospace|36|16|12|1.5|0em|tabular figures and slashed zero|OFL Sora headings over IBM Plex Sans body and IBM Plex Mono labels for developer settings.
+tablet-serif|Literata Tablet|warm|'Literata', Georgia, serif|'Literata', Georgia, serif|'IBM Plex Mono', monospace|44|17|12|1.55|-0.005em|lining figures aligned in tables|OFL Literata headings and body with IBM Plex Mono labels for warm document apps.
+antiqua-classic|Cormorant Classic|editorial|'Cormorant Garamond', Georgia, serif|'EB Garamond', Georgia, serif|'Montserrat', sans-serif|46|17|12|1.58|0em|old-style figures in footnotes|OFL Cormorant Garamond headings with EB Garamond body and Montserrat labels for classical publishing.
+franklin-utility|Libre Franklin Utility|practical|'Libre Franklin', sans-serif|'Libre Franklin', sans-serif|'IBM Plex Mono', monospace|42|16|12|1.48|-0.01em|tabular lining figures in forms|OFL Libre Franklin headings and body with IBM Plex Mono labels for practical forms and service desks.
+verdana-accessible|Atkinson Accessible|clear|'Atkinson Hyperlegible', sans-serif|'Atkinson Hyperlegible', sans-serif|'Lexend', sans-serif|40|18|14|1.6|0.01em|wide tabular figures for legibility|OFL Atkinson Hyperlegible at every role with 18px body and 14px Lexend labels for maximum clarity.
+tahoma-dense|Barlow Dense|practical|'Barlow', sans-serif|'Barlow', sans-serif|'Barlow Condensed', sans-serif|38|15|11|1.45|0em|compact tabular figures in lists|OFL Barlow headings and body with Barlow Condensed labels for dense list screens.
+century-geometric|Outfit Geometric|clean|'Outfit', sans-serif|'Outfit', sans-serif|'Space Grotesk', sans-serif|46|16|12|1.5|0.02em|wide geometric lining figures|OFL Outfit rounded geometric headings and body with Space Grotesk labels for design studios.
+garamond-book|EB Garamond Book|literary|'EB Garamond', Georgia, serif|'EB Garamond', Georgia, serif|'Montserrat', sans-serif|46|17|12|1.58|0em|old-style figures in chapters|OFL EB Garamond headings and body with Montserrat labels for book-like long reads.
+iowan-reading|Newsreader Reading|warm|'Newsreader', Georgia, serif|'Newsreader', Georgia, serif|'IBM Plex Mono', monospace|44|18|12|1.62|0em|old-style figures for page numbers|OFL Newsreader headings and reading body with IBM Plex Mono labels for calm long-form reading.
+hoefler-display|Fraunces Display|editorial|'Fraunces', Georgia, serif|'Spectral', Georgia, serif|'Karla', sans-serif|50|17|12|1.48|-0.01em|high-contrast lining figures|OFL Fraunces display with Spectral body and Karla labels for expressive feature openers.
+gill-civic|Josefin Civic|clear|'Josefin Sans', sans-serif|'Mulish', sans-serif|'Space Grotesk', sans-serif|44|16|12|1.5|0.01em|geometric lining figures for signage|OFL Josefin Sans headings with Mulish body and Space Grotesk labels for civic wayfinding.
+rockwell-slab|Bitter Slab|practical|'Bitter', Georgia, serif|'Bitter', Georgia, serif|'Roboto Mono', monospace|44|16|12|1.52|0em|slab serif tabular figures|OFL Bitter slab headings and body with Roboto Mono labels for trustworthy reports.
+cooper-friendly|Fraunces Friendly|friendly|'Fraunces', Georgia, serif|'Nunito', sans-serif|'Quicksand', sans-serif|46|17|13|1.55|0.005em|soft lining figures for counters|OFL Fraunces soft display with Nunito body and Quicksand labels for neighborly local apps.
+futura-system|Jost Futura|precise|'Jost', sans-serif|'Jost', sans-serif|'Space Grotesk', sans-serif|46|16|12|1.45|0.015em|geometric lining figures in labels|OFL Jost geometric headings and body with Space Grotesk labels for modern poster systems.
+optima-humanist|Red Hat Humanist|friendly|'Red Hat Display', sans-serif|'Red Hat Text', sans-serif|'Red Hat Mono', monospace|46|17|12|1.5|-0.005em|humanist lining figures in tables|OFL Red Hat Display headings with Red Hat Text body and Red Hat Mono labels for warm product UI.
+courier-typewriter|Courier Prime Typewriter|technical|'Courier Prime', monospace|'Courier Prime', monospace|'IBM Plex Mono', monospace|38|16|13|1.5|0em|typewriter tabular figures and slashed zero|OFL Courier Prime headings and body with IBM Plex Mono labels for scripts and logs.
+lucida-console|Fira Console|technical|'Fira Code', monospace|'Fira Sans', sans-serif|'Fira Code', monospace|36|16|12|1.55|0.005em|ligature-safe tabular figures for code|OFL Fira Code headings and labels over Fira Sans body for console and developer views.
+menlo-code|Source Code Pro Code|technical|'Source Code Pro', monospace|'Source Sans 3', sans-serif|'Source Code Pro', monospace|38|16|12|1.5|0em|monospaced tabular figures for diffs|OFL Source Code Pro headings and labels with Source Sans 3 body for code review tools.
+chalkboard-school|Caveat School|playful|'Caveat', cursive|'Patrick Hand', cursive|'Kalam', cursive|48|19|14|1.6|0.01em|handwritten lining figures at large size|OFL Caveat display with Patrick Hand body and Kalam labels for classroom and storytelling screens.
+bodoni-luxury|DM Serif Luxe|premium|'DM Serif Display', Georgia, serif|'DM Sans', sans-serif|'Montserrat', sans-serif|52|16|11|1.55|0.02em|high-contrast lining figures with wide tracking|OFL DM Serif Display headings with DM Sans body and Montserrat labels for premium campaigns.
+didot-fashion|Bodoni Moda Fashion|premium|'Bodoni Moda', Georgia, serif|'Cormorant Garamond', Georgia, serif|'Jost', sans-serif|56|16|11|1.58|0.03em|fashion folio lining figures with airy tracking|OFL Bodoni Moda display with Cormorant Garamond body and Jost labels for fashion editorial.
+palatino-editorial|Spectral Editorial|editorial|'Spectral', Georgia, serif|'Spectral', Georgia, serif|'IBM Plex Mono', monospace|44|17|12|1.58|0em|old-style figures for essays|OFL Spectral headings and body with IBM Plex Mono labels for essays and journals.
+georgia-data|Lora Data|editorial|'Lora', Georgia, serif|'Source Serif 4', Georgia, serif|'Roboto Mono', monospace|42|16|12|1.52|0em|lining tabular figures in data notes|OFL Lora headings with Source Serif 4 body and Roboto Mono labels for data-rich reports.
+helvetica-technical|Space Grotesk Technical|technical|'Space Grotesk', sans-serif|'Inter', sans-serif|'JetBrains Mono', monospace|42|16|12|1.48|-0.01em|tabular lining figures in specs|OFL Space Grotesk headings with Inter body and JetBrains Mono labels for technical specs.
+avenir-clean|Manrope Clean|clean|'Manrope', sans-serif|'Manrope', sans-serif|'DM Sans', sans-serif|44|16|12|1.48|-0.015em|proportional lining figures in dashboards|OFL Manrope headings and body with DM Sans labels for clean product dashboards.
+trebuchet-editorial|DM Sans Editorial|editorial|'DM Sans', sans-serif|'Newsreader', Georgia, serif|'IBM Plex Mono', monospace|44|17|12|1.5|-0.01em|lining figures in article metadata|OFL DM Sans headings with Newsreader body and IBM Plex Mono labels for modern editorial pages.
+times-report|Source Serif Report|editorial|'Source Serif 4', Georgia, serif|'Source Serif 4', Georgia, serif|'Roboto Mono', monospace|46|17|12|1.55|-0.01em|lining figures for report tables|OFL Source Serif 4 headings and body with Roboto Mono labels for formal reports.
+system-native|Instrument Native|clean|'Instrument Sans', sans-serif|'Instrument Sans', sans-serif|'IBM Plex Mono', monospace|42|16|12|1.5|-0.015em|native-feeling lining figures in tables|OFL Instrument Sans display and body with IBM Plex Mono labels for zero-friction product UI.
 `;
+
+export const OFL_FONTS: Record<string, { licence: string; woff2KbPerWeight: number; weights: number[] }> = {
+  'Newsreader': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Source Serif 4': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 30, weights: [400, 600] },
+  'IBM Plex Mono': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 500] },
+  'Inter': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 28, weights: [400, 600] },
+  'JetBrains Mono': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 700] },
+  'IBM Plex Sans': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [400, 600] },
+  'Playfair Display': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 28, weights: [600, 700] },
+  'Lora': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [400, 600] },
+  'Roboto Mono': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 500] },
+  'Archivo': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Public Sans': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [400, 600] },
+  'Cormorant Garamond': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 28, weights: [500, 600] },
+  'Montserrat': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [500, 600] },
+  'Crimson Pro': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [400, 600] },
+  'Spectral': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 28, weights: [400, 600] },
+  'Fredoka': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [500, 600] },
+  'Nunito': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Quicksand': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [500, 600] },
+  'Baloo 2': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 28, weights: [600, 700] },
+  'Barlow Condensed': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 20, weights: [500, 600] },
+  'Anton': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 18, weights: [400] },
+  'Space Grotesk': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [500, 700] },
+  'Sora': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [500, 600] },
+  'Literata': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 30, weights: [400, 600] },
+  'EB Garamond': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 30, weights: [400, 600] },
+  'Libre Franklin': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Atkinson Hyperlegible': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [400, 700] },
+  'Lexend': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [400, 600] },
+  'Barlow': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 600] },
+  'Outfit': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 600] },
+  'Fraunces': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 32, weights: [500, 600] },
+  'Karla': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 600] },
+  'Josefin Sans': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 600] },
+  'Mulish': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Bitter': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [400, 600] },
+  'Jost': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 600] },
+  'Red Hat Display': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [500, 700] },
+  'Red Hat Text': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Red Hat Mono': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 20, weights: [400, 500] },
+  'Courier Prime': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 700] },
+  'Fira Code': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Fira Sans': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Source Code Pro': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 22, weights: [400, 600] },
+  'Source Sans 3': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Caveat': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 26, weights: [500, 700] },
+  'Patrick Hand': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400] },
+  'Kalam': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 700] },
+  'DM Serif Display': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 28, weights: [400] },
+  'DM Sans': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Bodoni Moda': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 30, weights: [500, 600] },
+  'Manrope': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+  'Instrument Sans': { licence: 'SIL Open Font License 1.1', woff2KbPerWeight: 24, weights: [400, 600] },
+};
+
+function oflMeta(family: string) {
+  const meta = OFL_FONTS[family];
+  if (!meta) throw new Error(`Typography family ${family} is not in the curated OFL catalogue`);
+  return meta;
+}
 
 export const TYPOGRAPHY_SEEDS: TypographySeed[] = splitRows(TYPOGRAPHY_ROWS).map((row) => {
   if (row.length !== 13) throw new Error(`Bad typography row: ${row[0]} (${row.length} cells)`);
+  const displayFamily = familyOfStack(row[3]);
+  const bodyFamily = familyOfStack(row[4]);
+  const labelFamily = familyOfStack(row[5]);
+  const displayMeta = oflMeta(displayFamily);
+  const bodyMeta = oflMeta(bodyFamily);
+  const labelMeta = oflMeta(labelFamily);
+  const uniqueFamilies = [...new Set([displayFamily, bodyFamily, labelFamily])];
+  const loadingKb = displayMeta.woff2KbPerWeight * displayMeta.weights.length + bodyMeta.woff2KbPerWeight * bodyMeta.weights.length + labelMeta.woff2KbPerWeight * labelMeta.weights.length;
   return {
     id: row[0], name: row[1], personality: row[2], display: row[3], body: row[4], label: row[5],
     displaySize: Number(row[6]), bodySize: Number(row[7]), labelSize: Number(row[8]), lineHeight: Number(row[9]),
     letterSpacing: row[10], numeric: row[11], trait: row[12],
+    weights: `display ${displayMeta.weights.join('/')} · body ${bodyMeta.weights.join('/')} · label ${labelMeta.weights.join('/')}`,
+    loadingCost: `${loadingKb} KB WOFF2 for ${uniqueFamilies.length} curated OFL families (all listed weights)`,
+    fontLicence: 'SIL Open Font License 1.1',
   };
 });
-
 export interface LayoutSeed { id: string; name: string; structure: string; trait: string; tokens: string; mood: string; cost: 'low' | 'medium' | 'high' }
 
 const LAYOUT_ROWS = `

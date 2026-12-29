@@ -38,6 +38,9 @@ describe('Slice 6 UI and carried palette consolidation', () => {
     expect(studio).toMatch(/export function normalizeHex/);
     expect(studio).toMatch(/export function colorSaturation/);
     expect(studio).toMatch(/export function rgbToHex/);
+    expect(read('src/designLibrary/referencePack.ts')).not.toMatch(/function hexToRgb/);
+    expect(read('src/v2/designEngine.ts')).not.toMatch(/function luminance/);
+    expect(read('src/designLibrary/referencePack.ts')).toContain("from './slice4Palettes.ts'");
   });
 
   it('commits a CI-runnable Playwright DOM contract for the full direction flow', () => {

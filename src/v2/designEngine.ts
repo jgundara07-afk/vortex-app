@@ -1,4 +1,5 @@
 // V14 slice 2 design engine: nine questions, clarity, explicit design picks, taste cards, rubric and eval.
+import { contrastRatio as wcagContrastRatio } from '../designLibrary/slice4Palettes.ts';
 import { guessCategory, rankLibrary, type RankedCard } from './rank.ts';
 import { CATEGORY_LABELS, LIBRARY, type Category, type HarvestedCard } from './library.ts';
 
@@ -103,26 +104,9 @@ export const PALETTES: PaletteChoice[] = [
   { id: 'moss-studio', name: 'Moss Studio', mood: 'Calm green-black with a fresh lime mark.', ground: '#0F1511', surface: '#18211B', ink: '#EDF3EE', soft: '#B5C4B8', accent: '#84CC16', line: '#2B3B31' },
 ];
 
-function srgb(hex: string): [number, number, number] {
-  const n = parseInt(hex.replace('#', '').slice(0, 6), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function luminance(hex: string): number {
-  const [r, g, b] = srgb(hex).map((v) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-/** Measured WCAG contrast of text on background. */
+/** Measured WCAG contrast of text on background; colour math lives in the one palette engine. */
 export function contrastRatio(text: string, ground: string): number {
-  const a = luminance(text);
-  const b = luminance(ground);
-  const hi = Math.max(a, b) + 0.05;
-  const lo = Math.min(a, b) + 0.05;
-  return Math.round((hi / lo) * 10) / 10;
+  return Math.round(wcagContrastRatio(text, ground) * 10) / 10;
 }
 
 export interface FontChoice {

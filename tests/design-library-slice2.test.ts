@@ -185,7 +185,7 @@ describe('Slice 2: manifest truth after catalog integration', () => {
 });
 
 describe('Slice 2: typography rules', () => {
-  it('gives all 40 pairings licence text, live system fallback stacks, sizes, line height, letter spacing, numeric behaviour and loading cost', () => {
+  it('gives all 40 pairings OFL licence text, declared weights, live fallback stacks, sizes, line height, letter spacing, numeric behaviour and loading cost', () => {
     const pairings = buildSlice2Options().filter((option) => option.category === 'typography');
     expect(pairings).toHaveLength(40);
     for (const option of pairings) {
@@ -200,9 +200,11 @@ describe('Slice 2: typography rules', () => {
       expect(specimen!.lineHeight).toBeGreaterThan(1);
       expect(specimen!.letterSpacing.length).toBeGreaterThan(0);
       expect(specimen!.numeric.length).toBeGreaterThan(4);
-      expect(specimen!.loadingCost).toMatch(/0\s*KB|system/i);
-      expect(specimen!.licence).toMatch(/system|OS|licen[cs]e/i);
-      expect(specimen!.fallback).toMatch(/serif|sans-serif|monospace|system-ui/i);
+      expect(specimen!.loadingCost).toMatch(/^[1-9]\d* KB/);
+      expect(specimen!.licence).toMatch(/SIL Open Font License 1\.1/);
+      expect(specimen!.weights).toMatch(/display \d+(?:\/\d+)?/);
+      expect(specimen!.loadingCost).not.toMatch(/system fonts only/i);
+      expect(specimen!.fallback).toMatch(/serif|sans-serif|monospace|system-ui|cursive/i);
       expect(option.rights.status).toBe('clear');
       expect(option.performance.cost).toBe('low');
       const tokens = option.tokens.join(' | ');
@@ -221,7 +223,7 @@ describe('Slice 2: typography rules', () => {
     const noFallback = { ...toBeValid, tokens: toBeValid.tokens.filter((token) => !/fallback/i.test(token)) };
     expect(slice2RuleFailures(noFallback)).toContain('typography needs declared fallback stacks');
     const noLicence = { ...toBeValid, tokens: toBeValid.tokens.filter((token) => !/^licence:/i.test(token)), rights: { ...toBeValid.rights, licence: '' } };
-    expect(slice2RuleFailures(noLicence)).toContain('typography needs licence proof');
+    expect(slice2RuleFailures(noLicence)).toContain('typography needs OFL licence proof');
     expect(typographySpecimen('missing-pairing')).toBeUndefined();
   });
 });
@@ -472,11 +474,11 @@ describe('Slice 2: selectable and lockable options compile into graph and prompt
       librarySelections: [{ id: pick.id, name: pick.name, category: 'typography', trait: pick.distinctTrait, locked: true }],
     });
     expect(graph.design.locked).toContain(pick.id);
-    expect(graph.design.typography.find((role) => role.role === 'Display')?.font).toBe('Georgia');
-    expect(graph.design.typography.find((role) => role.role === 'Body')?.font).toBe('Arial');
-    expect(graph.outputs.promptMd).toMatch(/Display: Georgia/);
-    expect(graph.outputs.architectureMd).toContain('Georgia');
-    if (defaultDisplay && defaultDisplay !== 'Georgia') {
+    expect(graph.design.typography.find((role) => role.role === 'Display')?.font).toBe('Newsreader');
+    expect(graph.design.typography.find((role) => role.role === 'Body')?.font).toBe('Source Serif 4');
+    expect(graph.outputs.promptMd).toMatch(/Display: Newsreader/);
+    expect(graph.outputs.architectureMd).toContain('Newsreader');
+    if (defaultDisplay && defaultDisplay !== 'Newsreader') {
       expect(graph.outputs.promptMd).not.toContain(`Display: ${defaultDisplay}`);
     }
   });

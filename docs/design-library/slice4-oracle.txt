@@ -9,7 +9,7 @@ PASS invalid custom anchor is reported, not silently accepted — accent: "not-a
 PASS describe mode picks non-overlapping colour words, maps black to ink and repairs contrast — Described palette: deep red, paper, black
 PASS extract mode clusters supplied pixels deterministically and reports the image name — Extracted palette (sample.png: 3 colour clusters)
 PASS mix mode blends unlocked roles, preserves locked accent and reports the ratio — Mixed palette (50% toward second palette; locked accent kept exact)
-PASS contrast repair never changes locked colours and reports unresolved locked pairs — 2 unresolved; Contrast repair left 2 pair(s) unresolved and never changed locked roles (ground, ink, accent): ink on ground 1:1 < 4.5:1; accent on ground 1.1:1 < 3:1.
+PASS contrast repair never changes locked colours and reports unresolved locked pairs — 2 unresolved; Contrast repair left 2 pair(s) unresolved and never changed locked roles (ground, ink, accent): ink on ground 1:1 < 4.5:1; accent on ground 1.14:1 < 3:1.
 PASS contrast repair changes unlocked roles until all pairs pass — changed ink, accent
 PASS five harmony variants exist, stay contrast-safe and preserve locked accent — analogous, complementary, split-complementary, triadic, monochromatic
 PASS unlocked harmony changes accent and still passes contrast — 5 of 5 changed accent
@@ -17,7 +17,7 @@ PASS limited mode reaches at most 3 distinct colours and passes contrast — 3 d
 PASS limited mode refuses when locked roles force more colours and keeps every colour unchanged — Limited mode needs 4 distinct colours because locked roles (ground, surface, ink, accent) require them, above the 3-colour limit; nothing was changed.
 PASS role assignment normalises hex, marks source and locks only the chosen role — role assignment and lock state
 PASS token export produces valid CSS variables, JSON tokens and Tailwind colors — CSS, JSON and Tailwind exports
-PASS compiler applies a chosen preset to tokens, palette name, studio state, provenance and prompt — Parchment & Tea; 6 tokens
+PASS compiler applies a chosen preset to tokens, palette name, studio state, provenance and prompt — Vanilla & Ink; 6 tokens
 PASS compiler custom palette keeps locked colours exact, repairs unlocked roles and records studio metadata — Contrast repaired by changing ink, soft; locked roles (ground, accent) stayed exact.
 PASS compiler enforces limited mode to at most 3 distinct token colours when locks allow — 3 distinct tokens
 PASS compiler limited mode refuses honestly when locked roles force more than 3 colours — Limited mode needs 4 distinct colours because locked roles (ground, surface, ink, accent) require them, above the 3-colour limit; nothing was changed.

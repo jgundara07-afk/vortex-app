@@ -1,8 +1,8 @@
 {
   "label": "Built from Vortex rules. No model lane ran.",
   "generatedBy": "scripts/design-library-slice2-oracle.mjs",
-  "generatedAt": "2026-12-28T20:11:29.526Z",
-  "baseCommit": "8ae4ffd7ca95e9c44a44886883e45c20bdcdd903",
+  "generatedAt": "2026-12-29T01:03:15.021Z",
+  "baseCommit": "5af1485d80dbd4ab85f420fdb1f08e24f7d26d8f",
   "captureSurface": "live Vite dev server through the preview browser, CDP screenshots at emulated 1440x900 and 375x812; working tree after Slice 2 changes",
   "fixtureBrief": "a calm booking app for a barber shop",
   "route": "/?screen=library&tab=aesthetics&idea=a%20calm%20booking%20app%20for%20a%20barber%20shop&demo=1",
