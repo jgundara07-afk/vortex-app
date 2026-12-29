@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Check } from 'lucide-react';
 import {
   FONTS,
   MATERIALS,
@@ -296,7 +295,7 @@ export default function Slice2App() {
   const [dumpFills, setDumpFills] = useState<DumpFill[]>([]);
   const [dumpCaptures, setDumpCaptures] = useState<DumpCapture[]>([]);
   const [styleOverride, setStyleOverride] = useState<string | null>(null);
-  const [directionWeights, setDirectionWeights] = useState<Record<string, number>>({});
+  const [directionWeights] = useState<Record<string, number>>({});
   const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
   const [directionLibrarySelections, setDirectionLibrarySelections] = useState<DesignLibrarySelection[]>([]);
   const [directionCustomComposition, setDirectionCustomComposition] = useState<CompileInput['customComposition']>(undefined);

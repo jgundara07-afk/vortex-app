@@ -123,7 +123,6 @@ export function detectProConflicts(state: Pick<ProAxesState, 'choices' | 'bans'>
   const aesthetic = textOf('aesthetic', c.aesthetic);
   const material = textOf('material', c.material);
   const palette = textOf('palette', c.palette);
-  const typography = textOf('typography', c.typography);
   const layout = textOf('layout', c.layout);
   const motion = textOf('motion', c.motion);
   const imagery = textOf('imagery', c.imagery);

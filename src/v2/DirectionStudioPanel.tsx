@@ -33,7 +33,7 @@ import {
   searchAxis,
   toggleLock,
   undoDirection,
-  useDirection,
+  useDirection as applyDirection,
   visualPreviewModel,
   type DirectionCategory,
   type DirectionModel,
@@ -382,7 +382,7 @@ export default function DirectionStudioPanel({
               <ArchetypePreview direction={direction} />
               <p className="s0-note"><strong>Score {direction.score.toFixed(1)}</strong> · {direction.reason}</p>
               <p className="s0-note"><strong>Trade-off:</strong> {direction.tradeoff}</p>
-              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="compare-use-direction" onClick={() => { update(useDirection(studio, direction.packId)); applyToBuild(useDirection(studio, direction.packId), false); }}>Use this direction</button>
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="compare-use-direction" onClick={() => { update(applyDirection(studio, direction.packId)); applyToBuild(applyDirection(studio, direction.packId), false); }}>Use this direction</button>
             </article>
           ))}
         </div>
@@ -410,7 +410,7 @@ export default function DirectionStudioPanel({
                   <div><dt>Weight</dt><dd data-testid="direction-weight">{studio.weights[direction.packId] ? `${studio.weights[direction.packId] > 0 ? '+' : ''}${studio.weights[direction.packId]} ${direction.packId}` : 'none (More/Less weights pass to Gate 2 when set)'}</dd></div>
                 </dl>
                 <div className="s5-card__actions">
-                  <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="use-this-direction" onClick={() => { const next = useDirection(studio, direction.packId); update(next); applyToBuild(next, false); }}>{on ? 'Using this direction' : 'Use this direction'}</button>
+                  <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="use-this-direction" onClick={() => { const next = applyDirection(studio, direction.packId); update(next); applyToBuild(next, false); }}>{on ? 'Using this direction' : 'Use this direction'}</button>
                   <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="reject-direction" onClick={() => update(rejectDirection(studio, direction.packId))}>Reject</button>
                   <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="more-like-this" onClick={() => update(moreLikeThis(studio, direction.packId))}>More like this</button>
                   <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="less-like-this" onClick={() => update(lessLikeThis(studio, direction.packId))}>Less like this</button>

@@ -58,10 +58,8 @@ check('6 named product archetypes are reused across the fixtures (not one bookin
 //    reject removes trait, more/less preserves locks, feedback reranks, undo restores state, accept all fills.
 const base = buildDirectionStudio(fixtureInput('calm-booking'));
 let lockedState = toggleLock(base, 'palette');
-const beforeRegen = stateHash(lockedState);
 const afterRegen = regenerateUnlocked(lockedState);
 check('lock survives regenerate unlocked', afterRegen.locks.includes('palette') && lockedState.locks.includes('palette'));
-const mixBefore = JSON.stringify(lockedState.overrides);
 const mixed = mixCategory(lockedState, 'effects', lockedState.directions[1].packId);
 check('mix changes only the selected category', mixed.overrides.effects !== undefined && Object.keys(mixed.overrides).filter((k) => k !== 'effects').every((k) => JSON.stringify(mixed.overrides[k]) === JSON.stringify(lockedState.overrides[k])) && JSON.stringify(mixed.overrides.effects) !== JSON.stringify(lockedState.overrides.effects), JSON.stringify(mixed.overrides.effects));
 const rejectedPack = base.directions[0].packId;

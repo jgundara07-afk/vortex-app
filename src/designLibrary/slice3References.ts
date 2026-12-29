@@ -256,10 +256,6 @@ export function auditLegacyReferences(): LegacyAudit {
   return { attempted: entries.length, passed, failed: entries.length - passed, entries };
 }
 
-function recordLine(record: ReferenceRecord): string {
-  return `${record.name} (${record.id}) — layout: ${record.traits.layoutShape}; type: ${record.traits.typeFeel}; material: ${record.traits.material}; palette: ${record.traits.paletteAnchors.join(', ')}`;
-}
-
 /** Map selected references and roles into section 16 composition fields. No preset identity is required. */
 export function composeReferenceRoles(selections: ReferenceSelection[], records: ReferenceRecord[] = REFERENCE_RECORDS): ReferenceComposition {
   const byId = new Map(records.map((record) => [record.id, record]));

@@ -4,7 +4,7 @@ import { buildAllCurrentOptions } from './current.ts';
 import { buildMigrationPlan } from './migration.ts';
 import { validateOptionCatalog, type CategoryId } from './schema.ts';
 import { referenceRightsLedger } from './slice3References.ts';
-import { referencePreviewGateFailures, referenceQualityGatedCount, slice6GatedCount, type ReferencePreviewStructure } from './referencePreviewGate.ts';
+import { referenceQualityGatedCount, slice6GatedCount, type ReferencePreviewStructure } from './referencePreviewGate.ts';
 
 export interface CategoryManifest {
   id: CategoryId;

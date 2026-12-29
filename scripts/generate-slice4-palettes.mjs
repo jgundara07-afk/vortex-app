@@ -99,7 +99,6 @@ const HARMONIES = ['analogous', 'complementary', 'split-complementary', 'triadic
 const presets = [];
 for (const [fIndex, family] of FAMILIES.entries()) {
   for (let i = 0; i < 10; i += 1) {
-    const globalIndex = fIndex * 10 + i;
     const name = family.names[i];
     const dark = family.dark || (family.darkEvery ? (i + 1) % family.darkEvery === 0 : false);
     const limited = family.limitedEvery ? (i + 1) % family.limitedEvery === 0 : false;

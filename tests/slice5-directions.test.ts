@@ -1,7 +1,6 @@
 // Slice 5 / D2-03, D2-04, D2-05 contracts: Safe/Bold/Wild visual directions,
 // direction controls, section 16 custom composition and carried copy fixes.
 // Written before implementation. Built from Vortex rules. No model lane ran.
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -11,7 +10,6 @@ import {
   DIRECTION_CATEGORIES,
   acceptAll,
   banTrait,
-  buildDirectionStudio,
   changeOneCategory,
   compareView,
   createDirectionStudio,
@@ -31,8 +29,6 @@ import {
   undoDirection,
   useDirection,
   visualPreviewModel,
-  type DirectionCategory,
-  type DirectionStudioState,
 } from '../src/designLibrary/slice5Directions.ts';
 import { buildDirections } from '../src/compiler/directions.ts';
 
@@ -117,7 +113,6 @@ describe('Slice 5 / D2-03: Safe, Bold and Wild visual directions on named archet
 
 describe('Slice 5 / D2-04: direction controls state machine', () => {
   const initial = () => createDirectionStudio(barberInput());
-  const category: DirectionCategory = 'palette';
 
   it('supports Accept all, Use this direction and Change one category without restarting the flow', () => {
     const studio = initial();

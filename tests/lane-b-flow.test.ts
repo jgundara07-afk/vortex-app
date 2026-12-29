@@ -10,7 +10,6 @@ import { QUESTION_IDS } from '../src/v2/designEngine.ts';
 import { buildReferenceRecords } from '../src/designLibrary/slice3References.ts';
 import {
   DIRECTION_CATEGORIES,
-  DIRECTION_FIXTURES,
   acceptAll,
   axisOptions,
   banTrait,
@@ -28,7 +27,6 @@ import {
   rejectDirection,
   resetToRecommended,
   resolveAxis,
-  saveCustomAesthetic,
   searchAxis,
   setCustomAxis,
   stateHash,
@@ -36,7 +34,6 @@ import {
   undoDirection,
   useDirection,
   visualPreviewModel,
-  type DirectionCategory,
 } from '../src/designLibrary/slice5Directions.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -192,7 +189,7 @@ describe('Lane B deterministic state transitions', () => {
       s = feedbackDirection(s, source, 'wrong-motion');
       s = regenerateAxis(s, 'effects');
       s = regenerateUnlocked(s);
-      s = rejectDirection(s, s.directions.find((d) => !d.recommended)!?.packId ?? '');
+      s = rejectDirection(s, s.directions.find((d) => !d.recommended)?.packId ?? '');
       s = banTrait(s, 'brutalist');
       s = undoDirection(s);
       s = resetToRecommended(s);

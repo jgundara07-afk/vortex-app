@@ -15,7 +15,6 @@ const COMPONENT_USE = ['booking-flow', 'finance-dashboard', 'music-library-playe
 const IMAGERY_USE = ['album', 'game', 'finance', 'booking', 'education', 'synth'];
 
 function toOption(seed: Slice6Seed, category: CategoryId, archetype: string, next: Slice6Seed): DesignOption {
-  const kind = category === 'components' ? 'component' : 'imagery';
   const tokens = category === 'components'
     ? [
         `recipe: ${seed.id}`,

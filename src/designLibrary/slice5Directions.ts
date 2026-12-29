@@ -472,8 +472,9 @@ function buildDirectionsForInput(input: DirectionStudioInput): { directions: Dir
   const safe = (packId: string) => packLeaks(packId, bans).length === 0;
   const orderedPool = fallbackPacksFor(archetype).filter(safe);
   const hybridTop = normalizeInfluences(input.hybridInfluences ?? [])[0]?.name;
-  const hybridPack = hybridTop ? (STYLE_SPECS.find((spec: any) => spec.id === hybridTop || spec.name === hybridTop) as any)?.id : undefined;
-  const preferred = (input.preferredPackId || hybridPack) && safe(input.preferredPackId || hybridPack) ? (input.preferredPackId || hybridPack) as string : null;
+  const hybridPack = hybridTop ? STYLE_SPECS.find((spec) => spec.id === hybridTop || spec.name === hybridTop)?.id : undefined;
+  const hybridCandidate = input.preferredPackId || hybridPack;
+  const preferred = hybridCandidate && safe(hybridCandidate) ? hybridCandidate : null;
   const selectedPacks: string[] = [];
   if (preferred) selectedPacks.push(preferred);
   for (const direction of built) {
@@ -1219,10 +1220,10 @@ export function setCustomAxis(state: DirectionStudioState, category: DirectionCa
 export function composeHybrid(state: DirectionStudioState, influences: Array<{ id?: string; name: string; weight: number }>): DirectionStudioState {
   const normalized = normalizeInfluences(influences);
   if (normalized.length < 2) return { ...state, lastNote: 'Add at least two weighted influences for a hybrid.' };
-  const packFor = (name: string) => name === 'pixel-16bit' ? { id: 'pixel-16bit', name: 'Pixel Arcade' } : name === 'analog-synth-panel' ? { id: 'analog-hardware', name: 'Analog hardware panel' } : STYLE_SPECS.find((spec: any) => spec.id === name || spec.name === name) as any;
+  const packFor = (name: string) => name === 'pixel-16bit' ? { id: 'pixel-16bit', name: 'Pixel Arcade' } : name === 'analog-synth-panel' ? { id: 'analog-hardware', name: 'Analog hardware panel' } : STYLE_SPECS.find((spec) => spec.id === name || spec.name === name);
   const ranked = normalized
     .map((item) => ({ ...item, spec: packFor(item.name) }))
-    .filter((item) => item.spec)
+    .filter((item): item is typeof item & { spec: NonNullable<ReturnType<typeof packFor>> } => Boolean(item.spec))
     .sort((a, b) => b.weight - a.weight);
   const repairs: string[] = [];
   const chosen: typeof ranked = [];
@@ -1511,7 +1512,7 @@ export function directionCompilePatch(state: DirectionStudioState): {
   const refs = state.baseInput.referenceSelections ?? [];
   const assignments = state.grounding.referenceTraitAssignments?.length
     ? state.grounding.referenceTraitAssignments
-    : refs.map((item: any) => ({ referenceId: item.id, role: item.role, fields: roleFields(item.role) }));
+    : refs.map((item) => ({ referenceId: item.id, role: item.role, fields: roleFields(item.role) }));
   const novel = state.grounding.novelComposition ?? state.grounding.origin !== 'preset';
   const composedBase = composedBaseFor(state, novel);
   return {
