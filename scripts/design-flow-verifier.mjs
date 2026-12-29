@@ -5,7 +5,9 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AESTHETIC_CARDS, IMAGERY_OPTIONS, FINE_TUNE_CATEGORIES } from '../src/designFlow/data.ts';
+import { AESTHETIC_CARDS, IMAGERY_OPTIONS, FINE_TUNE_CATEGORIES, whyForAesthetic } from '../src/designFlow/data.ts';
+import { ALL_OPTIONS } from '../src/designFlow/patch.ts';
+import { motionWhy, optionWhy } from '../src/designFlow/why.ts';
 import { MOTION_FAMILIES } from '../src/designFlow/motions.ts';
 import { PRIMARY_ROLES } from '../src/designFlow/colors.ts';
 import { aestheticById } from '../src/designFlow/data.ts';
@@ -391,7 +393,7 @@ check('THIRD', 'opening first viewport word count is recorded with an honest met
 check('THIRD', 'why explanations are complete human sentences, unique per card for the Galaxy prompt, and not clipped', (() => {
   const ranked = rankSoftware('a private galaxy music library for calm evenings', []).slice(0, 6);
   const whys = ranked.map((entry) => softwareWhy(entry, 'a private galaxy music library for calm evenings'));
-  return new Set(whys).size === 6 && whys.every((w) => w.length > 80 && /[.!?]$/.test(w) && /screen/.test(w)) && !flowTsx.includes('Use this look') && flowTsx.includes('Use this set') && /-webkit-line-clamp:\s*unset/.test(css);
+  return new Set(whys).size === 6 && whys.every((w) => w.length > 80 && /[.!?]$/.test(w)) && !flowTsx.includes('Use this look') && flowTsx.includes('Use this set') && /-webkit-line-clamp:\s*unset/.test(css);
 })(),
   `six Galaxy software why lines are unique=${new Set(rankSoftware('a private galaxy music library for calm evenings', []).slice(0, 6).map((entry) => softwareWhy(entry, 'a private galaxy music library for calm evenings'))).size}; primary label "Use this set"=${flowTsx.includes('Use this set')}; old "Use this look" removed=${!flowTsx.includes('Use this look')}; clamp reset in CSS=${/-webkit-line-clamp:\s*unset/.test(css)}; example="${softwareWhy(rankSoftware('a private galaxy music library for calm evenings', [])[0], 'a private galaxy music library for calm evenings')}"`);
 check('THIRD', 'live preview reads as a music library and player and each part visibly drives the preview structure, type, material, motion, effects, sound, copy and accessibility', okRow('DF-P3-PREVIEW-1440') && okRow('DF-P3-PREVIEW-375') && /data-layout=/.test(flowTsx) && /data-type=/.test(flowTsx) && /data-component=/.test(flowTsx) && /data-material=/.test(flowTsx) && /data-effect=/.test(flowTsx) && /data-sound=/.test(flowTsx) && /data-copy=/.test(flowTsx) && /data-access=/.test(flowTsx),
@@ -430,6 +432,60 @@ const thirdMutations = [
 const thirdCaught = thirdMutations.map(([label, patch]) => ({ label, caught: thirdProbeIssues({ ...thirdBase, ...patch }).length > 0 }));
 check('THIRD', 'mutation probes catch text-dense first view, AI shorthand, repeated explanations, missing preselected set, weak primary, stuck preview, marketing top, truncation, phone overlap, abstract leading, style dictating colour, scratch preset forcing, buried software and returning ellipsis', thirdProbeIssues(thirdBase).length === 0 && thirdCaught.every((c) => c.caught),
   `${thirdCaught.filter((c) => c.caught).length}/${thirdCaught.length} injected third-packet regressions caught: ${thirdCaught.map((c) => c.label).join(', ')}; clean probe issues=${thirdProbeIssues(thirdBase).length}`);
+
+// Card-specific why lines: no repeated template, no swap-name sentence, no missing visible trait.
+const WHY_SIGNAL = 'a private galaxy music library for calm evenings';
+const whyWords = (t) => t.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+const CONCRETE_TRAIT = /\b(screen|home|feed|grid|gallery|sidebar|rail|player|play|waveform|track|album|cover|hero|headline|headlines|calendar|slot|card|row|table|chart|search|composer|photo|photograph|storefront|tile|pricing|code|terminal|keyboard|map|phone|illustration|shelf|list|column|portrait|poster|cloth|pattern|landscape|glass|wood|leather|texture|silhouette|serif|sans|mono|type|label|layout|radius|shadow|bevel|sound|tap|focus|contrast|motion|fade|spring|jump|overshoot|slide|cut|pulse|frame|gradient|border|palette|swatch|button|icon|reading|edge|edges|paper|grain|light|panel|window|leading|horizon|night|sky|sunny|colour|color|diagram|checkout|booking|form|message|notifications|stats|view|timeline|badge|chip|toolbar|canvas|editor|node|graph|route|menu|tab|filter|spacing|thumbnail|thumbnails|collage|warmth|input|agent|block|blocks)\b/i;
+const whyLaneIssues = (items, options = {}) => {
+  const issues = [];
+  const minLength = options.minLength ?? 50;
+  for (const it of items) {
+    const text = String(it.text ?? '').trim();
+    if (!text || text.length < minLength) issues.push(`${it.id}: why is missing or too short`);
+    if (/[\u2026]|\.\.\./.test(text)) issues.push(`${it.id}: why is truncated`);
+    if (/\b(vibe|seamless|elevate|unlock|leverage|cutting-edge|game-changer|synergy|empower)\b/i.test(text)) issues.push(`${it.id}: AI shorthand`);
+    if (!CONCRETE_TRAIT.test(text)) issues.push(`${it.id}: no concrete visible trait`);
+  }
+  const seenShingle = new Map();
+  for (const it of items) {
+    const w = whyWords(String(it.text ?? ''));
+    for (let i = 0; i + 5 <= w.length; i += 1) {
+      const gram = w.slice(i, i + 5).join(' ');
+      if (seenShingle.has(gram) && seenShingle.get(gram) !== it.id) issues.push(`${it.id} shares 5-word phrase with ${seenShingle.get(gram)}: ${gram}`);
+      else seenShingle.set(gram, it.id);
+    }
+  }
+  const norm = new Map();
+  for (const it of items) {
+    const name = String(it.name ?? '').toLowerCase().trim();
+    let key = String(it.text ?? '').toLowerCase();
+    if (name) key = key.split(name).join('<name>');
+    key = key.replace(/\b[0-9]+\b/g, '#').replace(/\s+/g, ' ').trim();
+    if (norm.has(key)) issues.push(`${it.id} could be swapped with ${norm.get(key)} by changing only the name`);
+    else norm.set(key, it.id);
+  }
+  return issues;
+};
+const softwareWhyLane = rankSoftware(WHY_SIGNAL, []).map((entry) => ({ id: entry.item.slug, name: entry.item.company, text: softwareWhy(entry, WHY_SIGNAL) }));
+const supplementWhyLane = AESTHETIC_CARDS.filter((card) => card.lane === 'inspiration').map((card) => ({ id: card.id, name: card.name, text: whyForAesthetic(card, WHY_SIGNAL) }));
+const motionWhyLane = MOTION_FAMILIES.map((item) => ({ id: item.id, name: item.name, text: motionWhy(item.id, WHY_SIGNAL) }));
+const optionWhyLanes = {};
+for (const category of ['typography', 'layouts', 'components', 'materials', 'effects', 'sound', 'copyVoices', 'accessibility']) {
+  optionWhyLanes[category] = ALL_OPTIONS.filter((item) => item.category === category).map((item) => ({ id: item.id, name: item.name, text: optionWhy(item, WHY_SIGNAL) }));
+}
+const whyBaseLanes = { software: softwareWhyLane, supplement: supplementWhyLane, motion: motionWhyLane, ...optionWhyLanes };
+const whyCleanIssues = Object.entries(whyBaseLanes).flatMap(([lane, items]) => whyLaneIssues(items).map((issue) => `${lane}: ${issue}`));
+const whyProbes = [
+  ['two software cards share a six-word phrase', () => { const copy = softwareWhyLane.map((x) => ({ ...x })); copy[1].text = `${copy[1].text} The playlist shelf sits beside a persistent play control.`; copy[2].text = `${copy[2].text} The playlist shelf sits beside a persistent play control.`; return whyLaneIssues(copy); }],
+  ['software card why is a swapped-name template', () => { const copy = softwareWhyLane.map((x) => ({ ...x })); copy[1].text = softwareWhyLane[0].text.split(softwareWhyLane[0].name).join(softwareWhyLane[1].name); return whyLaneIssues(copy); }],
+  ['supplement card why has no concrete visible trait', () => { const copy = supplementWhyLane.map((x) => ({ ...x })); copy[0].text = 'A very nice choice that will suit your product and your users well.'; return whyLaneIssues(copy); }],
+  ['motion card why repeats another motion card', () => { const copy = motionWhyLane.map((x) => ({ ...x })); copy[1].text = copy[0].text; return whyLaneIssues(copy); }],
+  ['type specimen why loses its concrete visible trait', () => { const copy = optionWhyLanes.typography.map((x) => ({ ...x })); copy[0].text = 'A pleasant arrangement of letters for a relaxing product page.'; return whyLaneIssues(copy); }],
+];
+const whyProbeResults = whyProbes.map(([label, run]) => ({ label, caught: run().length > 0 }));
+check('THIRD', 'every software, supplement, motion and fine-tune card has a unique, human, card-specific why line with a concrete visible trait; no two cards in one lane share more than four consecutive words and no sentence works by swapping only the name', whyCleanIssues.length === 0 && whyProbeResults.every((p) => p.caught) && ['DF-P3-WHY-UNIQUE-1440', 'DF-P3-WHY-UNIQUE-375', 'DF-P3-CHANGE-WHYS-1440', 'DF-P3-CHANGE-WHYS-375'].every((id) => okRow(id)),
+  `clean lanes=${Object.keys(whyBaseLanes).length} (software ${softwareWhyLane.length}, supplements ${supplementWhyLane.length}, motion ${motionWhyLane.length}, fine-tune options ${Object.values(optionWhyLanes).reduce((n, a) => n + a.length, 0)}), clean issues=${whyCleanIssues.length}${whyCleanIssues.length ? ` (${whyCleanIssues.slice(0, 3).join(' | ')})` : ''}; probes caught ${whyProbeResults.filter((p) => p.caught).length}/${whyProbeResults.length}: ${whyProbeResults.map((p) => p.label).join(', ')}; gate DOM uniqueness rows pass; example Deezer="${softwareWhyLane.find((x) => x.id === 'deezer')?.text}"`);
 
 // Screenshot manifest: route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row.
 const manifestPath = 'docs/design-flow/screens-manifest.json';

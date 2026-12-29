@@ -2,6 +2,7 @@
 // 7 narrow reported separately). They are the MAIN suggestions in the design flow and are
 // inspiration only: never exported as project assets, and compiled with exportable: false.
 import { REAL_REFERENCES } from '../designLibrary/referenceReal.generated.ts';
+import { SOFTWARE_WHY, fitClause } from './why.ts';
 
 export type SoftwareShape = 'music' | 'notes' | 'design' | 'developer tool' | 'dashboard' | 'shop' | 'booking' | 'finance' | 'social' | 'gaming' | 'writing' | 'travel' | 'fitness' | 'wellness';
 
@@ -220,18 +221,11 @@ export function rankSoftware(signal: string, rejected: string[] = []): Array<{ i
     .map(({ item, score, hit, strongHit }) => ({ item, score: Number(score.toFixed(2)), hit, match: hit && (strongHit || wanted.length === 0) ? 'direct' : 'closest' }));
 }
 
-/** One honest why line tied to the user's signals. Never generic. */
+/** One card-specific why line: what this screen shows and why it fits the prompt. */
 export function softwareWhy(entry: { item: SoftwareReference; hit: string; match: 'direct' | 'closest' }, signal: string): string {
   const item = entry.item;
-  if (entry.match === 'direct' && entry.hit) {
-    const screen = item.traitRole.replace(' and ', ' with ');
-    return `You mentioned "${entry.hit}". ${item.company} is a ${item.screenType} screen, so this one shows how ${screen} can work for your product.`;
-  }
-  const wanted = detectShapes(signal)[0];
-  if (wanted) {
-    return `Closest match: ${item.company} is a ${item.screenType} screen, not a ${wanted} app. Its ${item.traitRole} is still useful, and a closer ${wanted} screen should replace it when one is added.`;
-  }
-  return `Closest match: your idea gives no clear screen signal. ${item.company} is a ${item.screenType} screen whose ${item.traitRole} is still useful to borrow.`;
+  const base = SOFTWARE_WHY[item.slug] ?? `${item.company} shows a ${item.screenType} screen built around ${item.layoutShape.toLowerCase()}, with ${item.componentShape.toLowerCase()} as its main parts.`;
+  return `${base} ${fitClause(`${base}:${item.slug}`, signal)}`;
 }
 
 export interface SoftwareFilter {

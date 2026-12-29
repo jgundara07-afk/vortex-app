@@ -128,6 +128,14 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
     if (overflow > 1) record(`DF-OVERFLOW-${size}`, false, `${name}: horizontal overflow ${overflow}px`);
   };
 
+  const whyLaneCheck = async (selector) => page.evaluate((sel) => {
+    const texts = [...document.querySelectorAll(sel)].map((el) => (el.textContent || '').trim()).filter(Boolean);
+    const w = (t) => t.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const seen = new Map(); let shared = 0;
+    texts.forEach((t, i) => { const a = w(t); for (let j = 0; j + 5 <= a.length; j += 1) { const g = a.slice(j, j + 5).join(' '); if (seen.has(g) && seen.get(g) !== i) shared += 1; else seen.set(g, i); } });
+    const concrete = /\b(screen|home|feed|grid|gallery|sidebar|rail|player|play|waveform|track|album|cover|hero|headline|headlines|calendar|slot|card|row|table|chart|search|composer|photo|photograph|storefront|tile|pricing|code|terminal|keyboard|map|phone|illustration|shelf|list|column|portrait|poster|cloth|pattern|landscape|glass|wood|leather|texture|silhouette|serif|sans|mono|type|label|layout|radius|shadow|bevel|sound|tap|focus|contrast|motion|fade|spring|jump|overshoot|slide|cut|pulse|frame|gradient|border|palette|swatch|button|icon|reading|edge|edges|paper|grain|light|panel|window|leading|horizon|night|sky|sunny|colour|color|diagram|checkout|booking|form|message|stats|view|timeline|badge|chip|toolbar|canvas|editor|node|graph|route|menu|tab|filter|spacing|thumbnail|thumbnails|collage|warmth|input|agent|block|blocks)\b/i;
+    return { count: texts.length, unique: new Set(texts).size, shared, missingTrait: texts.filter((t) => !concrete.test(t)).length, sample: texts.slice(0, 3) };
+  }, selector);
   // 1. Home -> idea -> ten questions -> readback -> design flow
   await page.goto(`${base}/?screen=home&idea=${encodeURIComponent(IDEA)}`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('[data-testid="v14-home"]');
@@ -231,6 +239,12 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.evaluate(() => { const el = document.querySelector('[data-testid="change-panel"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
   await page.waitForTimeout(180);
   await shot('p3-change');
+  const changeWhys = await whyLaneCheck('[data-testid="change-software-option"] span');
+  record(`DF-P3-CHANGE-WHYS-${size}`, changeWhys.count >= 4 && changeWhys.unique === changeWhys.count && changeWhys.shared === 0 && changeWhys.missingTrait === 0,
+    `Change one part software whys: ${changeWhys.count} cards, ${changeWhys.unique} unique, shared 5-word phrases=${changeWhys.shared}, missing visible trait=${changeWhys.missingTrait}; sample: ${changeWhys.sample.map((t) => `"${t.slice(0, 70)}..."`).join(' | ')}`);
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="change-software-options"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
+  await page.waitForTimeout(180);
+  await shot('p3-change-why');
   await page.evaluate(() => window.scrollTo(0, 0));
   const changeTabs = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="change-part-"]')].map((b) => b.getAttribute('data-testid')));
   await page.click('[data-testid="change-part-supplement"]');
@@ -287,6 +301,12 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.evaluate(() => { const el = document.querySelector('[data-testid="other-sets"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
   await page.waitForTimeout(150);
   await shot('p3-other-sets');
+  await page.evaluate(() => { const el = document.querySelector('.df-other__grid'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
+  await page.waitForTimeout(180);
+  await shot('p3-other-sets-why');
+  const otherWhys = await whyLaneCheck('[data-testid="other-set-card"] > span');
+  record(`DF-P3-OTHER-WHYS-${size}`, otherWhys.count >= 3 && otherWhys.unique === otherWhys.count && otherWhys.shared === 0 && otherWhys.missingTrait === 0,
+    `See other sets whys: ${otherWhys.count} cards, ${otherWhys.unique} unique, shared 5-word phrases=${otherWhys.shared}, missing visible trait=${otherWhys.missingTrait}`);
   const otherSets = await page.evaluate(() => ({ count: document.querySelectorAll('[data-testid="other-set-card"]').length, names: [...document.querySelectorAll('[data-testid="other-set-card"] strong')].map((el) => el.textContent), imgs: [...document.querySelectorAll('[data-testid="other-set-card"] img')].filter((i) => i.complete && i.naturalWidth > 0).length }));
   record(`DF-P3-OTHER-SETS-${size}`, otherSets.count >= 3 && otherSets.imgs >= otherSets.count * 2 && otherSets.names.every((n) => n && n.length > 8), `${otherSets.count} complete alternative sets with ${otherSets.imgs} loaded images: ${otherSets.names.join(' | ')}`);
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -343,6 +363,14 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.evaluate(() => { const el = document.querySelector('[data-testid="software-main-section"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
   await page.waitForTimeout(200);
   await shot('software-browse');
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="software-cards"]'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); });
+  await page.waitForTimeout(180);
+  await shot('p3-browse-why');
+  const browseSoftwareWhys = await whyLaneCheck('[data-testid="software-card"] [data-testid="software-why"]');
+  const browseSupplementWhys = await whyLaneCheck('[data-testid="aesthetic-card-why"]');
+  const browseMotionWhys = await whyLaneCheck('[data-testid="motion-why"]');
+  record(`DF-P3-WHY-UNIQUE-${size}`, browseSoftwareWhys.count >= 6 && browseSoftwareWhys.unique === browseSoftwareWhys.count && browseSoftwareWhys.shared === 0 && browseSoftwareWhys.missingTrait === 0 && browseSupplementWhys.count >= 12 && browseSupplementWhys.unique === browseSupplementWhys.count && browseSupplementWhys.shared === 0 && browseSupplementWhys.missingTrait === 0 && browseMotionWhys.count >= 9 && browseMotionWhys.unique === browseMotionWhys.count && browseMotionWhys.shared === 0 && browseMotionWhys.missingTrait === 0,
+    `Browse more DOM why uniqueness: software ${browseSoftwareWhys.unique}/${browseSoftwareWhys.count} unique, shared5=${browseSoftwareWhys.shared}, noTrait=${browseSoftwareWhys.missingTrait}; supplements ${browseSupplementWhys.unique}/${browseSupplementWhys.count}, shared5=${browseSupplementWhys.shared}, noTrait=${browseSupplementWhys.missingTrait}; motion ${browseMotionWhys.unique}/${browseMotionWhys.count}, shared5=${browseMotionWhys.shared}, noTrait=${browseMotionWhys.missingTrait}`);
   await page.locator('[data-software-id="software:soundcloud"]').first().scrollIntoViewIfNeeded();
   await page.locator('[data-software-id="software:soundcloud"] [data-testid="software-choose"]').first().click();
   await page.waitForTimeout(150);
@@ -383,7 +411,7 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   const inspLane = labels.filter((c) => c.lane === 'inspiration');
   const artWrong = labels.find((c) => c.lane !== 'inspiration');
   const arm = labels.find((c) => c.id === 'world:armored-game-world');
-  record(`DF-LANE-LABELS-${size}`, inspLane.length === 12 && !artWrong && labels.every((c) => /Because you mentioned|Closest match/.test(c.why)) && arm && !/game world/i.test(arm.meta) && /armor/i.test(arm.meta),
+  record(`DF-LANE-LABELS-${size}`, inspLane.length === 12 && !artWrong && labels.every((c) => c.why.length > 40 && /\b(portrait|trade card|poster|cloth|armor|wood|landscape|glass|book|costume|story|light|grain|color|colour|texture|pattern|panels|silhouette|horizon|frame|shimmer|timber|leather|jewel)\b/i.test(c.why)) && arm && !/game world/i.test(arm.meta) && /armor/i.test(arm.meta),
     `inspiration supplements ${inspLane.length}; every supplement has a signal why line; armor label fixed (${arm?.meta}); lane mismatch=${artWrong?.id ?? 'none'}`);
   await page.locator('[data-testid="software-main-section"]').scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, 120));

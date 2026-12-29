@@ -30,6 +30,7 @@ import ColorStudio from './ColorStudio.tsx';
 import { bestOnAccent, PRIMARY_ROLES } from './colors.ts';
 import { ALL_OPTIONS, applyRecommendedColors, buildPatch, chooseAestheticState, chooseSoftwareState, loadState, optionFor, PREVIEW_STATES, setSoftwareRoleState, startScratchState, STORAGE_KEY, useRecommendedState, type DesignFlowPatch, type FlowState, type PreviewState } from './patch.ts';
 import { filterSoftware, rankSoftware, softwareById, softwareWhy, SOFTWARE_FACETS, SOFTWARE_REFERENCES, NARROW_SOFTWARE, type SoftwareFilter } from './software.ts';
+import { motionWhy, optionWhy } from './why.ts';
 import './designFlow.css';
 
 export type { DesignFlowPatch } from './patch.ts';
@@ -613,7 +614,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               <button key={item.id} type="button" className={`df-pick${on ? ' is-selected' : ''}`} data-testid="change-supplement-option" data-aesthetic-id={item.id} onClick={() => chooseAesthetic(item)}>
                 <img src={item.thumb} alt={`${item.name} supplement`} loading="lazy" />
                 <strong>{item.name}</strong>
-                <span>{item.feeling}. Style traits only, never layout or forced colors.</span>
+                <span>{whyForAesthetic(item, signal)}</span>
               </button>
             );
           })}
@@ -632,7 +633,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
             <button key={item.id} type="button" className={`df-pick${state.motionId === item.id ? ' is-selected' : ''}`} data-testid="change-motion-option" data-motion-id={item.id} onClick={() => { commit((prev) => ({ ...prev, motionId: item.id })); playMotion(item.id); }}>
               <MotionStage motion={item} intensity={item.intensityDefault} reduced={state.reducedMotion} playing={state.motionId === item.id || playingId === item.id} paused={paused} />
               <strong>{item.name}</strong>
-              <span>{item.feeling}</span>
+              <span>{motionWhy(item.id, signal)}</span>
             </button>
           ))}
         </div>
@@ -659,7 +660,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                 <button key={option.id} type="button" className={`df-pick${on ? ' is-selected' : ''}`} data-testid={`change-option-${changePart}`} data-option-id={option.id} onClick={() => commit((prev) => ({ ...prev, categoryPicks: { ...prev.categoryPicks, [changePart]: option.id }, categoryCustom: { ...prev.categoryCustom, [changePart]: '' } }))}>
                   {['typography', 'layout', 'components', 'material', 'effects'].includes(changePart) && <CategoryVisual category={changePart} option={option} />}
                   <strong>{option.name}</strong>
-                  <span>{option.plainEffect}</span>
+                  <span>{optionWhy(option, signal)}</span>
                 </button>
               );
             })}
@@ -687,7 +688,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
             <article key={item.id} className="df-pick df-other__card" data-testid="other-set-card">
               <div className="df-other__pics"><img src={item.thumb} alt={`${item.name} screen`} loading="lazy" /><img src={sup.thumb} alt={`${sup.name} supplement`} loading="lazy" /></div>
               <strong>{item.name} with {sup.name}</strong>
-              <span>{softwareWhy(entry, signal)}</span>
+              <span>{softwareWhy(entry, signal)} {whyForAesthetic(sup, signal)}</span>
               <div className="df-other__swatches">{PRIMARY_ROLES.map((info) => <i key={info.role} style={{ background: sup.baseColors[info.role] }} title={`${info.label}: ${sup.baseColors[info.role]}`} />)}</div>
               <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="other-set-use" onClick={() => {
                 commit((prev) => {
@@ -1089,7 +1090,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                     />
                     <div className="df-motion-card__body">
                       <h4>{item.name}</h4>
-                      <p>{item.feeling}</p>
+                      <p data-testid="motion-why">{motionWhy(item.id, signal)}</p>
                       <div className="df-card__actions">
                         <button type="button" className={`df-chip${selected ? ' is-on' : ''}`} data-testid={`motion-choose-${item.id}`} onClick={() => { commit((prev) => ({ ...prev, motionId: item.id, motionRejected: prev.motionRejected.filter((id) => id !== item.id) })); playMotion(item.id); }}>{selected ? 'Chosen' : 'Choose'}</button>
                         <button type="button" className="df-chip" data-testid={`motion-replay-${item.id}`} onClick={() => playMotion(item.id)}>Replay</button>
@@ -1164,8 +1165,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                     <button key={option.id} type="button" className={`df-option${state.categoryPicks[activeCategory] === option.id ? ' is-selected' : ''}`} data-testid="category-option" data-option-id={option.id} onClick={() => commit((prev) => ({ ...prev, categoryPicks: { ...prev.categoryPicks, [activeCategory]: option.id }, categoryCustom: { ...prev.categoryCustom, [activeCategory]: '' } }))}>
                       <CategoryVisual category={activeCategory} option={option} />
                       <strong>{option.name}</strong>
-                      <span>{option.plainEffect}</span>
-                      <small>{option.trait}</small>
+                      <span data-testid="option-why">{optionWhy(option, signal)}</span>
                     </button>
                   ))}
                 </div>
@@ -1177,8 +1177,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                         <button key={option.id} type="button" className={`df-option${state.categoryPicks[activeCategory] === option.id ? ' is-selected' : ''}`} data-testid="category-option" data-option-id={option.id} onClick={() => commit((prev) => ({ ...prev, categoryPicks: { ...prev.categoryPicks, [activeCategory]: option.id }, categoryCustom: { ...prev.categoryCustom, [activeCategory]: '' } }))}>
                           <CategoryVisual category={activeCategory} option={option} />
                           <strong>{option.name}</strong>
-                          <span>{option.plainEffect}</span>
-                          <small>{option.trait}</small>
+                          <span data-testid="option-why">{optionWhy(option, signal)}</span>
                         </button>
                       ))}
                     </div>

@@ -2,6 +2,7 @@
 // Every image here comes from REAL_REFERENCES (public/references-real Met CC0 or public/library
 // inspiration-only screenshots). No procedural image is used on a card that claims to be real.
 import { REAL_REFERENCES } from '../designLibrary/referenceReal.generated.ts';
+import { SUPPLEMENT_WHY, fitClause } from './why.ts';
 import type { RealReferenceRecord } from '../designLibrary/referenceTiers.ts';
 import type { PaletteColors } from '../designLibrary/slice4Palettes.ts';
 
@@ -388,19 +389,13 @@ export const AESTHETIC_CARDS: AestheticCard[] = SEEDS.map((seed) => {
   };
 });
 
-/** Plain why line tied to the user's own words. No generic "matches your vibe". */
+/** Card-specific why line: what this picture contributes and why it fits the prompt. */
 export function whyForAesthetic(card: AestheticCard, signal: string): string {
-  const words: string[] = signal.toLowerCase().match(/[a-z]{3,}/g) ?? [];
-  const hit = card.keywords.find((word) => words.includes(word));
-  const role = card.traitRole;
-  if (card.lane === 'design') {
-    return hit
-      ? `Because you mentioned "${hit}": ${role} only, not colours or mood.`
-      : `Closest match for ${role} (gap: domain fit). No colours or mood taken.`;
+  if (card.lane === 'inspiration') {
+    const base = SUPPLEMENT_WHY[card.id] ?? `${card.name} adds ${card.feeling.replace(/\.$/, '')} through ${card.traitToAdapt.toLowerCase()}`;
+    return `${base} ${fitClause(`${base}:${card.id}`, signal)}`;
   }
-  return hit
-    ? `Because you mentioned "${hit}": ${role} only. Not interface evidence, and its palette is not forced.`
-    : `Closest match for ${role} (gap: subject fit). Style traits only, not layout or palette.`;
+  return `${card.name} teaches ${card.traitRole} without forcing colours or mood. ${fitClause(`sup:${card.id}`, signal)}`;
 }
 
 /** Design references are software/interface evidence; inspiration references are art and material. */
