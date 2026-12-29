@@ -118,7 +118,7 @@ const degraded = buildReferencePack({ ...packInput, visionAvailable: false });
 check('no-vision pack carries degraded token-only label and vision unavailable rule', degraded.degradedLabel.toLowerCase().includes('degraded') && degraded.degradedLabel.toLowerCase().includes('token-only') && pack.visionInstruction.includes('view every image') && pack.visionInstruction.includes('vision unavailable'));
 const inspirationOnly = { ...baseRecord, exportable: false, rightsClass: 'commercial-screenshot', rights: { ...baseRecord.rights, status: 'unknown', exportable: false }, previewOption: { ...baseRecord.previewOption } };
 const restrictedPack = buildReferencePack({ title: 'Restricted', selections: [{ id: inspirationOnly.id, role: 'base' }], records: [inspirationOnly] });
-check('inspiration-only image does not leak into pack files but trait instructions stay', !restrictedPack.files.some((f) => f.path.endsWith('/base.png')) && !restrictedPack.files.some((f) => f.path.endsWith('/accent.png')) && restrictedPack.referencesMd.includes('Inspiration-only base'));
+check('inspiration-only image does not leak into pack files but trait instructions stay', !restrictedPack.files.some((f) => f.path.endsWith('/base.png')) && !restrictedPack.files.some((f) => f.path.endsWith('/accent.png')) && restrictedPack.referencesMd.includes('Inspiration only base'));
 const onDiskPackManifestPath = join(root, '.vortex/references.json');
 let onDiskPackOk = false;
 let onDiskDetail = 'missing .vortex/references.json';

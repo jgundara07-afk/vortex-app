@@ -273,7 +273,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
       : []),
     ...(d.referenceSelections?.length
       ? [
-          `Reference selections (compiled, ${d.referenceSelections.length}): ${d.referenceSelections.map((item) => `${item.name} [role ${item.role}; ${item.rightsClass}; ${item.exportable ? 'exportable' : 'inspiration-only'}; ${item.id}]`).join('; ')}.`,
+          `Reference selections (compiled, ${d.referenceSelections.length}): ${d.referenceSelections.map((item) => `${item.name} [role ${item.role}; ${item.rightsClass}; ${item.exportable ? 'exportable' : 'inspiration only'}; ${item.id}]`).join('; ')}.`,
           ...(d.referenceComposition ? [
             'Reference composition fields (section 16):',
             ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => (d.referenceComposition!.fields[field].length ? [`- ${field}: ${d.referenceComposition!.fields[field].join(' | ')}`] : [])),
@@ -542,7 +542,7 @@ export function renderDesignMd(graph: VortexGraph): string {
     ...(d.referenceSelections?.length
       ? [
           '## Reference selections and roles',
-          ...d.referenceSelections.map((item) => `- ${item.name} (${item.id}) — role ${item.role}; ${item.rightsClass}; ${item.exportable ? 'exportable' : 'inspiration-only'}`),
+          ...d.referenceSelections.map((item) => `- ${item.name} (${item.id}) — role ${item.role}; ${item.rightsClass}; ${item.exportable ? 'exportable' : 'inspiration only'}`),
           '',
           ...(d.referenceComposition ? [
             '### Reference composition (section 16)',

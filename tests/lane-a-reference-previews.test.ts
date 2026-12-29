@@ -119,7 +119,7 @@ describe('Lane A: real references and honest rights tiers', () => {
     const fileEntries = pack.files.filter((file) => file.sourcePath || file.dataUrl);
     expect(fileEntries.some((file) => file.sourcePath?.includes(exportable.image.slice(1)))).toBe(true);
     expect(fileEntries.some((file) => file.sourcePath?.startsWith('public/library/'))).toBe(false);
-    expect(pack.referencesMd).toContain('INSPIRATION-ONLY');
+    expect(pack.referencesMd).toContain('INSPIRATION ONLY');
     expect(pack.referencesMd).toContain(exportable.sourceUrl);
     expect(pack.referencesMd).toContain(inspiration.sourceUrl);
   });

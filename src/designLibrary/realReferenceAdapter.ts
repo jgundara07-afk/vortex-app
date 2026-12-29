@@ -25,7 +25,7 @@ export function toReferenceRecord(real: RealReferenceRecord): ReferenceRecord {
     `line: ${real.palette.line}`,
     `medium: ${real.medium}`,
     `era: ${real.era}`,
-    `tier: ${real.tier}`,
+    `tier: ${real.tier === 'inspiration-only' ? 'inspiration only' : real.tier}`,
     `licence: ${real.licence}`,
   ];
   return {

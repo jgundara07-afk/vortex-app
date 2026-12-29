@@ -207,7 +207,7 @@ export function applyLockedLibrarySelections(
       next = {
         ...next,
         referenceSelections: [...(next.referenceSelections ?? []).filter((item) => item.id !== option.id), reference],
-        rendering: [...next.rendering, `Reference pack selection: ${option.name} (${option.id}; ${option.rights.status}; ${option.rights.exportable ? 'exportable' : 'inspiration-only'})`],
+        rendering: [...next.rendering, `Reference pack selection: ${option.name} (${option.id}; ${option.rights.status}; ${option.rights.exportable ? 'exportable' : 'inspiration only'})`],
       };
     } else if (category === 'components') {
       rule = 'replace:component-recipe';

@@ -264,11 +264,11 @@ export function buildReferencePack(input: ReferencePackInput): ReferencePack {
     const exported = files.some((file) => file.sourcePath === `public${record.preview}`);
     const exportNote = canExport(record)
       ? exported ? 'image copied to export pack' : 'image eligible, not selected as base/accent file'
-      : 'INSPIRATION-ONLY: image file not copied; trait instructions and source link only';
+      : 'INSPIRATION ONLY: image file not copied; trait instructions and source link only';
     return `## ${record.name}\n- Id: ${record.id}\n- Role: ${selection.role}\n- Source: ${record.sourceName} (${record.sourceUrl})\n- Acquired: ${record.acquisitionDate} via ${record.acquisitionMethod}\n- Rights: ${record.rightsClass}; status ${record.rightsStatus}; exportable ${record.exportable ? 'yes' : 'no'}; licence: ${record.licence}\n- Allowed use: ${record.allowedUse}\n- Attribution: ${record.attribution}\n- Expiry / revocation: ${record.expiryNote}\n- Why selected: ${record.traitToTake}\n- Traits to adapt: ${record.traits.layoutShape}; ${record.traits.typeFeel}; ${record.traits.material}; ${record.traits.imageryStyle}; ${record.traits.effects}\n- Exact tokens: ${record.tokens.join('; ')}\n- Do: ${record.doAdapt.join('; ')}\n- Do not: ${record.doNot.join('; ')}\n- Export: ${exportNote}`;
   });
   if (base && !canExport(base)) {
-    selectionLines.unshift(`## Inspiration-only base\n- ${base.name} (${base.id}) is inspiration-only (${base.rightsClass}); its image file is not copied into the export pack. Use the trait instructions and source link only.`);
+    selectionLines.unshift(`## Inspiration only base\n- ${base.name} (${base.id}) is inspiration only (${base.rightsClass}); its image file is not copied into the export pack. Use the trait instructions and source link only.`);
   }
   const referencesMd = [
     `# References for ${input.title}`,
