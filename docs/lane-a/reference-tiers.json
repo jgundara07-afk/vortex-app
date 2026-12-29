@@ -1,0 +1,17 @@
+{
+  "generatedBy": "scripts/generate-real-references.py",
+  "generatedOn": "2026-12-29",
+  "minimumImageStandard": {
+    "fullWidthPx": 1600,
+    "thumbWidthPx": 480
+  },
+  "denominators": {
+    "exportable": 12,
+    "inspirationOnlyStandard": 64,
+    "inspirationOnlyBelowStandard": 7,
+    "inspirationOnlyReconnected": 71,
+    "user": 0
+  },
+  "proceduralNotCountedAsReference": true,
+  "textures": 8
+}

@@ -1,0 +1,98 @@
+{
+  "objectID": 285631,
+  "isHighlight": false,
+  "accessionNumber": "2005.100.256",
+  "accessionYear": "2005",
+  "isPublicDomain": true,
+  "primaryImage": "https://images.metmuseum.org/CRDImages/ph/original/DP158033.jpg",
+  "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ph/web-large/DP158033.jpg",
+  "additionalImages": [
+    "https://images.metmuseum.org/CRDImages/ph/original/DP229960.jpg"
+  ],
+  "constituents": [
+    {
+      "constituentID": 162154,
+      "role": "Artist",
+      "name": "Nadar",
+      "constituentULAN_URL": "http://vocab.getty.edu/page/ulan/500005199",
+      "constituentWikidata_URL": "https://www.wikidata.org/wiki/Q40116",
+      "gender": ""
+    }
+  ],
+  "department": "Photographs",
+  "objectName": "Photograph",
+  "title": "Th\u00e9ophile Gautier",
+  "culture": "",
+  "period": "",
+  "dynasty": "",
+  "reign": "",
+  "portfolio": "",
+  "artistRole": "Artist",
+  "artistPrefix": "",
+  "artistDisplayName": "Nadar",
+  "artistDisplayBio": "French, Paris 1820\u20131910 Paris",
+  "artistSuffix": "",
+  "artistAlphaSort": "Nadar",
+  "artistNationality": "French",
+  "artistBeginDate": "1820",
+  "artistEndDate": "1910",
+  "artistGender": "",
+  "artistWikidata_URL": "https://www.wikidata.org/wiki/Q40116",
+  "artistULAN_URL": "http://vocab.getty.edu/page/ulan/500005199",
+  "objectDate": "ca. 1856",
+  "objectBeginDate": 1854,
+  "objectEndDate": 1858,
+  "medium": "Salted paper print from glass negative",
+  "dimensions": "Image: 24.8 x 19.7 cm (9 3/4 x 7 3/4 in.) oval\r\nMount: 26.9 x 21.7 cm (10 9/16 x 8 9/16 in.)",
+  "measurements": [
+    {
+      "elementName": "Image",
+      "elementDescription": null,
+      "elementMeasurements": {
+        "Height": 24.765,
+        "Width": 19.685
+      }
+    },
+    {
+      "elementName": "Mount",
+      "elementDescription": null,
+      "elementMeasurements": {
+        "Height": 26.9,
+        "Width": 21.7
+      }
+    }
+  ],
+  "creditLine": "Gilman Collection, Purchase, Harriette and Noel Levine Gift, 2005",
+  "geographyType": "",
+  "city": "",
+  "state": "",
+  "county": "",
+  "country": "",
+  "region": "",
+  "subregion": "",
+  "locale": "",
+  "locus": "",
+  "excavation": "",
+  "river": "",
+  "classification": "Photographs",
+  "rightsAndReproduction": "",
+  "linkResource": "",
+  "metadataDate": "2026-03-20T04:55:14.207Z",
+  "repository": "Metropolitan Museum of Art, New York, NY",
+  "objectURL": "https://www.metmuseum.org/art/collection/search/285631",
+  "tags": [
+    {
+      "term": "Men",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300025928",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q8441"
+    },
+    {
+      "term": "Portraits",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300015637",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q134307"
+    }
+  ],
+  "objectWikidata_URL": "",
+  "isTimelineWork": false,
+  "GalleryNumber": ""
+}

@@ -33,27 +33,28 @@ const barberInput = (extra: Record<string, unknown> = {}) => {
 };
 
 describe('Slice 3 / D2-06 reference repository contracts', () => {
-  it('count manifest shows 200/200 quality-gated image-backed references with split exportable and inspiration-only denominators', () => {
+  it('count manifest counts real references only: 76 standard real images with separate exportable (12) and inspiration-only (64) denominators', () => {
     const manifest = buildCountManifest();
     const refs = manifest.categories.find((category) => category.id === 'references');
     expect(refs).toBeDefined();
     expect(refs!.pilot).toBe(200);
-    expect(refs!.current, 'image-backed reference records').toBeGreaterThanOrEqual(200);
-    expect(refs!.qualityGated, 'quality-gated references').toBe(200);
-    expect(refs!.currentBreakdown.imageBacked, 'image-backed').toBe(200);
-    expect(refs!.currentBreakdown.exportable + refs!.currentBreakdown.inspirationOnly).toBe(200);
-    expect(refs!.currentBreakdown.exportable, 'exportable denominator').toBeGreaterThan(0);
-    expect(refs!.currentBreakdown.exportable, 'exportable split').not.toBe(200 + 1);
-    expect(refs!.currentBreakdown.inspirationOnly, 'inspiration-only denominator').toBeGreaterThanOrEqual(0);
+    expect(refs!.current, 'current records including tagged remainder').toBe(112);
+    expect(refs!.qualityGated, 'quality-gated references').toBe(76);
+    expect(refs!.currentBreakdown.imageBacked, 'image-backed').toBe(76);
+    expect(refs!.currentBreakdown.exportable + refs!.currentBreakdown.inspirationOnly).toBe(76);
+    expect(refs!.currentBreakdown.exportable, 'exportable denominator').toBe(12);
+    expect(refs!.currentBreakdown.inspirationOnly, 'inspiration-only denominator').toBe(64);
+    expect(refs!.currentBreakdown.inspirationOnlyBelowStandard, 'below 1200px').toBe(7);
+    expect(refs!.currentBreakdown.proceduralNotCounted, 'procedural never counted').toBe(200);
     expect(manifest.summary.pilotTotal).toBe(679);
   });
 
   it('rights ledger lists source, date, rights class and exportability on every record; unknown/commercial cannot export', () => {
     const ledger = referenceRightsLedger();
-    expect(ledger.total).toBe(200);
-    expect(ledger.records).toHaveLength(200);
-    expect(ledger.exportableTotal + ledger.inspirationOnlyTotal).toBe(200);
-    expect(ledger.exportableTotal).toBeGreaterThan(0);
+    expect(ledger.total).toBe(76);
+    expect(ledger.records).toHaveLength(76);
+    expect(ledger.exportableTotal).toBe(12);
+    expect(ledger.exportableTotal + ledger.inspirationOnlyTotal).toBe(76);
     const ids = new Set<string>();
     for (const record of ledger.records) {
       expect(ids.has(record.id), `duplicate ${record.id}`).toBe(false);
@@ -71,32 +72,32 @@ describe('Slice 3 / D2-06 reference repository contracts', () => {
         expect(record.exportable, `${record.id} rights class`).toBe(false);
       }
       if (record.exportable) {
-        expect(['generated-procedural', 'user-supplied', 'licensed', 'public-domain']).toContain(record.rightsClass);
+        expect(['user-supplied', 'licensed', 'public-domain']).toContain(record.rightsClass);
       }
     }
   });
 
-  it('has 200 image-backed records meeting distribution limits with real preview/thumb PNGs, traits, do/do-not, tokens and roles', () => {
+  it('has 76 standard real-image records with real JPEG files, sources, licences, traits, do/do-not, tokens and roles', () => {
     const records = buildReferenceRecords();
     const ledger = referenceRightsLedger();
-    expect(records).toHaveLength(200);
+    expect(records).toHaveLength(76);
     const byDistribution = ledger.byDistribution;
-    expect(byDistribution.software).toBeLessThanOrEqual(80);
-    expect(byDistribution.software).toBeGreaterThanOrEqual(80);
-    expect(byDistribution.games).toBeGreaterThanOrEqual(30);
-    expect(byDistribution['editorial-print']).toBeGreaterThanOrEqual(30);
-    expect(byDistribution['other-non-software']).toBeGreaterThanOrEqual(60);
-    expect(byDistribution.software + byDistribution.games + byDistribution['editorial-print'] + byDistribution['other-non-software']).toBe(200);
+    expect(byDistribution.software).toBe(64);
+    expect(byDistribution['editorial-print']).toBe(4);
+    expect(byDistribution['other-non-software']).toBe(8);
+    expect(byDistribution.software + byDistribution.games + byDistribution['editorial-print'] + byDistribution['other-non-software']).toBe(76);
     const hashes = new Set<string>();
     for (const record of records) {
-      expect(record.preview, `${record.id} preview path`).toMatch(/^\/references\/[a-z0-9-]+\.png$/);
-      expect(record.thumb, `${record.id} thumb path`).toMatch(/^\/references\/[a-z0-9-]+-thumb\.png$/);
+      expect(record.preview, `${record.id} preview path`).toMatch(/^\/(references-real|library)\/[a-z0-9-]+\.jpg$/);
+      expect(record.preview, `${record.id} never procedural`).not.toMatch(/^\/references\//);
       const previewFile = join(root, 'public', record.preview);
       const thumbFile = join(root, 'public', record.thumb);
       expect(existsSync(previewFile), `${record.id} preview file`).toBe(true);
       expect(existsSync(thumbFile), `${record.id} thumb file`).toBe(true);
       const preview = readFileSync(previewFile);
-      expect(preview.subarray(0, 8).toString('hex'), `${record.id} PNG signature`).toBe('89504e470d0a1a0a');
+      expect(preview.subarray(0, 3).toString('hex'), `${record.id} JPEG signature`).toBe('ffd8ff');
+      expect(record.sourceUrl.startsWith('https://'), `${record.id} source url`).toBe(true);
+      expect(record.licence.length, `${record.id} licence`).toBeGreaterThan(8);
       expect(hashes.has(record.imageHash), `${record.id} duplicate image hash`).toBe(false);
       hashes.add(record.imageHash);
       expect(record.traitToTake.length, record.id).toBeGreaterThan(10);
@@ -132,7 +133,7 @@ describe('Slice 3 / D2-06 reference repository contracts', () => {
     const base = records.find((record) => record.roles.includes('base'))!;
     const accent = records.find((record) => record.id !== base.id && record.roles.includes('accent'))!;
     const layout = records.find((record) => record.id !== base.id && record.roles.includes('layout-only'))!;
-    const reject = records.find((record) => ![base.id, accent.id, layout.id].includes(record.id) && !record.roles.includes('base'))!;
+    const reject = records.find((record) => ![base.id, accent.id, layout.id].includes(record.id) && record.roles.includes('reject'))!;
     const result = composeReferenceRoles([
       { id: base.id, role: 'base' },
       { id: accent.id, role: 'accent' },
@@ -233,7 +234,8 @@ describe('Slice 3 / D2-06 reference repository contracts', () => {
     const described = handleUserReference({ mode: 'described', value: 'warm paper, red stamp, dense columns' });
     expect(described.ok).toBe(true);
     expect(described.label.toLowerCase()).toMatch(/described|no image|token/);
-    expect(described.record?.rightsClass).toBe('generated-procedural');
+    expect(described.record?.rightsClass).toBe('user-supplied');
+    expect(described.record?.exportable).toBe(false);
     const source = readFileSync(join(root, 'src', 'designLibrary', 'slice3References.ts'), 'utf8') + readFileSync(join(root, 'src', 'designLibrary', 'referencePack.ts'), 'utf8');
     expect(source).not.toMatch(/fetch\(|axios|mobbin|cosmos|refero|awwwards/i);
   });

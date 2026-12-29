@@ -3,7 +3,7 @@
 import { LIBRARY } from '../v2/library.ts';
 import { TASTE_CARDS } from '../v2/designEngine.ts';
 import type { DesignOption, OptionCompatibility, OptionPreview, OptionRights } from './schema.ts';
-import { REFERENCE_RECORDS } from './referenceData.generated.ts';
+import { referenceRecordsFromReal } from './realReferenceAdapter.ts';
 import { sha256Bytes } from './hashSha256.ts';
 
 export type ReferenceRole =
@@ -150,13 +150,14 @@ const ROLE_WEIGHT: Record<ReferenceRole, number> = {
   avoid: 0,
 };
 
+/** Real references only (exportable + inspiration-only). Legacy procedural records are never returned or counted here. */
 export function buildReferenceRecords(): ReferenceRecord[] {
-  return REFERENCE_RECORDS;
+  return referenceRecordsFromReal();
 }
 
 /** Convert image-backed reference records into DesignOption records for the count manifest and quality gate. */
 export function buildReferenceOptions(): DesignOption[] {
-  return REFERENCE_RECORDS.map((record) => ({
+  return buildReferenceRecords().map((record) => ({
     id: record.id,
     category: 'references',
     name: record.name,
@@ -180,7 +181,7 @@ export function buildReferenceOptions(): DesignOption[] {
 }
 
 export function referenceRightsLedger(): ReferenceLedger {
-  const records = REFERENCE_RECORDS;
+  const records = buildReferenceRecords();
   const byDistribution: Record<ReferenceDistribution, number> = {
     software: 0,
     games: 0,
@@ -257,7 +258,7 @@ export function auditLegacyReferences(): LegacyAudit {
 }
 
 /** Map selected references and roles into section 16 composition fields. No preset identity is required. */
-export function composeReferenceRoles(selections: ReferenceSelection[], records: ReferenceRecord[] = REFERENCE_RECORDS): ReferenceComposition {
+export function composeReferenceRoles(selections: ReferenceSelection[], records: ReferenceRecord[] = buildReferenceRecords()): ReferenceComposition {
   const byId = new Map(records.map((record) => [record.id, record]));
   const weights: Record<string, number> = {};
   const reject: string[] = [];
@@ -429,8 +430,8 @@ export function handleUserReference(input: { mode: 'upload' | 'link' | 'paste-im
   }
   if (input.mode === 'described') {
     if (!value) return { ok: false, label: 'Describe the reference first.', record: null, error: 'empty' };
-    const record = makeRecord('described', value.slice(0, 60), 'generated-procedural', true, '', `Described reference: ${value}. Take the described mood, density and palette cues; no image was fetched or created.`, 'clear', 'Described reference stored as token-only trait notes');
-    return { ok: true, label: 'Described reference stored as token-only trait notes; no image was fetched. Export carries trait notes only.', record };
+    const record = makeRecord('described', value.slice(0, 60), 'user-supplied', false, '', `Described reference: ${value}. Take the described mood, density and palette cues; no image was fetched or created.`, 'clear', 'Described reference stored as token-only trait notes');
+    return { ok: true, label: 'Described reference stored as trait notes only; no image exists, so it is never exportable and never counted as an image reference.', record };
   }
   return { ok: false, label: 'Unsupported reference mode.', record: null, error: 'unsupported' };
 }

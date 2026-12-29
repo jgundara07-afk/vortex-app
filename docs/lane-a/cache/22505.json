@@ -1,0 +1,85 @@
+{
+  "objectID": 22505,
+  "isHighlight": false,
+  "accessionNumber": "14.100.120a\u2013g",
+  "accessionYear": "1914",
+  "isPublicDomain": true,
+  "primaryImage": "https://images.metmuseum.org/CRDImages/aa/original/DT305406.jpg",
+  "primaryImageSmall": "https://images.metmuseum.org/CRDImages/aa/web-large/DT305406.jpg",
+  "additionalImages": [
+    "https://images.metmuseum.org/CRDImages/aa/original/DT305403.jpg",
+    "https://images.metmuseum.org/CRDImages/aa/original/DT305404.jpg",
+    "https://images.metmuseum.org/CRDImages/aa/original/DT305405.jpg"
+  ],
+  "constituents": null,
+  "department": "Arms and Armor",
+  "objectName": "Armor (<i>D\u014d-maru</i>)",
+  "title": "Armor (<i>D\u014d-maru</i>)",
+  "culture": "Japanese",
+  "period": "",
+  "dynasty": "",
+  "reign": "",
+  "portfolio": "",
+  "artistRole": "",
+  "artistPrefix": "",
+  "artistDisplayName": "",
+  "artistDisplayBio": "",
+  "artistSuffix": "",
+  "artistAlphaSort": "",
+  "artistNationality": "",
+  "artistBeginDate": "",
+  "artistEndDate": "",
+  "artistGender": "",
+  "artistWikidata_URL": "",
+  "artistULAN_URL": "",
+  "objectDate": "armor, ca. 1550; helmet, 18th century",
+  "objectBeginDate": 1525,
+  "objectEndDate": 1800,
+  "medium": "Iron, leather, lacquer, silk, gilt copper",
+  "dimensions": "H. 35 1/2 in. (90.2 cm); W. 22 in. (55.9 cm); Wt. of helmet 8 lb. 6 oz. (3799 g); Wt. of cuirass 23 lb. 9 oz. (10.7 kg)",
+  "measurements": [
+    {
+      "elementName": "Other",
+      "elementDescription": "Weigth (cuirass)",
+      "elementMeasurements": {
+        "Weight": 10.688
+      }
+    },
+    {
+      "elementName": "Other",
+      "elementDescription": "Weight (helmet)",
+      "elementMeasurements": {
+        "Weight": 3.799
+      }
+    },
+    {
+      "elementName": "Other",
+      "elementDescription": "Height",
+      "elementMeasurements": {
+        "Height": 90.17
+      }
+    }
+  ],
+  "creditLine": "Gift of Bashford Dean, 1914",
+  "geographyType": "Country of Origin",
+  "city": "",
+  "state": "",
+  "county": "",
+  "country": "Japan",
+  "region": "",
+  "subregion": "",
+  "locale": "",
+  "locus": "",
+  "excavation": "",
+  "river": "",
+  "classification": "Armor for Man-1/2 Armor",
+  "rightsAndReproduction": "",
+  "linkResource": "",
+  "metadataDate": "2026-04-11T04:53:28.333Z",
+  "repository": "Metropolitan Museum of Art, New York, NY",
+  "objectURL": "https://www.metmuseum.org/art/collection/search/22505",
+  "tags": null,
+  "objectWikidata_URL": "https://www.wikidata.org/wiki/Q116325582",
+  "isTimelineWork": false,
+  "GalleryNumber": "377"
+}

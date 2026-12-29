@@ -216,7 +216,7 @@ export function buildReferencePack(input: ReferencePackInput): ReferencePack {
       if (!bytes) return null;
       return { ...base, sha256: sha256Bytes(bytes), bytes: bytes.length, dataUrl: record.preview };
     }
-    if (record.preview.startsWith('/references/')) {
+    if (/^\/(references|references-real)\//.test(record.preview)) {
       return { ...base, sha256: record.imageHash, bytes: 0, sourcePath: `public${record.preview}` };
     }
     return null;

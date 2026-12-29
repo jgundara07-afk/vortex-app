@@ -1,0 +1,87 @@
+{
+  "objectID": 838139,
+  "isHighlight": false,
+  "accessionNumber": "2020.1",
+  "accessionYear": "2020",
+  "isPublicDomain": true,
+  "primaryImage": "https://images.metmuseum.org/CRDImages/ad/original/DP-19263-001.jpg",
+  "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ad/web-large/DP-19263-001.jpg",
+  "additionalImages": [
+    "https://images.metmuseum.org/CRDImages/ad/original/DP-19263-002.jpg",
+    "https://images.metmuseum.org/CRDImages/ad/original/DP-19263-003.jpg"
+  ],
+  "constituents": [
+    {
+      "constituentID": 97197,
+      "role": "Maker",
+      "name": "Daniel Cottier",
+      "constituentULAN_URL": "http://vocab.getty.edu/page/ulan/500062859",
+      "constituentWikidata_URL": "https://www.wikidata.org/wiki/Q5216870",
+      "gender": ""
+    }
+  ],
+  "department": "The American Wing",
+  "objectName": "Window",
+  "title": "Stained glass window",
+  "culture": "American",
+  "period": "",
+  "dynasty": "",
+  "reign": "",
+  "portfolio": "",
+  "artistRole": "Maker",
+  "artistPrefix": "",
+  "artistDisplayName": "Daniel Cottier",
+  "artistDisplayBio": "British, Glasgow, Scotland 1838\u20131891 Jacksonville, Florida",
+  "artistSuffix": "",
+  "artistAlphaSort": "Cottier, Daniel",
+  "artistNationality": "British, Scottish",
+  "artistBeginDate": "1838",
+  "artistEndDate": "1891",
+  "artistGender": "",
+  "artistWikidata_URL": "https://www.wikidata.org/wiki/Q5216870",
+  "artistULAN_URL": "http://vocab.getty.edu/page/ulan/500062859",
+  "objectDate": "ca. 1877\u201380",
+  "objectBeginDate": 1877,
+  "objectEndDate": 1880,
+  "medium": "Leaded glass",
+  "dimensions": "47 \u00d7 19 \u00d7 1 1/2 in. (119.4 \u00d7 48.3 \u00d7 3.8 cm)",
+  "measurements": [
+    {
+      "elementName": "Overall",
+      "elementDescription": null,
+      "elementMeasurements": {
+        "Depth": 3.8100076,
+        "Height": 119.38024,
+        "Width": 48.260098
+      }
+    }
+  ],
+  "creditLine": "Purchase, Barrie A. and Deedee Wigmore Foundation Gift, 2020",
+  "geographyType": "",
+  "city": "",
+  "state": "",
+  "county": "",
+  "country": "",
+  "region": "",
+  "subregion": "",
+  "locale": "",
+  "locus": "",
+  "excavation": "",
+  "river": "",
+  "classification": "",
+  "rightsAndReproduction": "",
+  "linkResource": "",
+  "metadataDate": "2025-01-30T04:54:21.21Z",
+  "repository": "Metropolitan Museum of Art, New York, NY",
+  "objectURL": "https://www.metmuseum.org/art/collection/search/838139",
+  "tags": [
+    {
+      "term": "Flowers",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300132399",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q506"
+    }
+  ],
+  "objectWikidata_URL": "https://www.wikidata.org/wiki/Q116445473",
+  "isTimelineWork": false,
+  "GalleryNumber": "743"
+}

@@ -4,7 +4,9 @@ import { buildAllCurrentOptions } from './current.ts';
 import { buildMigrationPlan } from './migration.ts';
 import { validateOptionCatalog, type CategoryId } from './schema.ts';
 import { referenceRightsLedger } from './slice3References.ts';
-import { referenceQualityGatedCount, slice6GatedCount, type ReferencePreviewStructure } from './referencePreviewGate.ts';
+import { REFERENCE_RECORDS } from './referenceData.generated.ts';
+import { proceduralExcludedCount, belowStandardReferences } from './referenceTiers.ts';
+import { slice6GatedCount } from './referencePreviewGate.ts';
 
 export interface CategoryManifest {
   id: CategoryId;
@@ -25,6 +27,8 @@ export interface CategoryManifest {
     inspirationOnly: number;
     legacyDisconnected: number;
     integrated: number;
+    proceduralNotCounted?: number;
+    inspirationOnlyBelowStandard?: number;
   };
 }
 
@@ -82,7 +86,7 @@ export function buildCountManifest(options: { completionMode?: boolean } = {}): 
     const records = currentOptions.filter((option) => option.category === definition.id);
     const catalogGated = records.filter((record) => !catalog.qualityGateFailures.some((item) => item.id === record.id));
     const qualityGated = definition.id === 'references'
-      ? referenceQualityGatedCount(catalogGated as unknown as Array<{ id: string; preview?: { kind?: string; asset?: string; archetype?: string; structure?: ReferencePreviewStructure }; previewStructure?: ReferencePreviewStructure }>)
+      ? referenceLedger.total
       : definition.id === 'components' || definition.id === 'imagery'
         ? slice6GatedCount(catalogGated as unknown as Array<{ qualityGate?: { pass?: boolean; dedupePass?: boolean; previewPass?: boolean } }>)
         : catalogGated.length;
@@ -105,8 +109,10 @@ export function buildCountManifest(options: { completionMode?: boolean } = {}): 
         imageBacked: definition.id === 'references' ? referenceLedger.total : 0,
         exportable: definition.id === 'references' ? referenceLedger.exportableTotal : 0,
         inspirationOnly: definition.id === 'references' ? referenceLedger.inspirationOnlyTotal : 0,
+        inspirationOnlyBelowStandard: definition.id === 'references' ? belowStandardReferences().length : 0,
         legacyDisconnected,
         integrated,
+        proceduralNotCounted: definition.id === 'references' ? proceduralExcludedCount(REFERENCE_RECORDS) : 0,
       },
     };
   });

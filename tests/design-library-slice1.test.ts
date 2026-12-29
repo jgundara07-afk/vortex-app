@@ -78,7 +78,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(current).toEqual({
       aesthetics: 50,
       palettes: 113,
-      references: 236,
+      references: 112,
       typography: 40,
       layouts: 30,
       components: 60,
@@ -92,14 +92,16 @@ describe('Slice 1: count manifest generated from data', () => {
       libraries: 25,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.currentTotal).toBe(728);
-    expect(manifest.summary.qualityGatedTotal).toBe(679);
-    expect(manifest.summary.integratedTotal).toBe(679);
+    expect(manifest.summary.currentTotal).toBe(604);
+    expect(manifest.summary.qualityGatedTotal).toBe(555);
+    expect(manifest.summary.integratedTotal).toBe(479);
     const refs = manifest.categories.find((c) => c.id === 'references')!;
     expect(refs.currentBreakdown.textFixtures).toBe(36);
-    expect(refs.currentBreakdown.imageBacked).toBe(200);
-    expect(refs.currentBreakdown.exportable).toBe(200);
-    expect(refs.currentBreakdown.inspirationOnly).toBe(0);
+    expect(refs.currentBreakdown.imageBacked).toBe(76);
+    expect(refs.currentBreakdown.exportable).toBe(12);
+    expect(refs.currentBreakdown.inspirationOnly).toBe(64);
+    expect(refs.currentBreakdown.inspirationOnlyBelowStandard).toBe(7);
+    expect(refs.currentBreakdown.proceduralNotCounted).toBe(200);
     expect(refs.currentBreakdown.legacyDisconnected).toBe(71);
     const libraries = manifest.categories.find((c) => c.id === 'libraries')!;
     expect(libraries.currentBreakdown.legacyDisconnected).toBe(16);
@@ -112,17 +114,17 @@ describe('Slice 1: count manifest generated from data', () => {
     }
   });
 
-  it('completion mode passes at 679/679 when every category gate is proven', () => {
+  it('completion mode stays false while real references are 76 of 200', () => {
     const manifest = buildCountManifest({ completionMode: true });
     expect(manifest.mode).toBe('completion');
-    expect(manifest.completionMode.pass).toBe(true);
-    expect(manifest.completionMode.failures).toEqual([]);
+    // Live-verdict redesign: references now count real images only (76), so completion is honestly false until 200 real references exist.
+    expect(manifest.completionMode.pass).toBe(false);
+    expect(manifest.completionMode.failures.some((f) => /references/.test(f))).toBe(true);
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.qualityGatedTotal).toBe(679);
-    expect(manifest.categories.every((category) => category.completionModePass)).toBe(true);
+    expect(manifest.summary.qualityGatedTotal).toBe(555);
     expect(manifest.categories.find((category) => category.id === 'components')!.qualityGated).toBe(60);
     expect(manifest.categories.find((category) => category.id === 'imagery')!.qualityGated).toBe(30);
-    expect(manifest.categories.find((category) => category.id === 'references')!.qualityGated).toBe(200);
+    expect(manifest.categories.find((category) => category.id === 'references')!.qualityGated).toBe(76);
   });
 
   it('checked-in count manifest equals the generated data, with no duplicate ids or near duplicates', () => {
@@ -132,7 +134,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(generated.duplicateIds).toEqual([]);
     expect(generated.nearDuplicateFailures).toEqual([]);
     const options = buildCurrentOptions();
-    expect(options).toHaveLength(728);
+    expect(options).toHaveLength(604);
     expect(new Set(options.map((o) => o.id)).size).toBe(options.length);
   });
 });

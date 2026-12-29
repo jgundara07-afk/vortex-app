@@ -1,0 +1,87 @@
+{
+  "objectID": 9414,
+  "isHighlight": false,
+  "accessionNumber": "96.17.46",
+  "accessionYear": "1896",
+  "isPublicDomain": true,
+  "primaryImage": "https://images.metmuseum.org/CRDImages/ad/original/DP207892.jpg",
+  "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ad/web-large/DP207892.jpg",
+  "additionalImages": [
+    "https://images.metmuseum.org/CRDImages/ad/original/DP206031.jpg"
+  ],
+  "constituents": [
+    {
+      "constituentID": 162542,
+      "role": "Designer",
+      "name": "Designed by Louis C. Tiffany",
+      "constituentULAN_URL": "http://vocab.getty.edu/page/ulan/500030415",
+      "constituentWikidata_URL": "https://www.wikidata.org/wiki/Q312950",
+      "gender": ""
+    },
+    {
+      "constituentID": 162540,
+      "role": "Maker",
+      "name": "Tiffany Glass and Decorating Company",
+      "constituentULAN_URL": "http://vocab.getty.edu/page/ulan/500331512",
+      "constituentWikidata_URL": "",
+      "gender": ""
+    }
+  ],
+  "department": "The American Wing",
+  "objectName": "Vase",
+  "title": "Vase",
+  "culture": "American",
+  "period": "",
+  "dynasty": "",
+  "reign": "",
+  "portfolio": "",
+  "artistRole": "Designer",
+  "artistPrefix": "Designed by",
+  "artistDisplayName": "Louis C. Tiffany",
+  "artistDisplayBio": "American, New York 1848\u20131933 New York",
+  "artistSuffix": "",
+  "artistAlphaSort": "Tiffany, Louis C.",
+  "artistNationality": "American",
+  "artistBeginDate": "1848",
+  "artistEndDate": "1933",
+  "artistGender": "",
+  "artistWikidata_URL": "https://www.wikidata.org/wiki/Q312950",
+  "artistULAN_URL": "http://vocab.getty.edu/page/ulan/500030415",
+  "objectDate": "1893\u201396",
+  "objectBeginDate": 1893,
+  "objectEndDate": 1896,
+  "medium": "Favrile glass",
+  "dimensions": "2 7/8 x 3 1/8 in. (7.3 cm)",
+  "measurements": [
+    {
+      "elementName": "Overall",
+      "elementDescription": null,
+      "elementMeasurements": {
+        "Diameter": 7.9375,
+        "Height": 7.3
+      }
+    }
+  ],
+  "creditLine": "Gift of H. O. Havemeyer, 1896",
+  "geographyType": "Made in",
+  "city": "",
+  "state": "New York",
+  "county": "",
+  "country": "United States",
+  "region": "Mid-Atlantic",
+  "subregion": "",
+  "locale": "",
+  "locus": "",
+  "excavation": "",
+  "river": "",
+  "classification": "",
+  "rightsAndReproduction": "",
+  "linkResource": "",
+  "metadataDate": "2025-01-30T04:54:21.21Z",
+  "repository": "Metropolitan Museum of Art, New York, NY",
+  "objectURL": "https://www.metmuseum.org/art/collection/search/9414",
+  "tags": null,
+  "objectWikidata_URL": "https://www.wikidata.org/wiki/Q116342576",
+  "isTimelineWork": false,
+  "GalleryNumber": "743"
+}

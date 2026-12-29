@@ -1,0 +1,96 @@
+{
+  "objectID": 422287,
+  "isHighlight": false,
+  "accessionNumber": "63.350.202.59.1",
+  "accessionYear": "1963",
+  "isPublicDomain": true,
+  "primaryImage": "https://images.metmuseum.org/CRDImages/dp/original/DP839432.jpg",
+  "primaryImageSmall": "https://images.metmuseum.org/CRDImages/dp/web-large/DP839432.jpg",
+  "additionalImages": [],
+  "constituents": [
+    {
+      "constituentID": 161586,
+      "role": "Publisher",
+      "name": "Issued by Allen &amp; Ginter",
+      "constituentULAN_URL": "(not assigned)",
+      "constituentWikidata_URL": "https://www.wikidata.org/wiki/Q4731490",
+      "gender": ""
+    }
+  ],
+  "department": "Drawings and Prints",
+  "objectName": "Photograph",
+  "title": "From the Girls series (N59) promoting Little Beauties Pressed Cigarettes for Allen & Ginter brand tobacco products",
+  "culture": "",
+  "period": "",
+  "dynasty": "",
+  "reign": "",
+  "portfolio": "",
+  "artistRole": "Publisher",
+  "artistPrefix": "Issued by",
+  "artistDisplayName": "Allen & Ginter",
+  "artistDisplayBio": "American, Richmond, Virginia",
+  "artistSuffix": "",
+  "artistAlphaSort": "Allen & Ginter",
+  "artistNationality": "American",
+  "artistBeginDate": "",
+  "artistEndDate": "",
+  "artistGender": "",
+  "artistWikidata_URL": "https://www.wikidata.org/wiki/Q4731490",
+  "artistULAN_URL": "(not assigned)",
+  "objectDate": "ca. 1888",
+  "objectBeginDate": 1885,
+  "objectEndDate": 1893,
+  "medium": "Albumen photograph",
+  "dimensions": "Sheet: 2 3/4 \u00d7 1 1/2 in. (7 \u00d7 3.8 cm)\r\nImage: 1 1/2 \u00d7 1 1/8 in. (3.8 \u00d7 2.8 cm)",
+  "measurements": [
+    {
+      "elementName": "Image",
+      "elementDescription": null,
+      "elementMeasurements": {
+        "Height": 3.8,
+        "Width": 2.8
+      }
+    },
+    {
+      "elementName": "Sheet",
+      "elementDescription": null,
+      "elementMeasurements": {
+        "Height": 7,
+        "Width": 3.8
+      }
+    }
+  ],
+  "creditLine": "The Jefferson R. Burdick Collection, Gift of Jefferson R. Burdick",
+  "geographyType": "",
+  "city": "",
+  "state": "",
+  "county": "",
+  "country": "",
+  "region": "",
+  "subregion": "",
+  "locale": "",
+  "locus": "",
+  "excavation": "",
+  "river": "",
+  "classification": "Photographs",
+  "rightsAndReproduction": "",
+  "linkResource": "",
+  "metadataDate": "2025-03-06T04:54:30Z",
+  "repository": "Metropolitan Museum of Art, New York, NY",
+  "objectURL": "https://www.metmuseum.org/art/collection/search/422287",
+  "tags": [
+    {
+      "term": "Girls",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300247581",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q3031"
+    },
+    {
+      "term": "Portraits",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300015637",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q134307"
+    }
+  ],
+  "objectWikidata_URL": "",
+  "isTimelineWork": false,
+  "GalleryNumber": ""
+}

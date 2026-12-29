@@ -13,6 +13,7 @@ import './slice4.css';
 import './slice5.css';
 import './slice6.css';
 import './slice0.css';
+import './redesign.css';
 
 const root = createRoot(document.getElementById('root')!);
 const legacyV3 = new URLSearchParams(window.location.search).get('app') === 'v3';

@@ -1,0 +1,93 @@
+{
+  "objectID": 283170,
+  "isHighlight": false,
+  "accessionNumber": "2005.100.505.1 (2b)",
+  "accessionYear": "2005",
+  "isPublicDomain": true,
+  "primaryImage": "https://images.metmuseum.org/CRDImages/ph/original/DP155366.jpg",
+  "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ph/web-large/DP155366.jpg",
+  "additionalImages": [],
+  "constituents": [
+    {
+      "constituentID": 60360,
+      "role": "Artist",
+      "name": "Suzuki Shin&#39;ichi",
+      "constituentULAN_URL": "",
+      "constituentWikidata_URL": "",
+      "gender": ""
+    }
+  ],
+  "department": "Photographs",
+  "objectName": "Photograph",
+  "title": "Actor in Samurai Armor",
+  "culture": "",
+  "period": "",
+  "dynasty": "",
+  "reign": "",
+  "portfolio": "",
+  "artistRole": "Artist",
+  "artistPrefix": "",
+  "artistDisplayName": "Suzuki Shin'ichi",
+  "artistDisplayBio": "Japanese, 1835\u20131919",
+  "artistSuffix": "",
+  "artistAlphaSort": "Suzuki, Shin'ichi",
+  "artistNationality": "Japanese",
+  "artistBeginDate": "1835",
+  "artistEndDate": "1919",
+  "artistGender": "",
+  "artistWikidata_URL": "",
+  "artistULAN_URL": "",
+  "objectDate": "1870s",
+  "objectBeginDate": 1870,
+  "objectEndDate": 1879,
+  "medium": "Albumen silver print from glass negative with applied color",
+  "dimensions": "24.6 x 18.9 cm (9 11/16 x 7 7/16 in.)",
+  "measurements": [
+    {
+      "elementName": "Overall",
+      "elementDescription": null,
+      "elementMeasurements": {
+        "Height": 24.6,
+        "Width": 18.9
+      }
+    }
+  ],
+  "creditLine": "Gilman Collection, Museum Purchase, 2005",
+  "geographyType": "",
+  "city": "",
+  "state": "",
+  "county": "",
+  "country": "",
+  "region": "",
+  "subregion": "",
+  "locale": "",
+  "locus": "",
+  "excavation": "",
+  "river": "",
+  "classification": "Photographs",
+  "rightsAndReproduction": "",
+  "linkResource": "",
+  "metadataDate": "2026-03-20T04:55:14.207Z",
+  "repository": "Metropolitan Museum of Art, New York, NY",
+  "objectURL": "https://www.metmuseum.org/art/collection/search/283170",
+  "tags": [
+    {
+      "term": "Armor",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300226591",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q20793164"
+    },
+    {
+      "term": "Swords",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300037048",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q12791"
+    },
+    {
+      "term": "Actors",
+      "AAT_URL": "http://vocab.getty.edu/page/aat/300025658",
+      "Wikidata_URL": "https://www.wikidata.org/wiki/Q33999"
+    }
+  ],
+  "objectWikidata_URL": "",
+  "isTimelineWork": false,
+  "GalleryNumber": ""
+}
