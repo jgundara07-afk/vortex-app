@@ -1,0 +1,26 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app
+
+ ❯ tests/slice5-directions.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/slice5-directions.test.ts [ tests/slice5-directions.test.ts ]
+Error: Failed to load url ../src/designLibrary/slice5Directions.ts (resolved id: ../src/designLibrary/slice5Directions.ts) in /workspace/chats/0ffb26b229793f0602a6dad3/vortex-app/tests/slice5-directions.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  23:33:43
+   Duration  2.65s (transform 1.84s, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 135ms)
+
+
+--- behavioral pre-check against existing tree (before Slice 5 code) ---
+FAIL stale weight copy in direction summaries (3/3 directions)
+FAIL Signals fired identical on all three cards (1 distinct sets)
+FAIL duplicated Why recommended paragraph still present in direction cards
+FAIL visual direction preview component present (missing; text-only cards)
+FAIL direction compare control present
+FAIL direction undo control present

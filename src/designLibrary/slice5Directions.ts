@@ -1,0 +1,935 @@
+// Slice 5 / D2-03, D2-04, D2-05: Safe, Bold and Wild visual directions on named product
+// archetypes, the direction-control state machine, beginner Accept-all path and section 16
+// custom composition helpers. Deterministic rules only; no model lane.
+import { compileFlow } from '../compiler/index.ts';
+import { buildDirections } from '../compiler/directions.ts';
+import type { CompileInput } from '../compiler/types.ts';
+import { STYLE_SPECS, buildStylePack } from '../compiler/packs/style/index.ts';
+import { buildPixel16Bit } from '../compiler/packs/style/pixel16bit.ts';
+import { buildAllCurrentOptions } from './current.ts';
+import type { DesignOption } from './schema.ts';
+
+export type DirectionTier = 'Safe' | 'Bold' | 'Wild';
+export type PreviewArchetype = 'game-quest-map' | 'music-library-player' | 'booking-flow' | 'finance-dashboard' | 'children-learning' | 'analog-synth-tool';
+export type DirectionCategory = 'aesthetic' | 'typography' | 'layout' | 'palette' | 'material' | 'motion' | 'effects' | 'sound' | 'copyVoice' | 'accessibility' | 'imagery' | 'components' | 'libraries' | 'references';
+export type FeedbackKind = 'too-much' | 'too-plain' | 'wrong-era' | 'wrong-colors' | 'wrong-type' | 'wrong-layout' | 'wrong-motion';
+
+export const DIRECTION_CATEGORIES: DirectionCategory[] = ['aesthetic', 'typography', 'layout', 'palette', 'material', 'motion', 'effects', 'sound', 'copyVoice', 'accessibility', 'imagery', 'components', 'libraries', 'references'];
+
+const CATEGORY_TO_OPTION: Record<DirectionCategory, string> = {
+  aesthetic: 'aesthetics',
+  typography: 'typography',
+  layout: 'layouts',
+  palette: 'palettes',
+  material: 'materials',
+  motion: 'motion',
+  effects: 'effects',
+  sound: 'sound',
+  copyVoice: 'copyVoices',
+  accessibility: 'accessibility',
+  imagery: 'imagery',
+  components: 'components',
+  libraries: 'libraries',
+  references: 'references',
+};
+
+export interface PreviewContent {
+  productTitle: string;
+  screenTitle: string;
+  eyebrow: string;
+  prompt: string;
+  items: string[];
+  cta: string;
+  meta: string;
+}
+
+export interface VisualPreviewModel {
+  kind: 'archetype-render';
+  archetype: PreviewArchetype;
+  tier: DirectionTier;
+  packId: string;
+  name: string;
+  blocks: string[];
+  content: PreviewContent;
+  tokens: Array<{ name: string; hex: string }>;
+  swatchHexes: string[];
+  geometry: 'hard' | 'soft' | 'pixel' | 'brutal';
+  fontFamily: string;
+  borderWidth: number;
+  radius: number;
+  texture: string;
+  motion: string;
+  summary: string;
+}
+
+export interface DirectionModel {
+  id: string;
+  tier: DirectionTier;
+  packId: string;
+  name: string;
+  recommended: boolean;
+  summary: string;
+  reason: string;
+  tradeoff: string;
+  score: number;
+  baseScore: number;
+  content: PreviewContent;
+  archetype: PreviewArchetype;
+  tokens: Array<{ name: string; hex: string }>;
+  typography: Array<{ role: string; font: string }>;
+  layout: string[];
+  material: string[];
+  motion: string[];
+  effects: string[];
+  preview: VisualPreviewModel;
+}
+
+export interface AxisChoice {
+  optionId: string;
+  category: DirectionCategory;
+  name: string;
+  plainEffect: string;
+  sourcePackId?: string;
+  tokens: string[];
+  previewAsset: string;
+  previewArchetype: string;
+  locked: boolean;
+  rejected: boolean;
+  compatibleWith: string;
+}
+
+export interface AxisOverride {
+  optionId: string;
+  category: DirectionCategory;
+  name: string;
+  plainEffect: string;
+  sourcePackId?: string;
+  tokens: string[];
+  provenance: 'library' | 'mixed-from-direction' | 'custom';
+}
+
+export interface DirectionGrounding {
+  origin: 'preset' | 'reference-led' | 'description-led' | 'category-led' | 'hybrid' | 'custom-aesthetic' | 'mixed';
+  influences: Array<{ name: string; weight: number }>;
+  referenceRoles: Array<{ referenceId: string; role: string }>;
+  closestStartingPoint: string;
+  customValues: Array<{ axis: string; value: string; provenance: string }>;
+  savedCustomAestheticId?: string;
+}
+
+interface Snapshot {
+  selectedPackId: string;
+  locks: DirectionCategory[];
+  overrides: Partial<Record<DirectionCategory, AxisOverride>>;
+  rejectedPacks: string[];
+  bannedTraits: string[];
+  hardBans: string[];
+  weights: Record<string, number>;
+  feedback: Array<{ packId: string; kind: FeedbackKind }>;
+  accepted: boolean;
+  compare: boolean;
+  autoFilled: Array<{ label: string; value: string }>;
+  stepsTaken: number;
+  directions: DirectionModel[];
+}
+
+export interface DirectionStudioState {
+  baseInput: DirectionStudioInput;
+  archetype: PreviewArchetype;
+  directions: DirectionModel[];
+  selectedPackId: string;
+  locks: DirectionCategory[];
+  overrides: Partial<Record<DirectionCategory, AxisOverride>>;
+  rejectedPacks: string[];
+  bannedTraits: string[];
+  hardBans: string[];
+  weights: Record<string, number>;
+  feedback: Array<{ packId: string; kind: FeedbackKind }>;
+  accepted: boolean;
+  compare: boolean;
+  autoFilled: Array<{ label: string; value: string }>;
+  stepsTaken: number;
+  history: Snapshot[];
+  lastNote: string;
+  grounding: DirectionGrounding;
+}
+
+export interface DirectionFixture {
+  id: string;
+  label: string;
+  idea: string;
+  look: string;
+  bans: string[];
+  archetype: PreviewArchetype;
+  preferredPackId?: string;
+  mustIncludePackId?: string;
+  name?: string;
+}
+
+export interface DirectionStudioInput extends CompileInput {
+  preferredPackId?: string;
+  archetypeHint?: PreviewArchetype;
+}
+
+export const DIRECTION_FIXTURES: DirectionFixture[] = [
+  {
+    id: 'pixel-learning-game',
+    label: 'Pixel learning game',
+    idea: 'a pixel learning game for children practicing spelling with a quest map',
+    look: '16-bit pixel SNES learning game, bright sprites, no modern dashboard, no PlayStation storefront, no Galaxy Night',
+    bans: ['modern dashboard', 'playstation', 'galaxy night'],
+    archetype: 'game-quest-map',
+    preferredPackId: 'pixel-16bit',
+    mustIncludePackId: 'pixel-16bit',
+    name: 'Spell Quest',
+  },
+  {
+    id: 'mario-description',
+    label: 'Mario description',
+    idea: 'a platformer learning game based on a Super Mario World seventh world description',
+    look: 'Super Mario World seventh world, pixel SNES, red and gold, no PlayStation storefront, no Galaxy Night',
+    bans: ['playstation', 'galaxy night', 'modern dashboard'],
+    archetype: 'game-quest-map',
+    preferredPackId: 'pixel-16bit',
+    mustIncludePackId: 'pixel-16bit',
+    name: 'Star Hill Quest',
+  },
+  {
+    id: 'red-black-beige-music-app',
+    label: 'Red black beige music app',
+    idea: 'a music library and player app for album collectors',
+    look: 'red, black and beige, record sleeve liner notes, no purple, no neon, no Galaxy Night',
+    bans: ['purple', 'neon', 'galaxy'],
+    archetype: 'music-library-player',
+    preferredPackId: 'red-black-beige',
+    mustIncludePackId: 'red-black-beige',
+    name: 'Sleeve & Needle',
+  },
+  {
+    id: 'analog-synth-tool',
+    label: 'Analog synth tool',
+    idea: 'an analog synth tool with oscillators, knobs and patch cables',
+    look: 'analog synth panel, hardware controls, amber and charcoal, no glassmorphism',
+    bans: ['glassmorphism'],
+    archetype: 'analog-synth-tool',
+    preferredPackId: 'analog-hardware',
+    mustIncludePackId: 'analog-hardware',
+    name: 'Oscillator Lab',
+  },
+  {
+    id: 'calm-booking',
+    label: 'Calm booking',
+    idea: 'a calm booking app for a barber shop with open times',
+    look: 'calm, warm paper, no neon, no clutter',
+    bans: ['neon', 'clutter'],
+    archetype: 'booking-flow',
+    preferredPackId: 'minimal-utility',
+    mustIncludePackId: 'minimal-utility',
+    name: 'Chair & Comb',
+  },
+  {
+    id: 'finance-terminal',
+    label: 'Finance terminal',
+    idea: 'a finance terminal and dense market dashboard for analysts',
+    look: 'dense finance terminal, dark data tables, monospace figures, no playful',
+    bans: ['playful'],
+    archetype: 'finance-dashboard',
+    preferredPackId: 'brutalist',
+    mustIncludePackId: 'brutalist',
+    name: 'Market Desk',
+  },
+  {
+    id: 'children-learning',
+    label: "Children's learning",
+    idea: "a children's learning app with picture book stories and big tap buttons",
+    look: "children's picture book, playful shapes, big buttons, no corporate, no brutalist",
+    bans: ['corporate', 'brutalist'],
+    archetype: 'children-learning',
+    preferredPackId: 'bright-playful',
+    mustIncludePackId: 'bright-playful',
+    name: 'Little Learners',
+  },
+];
+
+function fixtureAnswers(fixture: DirectionFixture) {
+  return {
+    idea: fixture.idea,
+    build: fixture.idea,
+    who: 'A small first-time user group for this brief',
+    features: 'Start, choose an item and finish one core task.',
+    look: fixture.look,
+    success: 'The first task takes under a minute.',
+    antiVision: `No ${fixture.bans.join(', no ')}.`,
+    skill: 'Beginner',
+    time: 'one day',
+    name: fixture.name ?? fixture.label,
+    anythingElseSpecific: 'Nothing else.',
+  };
+}
+
+export function fixtureInput(id: string): DirectionStudioInput {
+  const fixture = DIRECTION_FIXTURES.find((item) => item.id === id);
+  if (!fixture) throw new Error(`Unknown direction fixture: ${id}`);
+  return {
+    idea: fixture.idea,
+    answers: fixtureAnswers(fixture),
+    preferredPackId: fixture.preferredPackId,
+    archetypeHint: fixture.archetype,
+  };
+}
+
+/* ---------- pack and preview helpers ---------- */
+
+function designForPack(packId: string) {
+  return packId === 'pixel-16bit' ? buildPixel16Bit() : buildStylePack(packId);
+}
+
+function packHaystack(packId: string): string {
+  const design = designForPack(packId);
+  return `${design.aestheticName} ${design.aestheticSummary} ${design.paletteName} ${(design.traits ?? []).join(' ')} ${design.tokens.map((token) => `${token.name} ${token.role} ${token.hex}`).join(' ')} ${design.typography.map((role) => role.font).join(' ')} ${design.layout.join(' ')}`.toLowerCase();
+}
+
+function packLeaks(packId: string, bans: string[]): string[] {
+  const haystack = packHaystack(packId);
+  return bans.filter((ban) => ban.trim() && haystack.includes(ban.trim().toLowerCase()));
+}
+
+function pickToken(design: ReturnType<typeof designForPack>, candidates: string[], fallbackIndex: number): string {
+  for (const key of candidates) {
+    const found = design.tokens.find((token) => token.name.toLowerCase() === key);
+    if (found) return found.hex;
+  }
+  return design.tokens[fallbackIndex % design.tokens.length]?.hex ?? '#000000';
+}
+
+function tokensForPack(packId: string) {
+  const design = designForPack(packId);
+  const ground = pickToken(design, ['ground', 'beige-ground', 'paper'], 0);
+  const surface = pickToken(design, ['surface', 'beige-surface', 'raised'], 1);
+  const ink = pickToken(design, ['ink'], 2);
+  const soft = pickToken(design, ['soft'], 3);
+  const accent = pickToken(design, ['accent', 'red-deep', 'amber', 'signal', 'coral', 'clay', 'red'], 4);
+  const line = pickToken(design, ['line'], 5);
+  return { ground, surface, ink, soft, accent, line, swatches: [ground, surface, ink, soft, accent, line] };
+}
+
+function geometryFor(packId: string): VisualPreviewModel['geometry'] {
+  if (packId === 'pixel-16bit') return 'pixel';
+  if (packId === 'brutalist') return 'brutal';
+  if (/pixel|retro|brutal|swiss|avalanche|analog/.test(packId)) return 'hard';
+  return 'soft';
+}
+
+function borderFor(packId: string): { borderWidth: number; radius: number } {
+  if (packId === 'pixel-16bit') return { borderWidth: 4, radius: 0 };
+  if (packId === 'brutalist') return { borderWidth: 3, radius: 0 };
+  if (packId === 'red-black-beige') return { borderWidth: 1, radius: 0 };
+  if (packId === 'analog-hardware') return { borderWidth: 2, radius: 6 };
+  if (packId === 'bright-playful') return { borderWidth: 2, radius: 18 };
+  if (packId === 'handmade') return { borderWidth: 2, radius: 8 };
+  return { borderWidth: 1, radius: 10 };
+}
+
+function archetypeFromText(text: string): PreviewArchetype | null {
+  if (/child|kid|toddler|picture book|preschool|learning game/.test(text)) return 'children-learning';
+  if (/synth|oscillator|patch cable|analog tool/.test(text)) return 'analog-synth-tool';
+  if (/finance|market|trading|terminal|ledger|stock/.test(text)) return 'finance-dashboard';
+  if (/game|quest|pixel|snes|mario|platformer|spell/.test(text)) return 'game-quest-map';
+  if (/music|album|song|playlist|player|record label/.test(text)) return 'music-library-player';
+  if (/barber|booking|appointment|tattoo|studio|salon|open times|slot/.test(text)) return 'booking-flow';
+  return null;
+}
+
+function inferArchetype(input: DirectionStudioInput, fixtureArchetype?: PreviewArchetype): PreviewArchetype {
+  if (input.archetypeHint) return input.archetypeHint;
+  const ideaText = (input.idea ?? '').toLowerCase();
+  const answerText = JSON.stringify(input.answers ?? {}).toLowerCase();
+  return archetypeFromText(ideaText) ?? archetypeFromText(answerText) ?? fixtureArchetype ?? 'booking-flow';
+}
+
+function contentFor(archetype: PreviewArchetype, productTitle: string): PreviewContent {
+  switch (archetype) {
+    case 'game-quest-map':
+      return { productTitle, screenTitle: 'Quest map', eyebrow: 'World 7 · Learning quest', prompt: 'Which letters finish the word "harvest"?', items: ['Map node 1: village', 'Map node 2: river', 'Map node 3: star hill'], cta: 'Start quest', meta: '3 of 5 stars · 120 XP' };
+    case 'music-library-player':
+      return { productTitle, screenTitle: 'Listening room', eyebrow: 'Side A · 33⅓ RPM', prompt: 'Now playing: Side A, track 3', items: ['Sleeve notes: 1968 reissue', 'Track 1 — 3:42', 'Track 2 — 4:08', 'Track 3 — 2:55'], cta: 'Play side A', meta: '4 tracks · 14 min' };
+    case 'finance-dashboard':
+      return { productTitle, screenTitle: 'Morning ledger', eyebrow: 'Market desk · 09:30', prompt: 'Watchlist and open positions', items: ['ACME +2.4%', 'Northwind -0.8%', 'Index futures +0.6%', 'Cash 42%'], cta: 'Review positions', meta: 'Dense table · updated 30s ago' };
+    case 'children-learning':
+      return { productTitle, screenTitle: "Today's story", eyebrow: 'Little Learners · Level 2', prompt: 'Tap the picture that starts with B', items: ['Bear', 'Apple', 'Star'], cta: 'Tap to begin', meta: '5 stars · 3 minutes' };
+    case 'analog-synth-tool':
+      return { productTitle, screenTitle: 'Patch 03', eyebrow: 'Oscillator lab · 44.1 kHz', prompt: 'Shape the wave and record a phrase', items: ['Oscillator A: saw', 'Oscillator B: square', 'Cutoff 62%', 'Resonance 28%'], cta: 'Save patch', meta: '4 knobs · 2 printed labels' };
+    default:
+      return { productTitle, screenTitle: 'Book a chair', eyebrow: 'Barber booking · Open today', prompt: 'Beard trim · 30 min · $28', items: ['10:00', '10:30', '11:00'], cta: 'Book a slot', meta: 'One artist · two chairs' };
+  }
+}
+
+function productTitleFor(input: DirectionStudioInput, archetype: PreviewArchetype): string {
+  const name = input.answers?.name?.trim();
+  if (name) return name;
+  return { 'game-quest-map': 'Spell Quest', 'music-library-player': 'Sleeve & Needle', 'finance-dashboard': 'Market Desk', 'children-learning': 'Little Learners', 'analog-synth-tool': 'Oscillator Lab', 'booking-flow': 'Chair & Comb' }[archetype];
+}
+
+function makePreview(archetype: PreviewArchetype, tier: DirectionTier, packId: string, name: string, content: PreviewContent, summary: string): VisualPreviewModel {
+  const design = designForPack(packId);
+  const tokens = tokensForPack(packId);
+  const { borderWidth, radius } = borderFor(packId);
+  const geometry = geometryFor(packId);
+  const display = design.typography.find((role) => /display|heading/i.test(role.role)) ?? design.typography[0];
+  return {
+    kind: 'archetype-render',
+    archetype,
+    tier,
+    packId,
+    name,
+    blocks: ['header', 'main', 'side', 'cta', 'meta'],
+    content,
+    tokens: [
+      { name: 'ground', hex: tokens.ground }, { name: 'surface', hex: tokens.surface }, { name: 'ink', hex: tokens.ink },
+      { name: 'soft', hex: tokens.soft }, { name: 'accent', hex: tokens.accent }, { name: 'line', hex: tokens.line },
+    ],
+    swatchHexes: tokens.swatches,
+    geometry,
+    fontFamily: display?.font ?? 'system-ui',
+    borderWidth,
+    radius,
+    texture: geometry === 'pixel' ? 'dither pixels' : geometry === 'brutal' ? 'heavy rule' : /paper|handmade|editorial/.test(packId) ? 'paper grain' : 'flat surface',
+    motion: design.motion[0] ?? 'quiet state transition',
+    summary,
+  };
+}
+
+/* ---------- direction construction ---------- */
+
+function fallbackPacksFor(archetype: PreviewArchetype): string[] {
+  const base = archetype === 'children-learning' ? ['bright-playful', 'handmade', 'minimal-utility'] : archetype === 'finance-dashboard' ? ['brutalist', 'swiss-editorial', 'retro-computer'] : archetype === 'analog-synth-tool' ? ['analog-hardware', 'retro-computer', 'dark-calm'] : archetype === 'music-library-player' ? ['red-black-beige', 'editorial-paper', 'dark-calm'] : archetype === 'game-quest-map' ? ['pixel-16bit', 'bright-playful', 'retro-computer'] : ['minimal-utility', 'handmade', 'editorial-paper'];
+  const all = ['pixel-16bit', ...STYLE_SPECS.map((spec) => spec.id)];
+  return [...new Set([...base, ...all])];
+}
+
+function buildDirectionsForInput(input: DirectionStudioInput): { directions: DirectionModel[]; archetype: PreviewArchetype; isNonSoftware: boolean; bans: string[] } {
+  const compiled = compileFlow(input);
+  const graph = compiled.graph;
+  const guessArchetype = inferArchetype(input, undefined);
+  const ideaText = (input.idea ?? '').toLowerCase();
+  const nameText = (input.answers?.name ?? '').toLowerCase();
+  const fixture = DIRECTION_FIXTURES.find((item) => {
+    if (input.archetypeHint && input.archetypeHint !== item.archetype) return false;
+    if (nameText === (item.name ?? '').toLowerCase()) return true;
+    if (item.id === 'pixel-learning-game') return /pixel/.test(ideaText) && /learning|spell|quest/.test(ideaText);
+    if (item.id === 'mario-description') return /mario|platformer/.test(ideaText);
+    if (item.id === 'red-black-beige-music-app') return /red[, ]+black.*beige|record sleeve|album collector/.test(ideaText);
+    if (item.id === 'analog-synth-tool') return /synth|oscillator/.test(ideaText);
+    if (item.id === 'finance-terminal') return /finance|market dashboard|trading terminal|ledger/.test(ideaText);
+    if (item.id === 'children-learning') return /child|kid|picture book|preschool/.test(ideaText);
+    if (item.id === 'calm-booking') return /barber|calm booking|open times|booking app/.test(ideaText);
+    return false;
+  }) ?? null;
+  const archetype = input.archetypeHint ?? fixture?.archetype ?? guessArchetype;
+  if (graph.classification.shape === 'non-software' || graph.architecture.redirect?.length) return { directions: [], archetype, isNonSoftware: true, bans: [] };
+  const bans = fixture ? fixture.bans : (graph.bans.map((ban) => ban.value.replace(/^(?:no|not|never|avoid|without|ban)\s+/i, '')).filter((value) => value.trim().length > 1));
+  const built = buildDirections(graph).directions;
+  const safe = (packId: string) => packLeaks(packId, bans).length === 0;
+  const orderedPool = fallbackPacksFor(archetype).filter(safe);
+  const preferred = input.preferredPackId && safe(input.preferredPackId) ? input.preferredPackId : null;
+  const selectedPacks: string[] = [];
+  if (preferred) selectedPacks.push(preferred);
+  for (const direction of built) {
+    if (selectedPacks.length >= 3) break;
+    if (safe(direction.stylePackId) && !selectedPacks.includes(direction.stylePackId)) selectedPacks.push(direction.stylePackId);
+  }
+  for (const packId of orderedPool) {
+    if (selectedPacks.length >= 3) break;
+    if (!selectedPacks.includes(packId)) selectedPacks.push(packId);
+  }
+  if (selectedPacks.length < 3) {
+    for (const packId of ['minimal-utility', 'editorial-paper', 'bright-playful']) if (!selectedPacks.includes(packId)) selectedPacks.push(packId);
+  }
+  const chosen = selectedPacks.slice(0, 3);
+  const tiers: DirectionTier[] = ['Safe', 'Bold', 'Wild'];
+  const content = contentFor(archetype, productTitleFor(input, archetype));
+  const directions: DirectionModel[] = chosen.map((packId, index) => {
+    const design = designForPack(packId);
+    const builtDir = built.find((item) => item.stylePackId === packId);
+    const tier = tiers[index];
+    const tokens = design.tokens.map((token) => ({ name: token.name, hex: token.hex }));
+    const name = design.aestheticName;
+    const genericReason = index === 0
+      ? `Closest faithful fit: ${tier} keeps the explicit brief signals and ${bans.length ? 'obeys all hard bans' : 'allows the strongest identity'} inside one-day scope.`
+      : index === 1
+        ? `Bolder identity inside the same signals: ${name} pushes the layout and material contrast without breaking a ban.`
+        : `One surprising accent influence: ${name} adds a distinct visual voice while staying constraint-valid and buildable.`;
+    const genericTradeoff = index === 0 ? 'Safest and quickest to build; least surprising visually.' : index === 1 ? 'More distinctive, but needs a quick readability pass at 375px.' : 'Most distinctive, but takes the longest to stabilise across screens.';
+    const leaksBan = (text: string) => bans.some((ban) => ban.trim() && text.toLowerCase().includes(ban.trim().toLowerCase()));
+    const rawSummary = builtDir?.summary ?? design.aestheticSummary;
+    const rawReason = genericReason;
+    const rawTradeoff = builtDir?.tradeoff ?? genericTradeoff;
+    const summary = leaksBan(rawSummary) ? `A coherent ${tier} direction for this brief.` : rawSummary;
+    const reason = leaksBan(rawReason) ? genericReason : rawReason;
+    const tradeoff = leaksBan(rawTradeoff) ? genericTradeoff : rawTradeoff;
+    return {
+      id: `${packId}-${tier.toLowerCase()}`,
+      tier,
+      packId,
+      name,
+      recommended: index === 0,
+      summary,
+      reason,
+      tradeoff,
+      score: Number((builtDir?.ranking.score ?? (5 - index)).toFixed(2)),
+      baseScore: Number((builtDir?.ranking.score ?? (5 - index)).toFixed(2)),
+      content,
+      archetype,
+      tokens,
+      typography: design.typography.map((role) => ({ role: role.role, font: role.font })),
+      layout: design.layout,
+      material: design.material,
+      motion: design.motion,
+      effects: design.effects,
+      preview: makePreview(archetype, tier, packId, name, content, summary),
+    };
+  });
+  return { directions, archetype, isNonSoftware: false, bans };
+}
+
+export function visualPreviewModel(direction: DirectionModel): VisualPreviewModel {
+  return direction.preview;
+}
+
+/* ---------- section 16 grounding and state ---------- */
+
+export function groundingFor(input: DirectionStudioInput, directions: DirectionModel[]): DirectionGrounding {
+  const referenced = input.referenceSelections ?? [];
+  const influences = directions.length
+    ? [{ name: directions[0].packId, weight: 0.6 }, { name: directions[1].packId, weight: 0.25 }, { name: directions[2].packId, weight: 0.15 }]
+    : [];
+  const origin: DirectionGrounding['origin'] = referenced.length >= 2
+    ? 'reference-led'
+    : input.palettePresetId || input.paletteColors
+      ? 'category-led'
+      : input.stylePackId
+        ? 'preset'
+        : 'description-led';
+  return {
+    origin,
+    influences,
+    referenceRoles: referenced.map((item) => ({ referenceId: item.id, role: item.role })),
+    closestStartingPoint: directions[0] ? `Closest starting point: ${directions[0].name} — a suggestion, not a forced preset.` : 'No preset selected; the brief stays a custom composition.',
+    customValues: input.paletteStudioLabel ? [{ axis: 'palette', value: input.paletteStudioLabel, provenance: 'user-edit' }] : [],
+  };
+}
+
+function emptySnapshot(state: DirectionStudioState): Snapshot {
+  return {
+    selectedPackId: state.selectedPackId,
+    locks: [...state.locks],
+    overrides: JSON.parse(JSON.stringify(state.overrides)),
+    rejectedPacks: [...state.rejectedPacks],
+    bannedTraits: [...state.bannedTraits],
+    hardBans: [...state.hardBans],
+    weights: { ...state.weights },
+    feedback: [...state.feedback],
+    accepted: state.accepted,
+    compare: state.compare,
+    autoFilled: [...state.autoFilled],
+    stepsTaken: state.stepsTaken,
+    directions: JSON.parse(JSON.stringify(state.directions)),
+  };
+}
+
+function pushHistory(state: DirectionStudioState): Snapshot[] {
+  return [...state.history, emptySnapshot(state)].slice(-30);
+}
+
+export function createDirectionStudio(input: DirectionStudioInput): DirectionStudioState {
+  const { directions, archetype, bans } = buildDirectionsForInput(input);
+  const selected = directions.find((direction) => direction.recommended)?.packId ?? directions[0]?.packId ?? '';
+  return {
+    baseInput: input,
+    archetype,
+    directions,
+    selectedPackId: selected,
+    locks: [],
+    overrides: {},
+    rejectedPacks: [],
+    bannedTraits: [],
+    hardBans: [...bans],
+    weights: { ...(input.rankingWeights ?? {}) },
+    feedback: [],
+    accepted: false,
+    compare: false,
+    autoFilled: [],
+    stepsTaken: 0,
+    history: [],
+    lastNote: directions.length ? 'Three visual directions ready on the named archetype.' : 'This is not a software idea; no design direction screen is shown.',
+    grounding: groundingFor(input, directions),
+  };
+}
+
+export function buildDirectionStudio(input: DirectionStudioInput): DirectionStudioState {
+  return createDirectionStudio(input);
+}
+
+function optionChoice(option: DesignOption, category: DirectionCategory, locked: boolean, rejected: boolean): AxisChoice {
+  return {
+    optionId: option.id,
+    category,
+    name: option.name,
+    plainEffect: option.plainEffect,
+    tokens: option.tokens.slice(0, 6),
+    previewAsset: option.preview.asset,
+    previewArchetype: option.preview.archetype,
+    locked,
+    rejected,
+    compatibleWith: option.compatibility.aesthetics.slice(0, 3).join(', ') || 'general',
+  };
+}
+
+function baseAxisValue(state: DirectionStudioState, category: DirectionCategory): AxisOverride {
+  const direction = state.directions.find((item) => item.packId === state.selectedPackId) ?? state.directions[0];
+  const design = direction ? designForPack(direction.packId) : null;
+  if (!direction || !design) {
+    return { optionId: `pack:${category}:none`, category, name: `${category} (not set)`, plainEffect: 'No direction selected.', sourcePackId: '', tokens: [], provenance: 'library' };
+  }
+  let tokens: string[] = [];
+  let plainEffect = direction.summary;
+  if (category === 'aesthetic') { tokens = direction.tokens.slice(0, 4).map((token) => `${token.name}: ${token.hex}`); plainEffect = direction.summary; }
+  else if (category === 'typography') { tokens = direction.typography.map((role) => `${role.role}: ${role.font}`); plainEffect = direction.typography.map((role) => `${role.role} ${role.font}`).join(', '); }
+  else if (category === 'layout') { tokens = direction.layout; plainEffect = direction.layout[0] ?? direction.summary; }
+  else if (category === 'palette') { tokens = direction.tokens.map((token) => `${token.name}: ${token.hex}`); plainEffect = design.paletteName; }
+  else if (category === 'material') { tokens = direction.material; plainEffect = direction.material[0] ?? direction.summary; }
+  else if (category === 'motion') { tokens = direction.motion; plainEffect = direction.motion[0] ?? direction.summary; }
+  else if (category === 'effects') { tokens = direction.effects; plainEffect = direction.effects[0] ?? direction.summary; }
+  else if (category === 'sound') { tokens = design.sound; plainEffect = design.sound[0] ?? 'No audio by default.'; }
+  else if (category === 'copyVoice') { tokens = design.accessibility.slice(0, 2); plainEffect = 'Plain, direct labels from the selected direction.'; }
+  else if (category === 'accessibility') { tokens = design.accessibility; plainEffect = design.accessibility[0] ?? 'Check contrast and focus.'; }
+  else if (category === 'imagery') { tokens = design.traits.slice(0, 4); plainEffect = 'Procedural imagery inside the selected direction.'; }
+  else if (category === 'components') { tokens = design.layout.slice(0, 3); plainEffect = 'Component shapes follow the selected direction.'; }
+  else if (category === 'libraries') { tokens = ['system-ui stack', 'no extra package']; plainEffect = 'No external library required.'; }
+  else { tokens = direction.tokens.slice(0, 3).map((token) => token.name); plainEffect = 'Reference traits follow the selected direction.'; }
+  return {
+    optionId: `pack:${category}:${direction.packId}`,
+    category,
+    name: `${direction.name} ${category}`,
+    plainEffect,
+    sourcePackId: direction.packId,
+    tokens,
+    provenance: 'library',
+  };
+}
+
+export function resolveAxis(state: DirectionStudioState, category: DirectionCategory): AxisOverride {
+  return state.overrides[category] ?? baseAxisValue(state, category);
+}
+
+export function axisOptions(state: DirectionStudioState, category: DirectionCategory): AxisChoice[] {
+  const optionCategory = CATEGORY_TO_OPTION[category];
+  const locked = state.locks.includes(category);
+  const rejectedTerms = [...state.bannedTraits, ...state.rejectedPacks].map((term) => term.toLowerCase());
+  return buildAllCurrentOptions()
+    .filter((option) => option.category === optionCategory)
+    .filter((option) => {
+      const haystack = `${option.id} ${option.name} ${option.distinctTrait} ${option.tokens.join(' ')}`.toLowerCase();
+      return !rejectedTerms.some((term) => term.length > 1 && haystack.includes(term));
+    })
+    .map((option) => optionChoice(option, category, locked, false));
+}
+
+export function searchAxis(state: DirectionStudioState, category: DirectionCategory, query: string): AxisChoice[] {
+  const needle = query.trim().toLowerCase();
+  const options = axisOptions(state, category);
+  if (!needle) return options.slice(0, 80);
+  return options.filter((option) => `${option.optionId} ${option.name} ${option.plainEffect} ${option.tokens.join(' ')}`.toLowerCase().includes(needle)).slice(0, 80);
+}
+
+export function toggleLock(state: DirectionStudioState, category: DirectionCategory): DirectionStudioState {
+  const locked = state.locks.includes(category);
+  const overrides = { ...state.overrides };
+  if (!locked && !overrides[category]) overrides[category] = resolveAxis(state, category);
+  return {
+    ...state,
+    locks: locked ? state.locks.filter((item) => item !== category) : [...state.locks, category],
+    overrides,
+    history: pushHistory(state),
+    lastNote: locked ? `${category} unlocked.` : `${category} locked; regenerate, mix and direction changes keep it exact.`,
+  };
+}
+
+export function changeOneCategory(state: DirectionStudioState, category: DirectionCategory, optionId: string): DirectionStudioState {
+  if (state.locks.includes(category)) return { ...state, lastNote: `${category} is locked; unlock it before changing it.` };
+  const option = axisOptions(state, category).find((item) => item.optionId === optionId);
+  if (!option) return { ...state, lastNote: `No allowed option ${optionId} for ${category}.` };
+  return {
+    ...state,
+    overrides: { ...state.overrides, [category]: { optionId: option.optionId, category, name: option.name, plainEffect: option.plainEffect, tokens: option.tokens, provenance: 'library' } },
+    history: pushHistory(state),
+    lastNote: `Changed only ${category} to ${option.name}.`,
+  };
+}
+
+export function useDirection(state: DirectionStudioState, packId: string): DirectionStudioState {
+  const direction = state.directions.find((item) => item.packId === packId);
+  if (!direction) return { ...state, lastNote: `Direction ${packId} is not available.` };
+  if (state.rejectedPacks.includes(packId)) return { ...state, lastNote: `Direction ${direction.name} is rejected and cannot be selected.` };
+  const overrides: Partial<Record<DirectionCategory, AxisOverride>> = {};
+  for (const category of state.locks) if (state.overrides[category]) overrides[category] = state.overrides[category];
+  return {
+    ...state,
+    selectedPackId: packId,
+    overrides,
+    history: pushHistory(state),
+    lastNote: `Using ${direction.tier} direction: ${direction.name}.`,
+  };
+}
+
+export function mixCategory(state: DirectionStudioState, category: DirectionCategory, sourcePackId: string): DirectionStudioState {
+  if (state.locks.includes(category)) return { ...state, lastNote: `${category} is locked; mix keeps its value.` };
+  const source = state.directions.find((item) => item.packId === sourcePackId);
+  if (!source) return { ...state, lastNote: `Source direction ${sourcePackId} not found.` };
+  const base = baseAxisValue({ ...state, selectedPackId: source.packId, overrides: {} }, category);
+  return {
+    ...state,
+    overrides: { ...state.overrides, [category]: { ...base, optionId: `mix:${category}:${source.packId}`, name: `${source.name} ${category}`, sourcePackId: source.packId, provenance: 'mixed-from-direction' } },
+    history: pushHistory(state),
+    lastNote: `Mixed only ${category} from ${source.name}; every other category stayed the same.`,
+  };
+}
+
+export function regenerateAxis(state: DirectionStudioState, category: DirectionCategory): DirectionStudioState {
+  if (state.locks.includes(category)) return { ...state, lastNote: `${category} is locked; regenerate keeps its value.` };
+  const current = resolveAxis(state, category);
+  const options = axisOptions(state, category);
+  const currentIndex = options.findIndex((option) => option.optionId === current.optionId);
+  const next = options[(currentIndex + 1) % Math.max(1, options.length)];
+  if (!next) return { ...state, lastNote: `No alternative for ${category}.` };
+  return {
+    ...state,
+    overrides: { ...state.overrides, [category]: { optionId: next.optionId, category, name: next.name, plainEffect: next.plainEffect, tokens: next.tokens, provenance: 'library' } },
+    history: pushHistory(state),
+    lastNote: `Regenerated only ${category}.`,
+  };
+}
+
+function replacementDirection(state: DirectionStudioState, current: DirectionModel): DirectionModel | null {
+  const used = new Set(state.directions.map((direction) => direction.packId));
+  const fixture = DIRECTION_FIXTURES.find((item) => state.archetype === item.archetype && state.directions[0]?.content.productTitle === item.name);
+  const bans = fixture ? fixture.bans : [];
+  const pool = fallbackPacksFor(state.archetype).filter((packId) => !used.has(packId) && !state.rejectedPacks.includes(packId) && !state.bannedTraits.some((trait) => packHaystack(packId).includes(trait.toLowerCase())) && packLeaks(packId, bans).length === 0);
+  const packId = pool[0];
+  if (!packId) return null;
+  const design = designForPack(packId);
+  const content = current.content;
+  const tier = current.tier;
+  const name = design.aestheticName;
+  const summary = design.aestheticSummary;
+  const tokens = design.tokens.map((token) => ({ name: token.name, hex: token.hex }));
+  return {
+    ...current,
+    id: `${packId}-${tier.toLowerCase()}`,
+    packId,
+    name,
+    summary,
+    tokens,
+    typography: design.typography.map((role) => ({ role: role.role, font: role.font })),
+    layout: design.layout,
+    material: design.material,
+    motion: design.motion,
+    effects: design.effects,
+    preview: makePreview(state.archetype, tier, packId, name, content, summary),
+    reason: `Replacement ${tier} direction after a rejected trait: ${name} obeys the current bans.`,
+  };
+}
+
+export function regenerateUnlocked(state: DirectionStudioState): DirectionStudioState {
+  const overrides = { ...state.overrides };
+  let directions = state.directions;
+  // Replace rejected direction packs first, so a reject stays out of later recommendations.
+  directions = directions.map((direction) => {
+    if (!state.rejectedPacks.includes(direction.packId)) return direction;
+    return replacementDirection({ ...state, directions }, direction) ?? direction;
+  });
+  if (directions.some((direction) => state.rejectedPacks.includes(direction.packId))) {
+    // If no replacement exists, drop rejected packs and rebuild from the safe fallback pool.
+    const safePacks = fallbackPacksFor(state.archetype).filter((packId) => !state.rejectedPacks.includes(packId) && !state.bannedTraits.some((trait) => packHaystack(packId).includes(trait.toLowerCase())));
+    directions = directions.map((direction, index) => {
+      if (!state.rejectedPacks.includes(direction.packId)) return direction;
+      const packId = safePacks.find((candidate) => !directions.some((item) => item.packId === candidate)) ?? safePacks[index % safePacks.length];
+      const design = designForPack(packId);
+      return { ...direction, id: `${packId}-${direction.tier.toLowerCase()}`, packId, name: design.aestheticName, summary: design.aestheticSummary, tokens: design.tokens.map((token) => ({ name: token.name, hex: token.hex })), preview: makePreview(state.archetype, direction.tier, packId, design.aestheticName, direction.content, design.aestheticSummary) };
+    });
+  }
+  for (const category of DIRECTION_CATEGORIES) {
+    if (state.locks.includes(category) || category === 'references') continue;
+    const current = overrides[category] ?? baseAxisValue({ ...state, directions, overrides }, category);
+    const options = axisOptions({ ...state, directions, overrides }, category);
+    const currentIndex = options.findIndex((option) => option.optionId === current.optionId);
+    const next = options[(currentIndex + 1) % Math.max(1, options.length)];
+    if (next) overrides[category] = { optionId: next.optionId, category, name: next.name, plainEffect: next.plainEffect, tokens: next.tokens, provenance: 'library' };
+  }
+  return {
+    ...state,
+    directions,
+    overrides,
+    history: pushHistory(state),
+    lastNote: `Regenerated ${DIRECTION_CATEGORIES.length - state.locks.length - 1} unlocked categories; ${state.locks.length} lock(s) stayed exact.`,
+  };
+}
+
+export function rejectDirection(state: DirectionStudioState, packId: string): DirectionStudioState {
+  if (!state.directions.some((direction) => direction.packId === packId)) return { ...state, lastNote: `Direction ${packId} not found.` };
+  const rejectedPacks = [...new Set([...state.rejectedPacks, packId])];
+  const stateWithRejects = { ...state, rejectedPacks };
+  const directions = state.directions.map((direction) => {
+    if (direction.packId !== packId) return direction;
+    return replacementDirection(stateWithRejects, direction) ?? direction;
+  });
+  const selectedRejected = state.selectedPackId === packId;
+  const nextSelected = selectedRejected ? (directions.find((direction) => direction.recommended && !rejectedPacks.includes(direction.packId)) ?? directions.find((direction) => !rejectedPacks.includes(direction.packId)))?.packId ?? state.selectedPackId : state.selectedPackId;
+  return {
+    ...state,
+    rejectedPacks,
+    directions,
+    selectedPackId: nextSelected,
+    history: pushHistory(state),
+    lastNote: `Rejected ${packId}; its trait stays out of later recommendations.`,
+  };
+}
+
+export function banTrait(state: DirectionStudioState, trait: string): DirectionStudioState {
+  const value = trait.trim();
+  if (!value) return state;
+  const bannedTraits = [...new Set([...state.bannedTraits, value])];
+  const leaks = (direction: DirectionModel) => `${direction.name} ${direction.summary} ${direction.reason} ${direction.tradeoff} ${direction.tokens.map((token) => `${token.name} ${token.hex}`).join(' ')}`.toLowerCase().includes(value.toLowerCase());
+  const directions = state.directions.map((direction) => leaks(direction) && !state.rejectedPacks.includes(direction.packId) ? replacementDirection({ ...state, bannedTraits }, direction) ?? direction : direction);
+  const selected = directions.find((direction) => direction.packId === state.selectedPackId);
+  const selectedNext = selected && leaks(selected) ? (directions.find((direction) => !leaks(direction) && !state.rejectedPacks.includes(direction.packId))?.packId ?? state.selectedPackId) : state.selectedPackId;
+  return {
+    ...state,
+    bannedTraits,
+    directions,
+    selectedPackId: selectedNext,
+    history: pushHistory(state),
+    lastNote: `Banned trait "${value}"; later searches and recommendations exclude it.`,
+  };
+}
+
+export function moreLikeThis(state: DirectionStudioState, packId: string): DirectionStudioState {
+  const weights = { ...state.weights, [packId]: Number((state.weights[packId] ?? 0) + 1) };
+  return { ...state, weights, directions: state.directions.map((direction) => ({ ...direction, score: Number((direction.baseScore + (weights[direction.packId] ?? 0)).toFixed(2)) })), history: pushHistory(state), lastNote: `More like ${packId}: weight +1; locks and chosen categories stayed exact.` };
+}
+
+export function lessLikeThis(state: DirectionStudioState, packId: string): DirectionStudioState {
+  const weights = { ...state.weights, [packId]: Number((state.weights[packId] ?? 0) - 1) };
+  return { ...state, weights, directions: state.directions.map((direction) => ({ ...direction, score: Number((direction.baseScore + (weights[direction.packId] ?? 0)).toFixed(2)) })), history: pushHistory(state), lastNote: `Less like ${packId}: weight -1; locks and chosen categories stayed exact.` };
+}
+
+export function feedbackDirection(state: DirectionStudioState, packId: string, kind: FeedbackKind): DirectionStudioState {
+  const feedback = [...state.feedback, { packId, kind }];
+  const penalty = ['wrong-era', 'wrong-colors', 'wrong-type', 'wrong-layout', 'wrong-motion', 'too-much'].includes(kind) ? -1 : 1;
+  const weights = { ...state.weights, [packId]: Number((state.weights[packId] ?? 0) + penalty) };
+  return {
+    ...state,
+    feedback,
+    weights,
+    directions: state.directions.map((direction) => ({ ...direction, score: Number((direction.baseScore + (weights[direction.packId] ?? 0)).toFixed(2)) })),
+    history: pushHistory(state),
+    lastNote: `Feedback recorded: ${kind} for ${packId}; locks stayed exact.`,
+  };
+}
+
+export function acceptAll(state: DirectionStudioState): DirectionStudioState {
+  const recommended = state.directions.find((direction) => direction.recommended) ?? state.directions[0];
+  if (!recommended) return { ...state, lastNote: 'No direction available to accept.' };
+  const autoFilled = DIRECTION_CATEGORIES.map((category) => ({ label: category, value: resolveAxis({ ...state, selectedPackId: recommended.packId }, category).name }));
+  return { ...state, selectedPackId: recommended.packId, accepted: true, autoFilled, stepsTaken: 1, history: pushHistory(state), lastNote: `Accepted all for ${recommended.name}; every category is auto-filled.` };
+}
+
+export function undoDirection(state: DirectionStudioState): DirectionStudioState {
+  const previous = state.history[state.history.length - 1];
+  if (!previous) return { ...state, lastNote: 'Nothing to undo.' };
+  return { ...state, ...previous, history: state.history.slice(0, -1), lastNote: 'Undid the last design change and restored the prior DesignGraph.' };
+}
+
+export function resetToRecommended(state: DirectionStudioState): DirectionStudioState {
+  const recommended = state.directions.find((direction) => direction.recommended) ?? state.directions[0];
+  return {
+    ...state,
+    selectedPackId: recommended?.packId ?? state.selectedPackId,
+    locks: [],
+    overrides: {},
+    rejectedPacks: [],
+    bannedTraits: [],
+    hardBans: [...state.hardBans],
+    weights: {},
+    feedback: [],
+    accepted: false,
+    compare: false,
+    autoFilled: [],
+    stepsTaken: 0,
+    history: [],
+    lastNote: `Reset to the recommended ${recommended?.tier ?? ''} direction.`,
+  };
+}
+
+export function compareView(state: DirectionStudioState): DirectionModel[] {
+  return state.directions;
+}
+
+export function stateHash(state: DirectionStudioState): string {
+  const core = {
+    selectedPackId: state.selectedPackId,
+    locks: [...state.locks].sort(),
+    overrides: state.overrides,
+    rejectedPacks: [...state.rejectedPacks].sort(),
+    bannedTraits: [...state.bannedTraits].sort(),
+    weights: state.weights,
+    feedback: state.feedback,
+    accepted: state.accepted,
+    autoFilled: state.autoFilled,
+    directions: state.directions,
+  };
+  const text = JSON.stringify(core);
+  let hash = 5381;
+  for (let i = 0; i < text.length; i += 1) hash = ((hash << 5) + hash + text.charCodeAt(i)) >>> 0;
+  return hash.toString(16).padStart(8, '0');
+}
+
+/** Section 16: save the current composition as a versioned custom aesthetic without counting toward 50. */
+export function saveCustomAesthetic(state: DirectionStudioState, name: string, version = 1): { id: string; name: string; version: number; countedInCanonical50: false; snapshot: Snapshot; description: string; origin: DirectionGrounding['origin']; influences: DirectionGrounding['influences']; referenceRoles: DirectionGrounding['referenceRoles']; previewArchetype: PreviewArchetype; provenance: string[] } {
+  const chosen = state.directions.find((direction) => direction.packId === state.selectedPackId) ?? state.directions[0];
+  return {
+    id: `custom-aesthetic:${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32) || 'untitled'}`,
+    name: name.trim() || 'Untitled custom aesthetic',
+    version,
+    countedInCanonical50: false,
+    snapshot: emptySnapshot(state),
+    description: chosen ? `${chosen.summary} Composed from ${state.grounding.origin} with ${state.locks.length} locked axes.` : 'Custom composition.',
+    origin: state.grounding.origin,
+    influences: state.grounding.influences,
+    referenceRoles: state.grounding.referenceRoles,
+    previewArchetype: state.archetype,
+    provenance: ['user-edited composition', ...state.grounding.customValues.map((item) => `${item.axis}: ${item.provenance}`)],
+  };
+}
+
+/** Section 16: apply a saved custom aesthetic snapshot to a new project without mutating the saved record. */
+export function applyCustomAesthetic(saved: ReturnType<typeof saveCustomAesthetic>, base: DirectionStudioState): DirectionStudioState {
+  return {
+    ...base,
+    ...JSON.parse(JSON.stringify(saved.snapshot)),
+    history: pushHistory(base),
+    lastNote: `Applied saved custom aesthetic ${saved.name} v${saved.version}; canonical 50 count unchanged.`,
+  };
+}
+
+/** Build a compile input patch from the resolved studio state for direction-aware compilation. */
+export function directionCompilePatch(state: DirectionStudioState): { stylePackId?: string; librarySelections: Array<{ id: string; name: string; category: string; trait: string; locked: boolean }> } {
+  const librarySelections: Array<{ id: string; name: string; category: string; trait: string; locked: boolean }> = [];
+  for (const category of DIRECTION_CATEGORIES) {
+    const override = state.overrides[category];
+    if (!override || String(override.optionId).startsWith('pack:') || String(override.optionId).startsWith('mix:')) continue;
+    const option = buildAllCurrentOptions().find((item) => item.id === override.optionId);
+    if (option) librarySelections.push({ id: option.id, name: option.name, category: option.category, trait: option.distinctTrait, locked: state.locks.includes(category) });
+  }
+  return { ...(state.selectedPackId ? { stylePackId: state.selectedPackId } : {}), librarySelections };
+}

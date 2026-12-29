@@ -30,6 +30,7 @@ export interface DirectionRankingReason {
     leaked: string[];
   };
   weightChanges: Array<{ trait: string; delta: number }>;
+  weightSummary?: string;
   score: number;
   runnerUp: DirectionRunnerUp | null;
   summary: string;
@@ -300,12 +301,13 @@ export function buildDirections(graph: VortexGraph): { directions: DesignDirecti
     const leaked = leaksFor(direction.stylePackId);
     const weightsText = own.weightChanges.length
       ? own.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ')
-      : 'none (library ranker weights are local and not passed to Gate 2)';
+      : 'none (More/Less weights are passed to Gate 2 INFERENCE.json when set)';
     direction.ranking = {
       signals,
       traitsMatched: own.traitsMatched,
       banFiltering: { terms: allBans, applied: allBans.length > 0, excluded: blocked, leaked },
       weightChanges: own.weightChanges,
+      weightSummary: own.weightChanges.length ? own.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none (More/Less weights are passed to Gate 2 INFERENCE.json when set)',
       score: own.score,
       runnerUp,
       summary: `${direction.name} matches traits ${own.traitsMatched.slice(0, 4).join(', ')}. Signals: ${signals.slice(0, 3).join('; ')}. Ban filtering: [${allBans.join(', ') || 'none'}] removed ${blocked.length} pack(s) · leaked ${leaked.length}. More / Less weights: ${weightsText}. Score: ${own.score}. Runner-up: ${runnerUp ? runnerUp.difference : 'none'}`,

@@ -1,0 +1,123 @@
+{
+  "oracle": "design-library-slice5",
+  "passed": 23,
+  "total": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "7 acceptance fixtures each give Safe/Bold/Wild visual previews on their named archetype",
+      "pass": true,
+      "detail": "[\"pixel-learning-game:pixel-16bit/bright-playful/editorial-paper\",\"mario-description:pixel-16bit/bright-playful/editorial-paper\",\"red-black-beige-music-app:red-black-beige/minimal-utility/analog-hardware\",\"analog-synth-tool:analog-hardware/minimal-utility/editorial-paper\",\"calm-booking:minimal-utility/handmade/bright-playful\",\"finance-terminal:brutalist/minimal-utility/editorial-paper\",\"children-learning:bright-playful/minimal-utility/editorial-paper\"]"
+    },
+    {
+      "name": "6 named product archetypes are reused across the fixtures (not one booking mock)",
+      "pass": true,
+      "detail": "game-quest-map, music-library-player, analog-synth-tool, booking-flow, finance-dashboard, children-learning"
+    },
+    {
+      "name": "lock survives regenerate unlocked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mix changes only the selected category",
+      "pass": true,
+      "detail": "{\"optionId\":\"mix:effects:handmade\",\"category\":\"effects\",\"name\":\"Handmade craft paper effects\",\"plainEffect\":\"One torn-paper divider and one teal stamp at most per screen; paper grain and hard offset shadows are the only texture.\",\"sourcePackId\":\"handmade\",\"tokens\":[\"One torn-paper divider and one teal stamp at most per screen; paper grain and hard offset shadows are the only texture.\"],\"provenance\":\"mixed-from-direction\"}"
+    },
+    {
+      "name": "reject removes the trait/pack from later recommendations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "more/less reranks weights without resetting locked choices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong-era/colours/type/layout/motion feedback is recorded and changes direction state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "undo restores the prior DesignGraph snapshot",
+      "pass": true,
+      "detail": "adabc765 vs adabc765"
+    },
+    {
+      "name": "reset returns to the recommended direction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "accept-all auto-fills every category and goes to plan compile patch",
+      "pass": true,
+      "detail": "14 categories"
+    },
+    {
+      "name": "change one category changes only that category",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "save as custom aesthetic is versioned and not counted in canonical 50",
+      "pass": true,
+      "detail": "Oracle custom v1 -> v2"
+    },
+    {
+      "name": "direction cards do not repeat a Why recommended paragraph",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "UI never says choose your aesthetic; section 16 starting point and custom-save copy present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Gate 2 weight label matches the real R2-04 weight flow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shared signals moved above the three cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all 16 controls and 7 feedback kinds are present in the UI source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Slice 5 fail-first log exists and records the behavioral pre-check failures",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "committed Playwright direction-flow DOM contract exists",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "browser evidence recorded 18 screenshots with no horizontal overflow and 0 page errors",
+      "pass": true,
+      "detail": "18 shots; errors 0"
+    },
+    {
+      "name": "all 18 screenshot files exist, are PNG, match 1440x900 or 375x812, and hashes match",
+      "pass": true,
+      "detail": "01-dump-entry:1440x900, 02-signal-readback:1440x900, 03-three-directions:1440x900, 04-compare-view:1440x900, 05-change-category-search:1440x900, 06-mix-result:1440x900, 07-lock-reject:1440x900, 08-more-less:1440x900, 09-accept-all-plan:1440x900, 01-dump-entry:375x812, 02-signal-readback:375x812, 03-three-directions:375x812, 04-compare-view:375x812, 05-change-category-search:375x812, 06-mix-result:375x812, 07-lock-reject:375x812, 08-more-less:375x812, 09-accept-all-plan:375x812"
+    },
+    {
+      "name": "screenshot hashes are unique (18/18) and cover all 9 required states at both sizes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop 1440x900 screenshots are ordered before mobile 375x812",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

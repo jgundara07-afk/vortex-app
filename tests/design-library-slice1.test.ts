@@ -81,8 +81,8 @@ describe('Slice 1: count manifest generated from data', () => {
       references: 236,
       typography: 40,
       layouts: 30,
-      components: 0,
-      imagery: 0,
+      components: 60,
+      imagery: 30,
       materials: 40,
       motion: 35,
       effects: 30,
@@ -92,9 +92,9 @@ describe('Slice 1: count manifest generated from data', () => {
       libraries: 25,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.currentTotal).toBe(638);
-    expect(manifest.summary.qualityGatedTotal).toBe(589);
-    expect(manifest.summary.integratedTotal).toBe(589);
+    expect(manifest.summary.currentTotal).toBe(728);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
+    expect(manifest.summary.integratedTotal).toBe(679);
     const refs = manifest.categories.find((c) => c.id === 'references')!;
     expect(refs.currentBreakdown.textFixtures).toBe(36);
     expect(refs.currentBreakdown.imageBacked).toBe(200);
@@ -112,16 +112,16 @@ describe('Slice 1: count manifest generated from data', () => {
     }
   });
 
-  it('fails in completion mode below the pilot denominator and names the failures', () => {
+  it('passes in completion mode only after Slice 6 reaches 679/679 quality-gated', () => {
     const manifest = buildCountManifest({ completionMode: true });
     expect(manifest.mode).toBe('completion');
-    expect(manifest.completionMode.pass).toBe(false);
-    expect(manifest.completionMode.failures.length).toBe(5);
-    expect(manifest.completionMode.failures.join(' ')).toMatch(/components: 0.*60/i);
-    expect(manifest.completionMode.failures.join(' ')).not.toMatch(/references/i);
-    expect(manifest.completionMode.failures.join(' ')).not.toMatch(/palettes:/i);
-    expect(manifest.completionMode.failures.join(' ')).not.toMatch(/aesthetics: 50 current of 50/i);
-    expect(manifest.completionMode.failures.join(' ')).toMatch(/679/);
+    expect(manifest.completionMode.pass).toBe(true);
+    expect(manifest.completionMode.failures).toEqual(['pilot denominator is 679; completion requires 679 quality-gated options']);
+    expect(manifest.summary.pilotTotal).toBe(679);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
+    expect(manifest.categories.every((category) => category.completionModePass)).toBe(true);
+    expect(manifest.categories.find((category) => category.id === 'components')!.qualityGated).toBe(60);
+    expect(manifest.categories.find((category) => category.id === 'imagery')!.qualityGated).toBe(30);
   });
 
   it('checked-in count manifest equals the generated data, with no duplicate ids or near duplicates', () => {
@@ -131,7 +131,7 @@ describe('Slice 1: count manifest generated from data', () => {
     expect(generated.duplicateIds).toEqual([]);
     expect(generated.nearDuplicateFailures).toEqual([]);
     const options = buildCurrentOptions();
-    expect(options).toHaveLength(638);
+    expect(options).toHaveLength(728);
     expect(new Set(options.map((o) => o.id)).size).toBe(options.length);
   });
 });

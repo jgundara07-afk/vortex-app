@@ -7,7 +7,7 @@ PASS every record carries source, date, rights class, exportability, licence, tr
 PASS unknown/commercial rights never exportable
 PASS roles cover base, accent, colour-only, layout-only, type-only
 PASS manifest references 200/200 quality-gated and image-backed — current 236, qualityGated 200, breakdown {"textFixtures":36,"imageBacked":200,"exportable":200,"inspirationOnly":0,"legacyDisconnected":71,"integrated":200}
-PASS manifest pilot total stays 679 and summary totals 638 current / 589 quality-gated after Slice 4 palettes — {"pilotTotal":679,"currentTotal":638,"qualityGatedTotal":589,"integratedTotal":589,"completionModePass":false}
+PASS manifest pilot total stays 679 and summary totals 728 current / 679 quality-gated after Slice 6 — {"pilotTotal":679,"currentTotal":728,"qualityGatedTotal":679,"integratedTotal":679,"completionModePass":true}
 PASS checked-in count-manifest equals generated manifest
 PASS legacy audit 87 = 71 library + 16 taste, 0 passed / 87 failed — passed 0 / failed 87
 PASS every failed legacy entry names a blocker
@@ -16,7 +16,7 @@ PASS rule-deletion probe fails: editorial columns grid — Editorial columns gri
 PASS rule-deletion probe fails: pixel 8px background-size — Pixel 8px grid: selector ".dl-ae--pixel" is missing required declaration "background-size: 8px 8px"
 PASS rule-deletion probe fails: brutalist zero radius — Brutalist zero radius: selector ".dl-ae--brutalist" is missing required declaration "border-radius: 0"
 PASS ranker duplicate summary paragraph removed
-PASS Gate 2 weight label reads none and does not imply weights considered
+PASS Gate 2 weight label matches R2-04: none until set, then weights pass to Gate 2 INFERENCE.json
 PASS pack contains 7 required files and base hash equals record imageHash
 PASS no-vision pack carries degraded token-only label and vision unavailable rule
 PASS inspiration-only image does not leak into pack files but trait instructions stay

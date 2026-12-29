@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-29T00:17:00.803Z",
+  "runner": "preview_playwright live browser",
+  "pageErrors": [],
+  "screenshots": [
+    {
+      "name": "pro-axes",
+      "file": "docs/design-library/screenshots/slice6/pro-axes-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 157393,
+      "sha256": "9d4b1f594bf3019f8692cac1464354e8d2e6d8a4b218c97ca4b0684eadbaaa84",
+      "overflow": false
+    },
+    {
+      "name": "pro-axes",
+      "file": "docs/design-library/screenshots/slice6/pro-axes-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 57148,
+      "sha256": "859dd0125a56020163b22a47b7cfbfe6f6e4631f2bc01a35c6c86b35f89ad491",
+      "overflow": false
+    }
+  ],
+  "uniqueHashes": 2,
+  "probe": {
+    "lookUrl": "?screen=look&demo=1&idea=a calm booking app for a barber shop with open times",
+    "axes": 14,
+    "beforeName": "Button Primary · components:button-primary · default",
+    "searchModalOptions": 1,
+    "afterName": "Modal Dialog · components:modal-dialog · edited",
+    "locked": "Modal Dialog · components:modal-dialog · edited · locked",
+    "mobileOverflow": {
+      "sw": 360,
+      "iw": 375
+    },
+    "conflict": {
+      "aesthetic": "Pixel Arcade",
+      "material": "Frosted Glass",
+      "warning": "Pixel geometry clashes with glass material",
+      "repair": "Replace material with Flat Matte; the locked axis is preserved.",
+      "warningsBefore": 1,
+      "warningsAfter": 0,
+      "status": "Repaired \"Pixel geometry clashes with glass material\" by setting material to Flat Matte."
+    }
+  }
+}

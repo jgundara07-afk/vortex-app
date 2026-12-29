@@ -59,7 +59,7 @@ check('roles cover base, accent, colour-only, layout-only, type-only', requiredR
 const manifest = buildCountManifest();
 const refs = manifest.categories.find((category) => category.id === 'references');
 check('manifest references 200/200 quality-gated and image-backed', refs && refs.qualityGated === 200 && refs.currentBreakdown.imageBacked === 200 && refs.currentBreakdown.exportable + refs.currentBreakdown.inspirationOnly === 200, `current ${refs?.current}, qualityGated ${refs?.qualityGated}, breakdown ${JSON.stringify(refs?.currentBreakdown)}`);
-check('manifest pilot total stays 679 and summary totals 638 current / 589 quality-gated after Slice 4 palettes', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 638 && manifest.summary.qualityGatedTotal === 589, JSON.stringify(manifest.summary));
+check('manifest pilot total stays 679 and summary totals 728 current / 679 quality-gated after Slice 6', manifest.summary.pilotTotal === 679 && manifest.summary.currentTotal === 728 && manifest.summary.qualityGatedTotal === 679, JSON.stringify(manifest.summary));
 const onDiskManifest = JSON.parse(readFileSync(join(root, 'docs/design-library/count-manifest.json'), 'utf8'));
 check('checked-in count-manifest equals generated manifest', JSON.stringify(onDiskManifest) === JSON.stringify(manifest));
 
@@ -85,7 +85,7 @@ for (const [name, mutated, expected] of probes) {
 const panelSource = readFileSync(join(root, 'src/v2/DesignLibraryPanel.tsx'), 'utf8');
 const appSource = readFileSync(join(root, 'src/v2/Slice2App.tsx'), 'utf8');
 check('ranker duplicate summary paragraph removed', !panelSource.includes('data-rank-summary'));
-check('Gate 2 weight label reads none and does not imply weights considered', panelSource.includes('not passed to Gate 2') && appSource.includes('none (library ranker weights are local and not passed to Gate 2)'));
+check('Gate 2 weight label matches R2-04: none until set, then weights pass to Gate 2 INFERENCE.json', !panelSource.includes('not passed to Gate 2') && !appSource.includes('not passed to Gate 2') && (appSource.includes('none (More/Less weights pass to Gate 2 when set)') || readFileSync(join(root, 'src/compiler/directions.ts'), 'utf8').includes('More/Less weights are passed to Gate 2 INFERENCE.json when set')));
 
 // 6. Reference pack export on disk and inspiration-only exclusion.
 const packInput = {

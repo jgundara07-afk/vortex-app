@@ -119,7 +119,7 @@ function hexToRgb(hex: string): [number, number, number] {
   const h = normalizeHex(hex)?.slice(1) ?? '000000';
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
-function rgbToHex(r: number, g: number, b: number): string {
+export function rgbToHex(r: number, g: number, b: number): string {
   const to = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0').toUpperCase();
   return `#${to(r)}${to(g)}${to(b)}`;
 }
@@ -134,12 +134,12 @@ export function mixHex(a: string, b: string, ratio: number): string {
   const A = hexToRgb(a); const B = hexToRgb(b);
   return rgbToHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t);
 }
-function luminance(hex: string): number {
+export function relativeLuminance(hex: string): number {
   const channels = hexToRgb(hex).map((v) => { const n = v / 255; return n <= 0.03928 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; });
   return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
 }
 export function contrastRatio(a: string, b: string): number {
-  const la = luminance(a); const lb = luminance(b);
+  const la = relativeLuminance(a); const lb = relativeLuminance(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 function hslOf(hex: string): [number, number, number] {
@@ -162,9 +162,10 @@ function fromHsl(h: number, s: number, l: number): string {
   return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
 }
 function saturationOf(hex: string): number { return hslOf(hex)[1]; }
+export function colorSaturation(hex: string): number { return saturationOf(hex); }
 function adjustForContrast(fg: string, bg: string, min: number): string {
   if (contrastRatio(fg, bg) >= min) return fg;
-  const targets = luminance(bg) > 0.45 ? ['#000000', '#FFFFFF'] : ['#FFFFFF', '#000000'];
+  const targets = relativeLuminance(bg) > 0.45 ? ['#000000', '#FFFFFF'] : ['#FFFFFF', '#000000'];
   let best = fg; let bestRatio = contrastRatio(fg, bg);
   for (const target of targets) {
     for (let step = 1; step <= 100; step += 1) {
@@ -314,9 +315,9 @@ function deriveFromAnchors(anchors: Partial<PaletteColors>, fallback: PaletteCol
   if (hasGround && !hasInk) {
     colors.ink = contrastRatio('#151515', colors.ground) >= contrastRatio('#FAFAF7', colors.ground) ? '#151515' : '#FAFAF7';
   }
-  if (hasGround && !anchors.surface) colors.surface = luminance(colors.ground) > 0.45 ? mixHex(colors.ground, '#FFFFFF', 0.55) : mixHex(colors.ground, '#FFFFFF', 0.07);
+  if (hasGround && !anchors.surface) colors.surface = relativeLuminance(colors.ground) > 0.45 ? mixHex(colors.ground, '#FFFFFF', 0.55) : mixHex(colors.ground, '#FFFFFF', 0.07);
   if ((hasGround || hasInk) && !anchors.soft) colors.soft = adjustForContrast(mixHex(colors.ink, colors.ground, 0.4), colors.surface, 4.6);
-  if ((hasGround || hasInk) && !anchors.line) colors.line = luminance(colors.ground) > 0.45 ? mixHex(colors.ground, colors.ink, 0.18) : mixHex(colors.ground, colors.ink, 0.22);
+  if ((hasGround || hasInk) && !anchors.line) colors.line = relativeLuminance(colors.ground) > 0.45 ? mixHex(colors.ground, colors.ink, 0.18) : mixHex(colors.ground, colors.ink, 0.22);
   return colors;
 }
 
@@ -376,7 +377,7 @@ export function describePaletteText(text: string, baseColors: PaletteColors = PA
     if (consumed.some(([s, e]) => start < e && end > s)) continue;
     consumed.push([start, end]);
     words.push(label);
-    const light = luminance(hex) > 0.45;
+    const light = relativeLuminance(hex) > 0.45;
     if (light && !ground) ground = hex;
     if (!light && !ink && /^(black|charcoal|grey)$/i.test(label)) ink = hex;
     else if (!accent && !/^(paper|cream|ivory|sand|white)$/i.test(label)) accent = hex;
@@ -415,7 +416,7 @@ export function extractPalette(pixels: number[], imageName = 'supplied image', b
   const rest = clusters.slice(1);
   const accent = [...rest].sort((a, b) => saturationOf(b.hex) - saturationOf(a.hex) || b.n - a.n)[0]?.hex;
   const ink = [...clusters].sort((a, b) => contrastRatio(b.hex, ground) - contrastRatio(a.hex, ground))[0]?.hex ?? '#151515';
-  const surface = rest.find((c) => c.hex !== accent && contrastRatio(c.hex, ground) < 2.2)?.hex ?? (luminance(ground) > 0.45 ? mixHex(ground, '#FFFFFF', 0.55) : mixHex(ground, '#FFFFFF', 0.07));
+  const surface = rest.find((c) => c.hex !== accent && contrastRatio(c.hex, ground) < 2.2)?.hex ?? (relativeLuminance(ground) > 0.45 ? mixHex(ground, '#FFFFFF', 0.55) : mixHex(ground, '#FFFFFF', 0.07));
   const anchors: Partial<PaletteColors> = { ground, ink, surface, ...(accent && accent !== ground ? { accent } : {}) };
   const colors = deriveFromAnchors(anchors, baseColors);
   // Choose ink with enough contrast without locking the derived roles; extracted raw anchors stay exact.

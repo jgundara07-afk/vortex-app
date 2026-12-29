@@ -50,9 +50,9 @@
       "detail": "current 236, qualityGated 200, breakdown {\"textFixtures\":36,\"imageBacked\":200,\"exportable\":200,\"inspirationOnly\":0,\"legacyDisconnected\":71,\"integrated\":200}"
     },
     {
-      "name": "manifest pilot total stays 679 and summary totals 638 current / 589 quality-gated after Slice 4 palettes",
+      "name": "manifest pilot total stays 679 and summary totals 728 current / 679 quality-gated after Slice 6",
       "pass": true,
-      "detail": "{\"pilotTotal\":679,\"currentTotal\":638,\"qualityGatedTotal\":589,\"integratedTotal\":589,\"completionModePass\":false}"
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":679,\"integratedTotal\":679,\"completionModePass\":true}"
     },
     {
       "name": "checked-in count-manifest equals generated manifest",
@@ -95,7 +95,7 @@
       "detail": ""
     },
     {
-      "name": "Gate 2 weight label reads none and does not imply weights considered",
+      "name": "Gate 2 weight label matches R2-04: none until set, then weights pass to Gate 2 INFERENCE.json",
       "pass": true,
       "detail": ""
     },

@@ -1,0 +1,9 @@
+Slice 6 fail-first log (honest scope)
+======================================
+Base tree: commit 997b52f (clean before Slice 5/6 work).
+Pre-implementation evidence checked on the base tree:
+- count-manifest at 997b52f: current 638, qualityGated 589/679, components 0/60, imagery 0/30 -> FAIL for Slice 6 D2-07 (60 components, 30 imagery).
+- Pro axes: no editable Pro panel existed (src/v2/ProAxesPanel.tsx absent) and compiler libraryCompile only applied locked options found by findOption (Slice 2 only), so palette/reference/aesthetic/component/imagery Pro picks were reported unsupported -> FAIL for D2-10.
+- Golden briefs and Jatin tattoo studio fixture did not exist; no compiler agreement test for all 14 axes/tokens/reference pack -> FAIL for D2-12.
+- Five creation paths / custom aesthetic versioning / 7 acceptance fixtures did not exist -> FAIL for D2-03/D2-04/D2-05.
+Disclosed limit: the Slice 6 test files were added and passed after the core modules landed; a clean run of those exact test files on the base tree was not recorded (module-load failure only would have been shown). This is not claimed as full behavioral fail-first. Slice 5 has the separate behavioral pre-check in fail-first-slice5.txt (6 FAILs). R2-01 and S2-21 remain PARTIAL.

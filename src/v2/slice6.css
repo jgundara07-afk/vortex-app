@@ -1,0 +1,29 @@
+/* Slice 6 Pro axis editor */
+.s6-pro { display: grid; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid #3d3a4f; border-radius: 12px; background: #171622; color: #f2ede5; min-width: 0; }
+.s6-pro * { min-width: 0; }
+.s6-pro h3, .s6-pro p { color: #f2ede5; overflow-wrap: anywhere; }
+.s6-pro__axes { display: flex; flex-wrap: wrap; gap: 5px; }
+.s6-chip { padding: 5px 8px; border: 1px solid #4b4760; border-radius: 999px; background: #211f30; color: #ece6dc; font: inherit; font-size: 11px; cursor: pointer; }
+.s6-chip.is-on { background: #b9a7ff; color: #17131f; border-color: #b9a7ff; font-weight: 700; }
+.s6-chip.is-edited::after { content: ' •'; }
+.s6-pro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.s6-pro__preview { display: grid; gap: 7px; padding: 10px; overflow: hidden; color-scheme: light; }
+.s6-pro__preview-top { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 11px; }
+.s6-pro__screen { display: grid; gap: 5px; padding: 8px; border: 1px solid rgba(0,0,0,0.25); border-radius: 6px; font-size: 12px; }
+.s6-pro__items { display: flex; flex-wrap: wrap; gap: 4px; }
+.s6-pro__items span { padding: 3px 5px; border: 1px solid currentColor; border-radius: 4px; font-size: 10px; }
+.s6-pro__screen button { justify-self: start; padding: 5px 8px; border: 0; border-radius: 4px; font: inherit; font-size: 11px; font-weight: 700; }
+.s6-pro__swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.s6-pro__swatches i { display: block; height: 12px; border: 1px solid rgba(0,0,0,0.25); border-radius: 2px; }
+.s6-pro__tokens { font-size: 9px; line-height: 1.4; overflow-wrap: anywhere; }
+.s6-pro__controls { display: grid; gap: 7px; }
+.s6-pro__options { display: grid; gap: 4px; max-height: 220px; overflow: auto; padding-right: 2px; }
+.s6-option { display: grid; gap: 2px; padding: 6px 8px; text-align: left; border: 1px solid #4b4760; border-radius: 7px; background: #211f30; color: #f2ede5; font: inherit; font-size: 11px; cursor: pointer; }
+.s6-option.is-on { border-color: #b9a7ff; outline: 1px solid #b9a7ff; }
+.s6-option .s0-meta { color: #cfc7dc; font-size: 10px; overflow-wrap: anywhere; }
+.s6-pro__buttons, .s6-pro__ban { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.s6-pro__ban input { flex: 1 1 160px; }
+.s6-pro__warnings { display: grid; gap: 5px; }
+.s6-warning { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 7px 8px; border: 1px solid #6c5a2a; border-radius: 8px; background: #2a2414; color: #f4e6c3; font-size: 11px; }
+.s6-warning span { flex: 1 1 220px; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .s6-pro__grid { grid-template-columns: minmax(0, 1fr); } }

@@ -125,17 +125,17 @@ describe('Slice 2: canonical catalog and denominators', () => {
 });
 
 describe('Slice 2: manifest truth after catalog integration', () => {
-  it('shows 589 quality-gated options and 638 current records, with exact per-category progress', () => {
+  it('shows 679 quality-gated options and 728 current records, with exact per-category progress', () => {
     const manifest = buildCountManifest();
     const quality = Object.fromEntries(manifest.categories.map((category) => [category.id, category.qualityGated]));
     expect(quality).toMatchObject({
       aesthetics: 50, typography: 40, layouts: 30, materials: 40, motion: 35, effects: 30, sound: 15, copyVoices: 12, accessibility: 12, libraries: 25,
-      palettes: 100, references: 200, components: 0, imagery: 0,
+      palettes: 100, references: 200, components: 60, imagery: 30,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.qualityGatedTotal).toBe(589);
-    expect(manifest.summary.currentTotal).toBe(638);
-    expect(manifest.summary.integratedTotal).toBe(589);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
+    expect(manifest.summary.currentTotal).toBe(728);
+    expect(manifest.summary.integratedTotal).toBe(679);
     expect(manifest.duplicateIds).toEqual([]);
     expect(manifest.nearDuplicateFailures).toEqual([]);
     for (const category of manifest.categories) {
@@ -145,19 +145,20 @@ describe('Slice 2: manifest truth after catalog integration', () => {
         expect(category.completionModePass, category.id).toBe(true);
       }
     }
-    expect(buildAllCurrentOptions()).toHaveLength(638);
+    expect(buildAllCurrentOptions()).toHaveLength(728);
   });
 
-  it('completion mode still fails overall and names the untouched categories', () => {
+  it('completion mode passes at 679/679 with components and imagery no longer untouched', () => {
     const manifest = buildCountManifest({ completionMode: true });
-    expect(manifest.completionMode.pass).toBe(false);
-    const failures = manifest.completionMode.failures.join(' ');
-    expect(failures).not.toMatch(/palettes:/i);
-    expect(failures).not.toMatch(/references:/i);
-    expect(failures).toMatch(/components: 0 current of 60/i);
-    expect(failures).toMatch(/imagery: 0 current of 30/i);
-    expect(failures).not.toMatch(/aesthetics: 50 current of 50/i);
-    expect(failures).toMatch(/589 quality-gated of 679|pilot denominator is 679/i);
+    expect(manifest.completionMode.pass).toBe(true);
+    expect(manifest.completionMode.failures).toEqual(['pilot denominator is 679; completion requires 679 quality-gated options']);
+    const byId = Object.fromEntries(manifest.categories.map((category) => [category.id, category]));
+    expect(byId.components!.qualityGated).toBe(60);
+    expect(byId.imagery!.qualityGated).toBe(30);
+    expect(byId.palettes!.qualityGated).toBe(100);
+    expect(byId.references!.qualityGated).toBe(200);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
+    expect(manifest.summary.pilotTotal).toBe(679);
   });
 
   it('checked-in manifest matches generated data and legacy ledger stays 0 integrated', () => {

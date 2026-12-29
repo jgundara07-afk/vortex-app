@@ -1,0 +1,345 @@
+// Slice 5 direction studio: visual Safe/Bold/Wild previews on named product archetypes,
+// full direction controls, beginner Accept-all path and section 16 custom composition UI.
+// Built from Vortex rules. No model lane ran.
+import { useMemo, useState, type CSSProperties } from 'react';
+import {
+  DIRECTION_CATEGORIES,
+  acceptAll,
+  applyCustomAesthetic,
+  axisOptions,
+  banTrait,
+  changeOneCategory,
+  compareView,
+  createDirectionStudio,
+  directionCompilePatch,
+  feedbackDirection,
+  lessLikeThis,
+  mixCategory,
+  moreLikeThis,
+  regenerateAxis,
+  regenerateUnlocked,
+  rejectDirection,
+  resetToRecommended,
+  resolveAxis,
+  saveCustomAesthetic,
+  searchAxis,
+  toggleLock,
+  undoDirection,
+  useDirection,
+  visualPreviewModel,
+  type DirectionCategory,
+  type DirectionModel,
+  type DirectionStudioInput,
+  type DirectionStudioState,
+  type FeedbackKind,
+} from '../designLibrary/slice5Directions.ts';
+
+const CATEGORY_LABELS: Record<DirectionCategory, string> = {
+  aesthetic: 'Aesthetic',
+  typography: 'Typography',
+  layout: 'Layout',
+  palette: 'Palette',
+  material: 'Material',
+  motion: 'Motion',
+  effects: 'Effects',
+  sound: 'Sound',
+  copyVoice: 'Copy voice',
+  accessibility: 'Accessibility',
+  imagery: 'Imagery',
+  components: 'Components',
+  libraries: 'Libraries',
+  references: 'References',
+};
+
+const FEEDBACK: Array<{ kind: FeedbackKind; label: string }> = [
+  { kind: 'too-much', label: 'Too much' },
+  { kind: 'too-plain', label: 'Too plain' },
+  { kind: 'wrong-era', label: 'Wrong era' },
+  { kind: 'wrong-colors', label: 'Wrong colours' },
+  { kind: 'wrong-type', label: 'Wrong type' },
+  { kind: 'wrong-layout', label: 'Wrong layout' },
+  { kind: 'wrong-motion', label: 'Wrong motion' },
+];
+
+function ArchetypePreview({ direction }: { direction: DirectionModel }) {
+  const preview = visualPreviewModel(direction);
+  const content = direction.content;
+  const p = preview;
+  const style: CSSProperties = {
+    background: p.tokens.find((token) => token.name === 'ground')?.hex ?? '#F4EFE6',
+    color: p.tokens.find((token) => token.name === 'ink')?.hex ?? '#1F1B16',
+    fontFamily: p.fontFamily,
+    borderColor: p.tokens.find((token) => token.name === 'line')?.hex ?? '#D8D2C6',
+    borderStyle: p.geometry === 'pixel' ? 'dashed' : 'solid',
+    borderWidth: p.borderWidth,
+    borderRadius: p.radius,
+    imageRendering: p.geometry === 'pixel' ? 'pixelated' : 'auto',
+  };
+  const surface = p.tokens.find((token) => token.name === 'surface')?.hex ?? '#FFFFFF';
+  const soft = p.tokens.find((token) => token.name === 'soft')?.hex ?? '#5D534B';
+  const accent = p.tokens.find((token) => token.name === 'accent')?.hex ?? '#2F6F5E';
+  return (
+    <div className="s5-preview" style={style} data-testid="direction-preview" data-archetype={p.archetype} data-tier={p.tier} data-pack={p.packId} data-geometry={p.geometry}>
+      <div className="s5-preview__top">
+        <strong>{content.productTitle}</strong>
+        <span>{content.eyebrow}</span>
+      </div>
+      <div className="s5-preview__screen">
+        <div className="s5-preview__main" style={{ background: surface, borderColor: p.tokens.find((token) => token.name === 'line')?.hex }}>
+          <span className="s5-preview__eyebrow">{content.screenTitle}</span>
+          <p className="s5-preview__prompt">{content.prompt}</p>
+          {p.archetype === 'booking-flow' ? (
+            <div className="s5-preview__slots">
+              {content.items.map((item) => <span key={item} className="s5-preview__slot" data-slot>{item}</span>)}
+            </div>
+          ) : p.archetype === 'game-quest-map' ? (
+            <div className="s5-preview__map">
+              {content.items.map((item, index) => <span key={item} className="s5-preview__node" data-node style={{ borderColor: index === 0 ? accent : undefined }}><i style={{ background: index === 0 ? accent : soft }} />{item}</span>)}
+            </div>
+          ) : p.archetype === 'music-library-player' ? (
+            <div className="s5-preview__tracks">
+              {content.items.map((item, index) => <span key={item} data-track className={index === 0 ? 'is-on' : ''} style={index === 0 ? { borderColor: accent } : undefined}>{item}</span>)}
+            </div>
+          ) : p.archetype === 'finance-dashboard' ? (
+            <div className="s5-preview__table">
+              {content.items.map((item) => <span key={item} data-row>{item}</span>)}
+            </div>
+          ) : p.archetype === 'children-learning' ? (
+            <div className="s5-preview__cards">
+              {content.items.map((item) => <span key={item} data-card style={{ background: surface, borderColor: accent }}>{item}</span>)}
+            </div>
+          ) : (
+            <div className="s5-preview__knobs">
+              {content.items.map((item, index) => <span key={item} data-knob><i style={{ background: index % 2 === 0 ? accent : soft }} />{item}</span>)}
+            </div>
+          )}
+          <button type="button" className="s5-preview__cta" style={{ background: accent, color: p.tokens.find((token) => token.name === 'ground')?.hex }} tabIndex={-1}>{content.cta}</button>
+        </div>
+        <div className="s5-preview__type" style={{ borderColor: p.tokens.find((token) => token.name === 'line')?.hex, color: soft }}>
+          <span style={{ fontFamily: p.fontFamily }}>Aa</span>
+          <span>{direction.typography[0]?.font ?? p.fontFamily}</span>
+        </div>
+      </div>
+      <div className="s5-preview__swatches" aria-label="Palette on surface">
+        {p.swatchHexes.map((hex, index) => <i key={`${hex}-${index}`} style={{ background: hex }} />)}
+      </div>
+      <div className="s5-preview__meta">
+        <span>{content.meta}</span>
+        <span>{p.texture} · {p.borderWidth}px border · radius {p.radius}px</span>
+      </div>
+      <div className="s5-preview__motion" aria-label="Motion preview"><i style={{ background: accent }} /></div>
+    </div>
+  );
+}
+
+export default function DirectionStudioPanel({
+  input,
+  onApplyDirection,
+}: {
+  input: DirectionStudioInput;
+  onApplyDirection?: (patch: { stylePackId?: string; librarySelections: Array<{ id: string; name: string; category: string; trait: string; locked: boolean }> }, accepted: boolean) => void;
+}) {
+  const inputKey = `${input.idea ?? ''}|${JSON.stringify(input.answers ?? {})}`;
+  const [studio, setStudio] = useState<DirectionStudioState>(() => createDirectionStudio(input));
+  const [studioKey, setStudioKey] = useState(inputKey);
+  const [category, setCategory] = useState<DirectionCategory>('palette');
+  const [mixCategoryId, setMixCategoryId] = useState<DirectionCategory>('effects');
+  const [mixSource, setMixSource] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [banText, setBanText] = useState('');
+  const [customName, setCustomName] = useState('');
+  const [savedCustom, setSavedCustom] = useState<ReturnType<typeof saveCustomAesthetic> | null>(null);
+  const [savedList, setSavedList] = useState<Array<ReturnType<typeof saveCustomAesthetic>>>([]);
+  const [panelMode, setPanelMode] = useState<'cards' | 'compare' | 'change'>('cards');
+
+  // A changed brief resets the studio once; lock/undo within one brief never resets the flow.
+  if (studioKey !== inputKey) {
+    setStudioKey(inputKey);
+    setStudio(createDirectionStudio(input));
+  }
+
+  const sharedSignals = useMemo(() => {
+    const answers = input.answers ?? {};
+    const look = String(answers.look ?? '');
+    const anti = String(answers.antiVision ?? answers.not ?? '');
+    return { look, anti };
+  }, [input.answers]);
+  const hardBansText = studio.hardBans.length ? studio.hardBans.join(', ') : sharedSignals.anti;
+  const chosen = studio.directions.find((direction) => direction.packId === studio.selectedPackId) ?? studio.directions[0];
+  const resolved = resolveAxis(studio, category);
+  const alternatives = useMemo(() => axisOptions(studio, category), [studio, category]);
+  const searchResults = useMemo(() => searchAxis(studio, category, searchQuery), [studio, category, searchQuery]);
+  const compareDirections = compareView(studio);
+  const mixSourceDefault = mixSource || studio.directions[1]?.packId || '';
+
+  if (studio.directions.length === 0) {
+    return (
+      <div className="s5-studio" data-testid="direction-studio">
+        <p className="s0-hint">No software direction screen for this idea. The redirect plan stays unchanged.</p>
+      </div>
+    );
+  }
+
+  function update(next: DirectionStudioState) {
+    setStudio(next);
+  }
+
+  function applyToBuild(state: DirectionStudioState, accept: boolean) {
+    const patch = directionCompilePatch(state);
+    onApplyDirection?.(patch, accept);
+  }
+
+  function saveCurrent() {
+    const name = customName || `${chosen?.tier ?? 'Custom'} ${chosen?.name ?? 'composition'}`;
+    const draft = saveCustomAesthetic(studio, name, 1);
+    const previousVersions = savedList.filter((item) => item.id === draft.id).map((item) => item.version);
+    const version = previousVersions.length ? Math.max(...previousVersions) + 1 : 1;
+    const saved = version === 1 ? draft : saveCustomAesthetic(studio, name, version);
+    setSavedCustom(saved);
+    setSavedList((current) => [...current.filter((item) => item.id !== saved.id), saved]);
+  }
+
+  return (
+    <div className="s5-studio" data-testid="direction-studio" data-selected-direction={studio.selectedPackId} data-accepted={studio.accepted ? 'true' : 'false'}>
+      <div className="s5-studio__head">
+        <p className="s0-hint">Start from a direction, mix references and categories, or describe something new; Vortex will compose it. Safe, Bold and Wild share the same product content; the difference is the design.</p>
+        <p className="s5-grounding" data-testid="closest-starting-point"><strong>Closest starting point:</strong> {studio.directions[0]?.name} — a labelled suggestion, not a forced preset. Origin: {studio.grounding.origin}. Canonical 50 are untouched by custom saves.</p>
+        <div className="s5-shared" data-testid="shared-signals">
+          <strong>Shared signals for all three cards:</strong> <span>{hardBansText || 'no hard bans stated'}</span> <span className="s0-meta">· lock and bans are applied to every direction</span>
+        </div>
+      </div>
+
+      <div className="s5-toolbar" role="toolbar" aria-label="Direction controls">
+        <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="accept-all" onClick={() => { const next = acceptAll(studio); update(next); applyToBuild(next, true); }}>Accept all</button>
+        <button type="button" className={`s0-btn s0-btn--ghost s0-btn--sm${panelMode === 'compare' ? ' is-on' : ''}`} data-testid="compare-toggle" aria-pressed={panelMode === 'compare'} onClick={() => { setPanelMode(panelMode === 'compare' ? 'cards' : 'compare'); }}>Compare</button>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="undo-direction" onClick={() => update(undoDirection(studio))} disabled={studio.history.length === 0}>Undo</button>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="reset-recommended" onClick={() => update(resetToRecommended(studio))}>Reset to recommended</button>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="regenerate-unlocked" onClick={() => { update(regenerateUnlocked(studio)); setPanelMode('change'); }}>Regenerate unlocked</button>
+      </div>
+
+      <div className="s5-controls">
+        <label className="s5-field"><span className="s0-meta">Category</span>
+          <select data-testid="direction-category" value={category} onChange={(event) => setCategory(event.target.value as DirectionCategory)}>
+            {DIRECTION_CATEGORIES.map((item) => <option key={item} value={item}>{CATEGORY_LABELS[item]}</option>)}
+          </select>
+        </label>
+        <button type="button" className={`s0-btn s0-btn--ghost s0-btn--sm${studio.locks.includes(category) ? ' is-on' : ''}`} data-testid="lock-axis" aria-pressed={studio.locks.includes(category)} onClick={() => update(toggleLock(studio, category))}>{studio.locks.includes(category) ? 'Unlock' : 'Lock'} {CATEGORY_LABELS[category]}</button>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="regenerate-axis" onClick={() => { update(regenerateAxis(studio, category)); setPanelMode('change'); }}>Regenerate one axis</button>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="change-one-category" onClick={() => setPanelMode('change')}>Change one category</button>
+        <label className="s5-field"><span className="s0-meta">Mix this category from</span>
+          <select data-testid="mix-source" value={mixSourceDefault} onChange={(event) => setMixSource(event.target.value)}>
+            {studio.directions.map((direction) => <option key={direction.packId} value={direction.packId}>{direction.tier} · {direction.name}</option>)}
+          </select>
+        </label>
+        <label className="s5-field"><span className="s0-meta">Mix category</span>
+          <select data-testid="mix-category" value={mixCategoryId} onChange={(event) => setMixCategoryId(event.target.value as DirectionCategory)}>
+            {DIRECTION_CATEGORIES.map((item) => <option key={item} value={item}>{CATEGORY_LABELS[item]}</option>)}
+          </select>
+        </label>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="mix-by-category" onClick={() => update(mixCategory(studio, mixCategoryId, mixSourceDefault))}>Mix by category</button>
+        <label className="s5-field"><span className="s0-meta">Search within {CATEGORY_LABELS[category]}</span>
+          <input className="s0-input" data-testid="direction-search" value={searchQuery} placeholder="Search previews, traits, tokens" onChange={(event) => { setSearchQuery(event.target.value); setPanelMode('change'); }} />
+        </label>
+        <label className="s5-field"><span className="s0-meta">Ban trait</span>
+          <input className="s0-input" data-testid="ban-trait-input" value={banText} placeholder="e.g. neon, brutalist" onChange={(event) => setBanText(event.target.value)} />
+        </label>
+        <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="ban-trait" onClick={() => { if (banText.trim()) { update(banTrait(studio, banText)); setBanText(''); } }}>Ban this trait</button>
+      </div>
+
+      <p className="s5-status" role="status" data-testid="direction-status">{studio.lastNote} <span className="s0-meta">· Resolved {CATEGORY_LABELS[category]}: {resolved.name}{studio.locks.includes(category) ? ' (locked)' : ''} · Weights pass to Gate 2 INFERENCE.json when set.</span></p>
+      {studio.locks.length > 0 && <p className="s0-meta" data-testid="direction-locks">Locked: {studio.locks.map((item) => CATEGORY_LABELS[item]).join(', ')}</p>}
+
+      {panelMode === 'change' && (
+        <div className="s5-change" data-testid="change-category-panel">
+          <h3 className="s0-sub">Change one category: {CATEGORY_LABELS[category]}</h3>
+          <div className="s5-choice-grid" data-testid="category-three-choices">
+            {alternatives.slice(0, 3).map((option) => (
+              <button key={option.optionId} type="button" className={`s5-choice${resolved.optionId === option.optionId ? ' is-on' : ''}`} data-testid="category-choice" data-option-id={option.optionId} onClick={() => update(changeOneCategory(studio, category, option.optionId))}>
+                <span className="s5-choice__swatch" style={{ background: option.previewArchetype === 'booking-flow' ? '#F5EDE6' : '#222733' }} />
+                <strong>{option.name}</strong>
+                <span className="s0-meta">{option.plainEffect}</span>
+                <span className="s0-meta">Fits: {option.compatibleWith} · {option.locked ? 'Locked' : 'Unlocked'}</span>
+              </button>
+            ))}
+          </div>
+          {searchQuery && (
+            <div className="s5-search-results" data-testid="direction-search-results">
+              <p className="s0-meta">{searchResults.length} result(s) for “{searchQuery}”; bans, rejected traits and locks are respected.</p>
+              {searchResults.slice(0, 8).map((option) => (
+                <button key={option.optionId} type="button" className="s5-result" data-testid="direction-search-result" data-option-id={option.optionId} onClick={() => update(changeOneCategory(studio, category, option.optionId))}>
+                  <strong>{option.name}</strong> <span className="s0-meta">{option.plainEffect} · {option.locked ? 'Locked' : 'Selectable'}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {panelMode === 'compare' ? (
+        <div className="s5-compare" data-testid="compare-view">
+          {compareDirections.map((direction) => (
+            <article key={direction.packId} className="s5-compare__col" data-compare-pack={direction.packId}>
+              <h3 className="s0-sub">{direction.tier} · {direction.name}</h3>
+              <ArchetypePreview direction={direction} />
+              <p className="s0-note"><strong>Score {direction.score.toFixed(1)}</strong> · {direction.reason}</p>
+              <p className="s0-note"><strong>Trade-off:</strong> {direction.tradeoff}</p>
+              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="compare-use-direction" onClick={() => { update(useDirection(studio, direction.packId)); applyToBuild(useDirection(studio, direction.packId), false); }}>Use this direction</button>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="s5-cards" data-testid="direction-cards">
+          {studio.directions.map((direction) => {
+            const on = studio.selectedPackId === direction.packId;
+            return (
+              <article key={direction.packId} className={`s5-card${on ? ' is-on' : ''}`} data-direction-card data-pack={direction.packId} data-selected={on ? 'true' : 'false'}>
+                <div className="s5-card__head">
+                  <span className="s5-tier" data-tier-label={direction.tier}>{direction.tier}</span>
+                  {direction.recommended && <span className="s0-picked" data-testid="recommended-badge">Recommended</span>}
+                  {on && <span className="s0-picked" data-testid="selected-badge">Selected</span>}
+                </div>
+                <h3 className="s5-card__name">{direction.name}</h3>
+                <ArchetypePreview direction={direction} />
+                <p className="s0-note" data-testid="direction-reason"><strong>{direction.tier}:</strong> {direction.reason}</p>
+                <p className="s0-note"><strong>Trade-off:</strong> {direction.tradeoff}</p>
+                <dl className="s5-facts">
+                  <div><dt>Score</dt><dd data-testid="direction-score">{direction.score.toFixed(1)}</dd></div>
+                  <div><dt>Type stance</dt><dd>{direction.typography.map((role) => role.font).slice(0, 2).join(' + ')}</dd></div>
+                  <div><dt>Layout stance</dt><dd>{direction.layout[0]}</dd></div>
+                  <div><dt>Weight</dt><dd data-testid="direction-weight">{studio.weights[direction.packId] ? `${studio.weights[direction.packId] > 0 ? '+' : ''}${studio.weights[direction.packId]} ${direction.packId}` : 'none (More/Less weights pass to Gate 2 when set)'}</dd></div>
+                </dl>
+                <div className="s5-card__actions">
+                  <button type="button" className="s0-btn s0-btn--primary s0-btn--sm" data-testid="use-this-direction" onClick={() => { const next = useDirection(studio, direction.packId); update(next); applyToBuild(next, false); }}>{on ? 'Using this direction' : 'Use this direction'}</button>
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="reject-direction" onClick={() => update(rejectDirection(studio, direction.packId))}>Reject</button>
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="more-like-this" onClick={() => update(moreLikeThis(studio, direction.packId))}>More like this</button>
+                  <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="less-like-this" onClick={() => update(lessLikeThis(studio, direction.packId))}>Less like this</button>
+                </div>
+                <div className="s5-feedback">
+                  {FEEDBACK.map((item) => (
+                    <button key={item.kind} type="button" className="s5-feedback__btn" data-testid="direction-feedback" data-feedback={item.kind} onClick={() => update(feedbackDirection(studio, direction.packId, item.kind))}>{item.label}</button>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="s5-custom" data-testid="custom-aesthetic-panel">
+        <h3 className="s0-sub">Save as custom aesthetic</h3>
+        <p className="s0-note">A custom aesthetic is versioned and labelled custom. It does not count toward the canonical 50, and existing projects keep their resolved snapshot.</p>
+        <div className="s5-custom__row">
+          <input className="s0-input" data-testid="custom-aesthetic-name" value={customName} placeholder="Name this composition" onChange={(event) => setCustomName(event.target.value)} />
+          <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="save-custom-aesthetic" onClick={saveCurrent}>Save as custom aesthetic</button>
+          {savedCustom && <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="apply-custom-aesthetic" onClick={() => update(applyCustomAesthetic(savedCustom, studio))}>Apply saved custom</button>}
+        </div>
+        {savedCustom && <p className="s0-note" data-testid="custom-aesthetic-saved">Saved {savedCustom.name} v{savedCustom.version} (custom; counted in canonical 50: {String(savedCustom.countedInCanonical50)}; origin {savedCustom.origin}; {savedCustom.previewArchetype}).</p>}
+        {savedList.length > 0 && <p className="s0-meta" data-testid="custom-aesthetic-list">Custom library: {savedList.map((item) => `${item.name} v${item.version}`).join(', ')}</p>}
+      </div>
+
+      {chosen && (
+        <p className="s5-selected-line" data-testid="selected-direction-summary">Selected: <strong>{chosen.tier} · {chosen.name}</strong> on {studio.archetype}; {studio.autoFilled.length ? `${studio.autoFilled.length} categories auto-filled by Accept all.` : `${studio.locks.length} locked category(ies), ${Object.keys(studio.overrides).length} edited category(ies).`}</p>
+      )}
+    </div>
+  );
+}

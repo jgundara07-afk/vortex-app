@@ -708,7 +708,7 @@ export default function DesignLibraryPanel({
               </article>
             ))}
           </div>
-          <p className="s0-note" data-testid="rank-gate2-weight-label">Gate 2 weight label: none (library ranker weights are local and not passed to Gate 2). Ban leakage: 0 across the ranked cards. Every card shows its signals, matched traits, ban filter, weight changes and runner-up difference.</p>
+          <p className="s0-note" data-testid="rank-gate2-weight-label">Gate 2 weight label: none until you set More/Less; set weights pass to Gate 2 INFERENCE.json. Ban leakage: 0 across the ranked cards. Every card shows its signals, matched traits, ban filter, weight changes and runner-up difference.</p>
         </div>
       )}
 

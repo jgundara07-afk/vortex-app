@@ -7,6 +7,7 @@ import type { CategoryId, DesignOption, OptionCompatibility, OptionConflicts, Op
 import { buildSlice2Options } from './slice2.ts';
 import { buildReferenceOptions } from './slice3References.ts';
 import { buildPaletteOptions } from './slice4Palettes.ts';
+import { buildSlice6Options } from './slice6Library.ts';
 
 const NONE_PREVIEW = {
   kind: 'none' as const,
@@ -317,7 +318,7 @@ export function buildLegacyRemainderOptions(): DesignOption[] {
 
 /** Current records after Slice 3: Slice 2 canonical options + 200 image-backed references + legacy raw remainder. */
 export function buildAllCurrentOptions(): DesignOption[] {
-  return [...buildSlice2Options(), ...buildPaletteOptions(), ...buildReferenceOptions(), ...buildLegacyRemainderOptions()];
+  return [...buildSlice2Options(), ...buildPaletteOptions(), ...buildReferenceOptions(), ...buildSlice6Options(), ...buildLegacyRemainderOptions()];
 }
 
 /** Backward-compatible name for the current truth list. */

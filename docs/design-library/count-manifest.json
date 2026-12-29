@@ -12,10 +12,10 @@
   "mode": "snapshot",
   "summary": {
     "pilotTotal": 679,
-    "currentTotal": 638,
-    "qualityGatedTotal": 589,
-    "integratedTotal": 589,
-    "completionModePass": false
+    "currentTotal": 728,
+    "qualityGatedTotal": 679,
+    "integratedTotal": 679,
+    "completionModePass": true
   },
   "categories": [
     {
@@ -122,40 +122,40 @@
       "id": "components",
       "label": "Component recipes",
       "pilot": 60,
-      "current": 0,
-      "qualityGated": 0,
-      "integrated": 0,
-      "shortfall": 60,
-      "qualityGateShortfall": 60,
-      "meetsPilot": false,
-      "completionModePass": false,
+      "current": 60,
+      "qualityGated": 60,
+      "integrated": 60,
+      "shortfall": 0,
+      "qualityGateShortfall": 0,
+      "meetsPilot": true,
+      "completionModePass": true,
       "currentBreakdown": {
         "textFixtures": 0,
         "imageBacked": 0,
         "exportable": 0,
         "inspirationOnly": 0,
         "legacyDisconnected": 0,
-        "integrated": 0
+        "integrated": 60
       }
     },
     {
       "id": "imagery",
       "label": "Imagery and icon styles",
       "pilot": 30,
-      "current": 0,
-      "qualityGated": 0,
-      "integrated": 0,
-      "shortfall": 30,
-      "qualityGateShortfall": 30,
-      "meetsPilot": false,
-      "completionModePass": false,
+      "current": 30,
+      "qualityGated": 30,
+      "integrated": 30,
+      "shortfall": 0,
+      "qualityGateShortfall": 0,
+      "meetsPilot": true,
+      "completionModePass": true,
       "currentBreakdown": {
         "textFixtures": 0,
         "imageBacked": 0,
         "exportable": 0,
         "inspirationOnly": 0,
         "legacyDisconnected": 0,
-        "integrated": 0
+        "integrated": 30
       }
     },
     {
@@ -303,12 +303,7 @@
   "nearDuplicateFailures": [],
   "completionMode": {
     "enabled": false,
-    "pass": false,
-    "failures": [
-      "components: 0 current of 60 pilot",
-      "components: 0 quality-gated of 60 pilot",
-      "imagery: 0 current of 30 pilot",
-      "imagery: 0 quality-gated of 30 pilot"
-    ]
+    "pass": true,
+    "failures": []
   }
 }

@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-29T00:11:50.526Z",
+  "baseUrl": "https://pv-0ffb26b22979-agent37-abed6a29-6ae7-4354-a262-bc329d6d3e2d.freebuff.site/",
+  "runner": "preview_playwright live browser (CLI Playwright browser unavailable: libglib-2.0.so.0 missing in VM)",
+  "pageErrors": [],
+  "horizontalOverflow": [],
+  "screenshots": [
+    {
+      "name": "01-dump-entry",
+      "file": "docs/design-library/screenshots/slice5/desktop/01-dump-entry-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 93155,
+      "sha256": "1eb3667bbb61e4cb8fc8694fcd9fcdfedb9159a29c3be3f869f46eee8775652f",
+      "overflow": false
+    },
+    {
+      "name": "02-signal-readback",
+      "file": "docs/design-library/screenshots/slice5/desktop/02-signal-readback-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 143161,
+      "sha256": "f84a19484d5db7d151f6e476f7df281b48835fc5984abcde35ca9fb9dec0c930",
+      "overflow": false
+    },
+    {
+      "name": "03-three-directions",
+      "file": "docs/design-library/screenshots/slice5/desktop/03-three-directions-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 254207,
+      "sha256": "2910dd5dad4a941c186effe3a018daca382bdcac105da815b970ad02724650e5",
+      "overflow": false
+    },
+    {
+      "name": "04-compare-view",
+      "file": "docs/design-library/screenshots/slice5/desktop/04-compare-view-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 211232,
+      "sha256": "9fab0115796b21ec9032f6421409dd4c8afa671553d335b81f6713a4eda1166f",
+      "overflow": false
+    },
+    {
+      "name": "05-change-category-search",
+      "file": "docs/design-library/screenshots/slice5/desktop/05-change-category-search-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 159137,
+      "sha256": "0fc5794e6eac28d567b7d17213c1f7ba8287b02125bb989d3af50d8c5eddffb4",
+      "overflow": false
+    },
+    {
+      "name": "06-mix-result",
+      "file": "docs/design-library/screenshots/slice5/desktop/06-mix-result-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 147151,
+      "sha256": "e68b86e33238f7d5a32c795665e17b82c359828a00c1ff834a25f06cbd172b63",
+      "overflow": false
+    },
+    {
+      "name": "07-lock-reject",
+      "file": "docs/design-library/screenshots/slice5/desktop/07-lock-reject-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 198927,
+      "sha256": "2449cc570a52e8cf49bc1d6ad56d17618ea6acc15fc866bf806fb1fa6d2fbbdd",
+      "overflow": false
+    },
+    {
+      "name": "08-more-less",
+      "file": "docs/design-library/screenshots/slice5/desktop/08-more-less-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 222467,
+      "sha256": "5d0adf471b01cfe127af870f247cd6f79e86848346778ce7033716f79d56c824",
+      "overflow": false
+    },
+    {
+      "name": "09-accept-all-plan",
+      "file": "docs/design-library/screenshots/slice5/desktop/09-accept-all-plan-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 132104,
+      "sha256": "9cc4ff86e6da4a92641c394edb19b52da00b7d4b7bc061c15670b5baa3031f56",
+      "overflow": false
+    },
+    {
+      "name": "01-dump-entry",
+      "file": "docs/design-library/screenshots/slice5/mobile/01-dump-entry-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 67978,
+      "sha256": "7d945d9e0f3a3b4f06195a5b7fa6c006355cbd029902067cff01512f457ee677",
+      "overflow": false
+    },
+    {
+      "name": "02-signal-readback",
+      "file": "docs/design-library/screenshots/slice5/mobile/02-signal-readback-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 77259,
+      "sha256": "f792b4ff95c0ec86a9f8635e27bb32cf068b494f6ebd5c55944fdd9a94374223",
+      "overflow": false
+    },
+    {
+      "name": "03-three-directions",
+      "file": "docs/design-library/screenshots/slice5/mobile/03-three-directions-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 81084,
+      "sha256": "ddd0e8ad8d72144031b0611daf40b5cb01d9e22a72320cb9f45f807f72188c11",
+      "overflow": false
+    },
+    {
+      "name": "04-compare-view",
+      "file": "docs/design-library/screenshots/slice5/mobile/04-compare-view-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 75386,
+      "sha256": "ea523eb3e20ff28f8c27eac576c6fcbf27cbeaae6fbc287a1c092f791e8d3dc5",
+      "overflow": false
+    },
+    {
+      "name": "05-change-category-search",
+      "file": "docs/design-library/screenshots/slice5/mobile/05-change-category-search-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 57958,
+      "sha256": "7ebad6eb9ae61067bf8bcdd7ad70adc25eec26b15245ef963da41643c19b5a8c",
+      "overflow": false
+    },
+    {
+      "name": "06-mix-result",
+      "file": "docs/design-library/screenshots/slice5/mobile/06-mix-result-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 70402,
+      "sha256": "b5274eabe14e5eb303d48d63eca4cac6bfc6e1b7258038b9fdd656d0a205564c",
+      "overflow": false
+    },
+    {
+      "name": "07-lock-reject",
+      "file": "docs/design-library/screenshots/slice5/mobile/07-lock-reject-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 68261,
+      "sha256": "456955bef21c4a6dc01c45c7d35265fb226d0bda9934bbccf8b3831cc767a5b6",
+      "overflow": false
+    },
+    {
+      "name": "08-more-less",
+      "file": "docs/design-library/screenshots/slice5/mobile/08-more-less-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 74979,
+      "sha256": "99422796219ca317a157ba91ac0b7469b00658000171404325db7a42c5575bdf",
+      "overflow": false
+    },
+    {
+      "name": "09-accept-all-plan",
+      "file": "docs/design-library/screenshots/slice5/mobile/09-accept-all-plan-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 60764,
+      "sha256": "4da72fb1ad0b644119359895e75e4d1b0c46ee64ca097a46fae86d5a56e8a88a",
+      "overflow": false
+    }
+  ],
+  "uniqueHashes": 18,
+  "interactionProbe": {
+    "lookUrl": "?screen=look&demo=1&idea=a calm booking app for a barber shop with open times",
+    "previews": 3,
+    "archetype": "booking-flow",
+    "tiers": [
+      "Safe",
+      "Bold",
+      "Wild"
+    ],
+    "cards": [
+      "dark-calm",
+      "minimal-utility",
+      "handmade"
+    ],
+    "sharedSignals": "neon, clutter",
+    "feedbackButtons": 21,
+    "comparePreviews": 3,
+    "changeChoices": 3,
+    "searchResultsForMono": 8,
+    "afterChange": "Changed only typography to Editorial Georgia.",
+    "lockAfterRegenerate": "Locked: Palette",
+    "mixResult": "Mixed only effects from Minimal utility; every other category stayed the same.",
+    "rejectBefore": 3,
+    "rejectAfter": 3,
+    "rejectedStatus": "Rejected dark-calm; its trait stays out of later recommendations.",
+    "banStatus": "Banned trait \"brutalist\"; later searches and recommendations exclude it.",
+    "moreStatus": "More like editorial-paper: weight +1; locks and chosen categories stayed exact.",
+    "lessStatus": "Less like editorial-paper: weight -1; locks and chosen categories stayed exact.",
+    "undoStatus": "Undid the last design change and restored the prior DesignGraph.",
+    "resetStatus": "Reset to the recommended Safe direction.",
+    "customSaved": "Saved Barber Calm Mix v1 (custom; counted in canonical 50: false; origin description-led; booking-flow).",
+    "acceptAllScreen": "plan"
+  },
+  "referenceSplit": {
+    "exportable": 200,
+    "inspirationOnly": 0,
+    "imageBackedQualityGated": 200,
+    "textFixtures": 36,
+    "denominator": "200 quality-gated image-backed references"
+  },
+  "manifest": {
+    "current": 728,
+    "qualityGated": 679,
+    "pilot": 679
+  }
+}

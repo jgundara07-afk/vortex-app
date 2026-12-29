@@ -262,7 +262,7 @@ describe('Delta turn A / D2-08: ranking reasons, held-out and adversarial briefs
     const directions = inference.ranking.directions;
     expect(directions).toHaveLength(3);
     const allText = directions.map((direction) => direction.summary).join(' | ');
-    expect(allText).toContain('More / Less weights: none (library ranker weights are local and not passed to Gate 2)');
+    expect(allText).toContain('More / Less weights: none (More/Less weights are passed to Gate 2 INFERENCE.json when set)');
     for (const direction of directions) {
       expect(direction.banFiltering.leaked, direction.name).toEqual([]);
       expect(direction.banFiltering.terms.join(' '), direction.name).toMatch(/playful/);

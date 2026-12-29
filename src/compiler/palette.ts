@@ -5,6 +5,7 @@ import type { ContrastPair, DesignGraph, PaletteToken } from './types.ts';
 import { ratioText } from './packs/style/pixel16bit.ts';
 import { buildStylePack, SHIPPED_STYLE_PACK_IDS, styleSpecById } from './packs/style/index.ts';
 import type { PaletteProvenance } from './types.ts';
+import { colorSaturation, contrastRatio, mixHex, normalizeHex, relativeLuminance, rgbToHex } from '../designLibrary/slice4Palettes.ts';
 
 export type PaletteInput = { mode: 'custom-hex' | 'describe' | 'extract'; value: string | number[]; imageName?: string };
 
@@ -45,51 +46,14 @@ const WORD_HEX: Array<[RegExp, string, string]> = [
   [/\bbrown\b|\bclay\b|\brust\b|\bterracotta\b/i, '#A84F2C', 'clay brown'],
 ];
 
-function hexToRgb(hex: string): [number, number, number] {
-  const h = hex.replace('#', '').slice(0, 6);
-  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
-  const n = parseInt(full, 16);
-  if (Number.isNaN(n)) return [0, 0, 0];
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function rgbToHex(r: number, g: number, b: number): string {
-  const to = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0').toUpperCase();
-  return `#${to(r)}${to(g)}${to(b)}`;
-}
-
-function lum(hex: string): number {
-  const c = hexToRgb(hex).map((v) => {
-    const n = v / 255;
-    return n <= 0.03928 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-}
+// Colour math is shared with the Slice 4 palette studio; this module keeps only the
+// Gate 2 palette-input adapters so there is one colour-math implementation.
+const lum = relativeLuminance;
+const saturation = colorSaturation;
+const normaliseHex = (input: string): string | null => normalizeHex(input.trim());
 
 export function contrastOf(a: string, b: string): number {
-  const la = lum(a);
-  const lb = lum(b);
-  return Math.max(la, lb) / Math.min(la, lb);
-}
-
-function saturation(hex: string): number {
-  const [r, g, b] = hexToRgb(hex).map((v) => v / 255);
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  return max === 0 ? 0 : (max - min) / max;
-}
-
-function mixHex(a: string, b: string, t: number): string {
-  const [ar, ag, ab] = hexToRgb(a);
-  const [br, bg, bb] = hexToRgb(b);
-  return rgbToHex(ar + (br - ar) * t, ag + (bg - ag) * t, ab + (bb - ab) * t);
-}
-
-function normaliseHex(input: string): string | null {
-  const m = /#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b/.exec(input.trim());
-  if (!m) return null;
-  const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
-  return `#${h.toUpperCase()}`;
+  return contrastRatio(a, b);
 }
 
 interface BaseTokens {

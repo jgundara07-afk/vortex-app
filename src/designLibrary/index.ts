@@ -12,3 +12,8 @@ export * from './slice3References.ts';
 export * from './referencePack.ts';
 export * from './aestheticCssContract.ts';
 export * from './slice4Palettes.ts';
+export * from './slice6Library.ts';
+export * from './slice5Directions.ts';
+export * from './slice6Data.ts';
+export * from './slice6ProAxes.ts';
+export * from './slice6Golden.ts';

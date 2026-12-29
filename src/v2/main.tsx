@@ -8,6 +8,8 @@ import './desktop.css';
 import './slice2.css';
 import './slice3.css';
 import './slice4.css';
+import './slice5.css';
+import './slice6.css';
 import './slice0.css';
 
 const desktop = prepareDesktopLaunch(readDesktopContext());

@@ -1,0 +1,25 @@
+PASS 7 acceptance fixtures each give Safe/Bold/Wild visual previews on their named archetype — ["pixel-learning-game:pixel-16bit/bright-playful/editorial-paper","mario-description:pixel-16bit/bright-playful/editorial-paper","red-black-beige-music-app:red-black-beige/minimal-utility/analog-hardware","analog-synth-tool:analog-hardware/minimal-utility/editorial-paper","calm-booking:minimal-utility/handmade/bright-playful","finance-terminal:brutalist/minimal-utility/editorial-paper","children-learning:bright-playful/minimal-utility/editorial-paper"]
+PASS 6 named product archetypes are reused across the fixtures (not one booking mock) — game-quest-map, music-library-player, analog-synth-tool, booking-flow, finance-dashboard, children-learning
+PASS lock survives regenerate unlocked
+PASS mix changes only the selected category — {"optionId":"mix:effects:handmade","category":"effects","name":"Handmade craft paper effects","plainEffect":"One torn-paper divider and one teal stamp at most per screen; paper grain and hard offset shadows are the only texture.","sourcePackId":"handmade","tokens":["One torn-paper divider and one teal stamp at most per screen; paper grain and hard offset shadows are the only texture."],"provenance":"mixed-from-direction"}
+PASS reject removes the trait/pack from later recommendations
+PASS more/less reranks weights without resetting locked choices
+PASS wrong-era/colours/type/layout/motion feedback is recorded and changes direction state
+PASS undo restores the prior DesignGraph snapshot — adabc765 vs adabc765
+PASS reset returns to the recommended direction
+PASS accept-all auto-fills every category and goes to plan compile patch — 14 categories
+PASS change one category changes only that category
+PASS save as custom aesthetic is versioned and not counted in canonical 50 — Oracle custom v1 -> v2
+PASS direction cards do not repeat a Why recommended paragraph
+PASS UI never says choose your aesthetic; section 16 starting point and custom-save copy present
+PASS Gate 2 weight label matches the real R2-04 weight flow
+PASS shared signals moved above the three cards
+PASS all 16 controls and 7 feedback kinds are present in the UI source
+PASS Slice 5 fail-first log exists and records the behavioral pre-check failures
+PASS committed Playwright direction-flow DOM contract exists
+PASS browser evidence recorded 18 screenshots with no horizontal overflow and 0 page errors — 18 shots; errors 0
+PASS all 18 screenshot files exist, are PNG, match 1440x900 or 375x812, and hashes match — 01-dump-entry:1440x900, 02-signal-readback:1440x900, 03-three-directions:1440x900, 04-compare-view:1440x900, 05-change-category-search:1440x900, 06-mix-result:1440x900, 07-lock-reject:1440x900, 08-more-less:1440x900, 09-accept-all-plan:1440x900, 01-dump-entry:375x812, 02-signal-readback:375x812, 03-three-directions:375x812, 04-compare-view:375x812, 05-change-category-search:375x812, 06-mix-result:375x812, 07-lock-reject:375x812, 08-more-less:375x812, 09-accept-all-plan:375x812
+PASS screenshot hashes are unique (18/18) and cover all 9 required states at both sizes
+PASS desktop 1440x900 screenshots are ordered before mobile 375x812
+
+SLICE5 ORACLE PASS 23/23

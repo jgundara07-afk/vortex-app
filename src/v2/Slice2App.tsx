@@ -37,6 +37,8 @@ import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, 
 import type { AppliedPalette } from './PaletteStudioPanel.tsx';
 import type { DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
+import DirectionStudioPanel from './DirectionStudioPanel.tsx';
+import ProAxesPanel from './ProAxesPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
 
@@ -277,6 +279,8 @@ export default function Slice2App() {
   const [styleOverride, setStyleOverride] = useState<string | null>(null);
   const [directionWeights, setDirectionWeights] = useState<Record<string, number>>({});
   const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
+  const [directionLibrarySelections, setDirectionLibrarySelections] = useState<DesignLibrarySelection[]>([]);
+  const [proAxisSelections, setProAxisSelections] = useState<DesignLibrarySelection[]>([]);
   const [referenceSelections, setReferenceSelections] = useState<ReferenceSelection[]>([]);
   const [customReferences, setCustomReferences] = useState<ReferenceRecord[]>([]);
   const [studioPalette, setStudioPalette] = useState<AppliedPalette | null>(null);
@@ -300,7 +304,7 @@ export default function Slice2App() {
   const compilerInput = useMemo(
     () => ({
       ...compileInputFromLegacy(activeIdea, effectiveAnswers, picks, { value: answers.name, status: nameStatus }),
-      librarySelections,
+      librarySelections: [...librarySelections, ...directionLibrarySelections, ...proAxisSelections],
       referenceSelections,
       customReferences,
       ...(studioPalette ? {
@@ -314,7 +318,7 @@ export default function Slice2App() {
       } : {}),
       rankingWeights: directionWeights,
     }),
-    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, referenceSelections, customReferences, studioPalette, directionWeights],
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, directionLibrarySelections, proAxisSelections, referenceSelections, customReferences, studioPalette, directionWeights],
   );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
@@ -1211,49 +1215,16 @@ export default function Slice2App() {
                     <button type="button" className="s0-btn s0-btn--ghost" data-testid="open-library" onClick={() => go('library')}>Open design library</button>
                   </div>
                 </div>
-                <div className="s0-styles s2-directions" data-testid="direction-cards">
-                  {directionResult.directions.map((direction) => {
-                    const on = (styleOverride ?? compiled.graph.design.packId) === direction.stylePackId;
-                    return (
-                      <article key={direction.id} className={`s0-style s2-direction${on ? ' is-on' : ''}`} data-direction={direction.stylePackId}>
-                        <div className="s0-style__body">
-                          <div className="s2-direction__head">
-                            <h3>{direction.name}</h3>
-                            {direction.recommended && <span className="s0-picked" data-testid="recommended-badge">Recommended</span>}
-                          </div>
-                          <p>{direction.summary}</p>
-                          <dl className="s2-direction__facts">
-                            <div><dt>Style pack</dt><dd>{direction.stylePackId}</dd></div>
-                            <div><dt>Screen archetype</dt><dd>{direction.screenArchetype}</dd></div>
-                            <div><dt>Type stance</dt><dd>{direction.typeStance}</dd></div>
-                            <div><dt>Layout stance</dt><dd>{direction.layoutStance}</dd></div>
-                            <div><dt>Trade-off</dt><dd>{direction.tradeoff}</dd></div>
-                          </dl>
-                          {direction.recommended && <p className="s0-note" data-testid="recommended-reason"><strong>Why recommended:</strong> {direction.reason}</p>}
-                          <div className="s2-direction__ranking" data-testid="direction-ranking" data-direction-ranking={direction.stylePackId}>
-                            <p><strong>Signals fired:</strong> <span data-direction-signals>{direction.ranking.signals.join(' · ')}</span></p>
-                            <p><strong>Traits matched:</strong> <span data-direction-traits>{direction.ranking.traitsMatched.join(' · ')}</span></p>
-                            <p><strong>Ban filtering:</strong> <span data-direction-bans>[{direction.ranking.banFiltering.terms.join(', ') || 'none'}] removed {direction.ranking.banFiltering.excluded.length} pack(s) · leaked {direction.ranking.banFiltering.leaked.length}</span></p>
-                            <p><strong>Score:</strong> <span data-direction-score>{direction.ranking.score}</span> · <strong>Runner-up margin:</strong> <span data-direction-margin>{direction.ranking.runnerUp?.margin ?? 0}</span></p>
-                            <p><strong>Weight changes:</strong> <span data-direction-weights>{direction.ranking.weightChanges.length ? direction.ranking.weightChanges.map((change) => `${change.delta > 0 ? '+' : ''}${change.delta} ${change.trait}`).join(', ') : 'none (library ranker weights are local and not passed to Gate 2)'}</span></p>
-                            {direction.ranking.runnerUp && <p><strong>Why over runner-up:</strong> <span data-direction-runner>{direction.ranking.runnerUp.difference}</span></p>}
-                            <div className="s2-direction__weights" data-direction-weight-controls>
-                              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-direction-more onClick={() => setDirectionWeights((prev) => ({ ...prev, [direction.stylePackId]: Number(prev[direction.stylePackId] ?? 0) + 1 }))}>More like this</button>
-                              <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-direction-less onClick={() => setDirectionWeights((prev) => { const next = { ...prev }; const value = Number(prev[direction.stylePackId] ?? 0) - 1; next[direction.stylePackId] = value; return next; })}>Less like this</button>
-                              {direction.ranking.weightChanges.length > 0 && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" data-direction-weights-reset onClick={() => setDirectionWeights({})}>Reset weights</button>}
-                              <span className="s2-direction__weight-note">Weights are local to direction cards. More or Less reranks the three directions without resetting your locks.</span>
-                            </div>
-                          </div>
-                          {on ? (
-                            <span className="s0-picked"><Check size={15} strokeWidth={2} aria-hidden="true" /> Picked</span>
-                          ) : (
-                            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" onClick={() => setStyleOverride(direction.stylePackId)}>Use this direction</button>
-                          )}
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
+                <DirectionStudioPanel
+                  input={{ ...compilerInput, idea: activeIdea, answers: effectiveAnswers as Record<string, string>, ...(styleOverride ? { stylePackId: styleOverride } : {}), ...(directionWeights && Object.keys(directionWeights).length ? { rankingWeights: directionWeights } : {}) }}
+                  onApplyDirection={(patch, accepted) => {
+                    setStyleOverride(patch.stylePackId ?? null);
+                    setDirectionLibrarySelections((patch.librarySelections ?? []) as DesignLibrarySelection[]);
+                    if (accepted) go('plan');
+                  }}
+                />
+
+                <ProAxesPanel onApply={(selections) => setProAxisSelections(selections as DesignLibrarySelection[])} />
 
                 <div className="s2-palette" data-testid="palette-three-ways">
                   <h3 className="s0-sub">Palette, three ways</h3>

@@ -250,7 +250,8 @@ describe('Slice 3 / D2-06 reference repository contracts', () => {
     expect(cssTraitContractFailures(brutalist).join(' | ')).toMatch(/brutalist/i);
     const panelSource = readFileSync(join(root, 'src', 'v2', 'DesignLibraryPanel.tsx'), 'utf8');
     expect(panelSource).not.toContain('data-rank-summary');
-    expect(panelSource).toContain('not passed to Gate 2');
+    expect(panelSource).not.toContain('not passed to Gate 2');
+    expect(panelSource).toContain('pass to Gate 2 INFERENCE.json');
     expect(buildSlice2Options().length).toBe(289);
   });
 });

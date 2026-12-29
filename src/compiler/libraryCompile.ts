@@ -3,6 +3,17 @@
 import type { ConflictRecord, DesignGraph, DesignLibrarySelection, LockedAxisApplication, LockedCopyVoice } from './types.ts';
 import type { DesignOption } from '../designLibrary/schema.ts';
 import { findOption, typographySpecimen } from '../designLibrary/slice2.ts';
+import { buildPaletteOptions } from '../designLibrary/slice4Palettes.ts';
+import { buildReferenceOptions } from '../designLibrary/slice3References.ts';
+import { buildSlice6Options } from '../designLibrary/slice6Library.ts';
+
+/** Find any current library option (Slice 2 plus palette, reference and Slice 6 records). */
+function findAnyOption(id: string): DesignOption | undefined {
+  return findOption(id)
+    ?? buildPaletteOptions().find((option) => option.id === id)
+    ?? buildReferenceOptions().find((option) => option.id === id)
+    ?? buildSlice6Options().find((option) => option.id === id);
+}
 
 const CATEGORY_LABEL: Record<string, string> = {
   typography: 'typography',
@@ -63,7 +74,7 @@ export function applyLockedLibrarySelections(
   };
 
   for (const selection of locked) {
-    const option = findOption(selection.id);
+    const option = findAnyOption(selection.id);
     if (!option) {
       conflicts.push({
         id: `locked-axis:${selection.category}:${selection.id}:unknown`,
@@ -166,6 +177,51 @@ export function applyLockedLibrarySelections(
         ...next,
         librarySelections: [...(next.librarySelections ?? []).filter((item) => item.id !== option.id), card],
         provenance: [...next.provenance.filter((item) => item.id !== option.id), { id: option.id, label: category, source: 'user-edit' as const, detail: option.name }],
+      };
+    } else if (category === 'palettes') {
+      rule = 'replace:palette-tokens';
+      const pairs = option.tokens.flatMap((token) => {
+        const match = token.match(/^([a-z]+):\s*(#[0-9a-fA-F]{6})$/);
+        return match ? [{ name: match[1]!, hex: match[2]!.toUpperCase() }] : [];
+      });
+      next = {
+        ...next,
+        paletteName: option.name,
+        tokens: next.tokens.map((token) => {
+          const pair = pairs.find((item) => item.name === token.name);
+          return pair ? { ...token, hex: pair.hex } : token;
+        }),
+        rendering: [...next.rendering, `Palette selection: ${option.name} (${option.id}) — ${option.distinctTrait}`],
+      };
+    } else if (category === 'aesthetics') {
+      rule = 'replace:aesthetic-direction';
+      next = {
+        ...next,
+        aestheticName: option.name,
+        aestheticSummary: option.plainEffect,
+        rendering: [...next.rendering, `Aesthetic selection: ${option.name} (${option.id}) — ${option.distinctTrait}`],
+      };
+    } else if (category === 'references') {
+      rule = 'replace:reference-selection';
+      const reference = { id: option.id, name: option.name, role: 'selected Pro reference', exportable: option.rights.exportable, rightsClass: option.rights.status };
+      next = {
+        ...next,
+        referenceSelections: [...(next.referenceSelections ?? []).filter((item) => item.id !== option.id), reference],
+        rendering: [...next.rendering, `Reference pack selection: ${option.name} (${option.id}; ${option.rights.status}; ${option.rights.exportable ? 'exportable' : 'inspiration-only'})`],
+      };
+    } else if (category === 'components') {
+      rule = 'replace:component-recipe';
+      next = {
+        ...next,
+        layout: [...next.layout, `Components: ${option.name} (${option.id}) — ${option.distinctTrait}`],
+        rendering: [...next.rendering, `Component recipe: ${option.name} (${option.id})`],
+      };
+    } else if (category === 'imagery') {
+      rule = 'replace:imagery-style';
+      next = {
+        ...next,
+        assetPipeline: [...next.assetPipeline, `Imagery: ${option.name} (${option.id}) — ${option.distinctTrait}`],
+        rendering: [...next.rendering, `Imagery style: ${option.name} (${option.id})`],
       };
     } else {
       // Unknown locked category: never append silently; surface a revertable conflict.
