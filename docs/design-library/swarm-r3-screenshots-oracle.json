@@ -1,0 +1,157 @@
+{
+  "generatedAt": "2026-12-29T03:07:05.504Z",
+  "source": "merged main R3 (code merge afaea40) + docs/screenshots",
+  "checks": 9,
+  "pass": true,
+  "uniqueHashes": 9,
+  "viewportOrder": [
+    "1440x900 first, then 375x812; A15 also includes 768x900"
+  ],
+  "browserProbe": {
+    "pageErrors": 0,
+    "horizontalOverflow": false,
+    "desktopScrollWidthMinusInnerWidth": -15,
+    "mobileLookScrollWidth": 360,
+    "mobileLibraryScrollWidth": 371,
+    "mobileInnerWidth": 375,
+    "promptInkComputed": "rgb(242, 240, 234)"
+  },
+  "pixelContrast": {
+    "oracle": "scripts/design-library-r3-pixel-contrast-oracle.mjs",
+    "scope": "Sampled rendered pixels in direction preview text boxes only; dominant exact pixel color is background, farthest pixel color is foreground; threshold 4.5:1. Not a full WCAG audit and not a live-browser e2e pass.",
+    "source": "preview_playwright element captures on public preview with candidate rule .s5-preview .s5-preview__prompt { color: inherit; } injected before merge (fix merged in src/v2/slice5.css); full-viewport merged-main screenshots are in docs/design-library/screenshots/swarm-r3/desktop and mobile",
+    "screenshots": 6,
+    "textBoxes": 72,
+    "failedTextBoxes": 0,
+    "tiers": [
+      {
+        "tier": "Safe",
+        "samples": 24,
+        "minRatio": 4.98,
+        "pass": true
+      },
+      {
+        "tier": "Bold",
+        "samples": 24,
+        "minRatio": 5.91,
+        "pass": true
+      },
+      {
+        "tier": "Wild",
+        "samples": 24,
+        "minRatio": 5.5,
+        "pass": true
+      }
+    ],
+    "syntheticLowContrastRejected": true,
+    "pass": true
+  },
+  "blindCheck": {
+    "sampleCorrect": 20,
+    "sampleSize": 20,
+    "allCorrect": 200,
+    "allSize": 200,
+    "failures": []
+  },
+  "screenshots": [
+    {
+      "name": "desktop-library-plain-679",
+      "file": "docs/design-library/screenshots/swarm-r3/desktop/01-library-plain-679-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "4050c789b034058d09ee924dd1e6d47ff0430e6d4d834b20508f201d7246e6f1",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P0-1/P1-7 library plain line shows 679 of 679 quality-gated after full-200 blind check; references 200/200"
+    },
+    {
+      "name": "mobile-library-plain-679",
+      "file": "docs/design-library/screenshots/swarm-r3/mobile/01-library-plain-679-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "773310234c68892c058aabfe17dedb8b56cca6f1f87a6ac803106c92b5a9eaa1",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P0-1/P1-7 library plain line shows 679 of 679 quality-gated after full-200 blind check; references 200/200"
+    },
+    {
+      "name": "desktop-direction-previews",
+      "file": "docs/design-library/screenshots/swarm-r3/desktop/02-direction-previews-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "398480e21d047bb83c0eeb860da7e8ceda9e1035840ca44f0811d5766cef339b",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-4 contrast fix on merged main: 3 tier previews, prompt ink inherited; Bold trade-off describes Bold"
+    },
+    {
+      "name": "mobile-direction-previews",
+      "file": "docs/design-library/screenshots/swarm-r3/mobile/02-direction-previews-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "2f3bdce43f4a43b1a803354fc8f9f4c8f8c45b4aed405b6243423cd84009fa49",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "P1-4 contrast fix on merged main: 3 tier previews, prompt ink inherited; Bold trade-off describes Bold"
+    },
+    {
+      "name": "desktop-library-denominator-open",
+      "file": "docs/design-library/screenshots/swarm-r3/desktop/03-library-denominator-open-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "7e19f6ad2ba5e9e135cd93b7d85112b95e93efc275399d344f8322d7faf0e25c",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "Exact denominators: 14/14 categories, references 200/200, exportable 200 / inspiration-only 0 separate"
+    },
+    {
+      "name": "mobile-library-denominator-open",
+      "file": "docs/design-library/screenshots/swarm-r3/mobile/03-library-denominator-open-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "b5addac243052e4034a765c602fd97cf3246eb62a4bad8e9b17753e73c63f230",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "Exact denominators: 14/14 categories, references 200/200, exportable 200 / inspiration-only 0 separate"
+    },
+    {
+      "name": "v14-a15-look-1440",
+      "file": "docs/v14/screenshots/a15-look-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "8d8f938c85aaa5aa0d0a881ecf2a5508ccc26dc758e7f68756e6ddb47b923eba",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A15 PARTIAL responsive/accessibility evidence: look screen at 1440x900, 0 page errors, no overflow"
+    },
+    {
+      "name": "v14-a15-look-768",
+      "file": "docs/v14/screenshots/a15-look-768x900.png",
+      "viewport": "768x900",
+      "width": 768,
+      "height": 900,
+      "sha256": "5e0b5ae07a1e2447108935117e881b8172a36904da563d02ea64de3e6bb95059",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A15 PARTIAL responsive/accessibility evidence: look screen at 768x900, 0 page errors, no overflow"
+    },
+    {
+      "name": "v14-a15-look-375",
+      "file": "docs/v14/screenshots/a15-look-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "4493d4ed0a5cdeec35a1169fe6882b02aa4fc5cdee2abd40ca422e6b99257290",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A15 PARTIAL responsive/accessibility evidence: look screen at 375x812, 0 page errors, no overflow"
+    }
+  ]
+}

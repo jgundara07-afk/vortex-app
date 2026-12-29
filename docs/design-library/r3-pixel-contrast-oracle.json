@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T02:47:20.777Z",
+  "generatedAt": "2026-12-29T03:07:29.809Z",
   "scope": "Sampled rendered pixels in direction preview text boxes only; dominant exact pixel color is background, farthest pixel color is foreground; threshold 4.5:1. Not a full WCAG audit and not a live-browser e2e pass.",
-  "source": "preview_playwright on public preview with candidate rule .s5-preview .s5-preview__prompt { color: inherit; } injected (source fix in lane/r3-c)",
+  "source": "preview_playwright element captures on public preview with candidate rule .s5-preview .s5-preview__prompt { color: inherit; } injected before merge (fix merged in src/v2/slice5.css); full-viewport merged-main screenshots are in docs/design-library/screenshots/swarm-r3/desktop and mobile",
   "pageErrors": [],
   "screenshots": 6,
   "textBoxes": 72,

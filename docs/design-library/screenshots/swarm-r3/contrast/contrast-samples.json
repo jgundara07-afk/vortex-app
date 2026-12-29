@@ -1,5 +1,5 @@
 {
-  "source": "preview_playwright on public preview with candidate rule .s5-preview .s5-preview__prompt { color: inherit; } injected (source fix in lane/r3-c)",
+  "source": "preview_playwright element captures on public preview with candidate rule .s5-preview .s5-preview__prompt { color: inherit; } injected before merge (fix merged in src/v2/slice5.css); full-viewport merged-main screenshots are in docs/design-library/screenshots/swarm-r3/desktop and mobile",
   "capturedAt": "2026-12-29T02:39:25.322Z",
   "pageErrors": [],
   "samples": [
