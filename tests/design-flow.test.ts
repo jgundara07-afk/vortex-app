@@ -29,7 +29,9 @@ import {
   toggleRoleLock,
 } from '../src/designFlow/colors.ts';
 import DesignFlow from '../src/designFlow/DesignFlow.tsx';
-import { buildPatch, type FlowState } from '../src/designFlow/patch.ts';
+import { STORAGE_KEY, buildPatch, loadState, type FlowState } from '../src/designFlow/patch.ts';
+import DesignLibraryPanel from '../src/v2/DesignLibraryPanel.tsx';
+import { DEFAULT_FIVE } from '../src/designFlow/colors.ts';
 import { compileFlow, compileInputFromLegacy } from '../src/compiler/index.ts';
 import { defaultPicks } from '../src/v2/designEngine.ts';
 import { buildReferenceRecords } from '../src/designLibrary/slice3References.ts';
@@ -481,7 +483,75 @@ describe('gate 7: real design flow patch agreement', () => {
     const io = insp.graph.outputs;
     expect(io.referencesJson).toContain('real:legacy:notion');
     expect(io.referencesJson).toMatch(/"exportable": false/);
-    expect(io.promptMd).toMatch(/inspiration-only/i);
-    expect(io.designMd).toMatch(/inspiration-only/i);
+    expect(io.promptMd).toMatch(/inspiration only/i);
+    expect(io.promptMd).not.toMatch(/inspiration-only/i);
+    expect(io.designMd).toMatch(/inspiration only/i);
+    expect(io.referencesMd).toMatch(/inspiration only/i);
+    expect(io.referencesMd).not.toMatch(/inspiration-only/i);
+    expect(io.architectureMd).toMatch(/inspiration only/i);
+    expect(JSON.parse(io.referencesJson).selections[0].exportable, 'inspiration-only exportable flag').toBe(false);
+  });
+});
+
+describe('closing turn: provisional decisions applied', () => {
+  it('a new idea starts on calm fade, and a different idea starts fresh on calm fade again', () => {
+    const fresh = loadState('world:starlit-landscape', 'first idea');
+    expect(fresh.motionId).toBe('calm-fade');
+    expect(fresh.motionIntensity).toBe(50);
+    expect(fresh.motionLocked).toBe(false);
+    // Same idea keeps a changed motion; a new idea gets calm fade again.
+    const changed: FlowState = { ...fresh, ideaKey: 'first idea', motionId: 'snappy-spring', motionIntensity: 80 };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(changed));
+    expect(loadState('world:starlit-landscape', 'first idea').motionId).toBe('snappy-spring');
+    const nextIdea = loadState('world:starlit-landscape', 'a different idea');
+    expect(nextIdea.motionId).toBe('calm-fade');
+    expect(nextIdea.motionIntensity).toBe(50);
+  });
+
+  it('software world cards say Inspiration only plainly, and the shelf still lets calm fade change in one click', () => {
+    const html = renderToStaticMarkup(createElement(DesignFlow, {
+      idea: 'a private galaxy music library for calm evenings',
+      onPatch: () => undefined,
+      onApply: () => undefined,
+    }));
+    const text = html.replace(/<[^>]+>/g, ' ');
+    expect(text).toContain('Inspiration only');
+    expect(text).toContain('Open licence');
+    expect((text.match(/Inspiration only/g) ?? []).length).toBeGreaterThanOrEqual(4);
+    expect(html).toContain('data-testid="motion-choose-calm-fade"');
+    expect(html).toContain('data-testid="motion-choose-snappy-spring"');
+  });
+
+  it('the design library uses the same five-color selector, drops the old palette tab, keeps saved palettes reachable', () => {
+    const panel = readFileSync(join(root, 'src/v2/DesignLibraryPanel.tsx'), 'utf8');
+    expect(panel).toContain("from '../designFlow/ColorStudio.tsx'");
+    expect(panel).toContain('<ColorStudio');
+    expect(panel).not.toContain('PaletteStudioPanel');
+    expect(panel).not.toMatch(/\btab === 'palettes'/);
+    expect(panel).not.toMatch(/type LibraryTab = [^;]*'palettes'/);
+    expect(panel).not.toMatch(/const TABS[^;]*'palettes'/);
+    expect(panel).toContain("if (value === 'palettes'");
+    savePaletteTemplate({ name: 'Library saved', colors: DEFAULT_FIVE });
+    const html = renderToStaticMarkup(createElement(DesignLibraryPanel, {
+      initialTab: 'palettes',
+      selections: [],
+      onToggleSelect: () => undefined,
+      onToggleLock: () => undefined,
+      onClearSelections: () => undefined,
+      referenceSelections: [],
+      onReferenceChange: () => undefined,
+      onCustomReferenceAdded: () => undefined,
+      customReferenceRecords: [],
+      onApplyPalette: () => undefined,
+      appliedPalette: null,
+      extractSource: { name: AESTHETIC_CARDS[0].name, imagePalette: AESTHETIC_CARDS[0].imagePalette },
+    }));
+    expect(html).toContain('data-library-tab="colors"');
+    expect(html).toContain('data-testid="library-colors"');
+    expect(html).toContain('data-testid="five-color-selector"');
+    expect(html.split('data-testid="color-role"').length - 1).toBe(5);
+    expect(html).not.toContain('data-tab="palettes"');
+    expect(html).toContain('data-tab="colors"');
+    expect(html).toContain('Library saved');
   });
 });

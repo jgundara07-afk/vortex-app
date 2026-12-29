@@ -279,7 +279,10 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
       expect(source, hook).toContain(hook);
     }
     const panel = readFileSync(join(root, 'src/v2/DesignLibraryPanel.tsx'), 'utf8');
-    expect(panel).toContain('PaletteStudioPanel');
+    // Delta follow-up: the library now renders the shared five-color selector instead of the old palette tab.
+    expect(panel).toContain('ColorStudio');
+    expect(panel).not.toContain('PaletteStudioPanel');
+    expect(panel).not.toMatch(/\btab === 'palettes'/);
     const app = readFileSync(join(root, 'src/v2/Slice2App.tsx'), 'utf8');
     expect(app).toMatch(/palettePresetId|studioPalette/);
     // UI anchors must derive from edited/locked roles only and describe/extract must preserve locks.

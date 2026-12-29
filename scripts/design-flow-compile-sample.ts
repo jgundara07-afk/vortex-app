@@ -70,5 +70,43 @@ const files: Array<[string, string]> = [
 ];
 for (const [name, text] of files) writeFileSync(join(outDir, name), text);
 writeFileSync(join(outDir, 'selection.json'), JSON.stringify({ idea, flow, patch }, null, 2));
-console.log(`WROTE ${files.length} outputs + selection.json to docs/design-flow/samples`);
-console.log(`lint: ${result.lint.checks.filter((c) => c.pass).length}/${result.lint.checks.length} checks pass`);
+
+// Second sample: an inspiration-only software world. Its reference stays inspiration only, never exported.
+const softCard = aestheticById('world:soft-notebook-pages');
+const softFlow: FlowState = {
+  ...flow,
+  selectedAestheticId: softCard.id,
+  imageryId: softCard.imageryId,
+  colors: { ...softCard.baseColors },
+  lockedRoles: [],
+  templateName: '',
+  colorSource: 'aesthetic',
+  colorSourceLabel: `${softCard.name} palette`,
+};
+const softPatch = buildPatch(softFlow);
+const softResult = compileFlow({
+  ...base,
+  librarySelections: softPatch.librarySelections,
+  referenceSelections: softPatch.referenceSelections,
+  paletteColors: softPatch.palette.colors,
+  paletteStudioLabel: softPatch.palette.label,
+  paletteStudioMode: softPatch.palette.mode,
+  paletteLockedRoles: softPatch.palette.lockedRoles,
+  customComposition: softPatch.customComposition,
+});
+const so = softResult.graph.outputs;
+const softDir = join(outDir, 'inspiration-only');
+mkdirSync(softDir, { recursive: true });
+const softFiles: Array<[string, string]> = [
+  ['DESIGN.md', so.designMd],
+  ['ARCHITECTURE.md', so.architectureMd],
+  ['VORTEX-PROMPT.md', so.promptMd],
+  ['INFERENCE.json', so.inferenceJson],
+  ['REFERENCES.md', so.referencesMd],
+  ['REFERENCES.json', so.referencesJson],
+];
+for (const [name, text] of softFiles) writeFileSync(join(softDir, name), text);
+writeFileSync(join(softDir, 'selection.json'), JSON.stringify({ idea, flow: softFlow, patch: softPatch }, null, 2));
+
+console.log(`WROTE ${files.length} outputs + selection.json to docs/design-flow/samples and the same set for ${softCard.id} to docs/design-flow/samples/inspiration-only`);
+console.log(`lint: ${result.lint.checks.filter((c) => c.pass).length}/${result.lint.checks.length} checks pass; inspiration-only sample lint: ${softResult.lint.checks.filter((c) => c.pass).length}/${softResult.lint.checks.length}`);

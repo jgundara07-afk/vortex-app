@@ -22,6 +22,7 @@ export function loadFiles(root = ROOT) {
     studio: read('src/v2/DirectionStudioPanel.tsx'),
     designFlow: read('src/designFlow/DesignFlow.tsx'),
     designFlowData: read('src/designFlow/data.ts'),
+    designFlowColors: read('src/designFlow/ColorStudio.tsx'),
     designFlowMotions: read('src/designFlow/motions.ts'),
     slice2App: read('src/v2/Slice2App.tsx'),
     libraryPanel: read('src/v2/DesignLibraryPanel.tsx'),
@@ -199,13 +200,15 @@ export function runVerifier(files) {
   // E-08 design flow screen: real-image worlds first, one primary action, motion, five colors, preview, no slop.
   {
     const flow = files.designFlow;
+    const colorsUi = files.designFlowColors ?? '';
     const topStart = flow.indexOf('className="df-top"');
     const topEnd = flow.indexOf('className="df-layout"');
     const top = topStart >= 0 && topEnd > topStart ? flow.slice(topStart, topEnd) : '';
     const primaryCount = (top.match(/df-btn df-btn--primary/g) ?? []).length;
     const forbidden = ['quality-gated', '/679', 'INFERENCE.json', 'direction-score', 'weighted-influences', 'oracle', 'DesignGraph', 'fixture'];
-    const slop = forbidden.filter((word) => flow.includes(word));
-    const controls = ['accept-all', 'direction-studio', 'aesthetic-card', 'aesthetic-card-image', 'aesthetic-lightbox', 'five-color-selector', 'motion-selector', 'fine-tune', 'design-preview', 'design-undo'].every((needle) => flow.includes(`data-testid="${needle}"`));
+    const slop = forbidden.filter((word) => flow.includes(word) || colorsUi.includes(word));
+    // The five-color selector is shared with the design library and lives in ColorStudio.tsx.
+    const controls = ['accept-all', 'direction-studio', 'aesthetic-card', 'aesthetic-card-image', 'aesthetic-lightbox', 'motion-selector', 'fine-tune', 'design-preview', 'design-undo'].every((needle) => flow.includes(`data-testid="${needle}"`)) && colorsUi.includes('data-testid="five-color-selector"');
     const realImages = flow.includes('data-testid="aesthetic-card-image"') && files.designFlowData.includes('REAL_REFERENCES') && !files.designFlowData.includes('/references/');
     const seeAll = flow.includes('data-testid="open-library"') && files.slice2App.includes('<DesignFlow');
     const ok = top.length > 0 && slop.length === 0 && controls && primaryCount === 1 && realImages && seeAll;

@@ -2,7 +2,7 @@
 // five-color value, template name, lock, reject and custom value. Pure; no DOM and no React.
 import type { CompileInput, DesignLibrarySelection } from '../compiler/types.ts';
 import type { PaletteColors, PaletteRole } from '../designLibrary/slice4Palettes.ts';
-import type { AppliedPalette } from '../v2/PaletteStudioPanel.tsx';
+import type { AppliedPalette } from '../v2/paletteTypes.ts';
 import {
   FINE_TUNE_CATEGORIES,
   aestheticById,
@@ -45,6 +45,8 @@ export interface FlowState {
   templateName: string;
   colorSource: 'preset' | 'custom' | 'describe' | 'extract' | 'template' | 'harmony' | 'aesthetic';
   colorSourceLabel: string;
+  /** The idea this flow belongs to. A different idea starts fresh, so motion returns to calm fade. */
+  ideaKey?: string;
 }
 
 export const STORAGE_KEY = 'vortex.designFlow.v1';
@@ -79,16 +81,19 @@ function starterState(recommendedId: string): FlowState {
   };
 }
 
-export function loadState(recommendedId: string): FlowState {
+export function loadState(recommendedId: string, ideaKey?: string): FlowState {
   const base = starterState(recommendedId);
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return base;
+    if (!raw) return { ...base, ...(ideaKey ? { ideaKey } : {}) };
     const saved = JSON.parse(raw) as Partial<FlowState>;
-    if (!saved || typeof saved !== 'object') return base;
+    if (!saved || typeof saved !== 'object') return { ...base, ...(ideaKey ? { ideaKey } : {}) };
+    // A new idea starts fresh: it keeps the calm fade default motion instead of the last idea's motion.
+    if (ideaKey && saved.ideaKey && saved.ideaKey !== ideaKey) return { ...base, ideaKey };
     return {
       ...base,
       ...saved,
+      ...(ideaKey ? { ideaKey } : {}),
       colors: { ...base.colors, ...(saved.colors ?? {}) },
       categoryPicks: { ...base.categoryPicks, ...(saved.categoryPicks ?? {}) },
       categoryCustom: { ...(saved.categoryCustom ?? {}) },
@@ -142,7 +147,7 @@ export function buildPatch(state: FlowState): DesignFlowPatch {
   }
   const referenceSelections = [{ id: card.referenceId, role: state.referenceRole === 'reject' ? 'reject' : state.referenceRole }];
   const customValues: Array<{ axis: string; value: string; provenance: string }> = [
-    { axis: 'aesthetic-world', value: `${card.name} (from real reference ${card.referenceId}, ${card.sourceFamily}, ${card.rightsTier})`, provenance: 'reference-led' },
+    { axis: 'aesthetic-world', value: `${card.name} (from real reference ${card.referenceId}, ${card.sourceFamily}, ${card.rightsTier === 'exportable' ? 'open licence, exportable' : 'inspiration only, never exported'})`, provenance: 'reference-led' },
     { axis: 'motion', value: `${motion.name} at ${state.motionIntensity}%${state.reducedMotion ? ', reduced motion equivalent' : ''}`, provenance: 'user-edit' },
     { axis: 'imagery', value: `${imagery.name} (${imagery.id}; ${imagery.licence})`, provenance: 'user-edit' },
     { axis: 'palette-provenance', value: `${state.colorSourceLabel}${state.templateName ? ` template "${state.templateName}"` : ''}; locked roles: ${state.lockedRoles.join(', ') || 'none'}`, provenance: state.colorSource === 'preset' ? 'preset' : state.colorSource === 'template' ? 'custom' : 'user-edit' },

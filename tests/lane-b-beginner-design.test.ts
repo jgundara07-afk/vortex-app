@@ -73,12 +73,15 @@ describe('Lane B / L-07: beginner Design screen', () => {
 
   it('wires the design flow on the look screen with one header and See all', () => {
     const flowSource = readFileSync(join(root, 'src/designFlow/DesignFlow.tsx'), 'utf8');
+    const colorsSource = readFileSync(join(root, 'src/designFlow/ColorStudio.tsx'), 'utf8');
     expect(appSource).toContain('<DesignFlow');
     expect(appSource).toContain("onOpenLibrary={() => go('library')}");
     expect(flowSource).toContain('data-testid="open-library"');
     expect(flowSource).toContain('See all styles and references');
     expect(flowSource).toContain('data-testid="design-preview"');
-    expect(flowSource).toContain('data-testid="five-color-selector"');
+    // The five-color selector is shared with the design library and lives in ColorStudio.tsx.
+    expect(flowSource).toContain('<ColorStudio');
+    expect(colorsSource).toContain('data-testid="five-color-selector"');
     expect(flowSource).toContain('data-testid="motion-selector"');
     expect(appSource).not.toContain('Three coherent directions that differ in concept');
   });

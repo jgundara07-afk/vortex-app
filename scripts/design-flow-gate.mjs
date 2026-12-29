@@ -167,6 +167,22 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   record(`DF-IMAGES-${size}`, cardCount >= 16 && loaded === cardCount, `${loaded}/${cardCount} aesthetic cards load a real image (natural size > 0, not broken)`);
   const families = await page.evaluate(() => new Set([...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((el) => el.getAttribute('data-aesthetic-id'))).size);
   record(`DF-WORLDS-${size}`, families === cardCount, `${families} distinct worlds shown`);
+  const rights = await page.evaluate(() => [...document.querySelectorAll('[data-testid="aesthetic-card"]')].map((card) => ({
+    id: card.getAttribute('data-aesthetic-id') ?? '',
+    meta: card.querySelector('.df-card__meta')?.textContent ?? '',
+  })));
+  const openRight = rights.filter((item) => /Open licence/.test(item.meta)).length;
+  const inspRight = rights.filter((item) => /Inspiration only/.test(item.meta)).length;
+  const softwareRight = rights.filter((item) => /Software/.test(item.meta));
+  record(`DF-WORLDS-RIGHTS-${size}`, rights.length === 16 && openRight === 12 && inspRight === 4 && softwareRight.length === 4 && softwareRight.every((item) => /Inspiration only/.test(item.meta) && !/Open licence/.test(item.meta)),
+    `${openRight} cards say Open licence, ${inspRight} say Inspiration only; all ${softwareRight.length} software worlds say Inspiration only (${softwareRight.map((item) => item.id).join(', ')})`);
+  await page.selectOption('[data-testid="aesthetic-filter-family"]', 'Software');
+  await page.waitForTimeout(250);
+  await page.locator('[data-testid="aesthetic-worlds"]').scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, 120));
+  await shot('worlds-rights');
+  await page.selectOption('[data-testid="aesthetic-filter-family"]', '');
+  await page.waitForTimeout(200);
   await page.evaluate(() => window.scrollTo(0, 0));
 
   // 3. Choose an aesthetic by sight, open lightbox, borrow colour only, reject another card.
@@ -202,6 +218,15 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
   await page.locator('[data-testid="motion-selector"]').scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   await shot('motion-open');
+  const defaultMotion = await page.evaluate(() => ({
+    chosen: document.querySelector('[data-testid="motion-choose-calm-fade"]')?.textContent?.trim() ?? '',
+    snappy: document.querySelector('[data-testid="motion-choose-snappy-spring"]')?.textContent?.trim() ?? '',
+    playing: Boolean(document.querySelector('[data-testid="motion-stage-calm-fade"]')?.classList.contains('is-playing')),
+    recipe: document.querySelector('[data-testid="design-recipe"]')?.textContent ?? '',
+  }));
+  record(`DF-MOTION-DEFAULT-${size}`, defaultMotion.chosen === 'Chosen' && defaultMotion.snappy === 'Choose' && defaultMotion.playing && /Calm fade/.test(defaultMotion.recipe),
+    `new idea starts on calm fade (shelf: ${defaultMotion.chosen}, snappy says ${defaultMotion.snappy}; stage playing: ${defaultMotion.playing})`);
+  await shot('motion-default');
   await page.click('[data-testid="motion-choose-snappy-spring"]');
   await page.waitForTimeout(260);
   const moveSample = await page.evaluate(async () => {
@@ -468,6 +493,32 @@ for (const [size, viewport] of [['1440', { width: 1440, height: 900 }], ['375', 
     };
   });
   record(`DF-FLOW-BUILD-${size}`, buildInfo.cards >= 2 && buildInfo.before && buildInfo.folder.length > 0 && buildInfo.start, `providers (${buildInfo.cards}) before folder; folder "${buildInfo.path}"; build start "${buildInfo.startLabel}" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)`);
+  // 9. Same five-color selector inside the design library; old palette links open the Colors tab.
+  await page.goto(`${base}/?screen=library&tab=palettes`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="design-library"]');
+  await page.waitForSelector('[data-testid="library-colors"]');
+  await page.waitForTimeout(300);
+  const libBefore = await page.evaluate(() => ({
+    tab: document.querySelector('[data-testid="design-library"]')?.getAttribute('data-library-tab') ?? '',
+    roles: document.querySelectorAll('[data-testid="library-colors"] [data-testid="color-role"]').length,
+    selector: Boolean(document.querySelector('[data-testid="library-colors"] [data-testid="five-color-selector"]')),
+    oldTab: Boolean(document.querySelector('[data-tab="palettes"]')),
+    colorsTab: Boolean(document.querySelector('[data-tab="colors"]')),
+    shown: [...document.querySelectorAll('[data-testid="library-colors"] [data-testid="color-template-row"]')].map((row) => row.getAttribute('data-template-name')),
+    note: document.querySelector('[data-testid="library-colors"] [data-testid="color-templates-note"]')?.textContent ?? '',
+  }));
+  await page.fill('[data-testid="library-colors"] [data-testid="color-hex-accent"]', '#E0A23C');
+  await page.waitForTimeout(150);
+  const libAccent = await page.locator('[data-testid="library-colors"] [data-testid="color-role"][data-role="accent"] .df-role__hex').innerText();
+  await page.locator('[data-testid="library-colors"] [data-testid="color-lock-accent"]').click();
+  await page.waitForTimeout(100);
+  const libLock = await page.locator('[data-testid="library-colors"] [data-testid="color-lock-accent"]').getAttribute('aria-pressed');
+  await page.locator('[data-testid="library-colors"] [data-testid="color-role"]').first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await shot('library-colors');
+  record(`DF-LIBRARY-COLORS-${size}`, libBefore.tab === 'colors' && libBefore.roles === 5 && libBefore.selector && !libBefore.oldTab && libBefore.colorsTab && libBefore.shown.includes('Evening Glass Renamed') && libAccent.toUpperCase() === '#E0A23C' && libLock === 'true',
+    `old palettes link lands on Colors tab; shared selector has ${libBefore.roles} roles; saved palette "Evening Glass Renamed" reachable=${libBefore.shown.includes('Evening Glass Renamed')}; accent edit -> ${libAccent}, locked=${libLock}; palettes tab removed=${!libBefore.oldTab}`);
+
   const took = Math.round((Date.now() - started) / 1000);
   record(`DF-TIME-${size}`, took <= 300, `beginner walk took ${took}s (limit 300s)`);
   record(`DF-ERRORS-${size}`, errors.length === 0, `console and page errors: ${errors.length ? errors.slice(0, 3).join(' | ') : 'none'}`);

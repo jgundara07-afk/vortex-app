@@ -42,6 +42,8 @@ check('G1', 'aesthetic worlds are real images on disk', AESTHETIC_CARDS.length =
 check('G1', 'browser loaded every image on both sizes', okRow('DF-IMAGES-1440') && okRow('DF-IMAGES-375'), `DF-IMAGES-1440=${okRow('DF-IMAGES-1440')} DF-IMAGES-375=${okRow('DF-IMAGES-375')}`);
 check('G1', 'world pick, lightbox, reject and more/less work', ['DF-WORLDS', 'DF-CHOOSE', 'DF-LIGHTBOX', 'DF-REJECT'].every((p) => okRow(`${p}-1440`) && okRow(`${p}-375`)),
   'DF-WORLDS / DF-CHOOSE / DF-LIGHTBOX / DF-REJECT pass on 1440 and 375');
+check('G1', 'cards show plain rights labels; software worlds stay inspiration only', okRow('DF-WORLDS-RIGHTS-1440') && okRow('DF-WORLDS-RIGHTS-375'),
+  `${row('DF-WORLDS-RIGHTS-1440')?.detail ?? 'missing'}`);
 const sheet1440 = 'docs/design-flow/contact-sheets/worlds-1440.png';
 const sheet375 = 'docs/design-flow/contact-sheets/worlds-375.png';
 check('G1', 'contact sheets exist with 16 untitled real images', exists(sheet1440) && exists(sheet375) && okRow('CONTACT-SHEET'),
@@ -57,19 +59,26 @@ check('G2', 'nine named motion families animate with real CSS keyframes', MOTION
   `${MOTION_FAMILIES.length} families (${MOTION_FAMILIES.map((m) => m.id).join(', ')}); keyframes ${keyframeNames.length} (${keyframeNames.join(', ')}); family rules ${keyframeHits.length}/9`);
 check('G2', 'every family has a reduced-motion equivalent', reducedCss && MOTION_FAMILIES.every((m) => Boolean(m.reducedReplacement)),
   `toggle class rule + OS prefers-reduced-motion media rule with animation:none !important=${reducedCss}; per-family reduced text present for ${MOTION_FAMILIES.length}/9`);
-check('G2', 'motion gate rows pass on the real product shape', motionRows.length === 10 && motionRows.every((r) => r.ok),
-  `${motionRows.filter((r) => r.ok).length}/${motionRows.length} DF-MOTION rows (move, pause, compare, reduced, lock × 2 sizes)`);
+check('G2', 'motion gate rows pass on the real product shape', motionRows.length === 12 && motionRows.every((r) => r.ok),
+  `${motionRows.filter((r) => r.ok).length}/${motionRows.length} DF-MOTION rows (move, pause, compare, reduced, lock, default × 2 sizes)`);
+check('G2', 'a new idea defaults to calm fade and one click changes it', okRow('DF-MOTION-DEFAULT-1440') && okRow('DF-MOTION-DEFAULT-375') && okRow('DF-MOTION-MOVES-1440'),
+  `${row('DF-MOTION-DEFAULT-1440')?.detail ?? 'missing'}; one click to snappy spring checked by DF-MOTION-MOVES`);
 
 // G3 five-colour selector
 const roleHeight = /\.df-role__swatch\s*\{[^}]*height:\s*(\d+)px/.exec(css);
-const roleTestIds = PRIMARY_ROLES.filter(() => flowTsx.includes('data-role={info.role}') && flowTsx.includes('data-testid="color-role"')).length;
+const roleTsx = read('src/designFlow/ColorStudio.tsx');
+const roleTestIds = PRIMARY_ROLES.filter(() => roleTsx.includes('data-role={info.role}') && roleTsx.includes('data-testid="color-role"')).length;
 const colorRows = rowsMatching(/^DF-COLORS-/);
 check('G3', 'five primary colour roles with large tiles', PRIMARY_ROLES.length === 5 && roleTestIds === 5 && roleHeight && Number(roleHeight[1]) >= 100,
   `${PRIMARY_ROLES.length} primary roles + line row; colour swatch height ${roleHeight?.[1]}px; 5 role tiles with editable colour input; DF-COLORS-PROMINENT-1440=${okRow('DF-COLORS-PROMINENT-1440')} / 375=${okRow('DF-COLORS-PROMINENT-375')}`);
 check('G3', 'pick, lock, regenerate, randomise, slider, swap, describe, extract, search, contrast fail + repair all work', colorRows.length === 26 && colorRows.every((r) => r.ok),
   `${colorRows.filter((r) => r.ok).length}/${colorRows.length} DF-COLORS rows`);
-check('G3', 'custom template save, rename, duplicate, delete and reapply work', okRow('DF-COLORS-TEMPLATE-1440') && okRow('DF-COLORS-TEMPLATE-375') && okRow('DF-COLORS-TEMPLATE-LIFECYCLE-1440') && okRow('DF-COLORS-TEMPLATE-LIFECYCLE-375') && /savePaletteTemplate/.test(flowTsx),
-  'DF-COLORS-TEMPLATE + DF-COLORS-TEMPLATE-LIFECYCLE pass on both sizes; savePaletteTemplate wired');
+check('G3', 'custom template save, rename, duplicate, delete and reapply work', okRow('DF-COLORS-TEMPLATE-1440') && okRow('DF-COLORS-TEMPLATE-375') && okRow('DF-COLORS-TEMPLATE-LIFECYCLE-1440') && okRow('DF-COLORS-TEMPLATE-LIFECYCLE-375') && /savePaletteTemplate/.test(roleTsx),
+  'DF-COLORS-TEMPLATE + DF-COLORS-TEMPLATE-LIFECYCLE pass on both sizes; savePaletteTemplate wired in the shared selector');
+const libTsx = read('src/v2/DesignLibraryPanel.tsx');
+const libraryShared = libTsx.includes('<ColorStudio') && libTsx.includes("from '../designFlow/ColorStudio.tsx'") && !libTsx.includes('PaletteStudioPanel') && /value === 'palettes'/.test(libTsx) && !/\btab === 'palettes'/.test(libTsx) && !/data-tab="palettes"/.test(libTsx);
+check('G3', 'the same five-color selector is used inside the design library; old palette tab removed; saved palettes reachable', libraryShared && okRow('DF-LIBRARY-COLORS-1440') && okRow('DF-LIBRARY-COLORS-375'),
+  `ColorStudio rendered in DesignLibraryPanel; old tab removed; old palettes link maps to Colors (${okRow('DF-LIBRARY-COLORS-1440')}/${okRow('DF-LIBRARY-COLORS-375')}); ${row('DF-LIBRARY-COLORS-1440')?.detail ?? 'missing'}`);
 
 // G4 customization
 const customRows = rowsMatching(/^DF-(CUSTOMIZE|IMAGERY|MATERIAL)/);
@@ -109,8 +118,9 @@ check('G7', 'motion easing token agrees in DESIGN, prompt and INFERENCE', ['DESI
   'cubic-bezier(0.34, 1.4, 0.64, 1) in 3 outputs (ARCHITECTURE names the motion and duration)');
 check('G7', 'references manifest names the chosen reference and exports no inspiration-only image', sample('REFERENCES.json').includes('real:met:cottier-stained-glass-window') && !/inspiration-only/i.test(sample('REFERENCES.json')) && /"exportable": true/.test(sample('REFERENCES.json')),
   'REFERENCES.json: chosen Met CC0 reference exportable; no inspiration-only entry in this exportable selection');
-check('G7', 'inspiration-only world is never marked exportable', read('tests/design-flow.test.ts').includes('inspiration-only world is named'),
-  'covered by tests/design-flow.test.ts: real:legacy:notion compiles to "exportable": false and is named inspiration-only in DESIGN and prompt');
+const inspSample = (name) => read(`docs/design-flow/samples/inspiration-only/${name}`);
+check('G7', 'inspiration-only world says "inspiration only" plainly and exportable: false lands', inspSample('REFERENCES.json').includes('real:legacy:notion') && /"exportable": false/.test(inspSample('REFERENCES.json')) && /inspiration only/i.test(inspSample('REFERENCES.md')) && /is inspiration only/i.test(inspSample('REFERENCES.md')) && /inspiration only/i.test(inspSample('DESIGN.md')) && /inspiration only/i.test(inspSample('VORTEX-PROMPT.md')),
+  'samples/inspiration-only: REFERENCES.json has real:legacy:notion with "exportable": false; REFERENCES.md, DESIGN.md and VORTEX-PROMPT.md say "inspiration only" plainly; tests/design-flow.test.ts also asserts this');
 
 // G8 inspector: evidence is inspectable
 const allExist = ['docs/design-flow/samples', 'docs/design-flow/screens', 'docs/design-flow/contact-sheets'].every(exists);
@@ -136,14 +146,14 @@ check('G10', 'design flow gate has zero failures', gateOk, `${gateRows.filter((r
 
 // required screenshots
 const shots = readdirSync(join(root, 'docs/design-flow/screens')).filter((f) => f.endsWith('.png')).sort();
-const needPrefixes = ['home', 'look-open', 'look-worlds', 'aesthetic-lightbox', 'motion-open', 'motion-compare', 'motion-reduced', 'colors-open', 'colors-picked', 'colors-contrast-fail', 'colors-template', 'fine-tune', 'mix', 'imagery', 'material', 'custom', 'preview-desktop', 'preview-phone', 'preview-compare', 'plan', 'build'];
+const needPrefixes = ['home', 'look-open', 'look-worlds', 'worlds-rights', 'aesthetic-lightbox', 'motion-open', 'motion-default', 'motion-compare', 'motion-reduced', 'colors-open', 'colors-picked', 'colors-contrast-fail', 'colors-template', 'fine-tune', 'mix', 'imagery', 'material', 'custom', 'preview-desktop', 'preview-phone', 'preview-compare', 'plan', 'build', 'library-colors'];
 const sizeCoverage = {};
 for (const size of [1440, 375]) {
   const list = shots.filter((f) => f.includes(`-${size}-`));
   sizeCoverage[size] = { count: list.length, prefixes: Object.fromEntries(needPrefixes.map((p) => [p, list.some((f) => f.includes(`${p}-${size}`) || f.includes(`-${size}-${p}`) || f.includes(`${size}-${p}`))])) };
 }
 const missingPrefix = [1440, 375].flatMap((size) => Object.entries(sizeCoverage[size].prefixes).filter(([, ok]) => !ok).map(([p]) => `${size}:${p}`));
-check('EVIDENCE', 'screenshots exist at 1440x900 and 375x812 for every major state', missingPrefix.length === 0 && sizeCoverage[1440].count >= 20 && sizeCoverage[375].count >= 20,
+check('EVIDENCE', 'screenshots exist at 1440x900 and 375x812 for every major state', missingPrefix.length === 0 && sizeCoverage[1440].count >= 28 && sizeCoverage[375].count >= 28,
   `1440: ${sizeCoverage[1440].count} shots; 375: ${sizeCoverage[375].count} shots; missing prefixes: ${missingPrefix.join(', ') || 'none'}; files under docs/design-flow/screens/`);
 
 const passed = results.filter((r) => r.ok).length;
