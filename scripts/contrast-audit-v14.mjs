@@ -1,7 +1,20 @@
 // WCAG contrast audit for the current V14 app (Slice2App), measured in a real browser.
 // Audits visible text pairs and control borders/focus indicators on ten primary screens at 1440 and 375.
 // Run against the Vite dev server on :3000: node scripts/contrast-audit-v14.mjs
+import { existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+
+// Sandbox shim: if browser libraries were staged in /tmp/pwlibs, expose them.
+if (existsSync('/tmp/pwlibs/usr/lib/x86_64-linux-gnu')) {
+  process.env.LD_LIBRARY_PATH = [
+    '/tmp/pwlibs/usr/lib/x86_64-linux-gnu',
+    '/tmp/pwlibs/lib/x86_64-linux-gnu',
+    process.env.LD_LIBRARY_PATH,
+  ]
+    .filter(Boolean)
+    .join(':');
+  if (existsSync('/tmp/pwlibs/fonts.conf')) process.env.FONTCONFIG_FILE = '/tmp/pwlibs/fonts.conf';
+}
 
 const BASE = process.env.V14_CONTRAST_BASE ?? 'http://127.0.0.1:3000';
 const IDEA = encodeURIComponent('a private galaxy music library');
