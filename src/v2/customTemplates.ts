@@ -8,6 +8,7 @@ export interface PaletteTemplate {
   colors: PaletteColors;
   createdAt: string;
   version: number;
+  lockedRoles?: string[];
 }
 
 const PALETTE_KEY = 'vortex.paletteTemplates.v1';
@@ -49,14 +50,14 @@ export function loadPaletteTemplates(): PaletteTemplate[] {
   return readList<PaletteTemplate>(PALETTE_KEY).filter((item) => item && typeof item.id === 'string' && item.colors);
 }
 
-export function savePaletteTemplate(input: { name: string; colors: PaletteColors }): PaletteTemplate {
+export function savePaletteTemplate(input: { name: string; colors: PaletteColors; lockedRoles?: string[] }): PaletteTemplate {
   const name = input.name.trim() || 'My palette';
   const colors = { ...DEFAULT_COLORS, ...input.colors };
   const list = loadPaletteTemplates();
   const existing = list.find((item) => item.name.toLowerCase() === name.toLowerCase());
   const next: PaletteTemplate = existing
-    ? { ...existing, name, colors, version: existing.version + 1 }
-    : { id: paletteTemplateId(name), name, colors, createdAt: new Date().toISOString(), version: 1 };
+    ? { ...existing, name, colors, lockedRoles: input.lockedRoles, version: existing.version + 1 }
+    : { id: paletteTemplateId(name), name, colors, createdAt: new Date().toISOString(), version: 1, lockedRoles: input.lockedRoles };
   writeList(PALETTE_KEY, [...list.filter((item) => item.id !== next.id), next]);
   return next;
 }

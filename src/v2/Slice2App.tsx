@@ -36,7 +36,7 @@ import { readDesktopContext } from './desktop.ts';
 import BuildFlow, { type BuildScreen, type CompiledBundle } from './BuildFlow.tsx';
 import V14StubRun from '../v14/V14StubRun.tsx';
 import Slice4Flow, { type Slice4Screen } from './Slice4Flow.tsx';
-import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections, proAxesFor } from '../compiler/index.ts';
+import { compileFlow, compileInputFromLegacy, parseDump, mergeDumpIntoAnswers, buildSignalReadback, buildDirections } from '../compiler/index.ts';
 import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback } from '../compiler/index.ts';
 import { VoiceField } from './Voice.tsx';
 import { lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
@@ -47,7 +47,7 @@ import V14Iteration from '../v14/V14Iteration.tsx';
 import '../v14/r4-plan.css';
 import type { CompileInput, DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
-import DirectionStudioPanel from './DirectionStudioPanel.tsx';
+import DesignFlow, { type DesignFlowPatch } from '../designFlow/DesignFlow.tsx';
 import ProAxesPanel from './ProAxesPanel.tsx';
 import { V2_STORAGE_KEY } from './storage.ts';
 import { CATEGORY_LABELS, type Category } from './library.ts';
@@ -275,7 +275,7 @@ export default function Slice2App() {
   const [clarity, setClarity] = useState(() => clarityBoard(demo ? { ...SAMPLE_ANSWERS, idea: urlIdea || SAMPLE_IDEA } : defaultsForIdea(urlIdea || initialIdeaFromLaunch())));
   const [picks, setPicks] = useState<DesignPicks>(() => defaultPicks(urlIdea || (demo ? SAMPLE_IDEA : initialIdeaFromLaunch() || SAMPLE_IDEA)));
   const picksTouched = useRef(false);
-  const [undoPick, setUndoPick] = useState<DesignPicks | null>(null);
+  const [, setUndoPick] = useState<DesignPicks | null>(null);
   const ideaRef = useRef<HTMLTextAreaElement | null>(null);
   const [savedPath, setSavedPath] = useState('');
   const [saveNote, setSaveNote] = useState('');
@@ -298,16 +298,17 @@ export default function Slice2App() {
   const [styleOverride, setStyleOverride] = useState<string | null>(null);
   const [directionWeights] = useState<Record<string, number>>({});
   const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
-  const [directionLibrarySelections, setDirectionLibrarySelections] = useState<DesignLibrarySelection[]>([]);
-  const [directionCustomComposition, setDirectionCustomComposition] = useState<CompileInput['customComposition']>(undefined);
+  const [directionLibrarySelections] = useState<DesignLibrarySelection[]>([]);
+  const [directionCustomComposition] = useState<CompileInput['customComposition']>(undefined);
   const [proAxisSelections, setProAxisSelections] = useState<DesignLibrarySelection[]>([]);
   const [referenceSelections, setReferenceSelections] = useState<ReferenceSelection[]>([]);
   const [customReferences, setCustomReferences] = useState<ReferenceRecord[]>([]);
   const [studioPalette, setStudioPalette] = useState<AppliedPalette | null>(null);
+  const [designFlowPatch, setDesignFlowPatch] = useState<DesignFlowPatch | null>(null);
   const [paletteMode, setPaletteMode] = useState<'none' | 'custom-hex' | 'describe' | 'extract'>('none');
   const [paletteText, setPaletteText] = useState('');
   const [palettePixels, setPalettePixels] = useState<number[] | null>(null);
-  const [paletteImageName, setPaletteImageName] = useState('');
+  const [paletteImageName] = useState('');
   const [appShot, setAppShot] = useState<AppShot | null>(null);
   const [appShotLoading, setAppShotLoading] = useState(false);
 
@@ -324,10 +325,18 @@ export default function Slice2App() {
   const compilerInput = useMemo(
     () => ({
       ...compileInputFromLegacy(activeIdea, effectiveAnswers, picks, { value: answers.name, status: nameStatus }),
-      librarySelections: [...librarySelections, ...directionLibrarySelections, ...proAxisSelections],
-      referenceSelections,
+      librarySelections: designFlowPatch ? designFlowPatch.librarySelections : [...librarySelections, ...directionLibrarySelections, ...proAxisSelections],
+      referenceSelections: designFlowPatch ? designFlowPatch.referenceSelections : referenceSelections,
       customReferences,
-      ...(studioPalette ? {
+      ...(designFlowPatch ? {
+        ...(designFlowPatch.palette.presetId ? { palettePresetId: designFlowPatch.palette.presetId } : {}),
+        paletteColors: designFlowPatch.palette.colors,
+        paletteStudioLabel: designFlowPatch.palette.label,
+        paletteStudioMode: designFlowPatch.palette.mode,
+        ...(designFlowPatch.palette.harmony ? { paletteHarmony: designFlowPatch.palette.harmony } : {}),
+        ...(designFlowPatch.palette.limited !== undefined ? { paletteLimited: designFlowPatch.palette.limited } : {}),
+        paletteLockedRoles: designFlowPatch.palette.lockedRoles,
+      } : studioPalette ? {
         palettePresetId: studioPalette.presetId,
         paletteColors: studioPalette.colors,
         paletteStudioLabel: studioPalette.label,
@@ -337,9 +346,9 @@ export default function Slice2App() {
         paletteLockedRoles: studioPalette.lockedRoles,
       } : {}),
       rankingWeights: directionWeights,
-      ...(directionCustomComposition ? { customComposition: directionCustomComposition } : {}),
+      ...(designFlowPatch ? { customComposition: designFlowPatch.customComposition } : directionCustomComposition ? { customComposition: directionCustomComposition } : {}),
     }),
-    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, directionLibrarySelections, proAxisSelections, referenceSelections, customReferences, studioPalette, directionWeights, directionCustomComposition],
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, directionLibrarySelections, proAxisSelections, referenceSelections, customReferences, studioPalette, directionWeights, directionCustomComposition, designFlowPatch],
   );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
@@ -355,7 +364,6 @@ export default function Slice2App() {
   }, [picks.paletteId]);
   const specificsTransform = useMemo(() => transformSpecifics(answers.specifics, { antiVision: answers.not, locked: specificLockedChoices }), [answers.specifics, answers.not, specificLockedChoices]);
   const directionResult = useMemo(() => buildDirections(compiled.graph), [compiled]);
-  const proView = useMemo(() => proAxesFor(compiled.graph.design), [compiled]);
 
   // Gate 6 Home retrieval: list compiled projects from the local history folder only.
   // Electron uses the IPC bridge; the Vite preview server uses /api/history. No account, no cloud.
@@ -1221,127 +1229,21 @@ export default function Slice2App() {
                     </div>
                   </div>
                 ) : (
-                <>
-                <div className="s0-title-row">
-                  <div>
-                    <h2 className="s0-h2">Pick a direction</h2>
-                    <p className="s0-hint">Three ways to build it. Pick one, or change any part.</p>
-                  </div>
-                  <div className="s0-look-side">
-                    <button type="button" className="s0-btn s0-btn--ghost" data-testid="open-library" onClick={() => go('library')}>See all styles and references</button>
-                  </div>
-                </div>
-                <DirectionStudioPanel
-                  input={{ ...compilerInput, idea: activeIdea, answers: effectiveAnswers as Record<string, string>, ...(styleOverride ? { stylePackId: styleOverride } : {}), ...(directionWeights && Object.keys(directionWeights).length ? { rankingWeights: directionWeights } : {}) }}
-                  onApplyDirection={(patch, accepted) => {
-                    setStyleOverride(patch.stylePackId ?? null);
-                    setDirectionLibrarySelections((patch.librarySelections ?? []) as DesignLibrarySelection[]);
-                    setDirectionCustomComposition(patch.customComposition);
-                    if (accepted) go('plan');
-                  }}
-                  onApplyPalette={(next) => { setStudioPalette(next); setPaletteMode('custom-hex'); }}
-                />
-
-                <details className="s0-look-more" data-testid="look-more-tools">
-                <summary>More ways to tune the look</summary>
-                <PalettePreview picks={picks} />
-                <ProAxesPanel onApply={(selections) => setProAxisSelections(selections as DesignLibrarySelection[])} />
-
-                <div className="s2-palette" data-testid="palette-three-ways">
-                  <h3 className="s0-sub">Palette, three ways</h3>
-                  <p className="s0-hint">Every value is labelled explicit or style-pack with its source. Described words resolve to hex tokens, not vibes.</p>
-                  <div className="s0-choice-row" role="group" aria-label="Palette method">
-                    {([
-                      ['custom-hex', 'Custom hex'],
-                      ['describe', 'Describe in words'],
-                      ['extract', 'Extract from image'],
-                    ] as Array<[typeof paletteMode, string]>).map(([mode, label]) => (
-                      <button key={mode} type="button" data-palette-method={mode} className={`s0-choice${paletteMode === mode ? ' is-on' : ''}`} aria-pressed={paletteMode === mode} onClick={() => { setPaletteMode(mode); if (mode !== 'extract') setPalettePixels(null); }}>{label}</button>
-                    ))}
-                    {paletteMode !== 'none' && <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => { setPaletteMode('none'); setPaletteText(''); setPalettePixels(null); }}>Reset to style pack</button>}
-                  </div>
-                  {paletteMode === 'custom-hex' && (
-                    <label className="s0-select"><span className="s0-meta">Custom hex values, for example #102A2E #F4EFE6 #E4572E</span>
-                      <input id="s2-palette-hex" className="s0-input" value={paletteText} placeholder="#102A2E #F4EFE6 #E4572E #FFC857" onChange={(event) => setPaletteText(event.target.value)} />
-                    </label>
-                  )}
-                  {paletteMode === 'describe' && (
-                    <label className="s0-select"><span className="s0-meta">Describe the palette in words</span>
-                      <input id="s2-palette-describe" className="s0-input" value={paletteText} placeholder="warm cream background, charcoal text, coral button" onChange={(event) => setPaletteText(event.target.value)} />
-                    </label>
-                  )}
-                  {paletteMode === 'extract' && (
-                    <label className="s0-select"><span className="s0-meta">Supply an image; colours are extracted locally in this browser, never uploaded</span>
-                      <input
-                        id="s2-palette-image"
-                        type="file"
-                        accept="image/*"
-                        className="s0-input"
-                        onChange={(event) => {
-                          const file = event.target.files?.[0];
-                          if (!file) return;
-                          setPaletteImageName(file.name);
-                          const reader = new FileReader();
-                          reader.onload = () => {
-                            const img = new Image();
-                            img.onload = () => {
-                              const canvas = document.createElement('canvas');
-                              const w = Math.min(64, img.width || 64);
-                              const h = Math.min(64, img.height || 64);
-                              canvas.width = w; canvas.height = h;
-                              const ctx = canvas.getContext('2d');
-                              if (!ctx) return;
-                              ctx.drawImage(img, 0, 0, w, h);
-                              const data = ctx.getImageData(0, 0, w, h).data;
-                              setPalettePixels(Array.from(data));
-                            };
-                            img.src = String(reader.result);
-                          };
-                          reader.readAsDataURL(file);
-                        }}
-                      />
-                    </label>
-                  )}
-                  {(paletteMode !== 'none' || compiled.graph.design.paletteProvenance?.length) && (
-                    <div className="s2-palette-result" data-testid="palette-result">
-                      <p className="s0-note"><strong>{compiled.graph.design.paletteName}</strong> — method: {compiled.graph.design.paletteMode ?? 'style-pack'}.</p>
-                      <ul className="s2-swatches">
-                        {(compiled.graph.design.paletteProvenance ?? compiled.graph.design.tokens.map((t) => ({ name: t.name, hex: t.hex, provenance: 'style-pack' as const, source: `${compiled.graph.design.packId} token ${t.name}` }))).map((p) => (
-                          <li key={p.name}>
-                            <span className="s2-swatch" style={{ background: p.hex }} aria-hidden="true" />
-                            <strong>{p.name}</strong> <code>{p.hex}</code>
-                            <span className={`s0-tag s2-prov s2-prov--${p.provenance}`} data-provenance={p.provenance}>{p.provenance}</span>
-                            <span className="s0-meta">{p.source}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                {undoPick && (
-                  <div className="s0-actions">
-                    <button type="button" className="s0-btn s0-btn--text s0-btn--sm" onClick={() => { setPicks(undoPick); setUndoPick(null); }}>Undo last pick</button>
-                  </div>
-                )}
-
-                {pro && (
-                  <div className="s0-pro-panel" data-testid="pro-axes">
-                    <h3 className="s0-sub">Pro axes for {compiled.graph.design.aestheticName}</h3>
-                    <p className="s0-note">Only axes this pack actually implements are exposed, read from its shipped values. No fake axes.</p>
-                    <div className="s2-pro-axes">
-                      {proView.axes.map((axis) => (
-                        <div key={axis.id} className="s2-pro-axis" data-axis={axis.id}>
-                          <strong>{axis.label}</strong>
-                          <ul>{axis.value.map((v, i) => <li key={i}>{v}</li>)}</ul>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="s0-note" data-testid="pro-hidden"><strong>Hidden, not implemented by this pack:</strong> {proView.hidden.join(', ')}.</p>
-                  </div>
-                )}
-                </details>
-                </>
+                  <>
+                    <DesignFlow
+                      idea={activeIdea}
+                      answers={effectiveAnswers as Record<string, string>}
+                      onPatch={(next) => setDesignFlowPatch(next)}
+                      onApply={(next) => { setDesignFlowPatch(next); go('plan'); }}
+                      onOpenLibrary={() => go('library')}
+                    />
+                    <details className="df-more" data-testid="pro-more" style={{ marginTop: 22, border: '1px solid #2e2e3a', borderRadius: 14, padding: '12px 16px', background: '#121118' }}>
+                      <summary style={{ cursor: 'pointer', fontSize: 14, fontWeight: 600 }}>More ways to tune the look (14 fine controls)</summary>
+                      <div style={{ marginTop: 12 }}>
+                        <ProAxesPanel onApply={(selections) => setProAxisSelections(selections as DesignLibrarySelection[])} />
+                      </div>
+                    </details>
+                  </>
                 )}
               </section>
             )}

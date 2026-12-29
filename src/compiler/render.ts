@@ -700,7 +700,7 @@ export function renderArchitectureMd(graph: VortexGraph): string {
       ? [`Locked axes: ${d.lockedAxes.map((item) => `${item.category}=${item.name} (${item.id}; ${item.mode}; ${item.rule})`).join('; ')}`]
       : []),
     ...(d.customComposition
-      ? [`Custom composition: origin=${d.customComposition.origin}; influences=${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles=${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values=${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'}; closest starting point is a suggestion only; not labelled as one canonical aesthetic.`]
+      ? [`Custom composition: origin=${d.customComposition.origin}; influences=${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles=${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values=${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'}; closest starting point: ${d.customComposition.closestStartingPoint ?? 'not forced'} (a suggestion only; not labelled as one canonical aesthetic).`]
       : []),
     ...(d.copyVoice ? [`Copy voice: ${d.copyVoice.name} (${d.copyVoice.id}) — "${d.copyVoice.headline}" / "${d.copyVoice.button}" / "${d.copyVoice.error}"`] : []),
     cite(['style.pack', 'style.tokens', 'look.pixel-16bit', 'style.motion', 'style.sound']),
