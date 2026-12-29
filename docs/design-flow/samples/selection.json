@@ -1,0 +1,245 @@
+{
+  "idea": "a private galaxy music library for calm evenings",
+  "flow": {
+    "selectedAestheticId": "world:stained-glass-glow",
+    "rejectedAesthetics": [
+      "world:vintage-trade-card"
+    ],
+    "likedAesthetics": [],
+    "lessAesthetics": [],
+    "referenceRole": "base",
+    "imageryId": "imagery:real:cottier-stained-glass-window",
+    "colors": {
+      "ground": "#101820",
+      "surface": "#18242E",
+      "ink": "#F4EFE6",
+      "soft": "#C8D3DC",
+      "accent": "#E0A23C",
+      "line": "#3B4A5C"
+    },
+    "lockedRoles": [
+      "accent"
+    ],
+    "harmonyMode": "analogous",
+    "motionId": "snappy-spring",
+    "motionIntensity": 80,
+    "motionLocked": true,
+    "motionRejected": [
+      "tactile-press"
+    ],
+    "motionLiked": [
+      "data-pulse"
+    ],
+    "motionLess": [
+      "ambient-float"
+    ],
+    "reducedMotion": false,
+    "categoryPicks": {
+      "typography": "",
+      "layout": "layouts:single-task",
+      "components": "",
+      "material": "materials:paper-grain",
+      "effects": "",
+      "sound": "",
+      "copyVoice": "",
+      "accessibility": "",
+      "libraries": ""
+    },
+    "categoryCustom": {
+      "copyVoice": "Warm and plain, like a friend"
+    },
+    "categoryLocks": [
+      "layout"
+    ],
+    "categoryBans": {
+      "sound": [
+        "coin-arcade"
+      ]
+    },
+    "excludedTraits": [
+      "Painted Trade Card"
+    ],
+    "templateName": "Evening Glass",
+    "colorSource": "template",
+    "colorSourceLabel": "Evening Glass (Yours)"
+  },
+  "patch": {
+    "librarySelections": [
+      {
+        "id": "aesthetics:museum-wall",
+        "name": "Stained Glass Glow",
+        "category": "aesthetics",
+        "trait": "Dark leading around saturated jewel panels; light one panel at a time.",
+        "locked": true
+      },
+      {
+        "id": "motion:gentle-spring",
+        "name": "Snappy spring",
+        "category": "motion",
+        "trait": "Snappy spring at 80%: duration: 292ms; easing: cubic-bezier(0.34, 1.4, 0.64, 1); distance: 12px; stagger: 28ms; trigger: click, toggle, confirm; interruption: retarget from current scale without replaying from zero; reduced-motion: Instant state change with a 120ms opacity crossfade, no scale.; property: transform, opacity. Used for Card selection, toggle, save confirmation. Banned: Never on scroll; never on more than one card at a time..",
+        "locked": true
+      },
+      {
+        "id": "layouts:single-task",
+        "name": "Single Task Column",
+        "category": "layouts",
+        "trait": "One centred column holds a single task with one primary action and no side rail.",
+        "locked": true
+      },
+      {
+        "id": "materials:paper-grain",
+        "name": "Paper Grain",
+        "category": "materials",
+        "trait": "Warm uncoated paper with fine random grain and soft deckled edge shading.",
+        "locked": false
+      }
+    ],
+    "referenceSelections": [
+      {
+        "id": "real:met:cottier-stained-glass-window",
+        "role": "base"
+      }
+    ],
+    "palette": {
+      "colors": {
+        "ground": "#101820",
+        "surface": "#18242E",
+        "ink": "#F4EFE6",
+        "soft": "#C8D3DC",
+        "accent": "#E0A23C",
+        "line": "#3B4A5C"
+      },
+      "label": "Evening Glass (Yours)",
+      "mode": "custom",
+      "lockedRoles": [
+        "accent"
+      ]
+    },
+    "customComposition": {
+      "origin": "reference-led",
+      "creationPath": "reference-led + hand-edited",
+      "influences": [
+        {
+          "name": "Stained Glass Glow",
+          "weight": 0.65
+        },
+        {
+          "name": "Snappy spring",
+          "weight": 0.2
+        },
+        {
+          "name": "Evening Glass",
+          "weight": 0.15
+        }
+      ],
+      "referenceTraitAssignments": [
+        {
+          "referenceId": "real:met:cottier-stained-glass-window",
+          "role": "base",
+          "fields": [
+            "colour",
+            "layout",
+            "mood"
+          ]
+        }
+      ],
+      "customValues": [
+        {
+          "axis": "aesthetic-world",
+          "value": "Stained Glass Glow (from real reference real:met:cottier-stained-glass-window, Architecture, exportable)",
+          "provenance": "reference-led"
+        },
+        {
+          "axis": "motion",
+          "value": "Snappy spring at 80%",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "imagery",
+          "value": "Leaded stained glass (imagery:real:cottier-stained-glass-window; CC0 1.0 (The Met Open Access, public domain))",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "palette-provenance",
+          "value": "Evening Glass (Yours) template \"Evening Glass\"; locked roles: accent",
+          "provenance": "custom"
+        },
+        {
+          "axis": "palette-locks",
+          "value": "accent",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-ground",
+          "value": "#101820",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-surface",
+          "value": "#18242E",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-ink",
+          "value": "#F4EFE6",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-soft",
+          "value": "#C8D3DC",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-accent",
+          "value": "#E0A23C",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "colour-line",
+          "value": "#3B4A5C",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "color-template",
+          "value": "\"Evening Glass\"",
+          "provenance": "custom"
+        },
+        {
+          "axis": "copyVoice",
+          "value": "Warm and plain, like a friend",
+          "provenance": "custom"
+        },
+        {
+          "axis": "sound-ban",
+          "value": "coin-arcade",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "reject",
+          "value": "Painted Trade Card",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "layout",
+          "value": "Single Task Column (layouts:single-task) [locked]",
+          "provenance": "user-edit"
+        },
+        {
+          "axis": "material",
+          "value": "Paper Grain (materials:paper-grain)",
+          "provenance": "library"
+        }
+      ],
+      "closestStartingPoint": "Stained Glass Glow is a starting point only; the selection is composed, not forced to a preset.",
+      "novelComposition": true,
+      "customAestheticId": "yours-template:Evening Glass",
+      "provenance": [
+        "design-flow",
+        "reference:real:met:cottier-stained-glass-window:base",
+        "motion:snappy-spring:full",
+        "palette:template",
+        "template:Evening Glass"
+      ]
+    }
+  }
+}

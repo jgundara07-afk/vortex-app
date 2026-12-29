@@ -1,0 +1,49 @@
+{
+  "note": "Denominators stay separate. The design flow did not relabel, shrink or merge any existing denominator.",
+  "unchangedBaselines": {
+    "references": {
+      "pilot": 200,
+      "current": 112,
+      "qualityGated": 76,
+      "textFixtures": 36,
+      "imageBacked": 76,
+      "exportable": 12,
+      "inspirationOnly": 64,
+      "inspirationOnlyBelowStandard": 7,
+      "legacyDisconnected": 71,
+      "source": "docs/design-library/count-manifest.json categories[references]"
+    },
+    "libraryImagery": {
+      "pilot": 30,
+      "current": 30,
+      "qualityGated": 30,
+      "imageBacked": 0,
+      "note": "30 procedural recipe options in the design library count manifest; still 0 with real images.",
+      "source": "docs/design-library/count-manifest.json categories[imagery]"
+    },
+    "qualityGatedDesignTotal": {
+      "pilot": 679,
+      "current": 604,
+      "qualityGated": 555,
+      "integrated": 479,
+      "source": "docs/design-library/count-manifest.json summary"
+    },
+    "fullSuiteAtDelta": { "files": 91, "tests": 715 },
+    "beginnerGate1AtDelta": { "pass": 32, "total": 32 },
+    "v14AtDelta": { "pass": 11, "partial": 5, "fail": 0, "total": 16, "slicesComplete": 0, "slicesTotal": 7 },
+    "windowsLiveProviderGates": { "status": "partial", "note": "No live Windows machine or provider sign-in in this cloud Linux workspace." }
+  },
+  "designFlow": {
+    "aestheticWorlds": 16,
+    "aestheticWorldsExportable": 12,
+    "aestheticWorldsInspirationOnly": 4,
+    "imageryOptionsWithRealImages": 12,
+    "imageryRights": "CC0 1.0 (The Met Open Access, public domain)",
+    "motionFamilies": 9,
+    "primaryColorRoles": 5,
+    "colorRowsIncludingLine": 6,
+    "fineTuneCategories": 9,
+    "customTemplates": "unlimited; saved in localStorage and re-applicable in the same flow",
+    "gateRows": { "total": 74, "pass": 74, "fail": 0 }
+  }
+}

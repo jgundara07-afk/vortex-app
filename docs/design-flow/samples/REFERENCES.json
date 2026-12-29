@@ -1,0 +1,98 @@
+{
+  "title": "Galaxy Library",
+  "version": 1,
+  "label": "Built from Vortex rules. No model lane ran.",
+  "visionAvailable": true,
+  "degraded": "Vision available: builder must view every reference image before coding.",
+  "visionInstruction": "Before coding, view every image in .vortex/references/ (base.png, accent.png when present, font-specimen.png, palette.png, material.png, and any user-attach-N.png). In the report, first state what you see in each image: focal point, type character, density, material, color, spacing. If you cannot view images, stop and report vision unavailable, and do not guess design from names.",
+  "palette": {
+    "ground": "#101820",
+    "surface": "#18242E",
+    "ink": "#F4EFE6",
+    "soft": "#C8D3DC",
+    "accent": "#E0A23C",
+    "line": "#3B4A5C"
+  },
+  "typography": {
+    "display": "Space Grotesk",
+    "body": "IBM Plex Mono, monospace",
+    "label": "system-ui"
+  },
+  "material": "Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+  "selections": [
+    {
+      "id": "real:met:cottier-stained-glass-window",
+      "name": "Daniel Cottier: Stained glass window",
+      "role": "base",
+      "sourceName": "The Metropolitan Museum of Art, Daniel Cottier",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/838139",
+      "acquisitionDate": "2026-12-29",
+      "rightsClass": "public-domain",
+      "rightsStatus": "clear",
+      "exportable": true,
+      "licence": "CC0 1.0 (The Met Open Access, public domain)",
+      "allowedUse": "Internal use and reference-pack export; adapt traits, never copy identity",
+      "attribution": "Daniel Cottier, Stained glass window, ca. 1877–80. The Metropolitan Museum of Art, CC0.",
+      "expiryNote": "No expiry; CC0 public-domain dedication. Re-verify at source if re-published.",
+      "traitToTake": "Take the leaded glass panels, luminous teal and amber panes and dark lead lines that divide the field into cells.",
+      "tokens": [
+        "ground: #000000",
+        "ink: #5D4221",
+        "soft: #000206",
+        "accent: #000002",
+        "line: #22120C",
+        "medium: Leaded glass",
+        "era: ca. 1877–80",
+        "tier: exportable",
+        "licence: CC0 1.0 (The Met Open Access, public domain)"
+      ],
+      "doAdapt": [
+        "Use dark lead lines to divide content into cells",
+        "Set a luminous teal and amber pair against dark borders",
+        "Let translucent colour do the work"
+      ],
+      "doNot": [
+        "Do not copy the window design",
+        "Do not reuse the photo as a texture asset"
+      ],
+      "imageHash": "84c2d8f1671a83cb91c14ee3a70a3f443ea1264e5335bc44c638aa7bb71b6882"
+    }
+  ],
+  "files": [
+    {
+      "path": ".vortex/references/base.png",
+      "role": "base reference screen",
+      "source": "The Metropolitan Museum of Art, Daniel Cottier (https://www.metmuseum.org/art/collection/search/838139)",
+      "rights": "public-domain; CC0 1.0 (The Met Open Access, public domain)",
+      "sha256": "84c2d8f1671a83cb91c14ee3a70a3f443ea1264e5335bc44c638aa7bb71b6882",
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/font-specimen.png",
+      "role": "font specimen",
+      "source": "Space Grotesk + IBM Plex Mono, monospace + system-ui",
+      "rights": "authored token specimen; export allowed",
+      "sha256": "c4239b46f4f3969db5278f5ac85ff998bac9ecbe8a2526f23fe86538043f0c06",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/palette.png",
+      "role": "palette on a product surface",
+      "source": "Galaxy Library palette",
+      "rights": "authored palette preview; export allowed",
+      "sha256": "67f12a113703a9c37802539891b3d09b0461a0787faaa08511dc55afc7322d89",
+      "bytes": 237903,
+      "exportable": true
+    },
+    {
+      "path": ".vortex/references/material.png",
+      "role": "material and light reference",
+      "source": "Material: solid muted panels with a 1px #2A2738 line and radius 8px. No glass blur or generic glow.",
+      "rights": "authored material preview; export allowed",
+      "sha256": "7f8bb9c898e6f4e86102acdee3d14c4f2ce9b4cf3da8fa46781f03f103685e2b",
+      "bytes": 237903,
+      "exportable": true
+    }
+  ]
+}

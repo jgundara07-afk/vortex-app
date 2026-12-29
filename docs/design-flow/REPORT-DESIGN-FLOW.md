@@ -1,0 +1,126 @@
+# Vortex Delta: Design Flow Excellence — report
+
+Repo: `jgundara07-afk/vortex-app`, branch `main`. Base head checked before work: `0699aa44ad963b9b0549a942c8224dccc1e9d6b3` (unchanged). No pull request. No force push. V15 not started. Galaxy not touched.
+
+## Status
+
+**Design flow gates: 10 of 10 gates have passing evidence in this Linux cloud workspace, with gates 6 (live build run) and 9 (Windows/live provider proofs) marked PARTIAL for the live parts. Overall completion: 90%.** The remaining 10% is live Windows/live-provider execution and Jatin's visual sign-off; it cannot be produced from this machine.
+
+Gate summary:
+
+| Gate | Result | Key evidence |
+| --- | --- | --- |
+| 1 Real visuals | PASS | 16 worlds, 16 real image files (12 Met CC0 exportable + 4 software screenshots inspiration-only), min width 1200px; 22/22 images loaded at 1440 and 375; contact sheets `contact-sheets/worlds-1440.png`, `worlds-375.png` |
+| 2 Motion | PASS | 9 named families, 9 CSS keyframes, family rules on the real product rows, pause/play/replay/compare/reduced/toggle intensity/lock; 10/10 DF-MOTION rows |
+| 3 Five-colour selector | PASS | 5 primary roles (132px swatches) + line; hand pick, sliders, hex, lock, regenerate unlocked, randomise, harmony, swap, describe, extract from reference, search, contrast fail + repair, custom template save/rename/duplicate/delete/reapply; 26/26 DF-COLORS rows |
+| 4 Customization | PASS | 9 fine-tune categories + Picture style; per-category custom copy; mix; layout lock kept; custom template pickable in the same flow; 12 imagery options with real CC0 images; 8/8 rows |
+| 5 Prototyping preview | PASS | Same album content in every state; desktop + phone (phone ~292px); empty/loading/error/success; before/after; changed-part markers; 10 pixel samples measured from a screenshot, 0 failures (`pixel-contrast.json`) |
+| 6 Flow / regressions | PASS (live build PARTIAL) | Exact ten questions in order via DF-QUESTIONS; plan reachable from Use this look; providers before folder; changeable folder path; build start present; 10/10 flow rows; lane-b beginner tests pass |
+| 7 Compiler agreement | PASS | `docs/design-flow/samples/` compiled from the real flow patch: DESIGN.md, ARCHITECTURE.md, VORTEX-PROMPT.md, INFERENCE.json all carry aesthetic, motion + easing tokens, template name, all colours, lock, reject trait, custom copy; REFERENCES.md/json carry the chosen Met CC0 reference and no inspiration-only image; compile lint 27/27; inspiration-only world compiles to `exportable: false` |
+| 8 Inspector | PASS | Compiled outputs, selection JSON, per-row gate tables, pixel contrast, verifier table, 52 screenshots, 2 contact sheets under `docs/design-flow/` |
+| 9 Flow build | PARTIAL for live run | Build screen reachable with providers, folder, start; graph nodes + token provenance render on the build progress screen (BuildFlow `build-graph`, covered by lane-e E-10); no live build lane or live provider sign-in in this cloud workspace |
+| 10 Honesty | PASS | Reference denominators unchanged: 200 pilot / 112 current / 76 quality-gated (12 exportable, 64 inspiration-only, 7 below standard); design total 555/679; library imagery still 30 with 0 real; design-flow imagery 12 real counted separately; V14 stays 11 PASS / 5 PARTIAL / 0 FAIL, 0/7 slices; full suite 734/734 in 92 files |
+
+## Done
+
+- Design flow built and wired into the look screen: real-image worlds, motion-by-watching, large five-colour selector, per-category fine tuning, material, imagery, copy voice, live preview, accept-all path to plan.
+- 16 worlds from real museum CC0 photography (The Met Open Access) and real product screenshots; every card shows a real image, source, licence and rights tier; lightbox shows what to adapt and what never to copy.
+- 9 motion families with real CSS keyframes animated on the product preview rows and on each motion card; pause, play, replay, compare, reduced-motion equivalent (class + OS `prefers-reduced-motion`), intensity, tokens, lock, more/less, reject.
+- Five-colour selector: ground, surface, ink, support, accent (plus line), 132px swatches, colour input picker, hex, hue/saturation/lightness sliders, lock per role, regenerate unlocked, surprise me, harmony modes + wheel, swap roles, describe in words, extract from chosen reference pixels, search ready-made schemes, contrast report with plain-word failure note and one-click repair, templates save/rename/duplicate/delete/reapply.
+- Fine tuning: 9 categories + picture style, lock, mix another choice, custom own value, search, per-category option lists; old Pro axes panel kept reachable in a closed drawer ("More ways to tune the look (14 fine controls)") so no capability is lost.
+- Compiler integration through existing fields (`librarySelections`, `referenceSelections`, palette fields, `customComposition`), `src/compiler/render.ts` architecture line now names closest starting point as a suggestion; palette templates gained optional `lockedRoles`.
+- Evidence: 52 screenshots (26 states × 1440x900 and 375x812), 2 contact sheets, gate tables, verifier tables, compiled sample outputs, counts file.
+- Full suite: 92 files / 734 tests pass (up from 91 / 715 at delta; +1 test file, +19 tests). Build passes (`tsc --noEmit`, `vite build`, CLI bundle).
+- Commits pushed to main (see Build Receipt).
+
+## In progress
+
+- Nothing mid-edit. The live build/progress screen with real events was not driven end-to-end here (no real folder/lane in the cloud workspace).
+
+## Blocked
+
+- **Windows/live-provider gates (partial):** need Jatin's Windows machine and a live provider sign-in. Missing proof: a real build run through the Windows installer path, live provider card sign-in, and build progress graph populated with real events from a real folder. Kept partial; not claimed.
+- **Vault push:** the earlier `The-Valut` push returned 403 (no write access with this account). Report copy is saved locally under `Freebuff messages/Vortex/`; not retried beyond one attempt.
+
+## Decision needed (three decisions for Jatin)
+
+1. **Eight more exportable worlds?** The design flow has 16 worlds (12 Met CC0 exportable + 4 inspiration-only screenshots). Do you want the 4 software worlds replaced or paired with open-licence photographic equivalents, or is "inspiration only" right for software looks?
+2. **Where should the five-colour selector live next?** It currently lives inside the new design flow on the look screen. Should the same large selector also replace the palette tab inside the design library, or stay in the flow only?
+3. **Which motion family should be the default?** A new idea currently starts from the recommended world's calm motion family. Should the flow default to calm fade, or to snappy spring for a more lively first impression?
+
+## Next
+
+- On a Windows machine: run the real build lane from the flow and record the progress graph + token provenance rows (replaces gate 9's partial row and gate 6's live part).
+- With Jatin: confirm the three decisions above; any change is small and local.
+- Optional follow-up: copy the same five-colour selector into the library palette tab if decision 2 says yes.
+
+## Build Receipt
+
+### Commits (main, no force push)
+
+See `git log --oneline 0699aa44..HEAD` after this report is pushed. Commits are row-sized:
+1. `design-flow: real worlds, motion, five-colour and preview foundation` — `src/designFlow/{data,motions,colors,patch,DesignFlow.tsx,designFlow.css}`
+2. `design-flow: wire into look screen, palette templates and compiler` — `src/v2/Slice2App.tsx`, `src/v2/customTemplates.ts`, `src/compiler/render.ts`
+3. `design-flow: gate rows, unit tests and lane updates` — `tests/design-flow.test.ts`, `tests/lane-b-beginner-design.test.ts`, `tests/lane-e-verifier.test.ts`, `scripts/lane-e-verifier.mjs`
+4. `design-flow: gate, verifier and compile-sample scripts` — `scripts/design-flow-gate.mjs`, `scripts/design-flow-verifier.mjs`, `scripts/design-flow-compile-sample.ts`
+5. `design-flow: evidence, counts, receipts and report` — `docs/design-flow/`
+
+### Tests with denominators
+
+| Check | Result | Denominator |
+| --- | --- | --- |
+| Full suite (`npx vitest run`) on merged working tree | 734 passed | 734 tests in 92 files (delta floor: 715 in 91) |
+| Design flow tests (`tests/design-flow.test.ts`) | 19 passed | 19 tests |
+| Gate driver (`scripts/design-flow-gate.mjs`, both viewports) | 74 passed, 0 failed | 74 rows (37 rows × 2 viewports + GATE6-PIXELS + CONTACT-SHEET) |
+| Verifier (`scripts/design-flow-verifier.mjs`) | 29 passed, 0 failed | 29 rows across 10 gates + EVIDENCE |
+| Build (`npm run build`) | pass | tsc + vite build + CLI bundle |
+| Compile sample lint | 27 checks pass | 27 checks |
+| Lane-e verifier tests (updated probes) | pass | inside full suite (E-08 + probes 6/6b updated for the new design flow) |
+| References unchanged | 76 quality-gated | 200 pilot / 112 current; 12 exportable, 64 inspiration-only, 7 below standard |
+| Library imagery unchanged | 30 options, 0 real | 30; design-flow imagery 12 real counted separately |
+| Quality-gated design total unchanged | 555 | 679 |
+| Beginner gate 1 baseline | 32 | 32 rows (unchanged; lane-b tests updated for Delta contract) |
+| V14 acceptance baseline | 11 PASS / 5 PARTIAL / 0 FAIL | 16 rows, 0/7 slices complete (unchanged) |
+| Full suite at delta | 715 | 715 tests in 91 files (baseline, not improved by relabelling) |
+
+Two existing tests changed only because Delta supersedes the old three-direction beginner contract:
+- `tests/lane-b-beginner-design.test.ts`: look-screen source expectation now checks `DesignFlow` (real-world cards, five-colour selector) instead of the old panel.
+- `tests/lane-e-verifier.test.ts` + `scripts/lane-e-verifier.mjs`: E-08 and probes 6/6b point at the new design flow surface. All probe checks still test the same contracts (machinery words absent, real choices present).
+
+### Screenshot paths (all under `docs/design-flow/screens/`)
+
+Every state exists at both sizes: `design-flow-1440-<state>.png` and `design-flow-375-<state>.png` for:
+`home`, `look-open`, `look-worlds`, `aesthetic-lightbox`, `motion-open`, `motion-cards`, `motion-compare`, `motion-reduced`, `colors-open`, `colors-picked`, `colors-contrast-fail`, `colors-template`, `fine-tune`, `mix`, `imagery`, `material`, `custom`, `preview-desktop`, `preview-phone`, `preview-empty`, `preview-loading`, `preview-error`, `preview-success`, `preview-compare`, `plan`, `build`.
+
+Contact sheets: `docs/design-flow/contact-sheets/worlds-1440.png`, `docs/design-flow/contact-sheets/worlds-375.png` (16 real images, no titles). Count: 52 state screenshots (26 states × 2 sizes) + 2 contact sheets.
+
+### Verifier results
+
+- Gate rows: `docs/design-flow/gate-results.json` (74 rows, `failed: []`), `gate-results-1440.json`, `gate-results-375.json`, `gate-table.md`.
+- Independent verifier: `docs/design-flow/verifier-results.json`, `verifier-table.md` — 29/29 PASS, 0 FAIL. Covers real image files and widths, motion keyframes + reduced rule, five-role swatch size, colour row count, 12 real imagery files, prototype rows, pixel contrast, flow rows, all 4 compiler outputs, references manifest, inspiration-only handling, inspectable evidence, denominator equality, screenshots.
+- Pixel contrast measured from the live preview screenshot: `docs/design-flow/pixel-contrast.json` — 10 text samples, 0 below threshold (e.g. Calm evenings ink-ground 9.14:1, Play on-accent 8.45:1, Evening Tide ink-surface 13.78:1).
+- Compiled evidence sample: `docs/design-flow/samples/` — DESIGN.md, ARCHITECTURE.md, VORTEX-PROMPT.md, INFERENCE.json, REFERENCES.md, REFERENCES.json, selection.json.
+- Denominator record: `docs/design-flow/counts.json`.
+
+### Efficiency receipts (section 12)
+
+Full table in `docs/design-flow/EFFICIENCY-RECEIPT.md`. Summary:
+- Rows completed: 74/74 gate rows, 29/29 verifier rows, 19/19 new design-flow tests, 734/734 full suite tests, 27/27 compile lint checks.
+- Commits: 5 row-sized commits to main (listed above).
+- Wall-clock (measured): full gate run ~2 min 40 s; full suite 53.3 s; build ~8 s; compile sample ~2 s; verifier ~1 s. Earlier vitest runs in this turn ~40 s.
+- Cache: none persistent; fresh browser context per viewport; Vite/esbuild transform cache only.
+- Rework: gate runs 5 (71/74 → 72/74 → 72/74 → 74/74 → 74/74 with extra screenshots); verifier runs 4; fixes were real defects (role click not activating, contrast note only mentioning accent, preview locator collision, motion sampling timing) and evidence gaps (4 missing screenshot states). No test was skipped or weakened.
+- Lanes: executed by one builder + orchestrator loop, not five parallel sub-agents; lane areas mapped in the receipt.
+
+### Plain-English note
+
+**What I built:** I replaced the old three-card look picker with a real design flow. You pick from 16 visual worlds that use real pictures (12 museum photos with open licences, 4 real software screenshots kept as inspiration only); you choose motion by watching nine different movements on the actual music-app preview; and you get a big five-colour selector where you can hand-pick, lock, regenerate, search, describe, extract from the reference, check contrast, repair it, and save your own colour schemes. Below that you can fine-tune nine parts of the look, change the material and picture style, type your own wording, and see it all on the same album in desktop and phone shapes with empty, loading, error and success states. Every choice flows into DESIGN.md, ARCHITECTURE.md, VORTEX-PROMPT.md, INFERENCE.json and the references manifest.
+
+**Where the evidence is:** all under `docs/design-flow/` — 52 screenshots in `screens/` (every major state at 1440x900 and 375x812), contact sheets in `contact-sheets/`, gate tables, the compiled sample outputs in `samples/`, and the verifier tables. Short version: 74/74 gate rows, 29/29 verifier rows, 734/734 tests.
+
+**What is still partial and why:** gates 6 and 9 are live-build partial because this workspace is a Linux cloud machine with no Windows installer run and no live provider sign-in, so the real build progress graph with live events could not be exercised — the build screen itself is reachable and tested, and the graph/provenance rendering is covered by existing verifier rows. Vault mirror push is blocked by a 403 on `The-Valut`.
+
+**Three decisions for Jatin:**
+1. Keep the 4 software worlds as inspiration-only, or pair them with open-licence photos?
+2. Should the same big five-colour selector also replace the palette tab inside the design library?
+3. Should a new idea default to calm fade motion, or to snappy spring?

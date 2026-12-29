@@ -1,0 +1,376 @@
+{
+  "runAt": "2026-12-29T18:37:52.562Z",
+  "rows": [
+    {
+      "row": "DF-QUESTIONS-1440",
+      "ok": true,
+      "detail": "answered 9 visible questions in order"
+    },
+    {
+      "row": "DF-IMAGES-1440",
+      "ok": true,
+      "detail": "16/16 aesthetic cards load a real image (natural size > 0, not broken)"
+    },
+    {
+      "row": "DF-WORLDS-1440",
+      "ok": true,
+      "detail": "16 distinct worlds shown"
+    },
+    {
+      "row": "DF-CHOOSE-1440",
+      "ok": true,
+      "detail": "chosen world updates preview art (/references-real/cottier-stained-glass-window-thumb.jpg)"
+    },
+    {
+      "row": "DF-LIGHTBOX-1440",
+      "ok": true,
+      "detail": "lightbox shows adapted traits, never-copy traits, rights and source"
+    },
+    {
+      "row": "DF-REJECT-1440",
+      "ok": true,
+      "detail": "rejected trait from world:starlit-landscape; rejected list shown"
+    },
+    {
+      "row": "DF-MOTION-MOVES-1440",
+      "ok": true,
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990347, 0, 0, 0.990347, 0, 4.86162) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41657)"
+    },
+    {
+      "row": "DF-MOTION-PAUSE-1440",
+      "ok": true,
+      "detail": "pause holds the stage ({\"anims\":[\"paused\",\"paused\",\"paused\"],\"paused\":\"\"})"
+    },
+    {
+      "row": "DF-MOTION-COMPARE-1440",
+      "ok": true,
+      "detail": "compare shows 2 motion stages on identical rows"
+    },
+    {
+      "row": "DF-MOTION-REDUCED-1440",
+      "ok": true,
+      "detail": "reduced motion removes all animation (stage 0, preview 0)"
+    },
+    {
+      "row": "DF-MOTION-LOCK-1440",
+      "ok": true,
+      "detail": "chosen playful bounce at intensity 65 after Less like this reduced it; tokens duration: 243mseasing: cubic-bezier(0.22, 0.61, 0.36, 1)distance: 8pxstagger: 40mstrigger: screen mount and list refresh"
+    },
+    {
+      "row": "DF-COLORS-PROMINENT-1440",
+      "ok": true,
+      "detail": "five role fields, swatch heights ground:132px, surface:132px, ink:132px, accent:132px, soft:132px"
+    },
+    {
+      "row": "DF-COLORS-PICK-1440",
+      "ok": true,
+      "detail": "all five picked by hand; preview background rgb(16, 24, 32); hexes {\"ground\":\"#101820\",\"surface\":\"#18242E\",\"ink\":\"#F4EFE6\",\"accent\":\"#E0A23C\",\"soft\":\"#C8D3DC\"}"
+    },
+    {
+      "row": "DF-COLORS-LOCK-REGEN-1440",
+      "ok": true,
+      "detail": "locked accent stayed #E0A23C; unlocked support regenerated (#7B8AAB)"
+    },
+    {
+      "row": "DF-COLORS-RANDOM-1440",
+      "ok": true,
+      "detail": "surprise harmony keeps locked accent #E0A23C"
+    },
+    {
+      "row": "DF-COLORS-SLIDER-1440",
+      "ok": true,
+      "detail": "hue slider changes accent #E0A23C -> #3C8EE0"
+    },
+    {
+      "row": "DF-COLORS-SWAP-1440",
+      "ok": true,
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDA8AE -> #BDA8AE/#3C8EE0)"
+    },
+    {
+      "row": "DF-COLORS-DESCRIBE-1440",
+      "ok": true,
+      "detail": "described words give a full scheme (ground #FAF8F2, accent #0E7490)"
+    },
+    {
+      "row": "DF-COLORS-EXTRACT-1440",
+      "ok": true,
+      "detail": "extract uses recorded real image pixels and says so"
+    },
+    {
+      "row": "DF-COLORS-SEARCH-1440",
+      "ok": true,
+      "detail": "palette repository search returned 11 full schemes and applied one"
+    },
+    {
+      "row": "DF-COLORS-CONTRAST-FAIL-1440",
+      "ok": true,
+      "detail": "failing accent is named in plain words; repair offered (true)"
+    },
+    {
+      "row": "DF-COLORS-REPAIR-1440",
+      "ok": true,
+      "detail": "repair changes ink to #8C8C8A and keeps locks"
+    },
+    {
+      "row": "DF-COLORS-TEMPLATE-1440",
+      "ok": true,
+      "detail": "saved template picked again restores accent #B5532C -> #E0A23C"
+    },
+    {
+      "row": "DF-COLORS-TEMPLATE-LIFECYCLE-1440",
+      "ok": true,
+      "detail": "template rename, duplicate and delete work (rows 2 -> 1)"
+    },
+    {
+      "row": "DF-CUSTOMIZE-MIX-1440",
+      "ok": true,
+      "detail": "layout picked and locked (true), mix kept a layout pick"
+    },
+    {
+      "row": "DF-IMAGERY-1440",
+      "ok": true,
+      "detail": "imagery: 12/12 real licensed images; chosen image shows in preview"
+    },
+    {
+      "row": "DF-MATERIAL-1440",
+      "ok": true,
+      "detail": "material choice changes the preview texture (paper-grain.png)"
+    },
+    {
+      "row": "DF-CUSTOMIZE-CUSTOM-1440",
+      "ok": true,
+      "detail": "custom category value kept and shown, not replaced by a preset"
+    },
+    {
+      "row": "DF-PROTOTYPE-STATES-1440",
+      "ok": true,
+      "detail": "empty, loading, error and success states render in the same preview"
+    },
+    {
+      "row": "DF-PROTOTYPE-COMPARE-1440",
+      "ok": true,
+      "detail": "before/after shows 2 panels on the same content"
+    },
+    {
+      "row": "DF-PROTOTYPE-MARKERS-1440",
+      "ok": true,
+      "detail": "changed markers name: Changed from the starting look: aesthetic, colors, motion, imagery, material, saved template."
+    },
+    {
+      "row": "DF-PROTOTYPE-PHONE-1440",
+      "ok": true,
+      "detail": "phone shape is 298px wide inside the preview"
+    },
+    {
+      "row": "DF-FLOW-PLAN-1440",
+      "ok": true,
+      "detail": "Use this look keeps selections and reaches the plan"
+    },
+    {
+      "row": "DF-FLOW-BUILD-1440",
+      "ok": true,
+      "detail": "providers (4) before folder; folder \"C:\\Users\\demo\\Projects\\galaxy-music\"; build start \"Build with OpenCode in galaxy-music\" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)"
+    },
+    {
+      "row": "DF-TIME-1440",
+      "ok": true,
+      "detail": "beginner walk took 27s (limit 300s)"
+    },
+    {
+      "row": "DF-ERRORS-1440",
+      "ok": true,
+      "detail": "console and page errors: none"
+    },
+    {
+      "row": "DF-QUESTIONS-375",
+      "ok": true,
+      "detail": "answered 9 visible questions in order"
+    },
+    {
+      "row": "DF-IMAGES-375",
+      "ok": true,
+      "detail": "16/16 aesthetic cards load a real image (natural size > 0, not broken)"
+    },
+    {
+      "row": "DF-WORLDS-375",
+      "ok": true,
+      "detail": "16 distinct worlds shown"
+    },
+    {
+      "row": "DF-CHOOSE-375",
+      "ok": true,
+      "detail": "chosen world updates preview art (/references-real/cottier-stained-glass-window-thumb.jpg)"
+    },
+    {
+      "row": "DF-LIGHTBOX-375",
+      "ok": true,
+      "detail": "lightbox shows adapted traits, never-copy traits, rights and source"
+    },
+    {
+      "row": "DF-REJECT-375",
+      "ok": true,
+      "detail": "rejected trait from world:starlit-landscape; rejected list shown"
+    },
+    {
+      "row": "DF-MOTION-MOVES-375",
+      "ok": true,
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990387, 0, 0, 0.990387, 0, 4.8514) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41603)"
+    },
+    {
+      "row": "DF-MOTION-PAUSE-375",
+      "ok": true,
+      "detail": "pause holds the stage ({\"anims\":[\"paused\",\"paused\",\"paused\"],\"paused\":\"\"})"
+    },
+    {
+      "row": "DF-MOTION-COMPARE-375",
+      "ok": true,
+      "detail": "compare shows 2 motion stages on identical rows"
+    },
+    {
+      "row": "DF-MOTION-REDUCED-375",
+      "ok": true,
+      "detail": "reduced motion removes all animation (stage 0, preview 0)"
+    },
+    {
+      "row": "DF-MOTION-LOCK-375",
+      "ok": true,
+      "detail": "chosen playful bounce at intensity 65 after Less like this reduced it; tokens duration: 243mseasing: cubic-bezier(0.22, 0.61, 0.36, 1)distance: 8pxstagger: 40mstrigger: screen mount and list refresh"
+    },
+    {
+      "row": "DF-COLORS-PROMINENT-375",
+      "ok": true,
+      "detail": "five role fields, swatch heights ground:104px, surface:104px, ink:104px, accent:104px, soft:104px"
+    },
+    {
+      "row": "DF-COLORS-PICK-375",
+      "ok": true,
+      "detail": "all five picked by hand; preview background rgb(16, 24, 32); hexes {\"ground\":\"#101820\",\"surface\":\"#18242E\",\"ink\":\"#F4EFE6\",\"accent\":\"#E0A23C\",\"soft\":\"#C8D3DC\"}"
+    },
+    {
+      "row": "DF-COLORS-LOCK-REGEN-375",
+      "ok": true,
+      "detail": "locked accent stayed #E0A23C; unlocked support regenerated (#7B8AAB)"
+    },
+    {
+      "row": "DF-COLORS-RANDOM-375",
+      "ok": true,
+      "detail": "surprise harmony keeps locked accent #E0A23C"
+    },
+    {
+      "row": "DF-COLORS-SLIDER-375",
+      "ok": true,
+      "detail": "hue slider changes accent #E0A23C -> #3C8EE0"
+    },
+    {
+      "row": "DF-COLORS-SWAP-375",
+      "ok": true,
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#B1BDA8 -> #B1BDA8/#3C8EE0)"
+    },
+    {
+      "row": "DF-COLORS-DESCRIBE-375",
+      "ok": true,
+      "detail": "described words give a full scheme (ground #FAF8F2, accent #0E7490)"
+    },
+    {
+      "row": "DF-COLORS-EXTRACT-375",
+      "ok": true,
+      "detail": "extract uses recorded real image pixels and says so"
+    },
+    {
+      "row": "DF-COLORS-SEARCH-375",
+      "ok": true,
+      "detail": "palette repository search returned 11 full schemes and applied one"
+    },
+    {
+      "row": "DF-COLORS-CONTRAST-FAIL-375",
+      "ok": true,
+      "detail": "failing accent is named in plain words; repair offered (true)"
+    },
+    {
+      "row": "DF-COLORS-REPAIR-375",
+      "ok": true,
+      "detail": "repair changes ink to #8C8C8A and keeps locks"
+    },
+    {
+      "row": "DF-COLORS-TEMPLATE-375",
+      "ok": true,
+      "detail": "saved template picked again restores accent #B5532C -> #E0A23C"
+    },
+    {
+      "row": "DF-COLORS-TEMPLATE-LIFECYCLE-375",
+      "ok": true,
+      "detail": "template rename, duplicate and delete work (rows 2 -> 1)"
+    },
+    {
+      "row": "DF-CUSTOMIZE-MIX-375",
+      "ok": true,
+      "detail": "layout picked and locked (true), mix kept a layout pick"
+    },
+    {
+      "row": "DF-IMAGERY-375",
+      "ok": true,
+      "detail": "imagery: 12/12 real licensed images; chosen image shows in preview"
+    },
+    {
+      "row": "DF-MATERIAL-375",
+      "ok": true,
+      "detail": "material choice changes the preview texture (paper-grain.png)"
+    },
+    {
+      "row": "DF-CUSTOMIZE-CUSTOM-375",
+      "ok": true,
+      "detail": "custom category value kept and shown, not replaced by a preset"
+    },
+    {
+      "row": "DF-PROTOTYPE-STATES-375",
+      "ok": true,
+      "detail": "empty, loading, error and success states render in the same preview"
+    },
+    {
+      "row": "DF-PROTOTYPE-COMPARE-375",
+      "ok": true,
+      "detail": "before/after shows 2 panels on the same content"
+    },
+    {
+      "row": "DF-PROTOTYPE-MARKERS-375",
+      "ok": true,
+      "detail": "changed markers name: Changed from the starting look: aesthetic, colors, motion, imagery, material, saved template."
+    },
+    {
+      "row": "DF-PROTOTYPE-PHONE-375",
+      "ok": true,
+      "detail": "phone shape is 275px wide inside the preview"
+    },
+    {
+      "row": "DF-FLOW-PLAN-375",
+      "ok": true,
+      "detail": "Use this look keeps selections and reaches the plan"
+    },
+    {
+      "row": "DF-FLOW-BUILD-375",
+      "ok": true,
+      "detail": "providers (4) before folder; folder \"C:\\Users\\demo\\Projects\\galaxy-music\"; build start \"Build with OpenCode in galaxy-music\" (live run not exercised here; graph nodes and provenance appear on the real build progress screen, checked by lane-e-verifier E-10)"
+    },
+    {
+      "row": "DF-TIME-375",
+      "ok": true,
+      "detail": "beginner walk took 26s (limit 300s)"
+    },
+    {
+      "row": "DF-ERRORS-375",
+      "ok": true,
+      "detail": "console and page errors: none"
+    },
+    {
+      "row": "GATE6-PIXELS",
+      "ok": true,
+      "detail": "rendered pixels in the live preview: Calm evenings ink-ground 9.14:1; Evening mix on-accent 8.45:1; Play on-accent 8.45:1;  accent-ground 5.05:1; Evening Tide ink-surface 13.78:1; Now playing soft-surface 10.38:1; Slow Orbit ink-surface 13.78:1; 03:10 soft-surface 10.38:1; Quiet Signal ink-surface 13.78:1; 04:10 soft-surface 10.38:1"
+    },
+    {
+      "row": "CONTACT-SHEET",
+      "ok": true,
+      "detail": "worlds-1440.png and worlds-375.png show 16 real images with no titles"
+    }
+  ],
+  "failed": []
+}

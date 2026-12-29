@@ -1,0 +1,116 @@
+{
+  "preview": "preview-after",
+  "scale": 2,
+  "results": [
+    {
+      "pair": "ink-ground",
+      "text": "Calm evenings",
+      "x": 864,
+      "y": 408.765625,
+      "w": 169.890625,
+      "h": 26.390625,
+      "ratio": 9.14,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "on-accent",
+      "text": "Evening mix",
+      "x": 1128,
+      "y": 392.828125,
+      "w": 86,
+      "h": 23.9375,
+      "ratio": 8.45,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "on-accent",
+      "text": "Play",
+      "x": 864,
+      "y": 577.15625,
+      "w": 63,
+      "h": 34.84375,
+      "ratio": 8.45,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "accent-ground",
+      "text": "",
+      "x": 937,
+      "y": 591.578125,
+      "w": 160.65625,
+      "h": 6,
+      "ratio": 5.05,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "pair": "ink-surface",
+      "text": "Evening Tide",
+      "x": 905,
+      "y": 634.578125,
+      "w": 82,
+      "h": 18.84375,
+      "ratio": 13.78,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "soft-surface",
+      "text": "Now playing",
+      "x": 1139,
+      "y": 636.03125,
+      "w": 64,
+      "h": 15.9375,
+      "ratio": 10.38,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "ink-surface",
+      "text": "Slow Orbit",
+      "x": 905,
+      "y": 680.578125,
+      "w": 67,
+      "h": 18.84375,
+      "ratio": 13.78,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "soft-surface",
+      "text": "03:10",
+      "x": 1175,
+      "y": 682.03125,
+      "w": 28,
+      "h": 15.9375,
+      "ratio": 10.38,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "ink-surface",
+      "text": "Quiet Signal",
+      "x": 905,
+      "y": 726.578125,
+      "w": 76,
+      "h": 18.84375,
+      "ratio": 13.78,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "soft-surface",
+      "text": "04:10",
+      "x": 1174,
+      "y": 728.03125,
+      "w": 29,
+      "h": 15.9375,
+      "ratio": 10.38,
+      "min": 4.5,
+      "pass": true
+    }
+  ]
+}
