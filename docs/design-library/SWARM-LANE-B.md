@@ -1,7 +1,7 @@
 # Swarm Lane B receipt — Slice 5 flow audit and repair
 
 - Worktree: `/workspace/chats/0ffb26b229793f0602a6dad3/wt-lane-b`; branch `lane/b`, off `5af1485`.
-- Commits: `73f84fb` (code/tests/oracle) + this docs/evidence commit.
+- Commits: `73f84fb` (code/tests/oracle), `85c430e` (docs/evidence), final evidence refresh commit on `lane/b`.
 - Wall clock: start 2026-12-29 00:51 UTC; end 2026-12-29 01:04 UTC (~13 min). Idle time: 0 min.
 - Rows attempted: D2-03/D2-04 flow audit + simulations (regression protection plus new contracts); D2-05 novel composed base repair; carried flow-order/keyboard/reduced-motion checks.
 - Rows closed by Lane B evidence: D2-05 novel base gap closed in code/tests (pending Lane D independent verdict); flow controls, lock/rejection property tests, simulations, question order, keyboard/reduced-motion contracts closed.

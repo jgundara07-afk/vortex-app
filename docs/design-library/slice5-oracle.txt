@@ -7,7 +7,7 @@ PASS more/less reranks weights without resetting locked choices
 PASS wrong-era/colours/type/layout/motion feedback is recorded and changes direction state
 PASS undo restores the prior DesignGraph snapshot — adabc765 vs adabc765
 PASS reset returns to the recommended direction
-PASS accept-all auto-fills every category and goes to plan compile patch — 14 categories
+PASS accept-all auto-fills every category and goes to plan compile patch — 14 categories; novel composed base
 PASS change one category changes only that category
 PASS save as custom aesthetic is versioned and not counted in canonical 50 — Oracle custom v1 -> v2
 PASS direction cards do not repeat a Why recommended paragraph

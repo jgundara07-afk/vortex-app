@@ -339,7 +339,6 @@
   },
   "laneB": {
     "branch": "lane/b",
-    "commit": "73f84fb",
     "failFirst": "docs/design-library/fail-first-lane-b.txt",
     "tests": {
       "file": "tests/lane-b-flow.test.ts",
@@ -471,6 +470,10 @@
     "limits": [
       "Composed base defaults still seed from the selected starting direction pack; packId/aestheticId are novel-composition and the starting pack is labelled closest suggestion only.",
       "Browser UI simulation was covered by source/model contracts; live preview browser on lane worktree was blocked by administrator localhost policy."
+    ],
+    "commits": [
+      "73f84fb",
+      "85c430e"
     ]
   }
 }
