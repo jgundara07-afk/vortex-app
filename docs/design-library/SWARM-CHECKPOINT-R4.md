@@ -4,6 +4,7 @@
 - Baseline: R3 main `0896b3a` (R3 vault copies confirmed at `b2135da`; R3 review `DELTA-REVIEW-R3-V14.md` read and folded in first).
 - R4 lane branches off `0896b3a`: `lane/r4-a` `fe515f5` (`f1880c3` A01 Home, `4bf156c` reference health), `lane/r4-b` `1d67f11` (`59d8ca4` A03), `lane/r4-c` `013cf46` (`b8afd5d` A04, `5424ca5` A05), `lane/r4-d` `e0cbf78` (`fa65e06` A06, `d056568` A11, `e8d8937` D2-05 ruling/test). All lane receipts copied to main (`299c2c0`, `b1b54a9`, `d3af410`, `95a5142`).
 - Merged main rows, each with its merged-main screenshots and R4 oracle update in the same commit: `3c3e7ed` A01, `80a5cd8` reference health, `f75e9e5` A03, `f2cdaca` A04, `3ca6b6b` A05, `9941937` A06, `e3a0251` A11, `65d6ae5` D2-05 ruling/test, `b068cd6` lint clearance, `cea2024` A15.
+- Lane D independent merged/pushed-tree addendum: `docs/design-library/VERIFIER-SWARM-R4-MERGED.md` at `4026bc1` (verified pushed `a2ad0d2`, tree `6949a3efb0b0d9fa175d32c394d2e27eb8d912f1`; zero P0 survivors; one low-severity material-trait test coverage gap disclosed in the addendum).
 - Vault copies for R3 confirmed at `b2135da`; R4 vault copies are pushed after this checkpoint and the confirmed vault commit hash is recorded in the final report and checkpoint copy.
 
 ## Screenshots (1440x900 first, then 375x812; all merged main)
@@ -110,7 +111,8 @@ D2-01 PASS with limit; D2-02 PASS with limit; D2-03 PASS with limit; D2-04 PASS 
 - D2-05 fallback content values still come from the suggestion pack when no weighted/role/custom source exists; no canonical identity in `selectedPackId`/`stylePackId`; disclosed.
 - A14's contrast audit could not start in this VM; pixel contrast oracle 72/72 covers 6 element screenshots x 3 tiers x 2 viewports, not full WCAG.
 - A15 evidence is automated (screenshot dimensions, overflow probes, 150% root-font scaling, Tab outline, source checks); no human pixel-overlap audit.
-- `npm run test:e2e` **NOT RUN**.
+- `npm run test:e2e` **NOT RUN** (attempted once at verifier stage; exit 1 at browser launch because `libglib-2.0.so.0` is missing; never labelled passed).
+- Lane D mutation probes: reference gate duplicate, novel-base canonical identity and palette duplicate were caught; a material-trait text push to empty was not caught by `tests/slice3-references.test.ts` — low-severity coverage gap, not a P0, disclosed in `VERIFIER-SWARM-R4-MERGED.md`.
 - Taste ratings remain 0/50 (Jatin); Gate 0 Windows is Jatin-side; both non-blocking.
 
 ## Efficiency receipts per lane (R4)
