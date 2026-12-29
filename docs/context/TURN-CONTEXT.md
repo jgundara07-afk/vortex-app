@@ -1,10 +1,10 @@
-# Turn context packet — Vortex R5
+# Turn context packet — Vortex R6
 
 Machine-readable source: `docs/context/TURN-CONTEXT.json` (schema 1). Workers start from this packet plus only the cited row sections. Full-spec rereads need a logged reason in the receipt.
 
 ## Heads and active delta
 
-- vortex-app HEAD: `7c0c89c` (R5 verifier addendum, repaired infra test, efficiency receipt and checkpoint).
+- vortex-app HEAD: `bcf3281` (R6 rows through Windows packet, verifier addenda, lint repair; docs receipt/checkpoint commit follows).
 - Vault HEAD at R5 push: `cae212e`; active binding delta commit `bf57e37`.
 - Binding: `Freebuff messages/Vortex/DELTA-TURN-SPEED.md` sections 1-8 + acceptance (`CONTEXT-1`, `LANES-2`, `GENERATORS-3`, `CACHE-4`, `INCR-ORACLE-4`, `FAIL-FAST-5`, `VERIFIER-6`, `RECEIPT-7`, `DELTA-ACCEPT`).
 - Folded/settled: `DELTA-REVIEW-R3-V14.md` (`1d8f8b9`).
@@ -16,7 +16,7 @@ Machine-readable source: `docs/context/TURN-CONTEXT.json` (schema 1). Workers st
 |---|---|---|---|---|---|
 | V14-A02 | PARTIAL | F | 1 row; 4 host adapters local preview | No live host slash in VM; local adapter/fallback proof at `404fbae` | `404fbae` |
 | V14-A09 | PARTIAL | F | 1 row; live OpenCode turn unreachable | No live turn/checkpoint/cost cap/SENT proof; local stub/cancel/scope proof at `404fbae` | `404fbae` |
-| V14-A10 | PARTIAL | D | 1 row; live run unreachable | No live run or project folder; local proof at `404fbae`; labelled stub-run screenshots at 1440/375 added R6; A10 stays PARTIAL | R6 A10 commit |
+| V14-A10 | PARTIAL | D | 1 row; live run unreachable | No live run or project folder; labelled stub-run screenshots at 1440/375 added `956631d`; mobile hides log lines 6-8; A10 stays PARTIAL | `956631d` |
 | V14-A12 | PARTIAL | F | 1 row; 2 deltas not run on real Galaxy | No exported CLI turn changed Galaxy | `a6a9434` |
 | V14-A13 | PARTIAL | F | 1 row; Windows install proof | No Windows/PowerShell/NSIS/Tauri proof | `a6a9434` |
 
@@ -76,7 +76,7 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 - Screens: `Slice2App.tsx`, `src/v14/v14Questions.ts`, `V14SpecificsDetails.tsx`, `v14Readback.tsx`, `v14Clarity.tsx`, `v14Plan.ts`, `V14Iteration.tsx`, `DirectionStudioPanel.tsx`, `BuildFlow.tsx`, `Slice4Flow.tsx`.
 - Compiler/library: `src/compiler/index.ts`, `directions.ts`, `src/designLibrary/slice3References.ts`, `slice4Palettes.ts`, `slice5Directions.ts`, `slice6Library.ts`, `src/v13/core.ts`.
 - Routes: `/?screen=<home|idea|question|readback|clarity|look|plan|iteration|build|delta>&demo=1&idea=...` (see JSON `repoMap.screenshotRoutes`).
-- Tests: focused `npx vitest run tests/<file>.test.ts` (~1s); full `npx vitest run` **80 files / 642 tests** (~70s R5); `npm run typecheck` (~4s); `npm run lint` (~10s); `npm run build` (~10s). Browser: `npm run check:contrast` exit 0 (~30s, both audits), all-engine `npm run test:e2e` 24/24 exit 0 (~3.0m; Chromium, Firefox, WebKit), fonts bundled locally; `npm run proof:a01` real Electron headless window.
+- Tests: focused `npx vitest run tests/<file>.test.ts` (~1s); full `npx vitest run` **83 files / 651 tests** (~90s R6); `npm run typecheck` (~4s); `npm run lint` (~10s); `npm run build` (~10s). Browser: `npm run check:contrast` exit 0 (~30s, both audits), all-engine `npm run test:e2e` 24/24 exit 0 (~3.0m; Chromium, Firefox, WebKit), fonts bundled locally; `npm run proof:a01` real Electron headless window.
 - Oracles: slice3 38/38, slice4 31/31, slice5 23/23, slice6 20/20; blind 200/200; manifest 728 raw / 679/679 / refs 200/200; pixel 72/72; R4 screenshots 12/12. Run through `incremental-oracle.mjs` for cache/scope; measurements in R5 receipt.
 
 ## Evidence index

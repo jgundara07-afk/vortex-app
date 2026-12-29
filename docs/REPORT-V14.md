@@ -1,4 +1,4 @@
-# REPORT-V14 — standalone app acceptance (repo report, R5, 2026-12-29)
+# REPORT-V14 — standalone app acceptance (repo report, R6, 2026-12-29)
 
 Built from Vortex rules. No model lane ran for the business logic. No V15 scope.
 
@@ -8,7 +8,7 @@ This repo report is mirrored to The-Valut `Freebuff messages/Vortex/REPORT-V14.m
 
 - Acceptance list: `docs/v14/V14-ACCEPTANCE.md` (16 rows from section 15 of `V14-STANDALONE-APP.md`).
 - Acceptance rows: **11 PASS / 5 PARTIAL / 0 FAIL across 16 rows** (11/16 = 68.75% rows PASS; named denominator 16; do not read this as slice completion).
-- PASS rows: A01 window (real Electron headless ozone, virtual-display limit disclosed), A03 exact 9 questions, A04 readback re-rank/re-lint, A05 clarity board, A06 plan controls, A07 prompt, A08 reference pack (vision limit disclosed), A11 iteration screen (local-preview limit disclosed), A14 code checks (contrast audits pass in real Chromium; WebKit e2e limit named), A15 accessibility/responsive (automated evidence, limit disclosed), A16 security (VM limit disclosed).
+- PASS rows: A01 window (real Electron headless ozone, virtual-display limit disclosed), A03 exact 9 questions, A04 readback re-rank/re-lint, A05 clarity board, A06 plan controls, A07 prompt, A08 reference pack (vision limit disclosed), A11 iteration screen (local-preview limit disclosed), A14 code checks (full all-engine e2e exit 0 24/24; contrast audits pass), A15 accessibility/responsive (automated evidence, limit disclosed), A16 security (VM limit disclosed).
 - PARTIAL rows: A02 live slash, A09 live export runner, A10 live loop, A12 Galaxy through-app delta, A13 Windows install. These need live hosts/Windows that this VM does not have.
 - Slices 1-7: **0 complete / 7 PARTIAL**; no slice is renamed complete. The design-library quality-gated counts are design-library numbers, not V14 completion.
 - Merged-main commands:
@@ -18,7 +18,7 @@ This repo report is mirrored to The-Valut `Freebuff messages/Vortex/REPORT-V14.m
   - `npx vitest run` exit 0 — **80 files / 642 tests** (single merged denominator).
   - Oracles: Slice 3 38/38, Slice 4 31/31, Slice 5 23/23, Slice 6 20/20; `npm run design:manifest` 728 raw, quality-gated 679/679, references 200/200; R3 pixel contrast oracle 72/72; R4 screenshot oracle 12/12 unique hashes.
   - `npm run check:contrast` exit 0 — legacy 22 screens/4210 text nodes min 4.63:1, V14 20 screens/1922 text nodes min 4.87:1, UI lowest 3.33:1.
-  - `npm run test:e2e:chromium` exit 0 — 8/8 passed; `npm run test:e2e:firefox` exit 0 — 8/8 passed. Full `npm run test:e2e` exits 1 on WebKit under the VM library shim (EGL/TLS partial); named limit, not hidden.
+  - R6: `npm run test:e2e` exit 0 — **24/24 passed** (Chromium 8/8, Firefox 8/8, WebKit 8/8), bundled local fonts, staged `/tmp/pwlibs`; Firefox keyboard race fixed. Tests 83 files / 651 tests pass; lint/typecheck/build exit 0. Evidence `docs/v14/R6-E2E-FONTS.md`.
 
 ## Closed acceptance rows (R4)
 
@@ -85,3 +85,7 @@ All new screens have 1440x900 first, then 375x812, committed with the screen row
 5. Verdict: easy, fun, useful, or chore.
 
 These steps are not proven in this VM; they are the open acceptance path.
+
+- R6 A10 labelled stub-run screenshots: `docs/v14/screenshots/a10-stub-run-1440x900.png`, `a10-stub-run-375x812.png`; A10 stays PARTIAL.
+- R6 Windows single-sitting live proof packet: `docs/v14/WINDOWS-LIVE-PROOF.md` + `scripts/windows-live-proof.ps1`; A02/A09/A10/A12/A13 stay PARTIAL until live artifacts are reviewed.
+- R6 lane cache: post-warm tests 12/12 (100%), screenshots 2/2 (100%) with real keys; warm-up misses reported separately; concurrent Lane V started from first row packet; receipt `docs/design-library/EFFICIENCY-RECEIPT-R6.md`.

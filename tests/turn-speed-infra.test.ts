@@ -47,7 +47,7 @@ describe('turn-speed context packet', () => {
     expect(ctx.repoMap.testCommands.length).toBeGreaterThan(2);
     expect(ctx.repoMap.oracleCommands.length).toBeGreaterThan(3);
     expect(ctx.repoMap.screenshotRoutes.length).toBe(10);
-    expect(ctx.evidenceIndex.latestCheckpoint).toContain('SWARM-CHECKPOINT-R5');
+    expect(ctx.evidenceIndex.latestCheckpoint).toContain('SWARM-CHECKPOINT-R6');
     expect(ctx.evidenceIndex.partialReasons['V14-A01']).toBeUndefined();
     expect(ctx.evidenceIndex.partialReasons['V14-A02']).toContain('live');
     expect(ctx.cacheIndex.tests.keySchema).toContain('sourceDigest');

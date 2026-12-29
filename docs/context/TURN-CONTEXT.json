@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-29T05:23:53.662Z",
   "purpose": "Startup context packet for Vortex remaining turns. Workers start here plus only the active row sections cited. Full-spec rereads need a logged reason.",
-  "vortexAppHead": "7c0c89c0c8d2fe61c192cb5c97a20808872c45c1",
-  "vortexAppHeadShort": "7c0c89c",
+  "vortexAppHead": "bcf3281264b4796ee6361107c0f39ac2e3321868",
+  "vortexAppHeadShort": "bcf3281",
   "vaultHead": "cae212e512b38d5f646cedd01367e35f1d849e81",
   "vaultActiveDeltaCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
   "baselineSerial": {
@@ -139,7 +139,7 @@
       ],
       "blocker": "No live OpenCode/Claude/Codex/Freebuff host slash can run in this VM; adapter behavior and fallback labels are locally tested. Stronger local-preview proof added at 404fbae (docs/v14/LOCAL-PREVIEW-PROOF.md); live proof still missing. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
-      "lastEvidenceCommit": "404fbae"
+      "lastEvidenceCommit": "f2dc726"
     },
     {
       "rowId": "V14-A09",
@@ -170,7 +170,7 @@
       ],
       "blocker": "No live OpenCode background turn or real checkpoint run in this VM; must stay PARTIAL. Stronger local-preview proof added at 404fbae (docs/v14/LOCAL-PREVIEW-PROOF.md); live proof still missing. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
-      "lastEvidenceCommit": "404fbae"
+      "lastEvidenceCommit": "f2dc726"
     },
     {
       "rowId": "V14-A10",
@@ -195,9 +195,9 @@
         "a10-stub-run-1440x900.png",
         "a10-stub-run-375x812.png"
       ],
-      "blocker": "No live run or real project folder; local demo/label/percentage proof at 404fbae; labelled stub-run screenshots at 1440/375 (orchestrator/stages, percent boxes, plain log, checkpoint, auto/manual, blocked/decision) added R6; A10 stays PARTIAL.",
+      "blocker": "No live run or real project folder; labelled stub-run screenshots at 1440/375 (orchestrator/stages, percent boxes, plain log, checkpoint, auto/manual, blocked/decision) added 956631d; mobile hides log lines 6-8; A10 stays PARTIAL.",
       "lane": "D",
-      "lastEvidenceCommit": "pending R6 A10 commit"
+      "lastEvidenceCommit": "956631d"
     },
     {
       "rowId": "V14-A12",
@@ -221,7 +221,7 @@
       "screenshotIds": [],
       "blocker": "No live exported CLI turn changed real Galaxy code; no through-app before/after evidence. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
-      "lastEvidenceCommit": "a6a9434"
+      "lastEvidenceCommit": "f2dc726"
     },
     {
       "rowId": "V14-A13",
@@ -247,7 +247,7 @@
       "screenshotIds": [],
       "blocker": "No Windows host, no PowerShell fresh-clone run, no NSIS/Tauri/Electron install proof in this VM. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
-      "lastEvidenceCommit": "a6a9434"
+      "lastEvidenceCommit": "f2dc726"
     }
   ],
   "closedRows": [
@@ -631,14 +631,14 @@
     "runtimes": {}
   },
   "evidenceIndex": {
-    "latestCheckpoint": "docs/design-library/SWARM-CHECKPOINT-R5.md",
-    "latestVerifier": "docs/design-library/VERIFIER-SWARM-R5-MERGED.md",
+    "latestCheckpoint": "docs/design-library/SWARM-CHECKPOINT-R6.md",
+    "latestVerifier": "docs/design-library/VERIFIER-R6-FINAL-CONCURRENT.md (plus VERIFIER-R6-SPEED-CONCURRENT.md)",
     "acceptance": "docs/v14/V14-ACCEPTANCE.md (R5: 11 PASS / 5 PARTIAL / 0 FAIL of 16; slices 0/7 complete)",
     "report": "docs/REPORT-V14.md",
     "manifest": "docs/design-library/count-manifest.json (728 raw, quality-gated 679/679, references 200/200)",
     "screenshotOracle": "docs/design-library/swarm-r4-screenshots-oracle.json (12/12 unique hashes, exact 1440/375 dimensions)",
     "pixelOracle": "docs/design-library/r3-pixel-contrast-oracle.json (72/72 text boxes, min Safe 4.98 / Bold 5.91 / Wild 5.50)",
-    "testSummary": "R5 merged main: 80 files / 642 tests passed; lint 0; typecheck 0; build 0; contrast audits PASS; Chromium e2e 8/8, Firefox 8/8; WebKit VM shim partial",
+    "testSummary": "R6 final: 83 files / 651 tests pass; lint exit 0; typecheck exit 0; build exit 0; full npm run test:e2e exit 0 24/24 (Chromium, Firefox, WebKit); contrast exit 0; incremental oracle probe caught canonical-stylePackId-leak",
     "partialReasons": {
       "V14-A02": "No live OpenCode/Claude/Codex/Freebuff host slash; local adapter/fallback proof added",
       "V14-A09": "No live OpenCode background turn/checkpoint/cost cap/SENT accuracy; local stub/cancel/scope proof added",
@@ -656,7 +656,8 @@
     ],
     "r6A10StubRun": "docs/v14/screenshots/a10-stub-run-1440x900.png; docs/v14/screenshots/a10-stub-run-375x812.png; docs/v14/A10-STUB-RUN.md; no live run, A10 stays PARTIAL",
     "r6FullE2E": "npm run test:e2e exit 0: 24 passed (Chromium 8/8, Firefox 8/8, WebKit 8/8); fonts bundled under public/fonts; WebKit VM libs staged in /tmp/pwlibs; Firefox keyboard race fixed in src/App.tsx; docs/v14/R6-E2E-FONTS.md",
-    "windowsLiveProofPacket": "docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1; one Windows sitting for A01/A02/A09/A10/A12/A13; expected screenshots and artifacts in docs/v14/live-proof/windows-<timestamp>; A02/A09/A10/A12/A13 stay PARTIAL until artifacts reviewed"
+    "windowsLiveProofPacket": "docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1; one Windows sitting for A01/A02/A09/A10/A12/A13; expected screenshots and artifacts in docs/v14/live-proof/windows-<timestamp>; A02/A09/A10/A12/A13 stay PARTIAL until artifacts reviewed",
+    "r6EfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R6.md: all nine fields, targets all MET; post-warm cache tests 100% (12/12), screenshots 100% (2/2), warm-up misses 9+2 separate; verifier concurrent rows 4, end-loaded 0"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
@@ -698,7 +699,8 @@
     },
     "quarantine": "docs/context/QUARANTINE.json",
     "hitRateNote": "R5 receipts: cached-test miss then hit; cached-screenshot miss then hit then invalidation miss; incremental oracle warm 8 cached / 5 run / 1 skipped of 14. No dishonest hits.",
-    "laneManifest": "docs/context/LANE-CACHE.json"
+    "laneManifest": "docs/context/LANE-CACHE.json",
+    "r6WarmHitRates": "tests 12/12 HIT (100%) and screenshots 2/2 HIT (100%) post-warm; warm-up misses 9 test + 2 screenshot recorded separately in .cache/lane-cache-log.jsonl; real keys in .cache/hit-rate-<lane>.json; manifest docs/context/LANE-CACHE.json lanes A-G"
   },
   "laneCache": {
     "manifest": "docs/context/LANE-CACHE.json",
