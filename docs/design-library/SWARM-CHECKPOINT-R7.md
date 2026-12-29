@@ -50,6 +50,12 @@
    - Lane V concurrent (`docs/design-library/VERIFIER-R7-CONCURRENT.md`): no P0; 2 P1 found (summary mismatch ignored; synthetic zip CRC 0); both repaired in `998dd0d` with tests; no row closed from synthetic data.
 3. **Efficiency receipt R7:** generated `docs/design-library/EFFICIENCY-RECEIPT-R7.md`; targets: startup MET, rereads MET, cache 100% tests / 100% screenshots MET, verifier concurrent 4 / end-loaded 0 MET, single-row 100% MET, idle 0% MET, rows/hour 4.00 vs 5.30 MISSED with reason (small docs/tooling turn; 2 commits on reviewer row; no row inflation).
 
+## R6 review items 1-4 (DELTA-REVIEW-R6-V14) also closed in this R7 sync
+
+- R6 checkpoint now cites `DELTA-REVIEW-R5-V14.md` (`c8c79fa`) instead of the closed R4 review, and states actual R6 final heads: vortex-app `638b024`, vault `5f07560` (no "recorded in final reply" lines).
+- R6 vault context snapshot `TURN-CONTEXT-R6.json` / `.md` corrected to actual R6 heads `638b024` / `5f07560`, R6 state 83 files / 651 tests, full e2e 24/24, no R5/WebKit-partial contradiction; final R7 packet supersedes it.
+- REPORT/ACCEPTANCE stale lines fixed, A13/A14 restated; live rows A02/A09/A10/A12/A13 unchanged PARTIAL; slices 0/7; no new scope. Matches `DELTA-FINAL-V14.md` (85 files / 663 tests, e2e 24/24, 11 PASS / 5 PARTIAL / 0 FAIL).
+
 ## Build Receipt
 
 | Command | Result |
