@@ -13,9 +13,11 @@
 | Library count 679/679 and refs 200/200 (Lane A; fresh merged main) | `docs/design-library/screenshots/swarm-r3/desktop/01-library-plain-679-1440x900.png` | `docs/design-library/screenshots/swarm-r3/mobile/01-library-plain-679-375x812.png` |
 | P1-4 fixed contrast on all three tier previews (Lane C; fresh merged main) | `docs/design-library/screenshots/swarm-r3/desktop/02-direction-previews-1440x900.png` | `docs/design-library/screenshots/swarm-r3/mobile/02-direction-previews-375x812.png` |
 | Exact denominators / exportable vs inspiration split open | `docs/design-library/screenshots/swarm-r3/desktop/03-library-denominator-open-1440x900.png` | `docs/design-library/screenshots/swarm-r3/mobile/03-library-denominator-open-375x812.png` |
+| Late Muse fold-in: palette preset grid (interleaved, 100/100) on merged main | `docs/design-library/screenshots/swarm-r3/desktop/04-library-palettes-1440x900.png` | `docs/design-library/screenshots/swarm-r3/mobile/04-library-palettes-375x812.png` |
+| Late Muse fold-in: typography tab (OFL licence, weights, WOFF2 cost, 40/40) on merged main | `docs/design-library/screenshots/swarm-r3/desktop/04-library-typography-1440x900.png` | `docs/design-library/screenshots/swarm-r3/mobile/04-library-typography-375x812.png` |
 | V14-A15 responsive/accessibility partial evidence (Lane B) | `docs/v14/screenshots/a15-look-1440x900.png` (also `a15-look-768x900.png`) | `docs/v14/screenshots/a15-look-375x812.png` |
 
-- R3 screenshot oracle: `docs/design-library/swarm-r3-screenshots-oracle.json` — **PASS, 9/9 unique SHA-256 hashes**, exact dimensions, 0 page errors, no document overflow (desktop `-15`; mobile look `360 <= 375`; mobile library `371 <= 375`); prompt ink computed `rgb(242, 240, 234)`.
+- R3 screenshot oracle: `docs/design-library/swarm-r3-screenshots-oracle.json` — **PASS, 13/13 unique SHA-256 hashes**, exact dimensions, 0 page errors, no document overflow (desktop `-15`; mobile look `360 <= 375`; mobile library `371 <= 375`); prompt ink computed `rgb(242, 240, 234)`.
 - Live merged-main screenshots show `Library: 679 of 679 options are quality-gated.` and Pro details show `Image-backed references 200/200`, exportable 200 / inspiration-only 0 separate. The last social-feed preview shows 3 feed rows with avatar, name, timestamp, body, media block and action row.
 - Historical R2 screenshots under `screenshots/swarm-r2/` still show 678 and are historical; current truth is the R3 set above.
 
@@ -87,7 +89,7 @@ D2-01 PASS with limit; D2-02 PASS with limit; D2-03 PASS with limit; D2-04 PASS 
 | `npm run design:manifest` | exit 0 — 728 raw, quality-gated 679/679; refs quality-gated 200/200; image-backed 200, exportable 200, inspiration-only 0; raw refs 236/200 |
 | `node scripts/design-library-r3-pixel-contrast-oracle.mjs` | exit 0 — 6 screenshots, 72 text boxes, 0 failures; min ratios Safe 4.98, Bold 5.91, Wild 5.50; low-contrast synthetic rejected true |
 | `node --experimental-strip-types scripts/reference-blind-check.mjs` | exit 0 — sample 20/20, all 200/200, failures `[]` |
-| R3 screenshot oracle | PASS — 9/9 files, exact dimensions, 9 unique SHA-256, 0 page errors, no document overflow |
+| R3 screenshot oracle | PASS — 13/13 files, exact dimensions, 13 unique SHA-256, 0 page errors, no document overflow |
 | `npm run lint` | exit 1 — 26 errors, 0 warnings (pre-existing; disclosed) |
 | `npm run test:e2e` | **NOT RUN** — exit 1 at browser launch (18 failed / 0 passed); Chromium missing `libglib-2.0.so.0`; Firefox/WebKit launch closed. Never labelled passed. |
 
@@ -110,6 +112,19 @@ D2-01 PASS with limit; D2-02 PASS with limit; D2-03 PASS with limit; D2-04 PASS 
 | C | 2 rows (e2e attempt + disclosed substitute; pixel contrast oracle + contrast fix) / 2 closed as disclosed evidence (e2e NOT RUN) | `e227f36`, `f53773e` | Lane-local 66 files / 591 tests labelled; merged 70/598; pixel oracle 72/72; e2e exit 1 NOT RUN | ~02:30–02:45 UTC (~15 min) | 0 |
 | D | 34-row classification + R3 row checks + 19 mutation/repair probes initial + 15 probes and merged pushed re-check / 32 PASS rows, zero P0 survivors, 2 partial with reason | `fdb2c1f` report; `0ab1d33` merged addendum | Merged pushed tree 70 files / 598 tests; four oracles; pixel 72/72; blind 200/200; lint 26 errors; e2e NOT RUN | initial ~8 min; merged re-check ~9 min (~03:05–03:14 UTC) | 0 both |
 | Orchestrator | 5 repair/evidence rows / 5 closed (merge, screenshots 679 + contrast, oracle, addendum merge, vault copy) | `afaea40`, `6fcb6c8`, `fbc4605`, `0ab1d33`, R3 checkpoint commit + vault commit | Final merged rerun 70 files / 598 tests; four oracles 38/31/23/20; manifest 679/679 refs 200/200; pixel 72/72; screenshot oracle 9/9 | ~02:50–03:22 UTC (~32 min) | 0 |
+
+## Late Muse review folded in (`Freebuff messages/Vortex/DELTA-REVIEW-SWARM-MERGE.md`)
+
+A new vault file landed during R3 work (vault commit `5884545`, review of older merge `d7a1cbd`). Folding its rows in first, against current R3 evidence:
+
+| Muse row | Status now | Evidence / note |
+|---|---|---|
+| P0-1 Lane D blind verifier on merged tree; single denominator; stale checkpoint text fixed | **CLOSED** | Lane D R2/R3 reports + merged addendum; single merged denominator **70 files / 598 tests**; D2-05, S2-21, D2-11 classified in `VERIFIER-SWARM-R3.md` and addendum; old R1/R2 checkpoints superseded. |
+| P0-2 Merged-main screenshots for palette preset grid, typography tab, denominator wall closed/open | **CLOSED in R3** | Fresh merged-main 1440x900 then 375x812 screenshots: `04-library-palettes-*`, `04-library-typography-*`, `01-library-plain-679-*`, `03-library-denominator-open-*`; R3 oracle 13/13 unique hashes. |
+| P0-3 Vault copies | **CLOSED after this checkpoint** | R3 checkpoint, verifier report + addendum, lane A/B/C receipts, REPORT-V14, V14-ACCEPTANCE, updated R2 checkpoint and this late review folded-in note copied to `Freebuff messages/Vortex/`; vault commit hash in final report. |
+| P1-4 Contrast/copy, beginner density, Pro trait (Frosted Glass) | **CLOSED in R2/R3** | Pixel contrast oracle 72/72 (Safe 4.98, Bold 5.91, Wild 5.50; low-contrast synthetic rejected); R2/R3 screenshots show Bold trade-off, beginner surface, Pro details and Frosted Glass trait; R2 trait tests fail generic card and stripped frost. Pixel contrast is sampled-box scope, not full WCAG. |
+| P1-5 Reference gate strength | **CLOSED** | Full-200 blind check now **200/200**, sample 20/20, failures `[]`; social-feed preview replaced with three feed rows; Lane D independently reran and visually confirmed feed rows. Contact sheets regenerated. |
+| P1-6 Novel base seeding | **CLOSED in R2, PASS with disclosed seed limit** | D2-05: `selectedPackId: novel-composition`, no canonical `stylePackId`; `composedBase` derives palette/typography/layout/material/motion/effects from weighted/role/custom sources; canonical-stylePackId mutation probe caught; Lane D R3 ruled PASS with seed limit. |
 
 ## What I did / what I need from Jatin
 
