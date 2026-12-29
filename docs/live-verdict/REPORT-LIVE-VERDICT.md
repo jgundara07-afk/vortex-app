@@ -85,3 +85,26 @@ Note: a headless dry run of the desktop driver left an untracked .vortex/DESIGN.
 - L-16 and L-20: not attempted in the cloud VM, as agreed.
 - L-17 live provider edit and live provider undo: unproven until scripts/desktop/WINDOWS-LIVE-PROOF.ps1 runs on Jatin's Windows machine with a real provider installed and signed in.
 - L-12 imagery: the slice2 design library has 0 imagery options, so no imagery preview exists in this build to rewire to real image assets.
+
+## Pass 3 (2026-12-29, after bd6436e)
+
+Commit 6cd92ef: product copy, Iteration history row, stale oracles and fixtures, and a green full suite.
+
+- Product copy: removed every owner or machine name and the word "unproven" from app UI strings. Iteration now reads "Local preview works in this build. Live provider edit and live provider undo are not proven in this build." and the hint reads "Local preview only. Live provider edit is not proven in this build." Gate, Keep and Undo notes use the same plain wording. Other UI strings fixed: demo folder path is now C:\Users\demo\Projects\galaxy-music in Slice2App and Slice4Flow; "Quality gate, tokens and compatibility" is now "Quality checks, tokens and compatibility"; the Decide aria label "Consent gates" is now "Consent choices"; the campaign outreach pack no longer names the owner. No user-facing screen names Jatin, a machine, a gate script or a pass number. tests/lane-f-home-plan-iteration.test.ts now asserts the new copy and asserts that the rendered Iteration screen has no "jatin" and no "unproven".
+- Iteration History row: the doubled marker ("1. 1. Kept") came from an ordered-list marker under a row that already prints its own number. The list now has list-style none and no left padding. Iteration was recaptured at 1440x900 and 375x812 by scripts/beginner-gate1.mjs, and both screens were opened and checked: History reads "1. Kept — Starting build" once. The pass 2 screenshot note in this report is resolved by these recaptures (docs/live-verdict/gate1/gate1-{1440,375}-iteration.png).
+- Full suite: `npx vitest run` exits 0, 91 files passed, 715 tests passed.
+- Stale tests fixed at the source, no assertion loosened or deleted:
+  - tests/review-windows-live-proof.test.ts: the directory fixture tests/fixtures/live-proof/windows-synthetic was missing fixture-project/.vortex/SENT.md, VORTEX-PROMPT.md and history.json (the .vortex folder is gitignored, so those files never reached git while the committed zip had them). Extracted those three files from the committed zip into the fixture and force-added them. The test still checks CLOSED verdicts, missing artifacts as PARTIAL, unreadable PNG and empty diff as FAIL, SENT.md fields and CRC rejection.
+  - tests/turn-speed-infra.test.ts and its generators: TURN-CONTEXT.json already pointed at docs/design-library/SWARM-CHECKPOINT-R7.md while the test expected R6; the test now requires the exact R7 path and that the file exists on disk, and TURN-CONTEXT.json/.md manifest metadata now states 604 current / 555 of 679 quality-gated / 76 image-backed of 112 raw references. The incremental oracles were stale from the earlier live-verdict re-baseline (200 references, 728 current, 679 quality-gated). They now assert the current honest numbers, and each keeps a real check: slice3-oracle 38/38 (76 records = 12 exportable + 64 inspiration-only; distribution 64/0/4/8; 76 JPEG previews hash-matched with at least 1200px long edge; 12 thumbs at 480px wide and 64 sharing the preview file; manifest refs 112 raw / 76 quality-gated; summary 604/555/679); slice4-oracle 31/31; slice5-oracle 23/23 (closest-starting-point above direction cards; not-counted copy read from src/designLibrary/slice5Directions.ts); slice6-oracle 20/20. incremental-oracle expected strings now read "quality-gated 555/679" and the denominator-honesty smoke check requires current 604, quality-gated 555, pilot 679, quality-gated below pilot, and category sum equal to the total. Probe still catches the planted canonical-stylePackId leak and restores the file.
+  - tests/e2e/direction-flow.spec.ts: the stale shared-signals selector now targets closest-starting-point (e2e not run in this pass).
+- Gate 1 re-run after these changes: scripts/beginner-gate1.mjs is 32/32 rows pass, zero console or page errors, at 1440x900 and 375x812. Screens refreshed in docs/live-verdict/gate1/ and docs/live-verdict/gate1.md.
+- Lane E verifier: 10/10 rows pass.
+- Not attempted, as agreed: L-16, L-20, and the live half of L-17 (waits on the Windows run below).
+
+### What Jatin must send back from the Windows run
+
+Run from the repo root in PowerShell:
+
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\desktop\WINDOWS-LIVE-PROOF.ps1`
+
+Send back: the generated `docs/live-verdict/windows-live-proof-<timestamp>/RESULT.md` (or `docs/live-verdict/WINDOWS-LIVE-RESULT-LATEST.md`), the whole `screenshots/` folder next to it (each step at 1440x900 and 375x812), the console exit code (0 PASS, 1 FAIL, 2 PARTIAL, 3 setup problem), and one line saying which real provider was installed and signed in. If the script stops at W-04 or W-05, send the provider list line it printed and the fatal error text.

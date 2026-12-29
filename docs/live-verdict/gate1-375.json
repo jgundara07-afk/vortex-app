@@ -67,7 +67,7 @@
     {
       "row": "G1-11",
       "ok": true,
-      "detail": "iteration labels local preview and marks live provider edit unproven"
+      "detail": "iteration labels local preview and says live provider edit and undo are not proven in this build"
     },
     {
       "row": "G1-12",
@@ -147,7 +147,7 @@
     {
       "row": "G1-11",
       "ok": true,
-      "detail": "iteration labels local preview and marks live provider edit unproven"
+      "detail": "iteration labels local preview and says live provider edit and undo are not proven in this build"
     },
     {
       "row": "G1-12",

@@ -1,6 +1,6 @@
 # Synthetic beginner gate 1 (local preview)
 
-Run: 2026-12-29T09:07:01.568Z
+Run: 2026-12-29T09:28:24.776Z
 Rows: 32, passed: 32, failed: 0
 
 | Row | 1440x900 | 375x812 | Evidence |
@@ -15,7 +15,7 @@ Rows: 32, passed: 32, failed: 0
 | G1-08 | PASS | PASS | plan Pro tweaks collapsed (open=false), Pro numbers hidden for beginner=true |
 | G1-09 | PASS | PASS | build start shows 4 provider cards with 1 default choice (start button present: false); real provider run is not exercised here |
 | G1-10 | PASS | PASS | iteration before/after with 6 change markers, Keep/Send back/Undo present |
-| G1-11 | PASS | PASS | iteration labels local preview and marks live provider edit unproven |
+| G1-11 | PASS | PASS | iteration labels local preview and says live provider edit and undo are not proven in this build |
 | G1-12 | PASS | PASS | iteration Keep added a history row (rows=2), Undo restored the previous record in the local preview |
 | G1-13 | PASS | PASS | aesthetics: 50/50 previews render a real texture background |
 | G1-14 | PASS | PASS | materials: 40/40 previews render a real texture background |
