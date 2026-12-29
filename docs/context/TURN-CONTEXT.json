@@ -124,7 +124,9 @@
         "src/v13/adapters.ts",
         "desktop/electron/main.cjs",
         "bin/vortex.mjs",
-        "tests/desktop.test.ts"
+        "tests/desktop.test.ts",
+        "docs/v14/WINDOWS-LIVE-PROOF.md",
+        "scripts/windows-live-proof.ps1"
       ],
       "testIds": [
         "tests/desktop.test.ts",
@@ -135,7 +137,7 @@
       "screenshotIds": [
         "docs/v14/screenshots/a15-idea-1440x900.png"
       ],
-      "blocker": "No live OpenCode/Claude/Codex/Freebuff host slash can run in this VM; adapter behavior and fallback labels are locally tested. Stronger local-preview proof added at 404fbae (docs/v14/LOCAL-PREVIEW-PROOF.md); live proof still missing.",
+      "blocker": "No live OpenCode/Claude/Codex/Freebuff host slash can run in this VM; adapter behavior and fallback labels are locally tested. Stronger local-preview proof added at 404fbae (docs/v14/LOCAL-PREVIEW-PROOF.md); live proof still missing. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
       "lastEvidenceCommit": "404fbae"
     },
@@ -152,7 +154,9 @@
         "src/v2/Slice2App.tsx",
         "src/v2/BuildFlow.tsx",
         "tests/build-loop.test.ts",
-        "tests/export.test.ts"
+        "tests/export.test.ts",
+        "docs/v14/WINDOWS-LIVE-PROOF.md",
+        "scripts/windows-live-proof.ps1"
       ],
       "testIds": [
         "tests/build-loop.test.ts",
@@ -164,7 +168,7 @@
         "docs/v14/screenshots/a15-build-1440x900.png",
         "docs/v14/screenshots/a15-delta-1440x900.png"
       ],
-      "blocker": "No live OpenCode background turn or real checkpoint run in this VM; must stay PARTIAL. Stronger local-preview proof added at 404fbae (docs/v14/LOCAL-PREVIEW-PROOF.md); live proof still missing.",
+      "blocker": "No live OpenCode background turn or real checkpoint run in this VM; must stay PARTIAL. Stronger local-preview proof added at 404fbae (docs/v14/LOCAL-PREVIEW-PROOF.md); live proof still missing. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
       "lastEvidenceCommit": "404fbae"
     },
@@ -206,14 +210,16 @@
         "proof/galaxy-demo",
         "proof/galaxy-rubric.json",
         "proof/galaxy-full-prompt.md",
-        "src/compiler/index.ts"
+        "src/compiler/index.ts",
+        "docs/v14/WINDOWS-LIVE-PROOF.md",
+        "scripts/windows-live-proof.ps1"
       ],
       "testIds": [
         "tests/v14-a07-prompt.test.ts",
         "tests/export.test.ts"
       ],
       "screenshotIds": [],
-      "blocker": "No live exported CLI turn changed real Galaxy code; no through-app before/after evidence.",
+      "blocker": "No live exported CLI turn changed real Galaxy code; no through-app before/after evidence. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
       "lastEvidenceCommit": "a6a9434"
     },
@@ -230,14 +236,16 @@
         "README.md",
         "desktop/electron/electron-builder.yml",
         "tests/install.test.ts",
-        "tests/desktop.test.ts"
+        "tests/desktop.test.ts",
+        "docs/v14/WINDOWS-LIVE-PROOF.md",
+        "scripts/windows-live-proof.ps1"
       ],
       "testIds": [
         "tests/install.test.ts",
         "tests/desktop.test.ts"
       ],
       "screenshotIds": [],
-      "blocker": "No Windows host, no PowerShell fresh-clone run, no NSIS/Tauri/Electron install proof in this VM.",
+      "blocker": "No Windows host, no PowerShell fresh-clone run, no NSIS/Tauri/Electron install proof in this VM. Windows live packet + script added R6; row stays PARTIAL until live artifacts reviewed.",
       "lane": "F",
       "lastEvidenceCommit": "a6a9434"
     }
@@ -272,7 +280,8 @@
     "Row commits are single-row small commits with context packet update; shared files have a named integrator (orchestrator) and merge order. No multi-slice commits.",
     "Vault rules: pull before write, commit as agent(Freebuff): what changed, never move/rename/delete folders, append dated updates, no secrets.",
     "R6 speed targets: lane tests/screenshots default to cached wrappers with pre-warm at lane start; Lane V starts from the first row evidence packet; full npm run test:e2e must exit 0 across Chromium, Firefox and WebKit; fonts bundle locally.",
-    "R6 e2e: npm run test:e2e exits 0 across all three engines (24/24) using bundled local fonts and staged /tmp/pwlibs WebKit libraries; no engine quarantine needed."
+    "R6 e2e: npm run test:e2e exits 0 across all three engines (24/24) using bundled local fonts and staged /tmp/pwlibs WebKit libraries; no engine quarantine needed.",
+    "R6 Windows live proof packet: docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1 cover A01, A02, A09, A10, A12, A13 in one sitting; no secrets; rows stay PARTIAL until live artifacts are reviewed."
   ],
   "lanes": [
     {
@@ -646,7 +655,8 @@
       "docs/design-library/A01-WINDOW-PROOF.md"
     ],
     "r6A10StubRun": "docs/v14/screenshots/a10-stub-run-1440x900.png; docs/v14/screenshots/a10-stub-run-375x812.png; docs/v14/A10-STUB-RUN.md; no live run, A10 stays PARTIAL",
-    "r6FullE2E": "npm run test:e2e exit 0: 24 passed (Chromium 8/8, Firefox 8/8, WebKit 8/8); fonts bundled under public/fonts; WebKit VM libs staged in /tmp/pwlibs; Firefox keyboard race fixed in src/App.tsx; docs/v14/R6-E2E-FONTS.md"
+    "r6FullE2E": "npm run test:e2e exit 0: 24 passed (Chromium 8/8, Firefox 8/8, WebKit 8/8); fonts bundled under public/fonts; WebKit VM libs staged in /tmp/pwlibs; Firefox keyboard race fixed in src/App.tsx; docs/v14/R6-E2E-FONTS.md",
+    "windowsLiveProofPacket": "docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1; one Windows sitting for A01/A02/A09/A10/A12/A13; expected screenshots and artifacts in docs/v14/live-proof/windows-<timestamp>; A02/A09/A10/A12/A13 stay PARTIAL until artifacts reviewed"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",

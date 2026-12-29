@@ -85,6 +85,7 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 - Acceptance/report: `docs/v14/V14-ACCEPTANCE.md`, `docs/REPORT-V14.md`.
 - Manifest/oracles: `docs/design-library/count-manifest.json`, `swarm-r4-screenshots-oracle.json`, `r3-pixel-contrast-oracle.json`; R5 tests 80/642, lint 0, typecheck 0, build 0; contrast audits PASS; Chromium/Firefox e2e 8/8 each; WebKit partial/VM shim; A01 window proof and local-preview proof added.
 - Partial reasons are kept in `TURN-CONTEXT.json.evidenceIndex.partialReasons`; no compressed row hides debt.
+- R6 Windows live proof packet: `docs/v14/WINDOWS-LIVE-PROOF.md` + `scripts/windows-live-proof.ps1` (A01, A02, A09, A10, A12, A13; rows stay PARTIAL until live artifacts are reviewed).
 - R6: A10 labelled stub-run evidence at 1440/375 (A10 stays PARTIAL); full all-engine e2e exit 0; local fonts; speed lane cache manifest + pre-warm.
 
 ## Worker startup contract
