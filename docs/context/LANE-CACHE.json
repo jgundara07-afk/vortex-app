@@ -48,6 +48,33 @@
       "command": ["npx", "vitest", "run", "tests/v14-a01-window-proof.test.ts"]
     },
     {
+      "id": "questions-b",
+      "kind": "test",
+      "lanes": ["B"],
+      "files": "src/v14/v14Questions.ts,src/v14/V14SpecificsDetails.tsx,src/v14/v14Readback.tsx,src/v2/Slice2App.tsx",
+      "tests": "tests/v14-a03-questions.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/v14-a03-questions.test.ts"]
+    },
+    {
+      "id": "plan-c",
+      "kind": "test",
+      "lanes": ["C"],
+      "files": "src/v14/v14Plan.ts,src/v14/V14Plan.tsx,src/v14/r4-plan.css,src/compiler/index.ts",
+      "tests": "tests/v14-a06-plan.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/v14-a06-plan.test.ts"]
+    },
+    {
+      "id": "iteration-e",
+      "kind": "test",
+      "lanes": ["E"],
+      "files": "src/v14/V14Iteration.tsx,src/v14/v14Iteration.ts,src/v2/Slice2App.tsx",
+      "tests": "tests/v14-a11-iteration.test.ts",
+      "row": "R6-SPEED-CACHE",
+      "command": ["npx", "vitest", "run", "tests/v14-a11-iteration.test.ts"]
+    },
+    {
       "id": "export-prompt",
       "kind": "test",
       "lanes": ["G"],

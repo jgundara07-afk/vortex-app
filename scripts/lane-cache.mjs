@@ -6,7 +6,7 @@
 // `start` fills missing keys (warm-up; misses are recorded separately).
 // `check` must reuse cached keys; it writes .cache/hit-rate-<lane>.json with real keys and exits 1 on a miss below target or command failure.
 import { appendFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { CACHE_ROOT, ROOT, ensureDir, parseArgs, readJson, splitList, writeJson } from './cache-lib.mjs';
 
@@ -17,7 +17,8 @@ if (!['start', 'check'].includes(phase) || !lane) {
   console.error('Usage: node scripts/lane-cache.mjs <start|check> --lane <id> [--kind test|screenshot] [--min-rate 0.6]');
   process.exit(2);
 }
-const manifest = readJson(join(ROOT, 'docs', 'context', 'LANE-CACHE.json'), null);
+const manifestArg = String(flags.manifest || 'docs/context/LANE-CACHE.json');
+const manifest = readJson(isAbsolute(manifestArg) ? manifestArg : join(ROOT, manifestArg), null);
 if (!manifest || !Array.isArray(manifest.entries)) {
   console.error('Missing docs/context/LANE-CACHE.json with entries[]');
   process.exit(2);
@@ -121,8 +122,8 @@ const summary = {
   events,
 };
 const allPass = events.every((event) => event.pass);
-const measuredKinds = ['test', 'screenshot'].filter((kind) => summary[kind].requested > 0);
-const ratePass = measuredKinds.every((kind) => summary[kind].hitRate >= minRate);
+const measuredKinds = ['test', 'screenshot'].filter((kind) => summary[`${kind}s`].requested > 0);
+const ratePass = measuredKinds.every((kind) => summary[`${kind}s`].hitRate >= minRate);
 if (phase === 'check') {
   const out = join(CACHE_ROOT, `hit-rate-${lane}.json`);
   writeJson(out, summary);
