@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T03:49:36.347Z",
+  "generatedAt": "2026-12-29T03:50:29.429Z",
   "source": "merged main R4 V14 screens",
-  "checks": 2,
+  "checks": 4,
   "pass": true,
-  "uniqueHashes": 2,
+  "uniqueHashes": 4,
   "viewportOrder": [
     "1440x900 first, then 375x812"
   ],
@@ -33,6 +33,28 @@
       "dimensionPass": true,
       "pageErrors": 0,
       "requirements": "V14-A01 Home screen: VORTEX logo, muted purple, Home, Start a new build, recent projects; PARTIAL only for VM window launch"
+    },
+    {
+      "name": "desktop-a03-questions",
+      "file": "docs/design-library/screenshots/swarm-r4/desktop/a03-questions-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "698e1c047c97ed5f4d91ce05c523b7f539ea8fdfee3fd26b9eba5e7b315af6ce",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A03 exact 9 questions with collapsed specifics detail"
+    },
+    {
+      "name": "mobile-a03-questions",
+      "file": "docs/design-library/screenshots/swarm-r4/mobile/a03-questions-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "bb2bcff604db50044605193b293d45063c3ab5d5fcbd9c879257e52deb583093",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "V14-A03 exact 9 questions with collapsed specifics detail"
     }
   ]
 }

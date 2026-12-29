@@ -1,0 +1,34 @@
+
+ RUN  v2.1.9 /workspace/chats/0ffb26b229793f0602a6dad3/wt-r4-b
+
+ ❯ tests/v14-a03-questions.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v14-a03-questions.test.ts [ tests/v14-a03-questions.test.ts ]
+Error: Transform failed with 1 error:
+/workspace/chats/0ffb26b229793f0602a6dad3/wt-r4-b/tests/v14-a03-questions.test.ts:29:8: ERROR: Expected ">" but found "value"
+  Plugin: vite:esbuild
+  File: /workspace/chats/0ffb26b229793f0602a6dad3/wt-r4-b/tests/v14-a03-questions.test.ts:29:8
+  
+  Expected ">" but found "value"
+  27 |      const html = renderToStaticMarkup(
+  28 |        <V14SpecificsDetails
+  29 |          value={{ look: 'calm galaxy, no neon' }}
+     |          ^
+  30 |          onChange={() => undefined}
+  31 |          sections={['look']}
+  
+ ❯ failureErrorWithLog ../vortex-app/node_modules/esbuild/lib/main.js:1472:15
+ ❯ ../vortex-app/node_modules/esbuild/lib/main.js:755:50
+ ❯ responseCallbacks.<computed> ../vortex-app/node_modules/esbuild/lib/main.js:622:9
+ ❯ handleIncomingPacket ../vortex-app/node_modules/esbuild/lib/main.js:677:12
+ ❯ Socket.readFromStdout ../vortex-app/node_modules/esbuild/lib/main.js:600:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:27:53
+   Duration  449ms (transform 36ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 161ms)
+
