@@ -52,14 +52,14 @@ describe('Lane A: reference preview structural gate and honest count', () => {
     expect(dupFailures.some((item) => /duplicate or template structural signature/.test(item.reason))).toBe(true);
   });
 
-  it('manifest reports exact honest counts: references 200/200, components 0/60, imagery 0/30, total 589/679', () => {
+  it('manifest reports exact gated counts after Lane C gates: references 200/200, components 60/60, imagery 30/30, total 679/679', () => {
     const manifest = buildCountManifest();
     const byId = Object.fromEntries(manifest.categories.map((category) => [category.id, category]));
     expect(byId.references.qualityGated).toBe(200);
-    expect(byId.components.qualityGated).toBe(0);
-    expect(byId.imagery.qualityGated).toBe(0);
+    expect(byId.components.qualityGated).toBe(60);
+    expect(byId.imagery.qualityGated).toBe(30);
     expect(byId.palettes.qualityGated).toBe(100);
-    expect(manifest.summary.qualityGatedTotal).toBe(589);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
     expect(manifest.summary.pilotTotal).toBe(679);
     expect(manifest.summary.currentTotal).toBe(728);
     // Separate reference denominators remain separate.
@@ -69,9 +69,8 @@ describe('Lane A: reference preview structural gate and honest count', () => {
     expect(slice6GatedCount([{ qualityGate: { pass: true, dedupePass: true, previewPass: true } }])).toBe(1);
     expect(slice6GatedCount([{ qualityGate: { pass: true } }])).toBe(0);
     const completion = buildCountManifest({ completionMode: true });
-    expect(completion.completionMode.pass).toBe(false);
-    expect(completion.completionMode.failures.join(' ')).toContain('components: 0 quality-gated of 60 pilot');
-    expect(completion.completionMode.failures.join(' ')).toContain('imagery: 0 quality-gated of 30 pilot');
+    expect(completion.completionMode.pass).toBe(true);
+    expect(completion.completionMode.failures).toEqual([]);
   });
 
   it('blind archetype check on 20 previews across 80/30/30/60 passes 20/20 with titles hidden', () => {

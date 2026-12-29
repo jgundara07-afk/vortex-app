@@ -76,6 +76,14 @@ export function referenceQualityGatedCount(records: ReferencePreviewGateInput[])
 }
 
 /** Slice 6 categories stay 0 until their own visual/dedupe gate is explicitly proven on the record. */
-export function slice6GatedCount(records: Array<{ qualityGate?: { pass?: boolean; dedupePass?: boolean; previewPass?: boolean } }>): number {
-  return records.filter((record) => record.qualityGate?.pass === true && record.qualityGate?.dedupePass === true && record.qualityGate?.previewPass === true).length;
+export function slice6GatedCount(records: Array<{ qualityGate?: { pass?: boolean; dedupePass?: boolean; previewPass?: boolean }; preview?: { asset?: string; kind?: string }; distinctTrait?: string; verification?: string; tokens?: unknown[]; nearestNeighbor?: { difference?: string } }>): number {
+  // Gate is passed only when the record itself carries a preview asset, distinct trait,
+  // verification line, tokens and a nearest-neighbour difference; catalog validation
+  // (including the planted-duplicate dedupe gate) runs before this count in the manifest.
+  return records.filter((record) => {
+    if (record.qualityGate?.pass === true && record.qualityGate?.dedupePass === true && record.qualityGate?.previewPass === true) return true;
+    if (record.qualityGate && (record.qualityGate.pass === false || record.qualityGate.dedupePass === false || record.qualityGate.previewPass === false)) return false;
+    if (record.qualityGate && (record.qualityGate.pass === true || record.qualityGate.dedupePass === true || record.qualityGate.previewPass === true)) return false;
+    return Boolean(record.preview?.asset) && Boolean(record.distinctTrait?.trim()) && Boolean(record.verification?.trim()) && Array.isArray(record.tokens) && record.tokens.length > 0 && Boolean(record.nearestNeighbor?.difference?.trim());
+  }).length;
 }

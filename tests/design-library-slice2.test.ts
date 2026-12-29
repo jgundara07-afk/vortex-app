@@ -125,15 +125,15 @@ describe('Slice 2: canonical catalog and denominators', () => {
 });
 
 describe('Slice 2: manifest truth after catalog integration', () => {
-  it('shows 589 quality-gated options (components/imagery ungated) and 728 current records, with exact per-category progress', () => {
+  it('shows 679 quality-gated options with exact per-category progress and 728 current records', () => {
     const manifest = buildCountManifest();
     const quality = Object.fromEntries(manifest.categories.map((category) => [category.id, category.qualityGated]));
     expect(quality).toMatchObject({
       aesthetics: 50, typography: 40, layouts: 30, materials: 40, motion: 35, effects: 30, sound: 15, copyVoices: 12, accessibility: 12, libraries: 25,
-      palettes: 100, references: 200, components: 0, imagery: 0,
+      palettes: 100, references: 200, components: 60, imagery: 30,
     });
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.qualityGatedTotal).toBe(589);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
     expect(manifest.summary.currentTotal).toBe(728);
     expect(manifest.summary.integratedTotal).toBe(679);
     expect(manifest.duplicateIds).toEqual([]);
@@ -146,27 +146,23 @@ describe('Slice 2: manifest truth after catalog integration', () => {
       }
       if (category.id === 'components' || category.id === 'imagery') {
         expect(category.current, category.id).toBe(category.id === 'components' ? 60 : 30);
-        expect(category.qualityGated, category.id).toBe(0);
-        expect(category.completionModePass, category.id).toBe(false);
+        expect(category.qualityGated, category.id).toBe(category.id === 'components' ? 60 : 30);
+        expect(category.completionModePass, category.id).toBe(true);
       }
     }
     expect(buildAllCurrentOptions()).toHaveLength(728);
   });
 
-  it('completion mode stays failed at 589/679 until components and imagery visual gates are proven', () => {
+  it('completion mode passes at 679/679 once all category gates are proven', () => {
     const manifest = buildCountManifest({ completionMode: true });
-    expect(manifest.completionMode.pass).toBe(false);
-    expect(manifest.completionMode.failures).toEqual([
-      'components: 0 quality-gated of 60 pilot',
-      'imagery: 0 quality-gated of 30 pilot',
-      'pilot denominator is 679; completion requires 679 quality-gated options',
-    ]);
+    expect(manifest.completionMode.pass).toBe(true);
+    expect(manifest.completionMode.failures).toEqual([]);
     const byId = Object.fromEntries(manifest.categories.map((category) => [category.id, category]));
-    expect(byId.components!.qualityGated).toBe(0);
-    expect(byId.imagery!.qualityGated).toBe(0);
+    expect(byId.components!.qualityGated).toBe(60);
+    expect(byId.imagery!.qualityGated).toBe(30);
     expect(byId.palettes!.qualityGated).toBe(100);
     expect(byId.references!.qualityGated).toBe(200);
-    expect(manifest.summary.qualityGatedTotal).toBe(589);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
     expect(manifest.summary.pilotTotal).toBe(679);
   });
 

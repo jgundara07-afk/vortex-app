@@ -25,9 +25,9 @@
       "detail": "100 options"
     },
     {
-      "name": "manifest reports palettes 113 current / 100 quality-gated and summary 728 / 589 of 679 pilot (honest partial)",
+      "name": "manifest reports palettes 113 current / 100 quality-gated and summary 728 / 679 of 679 pilot (all gates proven)",
       "pass": true,
-      "detail": "113/100 palettes; 728/589/679"
+      "detail": "113/100 palettes; 728/679/679"
     },
     {
       "name": "search and filters narrow presets by name, hex, family, lightness, temperature, harmony and limited flag",

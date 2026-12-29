@@ -13,9 +13,9 @@
   "summary": {
     "pilotTotal": 679,
     "currentTotal": 728,
-    "qualityGatedTotal": 589,
+    "qualityGatedTotal": 679,
     "integratedTotal": 679,
-    "completionModePass": false
+    "completionModePass": true
   },
   "categories": [
     {
@@ -123,12 +123,12 @@
       "label": "Component recipes",
       "pilot": 60,
       "current": 60,
-      "qualityGated": 0,
+      "qualityGated": 60,
       "integrated": 60,
       "shortfall": 0,
-      "qualityGateShortfall": 60,
+      "qualityGateShortfall": 0,
       "meetsPilot": true,
-      "completionModePass": false,
+      "completionModePass": true,
       "currentBreakdown": {
         "textFixtures": 0,
         "imageBacked": 0,
@@ -143,12 +143,12 @@
       "label": "Imagery and icon styles",
       "pilot": 30,
       "current": 30,
-      "qualityGated": 0,
+      "qualityGated": 30,
       "integrated": 30,
       "shortfall": 0,
-      "qualityGateShortfall": 30,
+      "qualityGateShortfall": 0,
       "meetsPilot": true,
-      "completionModePass": false,
+      "completionModePass": true,
       "currentBreakdown": {
         "textFixtures": 0,
         "imageBacked": 0,
@@ -303,10 +303,7 @@
   "nearDuplicateFailures": [],
   "completionMode": {
     "enabled": false,
-    "pass": false,
-    "failures": [
-      "components: 0 quality-gated of 60 pilot",
-      "imagery: 0 quality-gated of 30 pilot"
-    ]
+    "pass": true,
+    "failures": []
   }
 }

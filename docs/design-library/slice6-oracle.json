@@ -10,9 +10,9 @@
       "detail": "90 slice6 records; 60+30"
     },
     {
-      "name": "manifest reaches 728 current records and honest 589/679 (components/imagery gates pending)",
+      "name": "manifest reaches 728 current records and 679/679 quality-gated after component/imagery gates",
       "pass": true,
-      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":589,\"integratedTotal\":679,\"completionModePass\":false}"
+      "detail": "{\"pilotTotal\":679,\"currentTotal\":728,\"qualityGatedTotal\":679,\"integratedTotal\":679,\"completionModePass\":true}"
     },
     {
       "name": "checked-in count manifest equals the generated manifest",

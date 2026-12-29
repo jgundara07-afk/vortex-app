@@ -78,7 +78,7 @@ describe('Slice 4 / D2-09 palette studio contracts', () => {
     expect(palettes.current).toBeGreaterThanOrEqual(100);
     expect(palettes.pilot).toBe(100);
     expect(manifest.summary.pilotTotal).toBe(679);
-    expect(manifest.summary.qualityGatedTotal).toBe(589);
+    expect(manifest.summary.qualityGatedTotal).toBe(679);
     expect(manifest.summary.currentTotal).toBe(728);
   });
 

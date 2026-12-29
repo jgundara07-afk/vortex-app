@@ -142,7 +142,7 @@ export function buildCountManifest(options: { completionMode?: boolean } = {}): 
   base.completionMode = {
     enabled: Boolean(options.completionMode),
     pass,
-    failures: options.completionMode ? [...failures, `pilot denominator is ${PILOT_TOTAL}; completion requires ${PILOT_TOTAL} quality-gated options`] : failures,
+    failures: options.completionMode && failures.length ? [...failures, `pilot denominator is ${PILOT_TOTAL}; completion requires ${PILOT_TOTAL} quality-gated options`] : failures,
   };
   return base;
 }
