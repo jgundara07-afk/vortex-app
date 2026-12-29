@@ -515,8 +515,14 @@ export function buildGraph(input: CompileInput): VortexGraph {
     const influenceText = cc.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none';
     const customText = cc.customValues.map((item) => `${item.axis}: ${item.value} [${item.provenance}]`).join('; ') || 'none';
     const roleText = (cc.referenceTraitAssignments ?? []).map((item) => `${item.referenceId} role ${item.role} -> ${item.fields.join('/')}`).join('; ') || 'none';
+    const baseAestheticName = design.aestheticName;
+    const novel = Boolean(cc.novelComposition);
     design = {
       ...design,
+      ...(novel ? {
+        aestheticName: `Custom composition (${cc.origin})`,
+        aestheticSummary: `Composed from ${influenceText}; reference roles ${roleText}; custom values ${customText}. Closest canonical starting suggestion only: ${baseAestheticName}. Not one canonical aesthetic.`,
+      } : {}),
       customComposition: cc,
       rendering: [
         ...design.rendering,

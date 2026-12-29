@@ -98,6 +98,10 @@ describe('Section 16.5 acceptance fixtures', () => {
     const repaired = composeHybrid(bannedBase, [{ name: 'pixel-16bit', weight: 50 }, { name: 'editorial-paper', weight: 30 }, { name: 'minimal-utility', weight: 20 }]);
     expect(repaired.directions.some((direction) => direction.packId === 'pixel-16bit')).toBe(false);
     expect(repaired.lastNote).toMatch(/Repairs:/);
+    const compiledHybrid = compileFlow({ ...fixtureInput('calm-booking'), preferredPackId: undefined, ...directionCompilePatch(weighted) });
+    expect(compiledHybrid.graph.design.aestheticName).toBe('Custom composition (hybrid)');
+    expect(compiledHybrid.graph.design.aestheticSummary).toContain('Not one canonical aesthetic');
+    expect(JSON.stringify(compiledHybrid.graph.outputs)).toContain('Custom composition (hybrid)');
     expect(validateCustomComposition(directionCompilePatch(weighted).customComposition)).toEqual([]);
   });
 
