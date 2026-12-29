@@ -35,7 +35,7 @@ import type { DumpFill, DumpCapture, DumpAnswerId, ReadbackLine, SignalReadback 
 import { VoiceField } from './Voice.tsx';
 import { groundedNameSuggestions, lockedPaletteChoice, revertSpecificsConflict, transformSpecifics, type DesignOption, type ReferenceRecord, type ReferenceSelection } from '../designLibrary/index.ts';
 import type { AppliedPalette } from './PaletteStudioPanel.tsx';
-import type { DesignLibrarySelection } from '../compiler/types.ts';
+import type { CompileInput, DesignLibrarySelection } from '../compiler/types.ts';
 import DesignLibraryPanel from './DesignLibraryPanel.tsx';
 import DirectionStudioPanel from './DirectionStudioPanel.tsx';
 import ProAxesPanel from './ProAxesPanel.tsx';
@@ -280,6 +280,7 @@ export default function Slice2App() {
   const [directionWeights, setDirectionWeights] = useState<Record<string, number>>({});
   const [librarySelections, setLibrarySelections] = useState<DesignLibrarySelection[]>([]);
   const [directionLibrarySelections, setDirectionLibrarySelections] = useState<DesignLibrarySelection[]>([]);
+  const [directionCustomComposition, setDirectionCustomComposition] = useState<CompileInput['customComposition']>(undefined);
   const [proAxisSelections, setProAxisSelections] = useState<DesignLibrarySelection[]>([]);
   const [referenceSelections, setReferenceSelections] = useState<ReferenceSelection[]>([]);
   const [customReferences, setCustomReferences] = useState<ReferenceRecord[]>([]);
@@ -317,8 +318,9 @@ export default function Slice2App() {
         paletteLockedRoles: studioPalette.lockedRoles,
       } : {}),
       rankingWeights: directionWeights,
+      ...(directionCustomComposition ? { customComposition: directionCustomComposition } : {}),
     }),
-    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, directionLibrarySelections, proAxisSelections, referenceSelections, customReferences, studioPalette, directionWeights],
+    [activeIdea, effectiveAnswers, picks, answers.name, nameStatus, librarySelections, directionLibrarySelections, proAxisSelections, referenceSelections, customReferences, studioPalette, directionWeights, directionCustomComposition],
   );
   const paletteInput = useMemo(() => {
     if (paletteMode === 'custom-hex' && paletteText.trim()) return { mode: 'custom-hex' as const, value: paletteText };
@@ -1220,6 +1222,7 @@ export default function Slice2App() {
                   onApplyDirection={(patch, accepted) => {
                     setStyleOverride(patch.stylePackId ?? null);
                     setDirectionLibrarySelections((patch.librarySelections ?? []) as DesignLibrarySelection[]);
+                    setDirectionCustomComposition(patch.customComposition);
                     if (accepted) go('plan');
                   }}
                 />

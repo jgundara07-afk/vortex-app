@@ -286,6 +286,9 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
     ...(d.lockedAxes?.length
       ? [`Locked axes (${d.lockedAxes.length}): ${d.lockedAxes.map((item) => `${item.category}=${item.name} [${item.id}; ${item.mode}; ${item.rule}]`).join('; ')}.`]
       : []),
+    ...(d.customComposition
+      ? [`Custom composition (section 16): origin ${d.customComposition.origin}; weighted influences: ${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles: ${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values: ${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'}; closest starting point is a suggestion only; not labelled as one canonical aesthetic; provenance: ${(d.customComposition.provenance ?? []).join(', ') || 'composition'}.`]
+      : []),
     ...(d.copyVoice ? [`Copy voice (locked): ${d.copyVoice.name} [${d.copyVoice.id}] — headline "${d.copyVoice.headline}"; button "${d.copyVoice.button}"; error "${d.copyVoice.error}"; max ${d.copyVoice.maxWords} words; ${d.copyVoice.rules}`] : []),
     `Design bans: ${d.bans.join(' ')}`,
     ...(d.compatConflicts?.length ? ['Compatibility conflicts:', ...d.compatConflicts.map((line) => `- ${line}`)] : []),
@@ -554,6 +557,9 @@ export function renderDesignMd(graph: VortexGraph): string {
     ...(d.lockedAxes?.length
       ? ['## Locked axes', ...d.lockedAxes.map((item) => `- ${item.category}: ${item.name} (${item.id}) — ${item.mode} via ${item.rule}`), '']
       : []),
+    ...(d.customComposition
+      ? ['## Custom composition (section 16)', `- origin: ${d.customComposition.origin}${d.customComposition.creationPath ? ` via ${d.customComposition.creationPath}` : ''}`, `- weighted influences: ${d.customComposition.influences.map((item) => `${item.name} (${Math.round(item.weight * 100)}%)`).join(', ') || 'none'}`, `- reference roles: ${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId} = ${item.role} -> ${item.fields.join('/')}`).join('; ') || 'none'}`, `- custom values: ${d.customComposition.customValues.map((item) => `${item.axis} = ${item.value} [${item.provenance}]`).join('; ') || 'none'}`, `- closest starting point: ${d.customComposition.closestStartingPoint ?? 'not forced'}`, `- provenance: ${(d.customComposition.provenance ?? []).join(', ') || 'composition'}`, '']
+      : []),
     ...(d.copyVoice
       ? ['## Copy voice', `- ${d.copyVoice.name} (${d.copyVoice.id}, locked): headline "${d.copyVoice.headline}"; button "${d.copyVoice.button}"; error "${d.copyVoice.error}"; max words ${d.copyVoice.maxWords}. Rules: ${d.copyVoice.rules}`, '']
       : []),
@@ -692,6 +698,9 @@ export function renderArchitectureMd(graph: VortexGraph): string {
       : []),
     ...(d.lockedAxes?.length
       ? [`Locked axes: ${d.lockedAxes.map((item) => `${item.category}=${item.name} (${item.id}; ${item.mode}; ${item.rule})`).join('; ')}`]
+      : []),
+    ...(d.customComposition
+      ? [`Custom composition: origin=${d.customComposition.origin}; influences=${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles=${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values=${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'}; closest starting point is a suggestion only; not labelled as one canonical aesthetic.`]
       : []),
     ...(d.copyVoice ? [`Copy voice: ${d.copyVoice.name} (${d.copyVoice.id}) — "${d.copyVoice.headline}" / "${d.copyVoice.button}" / "${d.copyVoice.error}"`] : []),
     cite(['style.pack', 'style.tokens', 'look.pixel-16bit', 'style.motion', 'style.sound']),
@@ -935,6 +944,7 @@ export function buildInferenceJson(graph: VortexGraph): InferenceJson {
     ...(graph.design.referenceSelections?.length ? { referenceSelections: graph.design.referenceSelections } : {}),
     ...(graph.design.referenceComposition ? { referenceComposition: graph.design.referenceComposition } : {}),
     ...(graph.design.lockedAxes?.length ? { lockedAxes: graph.design.lockedAxes } : {}),
+    ...(graph.design.customComposition ? { customComposition: graph.design.customComposition } : {}),
     ...(graph.design.copyVoice ? { copyVoice: graph.design.copyVoice } : {}),
     ranking,
     architectureHash: graph.outputs?.architectureHash ?? '',

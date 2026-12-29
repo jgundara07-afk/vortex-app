@@ -115,6 +115,9 @@ export interface DirectionGrounding {
   closestStartingPoint: string;
   customValues: Array<{ axis: string; value: string; provenance: string }>;
   savedCustomAestheticId?: string;
+  creationPath?: 'preset-start' | 'reference-led' | 'description-led' | 'category-led' | 'hybrid' | 'custom-aesthetic';
+  referenceTraitAssignments?: Array<{ referenceId: string; role: string; fields: string[] }>;
+  novelComposition?: boolean;
 }
 
 interface Snapshot {
@@ -131,6 +134,7 @@ interface Snapshot {
   autoFilled: Array<{ label: string; value: string }>;
   stepsTaken: number;
   directions: DirectionModel[];
+  grounding: DirectionGrounding;
 }
 
 export interface DirectionStudioState {
@@ -169,6 +173,10 @@ export interface DirectionFixture {
 export interface DirectionStudioInput extends CompileInput {
   preferredPackId?: string;
   archetypeHint?: PreviewArchetype;
+  /** Section 16 six creation paths: weighted hybrid, saved custom aesthetic, category start. */
+  hybridInfluences?: Array<{ id?: string; name: string; weight: number }>;
+  customAestheticId?: string;
+  categoryStart?: string;
 }
 
 export const DIRECTION_FIXTURES: DirectionFixture[] = [
@@ -431,7 +439,9 @@ function buildDirectionsForInput(input: DirectionStudioInput): { directions: Dir
   const built = buildDirections(graph).directions;
   const safe = (packId: string) => packLeaks(packId, bans).length === 0;
   const orderedPool = fallbackPacksFor(archetype).filter(safe);
-  const preferred = input.preferredPackId && safe(input.preferredPackId) ? input.preferredPackId : null;
+  const hybridTop = normalizeInfluences(input.hybridInfluences ?? [])[0]?.name;
+  const hybridPack = hybridTop ? (STYLE_SPECS.find((spec: any) => spec.id === hybridTop || spec.name === hybridTop) as any)?.id : undefined;
+  const preferred = (input.preferredPackId || hybridPack) && safe(input.preferredPackId || hybridPack) ? (input.preferredPackId || hybridPack) as string : null;
   const selectedPacks: string[] = [];
   if (preferred) selectedPacks.push(preferred);
   for (const direction of built) {
@@ -498,24 +508,60 @@ export function visualPreviewModel(direction: DirectionModel): VisualPreviewMode
 
 /* ---------- section 16 grounding and state ---------- */
 
+function roleFields(role: string): string[] {
+  const r = role.toLowerCase();
+  const fields: string[] = [];
+  if (/colou?r|palette/.test(r)) fields.push('colour');
+  if (/layout|grid|structure/.test(r)) fields.push('layout');
+  if (/type|font|typograph/.test(r)) fields.push('type');
+  if (/material|texture|surface/.test(r)) fields.push('material');
+  if (/motion|animation|timing/.test(r)) fields.push('motion');
+  if (/mood|tone|atmosphere/.test(r)) fields.push('mood');
+  if (/mechanic|interaction|behavio/.test(r)) fields.push('mechanics');
+  return fields.length ? fields : ['mood'];
+}
+
+export function normalizeInfluences(influences: Array<{ id?: string; name: string; weight: number }>): Array<{ name: string; weight: number }> {
+  const positive = influences.filter((item) => item.weight > 0 && item.name.trim());
+  const total = positive.reduce((sum, item) => sum + item.weight, 0);
+  if (!total) return [];
+  return positive.map((item) => ({ name: item.id || item.name, weight: Number((item.weight / total).toFixed(4)) }));
+}
+
 export function groundingFor(input: DirectionStudioInput, directions: DirectionModel[]): DirectionGrounding {
   const referenced = input.referenceSelections ?? [];
-  const influences = directions.length
-    ? [{ name: directions[0].packId, weight: 0.6 }, { name: directions[1].packId, weight: 0.25 }, { name: directions[2].packId, weight: 0.15 }]
-    : [];
-  const origin: DirectionGrounding['origin'] = referenced.length >= 2
-    ? 'reference-led'
-    : input.palettePresetId || input.paletteColors
-      ? 'category-led'
-      : input.stylePackId
-        ? 'preset'
-        : 'description-led';
+  const hybrid = normalizeInfluences(input.hybridInfluences ?? []);
+  const influences = hybrid.length >= 2
+    ? hybrid
+    : directions.length
+      ? [{ name: directions[0].packId, weight: 0.6 }, { name: directions[1].packId, weight: 0.25 }, { name: directions[2].packId, weight: 0.15 }]
+      : [];
+  let origin: DirectionGrounding['origin'];
+  let creationPath: NonNullable<DirectionGrounding['creationPath']>;
+  if (input.customAestheticId) {
+    origin = 'custom-aesthetic'; creationPath = 'custom-aesthetic';
+  } else if (hybrid.length >= 2) {
+    origin = 'hybrid'; creationPath = 'hybrid';
+  } else if (referenced.length >= 1) {
+    origin = (input.stylePackId || input.palettePresetId || input.paletteColors) ? 'mixed' : 'reference-led';
+    creationPath = 'reference-led';
+  } else if (input.stylePackId) {
+    origin = 'preset'; creationPath = 'preset-start';
+  } else if (input.palettePresetId || input.paletteColors || input.categoryStart) {
+    origin = 'category-led'; creationPath = 'category-led';
+  } else {
+    origin = 'description-led'; creationPath = 'description-led';
+  }
   return {
     origin,
+    creationPath,
     influences,
     referenceRoles: referenced.map((item) => ({ referenceId: item.id, role: item.role })),
+    referenceTraitAssignments: referenced.map((item) => ({ referenceId: item.id, role: item.role, fields: roleFields(item.role) })),
     closestStartingPoint: directions[0] ? `Closest starting point: ${directions[0].name} — a suggestion, not a forced preset.` : 'No preset selected; the brief stays a custom composition.',
     customValues: input.paletteStudioLabel ? [{ axis: 'palette', value: input.paletteStudioLabel, provenance: 'user-edit' }] : [],
+    novelComposition: origin !== 'preset',
+    ...(input.customAestheticId ? { savedCustomAestheticId: input.customAestheticId } : {}),
   };
 }
 
@@ -534,6 +580,7 @@ function emptySnapshot(state: DirectionStudioState): Snapshot {
     autoFilled: [...state.autoFilled],
     stepsTaken: state.stepsTaken,
     directions: JSON.parse(JSON.stringify(state.directions)),
+    grounding: JSON.parse(JSON.stringify(state.grounding)),
   };
 }
 
@@ -895,41 +942,376 @@ export function stateHash(state: DirectionStudioState): string {
 }
 
 /** Section 16: save the current composition as a versioned custom aesthetic without counting toward 50. */
-export function saveCustomAesthetic(state: DirectionStudioState, name: string, version = 1): { id: string; name: string; version: number; countedInCanonical50: false; snapshot: Snapshot; description: string; origin: DirectionGrounding['origin']; influences: DirectionGrounding['influences']; referenceRoles: DirectionGrounding['referenceRoles']; previewArchetype: PreviewArchetype; provenance: string[] } {
+export interface CustomAestheticRecord {
+  id: string;
+  name: string;
+  version: number;
+  countedInCanonical50: false;
+  snapshot: Snapshot;
+  description: string;
+  origin: DirectionGrounding['origin'];
+  creationPath?: DirectionGrounding['creationPath'];
+  influences: DirectionGrounding['influences'];
+  referenceRoles: DirectionGrounding['referenceRoles'];
+  referenceTraitAssignments?: DirectionGrounding['referenceTraitAssignments'];
+  previewArchetype: PreviewArchetype;
+  provenance: string[];
+  label: 'custom';
+  quality: {
+    description: string;
+    previewArchetype: PreviewArchetype;
+    paletteTokens: Array<{ name: string; hex: string }>;
+    typography: Array<{ role: string; font: string }>;
+    layout: string[];
+    material: string[];
+    motion: string[];
+    effects: string[];
+    sound: string[];
+    copyVoice: string;
+    accessibility: string[];
+    imagery: string[];
+    components: string[];
+    bans: string[];
+    suitableProductTypes: string[];
+    unsuitableProductTypes: string[];
+    performanceCost: string;
+    implementation: string;
+    provenance: Array<{ field: string; source: string }>;
+  };
+}
+
+/** Section 16: save the composed direction as a versioned custom aesthetic with full quality fields; never counts toward canonical 50. */
+export function saveCustomAesthetic(state: DirectionStudioState, name: string, version = 1): CustomAestheticRecord {
   const chosen = state.directions.find((direction) => direction.packId === state.selectedPackId) ?? state.directions[0];
+  const design = chosen ? designForPack(chosen.packId) : null;
+  const roles = state.grounding.referenceRoles;
+  const explicitFields = new Set(state.grounding.customValues.map((item) => item.axis));
+  const fieldSources: Array<{ field: string; source: string }> = [
+    ...(design ? [{ field: 'palette', source: explicitFields.has('palette') ? 'explicit/custom' : 'extracted' }] : []),
+    ...(state.locks.length ? state.locks.map((axis) => ({ field: axis, source: 'edited-by-user' })) : []),
+    ...(roles.length ? roles.map((role) => ({ field: `reference:${role.referenceId}`, source: `extracted (${role.role})` })) : []),
+    ...(state.grounding.origin === 'description-led' ? [{ field: 'composition', source: 'inferred' }] : []),
+    { field: 'missing-axes', source: 'assumed' },
+    ...state.grounding.customValues.map((item) => ({ field: item.axis, source: `user-edit (${item.provenance})` })),
+  ];
   return {
     id: `custom-aesthetic:${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32) || 'untitled'}`,
     name: name.trim() || 'Untitled custom aesthetic',
     version,
     countedInCanonical50: false,
+    label: 'custom',
     snapshot: emptySnapshot(state),
     description: chosen ? `${chosen.summary} Composed from ${state.grounding.origin} with ${state.locks.length} locked axes.` : 'Custom composition.',
     origin: state.grounding.origin,
+    creationPath: state.grounding.creationPath,
     influences: state.grounding.influences,
     referenceRoles: state.grounding.referenceRoles,
+    referenceTraitAssignments: state.grounding.referenceTraitAssignments,
     previewArchetype: state.archetype,
     provenance: ['user-edited composition', ...state.grounding.customValues.map((item) => `${item.axis}: ${item.provenance}`)],
+    quality: {
+      description: chosen ? `${chosen.summary} ${chosen.reason}` : 'Custom composition.',
+      previewArchetype: state.archetype,
+      paletteTokens: chosen?.tokens ?? [],
+      typography: chosen?.typography ?? [],
+      layout: chosen?.layout ?? [],
+      material: chosen?.material ?? [],
+      motion: chosen?.motion ?? [],
+      effects: chosen?.effects ?? [],
+      sound: design?.sound ?? [],
+      copyVoice: 'Plain, direct labels from the composed direction.',
+      accessibility: design?.accessibility ?? [],
+      imagery: design?.traits?.slice(0, 6) ?? [],
+      components: (chosen?.layout ?? []).slice(0, 4),
+      bans: [...state.hardBans, ...state.bannedTraits],
+      suitableProductTypes: [state.archetype],
+      unsuitableProductTypes: ['regulated clinical interfaces without an explicit accessibility audit'],
+      performanceCost: 'low; one-day build budget',
+      implementation: 'Compile with customComposition origin, weighted influences, custom values and provenance.',
+      provenance: fieldSources,
+    },
   };
 }
 
 /** Section 16: apply a saved custom aesthetic snapshot to a new project without mutating the saved record. */
-export function applyCustomAesthetic(saved: ReturnType<typeof saveCustomAesthetic>, base: DirectionStudioState): DirectionStudioState {
+export function applyCustomAesthetic(saved: CustomAestheticRecord, base: DirectionStudioState): DirectionStudioState {
+  const snapshot = JSON.parse(JSON.stringify(saved.snapshot));
   return {
     ...base,
-    ...JSON.parse(JSON.stringify(saved.snapshot)),
+    ...snapshot,
+    baseInput: { ...base.baseInput, customAestheticId: saved.id },
+    grounding: {
+      ...snapshot.grounding,
+      origin: 'custom-aesthetic',
+      creationPath: 'custom-aesthetic',
+      savedCustomAestheticId: saved.id,
+      novelComposition: true,
+      closestStartingPoint: `${saved.name} (custom aesthetic v${saved.version}) — applied from your saved library.`,
+    },
     history: pushHistory(base),
     lastNote: `Applied saved custom aesthetic ${saved.name} v${saved.version}; canonical 50 count unchanged.`,
   };
 }
 
+export function searchCustomAesthetics(records: CustomAestheticRecord[], query: string): CustomAestheticRecord[] {
+  const needle = query.trim().toLowerCase();
+  return records.map((record) => ({ ...record, label: 'custom' as const })).filter((record) => !needle || `${record.name} ${record.description} ${record.quality.description} ${record.origin}`.toLowerCase().includes(needle));
+}
+
+export function duplicateCustomAesthetic(saved: CustomAestheticRecord, name?: string): CustomAestheticRecord {
+  const newName = (name?.trim() || `${saved.name} copy`).trim();
+  return {
+    ...JSON.parse(JSON.stringify(saved)),
+    id: `custom-aesthetic:${newName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32)}`,
+    name: newName,
+    version: 1,
+    label: 'custom',
+    provenance: [...saved.provenance, `duplicated from ${saved.id} v${saved.version}`],
+  };
+}
+
+export function renameCustomAesthetic(saved: CustomAestheticRecord, name: string): CustomAestheticRecord {
+  const newName = name.trim() || saved.name;
+  return {
+    ...JSON.parse(JSON.stringify(saved)),
+    id: `custom-aesthetic:${newName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32)}`,
+    name: newName,
+  };
+}
+
+export function exportCustomAesthetic(saved: CustomAestheticRecord): string {
+  return JSON.stringify({ format: 'vortex-custom-aesthetic', version: 1, record: saved }, null, 2);
+}
+
+export function deleteCustomAesthetic(saved: CustomAestheticRecord): { deleted: true; id: string; snapshotKeptByProjects: true } {
+  return { deleted: true, id: saved.id, snapshotKeptByProjects: true };
+}
+
+/** Section 16: mix a saved custom aesthetic's palette marks into another composition without losing the custom origin. */
+export function mixCustomAesthetic(base: DirectionStudioState, saved: CustomAestheticRecord): DirectionStudioState {
+  const tokens = saved.quality.paletteTokens;
+  if (!tokens.length || base.locks.includes('palette')) return { ...base, lastNote: `Saved custom ${saved.name} kept as influence; palette locked or empty.` };
+  const overrides = {
+    ...base.overrides,
+    palette: {
+      optionId: `custom:mix:${saved.id}`,
+      category: 'palette' as DirectionCategory,
+      name: `${saved.name} palette influence`,
+      plainEffect: `Mixed with saved custom aesthetic ${saved.name} v${saved.version}; custom provenance kept.`,
+      sourcePackId: base.selectedPackId,
+      tokens: tokens.map((token) => `${token.name}: ${token.hex}`),
+      provenance: 'custom' as const,
+    },
+  };
+  return {
+    ...base,
+    overrides,
+    grounding: {
+      ...base.grounding,
+      origin: 'mixed',
+      creationPath: 'custom-aesthetic',
+      customValues: [...base.grounding.customValues.filter((item) => item.axis !== 'palette'), { axis: 'palette', value: `${saved.name} v${saved.version}`, provenance: 'custom' }],
+      savedCustomAestheticId: saved.id,
+      novelComposition: true,
+      influences: [...base.grounding.influences, { name: saved.id, weight: 0.25 }].slice(0, 4),
+    },
+    history: pushHistory(base),
+    lastNote: `Mixed saved custom ${saved.name} v${saved.version} into palette; provenance custom.`,
+  };
+}
+
+/** Section 16: user enters a novel axis value not in the library; it stays custom and is never replaced by a preset. */
+export function setCustomAxis(state: DirectionStudioState, category: DirectionCategory, value: string, tokens: string[]): DirectionStudioState {
+  const clean = value.trim();
+  if (!clean) return { ...state, lastNote: 'Enter a custom value name first.' };
+  if (state.locks.includes(category)) return { ...state, lastNote: `${category} is locked; custom value not applied.` };
+  const override: AxisOverride = {
+    optionId: `custom:${category}:${clean.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 28)}`,
+    category,
+    name: clean,
+    plainEffect: `Custom ${category} value: ${clean}. Kept as custom, not replaced by the nearest preset.`,
+    sourcePackId: state.selectedPackId,
+    tokens: tokens.length ? tokens : [clean],
+    provenance: 'custom',
+  };
+  const customValues = [...state.grounding.customValues.filter((item) => item.axis !== category), { axis: category, value: clean, provenance: 'custom' }];
+  return {
+    ...state,
+    overrides: { ...state.overrides, [category]: override },
+    grounding: { ...state.grounding, customValues, origin: state.grounding.origin === 'preset' ? 'mixed' : state.grounding.origin, novelComposition: true },
+    history: pushHistory(state),
+    lastNote: `Custom ${category} value "${clean}" kept as custom; provenance custom.`,
+  };
+}
+
+/** Section 16: weighted hybrid recomposes direction order, axis choices and previews from three weighted influences while preserving locks and bans. */
+export function composeHybrid(state: DirectionStudioState, influences: Array<{ id?: string; name: string; weight: number }>): DirectionStudioState {
+  const normalized = normalizeInfluences(influences);
+  if (normalized.length < 2) return { ...state, lastNote: 'Add at least two weighted influences for a hybrid.' };
+  const packFor = (name: string) => name === 'pixel-16bit' ? { id: 'pixel-16bit', name: 'Pixel Arcade' } : name === 'analog-synth-panel' ? { id: 'analog-hardware', name: 'Analog hardware panel' } : STYLE_SPECS.find((spec: any) => spec.id === name || spec.name === name) as any;
+  const ranked = normalized
+    .map((item) => ({ ...item, spec: packFor(item.name) }))
+    .filter((item) => item.spec)
+    .sort((a, b) => b.weight - a.weight);
+  const repairs: string[] = [];
+  const chosen: typeof ranked = [];
+  for (const item of ranked) {
+    if (state.hardBans.some((ban) => item.spec.id.toLowerCase().includes(ban.toLowerCase()) || String(item.spec.name ?? '').toLowerCase().includes(ban.toLowerCase()) || packLeaks(item.spec.id, [ban]).length)) {
+      repairs.push(`${item.spec.name} leaks a hard ban; weight moved to the next influence.`);
+      continue;
+    }
+    if (!chosen.some((c) => c.spec.id === item.spec.id)) chosen.push(item);
+  }
+  if (chosen.length < 2) return { ...state, lastNote: 'No valid hybrid influences remain after ban repair.' };
+  const tiers: DirectionTier[] = ['Safe', 'Bold', 'Wild'];
+  const existing = new Map(state.directions.map((direction) => [direction.packId, direction]));
+  const orderedIds: string[] = [];
+  for (const item of chosen) {
+    if (orderedIds.length >= 3) break;
+    if (!orderedIds.includes(item.spec.id)) orderedIds.push(item.spec.id);
+  }
+  for (const direction of state.directions) {
+    if (orderedIds.length >= 3) break;
+    if (!orderedIds.includes(direction.packId) && !state.rejectedPacks.includes(direction.packId)) orderedIds.push(direction.packId);
+  }
+  const directions = orderedIds.slice(0, 3).map((packId, index) => {
+    const tier = tiers[index];
+    const old = existing.get(packId);
+    const design = designForPack(packId);
+    const weight = chosen.find((item) => item.spec.id === packId)?.weight ?? 0;
+    const mixLine = normalized.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ');
+    const base: DirectionModel = old ?? {
+      ...state.directions[index],
+      id: `${packId}-${tier.toLowerCase()}`,
+      packId,
+      tier,
+      name: design.aestheticName,
+      tokens: design.tokens.map((token) => ({ name: token.name, hex: token.hex })),
+      typography: design.typography.map((role) => ({ role: role.role, font: role.font })),
+      layout: design.layout,
+      material: design.material,
+      motion: design.motion,
+      effects: design.effects,
+      preview: makePreview(state.archetype, tier, packId, design.aestheticName, contentFor(state.archetype, state.directions[0]?.content.productTitle ?? 'Project'), design.aestheticSummary),
+    };
+    return {
+      ...base,
+      id: `${packId}-${tier.toLowerCase()}`,
+      tier,
+      recommended: index === 0,
+      summary: `Weighted hybrid ${mixLine}: ${base.summary}`,
+      reason: `${design.aestheticName} carries ${Math.round(weight * 100)}% of the hybrid weight.${repairs.length ? ` Repairs: ${repairs.join(' ')}` : ''}`,
+      score: Number(((base.baseScore ?? base.score) + weight * 3).toFixed(2)),
+      preview: makePreview(state.archetype, tier, packId, design.aestheticName, base.content, `Weighted hybrid ${mixLine}. ${base.summary}`),
+    };
+  });
+  const top = designForPack(directions[0].packId);
+  const overrides = { ...state.overrides };
+  if (!state.locks.includes('aesthetic')) {
+    overrides.aesthetic = {
+      optionId: `hybrid:aesthetic:${normalized.map((item) => item.name).join('+')}`,
+      category: 'aesthetic',
+      name: `Weighted hybrid: ${normalized.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(' + ')}`,
+      plainEffect: `Weighted hybrid influences: ${normalized.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ')}. Top influence sets the starting traits; the composition is not one canonical aesthetic.`,
+      sourcePackId: directions[0].packId,
+      tokens: [...normalized.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`), ...top.tokens.slice(0, 3).map((token) => `${token.name}: ${token.hex}`)],
+      provenance: 'custom',
+    };
+  }
+  if (!state.locks.includes('palette')) {
+    overrides.palette = {
+      ...baseAxisValue({ ...state, selectedPackId: directions[0].packId }, 'palette'),
+      plainEffect: `Palette from top-weighted influence ${normalized[0].name} (${Math.round(normalized[0].weight * 100)}%); weighted hybrid, not a preset snap.`,
+      provenance: 'custom',
+    };
+  }
+  return {
+    ...state,
+    directions,
+    selectedPackId: directions[0].packId,
+    overrides,
+    grounding: {
+      ...state.grounding,
+      origin: 'hybrid',
+      creationPath: 'hybrid',
+      influences: normalized,
+      novelComposition: true,
+      closestStartingPoint: `Closest starting point: ${top.aestheticName} — a suggestion; the hybrid stays the selected composition.`,
+    },
+    history: pushHistory(state),
+    lastNote: `Weighted hybrid composed: ${normalized.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ')}.${repairs.length ? ` Repairs: ${repairs.join(' ')}` : ''}`,
+  };
+}
+
+/** Section 16 mutation checks: validate composition invariants; return failures so mutated objects fail tests. */
+export function validateCustomComposition(cc: { origin: string; influences: Array<{ name: string; weight: number }>; referenceTraitAssignments?: Array<{ referenceId: string; role: string; fields: string[] }>; customValues: Array<{ axis: string; value: string; provenance: string }>; customAestheticId?: string; novelComposition?: boolean; provenance?: string[]; closestStartingPoint?: string }): string[] {
+  const failures: string[] = [];
+  const origins = ['preset', 'reference-led', 'description-led', 'category-led', 'hybrid', 'custom-aesthetic', 'mixed'];
+  if (!origins.includes(cc.origin)) failures.push(`unknown origin ${cc.origin}`);
+  if ((cc.origin === 'hybrid' || cc.origin === 'mixed') && cc.influences.length < 2) failures.push('weighted influences dropped');
+  const total = cc.influences.reduce((sum, item) => sum + item.weight, 0);
+  if (cc.influences.length && Math.abs(total - 1) > 0.02) failures.push(`influence weights not normalised (${total})`);
+  if (cc.influences.some((item) => !(item.weight > 0))) failures.push('non-positive influence weight');
+  if (cc.origin === 'hybrid' && !/hybrid/i.test(cc.closestStartingPoint ?? cc.origin)) failures.push('hybrid not identified');
+  for (const role of cc.referenceTraitAssignments ?? []) {
+    const allowed = roleFields(role.role);
+    if (role.fields.some((field) => !allowed.includes(field))) failures.push(`reference ${role.referenceId} leaks traits outside role ${role.role}`);
+  }
+  if (cc.customValues.length && !cc.customValues.every((item) => item.provenance && item.provenance !== 'library')) failures.push('custom provenance lost');
+  if (cc.customValues.length && (cc.origin === 'preset' || cc.origin === 'description-led' || cc.origin === 'category-led') && !cc.novelComposition) failures.push('custom composition marked as preset');
+  if ((cc.origin === 'preset' || cc.origin === 'description-led' || cc.origin === 'category-led') && cc.novelComposition === false && cc.customValues.length) failures.push('novel composition forced to nearest preset');
+  if ((cc.origin === 'hybrid' || cc.origin === 'custom-aesthetic' || cc.origin === 'mixed') && cc.novelComposition === false) failures.push('novel composition forced to nearest preset');
+  return failures;
+}
+
 /** Build a compile input patch from the resolved studio state for direction-aware compilation. */
-export function directionCompilePatch(state: DirectionStudioState): { stylePackId?: string; librarySelections: Array<{ id: string; name: string; category: string; trait: string; locked: boolean }> } {
+export function directionCompilePatch(state: DirectionStudioState): {
+  stylePackId?: string;
+  librarySelections: Array<{ id: string; name: string; category: string; trait: string; locked: boolean }>;
+  customComposition: {
+    origin: string;
+    creationPath?: string;
+    influences: Array<{ name: string; weight: number }>;
+    referenceTraitAssignments: Array<{ referenceId: string; role: string; fields: string[] }>;
+    customValues: Array<{ axis: string; value: string; provenance: string }>;
+    closestStartingPoint: string;
+    customAestheticId?: string;
+    novelComposition: boolean;
+    provenance: string[];
+  };
+} {
   const librarySelections: Array<{ id: string; name: string; category: string; trait: string; locked: boolean }> = [];
+  const customValues = [...state.grounding.customValues];
   for (const category of DIRECTION_CATEGORIES) {
     const override = state.overrides[category];
-    if (!override || String(override.optionId).startsWith('pack:') || String(override.optionId).startsWith('mix:')) continue;
+    if (!override) continue;
+    if (override.provenance === 'custom') {
+      const entry = { axis: category, value: override.name, provenance: 'custom' };
+      const at = customValues.findIndex((item) => item.axis === category);
+      if (at >= 0) customValues[at] = entry; else customValues.push(entry);
+      continue;
+    }
+    if (String(override.optionId).startsWith('pack:') || String(override.optionId).startsWith('mix:') || String(override.optionId).startsWith('hybrid:')) continue;
     const option = buildAllCurrentOptions().find((item) => item.id === override.optionId);
     if (option) librarySelections.push({ id: option.id, name: option.name, category: option.category, trait: option.distinctTrait, locked: state.locks.includes(category) });
   }
-  return { ...(state.selectedPackId ? { stylePackId: state.selectedPackId } : {}), librarySelections };
+  const refs = state.baseInput.referenceSelections ?? [];
+  const assignments = state.grounding.referenceTraitAssignments?.length
+    ? state.grounding.referenceTraitAssignments
+    : refs.map((item: any) => ({ referenceId: item.id, role: item.role, fields: roleFields(item.role) }));
+  return {
+    ...(state.selectedPackId ? { stylePackId: state.selectedPackId } : {}),
+    librarySelections,
+    customComposition: {
+      origin: state.grounding.origin,
+      creationPath: state.grounding.creationPath,
+      influences: state.grounding.influences,
+      referenceTraitAssignments: assignments,
+      customValues,
+      closestStartingPoint: state.grounding.closestStartingPoint,
+      ...(state.grounding.savedCustomAestheticId ? { customAestheticId: state.grounding.savedCustomAestheticId } : {}),
+      novelComposition: state.grounding.novelComposition ?? state.grounding.origin !== 'preset',
+      provenance: ['composition-origin', ...customValues.map((item) => `${item.axis}:${item.provenance}`), ...assignments.map((item) => `reference:${item.referenceId}:${item.role}`)],
+    },
+  };
 }

@@ -231,5 +231,110 @@
     "current": 728,
     "qualityGated": 679,
     "pilot": 679
+  },
+  "section16Screenshots": [
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/desktop/01-compose.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 120126,
+      "sha256": "2267f731e07ea2ba84da9d811726ee732a371ddd18885f94f0283dbabf634e1e",
+      "state": "01-compose"
+    },
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/desktop/02-preview.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 240807,
+      "sha256": "37f61aecbae16bd4785763e91ed4198b02655f99906f17314c360886d49c9887",
+      "state": "02-preview"
+    },
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/desktop/03-save-custom.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 193845,
+      "sha256": "5e209eab1d54d54a9558d6aeccf0b46c13e4cf4449d17d4874fbdc6acf592219",
+      "state": "03-save-custom"
+    },
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/desktop/04-reuse-custom.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 127371,
+      "sha256": "da341c690a6d26d80cb89995df928dc2873d17e1faec04e25ee3848594e7a4cb",
+      "state": "04-reuse-custom"
+    },
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/mobile/01-compose.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 69363,
+      "sha256": "723afcdb5ccdb7d89534d7fe6ab4157ac19dc11db8b6994c19c085f55b324223",
+      "state": "01-compose"
+    },
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/mobile/02-preview.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 80303,
+      "sha256": "5b57f2031a0924fc1fdd0275516172f179cdc6065277aec7dce019b61d0d1377",
+      "state": "02-preview"
+    },
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/mobile/03-save-custom.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 57026,
+      "sha256": "87e7b41373ed2c28a9440f7c9aefc2b368ca2da9b4603a3c514bc5f4373dafc0",
+      "state": "03-save-custom"
+    },
+    {
+      "file": "docs/design-library/screenshots/slice5/section16/mobile/04-reuse-custom.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "bytes": 71868,
+      "sha256": "1a80c1fbfb5612a4195a8e5df692435784468e3ec8781646b0a20af7dfaad7e3",
+      "state": "04-reuse-custom"
+    }
+  ],
+  "section16": {
+    "fixtures": [
+      "no-preset description",
+      "reference-versus-aesthetic separation",
+      "weighted hybrid",
+      "custom axis value",
+      "save and reuse",
+      "snapshot safety",
+      "mutation checks"
+    ],
+    "createdPaths": [
+      "preset-start",
+      "reference-led",
+      "description-led",
+      "category-led",
+      "hybrid",
+      "custom-aesthetic"
+    ],
+    "browserProbe": {
+      "originAfterHybrid": "hybrid",
+      "creationPathAfterHybrid": "hybrid",
+      "influences": "pixel-16bit 60%, editorial-paper 25%, minimal-utility 15%",
+      "customValue": "Sun-warmed raw clay plaster [custom]",
+      "saved": "Barber Clay Hybrid v1 counted in canonical 50: false",
+      "searchLabel": "Barber Clay Hybrid [custom] v1",
+      "reuseOrigin": "custom-aesthetic",
+      "canonical50Unchanged": true,
+      "pageErrors": [],
+      "overflowNegativeAt375": true
+    }
   }
 }

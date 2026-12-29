@@ -22,6 +22,14 @@ import {
   resetToRecommended,
   resolveAxis,
   saveCustomAesthetic,
+  composeHybrid,
+  setCustomAxis,
+  duplicateCustomAesthetic,
+  renameCustomAesthetic,
+  exportCustomAesthetic,
+  deleteCustomAesthetic,
+  searchCustomAesthetics,
+  mixCustomAesthetic,
   searchAxis,
   toggleLock,
   undoDirection,
@@ -137,7 +145,7 @@ export default function DirectionStudioPanel({
   onApplyDirection,
 }: {
   input: DirectionStudioInput;
-  onApplyDirection?: (patch: { stylePackId?: string; librarySelections: Array<{ id: string; name: string; category: string; trait: string; locked: boolean }> }, accepted: boolean) => void;
+  onApplyDirection?: (patch: ReturnType<typeof directionCompilePatch>, accepted: boolean) => void;
 }) {
   const inputKey = `${input.idea ?? ''}|${JSON.stringify(input.answers ?? {})}`;
   const [studio, setStudio] = useState<DirectionStudioState>(() => createDirectionStudio(input));
@@ -151,6 +159,14 @@ export default function DirectionStudioPanel({
   const [savedCustom, setSavedCustom] = useState<ReturnType<typeof saveCustomAesthetic> | null>(null);
   const [savedList, setSavedList] = useState<Array<ReturnType<typeof saveCustomAesthetic>>>([]);
   const [panelMode, setPanelMode] = useState<'cards' | 'compare' | 'change'>('cards');
+  const [hybridNames, setHybridNames] = useState<string[]>(['pixel-16bit', 'editorial-paper', 'minimal-utility']);
+  const [hybridWeights, setHybridWeights] = useState<string[]>(['60', '25', '15']);
+  const [customAxisCategory, setCustomAxisCategory] = useState<DirectionCategory>('material');
+  const [customAxisName, setCustomAxisName] = useState('');
+  const [customAxisTokens, setCustomAxisTokens] = useState('');
+  const [renameText, setRenameText] = useState('');
+  const [customSearchQuery, setCustomSearchQuery] = useState('');
+  const [exportedText, setExportedText] = useState('');
 
   // A changed brief resets the studio once; lock/undo within one brief never resets the flow.
   if (studioKey !== inputKey) {
@@ -203,7 +219,36 @@ export default function DirectionStudioPanel({
     <div className="s5-studio" data-testid="direction-studio" data-selected-direction={studio.selectedPackId} data-accepted={studio.accepted ? 'true' : 'false'}>
       <div className="s5-studio__head">
         <p className="s0-hint">Start from a direction, mix references and categories, or describe something new; Vortex will compose it. Safe, Bold and Wild share the same product content; the difference is the design.</p>
-        <p className="s5-grounding" data-testid="closest-starting-point"><strong>Closest starting point:</strong> {studio.directions[0]?.name} — a labelled suggestion, not a forced preset. Origin: {studio.grounding.origin}. Canonical 50 are untouched by custom saves.</p>
+        <p className="s5-grounding" data-testid="closest-starting-point"><strong>Closest starting point:</strong> {studio.directions[0]?.name} — a labelled suggestion, not a forced preset. Origin: {studio.grounding.origin} · creation path: {studio.grounding.creationPath ?? 'description-led'}. Canonical 50 are untouched by custom saves.</p>
+        <div className="s0-meta" data-testid="creation-paths">Six creation paths with equal dignity: preset start, reference-led, description-led, category-led, weighted hybrid, custom aesthetic. Current: <strong>{studio.grounding.creationPath ?? studio.grounding.origin}</strong>. Novel compositions stay selected; closest canonical packs are suggestions only.</div>
+        <div className="s0-meta" data-testid="weighted-influences">Weighted influences: {studio.grounding.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}{studio.grounding.novelComposition ? ' · novel composition preserved' : ''}</div>
+        <div className="s0-meta" data-testid="reference-roles">Reference trait assignments: {(studio.grounding.referenceTraitAssignments ?? []).map((item) => `${item.referenceId} = ${item.role} only (${item.fields.join('/')})`).join('; ') || 'none — no reference role assigned yet'}</div>
+        <div className="s5-custom" data-testid="hybrid-composer">
+          <strong className="s0-sub">Weighted hybrid</strong>
+          <div className="s5-custom__row">
+            {[0, 1, 2].map((idx) => (
+              <span key={idx}>
+                <select className="s0-input" data-testid={`hybrid-influence-${idx}`} value={hybridNames[idx]} onChange={(event) => setHybridNames((current) => current.map((name, i) => i === idx ? event.target.value : name))}>
+                  {['pixel-16bit', 'editorial-paper', 'minimal-utility', 'brutalist', 'analog-hardware', 'red-black-beige'].map((pack) => <option key={pack} value={pack}>{pack}</option>)}
+                </select>
+                <input className="s0-input" data-testid={`hybrid-weight-${idx}`} type="number" min="0" max="100" style={{ width: 64 }} value={hybridWeights[idx]} onChange={(event) => setHybridWeights((current) => current.map((weight, i) => i === idx ? event.target.value : weight))} />%
+              </span>
+            ))}
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="apply-hybrid" onClick={() => update(composeHybrid(studio, hybridNames.map((name, idx) => ({ name, weight: Number(hybridWeights[idx]) || 0 }))))}>Compose weighted hybrid</button>
+          </div>
+        </div>
+        <div className="s5-custom" data-testid="custom-axis-composer">
+          <strong className="s0-sub">Custom axis value</strong>
+          <div className="s5-custom__row">
+            <select className="s0-input" data-testid="custom-axis-category" value={customAxisCategory} onChange={(event) => setCustomAxisCategory(event.target.value as DirectionCategory)}>
+              {(['palette', 'material', 'effects', 'typography', 'layout', 'motion'] as DirectionCategory[]).map((item) => <option key={item} value={item}>{CATEGORY_LABELS[item] ?? item}</option>)}
+            </select>
+            <input className="s0-input" data-testid="custom-axis-name" value={customAxisName} placeholder="e.g. sun-warmed terracotta" onChange={(event) => setCustomAxisName(event.target.value)} />
+            <input className="s0-input" data-testid="custom-axis-tokens" value={customAxisTokens} placeholder="tokens, comma separated" onChange={(event) => setCustomAxisTokens(event.target.value)} />
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="apply-custom-axis" onClick={() => { const next = setCustomAxis(studio, customAxisCategory, customAxisName, customAxisTokens.split(',').map((token) => token.trim()).filter(Boolean)); update(next); if (customAxisName.trim()) applyToBuild(next, false); }}>Apply custom value</button>
+          </div>
+          {studio.grounding.customValues.length > 0 && <p className="s0-meta" data-testid="custom-values">Custom values: {studio.grounding.customValues.map((item) => `${item.axis} = ${item.value} [${item.provenance}]`).join('; ')}</p>}
+        </div>
         <div className="s5-shared" data-testid="shared-signals">
           <strong>Shared signals for all three cards:</strong> <span>{hardBansText || 'no hard bans stated'}</span> <span className="s0-meta">· lock and bans are applied to every direction</span>
         </div>
@@ -334,7 +379,24 @@ export default function DirectionStudioPanel({
           {savedCustom && <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="apply-custom-aesthetic" onClick={() => update(applyCustomAesthetic(savedCustom, studio))}>Apply saved custom</button>}
         </div>
         {savedCustom && <p className="s0-note" data-testid="custom-aesthetic-saved">Saved {savedCustom.name} v{savedCustom.version} (custom; counted in canonical 50: {String(savedCustom.countedInCanonical50)}; origin {savedCustom.origin}; {savedCustom.previewArchetype}).</p>}
-        {savedList.length > 0 && <p className="s0-meta" data-testid="custom-aesthetic-list">Custom library: {savedList.map((item) => `${item.name} v${item.version}`).join(', ')}</p>}
+        {savedList.length > 0 && <p className="s0-meta" data-testid="custom-aesthetic-list">Custom library: {savedList.map((item) => `${item.name} v${item.version} [${item.label}]`).join(', ')}</p>}
+        {savedCustom && (
+          <div className="s5-custom__row">
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="duplicate-custom-aesthetic" onClick={() => { const next = duplicateCustomAesthetic(savedCustom); setSavedCustom(next); setSavedList((current) => [...current, next]); }}>Duplicate custom</button>
+            <input className="s0-input" data-testid="rename-custom-aesthetic-input" value={renameText} placeholder="New custom name" onChange={(event) => setRenameText(event.target.value)} />
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="rename-custom-aesthetic" onClick={() => { if (!renameText.trim()) return; const next = renameCustomAesthetic(savedCustom, renameText); setSavedCustom(next); setSavedList((current) => [...current.filter((item) => item.id !== next.id), next]); }}>Rename custom</button>
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="export-custom-aesthetic" onClick={() => { const out = exportCustomAesthetic(savedCustom); setExportedText(out); }}>Export structured data</button>
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="mix-custom-aesthetic" onClick={() => update(mixCustomAesthetic(studio, savedCustom))}>Mix saved custom</button>
+            <button type="button" className="s0-btn s0-btn--ghost s0-btn--sm" data-testid="delete-custom-aesthetic" onClick={() => { const result = deleteCustomAesthetic(savedCustom); setSavedList((current) => current.filter((item) => item.id !== savedCustom.id)); setSavedCustom(null); setExportedText(`Deleted ${result.id}; existing projects keep their resolved snapshot.`); }}>Delete custom</button>
+          </div>
+        )}
+        <div className="s5-custom__row">
+          <input className="s0-input" data-testid="custom-search" value={customSearchQuery} placeholder="Search custom aesthetics" onChange={(event) => setCustomSearchQuery(event.target.value)} />
+        </div>
+        {savedList.length > 0 && (
+          <div className="s0-meta" data-testid="custom-search-results">Custom search results: {searchCustomAesthetics(savedList, customSearchQuery).map((item) => `${item.name} [${item.label}] v${item.version}`).join(', ') || 'none'}</div>
+        )}
+        {exportedText && <pre className="s0-meta" data-testid="custom-export-output">{exportedText}</pre>}
       </div>
 
       {chosen && (

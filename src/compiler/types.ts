@@ -372,6 +372,8 @@ export interface DesignGraph {
   paletteMode?: 'style-pack' | 'custom-hex' | 'describe' | 'extract' | 'preset' | 'custom' | 'harmony' | 'limited' | 'mix';
   /** Slice 4 palette studio state: source label, harmony, limited mode, locked roles and repair note. */
   paletteStudio?: { label: string; mode: string; harmony?: string; limited?: boolean; limitNote?: string; lockedRoles?: string[]; changedRoles?: string[]; repairNote?: string };
+  /** Section 16 custom composition evidence compiled into all outputs. */
+  customComposition?: CustomCompositionPayload;
   /** Hard UI colour ceiling for packs that limit the palette (e.g. Avalanche: 3 UI colours). */
   maxUiColors?: number;
   /** Known clashes with other packs or domains and which side yields. */
@@ -551,6 +553,18 @@ export interface CompilePicks {
 
 import type { ReferenceRecord } from '../designLibrary/slice3References.ts';
 
+export interface CustomCompositionPayload {
+  origin: string;
+  creationPath?: string;
+  influences: Array<{ name: string; weight: number }>;
+  referenceTraitAssignments?: Array<{ referenceId: string; role: string; fields: string[] }>;
+  customValues: Array<{ axis: string; value: string; provenance: string }>;
+  closestStartingPoint?: string;
+  customAestheticId?: string;
+  novelComposition?: boolean;
+  provenance?: string[];
+}
+
 export interface CompileInput {
   /** Idea line, the same text as the build answer when both are present. */
   idea?: string;
@@ -581,6 +595,8 @@ export interface CompileInput {
   paletteLockedRoles?: string[];
   /** More/Less weights for Gate 2 directions, keyed by style-pack id. */
   rankingWeights?: Record<string, number>;
+  /** Section 16 custom composition: origin, weighted influences, reference roles, custom values and provenance. */
+  customComposition?: CustomCompositionPayload;
 }
 
 export interface LintCheck {

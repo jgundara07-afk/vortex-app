@@ -510,6 +510,27 @@ export function buildGraph(input: CompileInput): VortexGraph {
     design = { ...lockedResult.design, conflicts: [...conflicts, ...lockedResult.conflicts] };
     if (lockedResult.applied.some((item) => item.category === 'typography')) explicitTypographyNode = null;
   }
+  if (input.customComposition) {
+    const cc = input.customComposition;
+    const influenceText = cc.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none';
+    const customText = cc.customValues.map((item) => `${item.axis}: ${item.value} [${item.provenance}]`).join('; ') || 'none';
+    const roleText = (cc.referenceTraitAssignments ?? []).map((item) => `${item.referenceId} role ${item.role} -> ${item.fields.join('/')}`).join('; ') || 'none';
+    design = {
+      ...design,
+      customComposition: cc,
+      rendering: [
+        ...design.rendering,
+        `Custom composition (section 16): origin ${cc.origin}${cc.creationPath ? ` via ${cc.creationPath}` : ''}; weighted influences: ${influenceText}; reference roles: ${roleText}; custom values: ${customText}.${cc.closestStartingPoint ? ` ${cc.closestStartingPoint}` : ''} Nearest canonical packs are suggestions only, not the project aesthetic.`,
+        ...cc.customValues.flatMap((item) => item.axis === 'effects' || item.axis === 'material' ? [`Custom ${item.axis} value: ${item.value} (not replaced by a preset).`] : []),
+      ],
+      provenance: [
+        ...design.provenance,
+        ...cc.influences.map((item) => ({ id: `influence:${item.name}`, label: 'composition-influence', source: 'user-edit' as const, detail: `${item.name} weight ${Math.round(item.weight * 100)}%` })),
+        ...cc.customValues.map((item) => ({ id: `custom:${item.axis}:${item.value}`, label: 'custom-axis', source: 'user-edit' as const, detail: `${item.axis}: ${item.value} (${item.provenance})` })),
+        ...(cc.provenance ?? []).map((line, idx) => ({ id: `custom-composition:${idx}`, label: 'custom-composition', source: 'user-edit' as const, detail: line })),
+      ],
+    };
+  }
   const allConflicts = [...conflicts, ...lockedResult.conflicts];
   const clarifyingQuestions = questionsFromConflicts(allConflicts);
   if (pixel) {
