@@ -1,14 +1,14 @@
 # Vortex live-verdict redesign report (2026-12-29)
 
-Repo: jgundara07-afk/vortex-app, main. Base 8c1c6a7. Head a6710d6.
-Screens: Freebuff messages/Vortex/live-verdict/ (1440x900 and 375x812, real Chromium via Playwright, local dev server).
+Repo: jgundara07-afk/vortex-app, main. Base 8c1c6a7. Head 9aeea1e.
+Screens: docs/live-verdict/screens/ (pass 1, 1440x900 and 375x812) and docs/live-verdict/gate1/ (gate 1, 1440x900 and 375x812). Real Chromium via Playwright, local dev server.
 
 ## Commits on vortex-app main
 
 | Slice | Commit | What changed |
 | --- | --- | --- |
 | Base | 8c1c6a7 | Starting main. |
-| Lane A | a3685b9 | Real references and textures: 12 Met CC0 exportable, 71 legacy screenshots reconnected as inspiration-only (64 standard, 7 narrow listed separately), 8 Vortex-authored CC0 textures, real tiers panel, blur-up lazy loading, lightbox, manifest regenerated with procedural previews excluded (references quality-gated 200 to 76, total 555 of 679, completionMode honestly false). |
+| Lane A | a3685b9 | Real references and textures: 12 Met CC0 exportable, 71 legacy screenshots reconnected as inspiration-only (64 standard, 7 narrow listed separately), 8 Vortex-authored CC0 textures, real tiers panel, blur-up lazy loading, lightbox, manifest regenerated with procedural previews excluded (76 image-backed of the 200 target: 12 exportable, 64 inspiration-only standard, 7 narrow listed separately; current 604, quality-gated 555 of 679, completionMode honestly false). |
 | Lane C | 2664914 | Exact 10-question flow: idea, who, features, look, success, not, skill, time, name (Q9), specifics (Q10). Idea from Home prefills Q1. Specifics is one open box first, sections collapsed, nothing after. Dump evidence removed from the question screen. Plain readback and clarity copy. |
 | Lane B | 514fdf0 | Beginner Design screen: three direction cards with real texture-aware previews, one recommended, one primary action, one plain why line, Change per category, See all, Make my own always visible. Mix, lock, search, never-use and scores behind collapsed Pro details. Custom palette maker and saved templates (save, rename, duplicate, delete, reuse, export CSS and JSON tokens) and custom aesthetics labelled Yours, stored under own localStorage keys, never in canonical counts. |
 | Lane D | a08723b | Provider cards visible to all (Codex, Claude Code, OpenCode, Freebuff) with installed, sign-in, model, cost and privacy; Sign in opens the provider login flow in a visible terminal then re-detects; Vortex never collects credentials. Folder step for all: native picker, create folder, full path, exists/writable/dirty with file count, slug from name. Build button names provider and folder, disabled reason names the missing step. Build graph nodes only from real events with percent from named checks and token/cost provenance per node; stub build emits checks, percent, 0 tokens, $0, provenance "stub, no model". |
@@ -34,26 +34,26 @@ Full suite before the last two test-contract fixes: 683 passed, 8 failed. Two fa
 
 | Row | Status | Evidence |
 | --- | --- | --- |
-| L-01 Home empty states | OPEN | Not changed this pass. |
+| L-01 Home empty states | CLOSED | Pass 2 6b33554; tests/lane-f-home-plan-iteration.test.ts; gate 1 G1-01 and G1-02; docs/live-verdict/gate1/gate1-1440-home.png. |
 | L-02 Idea asked twice | CLOSED | Lane C 2664914; tests/lane-c-flow-order.test.ts. |
-| L-03 Question order | CLOSED | Lane C 2664914; lane-c-flow-order and v14-a03 tests; live-verdict/question-q10-*.png. |
-| L-04 Question machinery | CLOSED | Lane C 2664914; dump evidence removed; live-verdict/question-q10-*.png. |
+| L-03 Question order | CLOSED | Lane C 2664914; lane-c-flow-order and v14-a03 tests; docs/live-verdict/screens/question-q10-*.png. |
+| L-04 Question machinery | CLOSED | Lane C 2664914; dump evidence removed; docs/live-verdict/screens/question-q10-*.png. |
 | L-05 Readback | CLOSED (copy) | Lane C 2664914; readback plain copy tests. Not re-screenshotted. |
 | L-06 Clarity board | CLOSED (budget) | Beginner budget 6 groups x 3 choices; v14-a05 test updated. |
-| L-07 Three directions | CLOSED | Lane B 514fdf0, polish a6710d6; lane-b-beginner-design tests; live-verdict/look-*.png. |
-| L-08 References | CLOSED | Lane A a3685b9; lane-a-reference-previews tests; docs/lane-a/reference-tiers.json; live-verdict/references-*.png. |
-| L-09 Reference loading | CLOSED | Lane A a3685b9; blur-up lazy real thumbs, lightbox, live-verdict/references-*.png. |
-| L-10 Aesthetics texture | PARTIAL | Texture assets shipped and applied to direction previews; 50 aesthetic previews not all rewired. |
+| L-07 Three directions | CLOSED | Lane B 514fdf0, polish a6710d6; lane-b-beginner-design tests; docs/live-verdict/screens/look-*.png. |
+| L-08 References | CLOSED | Lane A a3685b9; lane-a-reference-previews tests; docs/lane-a/reference-tiers.json; docs/live-verdict/screens/references-*.png. |
+| L-09 Reference loading | CLOSED | Lane A a3685b9; blur-up lazy real thumbs, lightbox, docs/live-verdict/screens/references-*.png. |
+| L-10 Aesthetics texture | CLOSED | Pass 2 f27a53d; src/v2/previewTextures.ts maps all 50 aesthetics to the 8 shipped textures; tests/lane-f-preview-textures.test.ts; gate 1 G1-13 50/50 previews show a real texture background. |
 | L-11 Palettes custom template | CLOSED for template lifecycle | Lane B 514fdf0; customTemplates.ts tests; palette studio filters unchanged. |
-| L-12 Other categories assets | PARTIAL | Textures exist with licences; materials/imagery previews not rewired. |
-| L-13 Plan score theater | OPEN | Not changed this pass. |
-| L-14 Provider setup | CLOSED | Lane D a08723b; lane-d-provider-folder tests; live-verdict/build-*.png (browser shows not-checked installed states honestly). |
+| L-12 Other categories assets | PARTIAL (materials closed, imagery open) | Pass 2 f27a53d; all 40 material previews show a real texture background (gate 1 G1-14 40/40); imagery has 0 options in the slice2 design library, so L-12 imagery cannot close. Needs Jatin. |
+| L-13 Plan score theater | CLOSED | Pass 2 6b33554; tests/lane-f-home-plan-iteration.test.ts; gate 1 G1-07 beginner view has no score theater and prompt stream first, G1-08 Pro numbers hidden and Pro tweaks collapsed; docs/live-verdict/gate1/gate1-1440-plan.png. |
+| L-14 Provider setup | CLOSED | Lane D a08723b; lane-d-provider-folder tests; docs/live-verdict/screens/build-*.png (browser shows not-checked installed states honestly). |
 | L-15 Folder step | CLOSED (code) | Lane D a08723b; folder picker/create/check handlers in desktop/electron/main.cjs; not run inside an Electron window in this VM. |
-| L-16 Build screen | PARTIAL | Lane D a08723b; real-event graph, named-check percent, provenance per node; stub build emits checks; live provider path still unproven here. |
-| L-17 Iteration | OPEN | Not changed this pass. |
-| L-18 Anti-slop copy | CLOSED for Design and reference screens | Lane B 514fdf0, polish a6710d6; beginner slice has no counts, scores, weights, gates or INFERENCE.json; library denominators behind disclosure; live-verdict/look-*.png and references-*.png. Other screens still need a sweep. |
+| L-16 Build screen | PARTIAL (unproven) | Lane D a08723b; real-event graph, named-check percent, provenance per node; stub build emits checks; live provider path still unproven here. Not upgraded on stub evidence. |
+| L-17 Iteration | PARTIAL (local preview closed, live half unproven) | Pass 2 6b33554, Pass 3 6cd92ef and 9aeea1e; before/after preview, 6 change markers, Keep, Send back and Undo proven in local preview by gate 1 G1-10, G1-11 and G1-12; live provider edit and live provider undo stay unproven until the Windows proof runs on Jatin's machine. |
+| L-18 Anti-slop copy | CLOSED for Design and reference screens | Lane B 514fdf0, polish a6710d6; beginner slice has no counts, scores, weights, gates or INFERENCE.json; library denominators behind disclosure; docs/live-verdict/screens/look-*.png and references-*.png. Other screens still need a sweep. |
 | L-19 Custom composition | CLOSED | Lane B 514fdf0; Make my own always visible; palette and aesthetic Yours lifecycle. |
-| L-20 Beginner end-to-end | PARTIAL | Screens captured at 1440 and 375 for look, references, build, Q10; no live provider build was run in this VM. |
+| L-20 Beginner end-to-end | PARTIAL (unproven) | Screens captured at 1440 and 375 for look, references, build, Q10; gate 1 walks the Accept-all path in local preview; no live provider build was run in this VM. Not upgraded on stub evidence. |
 
 ## Not claimed
 
@@ -71,7 +71,7 @@ Full suite before the last two test-contract fixes: 683 passed, 8 failed. Two fa
 
 Contract and test notes for this pass: no existing test expectation was changed or reworded. New tests: tests/lane-f-home-plan-iteration.test.ts (L-01, L-13, L-17) and tests/lane-f-preview-textures.test.ts (L-10, L-12).
 
-## Full test suite after this pass
+## Full test suite after pass 2 (superseded by Pass 3 and Pass 4)
 
 `npx vitest run`: 710 passed, 5 failed in 2 files, exit 1. Both failing files are untouched by this pass (not in `git diff a6710d6..HEAD`):
 
@@ -108,3 +108,17 @@ Run from the repo root in PowerShell:
 `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\desktop\WINDOWS-LIVE-PROOF.ps1`
 
 Send back: the generated `docs/live-verdict/windows-live-proof-<timestamp>/RESULT.md` (or `docs/live-verdict/WINDOWS-LIVE-RESULT-LATEST.md`), the whole `screenshots/` folder next to it (each step at 1440x900 and 375x812), the console exit code (0 PASS, 1 FAIL, 2 PARTIAL, 3 setup problem), and one line saying which real provider was installed and signed in. If the script stops at W-04 or W-05, send the provider list line it printed and the fatal error text.
+
+## Pass 4 (2026-12-29, after 9aeea1e)
+
+Checkpoint review: `Freebuff messages/Vortex/DELTA-REVIEW-LIVE-VERDICT.md` (vault commit a1fc35e) accepted the checkpoint, not full acceptance, and says do not start V15. No V15 work started.
+
+- Report truth: header updated to head 9aeea1e. Screen paths now point to docs/live-verdict/screens/ (pass 1) and docs/live-verdict/gate1/ (gate 1). Every commit hash was checked against `git log` on vortex-app main: base 8c1c6a7, a3685b9, 2664914, 514fdf0, a08723b, 3eb22e0, a6710d6, 6b33554, f27a53d, bd6436e, 6cd92ef, 9aeea1e. Row counts checked against the repo: gate 1 is 32/32 rows (16 rows at 1440x900 and 375x812), 22 screens in docs/live-verdict/gate1/ and 8 screens in docs/live-verdict/screens/; Lane E verifier 10/10 rows and 13 probes; references 76 image-backed of the 200 target (12 exportable, 64 inspiration-only standard, 7 narrow listed separately), current 604, quality-gate 555 of 679. Audit rows updated: L-01, L-10 and L-13 are CLOSED; L-12 and L-17 are PARTIAL with the open part named; L-16 and L-20 stay unproven.
+- Vault copies: report and gate1.md copied to Freebuff messages/Vortex/ in the vault and committed as `agent(Freebuff): add live-verdict report and gate1 table to the Vortex record`. The vault push is still blocked (403, no write access to The-Valut from this cloud session) and needs Jatin. Identical copies are in vortex-app at docs/live-verdict/vault-mirror/.
+- Suite evidence: `npx vitest run` re-run at head 9aeea1e with no source change: `Test Files  91 passed (91)`, `Tests  715 passed (715)`, exit 0.
+- Still unproven, not upgraded on stub evidence: L-16 Build screen (live provider path), L-20 beginner end-to-end (live provider build), and the live half of L-17 (live provider edit and live provider undo). All stay unproven until the Windows proof runs on Jatin's machine.
+
+### Needs Jatin
+
+1. References target. Current state: references are 76 of the 200 target with real images (12 exportable, 64 inspiration-only), quality-gated 555 of 679 in total. No more references were sourced, and inspiration-only references were not relabeled as exportable. Jatin chooses one: source more exportable references, or lower the 200 target.
+2. L-12 imagery. The slice2 design library has 0 imagery options, so L-12 imagery cannot close in this build. Jatin chooses one: seed imagery options with real licensed assets, or record imagery as a named scope cut.
