@@ -33,6 +33,7 @@ export interface FlowState {
   motionId: string;
   motionIntensity: number;
   motionLocked: boolean;
+  lockedAesthetics?: string[];
   motionRejected: string[];
   motionLiked: string[];
   motionLess: string[];
@@ -137,6 +138,7 @@ export function buildPatch(state: FlowState): DesignFlowPatch {
     category: 'motion',
     trait: `${motion.name} at ${state.motionIntensity}%${state.reducedMotion ? ' (reduced motion equivalent)' : ''}: ${motionCompilerTokens(motion, state.motionIntensity, state.reducedMotion).join('; ')}. Used for ${motion.whereUsed}. Banned: ${motion.banned}.`,
     locked: true,
+    overrideTokens: motionCompilerTokens(motion, state.motionIntensity, state.reducedMotion),
   });
   for (const category of FINE_TUNE_CATEGORIES) {
     const id = state.categoryPicks[category.key];
@@ -175,12 +177,18 @@ export function buildPatch(state: FlowState): DesignFlowPatch {
     { name: state.templateName || 'Five-color scheme', weight: 0.15 },
   ];
   const crafted = state.lockedRoles.length > 0 || state.templateName.length > 0 || state.categoryLocks.length > 0 || customText.length > 0 || state.excludedTraits.length > 0 || state.rejectedAesthetics.length > 0 || state.motionRejected.length > 0;
+  const rejectedChoices = [
+    ...state.rejectedAesthetics.map((id) => aestheticById(id).name),
+    ...state.motionRejected.map((id) => motionById(id).name),
+    ...state.excludedTraits,
+  ].filter((name, index, list) => name && list.indexOf(name) === index);
   const customComposition: NonNullable<CompileInput['customComposition']> = {
     origin: 'reference-led',
     creationPath: crafted ? 'reference-led + hand-edited' : 'reference-led',
     influences,
     referenceTraitAssignments: [{ referenceId: card.referenceId, role: state.referenceRole, fields: state.referenceRole === 'accent' ? ['colour'] : state.referenceRole === 'reject' ? ['reject'] : ['colour', 'layout', 'mood'] }],
     customValues,
+    ...(rejectedChoices.length ? { rejectedChoices } : {}),
     closestStartingPoint: `${card.name} is a starting point only; the selection is composed, not forced to a preset.`,
     novelComposition: crafted,
     ...(state.templateName ? { customAestheticId: `yours-template:${state.templateName}` } : {}),

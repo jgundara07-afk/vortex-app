@@ -119,7 +119,7 @@ function ProductPreview({
           <img src={imagery.image} alt={`${imagery.name} cover art`} data-testid="preview-image" />
           <div className="df-product__art-text">
             <strong>Evening Tide</strong>
-            <span>12 tracks · 48 min</span>
+            <span>12 tracks, 48 min</span>
           </div>
         </div>
         <div className="df-product__bar" data-changed={changed.includes('colors') ? 'true' : undefined}>
@@ -164,7 +164,7 @@ function ProductPreview({
           </ul>
         )}
         {side === 'before' && compareBefore && <span className="df-panel-note">{compareBefore.label}</span>}
-        <span className="df-panel-label">{side === 'after' ? `${card.name} · ${motion.name}` : ''}</span>
+        <span className="df-panel-label">{side === 'after' ? `${card.name}, ${motion.name}` : ''}</span>
       </div>
     );
   };
@@ -267,6 +267,8 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
 
   /* ---------------- aesthetic browsing ---------------- */
   const [filters, setFilters] = useState<AestheticFilter>({});
+  const [showFilters, setShowFilters] = useState(false);
+  const [mobilePreview, setMobilePreview] = useState(false);
   const facets = useMemo(() => filterFacets(), []);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
@@ -376,7 +378,11 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               <h3>Pick a world you can see</h3>
               <p>Every picture is a real work from a museum or a real product page. Pick the one that feels right.</p>
             </div>
-            <div className="df-filters">
+            <div className="df-row df-browse-row">
+              <button type="button" className={`df-btn df-btn--ghost df-btn--sm${showFilters ? ' is-on' : ''}`} data-testid="browse-more" aria-expanded={showFilters} aria-controls="df-filters" onClick={() => setShowFilters((value) => !value)}>{showFilters ? 'Hide search and filters' : 'Browse more'}</button>
+              {onOpenLibrary && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="open-library" onClick={onOpenLibrary}>See all styles and references</button>}
+            </div>
+            {showFilters && <div className="df-filters" id="df-filters">
               <input className="df-input" data-testid="aesthetic-search" type="search" placeholder="Search: calm, poster, music, 1920s" value={filters.query ?? ''} onChange={(event) => setFilters((prev) => ({ ...prev, query: event.target.value }))} aria-label="Search visual worlds" />
               <select className="df-input" data-testid="aesthetic-filter-family" value={filters.family ?? ''} onChange={(event) => setFilters((prev) => ({ ...prev, family: event.target.value || undefined }))} aria-label="Source family">
                 <option value="">All places</option>
@@ -394,8 +400,7 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                 <option value="">Any product</option>
                 {facets.productFit.map((value) => <option key={value} value={value}>{value}</option>)}
               </select>
-              {onOpenLibrary && <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="open-library" onClick={onOpenLibrary}>See all styles and references</button>}
-            </div>
+            </div>}
             {sortedCards.length === 0 && <p className="df-empty" role="status">No world matches that search. Clear the search to see all worlds.</p>}
             <div className="df-grid" data-testid="aesthetic-cards">
               {sortedCards.map((item) => {
@@ -416,13 +421,19 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                     <div className="df-card__body">
                       <h4>{item.name}</h4>
                       <p className="df-card__feeling">{item.feeling}</p>
-                      <p className="df-card__meta">{item.sourceFamily} · {item.rightsTier === 'exportable' ? 'Open licence' : 'Inspiration only'}</p>
+                      <p className="df-card__meta">{item.sourceFamily}. {item.rightsTier === 'exportable' ? 'Open licence' : item.sourceFamily === 'Software' ? 'Inspiration only (store page: take colour and type tone, not layout)' : 'Inspiration only'}</p>
                       {isBroken && <p className="df-card__broken" role="alert">This picture did not load. It cannot be chosen as a real look.</p>}
                       <div className="df-card__actions">
                         <button type="button" className={`df-chip${selected ? ' is-on' : ''}`} data-testid="aesthetic-choose" onClick={() => chooseAesthetic(item)} disabled={isBroken}>{selected ? 'Chosen' : 'Choose'}</button>
-                        <button type="button" className={`df-chip${state.likedAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-more" aria-label={`More like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, likedAesthetics: prev.likedAesthetics.includes(item.id) ? prev.likedAesthetics.filter((id) => id !== item.id) : [...prev.likedAesthetics, item.id], lessAesthetics: prev.lessAesthetics.filter((id) => id !== item.id) }))}>More like this</button>
-                        <button type="button" className={`df-chip${state.lessAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-less" aria-label={`Less like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, lessAesthetics: prev.lessAesthetics.includes(item.id) ? prev.lessAesthetics.filter((id) => id !== item.id) : [...prev.lessAesthetics, item.id], likedAesthetics: prev.likedAesthetics.filter((id) => id !== item.id) }))}>Less like this</button>
-                        <button type="button" className="df-chip" data-testid="aesthetic-reject" aria-label={`Reject ${item.name}`} onClick={() => commit((prev) => ({ ...prev, rejectedAesthetics: prev.rejectedAesthetics.includes(item.id) ? prev.rejectedAesthetics : [...prev.rejectedAesthetics, item.id] }))}>Not for me</button>
+                        <details className="df-more" data-testid="aesthetic-overflow">
+                          <summary className="df-chip" aria-label={`More options for ${item.name}`}>More</summary>
+                          <div className="df-more__menu">
+                            <button type="button" className={`df-chip${state.likedAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-more" aria-label={`More like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, likedAesthetics: prev.likedAesthetics.includes(item.id) ? prev.likedAesthetics.filter((id) => id !== item.id) : [...prev.likedAesthetics, item.id], lessAesthetics: prev.lessAesthetics.filter((id) => id !== item.id) }))}>More like this</button>
+                            <button type="button" className={`df-chip${state.lessAesthetics.includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-less" aria-label={`Less like ${item.name}`} onClick={() => commit((prev) => ({ ...prev, lessAesthetics: prev.lessAesthetics.includes(item.id) ? prev.lessAesthetics.filter((id) => id !== item.id) : [...prev.lessAesthetics, item.id], likedAesthetics: prev.likedAesthetics.filter((id) => id !== item.id) }))}>Less like this</button>
+                            <button type="button" className="df-chip" data-testid="aesthetic-reject" aria-label={`Not for me: ${item.name}`} onClick={() => commit((prev) => ({ ...prev, rejectedAesthetics: prev.rejectedAesthetics.includes(item.id) ? prev.rejectedAesthetics : [...prev.rejectedAesthetics, item.id] }))}>Not for me</button>
+                            <button type="button" className={`df-chip${(state.lockedAesthetics ?? []).includes(item.id) ? ' is-on' : ''}`} data-testid="aesthetic-lock" aria-pressed={(state.lockedAesthetics ?? []).includes(item.id)} onClick={() => commit((prev) => ({ ...prev, lockedAesthetics: (prev.lockedAesthetics ?? []).includes(item.id) ? (prev.lockedAesthetics ?? []).filter((id) => id !== item.id) : [...(prev.lockedAesthetics ?? []), item.id] }))}>{(state.lockedAesthetics ?? []).includes(item.id) ? 'Unlock' : 'Lock'}</button>
+                          </div>
+                        </details>
                       </div>
                     </div>
                   </article>
@@ -490,29 +501,34 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
                     <div className="df-motion-card__body">
                       <h4>{item.name}</h4>
                       <p>{item.feeling}</p>
-                      <p className="df-motion-card__meta">{item.whereUsed}. {scaledDuration(item, selected ? state.motionIntensity : item.intensityDefault)}ms. {item.easingPlain}.</p>
                       <div className="df-card__actions">
                         <button type="button" className={`df-chip${selected ? ' is-on' : ''}`} data-testid={`motion-choose-${item.id}`} onClick={() => { commit((prev) => ({ ...prev, motionId: item.id, motionRejected: prev.motionRejected.filter((id) => id !== item.id) })); playMotion(item.id); }}>{selected ? 'Chosen' : 'Choose'}</button>
-                        <button type="button" className="df-chip" data-testid={`motion-pause-${item.id}`} onClick={() => { setPaused((value) => (isPlaying ? !value : false)); }}>{paused && isPlaying ? 'Resume' : 'Pause'}</button>
-                        <button type="button" className={`df-chip${compareId === item.id ? ' is-on' : ''}`} data-testid={`motion-compare-${item.id}`} onClick={() => setCompareId(compareId === item.id ? null : item.id)}>Compare</button>
-                        <button type="button" className={`df-chip${state.motionLocked && selected ? ' is-on' : ''}`} data-testid={`motion-lock-${item.id}`} aria-pressed={state.motionLocked && selected} onClick={() => commit((prev) => ({ ...prev, motionId: item.id, motionLocked: !(prev.motionLocked && prev.motionId === item.id) }))}>Lock</button>
-                        <button type="button" className="df-chip" data-testid={`motion-reject-${item.id}`} onClick={() => commit((prev) => ({ ...prev, motionRejected: prev.motionRejected.includes(item.id) ? prev.motionRejected : [...prev.motionRejected, item.id] }))}>Not for me</button>
-                        <button type="button" className={`df-chip${state.motionLiked.includes(item.id) ? ' is-on' : ''}`} data-testid={`motion-more-${item.id}`} onClick={() => commit((prev) => ({ ...prev, motionLiked: prev.motionLiked.includes(item.id) ? prev.motionLiked.filter((id) => id !== item.id) : [...prev.motionLiked, item.id] }))}>More like this</button>
-                        <button type="button" className={`df-chip${state.motionLess.includes(item.id) ? ' is-on' : ''}`} data-testid={`motion-less-${item.id}`} onClick={() => commit((prev) => ({ ...prev, motionLess: prev.motionLess.includes(item.id) ? prev.motionLess.filter((id) => id !== item.id) : [...prev.motionLess, item.id], motionIntensity: Math.max(10, prev.motionIntensity - 15) }))}>Less like this</button>
+                        <button type="button" className="df-chip" data-testid={`motion-replay-${item.id}`} onClick={() => playMotion(item.id)}>Replay</button>
+                        <details className="df-more" data-testid={`motion-overflow-${item.id}`}>
+                          <summary className="df-chip" aria-label={`More options for ${item.name}`}>More</summary>
+                          <div className="df-more__menu">
+                            <button type="button" className="df-chip" data-testid={`motion-pause-${item.id}`} onClick={() => { setPaused((value) => (isPlaying ? !value : false)); }}>{paused && isPlaying ? 'Resume' : 'Pause'}</button>
+                            <button type="button" className={`df-chip${compareId === item.id ? ' is-on' : ''}`} data-testid={`motion-compare-${item.id}`} onClick={() => setCompareId(compareId === item.id ? null : item.id)}>Compare</button>
+                            <button type="button" className={`df-chip${state.motionLocked && selected ? ' is-on' : ''}`} data-testid={`motion-lock-${item.id}`} aria-pressed={state.motionLocked && selected} onClick={() => commit((prev) => ({ ...prev, motionId: item.id, motionLocked: !(prev.motionLocked && prev.motionId === item.id) }))}>Lock</button>
+                            <button type="button" className="df-chip" data-testid={`motion-reject-${item.id}`} onClick={() => commit((prev) => ({ ...prev, motionRejected: prev.motionRejected.includes(item.id) ? prev.motionRejected : [...prev.motionRejected, item.id] }))}>Not for me</button>
+                            <button type="button" className={`df-chip${state.motionLiked.includes(item.id) ? ' is-on' : ''}`} data-testid={`motion-more-${item.id}`} onClick={() => commit((prev) => ({ ...prev, motionLiked: prev.motionLiked.includes(item.id) ? prev.motionLiked.filter((id) => id !== item.id) : [...prev.motionLiked, item.id] }))}>More like this</button>
+                            <button type="button" className={`df-chip${state.motionLess.includes(item.id) ? ' is-on' : ''}`} data-testid={`motion-less-${item.id}`} onClick={() => commit((prev) => ({ ...prev, motionLess: prev.motionLess.includes(item.id) ? prev.motionLess.filter((id) => id !== item.id) : [...prev.motionLess, item.id], motionIntensity: Math.max(10, prev.motionIntensity - 15) }))}>Less like this</button>
+                            {selected && (
+                              <label className="df-intensity">Intensity {state.motionIntensity}%
+                                <input type="range" min={10} max={100} value={state.motionIntensity} data-testid="motion-intensity" onChange={(event) => commit((prev) => ({ ...prev, motionIntensity: Number(event.target.value) }))} />
+                              </label>
+                            )}
+                            <div className="df-details" data-testid={`motion-details-${item.id}`}>
+                              <strong>Exact motion tokens</strong>
+                              <ul data-testid="motion-tokens">
+                                {motionCompilerTokens(item, selected ? state.motionIntensity : item.intensityDefault, state.reducedMotion).map((token) => <li key={token}>{token}</li>)}
+                              </ul>
+                              <p>Allowed: {item.allowed} Banned: {item.banned} Proof: {item.proof}</p>
+                              <p>Reduced motion: {item.reducedReplacement}</p>
+                            </div>
+                          </div>
+                        </details>
                       </div>
-                      {selected && (
-                        <label className="df-intensity">Intensity {state.motionIntensity}%
-                          <input type="range" min={10} max={100} value={state.motionIntensity} data-testid="motion-intensity" onChange={(event) => commit((prev) => ({ ...prev, motionIntensity: Number(event.target.value) }))} />
-                        </label>
-                      )}
-                      <details className="df-details" data-testid={`motion-details-${item.id}`}>
-                        <summary>Exact motion tokens</summary>
-                        <ul data-testid="motion-tokens">
-                          {motionCompilerTokens(item, selected ? state.motionIntensity : item.intensityDefault, state.reducedMotion).map((token) => <li key={token}>{token}</li>)}
-                        </ul>
-                        <p>Allowed: {item.allowed} Banned: {item.banned} Proof: {item.proof}</p>
-                        <p>Reduced motion: {item.reducedReplacement}</p>
-                      </details>
                     </div>
                   </article>
                 );
@@ -625,8 +641,8 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
           />
           <ul className="df-recipe" data-testid="design-recipe">
             <li data-changed={changed.includes('aesthetic') ? 'true' : undefined}><span>World</span><strong>{card.name}</strong></li>
-            <li data-changed={changed.includes('colors') || changed.includes('template') ? 'true' : undefined}><span>Colors</span><strong>{state.templateName ? `${state.templateName}` : state.colorSourceLabel}{state.lockedRoles.length ? ` · ${state.lockedRoles.length} locked` : ''}</strong></li>
-            <li data-changed={changed.includes('motion') ? 'true' : undefined}><span>Motion</span><strong>{motion.name} · {state.reducedMotion ? 'reduced' : `${state.motionIntensity}%`}</strong></li>
+            <li data-changed={changed.includes('colors') || changed.includes('template') ? 'true' : undefined}><span>Colors</span><strong>{state.templateName ? `${state.templateName}` : state.colorSourceLabel}{state.lockedRoles.length ? `, ${state.lockedRoles.length} locked` : ''}</strong></li>
+            <li data-changed={changed.includes('motion') ? 'true' : undefined}><span>Motion</span><strong>{motion.name}, {state.reducedMotion ? 'reduced' : `${state.motionIntensity}%`}</strong></li>
             <li data-changed={changed.includes('imagery') ? 'true' : undefined}><span>Picture</span><strong>{imagery.name}</strong></li>
             {FINE_TUNE_CATEGORIES.filter((category) => state.categoryPicks[category.key] || state.categoryCustom[category.key]).map((category) => (
               <li key={category.key} data-changed="true"><span>{category.label}</span><strong>{state.categoryCustom[category.key] || optionFor(state.categoryPicks[category.key])?.name}</strong></li>
@@ -635,6 +651,34 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
           <p className="df-note" data-testid="preview-changed">{changed.length > 0 ? `Changed from the starting look: ${changed.map((item) => item.replace('template', 'saved template')).join(', ')}.` : 'No changes yet from the starting look.'}</p>
         </aside>
       </div>
+
+      <button type="button" className="df-preview-fab" data-testid="mobile-preview-toggle" onClick={() => setMobilePreview(true)}>Preview my look</button>
+      {mobilePreview && (
+        <div className="df-mobile-preview" role="dialog" aria-modal="true" aria-label="Live preview" data-testid="mobile-preview">
+          <div className="df-mobile-preview__panel">
+            <div className="df-preview-head">
+              <div><h3>Live preview</h3><p>Same album, same words. Only the design changes.</p></div>
+              <button type="button" className="df-btn df-btn--ghost df-btn--sm" data-testid="mobile-preview-close" onClick={() => setMobilePreview(false)}>Close</button>
+            </div>
+            <ProductPreview
+              key={`m-${motion.id}-${playMap[motion.id] ?? 0}-${state.reducedMotion ? 'r' : 'f'}`}
+              colors={state.colors}
+              card={card}
+              motion={motion}
+              intensity={state.motionIntensity}
+              reduced={state.reducedMotion}
+              device="phone"
+              state={previewState}
+              imagery={imagery}
+              texture={texture}
+              compareBefore={null}
+              playKey={playMap[motion.id] ?? 0}
+              paused={paused && playingId === motion.id}
+              changed={changed}
+            />
+          </div>
+        </div>
+      )}
 
       {lightboxCard && (
         <div className="df-lightbox" role="dialog" aria-modal="true" aria-label={`${lightboxCard.name} details`} data-testid="aesthetic-lightbox" onClick={(event) => { if (event.target === event.currentTarget) setLightboxId(null); }}>
@@ -647,8 +691,8 @@ export default function DesignFlow({ idea, answers, onPatch, onApply, onOpenLibr
               <dl>
                 <dt>What we adapt</dt><dd>{lightboxCard.traitToAdapt}</dd>
                 <dt>What we never copy</dt><dd>{lightboxCard.traitsNotToCopy.join(' ')}</dd>
-                <dt>Where it comes from</dt><dd>{lightboxCard.sourceFamily} · {lightboxCard.sourceName}</dd>
-                <dt>Rights</dt><dd>{lightboxCard.rightsTier === 'exportable' ? 'Open licence, exportable' : 'Inspiration only, never exported as an asset'} · {lightboxCard.licence}</dd>
+                <dt>Where it comes from</dt><dd>{lightboxCard.sourceFamily}. {lightboxCard.sourceName}</dd>
+                <dt>Rights</dt><dd>{lightboxCard.rightsTier === 'exportable' ? 'Open licence, exportable' : 'Inspiration only, never exported as an asset'}. {lightboxCard.licence}</dd>
                 <dt>Source</dt><dd><a href={lightboxCard.sourceUrl} target="_blank" rel="noreferrer">Open the source page</a></dd>
               </dl>
               <div className="df-lightbox__roles" role="group" aria-label="How to use this reference">
