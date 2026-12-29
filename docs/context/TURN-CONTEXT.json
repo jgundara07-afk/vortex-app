@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T07:25:00.000Z",
+  "generatedAt": "2026-12-29T07:55:00.000Z",
   "purpose": "Startup context packet for Vortex remaining turns. Workers start here plus only the active row sections cited. Full-spec rereads need a logged reason.",
-  "vortexAppHead": "bf96c657b4b1adbbc7e10afbd07386857773e9c4",
-  "vortexAppHeadShort": "bf96c65",
+  "vortexAppHead": "998dd0d5fc60de251157b6e2f8ae37c0f7e82672",
+  "vortexAppHeadShort": "998dd0d",
   "vaultHead": "5f075604db34c1c429dcdddbb32f4edc674d135a",
   "vaultActiveDeltaCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
   "baselineSerial": {
@@ -634,8 +634,8 @@
     "runtimes": {}
   },
   "evidenceIndex": {
-    "latestCheckpoint": "docs/design-library/SWARM-CHECKPOINT-R6.md",
-    "latestVerifier": "docs/design-library/VERIFIER-R6-FINAL-CONCURRENT.md (plus VERIFIER-R6-SPEED-CONCURRENT.md)",
+    "latestCheckpoint": "docs/design-library/SWARM-CHECKPOINT-R7.md",
+    "latestVerifier": "docs/design-library/VERIFIER-R7-CONCURRENT.md (no P0; 2 P1 repaired in 998dd0d)",
     "acceptance": "docs/v14/V14-ACCEPTANCE.md (R7 truth audit: 11 PASS / 5 PARTIAL / 0 FAIL of 16; slices 0/7 complete; A13/A14 restated; guard tests/v14-report-truth.test.ts)",
     "report": "docs/REPORT-V14.md",
     "manifest": "docs/design-library/count-manifest.json (728 raw, quality-gated 679/679, references 200/200)",
@@ -663,7 +663,8 @@
     "r6EfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R6.md: all nine fields, targets all MET; post-warm cache tests 100% (12/12), screenshots 100% (2/2), warm-up misses 9+2 separate; verifier concurrent rows 4, end-loaded 0",
     "r7DocsTruth": "REPORT-V14.md + V14-ACCEPTANCE.md audited line by line; guard tests/v14-report-truth.test.ts fails on known-stale phrases; both mirrored to The-Valut Freebuff messages/Vortex; vault hash in vaultHead",
     "r7LiveProofReview": "scripts/review-windows-live-proof.mjs + docs/v14/LIVE-PROOF-REVIEW.md + tests/review-windows-live-proof.test.ts (8 tests) + synthetic fixture tests/fixtures/live-proof/windows-synthetic/ and windows-synthetic.zip; checks required artifacts, PNG real sizes, RESULT/summary lines, SENT fields, real galaxy diff, secret redaction; prints A02/A09/A10/A12/A13 CLOSED/PARTIAL/FAIL; Windows script now records logs/a02-launch.txt and logs/a10-loop.txt via prompts",
-    "r7LaneVVerifier": "docs/design-library/VERIFIER-R7-CONCURRENT.md: no P0; 2 P1 found (summary.json mismatch ignored; synthetic zip CRC 0); both repaired and covered by tests"
+    "r7LaneVVerifier": "docs/design-library/VERIFIER-R7-CONCURRENT.md: no P0; 2 P1 found (summary.json mismatch ignored; synthetic zip CRC 0); both repaired and covered by tests",
+    "latestEfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R7.md: cache tests 4/4 (100%), screenshots 2/2 (100%), warm-up 1 miss separate; verifier concurrent 4, end-loaded 0; rows/hour 4.00 vs 5.30 MISSED with reason"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
@@ -707,7 +708,8 @@
     "hitRateNote": "R5 receipts: cached-test miss then hit; cached-screenshot miss then hit then invalidation miss; incremental oracle warm 8 cached / 5 run / 1 skipped of 14. No dishonest hits.",
     "laneManifest": "docs/context/LANE-CACHE.json",
     "r6WarmHitRates": "tests 12/12 HIT (100%) and screenshots 2/2 HIT (100%) post-warm; warm-up misses 9 test + 2 screenshot recorded separately in .cache/lane-cache-log.jsonl; real keys in .cache/hit-rate-<lane>.json; manifest docs/context/LANE-CACHE.json lanes A-G",
-    "r7SyntheticReview": "tests/fixtures/live-proof/windows-synthetic.zip (synthetic only; closes no row)"
+    "r7SyntheticReview": "tests/fixtures/live-proof/windows-synthetic.zip real-CRC zip (27 entries); synthetic only, closes no row; reviewer output 5 CLOSED on fixture",
+    "r7WarmHitRates": "lane D tests 2/2 HIT + screenshots 2/2 HIT; lane G tests 2/2 HIT (turn-speed key 247310c1bed49a15, export key af91cf694e6924cde5); G prewarm 1 miss separate; D screenshot keys 7643fb32df051fcd and a6e0d33634a286ca"
   },
   "laneCache": {
     "manifest": "docs/context/LANE-CACHE.json",
