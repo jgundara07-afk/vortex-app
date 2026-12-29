@@ -65,8 +65,23 @@ Full suite before the last two test-contract fixes: 683 passed, 8 failed. Two fa
 | Slice | Commit | What changed |
 | --- | --- | --- |
 | L-01, L-13, L-17 | 6b33554 | Home empty state is one plain line plus one focal action, disk files sit in one collapsed disclosure. Plan beginner view drops score theater (no 47/50, no gate counts, no character counts, no Checked delta); prompt stream stays first; Pro numbers and plan score are Pro-only and collapsed. Iteration gets Before and After visual mocks, six change markers, Before and after / Before only / After only switches, and labels the local preview as proven and the live provider edit and undo as unproven until Jatin's machine runs them. |
-| L-10, L-12 | see next commit | src/v2/previewTextures.ts maps all 50 aesthetics and all 40 materials to the 8 shipped PNG textures; texture overlay on every aesthetic preview and material card; paper grain shows paper grain, brushed metal shows brushed metal. Imagery has 0 options in the slice2 library, so there are no imagery previews to rewire in this build. |
+| L-10, L-12 | f27a53d | src/v2/previewTextures.ts maps all 50 aesthetics and all 40 materials to the 8 shipped PNG textures; texture overlay on every aesthetic preview and material card; paper grain shows paper grain, brushed metal shows brushed metal. Imagery has 0 options in the slice2 library, so there are no imagery previews to rewire in this build. |
 | Gate 1 | same commit | scripts/beginner-gate1.mjs walks Home, idea, Accept-all questions, readback, look, plan, build start, iteration, aesthetics and materials with the Accept-all path. 32/32 rows pass (16 rows at 1440x900 and 375x812). Screens: docs/live-verdict/gate1/. Result table: docs/live-verdict/gate1.md. |
 | Windows proof | same commit | scripts/desktop/WINDOWS-LIVE-PROOF.ps1 installs, builds, opens the Electron window and runs scripts/desktop/win-live-proof.mjs. The driver was dry-run headless on Linux: W-01 to W-03 pass, W-04 to W-06 are NOT RUN because no real provider is installed in the cloud VM. A real provider build start, live edit and live undo stay unproven until it runs on Jatin's Windows machine. |
 
 Contract and test notes for this pass: no existing test expectation was changed or reworded. New tests: tests/lane-f-home-plan-iteration.test.ts (L-01, L-13, L-17) and tests/lane-f-preview-textures.test.ts (L-10, L-12).
+
+## Full test suite after this pass
+
+`npx vitest run`: 710 passed, 5 failed in 2 files, exit 1. Both failing files are untouched by this pass (not in `git diff a6710d6..HEAD`):
+
+- tests/review-windows-live-proof.test.ts (3 tests): the R7 checker test fixture zip does not contain the fixture-project files its expectations name, so the checker reports missing artifacts and the assertions fail. Unrelated to the UI and texture changes here.
+- tests/turn-speed-infra.test.ts (2 tests): the context packet expects docs/design-library/SWARM-CHECKPOINT-R6 and the incremental oracle expects an older mutation result; docs/design-library has moved on. Unrelated to this pass.
+
+Note: a headless dry run of the desktop driver left an untracked .vortex/DESIGN.md in the repo root, and the incremental oracle test rewrites docs/design-library/r3-pixel-contrast-oracle.json. Both were cleaned before the second full run; the slice6 doctor row test passes once .vortex/DESIGN.md is absent.
+
+## Open rows
+
+- L-16 and L-20: not attempted in the cloud VM, as agreed.
+- L-17 live provider edit and live provider undo: unproven until scripts/desktop/WINDOWS-LIVE-PROOF.ps1 runs on Jatin's Windows machine with a real provider installed and signed in.
+- L-12 imagery: the slice2 design library has 0 imagery options, so no imagery preview exists in this build to rewire to real image assets.
