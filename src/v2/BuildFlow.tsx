@@ -264,8 +264,9 @@ export default function BuildFlow(props: BuildFlowProps) {
   }, [screen, bridge, folder, lane]);
 
   const info = lanes[lane] ?? DEMO_LANES[lane];
-  const refusalText = lane === 'custom' ? (customCommand.trim() ? '' : DEMO_LANES.custom.install) : lane === 'stub' ? '' : info?.installed ? '' : (info?.install ? `${info.name} is not installed. Vortex looked for the "${info.command}" command on your PATH. To install it: ${info.install}` : '');
-  const refusalPlain = lane === 'custom' ? DEMO_LANES.custom.install : info?.install ? `${info?.name ?? laneName(lane)} is not installed on this computer. To install it: ${info.install}.` : refusalText;
+  const bridgeChecked = Boolean(bridge);
+  const refusalText = lane === 'custom' ? (customCommand.trim() ? '' : DEMO_LANES.custom.install) : lane === 'stub' ? '' : !bridgeChecked ? (info?.install ? `Vortex cannot check installed state in this browser preview. The desktop app checks your PATH. To install ${info.name}: ${info.install}` : '') : info?.installed ? '' : (info?.install ? `${info.name} is not installed. Vortex looked for the "${info.command}" command on your PATH. To install it: ${info.install}` : '');
+  const refusalPlain = lane === 'custom' ? DEMO_LANES.custom.install : !bridgeChecked ? (info?.install ? `${info?.name ?? laneName(lane)}: installed state is unknown here. The desktop app checks your PATH. To install it: ${info.install}.` : refusalText) : info?.install ? `${info?.name ?? laneName(lane)} is not installed on this computer. To install it: ${info.install}.` : refusalText;
   const liveLabel = lane === 'stub' ? 'built-in, labeled, proof only' : info?.installed ? (info.live ? 'live CLI on this machine' : 'labeled') : 'not installed';
 
   async function start(noteText = '') {
@@ -375,7 +376,7 @@ export default function BuildFlow(props: BuildFlowProps) {
             {PROVIDERS.map((item) => {
               const info = lanes[item.id];
               const installed = Boolean(info?.installed);
-              const si = signInState(installed, Boolean(checkedProviders[item.id]));
+              const si = !bridge && !checkedProviders[item.id] ? { state: 'unknown' as const, label: 'Unknown. Installed state is not checked in this browser preview, so sign-in cannot be checked.' } : signInState(installed, Boolean(checkedProviders[item.id]));
               const on = lane === item.id;
               return (
                 <article key={item.id} className={`s5-provider${on ? ' is-on' : ''}`} data-testid="provider-card" data-provider={item.id} data-installed={installed ? 'true' : 'false'} data-signin-state={si.state}>

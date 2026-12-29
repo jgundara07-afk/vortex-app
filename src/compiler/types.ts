@@ -296,6 +296,8 @@ export interface DesignLibrarySelection {
   category: string;
   trait: string;
   locked: boolean;
+  /** Optional compiled tokens from the design flow, so the chosen motion replaces the library default. */
+  overrideTokens?: string[];
 }
 
 export interface CompilerReferenceSelection {
@@ -573,6 +575,8 @@ export interface CustomCompositionPayload {
   influences: Array<{ name: string; weight: number }>;
   referenceTraitAssignments?: Array<{ referenceId: string; role: string; fields: string[] }>;
   customValues: Array<{ axis: string; value: string; provenance: string }>;
+  /** Choices the user said no to, carried so the compiled output never offers them. */
+  rejectedChoices?: string[];
   closestStartingPoint?: string;
   customAestheticId?: string;
   novelComposition?: boolean;

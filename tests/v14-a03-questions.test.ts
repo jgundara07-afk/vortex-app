@@ -74,9 +74,11 @@ describe('V14-A03 exact ten questions in order', () => {
     expect(specificsBlock.indexOf('V14SpecificsDetails')).toBeGreaterThan(specificsBlock.indexOf('id="v14-answer-other"'));
   });
 
-  it('idea typed on the idea screen prefills Q1 and is not asked blank again', () => {
+  it('idea typed on the idea screen prefills Q1 and all ten questions still show in order', () => {
     const app = readFileSync('src/v2/Slice2App.tsx', 'utf8');
-    expect(app).toContain('const firstOpen = DUMP_IDS.findIndex((id, index) => index > 0 && index <= 7');
-    expect(app).toMatch(/const startQuestion = firstOpen < 0 \? 8 : firstOpen;/);
+    // Repair row 9: all ten questions must be visible in order, so start on Q1 with the prefilled value.
+    expect(app).toContain('Exact ten questions: always start on the idea question');
+    expect(app).toMatch(/setQIndex\(0\);/);
+    expect(app).toContain('Exact ten questions in order: never skip a question');
   });
 });

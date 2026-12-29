@@ -422,6 +422,9 @@ export function buildGraph(input: CompileInput): VortexGraph {
       category: typeof item.category === 'string' ? item.category : 'library',
       trait: item.trait.trim(),
       locked: Boolean(item.locked),
+      ...(Array.isArray((item as { overrideTokens?: unknown }).overrideTokens)
+        ? { overrideTokens: ((item as { overrideTokens?: unknown[] }).overrideTokens ?? []).filter((line): line is string => typeof line === 'string') }
+        : {}),
     }));
   design = {
     ...design,
@@ -444,6 +447,20 @@ export function buildGraph(input: CompileInput): VortexGraph {
     .slice(0, 12)
     .map((item) => ({ id: item.id.trim(), role: item.role.trim() as ReferenceRole }));
   const referenceComposition = composeReferenceRoles(referenceSelectionsInput, referenceRecords);
+  // Design-flow guard: if a reference's recorded colour tokens are near black, do not pass them off
+  // as an extracted palette. Label extraction as unavailable so the user's palette stays authoritative.
+  if (input.customComposition) {
+    const colourLines = referenceComposition.fields.colour ?? [];
+    const darkHexes = colourLines.join(' ').match(/#[0-9a-fA-F]{6}/g) ?? [];
+    const nearBlack = darkHexes.filter((hex) => {
+      const r = parseInt(hex.slice(1, 3), 16); const g = parseInt(hex.slice(3, 5), 16); const b = parseInt(hex.slice(5, 7), 16);
+      return Math.max(r, g, b) < 28;
+    });
+    if (darkHexes.length >= 3 && nearBlack.length >= Math.ceil(darkHexes.length / 2)) {
+      referenceComposition.fields.colour = ['Extraction unavailable: this reference has near-black colour tokens, so no palette is derived from it.'];
+      referenceComposition.tokens = referenceComposition.tokens.filter((token) => !/^(ground|ink|soft|accent|line):/i.test(token));
+    }
+  }
   const referenceSelections = referenceSelectionsInput.map((item) => {
     const record = referenceRecordById.get(item.id);
     return {
@@ -559,13 +576,13 @@ export function buildGraph(input: CompileInput): VortexGraph {
     design = {
       ...design,
       ...(novel ? {
-        aestheticName: `Custom composition (${cc.origin})`,
+        aestheticName: cc.customValues.some((item) => item.axis === 'aesthetic-world') ? (cc.influences[0]?.name ?? design.aestheticName) : `Custom composition (${cc.origin})`,
         aestheticSummary: `Composed from ${influenceText}; reference roles ${roleText}; custom values ${customText}. Closest canonical starting suggestion only: ${baseAestheticName}. Not one canonical aesthetic.`,
       } : {}),
       customComposition: cc,
       rendering: [
         ...design.rendering,
-        `Custom composition (section 16): origin ${cc.origin}${cc.creationPath ? ` via ${cc.creationPath}` : ''}; weighted influences: ${influenceText}; reference roles: ${roleText}; custom values: ${customText}.${cc.closestStartingPoint ? ` ${cc.closestStartingPoint}` : ''} Nearest canonical packs are suggestions only, not the project aesthetic.`,
+        `Custom composition (section 16): origin ${cc.origin}${cc.creationPath ? ` via ${cc.creationPath}` : ''}; weighted influences: ${influenceText}; reference roles: ${roleText}; custom values: ${customText}.${cc.rejectedChoices?.length ? ` Rejected choices: ${cc.rejectedChoices.join(', ')}.` : ''}${cc.closestStartingPoint ? ` ${cc.closestStartingPoint}` : ''} Nearest canonical packs are suggestions only, not the project aesthetic.`,
         ...cc.customValues.flatMap((item) => item.axis === 'effects' || item.axis === 'material' ? [`Custom ${item.axis} value: ${item.value} (not replaced by a preset).`] : []),
       ],
       provenance: [

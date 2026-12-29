@@ -276,7 +276,10 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
           `Reference selections (compiled, ${d.referenceSelections.length}): ${d.referenceSelections.map((item) => `${item.name} [role ${item.role}; ${item.rightsClass}; ${item.exportable ? 'exportable' : 'inspiration only'}; ${item.id}]`).join('; ')}.`,
           ...(d.referenceComposition ? [
             'Reference composition fields (section 16):',
-            ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => (d.referenceComposition!.fields[field].length ? [`- ${field}: ${d.referenceComposition!.fields[field].join(' | ')}`] : [])),
+            ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => {
+              const lines = d.referenceComposition!.fields[field].filter((line) => { const t = line.trim(); return t.length > 0 && !t.endsWith(':'); });
+              return lines.length ? [`- ${field}: ${lines.join(' | ')}`] : [];
+            }),
             `Reference role weights: ${Object.entries(d.referenceComposition.weights).map(([id, weight]) => `${id}=${weight}`).join(', ') || 'none'}; rejected: ${d.referenceComposition.reject.join(', ') || 'none'}.`,
             ...(d.referenceComposition.tokens.length ? [`Reference exact tokens: ${d.referenceComposition.tokens.join('; ')}.`] : []),
             'Reference vision rule: Before coding, view every image in .vortex/references/ and state what you see in each. If vision is unavailable, stop and report vision unavailable; do not guess from names and use the token-only fallback in .vortex/REFERENCES.md.',
@@ -287,7 +290,7 @@ export function buildPromptGraph(graph: VortexGraph): PromptGraph {
       ? [`Locked axes (${d.lockedAxes.length}): ${d.lockedAxes.map((item) => `${item.category}=${item.name} [${item.id}; ${item.mode}; ${item.rule}]`).join('; ')}.`]
       : []),
     ...(d.customComposition
-      ? [`Custom composition (section 16): origin ${d.customComposition.origin}; weighted influences: ${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles: ${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values: ${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'}; closest starting point is a suggestion only; not labelled as one canonical aesthetic; provenance: ${(d.customComposition.provenance ?? []).join(', ') || 'composition'}.`]
+      ? [`Custom composition (section 16): origin ${d.customComposition.origin}; weighted influences: ${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles: ${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values: ${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'};${d.customComposition.rejectedChoices?.length ? ` rejected choices: ${d.customComposition.rejectedChoices.join(', ')};` : ''} closest starting point is a suggestion only; not labelled as one canonical aesthetic; provenance: ${(d.customComposition.provenance ?? []).join(', ') || 'composition'}.`]
       : []),
     ...(d.copyVoice ? [`Copy voice (locked): ${d.copyVoice.name} [${d.copyVoice.id}] — headline "${d.copyVoice.headline}"; button "${d.copyVoice.button}"; error "${d.copyVoice.error}"; max ${d.copyVoice.maxWords} words; ${d.copyVoice.rules}`] : []),
     `Design bans: ${d.bans.join(' ')}`,
@@ -546,7 +549,7 @@ export function renderDesignMd(graph: VortexGraph): string {
           '',
           ...(d.referenceComposition ? [
             '### Reference composition (section 16)',
-            ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => d.referenceComposition!.fields[field].map((line) => `- ${field}: ${line}`)),
+            ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => d.referenceComposition!.fields[field].filter((line) => { const t = line.trim(); return t.length > 0 && !t.endsWith(':'); }).map((line) => `- ${field}: ${line}`)),
             `- role weights: ${Object.entries(d.referenceComposition.weights).map(([id, weight]) => `${id}=${weight}`).join(', ') || 'none'}`,
             `- rejected: ${d.referenceComposition.reject.join(', ') || 'none'}`,
             '- preset identity required: no; roles compose traits; adapt, never clone.',
@@ -558,7 +561,7 @@ export function renderDesignMd(graph: VortexGraph): string {
       ? ['## Locked axes', ...d.lockedAxes.map((item) => `- ${item.category}: ${item.name} (${item.id}) — ${item.mode} via ${item.rule}`), '']
       : []),
     ...(d.customComposition
-      ? ['## Custom composition (section 16)', `- origin: ${d.customComposition.origin}${d.customComposition.creationPath ? ` via ${d.customComposition.creationPath}` : ''}`, `- weighted influences: ${d.customComposition.influences.map((item) => `${item.name} (${Math.round(item.weight * 100)}%)`).join(', ') || 'none'}`, `- reference roles: ${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId} = ${item.role} -> ${item.fields.join('/')}`).join('; ') || 'none'}`, `- custom values: ${d.customComposition.customValues.map((item) => `${item.axis} = ${item.value} [${item.provenance}]`).join('; ') || 'none'}`, `- closest starting point: ${d.customComposition.closestStartingPoint ?? 'not forced'}`, `- provenance: ${(d.customComposition.provenance ?? []).join(', ') || 'composition'}`, '']
+      ? ['## Custom composition (section 16)', `- origin: ${d.customComposition.origin}${d.customComposition.creationPath ? ` via ${d.customComposition.creationPath}` : ''}`, `- weighted influences: ${d.customComposition.influences.map((item) => `${item.name} (${Math.round(item.weight * 100)}%)`).join(', ') || 'none'}`, `- reference roles: ${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId} = ${item.role} -> ${item.fields.join('/')}`).join('; ') || 'none'}`, `- custom values: ${d.customComposition.customValues.map((item) => `${item.axis} = ${item.value} [${item.provenance}]`).join('; ') || 'none'}`, `- closest starting point: ${d.customComposition.closestStartingPoint ?? 'not forced'}`, ...(d.customComposition.rejectedChoices?.length ? [`- rejected choices: ${d.customComposition.rejectedChoices.join(', ')}`] : []), `- provenance: ${(d.customComposition.provenance ?? []).join(', ') || 'composition'}`, '']
       : []),
     ...(d.copyVoice
       ? ['## Copy voice', `- ${d.copyVoice.name} (${d.copyVoice.id}, locked): headline "${d.copyVoice.headline}"; button "${d.copyVoice.button}"; error "${d.copyVoice.error}"; max words ${d.copyVoice.maxWords}. Rules: ${d.copyVoice.rules}`, '']
@@ -700,7 +703,7 @@ export function renderArchitectureMd(graph: VortexGraph): string {
       ? [`Locked axes: ${d.lockedAxes.map((item) => `${item.category}=${item.name} (${item.id}; ${item.mode}; ${item.rule})`).join('; ')}`]
       : []),
     ...(d.customComposition
-      ? [`Custom composition: origin=${d.customComposition.origin}; influences=${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles=${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values=${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'}; closest starting point: ${d.customComposition.closestStartingPoint ?? 'not forced'} (a suggestion only; not labelled as one canonical aesthetic).`]
+      ? [`Custom composition: origin=${d.customComposition.origin}; influences=${d.customComposition.influences.map((item) => `${item.name} ${Math.round(item.weight * 100)}%`).join(', ') || 'none'}; reference roles=${(d.customComposition.referenceTraitAssignments ?? []).map((item) => `${item.referenceId}=${item.role} (${item.fields.join('/')})`).join(', ') || 'none'}; custom values=${d.customComposition.customValues.map((item) => `${item.axis}=${item.value} [${item.provenance}]`).join(', ') || 'none'};${d.customComposition.rejectedChoices?.length ? ` rejected choices=${d.customComposition.rejectedChoices.join(', ')};` : ''} closest starting point: ${d.customComposition.closestStartingPoint ?? 'not forced'} (a suggestion only; not labelled as one canonical aesthetic).`]
       : []),
     ...(d.copyVoice ? [`Copy voice: ${d.copyVoice.name} (${d.copyVoice.id}) — "${d.copyVoice.headline}" / "${d.copyVoice.button}" / "${d.copyVoice.error}"`] : []),
     cite(['style.pack', 'style.tokens', 'look.pixel-16bit', 'style.motion', 'style.sound']),
@@ -730,7 +733,7 @@ export function renderArchitectureMd(graph: VortexGraph): string {
     ...(d.referenceComposition ? [
       '',
       'Reference role composition (section 16 composition inputs):',
-      ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => d.referenceComposition!.fields[field].map((line) => `- ${field}: ${line}`)),
+      ...(['colour', 'type', 'layout', 'material', 'motion', 'mood', 'mechanics'] as const).flatMap((field) => d.referenceComposition!.fields[field].filter((line) => { const t = line.trim(); return t.length > 0 && !t.endsWith(':'); }).map((line) => `- ${field}: ${line}`)),
       `- role weights: ${Object.entries(d.referenceComposition.weights).map(([id, weight]) => `${id}=${weight}`).join(', ') || 'none'}${d.referenceComposition.reject.length ? `; rejected: ${d.referenceComposition.reject.join(', ')}` : ''}`,
     ] : []),
     '',

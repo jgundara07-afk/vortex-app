@@ -87,6 +87,7 @@ export function applyLockedLibrarySelections(
       continue;
     }
     const category = option.category;
+    const displayName = selection.name?.trim() || option.name;
     const axis = CATEGORY_LABEL[category] ?? category;
     const prior = byAxis.get(category);
     let mode: LockedAxisApplication['mode'] = category === 'libraries' ? 'merge' : 'replace';
@@ -97,15 +98,15 @@ export function applyLockedLibrarySelections(
       rule = `conflict:winner-replaces-loser(${prior.id})`;
       conflicts.push({
         id: `locked-axis:${category}:${prior.id}:${option.id}`,
-        topic: `Two locked ${axis} picks fight for the same axis: ${prior.name} versus ${option.name}`,
-        winner: `${option.id} (${option.name})`,
+        topic: `Two locked ${axis} picks fight for the same axis: ${prior.name} versus ${displayName}`,
+        winner: `${option.id} (${displayName})`,
         loser: `${prior.id} (${prior.name})`,
-        resolution: `Winner replaces loser: ${option.name} is the newer locked pick and now controls the ${axis} axis. Revert by unlocking ${option.name}, which restores ${prior.name}.`,
+        resolution: `Winner replaces loser: ${displayName} is the newer locked pick and now controls the ${axis} axis. Revert by unlocking ${displayName}, which restores ${prior.name}.`,
         resolved: true,
       });
     }
-    byAxis.set(category, { id: option.id, name: option.name, category, trait: option.distinctTrait, locked: true });
-    applied.push({ category, id: option.id, name: option.name, mode, rule });
+    byAxis.set(category, { id: option.id, name: displayName, category, trait: option.distinctTrait, locked: true });
+    applied.push({ category, id: option.id, name: displayName, mode, rule });
 
     if (category === 'typography') {
       const specimen = typographySpecimen(option.id);
@@ -142,13 +143,16 @@ export function applyLockedLibrarySelections(
         material: [`${option.name}: ${option.distinctTrait}`, ...option.tokens],
       };
     } else if (category === 'motion') {
-      const duration = tokenValue(option, 'duration');
-      const easing = tokenValue(option, 'easing');
-      const property = tokenValue(option, 'property');
-      const reduced = tokenValue(option, 'reduced-motion');
+      const override = selection.overrideTokens?.length ? selection.overrideTokens : null;
+      const pickToken = (key: string) => (override ? override.find((line) => line.toLowerCase().startsWith(`${key.toLowerCase()}:`))?.slice(line_of(key)).trim() ?? '' : tokenValue(option, key));
+      function line_of(key: string) { return key.length + 1; }
+      const duration = pickToken('duration');
+      const easing = pickToken('easing');
+      const property = pickToken('property');
+      const reduced = pickToken('reduced-motion');
       next = {
         ...next,
-        motion: [`${option.name}: ${duration || '0ms'} ${easing || 'linear'} on ${property || 'all'}; reduced-motion: ${reduced || 'none'}. ${option.distinctTrait}`, ...option.tokens],
+        motion: [`${displayName}: ${duration || '0ms'} ${easing || 'linear'} on ${property || 'all'}; reduced-motion: ${reduced || 'none'}. ${option.distinctTrait}`, ...(override ?? option.tokens)],
       };
     } else if (category === 'effects') {
       next = {
@@ -197,9 +201,9 @@ export function applyLockedLibrarySelections(
       rule = 'replace:aesthetic-direction';
       next = {
         ...next,
-        aestheticName: option.name,
+        aestheticName: displayName,
         aestheticSummary: option.plainEffect,
-        rendering: [...next.rendering, `Aesthetic selection: ${option.name} (${option.id}) — ${option.distinctTrait}`],
+        rendering: [...next.rendering, `Aesthetic selection: ${displayName} (${option.id}) — ${option.distinctTrait}`],
       };
     } else if (category === 'references') {
       rule = 'replace:reference-selection';
