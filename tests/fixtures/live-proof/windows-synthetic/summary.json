@@ -1,0 +1,97 @@
+[
+  {
+    "id": "preflight",
+    "status": "INFO",
+    "note": "synthetic fixture"
+  },
+  {
+    "id": "A01-window",
+    "status": "CAPTURED",
+    "note": "A01-window-1440x900.png real Electron window screenshot"
+  },
+  {
+    "id": "A01-window",
+    "status": "CAPTURED",
+    "note": "A01-window-768x900.png real Electron window screenshot"
+  },
+  {
+    "id": "fixture",
+    "status": "OK",
+    "note": "fixture-project created"
+  },
+  {
+    "id": "A02-adapters",
+    "status": "OK",
+    "note": "Adapters written in logs/01-install-adapters.log"
+  },
+  {
+    "id": "A02-host-slash",
+    "status": "CAPTURED",
+    "note": "A02-host-slash.png exists"
+  },
+  {
+    "id": "A02-artifact",
+    "status": "OK",
+    "note": "fixture-project/.vortex/VORTEX-PROMPT.md exists"
+  },
+  {
+    "id": "A02-launch",
+    "status": "OK",
+    "note": "Host and slash recorded in logs/a02-launch.txt"
+  },
+  {
+    "id": "A09-checkpoint",
+    "status": "CAPTURED",
+    "note": "A09-checkpoint.png exists"
+  },
+  {
+    "id": "A10-live-loop",
+    "status": "CAPTURED",
+    "note": "A10-live-loop.png exists"
+  },
+  {
+    "id": "A10-loop",
+    "status": "OK",
+    "note": "Observed loop text recorded in logs/a10-loop.txt"
+  },
+  {
+    "id": "A09-SENT",
+    "status": "OK",
+    "note": "Real SENT.md copied to logs/A09-SENT.md with tool/folder/session/text"
+  },
+  {
+    "id": "A09-OpenCode",
+    "status": "OK",
+    "note": "OpenCode 1.2.3"
+  },
+  {
+    "id": "A12-screenshots",
+    "status": "CAPTURED",
+    "note": "before/after screenshots exist"
+  },
+  {
+    "id": "A12-diff",
+    "status": "OK",
+    "note": "Galaxy diff captured in galaxy/galaxy-diff.patch"
+  },
+  {
+    "id": "A13-NSIS",
+    "status": "BUILT",
+    "note": "release/Vortex-Setup-14.0.0.exe"
+  },
+  {
+    "id": "A13-Tauri",
+    "status": "FAILED",
+    "note": "optional Tauri build failed in synthetic fixture; NSIS still built"
+  },
+  {
+    "id": "A13-doctor.png",
+    "status": "CAPTURED",
+    "note": "Screenshot exists"
+  },
+  {
+    "id": "A13-installed-app.png",
+    "status": "CAPTURED",
+    "note": "Screenshot exists"
+  }
+]

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T07:05:00.000Z",
+  "generatedAt": "2026-12-29T07:25:00.000Z",
   "purpose": "Startup context packet for Vortex remaining turns. Workers start here plus only the active row sections cited. Full-spec rereads need a logged reason.",
-  "vortexAppHead": "638b02422135d7613880a432f820f820e6ee8adb",
-  "vortexAppHeadShort": "638b024",
+  "vortexAppHead": "bf96c657b4b1adbbc7e10afbd07386857773e9c4",
+  "vortexAppHeadShort": "bf96c65",
   "vaultHead": "5f075604db34c1c429dcdddbb32f4edc674d135a",
   "vaultActiveDeltaCommit": "bf57e372ae7ea171ea3a574a7f9bb1a61eba4704",
   "baselineSerial": {
@@ -282,7 +282,8 @@
     "R6 speed targets: lane tests/screenshots default to cached wrappers with pre-warm at lane start; Lane V starts from the first row evidence packet; full npm run test:e2e must exit 0 across Chromium, Firefox and WebKit; fonts bundle locally.",
     "R6 e2e: npm run test:e2e exits 0 across all three engines (24/24) using bundled local fonts and staged /tmp/pwlibs WebKit libraries; no engine quarantine needed.",
     "R6 Windows live proof packet: docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1 cover A01, A02, A09, A10, A12, A13 in one sitting; no secrets; rows stay PARTIAL until live artifacts are reviewed.",
-    "R7 docs truth: REPORT-V14.md and V14-ACCEPTANCE.md carry one truth with today evidence; A14 PASS with disclosed VM-library /tmp/pwlibs limit and full e2e 24/24; A13 stays PARTIAL with Linux install + virtual-display Electron window only; guard test bans known-stale phrases."
+    "R7 docs truth: REPORT-V14.md and V14-ACCEPTANCE.md carry one truth with today evidence; A14 PASS with disclosed VM-library /tmp/pwlibs limit and full e2e 24/24; A13 stays PARTIAL with Linux install + virtual-display Electron window only; guard test bans known-stale phrases.",
+    "R7 live proof reviewer: scripts/review-windows-live-proof.mjs reads windows-<timestamp>.zip without extracting; missing/empty artifact => PARTIAL with exact path, unreadable/invalid artifact => FAIL, all required valid + RESULT/summary matched => CLOSED; never prints secrets; synthetic fixture proves all paths; rows stay PARTIAL until real zip reviewed."
   ],
   "lanes": [
     {
@@ -639,7 +640,7 @@
     "manifest": "docs/design-library/count-manifest.json (728 raw, quality-gated 679/679, references 200/200)",
     "screenshotOracle": "docs/design-library/swarm-r4-screenshots-oracle.json (12/12 unique hashes, exact 1440/375 dimensions)",
     "pixelOracle": "docs/design-library/r3-pixel-contrast-oracle.json (72/72 text boxes, min Safe 4.98 / Bold 5.91 / Wild 5.50)",
-    "testSummary": "R6 final: 83 files / 651 tests pass; lint exit 0; typecheck exit 0; build exit 0; full npm run test:e2e exit 0 24/24 (Chromium, Firefox, WebKit); contrast exit 0; incremental oracle probe caught canonical-stylePackId-leak",
+    "testSummary": "R7: 85 files / 661 tests pass; lint exit 0; typecheck exit 0; R6 code checks unchanged (full e2e 24/24, contrast exit 0, oracle probe caught); R7 adds docs-truth guard 4 tests and reviewer 6 tests",
     "partialReasons": {
       "V14-A02": "No live OpenCode/Claude/Codex/Freebuff host slash; local adapter/fallback proof added",
       "V14-A09": "No live OpenCode background turn/checkpoint/cost cap/SENT accuracy; local stub/cancel/scope proof added",
@@ -660,7 +661,7 @@
     "windowsLiveProofPacket": "docs/v14/WINDOWS-LIVE-PROOF.md + scripts/windows-live-proof.ps1; one Windows sitting for A01/A02/A09/A10/A12/A13; expected screenshots and artifacts in docs/v14/live-proof/windows-<timestamp>; A02/A09/A10/A12/A13 stay PARTIAL until artifacts reviewed",
     "r6EfficiencyReceipt": "docs/design-library/EFFICIENCY-RECEIPT-R6.md: all nine fields, targets all MET; post-warm cache tests 100% (12/12), screenshots 100% (2/2), warm-up misses 9+2 separate; verifier concurrent rows 4, end-loaded 0",
     "r7DocsTruth": "REPORT-V14.md + V14-ACCEPTANCE.md audited line by line; guard tests/v14-report-truth.test.ts fails on known-stale phrases; both mirrored to The-Valut Freebuff messages/Vortex; vault hash in vaultHead",
-    "r7LiveProofReview": "scripts/review-windows-live-proof.mjs + docs/v14/LIVE-PROOF-REVIEW.md; checks Windows zip artifacts, PNG sizes, RESULT lines, prints A02/A09/A10/A12/A13 CLOSED/PARTIAL/FAIL; synthetic fixture test pending row commit"
+    "r7LiveProofReview": "scripts/review-windows-live-proof.mjs + docs/v14/LIVE-PROOF-REVIEW.md + tests/review-windows-live-proof.test.ts (6 tests) + synthetic fixture tests/fixtures/live-proof/windows-synthetic/ and windows-synthetic.zip; checks required artifacts, PNG real sizes, RESULT/summary lines, SENT fields, real galaxy diff, secret redaction; prints A02/A09/A10/A12/A13 CLOSED/PARTIAL/FAIL; Windows script now records logs/a02-launch.txt and logs/a10-loop.txt via prompts"
   },
   "cacheIndex": {
     "root": ".cache (untracked; VORTEX_CACHE_DIR overrides)",
@@ -703,7 +704,8 @@
     "quarantine": "docs/context/QUARANTINE.json",
     "hitRateNote": "R5 receipts: cached-test miss then hit; cached-screenshot miss then hit then invalidation miss; incremental oracle warm 8 cached / 5 run / 1 skipped of 14. No dishonest hits.",
     "laneManifest": "docs/context/LANE-CACHE.json",
-    "r6WarmHitRates": "tests 12/12 HIT (100%) and screenshots 2/2 HIT (100%) post-warm; warm-up misses 9 test + 2 screenshot recorded separately in .cache/lane-cache-log.jsonl; real keys in .cache/hit-rate-<lane>.json; manifest docs/context/LANE-CACHE.json lanes A-G"
+    "r6WarmHitRates": "tests 12/12 HIT (100%) and screenshots 2/2 HIT (100%) post-warm; warm-up misses 9 test + 2 screenshot recorded separately in .cache/lane-cache-log.jsonl; real keys in .cache/hit-rate-<lane>.json; manifest docs/context/LANE-CACHE.json lanes A-G",
+    "r7SyntheticReview": "tests/fixtures/live-proof/windows-synthetic.zip (synthetic only; closes no row)"
   },
   "laneCache": {
     "manifest": "docs/context/LANE-CACHE.json",

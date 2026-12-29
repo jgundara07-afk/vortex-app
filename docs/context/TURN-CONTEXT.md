@@ -76,7 +76,7 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 - Screens: `Slice2App.tsx`, `src/v14/v14Questions.ts`, `V14SpecificsDetails.tsx`, `v14Readback.tsx`, `v14Clarity.tsx`, `v14Plan.ts`, `V14Iteration.tsx`, `DirectionStudioPanel.tsx`, `BuildFlow.tsx`, `Slice4Flow.tsx`.
 - Compiler/library: `src/compiler/index.ts`, `directions.ts`, `src/designLibrary/slice3References.ts`, `slice4Palettes.ts`, `slice5Directions.ts`, `slice6Library.ts`, `src/v13/core.ts`.
 - Routes: `/?screen=<home|idea|question|readback|clarity|look|plan|iteration|build|delta>&demo=1&idea=...` (see JSON `repoMap.screenshotRoutes`).
-- Tests: focused `npx vitest run tests/<file>.test.ts` (~1s); full `npx vitest run` **83 files / 651 tests** (~90s R6); `npm run typecheck` (~4s); `npm run lint` (~10s); `npm run build` (~10s). Browser: `npm run check:contrast` exit 0 (~30s, both audits), all-engine `npm run test:e2e` 24/24 exit 0 (~3.0m; Chromium, Firefox, WebKit), fonts bundled locally; `npm run proof:a01` real Electron headless window.
+- Tests: focused `npx vitest run tests/<file>.test.ts` (~1s); full `npx vitest run` **85 files / 661 tests** (~90s R6); `npm run typecheck` (~4s); `npm run lint` (~10s); `npm run build` (~10s). Browser: `npm run check:contrast` exit 0 (~30s, both audits), all-engine `npm run test:e2e` 24/24 exit 0 (~3.0m; Chromium, Firefox, WebKit), fonts bundled locally; `npm run proof:a01` real Electron headless window.
 - Oracles: slice3 38/38, slice4 31/31, slice5 23/23, slice6 20/20; blind 200/200; manifest 728 raw / 679/679 / refs 200/200; pixel 72/72; R4 screenshots 12/12. Run through `incremental-oracle.mjs` for cache/scope; measurements in R5 receipt.
 
 ## Evidence index
@@ -95,4 +95,6 @@ Cache root: `.cache/` (untracked; `VORTEX_CACHE_DIR` overrides). Keys, invalidat
 3. Restate active rows, denominators, files, tests, screenshots, unknowns and stop condition only.
 4. If a field is stale, fix the packet in the same row commit and name the stale field.
 
-- R7 docs truth: REPORT-V14.md and V14-ACCEPTANCE.md agree on 11 PASS / 5 PARTIAL / 0 FAIL, 83 files / 651 tests, full e2e 24/24; guard tests/v14-report-truth.test.ts; vault hash in TURN-CONTEXT.json vaultHead.
+- R7 docs truth: REPORT-V14.md and V14-ACCEPTANCE.md agree on 11 PASS / 5 PARTIAL / 0 FAIL, 85 files / 661 tests, full e2e 24/24; guard tests/v14-report-truth.test.ts; vault hash in TURN-CONTEXT.json vaultHead.
+
+- R7 live proof reviewer: `scripts/review-windows-live-proof.mjs --zip <zip>` + `docs/v14/LIVE-PROOF-REVIEW.md`; synthetic fixture `tests/fixtures/live-proof/windows-synthetic.zip`; tests/review-windows-live-proof.test.ts; A02/A09/A10/A12/A13 stay PARTIAL until real zip gives CLOSED.

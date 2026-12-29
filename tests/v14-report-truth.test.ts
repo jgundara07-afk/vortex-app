@@ -40,14 +40,14 @@ describe('R7 report and acceptance truth guard', () => {
   it('agrees on the current tally, test count and full e2e result', () => {
     expect(report).toContain('11 PASS / 5 PARTIAL / 0 FAIL across 16 rows');
     expect(report).toContain('11/16 = 68.75%');
-    expect(report).toContain('83 files / 651 tests');
+    expect(report).toContain('85 files / 661 tests');
     expect(report).toContain('24/24 passed');
     expect(report).toContain('exit 0');
     expect(report).toContain('Chromium 8/8, Firefox 8/8, WebKit 8/8');
     expect(report).toContain('0 complete / 7 PARTIAL');
     expect(acceptance).toContain('**16 total — 11 PASS');
     expect(acceptance).toContain('5 PARTIAL (A02, A09, A10, A12, A13), 0 FAIL');
-    expect(acceptance).toContain('83 files / 651 tests');
+    expect(acceptance).toContain('85 files / 661 tests');
     expect(acceptance).toContain('24/24 passed');
     expect(acceptance).toContain('Chromium 8/8, Firefox 8/8, WebKit 8/8');
     expect(acceptance).toContain('0 complete / 7 PARTIAL');

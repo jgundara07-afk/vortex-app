@@ -1,0 +1,5 @@
+COMMAND: npm.cmd run desktop:dist:win
+CWD: C:\work\fresh-clone
+EXIT: 0
+
+Built release\Vortex-Setup-14.0.0.exe

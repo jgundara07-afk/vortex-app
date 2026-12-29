@@ -1,0 +1,5 @@
+COMMAND: opencode.cmd --version
+CWD: C:\work\vortex-app
+EXIT: 0
+
+1.2.3

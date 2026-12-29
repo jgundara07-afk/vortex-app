@@ -1,0 +1,5 @@
+COMMAND: node bin\vortex.mjs doctor
+CWD: C:\work\fresh-clone
+EXIT: 0
+
+Vortex doctor: Windows x64, Node 22.18, adapters found.

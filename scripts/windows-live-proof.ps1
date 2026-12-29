@@ -103,6 +103,13 @@ Write-Host "If OpenCode is not installed, record the host error in logs\a02-host
 Pause-Step "After the live host slash opened the app prefilled, save screenshots\A02-host-slash.png, then finish or cancel the window"
 if (Test-Path (Join-Path $Shots "A02-host-slash.png")) { Add-Result "A02-host-slash" "CAPTURED" "A02-host-slash.png exists" } else { Add-Result "A02-host-slash" "MISSING" "Save screenshots\A02-host-slash.png and write the host name in logs\a02-host.txt" }
 if (Test-Path (Join-Path $Fixture ".vortex\VORTEX-PROMPT.md")) { Add-Result "A02-artifact" "OK" "fixture-project\.vortex\VORTEX-PROMPT.md exists" } else { Add-Result "A02-artifact" "MISSING" "No fixture-project\.vortex\VORTEX-PROMPT.md yet" }
+$hostNote = Read-Host "Type the host and slash that worked (for example: opencode /vortex). Leave blank if it failed"
+if (-not [string]::IsNullOrWhiteSpace($hostNote)) {
+  "host/slash: $hostNote" | Set-Content -Path (Join-Path $Logs "a02-launch.txt") -Encoding UTF8
+  Add-Result "A02-launch" "OK" "Host and slash recorded in logs\a02-launch.txt"
+} else {
+  Add-Result "A02-launch" "MISSING" "No host/slash note; A02 stays PARTIAL until logs\a02-launch.txt is written"
+}
 
 # ---------- A09 + A10 live OpenCode turn and loop ----------
 Write-Host ""
@@ -115,6 +122,13 @@ Write-Host "During the run capture A10 live loop as screenshots\A10-live-loop.pn
 Pause-Step "After the live OpenCode turn, checkpoint screenshot, Send back / SENT.md and A10 live-loop capture are done"
 if (Test-Path (Join-Path $Shots "A09-checkpoint.png")) { Add-Result "A09-checkpoint" "CAPTURED" "A09-checkpoint.png exists" } else { Add-Result "A09-checkpoint" "MISSING" "Save the real checkpoint as screenshots\A09-checkpoint.png" }
 if (Test-Path (Join-Path $Shots "A10-live-loop.png")) { Add-Result "A10-live-loop" "CAPTURED" "A10-live-loop.png exists" } else { Add-Result "A10-live-loop" "MISSING" "Save the live loop or blocked state of the installed build; A10 stays PARTIAL" }
+$loopNote = Read-Host "Type what the live loop showed: stage labels, percentage boxes, auto/manual, blocked/decision. Leave blank if no live loop view"
+if (-not [string]::IsNullOrWhiteSpace($loopNote)) {
+  "A10 observed: $loopNote" | Set-Content -Path (Join-Path $Logs "a10-loop.txt") -Encoding UTF8
+  Add-Result "A10-loop" "OK" "Observed loop text recorded in logs\a10-loop.txt"
+} else {
+  Add-Result "A10-loop" "MISSING" "No A10 live-loop note; A10 stays PARTIAL until logs\a10-loop.txt is written"
+}
 $sent = Join-Path $Fixture ".vortex\SENT.md"
 if (Test-Path $sent) {
   Copy-Item -Force $sent (Join-Path $Logs "A09-SENT.md")

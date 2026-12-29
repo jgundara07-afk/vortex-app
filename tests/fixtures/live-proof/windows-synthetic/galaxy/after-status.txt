@@ -1,0 +1,5 @@
+COMMAND: git -C C:\work\galaxy status --short
+CWD: C:\work\vortex-app
+EXIT: 0
+ M src/pages/Listen.tsx
+?? src/features/libraryMeta.ts

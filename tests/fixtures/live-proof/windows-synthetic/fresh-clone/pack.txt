@@ -1,0 +1,5 @@
+COMMAND: npm.cmd pack
+CWD: C:\work\fresh-clone
+EXIT: 0
+
+vortex-14.0.0.tgz

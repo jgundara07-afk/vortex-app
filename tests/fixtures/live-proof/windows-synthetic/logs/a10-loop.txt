@@ -1,0 +1,1 @@
+A10 observed: Lead orchestrator; Stage checks 7/10 verified, 3/10 open; auto mode; checkpoint paused; manual waits for approval; blocked on decision copy visible.

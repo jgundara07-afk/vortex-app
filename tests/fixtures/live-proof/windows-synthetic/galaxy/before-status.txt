@@ -1,0 +1,4 @@
+COMMAND: git -C C:\work\galaxy status --short
+CWD: C:\work\vortex-app
+EXIT: 0
+
