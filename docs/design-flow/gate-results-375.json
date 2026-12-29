@@ -1,13 +1,16 @@
 {
   "size": "375",
-  "tookSeconds": 61,
+  "tookSeconds": 66,
   "shots": [
     "design-flow-375-home.png",
     "design-flow-375-look-open.png",
     "design-flow-375-p3-preview-end.png",
     "design-flow-375-p3-change.png",
+    "design-flow-375-p3-change-why.png",
     "design-flow-375-p3-other-sets.png",
+    "design-flow-375-p3-other-sets-why.png",
     "design-flow-375-software-browse.png",
+    "design-flow-375-p3-browse-why.png",
     "design-flow-375-worlds-rights.png",
     "design-flow-375-aesthetic-lightbox.png",
     "design-flow-375-look-worlds.png",
@@ -60,9 +63,19 @@
       "detail": "controls covering text/buttons/swatches=0; Previews button position=static; floating overlays=none"
     },
     {
+      "row": "DF-P3-CHANGE-WHYS-375",
+      "ok": true,
+      "detail": "Change one part software whys: 4 cards, 4 unique, shared 5-word phrases=0, missing visible trait=0; sample: \"Deezer uses a dark streaming home with a playlist shelf beside a persi...\" | \"Audius arranges a dark discovery feed of trending tracks above a fixed...\" | \"Apple Music sets a clean editorial music page with album cards, a simp...\""
+    },
+    {
       "row": "DF-P3-PREVIEW-375",
       "ok": true,
       "detail": "Galaxy preview reads as music library (Galaxy Library, Evening Tide, Now playing)=true; supplement change moves preview image=true; change tabs=13; big swatches=5; motion updates preview=true (calm-fade->calm-fade); layout updates preview structure=true (default->layouts:split-calendar); material updates preview=true (default->materials:flat-matte)"
+    },
+    {
+      "row": "DF-P3-OTHER-WHYS-375",
+      "ok": true,
+      "detail": "See other sets whys: 3 cards, 3 unique, shared 5-word phrases=0, missing visible trait=0"
     },
     {
       "row": "DF-P3-OTHER-SETS-375",
@@ -77,7 +90,12 @@
     {
       "row": "DF-SOFTWARE-MAIN-375",
       "ok": true,
-      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true"
+      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true"
+    },
+    {
+      "row": "DF-P3-WHY-UNIQUE-375",
+      "ok": true,
+      "detail": "Browse more DOM why uniqueness: software 70/70 unique, shared5=0, noTrait=0; supplements 12/12, shared5=0, noTrait=0; motion 9/9, shared5=0, noTrait=0"
     },
     {
       "row": "DF-SOFTWARE-BROWSE-375",
@@ -127,7 +145,7 @@
     {
       "row": "DF-MOTION-MOVES-375",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990339, 0, 0, 0.990339, 0, 4.86361) -> matrix(1.02308, 0, 0, 1.02308, 0, -3.48499)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(1.00587, 0, 0, 1.00587, 0, 0.903919) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41626)"
     },
     {
       "row": "DF-MOTION-PAUSE-375",
@@ -202,7 +220,7 @@
     {
       "row": "DF-COLORS-SWAP-375",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDAFA8 -> #BDAFA8/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDBCA8 -> #BDBCA8/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-375",
@@ -312,12 +330,12 @@
     {
       "row": "DF-SCREEN-HASHES-375",
       "ok": true,
-      "detail": "40 screenshots, 40 distinct hashes"
+      "detail": "43 screenshots, 43 distinct hashes"
     },
     {
       "row": "DF-TIME-375",
       "ok": true,
-      "detail": "beginner walk took 61s (limit 300s)"
+      "detail": "beginner walk took 66s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-375",

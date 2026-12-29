@@ -61,8 +61,8 @@
     "fineTuneCategories": 9,
     "customTemplates": "unlimited; saved in localStorage and re-applicable in the same flow",
     "gateRows": {
-      "total": 114,
-      "pass": 114,
+      "total": 120,
+      "pass": 120,
       "fail": 0
     },
     "secondPacket": {
@@ -83,14 +83,15 @@
       "placeholders": "3 sourcing slots, countsAsReal=false, never counted in references or quality-gated totals"
     },
     "thirdPacket": {
-      "gateRows": "114/114",
-      "verifierRows": "59/59 (gate reuse tagged gate reuse)",
-      "screenshots": "100-shot manifest, all distinct hashes",
-      "recommendedWalk": "accept Use this set in 616ms simulated; first viewport 268 visible words (1440), 115 (375)",
-      "fromScratchWalk": "18.0s simulated across colours + 12 axes, preview moved on all 10 tracked attributes, template lifecycle 1->2->1, reached plan/provider/folder/build start",
+      "gateRows": "120/120",
+      "verifierRows": "60/60 (gate reuse tagged gate reuse)",
+      "screenshots": "106-shot manifest, all distinct hashes; includes readable why views for Change one part, See other sets and Browse more at both widths",
+      "recommendedWalk": "accept Use this set in 704ms simulated; first viewport 281 visible words (1440), 115 (375)",
+      "fromScratchWalk": "17.7s simulated across colours + 12 axes, preview moved on all 10 tracked attributes, template lifecycle 1->2->1, reached plan/provider/folder/build start",
       "wordCountLimit": "DOM visible-text intersection, whitespace tokens; excludes alt text, aria-labels, clipped text and pseudo-elements; prior-packet first-viewport words not measured with this harness",
       "samples": "lint 27/27 each x4",
-      "mutationProbes": "15 third-packet probes caught plus 8 software-amendment probes",
+      "mutationProbes": "15 prior third-packet probes + 5 why-line probes (shared 5-word phrase, swapped-name template, missing concrete trait across supplement/type lanes) + 8 software-amendment probes",
+      "whyLines": "card-specific for 71 software cards, 12 supplements, 9 motion cards and 239 fine-tune options; 0 shared 5-word phrases per lane, 0 swapped-name templates, 0 missing concrete traits",
       "partial": "custom aesthetic save/reuse/duplicate/rename/delete exists in DirectionStudioPanel but was not driven inside the DesignFlow walk; custom colour template was saved, reused, renamed, duplicated and deleted in the walk"
     }
   }

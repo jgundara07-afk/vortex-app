@@ -1,17 +1,20 @@
 # Design flow gate results (local preview, synthetic beginner)
 
-Run: 2026-12-29T21:48:50.320Z
-Rows: 114, passed: 114, failed: 0
+Run: 2026-12-29T22:10:18.276Z
+Rows: 120, passed: 120, failed: 0
 
 | Row | 1440x900 | 375x812 | Evidence |
 | --- | --- | --- | --- |
 | DF-QUESTIONS-1440 | PASS | PASS | all 10 questions in order: 1=idea "What do you want to build?"; 2=who "Who is it for?"; 3=features "What are the main things it should do?"; 4=look "What should it look and feel like?"; 5=success "What would make this successful?"; 6=not "What should this absolutely not be?"; 7=skill "How technical are you?"; 8=time "How much time do you want to spend building?"; 9=name "What would you like the name to be?"; 10=specifics "Anything else specific to add?" |
 | DF-P3-FIRST-VIEW-1440 | PASS | PASS | recommended set "Calm Evening Library"; why=175 chars; primary "Use this set" visible=true h=58.09375px weight=700 font=18px; secondaries=change-one-part:44px see-other-sets:44px path-scratch:44px; equal cards at open=0+0; parts=7/7; clipped=none; preview in view=true (preview left 819 vs hero right 795); images=3/3 / 375: recommended set "Calm Evening Library"; why=175 chars; primary "Use this set" visible=true h=56.640625px weight=700 font=17px; secondaries=change-one-part:44px see-other-sets:44px path-scratch:44px; equal cards at open=0+0; parts=7/7; clipped=none; preview in view=true (preview left 33 vs hero right 342); images=3/3 |
 | DF-P3-PHONE-NO-OVERLAP-1440 | PASS | PASS | controls covering text/buttons/swatches=0; Previews button position=fixed; floating overlays=none / 375: controls covering text/buttons/swatches=0; Previews button position=static; floating overlays=none |
+| DF-P3-CHANGE-WHYS-1440 | PASS | PASS | Change one part software whys: 4 cards, 4 unique, shared 5-word phrases=0, missing visible trait=0; sample: "Deezer uses a dark streaming home with a playlist shelf beside a persi..." / "Audius arranges a dark discovery feed of trending tracks above a fixed..." / "Apple Music sets a clean editorial music page with album cards, a simp..." |
 | DF-P3-PREVIEW-1440 | PASS | PASS | Galaxy preview reads as music library (Galaxy Library, Evening Tide, Now playing)=true; supplement change moves preview image=true; change tabs=13; big swatches=5; motion updates preview=true (calm-fade->calm-fade); layout updates preview structure=true (default->layouts:split-calendar); material updates preview=true (default->materials:flat-matte) |
+| DF-P3-OTHER-WHYS-1440 | PASS | PASS | See other sets whys: 3 cards, 3 unique, shared 5-word phrases=0, missing visible trait=0 |
 | DF-P3-OTHER-SETS-1440 | PASS | PASS | 3 complete alternative sets with 6 loaded images: Audius web page with Starlit Landscape / Apple Music web page with Soft Silver Portrait / SoundCloud web page with Gilded Bookbinding |
 | DF-P3-OPENING-NO-EQUAL-GRID-1440 | PASS | PASS | opening equal software cards=0; after See other sets=6 software cards and 12 supplements available |
-| DF-SOFTWARE-MAIN-1440 | PASS | PASS | software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why="You mentioned "music". Deezer is a music library screen, so this one shows how layout with player placement can work for your product."; meta="Deezer. music library. Inspiration only."; standard width=true |
+| DF-SOFTWARE-MAIN-1440 | PASS | PASS | software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why="Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists."; meta="Deezer. music library. Inspiration only."; standard width=true |
+| DF-P3-WHY-UNIQUE-1440 | PASS | PASS | Browse more DOM why uniqueness: software 70/70 unique, shared5=0, noTrait=0; supplements 12/12, shared5=0, noTrait=0; motion 9/9, shared5=0, noTrait=0 |
 | DF-SOFTWARE-BROWSE-1440 | PASS | PASS | search music=8; shape booking=7; company Apple Music=software:apple-music; selected SoundCloud main then Audius accent role=accent; rejected BandLab shown=true; full set after one reject: 70 (63 wide + 7 narrow labelled=true); inventory="All 71 recovered software references: 64 wide at 1200px and up, 7 narrow below the standard" |
 | DF-IMAGES-1440 | PASS | PASS | 18/18 software and supplement cards load a real image (natural size > 0, not broken) |
 | DF-WORLDS-1440 | PASS | PASS | 18 distinct cards shown |
@@ -21,7 +24,7 @@ Rows: 114, passed: 114, failed: 0
 | DF-LIGHTBOX-1440 | PASS | PASS | lightbox shows adapted traits, never-copy traits, rights and source |
 | DF-REJECT-1440 | PASS | PASS | rejected trait from world:starlit-landscape; rejected list shown |
 | DF-MOTION-DEFAULT-1440 | PASS | PASS | new idea starts on calm fade (shelf: Chosen, snappy says Choose; stage playing: true) |
-| DF-MOTION-MOVES-1440 | PASS | PASS | snappy spring animates 3 tracks; transform changes matrix(0.990366, 0, 0, 0.990366, 0, 4.85679) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41631) / 375: snappy spring animates 3 tracks; transform changes matrix(0.990339, 0, 0, 0.990339, 0, 4.86361) -> matrix(1.02308, 0, 0, 1.02308, 0, -3.48499) |
+| DF-MOTION-MOVES-1440 | PASS | PASS | snappy spring animates 3 tracks; transform changes matrix(1.00587, 0, 0, 1.00587, 0, 0.902189) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41591) / 375: snappy spring animates 3 tracks; transform changes matrix(1.00587, 0, 0, 1.00587, 0, 0.903919) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41626) |
 | DF-MOTION-PAUSE-1440 | PASS | PASS | pause holds the stage ({"anims":["paused","paused","paused"],"paused":""}) |
 | DF-MOTION-COMPARE-1440 | PASS | PASS | compare shows 2 motion stages on identical rows |
 | DF-MOTION-REDUCED-1440 | PASS | PASS | reduced motion removes all animation (stage 0, preview 0) |
@@ -36,7 +39,7 @@ Rows: 114, passed: 114, failed: 0
 | DF-COLORS-LOCK-REGEN-1440 | PASS | PASS | locked accent stayed #E0A23C; unlocked support regenerated (#7B8AAB) |
 | DF-COLORS-RANDOM-1440 | PASS | PASS | surprise harmony keeps locked accent #E0A23C |
 | DF-COLORS-SLIDER-1440 | PASS | PASS | hue slider changes accent #E0A23C -> #3C8EE0 |
-| DF-COLORS-SWAP-1440 | PASS | PASS | swap accent<->support keeps both colours (#3C8EE0/#AAA8BD -> #AAA8BD/#3C8EE0) / 375: swap accent<->support keeps both colours (#3C8EE0/#BDAFA8 -> #BDAFA8/#3C8EE0) |
+| DF-COLORS-SWAP-1440 | PASS | PASS | swap accent<->support keeps both colours (#3C8EE0/#AABDA8 -> #AABDA8/#3C8EE0) / 375: swap accent<->support keeps both colours (#3C8EE0/#BDBCA8 -> #BDBCA8/#3C8EE0) |
 | DF-COLORS-DESCRIBE-1440 | PASS | PASS | described words give a full scheme (ground #FAF8F2, accent #0E7490) |
 | DF-COLORS-EXTRACT-1440 | PASS | PASS | extract uses recorded real image pixels and says so |
 | DF-COLORS-SEARCH-1440 | PASS | PASS | palette repository search returned 11 full schemes and applied one |
@@ -58,8 +61,8 @@ Rows: 114, passed: 114, failed: 0
 | DF-LIBRARY-CLEAN-1440 | PASS | PASS | Exact numbers drawer=true; dot separators in palettes panel=0; count text="100 shown"; internal words=none |
 | DF-LIBRARY-PALETTE-1440 | PASS | PASS | old palettes link lands on the library's own Palettes tab=palettes; palettes tab=true; shared flow selector absent in library=true; palette maker=true; saved schemes block wired=true |
 | DF-LIBRARY-ALIAS-1440 | PASS | PASS | old colors alias opens Palettes tab instead of a dead link (palettes) |
-| DF-SCREEN-HASHES-1440 | PASS | PASS | 38 screenshots, 38 distinct hashes / 375: 40 screenshots, 40 distinct hashes |
-| DF-TIME-1440 | PASS | PASS | beginner walk took 59s (limit 300s) / 375: beginner walk took 61s (limit 300s) |
+| DF-SCREEN-HASHES-1440 | PASS | PASS | 41 screenshots, 41 distinct hashes / 375: 43 screenshots, 43 distinct hashes |
+| DF-TIME-1440 | PASS | PASS | beginner walk took 74s (limit 300s) / 375: beginner walk took 66s (limit 300s) |
 | DF-ERRORS-1440 | PASS | PASS | console and page errors: none |
 | GATE6-PIXELS | n/a | n/a | rendered pixels in the live preview: Calm evenings ink-ground 14.08:1; Evening mix on-accent 8.45:1; Play on-accent 8.45:1;  accent-ground 7.06:1; Evening Tide ink-surface 13.78:1; Now playing soft-surface 10.38:1; Slow Orbit ink-surface 13.78:1; 03:10 soft-surface 10.38:1; Quiet Signal ink-surface 13.78:1; 04:10 soft-surface 10.38:1 |
 | CONTACT-SHEET | n/a | n/a | worlds-1440.png and worlds-375.png show 18 real images with no titles |

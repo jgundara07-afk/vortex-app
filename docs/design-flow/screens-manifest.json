@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-29T21:50:24.651Z",
-  "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+  "generatedAt": "2026-12-29T22:11:40.412Z",
+  "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
   "fixture": "a private galaxy music library for calm evenings",
-  "total": 100,
+  "total": 106,
   "rows": [
     "Supplement picking, lightbox and reject",
     "Amendment row 7 plan, provider, folder and build reachable",
@@ -32,9 +32,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "supplement lightbox open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:02.360Z",
-      "sha256": "e6246780a783d75b0ef7e207b53c2564952ad68b5528afc9a415677d1b8e2701",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:17.526Z",
+      "sha256": "6b3dadfac33fa6a2188925d6b278f3f21fb0bbf7d02550d30a689e024f5d5ede",
       "requirementRow": "Supplement picking, lightbox and reject"
     },
     {
@@ -43,8 +43,8 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "build screen",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:39.776Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:02.035Z",
       "sha256": "79c6d00eda88d3cecd24489ce6fb9085e13ba4f498966f4d1f35aedd297fc9e9",
       "requirementRow": "Amendment row 7 plan, provider, folder and build reachable"
     },
@@ -54,9 +54,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:30.085Z",
-      "sha256": "71f00b6e9ddfb64b68231682250d61c037ff420756320b3771dcc2338a5bb569",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:51.128Z",
+      "sha256": "cb8ec10405e218261263484b96404f3817add5adc21a9ac3d65c09fd89db9ab6",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -65,9 +65,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:30.622Z",
-      "sha256": "cbb5a922d0e6b17070ada28111f5532c01c685a00ec20524ab20091b0119c08b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:51.740Z",
+      "sha256": "242e1012d1569ada51d12b691e98e0b3ce3fd0bc6af4a9bffe010703e9ee0a6b",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -76,9 +76,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:29.539Z",
-      "sha256": "a667a5ea57a25dc86b06740ad678eb6c624edd0b1506c8e36f36160eca3a955a",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:50.471Z",
+      "sha256": "c86121e3907ccb1149f0b4a7488603ea836705630c701f05c0ad2d64957042ef",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -87,9 +87,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:31.155Z",
-      "sha256": "03186d80068edbc95b7c77041441647ad874cbcd2b96a6bb623166b37eb70bbf",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:52.348Z",
+      "sha256": "42c223385aac1027a29cace975aa2cc69a0a434a61e26ec11dd8f7924b7ccae8",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -98,9 +98,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:29.013Z",
-      "sha256": "0e359bbc2acf061c8705c302341258ac79c5a4b0069767d5b1b3c885942023a8",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:49.908Z",
+      "sha256": "be04fb32aa56887bdb8052986ffffc6063050a00ce6f2811b2f4b0211f59f154",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -109,9 +109,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:21.988Z",
-      "sha256": "41668f1f3fae909467d9aa12f96c47aaa47fef1f92eec14c65ed01f8e9a6eac7",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:42.966Z",
+      "sha256": "c56aa614564bb12ea471fbc7ce480dd9dce749faf941627454df0fee53548e24",
       "requirementRow": "Recommended template and five colour selector"
     },
     {
@@ -120,7 +120,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:41:12.179Z",
       "sha256": "3f3536662026426a2a61611580fd1ffc8b98673a71c7588f7a32a0fb3ca289fb",
       "requirementRow": "Row 3 phone five colours and preview"
@@ -131,9 +131,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:09.757Z",
-      "sha256": "586c5a2627529fd1e562e94e675a7de1671f72ca7fa404214b8c4954d3d514d4",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:29.137Z",
+      "sha256": "aa51ad51c0e881dd9671efe10173f3f679df00b0d61eaa597acc3f4959e68217",
       "requirementRow": "Row 4 recommended five colours"
     },
     {
@@ -142,9 +142,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:17.409Z",
-      "sha256": "34c056dbcee4de292ca90a072f36a93017c6489f7ac30a0a17f01291659c5a0d",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:38.203Z",
+      "sha256": "dcd22e026014c2bbe8012a5215514be13e690d33a26c000fee2d56109b718510",
       "requirementRow": "Row 4 recommended five colours"
     },
     {
@@ -153,7 +153,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:26:40.444Z",
       "sha256": "00856be521adc729ffb5ea87616708c76c8edfc988f20ed0deeea08bf0c411b7",
       "requirementRow": "Recommended template and five colour selector"
@@ -164,9 +164,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:25.979Z",
-      "sha256": "f1e69592fceec061d9ea685619b04d707c38f7a8d1984daa37cbd533aea5033e",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:46.915Z",
+      "sha256": "a5eada69ddcae6df6b6c2a9e620739b96d6fe205ece7b60c194824d6ff7c51a1",
       "requirementRow": "Recommended template and five colour selector"
     },
     {
@@ -175,9 +175,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:33.280Z",
-      "sha256": "32e5451d24b1b50556bd242231a0eb4e0b375068ab4348dff3c80d6b86ebbfe5",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:55.002Z",
+      "sha256": "188a19dcb3bd8e352e368020c18dd131acd80891760f42b115808920d4d4ff61",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -186,9 +186,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:33.991Z",
-      "sha256": "ead53c117808e6685ae42fc48be950d2783b9d7b2c65d437d830e3c5c185725c",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:55.753Z",
+      "sha256": "154fbfd65b98b33586beaca83b3b911d1de51e2ae23609a50fcd74bb115f16d5",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -197,8 +197,8 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:46:44.642Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:07:53.105Z",
       "sha256": "37d47d66eed0685ee872d12e4db60b875bb363a439b24185712dd664b1daf081",
       "requirementRow": "Section 8 required state"
     },
@@ -208,9 +208,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:28.492Z",
-      "sha256": "eaef8e662fea80e2e7ae67194eb9c46157039bd16aeb0faa24c1a65c7113239b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:49.371Z",
+      "sha256": "9c63d9d5148a6be70df060fb2ca46f05729f515b3d8d3bc14041c52e1ed6cea5",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -219,7 +219,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:11:11.381Z",
       "sha256": "8f1a3d7d7b157201d89804ec133b408eed82c9b18d3d9ff46e06995c5454a931",
       "requirementRow": "Row 6 library Palettes tab cleanup"
@@ -230,8 +230,8 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "library Palettes tab",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:41.027Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:03.561Z",
       "sha256": "372633199964e55a60bf54e417349adaa168b64bd10b89fd4853742f95d32a69",
       "requirementRow": "Row 6 library Palettes tab cleanup"
     },
@@ -241,7 +241,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "library Palettes tab",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:26:58.947Z",
       "sha256": "c29b00305e2eaf0177efa459bbb4fcf65d41dba7fb09df36a47f4738b9e51ab6",
       "requirementRow": "Row 6 library Palettes tab cleanup"
@@ -252,9 +252,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "opening: one recommended set selected, Use this set visible, preview beside/under it",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:46:49.095Z",
-      "sha256": "c721f785f0243bde4eaf05a007f1f4e0d1248a165dec471cc48b2b2ee84c48fc",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:07:58.243Z",
+      "sha256": "69662608542036820705ac3192493a8f58c17303b2c6368040630b9a96226290",
       "requirementRow": "Third row 1 recommended set first view with preview and Use this set"
     },
     {
@@ -263,9 +263,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:03.797Z",
-      "sha256": "f290f580dd212b542a2e6f6dd7d54a554b48f5022ab88180e7bb54bcccde83a2",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:21.029Z",
+      "sha256": "2ff001055b33157006b7a9705eddf36e113e440021f1e3d6922546628e63cc8b",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -274,9 +274,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:31.897Z",
-      "sha256": "662167970c2db3ee5419d185c3a8aab93286f78e2c0a417290bed808acce1e0a",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:53.516Z",
+      "sha256": "3edececbb4baf881d2613069f58e6572a9b15e29f013f4a36984daf2fb8872f3",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -285,9 +285,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:27.569Z",
-      "sha256": "73e3bbf5fa3a9caad97e1cdc8fbdb37d47405b7431e473f35d311c2c1ce39a8a",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:48.380Z",
+      "sha256": "28ba252f5b1705db91e2ea932e14fa9ee5799dfb197d2121c237391ac23bc951",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -296,9 +296,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:09.202Z",
-      "sha256": "b1b4f9243d54d0a33b9b7348807e776c52d610a3d51db2fc69fd7d1a006ca826",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:28.539Z",
+      "sha256": "ea06c911d9d72a804f257f0c713ab078997068d8042f1cda34cd80c62fcf685e",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -307,9 +307,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:05.791Z",
-      "sha256": "97e0a4ea44009ed3e40663b4f79405be2cc4cb0290654e4b2d5cebe1ca3c943a",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:23.481Z",
+      "sha256": "e9ca03424f3b6668aa67582bf466a492416a4341fffc2150b137ec08c246b756",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -318,9 +318,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:04.415Z",
-      "sha256": "32ea0c1abf13ad7553fa62f9cc382483dc403bb843fa9bafa6f7e2a8b453d526",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:21.763Z",
+      "sha256": "b55eac8cd40280aaee21dadbfabf5bdf550001536e78852c7e08858c602ce174",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -329,7 +329,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:26:36.018Z",
       "sha256": "4b47b02b94e97e1b600db59b3c72a4a0f27c6256fbd17b8ff50cc8581732a7a0",
       "requirementRow": "Section 7 motion choices"
@@ -340,9 +340,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:06.930Z",
-      "sha256": "8d5b89b096bd544595afaca323bc6f52791f60bd9e87a83297f0116880d7f12c",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:24.889Z",
+      "sha256": "f0f088ee6d0f0284110ac393f4391afe6a41d9957a190cde8477fa65098b770d",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -351,7 +351,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "opening: top ranked software main selected, supplements below",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T20:13:10.029Z",
       "sha256": "4b7359de78b6933bb777ed8cc3b1dc0f6cafbbbf4cc245ee020396d010403d5c",
       "requirementRow": "Amendment row 1 opening: software main first, then supplements"
@@ -362,10 +362,32 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "from-scratch active, no preset world or software main",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T20:13:10.654Z",
       "sha256": "be9128e11b314b4ce2c8c95d37010401cdcc8f9f42db80d41d2c947d565053fb",
       "requirementRow": "Amendment row 4 from scratch path, no preset required"
+    },
+    {
+      "file": "design-flow-1440-p3-browse-why.png",
+      "route": "/?screen=look",
+      "viewport": "1440x900",
+      "fixture": "a private galaxy music library for calm evenings",
+      "selectedState": "recommended path, software main selected",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:12.223Z",
+      "sha256": "fdeba64898b541050cd3fcba73f544af1b5caec0cbe95adf0f70fd147babe691",
+      "requirementRow": "Section 8 required state"
+    },
+    {
+      "file": "design-flow-1440-p3-change-why.png",
+      "route": "/?screen=look",
+      "viewport": "1440x900",
+      "fixture": "a private galaxy music library for calm evenings",
+      "selectedState": "Change one part open with visual choices",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:00.564Z",
+      "sha256": "70679a848d0e92782d32e22103a7bc3996abb9ea54cf2c812eb896b398b418e3",
+      "requirementRow": "Third row Change one part"
     },
     {
       "file": "design-flow-1440-p3-change.png",
@@ -373,9 +395,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "Change one part open with visual choices",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:46:50.883Z",
-      "sha256": "bfa9bfe5ad20acccdb0e719a0182b60f1673d8eecbcac9e85871bd5d0bdb7f46",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:00.075Z",
+      "sha256": "85208e66ee9c896b4baa62d98f9bb0b8cf2bdaffd1a70fc6626292696094d230",
       "requirementRow": "Third row Change one part"
     },
     {
@@ -384,10 +406,21 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "opening: one recommended set selected, Use this set visible, preview beside/under it",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T21:28:25.003Z",
       "sha256": "c013fa0abe190f3d6a5c338d2dc2cff780fa80afb012c4970d50394a2241ede9",
       "requirementRow": "Third row 1 recommended set first view with preview and Use this set"
+    },
+    {
+      "file": "design-flow-1440-p3-other-sets-why.png",
+      "route": "/?screen=look",
+      "viewport": "1440x900",
+      "fixture": "a private galaxy music library for calm evenings",
+      "selectedState": "See other sets: alternative complete sets",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:06.504Z",
+      "sha256": "b2f85a5d827a1c7d03d767ee59941e29837ba990e78a2447881a2d99ebb4427a",
+      "requirementRow": "Third row See other sets"
     },
     {
       "file": "design-flow-1440-p3-other-sets.png",
@@ -395,9 +428,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "See other sets: alternative complete sets",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:46:55.358Z",
-      "sha256": "464d3353827f4cdaee27ef33dc3a28470c7bc96be8008f0ec0fb246cea795ee5",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:05.956Z",
+      "sha256": "72fa142314b853e68e00d9a69d58d2bd5d54febc62b5e92557be7e6c6bf2b0d7",
       "requirementRow": "Third row See other sets"
     },
     {
@@ -406,9 +439,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "Galaxy music library preview end result",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:46:49.888Z",
-      "sha256": "bc6b92b7fc5bf5d26550d674f80d7cf681b941ad81cc4ca2732632788add70a3",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:07:59.066Z",
+      "sha256": "2ccad6686af98c480c70a908a995b450e75f7fe2d250c49b21e94765f89f3091",
       "requirementRow": "Third row Galaxy preview end result"
     },
     {
@@ -417,9 +450,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "Start from scratch hub with every selector",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:14.631Z",
-      "sha256": "78f1eb60d835315fc21956b946f447c754e8583e62e8520ae0c3351fc2fd76ea",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:35.296Z",
+      "sha256": "94d5c6bc044346df0600459bceb9e1c65b3f3088b26138d2a059e628d81e1d86",
       "requirementRow": "Third row Start from scratch selectors"
     },
     {
@@ -428,7 +461,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "from-scratch active, no preset world or software main",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T21:03:30.651Z",
       "sha256": "464c8f83b5c94d105626ee6be7d9a02086637929c2b46e25f8fa7ecb7472a828",
       "requirementRow": "Third row Start from scratch selectors"
@@ -439,8 +472,8 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "plan, provider and folder screen",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:39.021Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:01.260Z",
       "sha256": "c42942d8e19b37c79437b337e90388478666abc14b6b73dba6ed209479c88b3f",
       "requirementRow": "Amendment row 7 plan, provider, folder and build reachable"
     },
@@ -450,9 +483,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:38.319Z",
-      "sha256": "124a84521d75662b08bd748c9ba65e3495191cf09788e662894238ba8e3e6f1b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:00.344Z",
+      "sha256": "3e086dc943281cecc31f3dac228aa9e18f11bd8565471692afd14224b8fcbc15",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -461,9 +494,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:34.525Z",
-      "sha256": "b97a83bf91a11872a5ec6bc8ed5246af4d2e5ab215aa05b9ecd46505f8028b41",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:56.370Z",
+      "sha256": "40f14660d3e38ef7ad5bccd8c05e9d4e61a8481960051d458daa7f426d3c3192",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -472,9 +505,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:35.801Z",
-      "sha256": "9e118e177c42c958aca5a54a5d5434678b79bf35d6067d5ae40d8a59e174db13",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:57.706Z",
+      "sha256": "aa0cacbdf648ecaf96d77772ea5a53f1c0d45a8f2001f55d9721b34c7d48ffa9",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -483,9 +516,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:36.898Z",
-      "sha256": "1918627f0bef5cddfbc3692c22335f9f030ee7a9dc4d12e6538bef764dcd77a8",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:58.922Z",
+      "sha256": "a56de0d8bf2f1234af3ec1b97f09e7fe785bb3986bba4698f957038a9c6b4023",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -494,9 +527,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:36.407Z",
-      "sha256": "e3f1a9db1f3693435e221615e342e9ed02d5e635d0f2c54fdae4f079c6f8aa65",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:58.281Z",
+      "sha256": "0e6570a5ed1e317891ed59a81659f2ead150af06623f4c4ee743b348ca465ad3",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -505,9 +538,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:35.229Z",
-      "sha256": "0120cbe17072099f98f26e8e63648e7778996b35753fa0d74be681d9fcbf37ba",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:57.067Z",
+      "sha256": "856ce31f3df4d60064c5d34642cf7d4bdeb086d51510a6e0267cf9d95d58c628",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -516,9 +549,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:37.518Z",
-      "sha256": "4d0e8729880884edbfe4f1d3ad25baec3d4d7c8bef143fb9ad2745b5830caf50",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:59.526Z",
+      "sha256": "535d87cd150962e743ed1f9ae0426bf63f91b3b837a3070ae5de62157474de95",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -527,9 +560,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "browse all recovered software references, narrow labelled separately",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:46:59.300Z",
-      "sha256": "535039450f26ab15d8b9b3ac2a98c151802c654e23fe805052adb3693ddbd3ab",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:11.550Z",
+      "sha256": "afcdf6da3522ed67d0b1edc2523dcfbba23fa8b36025b825cdecc0b867e68124",
       "requirementRow": "Amendment row 2 browse and search over recovered software"
     },
     {
@@ -538,7 +571,7 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "software main, painting supplement, custom colours locked in preview",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T21:02:04.162Z",
       "sha256": "e6ebe3533cbf1409606d5cc95df248f40cd91005910fde4a23826d21ed3c15d1",
       "requirementRow": "Amendment row 3 software main plus painting supplement with custom palette"
@@ -549,9 +582,9 @@
       "viewport": "1440x900",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "software main and supplement cards with rights labels",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:01.673Z",
-      "sha256": "408bfdb03e094055ab9afd96f0420dcb7e633a19bd08be071925cb561d33ba41",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:08:15.936Z",
+      "sha256": "8ad08422ffc15f4a8eeb83e30d4774b28ba9611b71e4197dc292cdb742a19e0e",
       "requirementRow": "Amendment row 1 card labels and rights tiers"
     },
     {
@@ -560,9 +593,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "supplement lightbox open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:03.478Z",
-      "sha256": "f37cc1977c545f0d2c857c565b267f01b624b62de9369833d00e3cd5504aeb22",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:24.426Z",
+      "sha256": "b80f3ea67e3dfcb1eabde212ed151e1725f4cdb07183641af7b2cf70ca55b41b",
       "requirementRow": "Supplement picking, lightbox and reject"
     },
     {
@@ -571,8 +604,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "build screen",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:40.954Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:08.682Z",
       "sha256": "c65bd8a1a4ef0c0473ab59433720bf040cf57f4579a8a5382e45becd993ce30d",
       "requirementRow": "Amendment row 7 plan, provider, folder and build reachable"
     },
@@ -582,9 +615,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:32.714Z",
-      "sha256": "2086d63c67d65f2628c14df6361f044f4ee74d2f4523cec403ee08e1b19bb03c",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:00.014Z",
+      "sha256": "7d82524544fb5c95f85f1f7393f10a61e14779ca65173ee3cf7f4cc86c57c04c",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -593,9 +626,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:33.202Z",
-      "sha256": "ec8b04aef91f7c8fff966e6342c791ee80b809607d42c41e6da1d37976b62f9b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:00.498Z",
+      "sha256": "1f90240139821672c32dd3f43be08bf26b26fcde1d4d0fdc2b32c005f0d7837b",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -604,9 +637,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:32.232Z",
-      "sha256": "17d7fe531f98341eee656536a4beaed5c81f6b827100ab77c7f66026792aa304",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:59.530Z",
+      "sha256": "f2cba51b4e7ed2c04f4d900463fa796e8098aca84e1a57a9dcda9bea6ffce496",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -615,9 +648,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:33.702Z",
-      "sha256": "df40ce85542c683f99540da9bef92bcd556cd1673fe74d34d60e998b808f24db",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:01.005Z",
+      "sha256": "017c631dde629ec9ee5ab1e7a95583a576bae163238daa34dbe7562248ad303e",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -626,9 +659,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:31.733Z",
-      "sha256": "5d73770c3cd7847bc8dff68d42d675a5865ee3b919d6741a4efb0f9410aa2044",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:59.042Z",
+      "sha256": "04edf4d6bcaf4a74e65059030f4b4337a28fd6295cdbcb7c259985bda3c824b0",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -637,9 +670,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:24.821Z",
-      "sha256": "70f5b84d5c0209815d1be4f1ab3c8bd7068e823fababe2b5a84f9e8b80d2c1aa",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:50.566Z",
+      "sha256": "67868706e086f003445bb76bc077334677ff21db3bb0bde5fa65d9a13783f1c5",
       "requirementRow": "Recommended template and five colour selector"
     },
     {
@@ -648,7 +681,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:41:14.540Z",
       "sha256": "aa526bf77e04949308a7682432f102178a819b025299d9184d374d899e76b082",
       "requirementRow": "Row 3 phone five colours and preview"
@@ -659,9 +692,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:12.534Z",
-      "sha256": "f42faffb17ffdc5dbe689c059af08a2e59914ef43574b5b25c4d473ef56d5a5a",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:35.148Z",
+      "sha256": "c420467ec995f38b82fa805445d5c8dcc7ae62c0c075aeae0b5bc60e770c264c",
       "requirementRow": "Row 3 phone five colours and preview"
     },
     {
@@ -670,7 +703,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:41:14.200Z",
       "sha256": "d2515fb3af59f6cc876fb0f38ade5a2c1de20aced2e8ca3cef9664409e8a19e9",
       "requirementRow": "Row 3 phone five colours and preview"
@@ -681,9 +714,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:11.984Z",
-      "sha256": "5dba447c671e953fbadd6c22c6a4816c6d588892c61048cd826fdd09527d92db",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:34.563Z",
+      "sha256": "7a3732583885823d4826cbd64baae2f89adaef71b6e7a2e13868f76473dba516",
       "requirementRow": "Row 4 recommended five colours"
     },
     {
@@ -692,9 +725,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:20.552Z",
-      "sha256": "2579e67bec903190c8e5c34793f577c69997c33dba5bc9aa2ab47e8164a79896",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:44.525Z",
+      "sha256": "ce2e9d910985d59e282e09ebc41c4b047f9672db253cfe58d42139fc7123b3df",
       "requirementRow": "Row 4 recommended five colours"
     },
     {
@@ -703,7 +736,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:27:12.426Z",
       "sha256": "1a310e4797c6d67d30715445afd70591bdbef19eec658fa57e482c55eaef3d43",
       "requirementRow": "Recommended template and five colour selector"
@@ -714,9 +747,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:28.647Z",
-      "sha256": "8a57ad0da032d8e4f84833e9633b57dedb6a60765c21bf54a25f61e0ff80be64",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:55.137Z",
+      "sha256": "5ddaa3213bed94eb2415f005bdab26fdc10d130f74f6c0e5e7592ee8669da3d1",
       "requirementRow": "Recommended template and five colour selector"
     },
     {
@@ -725,9 +758,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:35.399Z",
-      "sha256": "fc804ee013b6b36761b56c81c008ba8b67d189d496e6b57c1524b435a6170bc7",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:02.963Z",
+      "sha256": "d9d50e88d60f44a116ebc2b5a731b56b89dcd5c96beedbb7fa67d96c53a1d906",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -736,9 +769,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:36.020Z",
-      "sha256": "09fc7c6ee8d943ddaa2afc2736b608451f33076969a141a099b7887dfd287ea1",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:03.565Z",
+      "sha256": "1d67df29b8b00bffda5e560fc8d0bb55fb2c477a44e308dc599778ff02007ca5",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -747,8 +780,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:43.720Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:05.853Z",
       "sha256": "e0c72a81ec9b5954197c9600d110a537d6b8c7cfdb12d63e0aae9d32d0db0122",
       "requirementRow": "Section 8 required state"
     },
@@ -758,9 +791,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:31.229Z",
-      "sha256": "1abb3cb0d491c586adae6ede974d5a872ee31bc884eb056a64f7822df680933b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:58.562Z",
+      "sha256": "15fd9a5171274c41c5b9e2ef8cc61f39387cffe706dc3607a53bf7f177c77a97",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -769,7 +802,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:11:42.279Z",
       "sha256": "32c47f242bcf895cdea15cdd9aad8c4d952b20934ca087043ce7d77291894631",
       "requirementRow": "Row 6 library Palettes tab cleanup"
@@ -780,7 +813,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "library Palettes tab",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:12:04.264Z",
       "sha256": "a93882095e33c9ee968457f6dcf14466cbfe6f2f83aecb4cd64e7e186dcd65d5",
       "requirementRow": "Row 6 library Palettes tab cleanup"
@@ -791,8 +824,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "library Palettes tab",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:42.425Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:09.965Z",
       "sha256": "998531634fd255faccaeacc4762a0e84b4b6173f9b9dc526d56652e6c8581c5a",
       "requirementRow": "Row 6 library Palettes tab cleanup"
     },
@@ -802,7 +835,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "library Palettes tab",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:12:04.166Z",
       "sha256": "ac782f989dc7d3c7879892452761089ed238a7669588eda94e5c5be9420f24f2",
       "requirementRow": "Row 6 library Palettes tab cleanup"
@@ -813,8 +846,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "opening: one recommended set selected, Use this set visible, preview beside/under it",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:49.553Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:09.750Z",
       "sha256": "6a05e0faa6544b18384fb83cae5643d1536d10c6e1a6aa18965fc7a519a940c1",
       "requirementRow": "Third row 1 recommended set first view with preview and Use this set"
     },
@@ -824,8 +857,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:05.141Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:26.778Z",
       "sha256": "8b8237f78345255edd1621cf359a776eda0e326813103081c627390809be3a14",
       "requirementRow": "Section 8 required state"
     },
@@ -835,9 +868,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:34.441Z",
-      "sha256": "a6ccd27428da25c1c0ab4fe5056cb190df2728738e0694e3596df16ef5929fab",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:01.891Z",
+      "sha256": "6c19950c8817548b9243c67da6e17ddeedf3bbee5f0207ff26cc2a4ef4d32fb7",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -846,9 +879,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:30.217Z",
-      "sha256": "a043bd758efb0702f665bed38dc886cb110c7e0470aaab74e7742bd7b2be231c",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:57.354Z",
+      "sha256": "686135966e0e82e075c6000fadc510d88af48ac4de25d46243436eb6ff4ed560",
       "requirementRow": "Amendment row 5 category substance states"
     },
     {
@@ -857,9 +890,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:11.250Z",
-      "sha256": "6d41b1b6c6d2087dca38a8707f68e021c4c7abb8a3d081246be32fa2de1986ea",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:33.816Z",
+      "sha256": "e621800014fba3a6914f99c8c9111c4d9dba74047e5b8d704d51e90fcf23bf4d",
       "requirementRow": "Row 3 mobile preview"
     },
     {
@@ -868,9 +901,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:10.534Z",
-      "sha256": "dd8e23f7bca06a486ed48790cdc5d31a89a271dc2327f24c3f8d83e2b284f341",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:33.060Z",
+      "sha256": "8f7f0f5cfcea82a42faf3937a208c42532ba27daef904768779c91376631da70",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -879,9 +912,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:07.137Z",
-      "sha256": "edbe30a5adcfc4de46ccd2c57cff6f912df3403cbd87d16a0d2cf1c6043538ab",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:28.940Z",
+      "sha256": "a8bdaa1782344b64d903b9e151c51a2b07a20a056dc3a616469221a2edf91943",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -890,9 +923,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:05.722Z",
-      "sha256": "98af236468eb0c663733cf30c6ae9dc7da27fecaf8fea6aa68a0e832befdabf3",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:27.395Z",
+      "sha256": "0fb93d62036d305ed88e11e99bf5f551ed2a26c3a10dce4675e7cca8eb9993f9",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -901,7 +934,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T19:27:06.927Z",
       "sha256": "2b614e30e8cb81eec2ff1024af929f2f532d38cd5447ac99f7c026349765da9f",
       "requirementRow": "Section 7 motion choices"
@@ -912,9 +945,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "motion selector open",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:08.174Z",
-      "sha256": "e34e14ec3425baeb68e93527b18e02efeb0b0ea72f06a684042d4e15259b6e79",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:30.509Z",
+      "sha256": "2b825a002a4f7627e9dcae82ee23ce4cd8c5c1dbd022f2a841cfcd22f609eb26",
       "requirementRow": "Section 7 motion choices"
     },
     {
@@ -923,7 +956,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "five colours open, preview visible",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T20:13:12.590Z",
       "sha256": "ef1aba1168ca53688f4fc2237aa0abaf54feada68cdef79a58e39811e1368fc2",
       "requirementRow": "Row 3 phone five colours and preview"
@@ -934,10 +967,32 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "opening: top ranked software main selected, supplements below",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T20:13:12.233Z",
       "sha256": "931ea2d9f2555235b4f92416032fe637a1dbfa2bb07123d766926dfd7621db1a",
       "requirementRow": "Amendment row 1 opening: software main first, then supplements"
+    },
+    {
+      "file": "design-flow-375-p3-browse-why.png",
+      "route": "/?screen=look",
+      "viewport": "375x812",
+      "fixture": "a private galaxy music library for calm evenings",
+      "selectedState": "recommended path, software main selected",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:20.838Z",
+      "sha256": "dd0e92225cf57b77797968155294c9b7fd27039694e54d642e6bfd7e3af5e897",
+      "requirementRow": "Section 8 required state"
+    },
+    {
+      "file": "design-flow-375-p3-change-why.png",
+      "route": "/?screen=look",
+      "viewport": "375x812",
+      "fixture": "a private galaxy music library for calm evenings",
+      "selectedState": "Change one part open with visual choices",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:11.403Z",
+      "sha256": "2e0617ebce703226178f611383faf366fe601cf4484b3f4e975b88b8ace18762",
+      "requirementRow": "Third row Change one part"
     },
     {
       "file": "design-flow-375-p3-change.png",
@@ -945,9 +1000,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "Change one part open with visual choices",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:50.941Z",
-      "sha256": "1b3c72892b3415aa65794a2cf406157b90bdfe94d83cc3351c876ecbea0331b7",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:10.941Z",
+      "sha256": "40275c98151d14e57417f27318dac76b9242ce472ba91147e7cfb424caf30560",
       "requirementRow": "Third row Change one part"
     },
     {
@@ -956,10 +1011,21 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "opening: one recommended set selected, Use this set visible, preview beside/under it",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T21:28:30.785Z",
       "sha256": "391443d10a0b73afcd3bc496eae8737825d2f5eedac98f87bdf8539caf162e66",
       "requirementRow": "Third row 1 recommended set first view with preview and Use this set"
+    },
+    {
+      "file": "design-flow-375-p3-other-sets-why.png",
+      "route": "/?screen=look",
+      "viewport": "375x812",
+      "fixture": "a private galaxy music library for calm evenings",
+      "selectedState": "See other sets: alternative complete sets",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:16.006Z",
+      "sha256": "1bd11b10ea5089e27321f54b9aa890277affbd2bc6db7695a090a91e46096070",
+      "requirementRow": "Third row See other sets"
     },
     {
       "file": "design-flow-375-p3-other-sets.png",
@@ -967,9 +1033,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "See other sets: alternative complete sets",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:56.010Z",
-      "sha256": "c5765b3e0c55b3dfadab4eb522205d31d7f301333ea62097c95cfdcd13e3c090",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:15.559Z",
+      "sha256": "40131ea1d3f96c6897664afa4d957ea234b9ba511532656342f6aaf5ae69be6d",
       "requirementRow": "Third row See other sets"
     },
     {
@@ -978,8 +1044,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "Galaxy music library preview end result",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:47:50.120Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:10.247Z",
       "sha256": "ebbaa694944df876ed937943ca0feef3eef901fc2da986b188efa92bb01d63d3",
       "requirementRow": "Third row Galaxy preview end result"
     },
@@ -989,9 +1055,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "Start from scratch hub with every selector",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:17.639Z",
-      "sha256": "46688c018eeedf0ff17740d65ff5c9ee681f7dc0eb37f8a332b38108bab29531",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:41.152Z",
+      "sha256": "2025a9f9410a43fa09df73c91d64538f79079af9cbcf5a3de12195b023e80864",
       "requirementRow": "Third row Start from scratch selectors"
     },
     {
@@ -1000,7 +1066,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "from-scratch active, no preset world or software main",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T21:04:40.491Z",
       "sha256": "77efec02741ffed7c15591851ab51df9247737a25c9cef9ba5a57bde84a97043",
       "requirementRow": "Third row Start from scratch selectors"
@@ -1011,8 +1077,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "plan, provider and folder screen",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:40.224Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:07.965Z",
       "sha256": "5c0d504753451791427fff6de2e07b5833d3b27c1f5e9173f76dd3f57bd6b311",
       "requirementRow": "Amendment row 7 plan, provider, folder and build reachable"
     },
@@ -1022,8 +1088,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:39.545Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:07.266Z",
       "sha256": "425cca41dd65ecb2e648bf754c9a3657bb3cf05e597234e1f8dccd18ee2a145b",
       "requirementRow": "Section 8 required state"
     },
@@ -1033,8 +1099,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:36.511Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:04.062Z",
       "sha256": "a409de4c4573d414e3cae7dcafe21e5316200a950cdd1b93bac9990c72155cfa",
       "requirementRow": "Section 8 required state"
     },
@@ -1044,9 +1110,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:37.571Z",
-      "sha256": "81c0179228b10d1b4adfe4d53f9fc8dcc8abf16673bba88b21b4610779bccb39",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:05.172Z",
+      "sha256": "a1a3a2a3138f02ea95f350bd45b30770d6c7dac18184ee3392559e53add9ae53",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -1055,9 +1121,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:38.481Z",
-      "sha256": "4eac6a2f1a652d18cde8786e6116b10d0f6369829b685525ec8262e73d143b86",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:06.135Z",
+      "sha256": "c78a9d08395aec54963c59863bb7e5a4bc77fa8409ff82d20aa26ebc14e9f62c",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -1066,8 +1132,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:38.027Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:05.631Z",
       "sha256": "f9f1001707137d7507ba7c1a43d80862801e51370a908713a7d1592192539077",
       "requirementRow": "Section 8 required state"
     },
@@ -1077,8 +1143,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:37.059Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:04.632Z",
       "sha256": "863a474ac5a8e12dab70ec44b9b5bad2e264605aca6442f820862b868d9d1bf3",
       "requirementRow": "Section 8 required state"
     },
@@ -1088,9 +1154,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "recommended path, software main selected",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:38.943Z",
-      "sha256": "0321ebcf296b581a649f5a11911794e16ba591fd3b17182443e4efc65b59c1ad",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:10:06.643Z",
+      "sha256": "f3925a072d64bbd7f396894bf10fc7058487c640a3b70dfc0fe2790f6733f830",
       "requirementRow": "Section 8 required state"
     },
     {
@@ -1099,9 +1165,9 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "browse all recovered software references, narrow labelled separately",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:00.229Z",
-      "sha256": "73826ccfc6ae4c3042d50e8e17aad6e4f9ce6119fdadb7e14e434e5f5b575f78",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:20.387Z",
+      "sha256": "762b03b190b728bcd3efa31fe62356df54265bd8da92c8c9693cceed2934e6c2",
       "requirementRow": "Amendment row 2 browse and search over recovered software"
     },
     {
@@ -1110,7 +1176,7 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "software main, painting supplement, custom colours locked in preview",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
       "timestamp": "2026-12-29T21:02:12.249Z",
       "sha256": "add82426a23818f8d936a3310b5a2f26c0494bca2c5f12ffec8ec2533cf55351",
       "requirementRow": "Amendment row 3 software main plus painting supplement with custom palette"
@@ -1121,8 +1187,8 @@
       "viewport": "375x812",
       "fixture": "a private galaxy music library for calm evenings",
       "selectedState": "software main and supplement cards with rights labels",
-      "commit": "cf760ab4ee075cce079bb544cbef7013e3f3912b",
-      "timestamp": "2026-12-29T21:48:02.568Z",
+      "commit": "36b265ceb6ce57c0c245b71a43bb483b724784b9",
+      "timestamp": "2026-12-29T22:09:23.539Z",
       "sha256": "5286d7779086abf404530e6ed7d0fa9e2a331398d17b9db99c7ed8909a6afd26",
       "requirementRow": "Amendment row 1 card labels and rights tiers"
     }

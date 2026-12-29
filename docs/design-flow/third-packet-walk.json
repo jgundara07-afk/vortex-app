@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-29T21:38:15.588Z",
+  "runAt": "2026-12-29T22:10:48.896Z",
   "fixture": "a private galaxy music library for calm evenings",
   "wordCountMethod": "DOM visible-text intersection, whitespace tokens containing a letter or digit. Limit: excludes image alt text, aria-labels, text clipped outside the viewport, and pseudo-element content; counts repeated visible words separately.",
   "viewports": {
@@ -15,8 +15,8 @@
         "why": "Because your prompt asks for a private music library for calm evenings, this set leads with the Deezer library layout and adds Starlit Landscape as a gentle visual supplement.",
         "primary": "Use this set",
         "primaryRect": {
-          "top": 416,
-          "bottom": 473,
+          "top": 422,
+          "bottom": 479,
           "h": 57
         },
         "previewText": "Galaxy LibraryCalm eveningsEvening mixWelcome back. Your calm evening mix is ready.Evening Tide12 tracks, 48 minPlaySilent defaultEvening TideNow playingSlow Orbit03:10Quiet Signal04:10Starlit Landscape, Calm fade",
@@ -32,8 +32,8 @@
     },
     "1440": {
       "firstViewport": {
-        "text": "Back Home Settings Pro VORTEX Idea 1 Questions What should it feel like? Undo 2 One set is already picked for your idea. Use it, change one part, or start from scratch. Review 3 Recommended set Design Live preview Desktop Phone Calm Evening Library 4 Same album, same words. Only the design changes. Plan Because your prompt asks for a private music library for calm evenings, this set leads with the Deezer library layout and adds Starlit Landscape as a gentle visual supplement. 5 Build Ready Empty Loading Error Success Before / After 6 Use this set Change one part Galaxy Library Evening mix Calm evenings Welcome back. Your calm evening mix is ready. See other sets Start from scratch Changed any part? The live preview updates at once. Nothing is locked until you lock it. Evening Tide 12 tracks, 48 min Play Main screen: You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product. Silent default Evening Tide Now playing Slow Orbit 03:10 Artistic supplement: Quiet Signal 04:10 A wide quiet night sky that gives the app room to breathe. It adds mood and texture, never layout, and it never changes your colors. Starlit Landscape, Calm fade Path Recommended Main software Deezer web page (base) Five colors Material: Supplement Starlit Landscape (base) Colors Starlit Landscape palette Motion Calm fade A calm starting palette. Switch any color, lock one, or use your own. A tactile surface on cards and panels. It changes the preview texture. Picture Watercolour night wash No changes yet from the starting look.",
-        "wordCount": 268,
+        "text": "Back Home Settings Pro VORTEX Idea 1 Questions What should it feel like? Undo 2 One set is already picked for your idea. Use it, change one part, or start from scratch. Review 3 Recommended set Design Live preview Desktop Phone Calm Evening Library 4 Same album, same words. Only the design changes. Plan Because your prompt asks for a private music library for calm evenings, this set leads with the Deezer library layout and adds Starlit Landscape as a gentle visual supplement. 5 Build Ready Empty Loading Error Success Before / After 6 Use this set Change one part Galaxy Library Evening mix Calm evenings Welcome back. Your calm evening mix is ready. See other sets Start from scratch Changed any part? The live preview updates at once. Nothing is locked until you lock it. Evening Tide 12 tracks, 48 min Play Main screen: Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists. Silent default Evening Tide Now playing Slow Orbit 03:10 Quiet Signal 04:10 Artistic supplement: A wide quiet night sky that gives the app room to breathe. It adds mood and texture, never layout, and it never changes your colors. Starlit Landscape, Calm fade Path Recommended Main software Deezer web page (base) Supplement Starlit Landscape (base) Five colors Material: Colors Starlit Landscape palette Motion Calm fade Picture Watercolour night wash A calm starting palette. Switch any color, lock one, or use your own. A tactile surface on cards and panels. It changes the preview texture. No changes yet from the starting look.",
+        "wordCount": 281,
         "elements": 74,
         "method": "Visible text nodes whose parent element box intersects the first viewport (rect top < innerHeight and bottom > 0, display not none, visibility not hidden, opacity > 0). Words split on whitespace and counted when containing a letter or digit. Hidden/clipped text, images and aria-labels are excluded; no sampling."
       },
@@ -59,12 +59,12 @@
     }
   },
   "recommended": {
-    "startedAt": "2026-12-29T21:38:15.652Z",
-    "acceptMs": 616,
+    "startedAt": "2026-12-29T22:10:48.941Z",
+    "acceptMs": 704,
     "underOneMinute": true,
     "firstViewport": {
-      "text": "Back Home Settings Pro VORTEX Idea 1 Questions What should it feel like? Undo 2 One set is already picked for your idea. Use it, change one part, or start from scratch. Review 3 Recommended set Design Live preview Desktop Phone Calm Evening Library 4 Same album, same words. Only the design changes. Plan Because your prompt asks for a private music library for calm evenings, this set leads with the Deezer library layout and adds Starlit Landscape as a gentle visual supplement. 5 Build Ready Empty Loading Error Success Before / After 6 Use this set Change one part Galaxy Library Evening mix Calm evenings Welcome back. Your calm evening mix is ready. See other sets Start from scratch Changed any part? The live preview updates at once. Nothing is locked until you lock it. Evening Tide 12 tracks, 48 min Play Main screen: You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product. Silent default Evening Tide Now playing Slow Orbit 03:10 Artistic supplement: Quiet Signal 04:10 A wide quiet night sky that gives the app room to breathe. It adds mood and texture, never layout, and it never changes your colors. Starlit Landscape, Calm fade Path Recommended Main software Deezer web page (base) Five colors Material: Supplement Starlit Landscape (base) Colors Starlit Landscape palette Motion Calm fade A calm starting palette. Switch any color, lock one, or use your own. A tactile surface on cards and panels. It changes the preview texture. Picture Watercolour night wash No changes yet from the starting look.",
-      "wordCount": 268,
+      "text": "Back Home Settings Pro VORTEX Idea 1 Questions What should it feel like? Undo 2 One set is already picked for your idea. Use it, change one part, or start from scratch. Review 3 Recommended set Design Live preview Desktop Phone Calm Evening Library 4 Same album, same words. Only the design changes. Plan Because your prompt asks for a private music library for calm evenings, this set leads with the Deezer library layout and adds Starlit Landscape as a gentle visual supplement. 5 Build Ready Empty Loading Error Success Before / After 6 Use this set Change one part Galaxy Library Evening mix Calm evenings Welcome back. Your calm evening mix is ready. See other sets Start from scratch Changed any part? The live preview updates at once. Nothing is locked until you lock it. Evening Tide 12 tracks, 48 min Play Main screen: Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists. Silent default Evening Tide Now playing Slow Orbit 03:10 Quiet Signal 04:10 Artistic supplement: A wide quiet night sky that gives the app room to breathe. It adds mood and texture, never layout, and it never changes your colors. Starlit Landscape, Calm fade Path Recommended Main software Deezer web page (base) Supplement Starlit Landscape (base) Five colors Material: Colors Starlit Landscape palette Motion Calm fade Picture Watercolour night wash A calm starting palette. Switch any color, lock one, or use your own. A tactile surface on cards and panels. It changes the preview texture. No changes yet from the starting look.",
+      "wordCount": 281,
       "elements": 74,
       "method": "Visible text nodes whose parent element box intersects the first viewport (rect top < innerHeight and bottom > 0, display not none, visibility not hidden, opacity > 0). Words split on whitespace and counted when containing a letter or digit. Hidden/clipped text, images and aria-labels are excluded; no sampling."
     },
@@ -91,26 +91,26 @@
     "steps": [
       {
         "step": "opened design flow from home after ten questions",
-        "ms": 4171
+        "ms": 4252
       },
       {
         "step": "clicked Use this set (one primary action)",
-        "ms": 616
+        "ms": 704
       },
       {
         "step": "plan export opened provider cards",
-        "ms": 345
+        "ms": 362
       },
       {
         "step": "reached provider, folder and build start",
-        "ms": 347
+        "ms": 364
       }
     ],
     "explainFromPreview": "The preview shows a music library called Galaxy Library with a Calm evenings heading, Evening Tide album art, a Play bar, now playing Evening Tide, and tracks Slow Orbit and Quiet Signal in a deep blue and amber palette with the Starlit Landscape cover."
   },
   "fromScratch": {
-    "startedAt": "2026-12-29T21:38:25.655Z",
-    "totalMs": 17957,
+    "startedAt": "2026-12-29T22:10:59.884Z",
+    "totalMs": 17651,
     "scratchText": "Start from scratch Every part is open here. Pick any one, or leave it blank. No preset is required. From scratch: no preset world is chosen. Pick only what you want, or leave parts blank for Vortex to suggest. Five colors Big swatches. Pick each one, lock it, or keep your own. Software reference Real screens for layout, navigation and density. Deezer web page is suggested first. Style or aesthetic",
     "picked": {
       "software": true,
@@ -167,7 +167,7 @@
       "rowsAfterDuplicate": 2,
       "rowsAfterDelete": 1
     },
-    "planMs": 17588,
+    "planMs": 17303,
     "planText": "Your plan is ready Check it once. Edit the prompt stream if needed. Then export it in your own folder. Export & start build Prompt stream (edit before export) This prompt matches your answers. Copy prompt Write spec Pro ",
     "build": {
       "providers": 4,
@@ -178,67 +178,67 @@
     "steps": [
       {
         "step": "opened Start from scratch with every selector visible",
-        "ms": 5013
+        "ms": 4892
       },
       {
         "step": "picked all five colours with big swatches",
-        "ms": 6472
+        "ms": 6499
       },
       {
         "step": "picked a software design reference",
-        "ms": 7100
+        "ms": 7349
       },
       {
         "step": "picked a style picture from real images",
-        "ms": 7779
+        "ms": 8091
       },
       {
         "step": "picked animation and motion by watching it",
-        "ms": 9802
+        "ms": 10266
       },
       {
         "step": "picked a texture and material",
-        "ms": 10147
+        "ms": 10622
       },
       {
         "step": "picked typography",
-        "ms": 10699
+        "ms": 11326
       },
       {
         "step": "picked layout",
-        "ms": 11400
+        "ms": 11954
       },
       {
         "step": "picked components",
-        "ms": 11999
+        "ms": 12536
       },
       {
         "step": "picked effects",
-        "ms": 12664
+        "ms": 13090
       },
       {
         "step": "picked sound feel",
-        "ms": 13263
+        "ms": 13671
       },
       {
         "step": "picked copy voice",
-        "ms": 13898
+        "ms": 14239
       },
       {
         "step": "picked accessibility",
-        "ms": 14496
+        "ms": 14822
       },
       {
         "step": "picked a licensed picture style",
-        "ms": 15200
+        "ms": 15353
       },
       {
         "step": "saved, reused, renamed, duplicated and deleted a custom colour template",
-        "ms": 17143
+        "ms": 16970
       },
       {
         "step": "reached plan, provider cards, folder step and build start from scratch",
-        "ms": 17956
+        "ms": 17650
       }
     ]
   }

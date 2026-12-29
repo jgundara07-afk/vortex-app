@@ -1,16 +1,16 @@
 {
-  "runAt": "2026-12-29T21:48:50.675Z",
-  "total": 59,
-  "passed": 59,
+  "runAt": "2026-12-29T22:13:43.690Z",
+  "total": 60,
+  "passed": 60,
   "failed": 0,
   "gateRows": {
-    "total": 114,
-    "pass": 114,
+    "total": 120,
+    "pass": 120,
     "fail": 0
   },
   "screenshotCounts": {
-    "375": 52,
-    "1440": 48
+    "375": 55,
+    "1440": 51
   },
   "results": [
     {
@@ -228,7 +228,7 @@
       "name": "design flow gate has zero failures",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "114/114 rows pass, 0 failed"
+      "detail": "120/120 rows pass, 0 failed"
     },
     {
       "gate": "COMPILER",
@@ -263,7 +263,7 @@
       "name": "screenshots exist at 1440x900 and 375x812 for every major state",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "1440: 48 shots; 375: 52 shots; missing prefixes: none; files under docs/design-flow/screens/"
+      "detail": "1440: 51 shots; 375: 55 shots; missing prefixes: none; files under docs/design-flow/screens/"
     },
     {
       "gate": "TRAITS",
@@ -347,7 +347,7 @@
       "name": "gate proves leading software suggestions, why lines, card labels, browse selection, full set reachability and trait separation in a real browser",
       "ok": true,
       "basis": "gate reuse",
-      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true | search music=8; shape booking=7; company Apple Music=software:apple-music; selected SoundCloud main then Audius accent role=accent; rejected BandLab shown=true; full set after one reject: 70 (63 wide + 7 narrow labelled=true); inventory=\"All 71 recovered software references: 64 wide at 1200px and up, 7 narrow below the standard\""
+      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true | search music=8; shape booking=7; company Apple Music=software:apple-music; selected SoundCloud main then Audius accent role=accent; rejected BandLab shown=true; full set after one reject: 70 (63 wide + 7 narrow labelled=true); inventory=\"All 71 recovered software references: 64 wide at 1200px and up, 7 narrow below the standard\""
     },
     {
       "gate": "SOFTWARE",
@@ -382,14 +382,14 @@
       "name": "opening first viewport word count is recorded with an honest method, not clipped or padded",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "1440 first viewport 268 visible words; 375 115 words; method: DOM visible-text intersection, whitespace tokens containing a letter or digit. Limit: excludes image alt text, aria-labels, text clipped outside the viewport, and pseudo-element content; counts repeated visible words separately."
+      "detail": "1440 first viewport 281 visible words; 375 115 words; method: DOM visible-text intersection, whitespace tokens containing a letter or digit. Limit: excludes image alt text, aria-labels, text clipped outside the viewport, and pseudo-element content; counts repeated visible words separately."
     },
     {
       "gate": "THIRD",
       "name": "why explanations are complete human sentences, unique per card for the Galaxy prompt, and not clipped",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "six Galaxy software why lines are unique=6; primary label \"Use this set\"=true; old \"Use this look\" removed=true; clamp reset in CSS=true; example=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\""
+      "detail": "six Galaxy software why lines are unique=6; primary label \"Use this set\"=true; old \"Use this look\" removed=true; clamp reset in CSS=true; example=\"Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists.\""
     },
     {
       "gate": "THIRD",
@@ -403,7 +403,7 @@
       "name": "recommended walk accepts the set in under one minute and the from-scratch walk selects every axis, saves/reuses a template and reaches plan, provider, folder and build start",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "recommended accept 616ms (<60000), first viewport 268/115 words; from scratch 17957ms, axes picked=12/12, preview moved on all=true, template accent restored #E0A23C, rows 2->1, plan 17588ms, providers 4, folder \"C:\\Users\\demo\\Projects\\galaxy-music\", start \"Build with OpenCode in galaxy-music\""
+      "detail": "recommended accept 704ms (<60000), first viewport 281/115 words; from scratch 17651ms, axes picked=12/12, preview moved on all=true, template accent restored #E0A23C, rows 2->1, plan 17303ms, providers 4, folder \"C:\\Users\\demo\\Projects\\galaxy-music\", start \"Build with OpenCode in galaxy-music\""
     },
     {
       "gate": "THIRD",
@@ -420,11 +420,18 @@
       "detail": "15/15 injected third-packet regressions caught: text-dense first view, repeated explanations, tiny clutter, AI shorthand, no preselected set, primary not obvious, preview not updating, marketing page top for music prompt, truncated why text, phone overlap, abstract leading by default, style dictates colour, scratch forces preset, software buried, ellipsis text returns; clean probe issues=0"
     },
     {
+      "gate": "THIRD",
+      "name": "every software, supplement, motion and fine-tune card has a unique, human, card-specific why line with a concrete visible trait; no two cards in one lane share more than four consecutive words and no sentence works by swapping only the name",
+      "ok": true,
+      "basis": "gate reuse",
+      "detail": "clean lanes=11 (software 71, supplements 12, motion 9, fine-tune options 239), clean issues=0; probes caught 5/5: two software cards share a six-word phrase, software card why is a swapped-name template, supplement card why has no concrete visible trait, motion card why repeats another motion card, type specimen why loses its concrete visible trait; gate DOM uniqueness rows pass; example Deezer=\"Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists.\""
+    },
+    {
       "gate": "EVIDENCE-IND",
       "name": "screenshot manifest names route, viewport, fixture, selected state, commit, timestamp, file hash and requirement row for every required state",
       "ok": true,
       "basis": "independent (manifest, source, screenshot file or compiler run)",
-      "detail": "100 entries; missing fields/files=0; hash mismatches=0; covers rows Supplement picking, lightbox and reject, Amendment row 7 plan, provider, folder and build reachable, Amendment row 5 category substance states, Recommended template and five colour selector, Row 3 phone five colours and preview, Row 4 recommended five colours, Section 8 required state, Row 6 library Palettes tab cleanup, Third row 1 recommended set first view with preview and Use this set, Section 7 motion choices, Amendment row 1 opening: software main first, then supplements, Amendment row 4 from scratch path, no preset required, Third row Change one part, Third row See other sets, Third row Galaxy preview end result, Third row Start from scratch selectors, Amendment row 2 browse and search over recovered software, Amendment row 3 software main plus painting supplement with custom palette, Amendment row 1 card labels and rights tiers, Row 3 mobile preview"
+      "detail": "106 entries; missing fields/files=0; hash mismatches=0; covers rows Supplement picking, lightbox and reject, Amendment row 7 plan, provider, folder and build reachable, Amendment row 5 category substance states, Recommended template and five colour selector, Row 3 phone five colours and preview, Row 4 recommended five colours, Section 8 required state, Row 6 library Palettes tab cleanup, Third row 1 recommended set first view with preview and Use this set, Section 7 motion choices, Amendment row 1 opening: software main first, then supplements, Amendment row 4 from scratch path, no preset required, Third row Change one part, Third row See other sets, Third row Galaxy preview end result, Third row Start from scratch selectors, Amendment row 2 browse and search over recovered software, Amendment row 3 software main plus painting supplement with custom palette, Amendment row 1 card labels and rights tiers, Row 3 mobile preview"
     }
   ]
 }

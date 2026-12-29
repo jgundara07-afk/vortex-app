@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-29T21:48:50.321Z",
+  "runAt": "2026-12-29T22:10:18.277Z",
   "rows": [
     {
       "row": "DF-QUESTIONS-1440",
@@ -17,9 +17,19 @@
       "detail": "controls covering text/buttons/swatches=0; Previews button position=fixed; floating overlays=none"
     },
     {
+      "row": "DF-P3-CHANGE-WHYS-1440",
+      "ok": true,
+      "detail": "Change one part software whys: 4 cards, 4 unique, shared 5-word phrases=0, missing visible trait=0; sample: \"Deezer uses a dark streaming home with a playlist shelf beside a persi...\" | \"Audius arranges a dark discovery feed of trending tracks above a fixed...\" | \"Apple Music sets a clean editorial music page with album cards, a simp...\""
+    },
+    {
       "row": "DF-P3-PREVIEW-1440",
       "ok": true,
       "detail": "Galaxy preview reads as music library (Galaxy Library, Evening Tide, Now playing)=true; supplement change moves preview image=true; change tabs=13; big swatches=5; motion updates preview=true (calm-fade->calm-fade); layout updates preview structure=true (default->layouts:split-calendar); material updates preview=true (default->materials:flat-matte)"
+    },
+    {
+      "row": "DF-P3-OTHER-WHYS-1440",
+      "ok": true,
+      "detail": "See other sets whys: 3 cards, 3 unique, shared 5-word phrases=0, missing visible trait=0"
     },
     {
       "row": "DF-P3-OTHER-SETS-1440",
@@ -34,7 +44,12 @@
     {
       "row": "DF-SOFTWARE-MAIN-1440",
       "ok": true,
-      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true"
+      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true"
+    },
+    {
+      "row": "DF-P3-WHY-UNIQUE-1440",
+      "ok": true,
+      "detail": "Browse more DOM why uniqueness: software 70/70 unique, shared5=0, noTrait=0; supplements 12/12, shared5=0, noTrait=0; motion 9/9, shared5=0, noTrait=0"
     },
     {
       "row": "DF-SOFTWARE-BROWSE-1440",
@@ -84,7 +99,7 @@
     {
       "row": "DF-MOTION-MOVES-1440",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990366, 0, 0, 0.990366, 0, 4.85679) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41631)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(1.00587, 0, 0, 1.00587, 0, 0.902189) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41591)"
     },
     {
       "row": "DF-MOTION-PAUSE-1440",
@@ -159,7 +174,7 @@
     {
       "row": "DF-COLORS-SWAP-1440",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#AAA8BD -> #AAA8BD/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#AABDA8 -> #AABDA8/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-1440",
@@ -269,12 +284,12 @@
     {
       "row": "DF-SCREEN-HASHES-1440",
       "ok": true,
-      "detail": "38 screenshots, 38 distinct hashes"
+      "detail": "41 screenshots, 41 distinct hashes"
     },
     {
       "row": "DF-TIME-1440",
       "ok": true,
-      "detail": "beginner walk took 59s (limit 300s)"
+      "detail": "beginner walk took 74s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-1440",
@@ -297,9 +312,19 @@
       "detail": "controls covering text/buttons/swatches=0; Previews button position=static; floating overlays=none"
     },
     {
+      "row": "DF-P3-CHANGE-WHYS-375",
+      "ok": true,
+      "detail": "Change one part software whys: 4 cards, 4 unique, shared 5-word phrases=0, missing visible trait=0; sample: \"Deezer uses a dark streaming home with a playlist shelf beside a persi...\" | \"Audius arranges a dark discovery feed of trending tracks above a fixed...\" | \"Apple Music sets a clean editorial music page with album cards, a simp...\""
+    },
+    {
       "row": "DF-P3-PREVIEW-375",
       "ok": true,
       "detail": "Galaxy preview reads as music library (Galaxy Library, Evening Tide, Now playing)=true; supplement change moves preview image=true; change tabs=13; big swatches=5; motion updates preview=true (calm-fade->calm-fade); layout updates preview structure=true (default->layouts:split-calendar); material updates preview=true (default->materials:flat-matte)"
+    },
+    {
+      "row": "DF-P3-OTHER-WHYS-375",
+      "ok": true,
+      "detail": "See other sets whys: 3 cards, 3 unique, shared 5-word phrases=0, missing visible trait=0"
     },
     {
       "row": "DF-P3-OTHER-SETS-375",
@@ -314,7 +339,12 @@
     {
       "row": "DF-SOFTWARE-MAIN-375",
       "ok": true,
-      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"You mentioned \"music\". Deezer is a music library screen, so this one shows how layout with player placement can work for your product.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true"
+      "detail": "software lane after See other sets: software:deezer, software:audius, software:apple-music; main=Deezer web page (software:deezer); why=\"Deezer uses a dark streaming home with a playlist shelf beside a persistent play control and a narrow nav rail. That is the album-and-player shape a calm music library needs for evening listening. Good beside playlists.\"; meta=\"Deezer. music library. Inspiration only.\"; standard width=true"
+    },
+    {
+      "row": "DF-P3-WHY-UNIQUE-375",
+      "ok": true,
+      "detail": "Browse more DOM why uniqueness: software 70/70 unique, shared5=0, noTrait=0; supplements 12/12, shared5=0, noTrait=0; motion 9/9, shared5=0, noTrait=0"
     },
     {
       "row": "DF-SOFTWARE-BROWSE-375",
@@ -364,7 +394,7 @@
     {
       "row": "DF-MOTION-MOVES-375",
       "ok": true,
-      "detail": "snappy spring animates 3 tracks; transform changes matrix(0.990339, 0, 0, 0.990339, 0, 4.86361) -> matrix(1.02308, 0, 0, 1.02308, 0, -3.48499)"
+      "detail": "snappy spring animates 3 tracks; transform changes matrix(1.00587, 0, 0, 1.00587, 0, 0.903919) -> matrix(1.02281, 0, 0, 1.02281, 0, -3.41626)"
     },
     {
       "row": "DF-MOTION-PAUSE-375",
@@ -439,7 +469,7 @@
     {
       "row": "DF-COLORS-SWAP-375",
       "ok": true,
-      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDAFA8 -> #BDAFA8/#3C8EE0)"
+      "detail": "swap accent<->support keeps both colours (#3C8EE0/#BDBCA8 -> #BDBCA8/#3C8EE0)"
     },
     {
       "row": "DF-COLORS-DESCRIBE-375",
@@ -549,12 +579,12 @@
     {
       "row": "DF-SCREEN-HASHES-375",
       "ok": true,
-      "detail": "40 screenshots, 40 distinct hashes"
+      "detail": "43 screenshots, 43 distinct hashes"
     },
     {
       "row": "DF-TIME-375",
       "ok": true,
-      "detail": "beginner walk took 61s (limit 300s)"
+      "detail": "beginner walk took 66s (limit 300s)"
     },
     {
       "row": "DF-ERRORS-375",
