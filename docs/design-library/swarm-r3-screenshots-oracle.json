@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T03:07:05.504Z",
+  "generatedAt": "2026-12-29T03:18:28.335Z",
   "source": "merged main R3 (code merge afaea40) + docs/screenshots",
-  "checks": 9,
+  "checks": 13,
   "pass": true,
-  "uniqueHashes": 9,
+  "uniqueHashes": 13,
   "viewportOrder": [
     "1440x900 first, then 375x812; A15 also includes 768x900"
   ],
@@ -152,6 +152,51 @@
       "dimensionPass": true,
       "pageErrors": 0,
       "requirements": "V14-A15 PARTIAL responsive/accessibility evidence: look screen at 375x812, 0 page errors, no overflow"
+    },
+    {
+      "name": "desktop-library-palettes",
+      "file": "docs/design-library/screenshots/swarm-r3/desktop/04-library-palettes-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "47f3e0e51b8e0b7bb06712ca194165d2f2697761030df89112b74ee57a3f6c2d",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "Muse P0-2 folded in: palette preset grid interleaved first screen on merged main; shows 679/679 quality-gated, 100/100 palettes"
+    },
+    {
+      "name": "mobile-library-palettes",
+      "file": "docs/design-library/screenshots/swarm-r3/mobile/04-library-palettes-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "7b7fcf56da9f99d76abe2033cde374fea9428f2d019daa3d66a8c27b1b1babde",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "Muse P0-2 folded in: palette preset grid interleaved first screen on merged main; shows 679/679 quality-gated, 100/100 palettes"
+    },
+    {
+      "name": "desktop-library-typography",
+      "file": "docs/design-library/screenshots/swarm-r3/desktop/04-library-typography-1440x900.png",
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "sha256": "34df5855f74d6d863ee11a240ce8ef2a026a995b8f9601de5c071a713e438724",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "Muse P0-2 folded in: typography tab with OFL licence, weights and WOFF2 loading cost on merged main; 40/40 typography"
+    },
+    {
+      "name": "mobile-library-typography",
+      "file": "docs/design-library/screenshots/swarm-r3/mobile/04-library-typography-375x812.png",
+      "viewport": "375x812",
+      "width": 375,
+      "height": 812,
+      "sha256": "a3b60fa21f2f95368b8f75bab0816795b0ba35ef588d30279f38262a64967aaa",
+      "dimensionPass": true,
+      "pageErrors": 0,
+      "requirements": "Muse P0-2 folded in: typography tab with OFL licence, weights and WOFF2 loading cost on merged main; 40/40 typography"
     }
-  ]
+  ],
+  "lateMuseReview": "Folded in DELTA-REVIEW-SWARM-MERGE.md: palette preset grid and typography tab captured on merged main; contrast pixel oracle and R2/R3 trait/density evidence cover P1 rows; full blind 200/200 and Lane D verdict cover P1 gate/novel rows."
 }
