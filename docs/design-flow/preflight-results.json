@@ -1,0 +1,107 @@
+{
+  "report": "Fourth packet stage zero preflight oracle",
+  "date": "2026-12-30",
+  "note": "Independent re-read of the preflight JSON, 71 JPEG files, library-seed.mjs and referenceReal.generated.ts. Does not import the generator.",
+  "rows": [
+    {
+      "id": "PRE-01",
+      "check": "71 legacy records classified, slugs match the 71 legacy reference ids",
+      "pass": true,
+      "detail": "{\"pass\":true,\"count\":71,\"missing\":[],\"extra\":[]}"
+    },
+    {
+      "id": "PRE-02",
+      "check": "every record has all required fields non-empty",
+      "pass": true,
+      "detail": "{\"pass\":true,\"bad\":[]}"
+    },
+    {
+      "id": "PRE-03",
+      "check": "surface class values valid and counts sum to 71 and match file",
+      "pass": true,
+      "detail": "{\"pass\":true,\"invalid\":[],\"sum\":71,\"counts\":{\"close application screen\":4,\"partial application crop\":0,\"public catalogue\":6,\"logged out product page\":0,\"marketing landing page\":56,\"store page\":1,\"brand page\":4,\"documentation\":0,\"press image\":0,\"app store image\":0,\"unusable\":0}}"
+    },
+    {
+      "id": "PRE-04",
+      "check": "eligibility follows the class rule; no marketing, store or brand picture can be main-slot eligible",
+      "pass": true,
+      "detail": "{\"pass\":true,\"bad\":[],\"eligibleCount\":10,\"forbidden\":0}"
+    },
+    {
+      "id": "PRE-05",
+      "check": "picture dimensions and aspect ratio match the JPEG files",
+      "pass": true,
+      "detail": "{\"pass\":true,\"bad\":[],\"sizes\":[\"1280x800\",\"860x1864\"]}"
+    },
+    {
+      "id": "PRE-06",
+      "check": "label, source URL and capture date match the seed and generated reference records",
+      "pass": true,
+      "detail": "{\"pass\":true,\"bad\":[]}"
+    },
+    {
+      "id": "PRE-07",
+      "check": "duplicate rate recomputed: no exact sha256 duplicate, no perceptual near duplicate at Hamming 6 or below",
+      "pass": true,
+      "detail": "{\"pass\":true,\"files\":71,\"exactClusters\":0,\"minDistance\":10,\"pairs\":0,\"duplicateRate\":\"0 of 71\"}"
+    },
+    {
+      "id": "PRE-08",
+      "check": "shape sufficiency recomputed from records: stop rule fires; commerce catalogue-only",
+      "pass": true,
+      "detail": "{\"pass\":true,\"evidence\":{\"music\":{\"app\":[\"apple-music\"],\"cat\":[\"native-instruments\"]},\"booking\":{\"app\":[],\"cat\":[]},\"learning\":{\"app\":[],\"cat\":[]},\"dashboard\":{\"app\":[],\"cat\":[]},\"editor\":{\"app\":[],\"cat\":[]},\"commerce\":{\"app\":[],\"cat\":[\"native-instruments\",\"steam\",\"itch\",\"gog\"]}},\"stop\":true,\"insufficient\":\"booking,dashboard,editor,learning,music\"}"
+    },
+    {
+      "id": "PRE-09",
+      "check": "all 71 why lines and visible-element lists are non-generic per record and unique",
+      "pass": true,
+      "detail": "{\"pass\":true,\"dups\":[],\"short\":[],\"noVisible\":[],\"noGap\":[]}"
+    },
+    {
+      "id": "PRE-10",
+      "check": "rights fields are honest and uniform: inspiration-only, exportable false, no cleared export, basis states display is undocumented",
+      "pass": true,
+      "detail": "{\"pass\":true,\"bad\":[],\"exportableTrue\":0}"
+    },
+    {
+      "id": "PRE-11",
+      "check": "preflight table lists all 71 slugs and contact sheets exist",
+      "pass": true,
+      "detail": "{\"pass\":true,\"missing\":[],\"sheets\":7,\"distinct\":7}"
+    },
+    {
+      "id": "PRE-12",
+      "check": "negative probes caught (class rule, dimension truth, required field)",
+      "pass": true,
+      "detail": "{\"caught\":3,\"total\":3,\"probes\":[{\"probe\":\"marketing hero swapped into main slot (deezer flagged eligible-main-slot)\",\"caught\":true,\"eligBad\":1,\"dimBad\":0,\"fieldBad\":0},{\"probe\":\"picture dimensions corrupted on one record (apple-music height +1)\",\"caught\":true,\"eligBad\":0,\"dimBad\":1,\"fieldBad\":0},{\"probe\":\"required field emptied on one record (stripe whyLine cleared)\",\"caught\":true,\"eligBad\":0,\"dimBad\":0,\"fieldBad\":1}]}"
+    }
+  ],
+  "probes": [
+    {
+      "probe": "marketing hero swapped into main slot (deezer flagged eligible-main-slot)",
+      "caught": true,
+      "eligBad": 1,
+      "dimBad": 0,
+      "fieldBad": 0
+    },
+    {
+      "probe": "picture dimensions corrupted on one record (apple-music height +1)",
+      "caught": true,
+      "eligBad": 0,
+      "dimBad": 1,
+      "fieldBad": 0
+    },
+    {
+      "probe": "required field emptied on one record (stripe whyLine cleared)",
+      "caught": true,
+      "eligBad": 0,
+      "dimBad": 0,
+      "fieldBad": 1
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "pass": 12,
+    "fail": 0
+  }
+}

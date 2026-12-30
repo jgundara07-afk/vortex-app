@@ -93,6 +93,54 @@
       "mutationProbes": "15 prior third-packet probes + 5 why-line probes (shared 5-word phrase, swapped-name template, missing concrete trait across supplement/type lanes) + 8 software-amendment probes",
       "whyLines": "card-specific for 71 software cards, 12 supplements, 9 motion cards and 239 fine-tune options; 0 shared 5-word phrases per lane, 0 swapped-name templates, 0 missing concrete traits",
       "partial": "custom aesthetic save/reuse/duplicate/rename/delete exists in DirectionStudioPanel but was not driven inside the DesignFlow walk; custom colour template was saved, reused, renamed, duplicated and deleted in the walk"
+    },
+    "fourthPacket": {
+      "status": "STOPPED at stage zero by the brief stop rule",
+      "completion": "17% of the packet (1 of 6 stages closed: stage zero preflight); contact sheets, ranking, interface, compiler and mutations/walks not started",
+      "legacyClassified": 71,
+      "surfaceClassCounts": {
+        "close application screen": 4,
+        "partial application crop": 0,
+        "public catalogue": 6,
+        "logged out product page": 0,
+        "marketing landing page": 56,
+        "store page": 1,
+        "brand page": 4,
+        "documentation": 0,
+        "press image": 0,
+        "app store image": 0,
+        "unusable": 0
+      },
+      "eligibilityCounts": {
+        "eligible-main-slot": 10,
+        "browse-only-demoted": 61,
+        "ineligible": 0
+      },
+      "insufficientShapes": [
+        "music",
+        "booking",
+        "learning",
+        "dashboard",
+        "editor"
+      ],
+      "commerce": "4 eligible catalogues (steam, gog, itch, native-instruments); 0 cart, checkout or product detail application screens",
+      "duplicateRate": "0 of 71 (0%); min perceptual dHash Hamming distance 10",
+      "campaignFlagged": 6,
+      "narrowPortrait": 7,
+      "preflightOracle": "12/12 PASS; 3/3 negative probes caught",
+      "preflightContactSheets": "7 files, 7 distinct hashes (preflight-1..6 + preflight-eligible)",
+      "rights": "all 71 inspiration-only, exportable false; in-product display permission not documented",
+      "evidence": {
+        "records": "docs/design-flow/preflight-asset-truth.json",
+        "table": "docs/design-flow/preflight-table.md",
+        "oracle": "docs/design-flow/preflight-results.json",
+        "sheets": "docs/design-flow/contact-sheets/preflight-*.jpg"
+      },
+      "unchangedAtStop": {
+        "gate": "120/120 per width (not rerun; no application code changed)",
+        "verifier": "60/60 (not rerun; no application code changed)",
+        "screenshots": "106-shot manifest unchanged; 0 new app screenshots"
+      }
     }
   }
 }

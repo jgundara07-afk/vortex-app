@@ -58,3 +58,14 @@ Commits this turn: 1 wording commit + 1 evidence commit on main, on top of `7172
 | Verification | full suite, gate, verifier, build | suite ~60 s; gate ~3 min; build ~9 s | full suite run multiple times while fixing contract tests |
 
 Stop condition honoured: no library selector work beyond restoring its own palette tab, no new worlds, no V15, no Galaxy. Rows 3 (recrop), 6, 10 (live run) and 11 (some gate reuse) stay partial.
+
+
+## Fourth packet stage-zero preflight receipt (stopped at the gate)
+
+| Area | Rows / work | Wall-clock (measured) | Rework |
+| --- | --- | --- | --- |
+| Stage zero asset truth preflight | 71 records x 25 fields classified from the pictures; exact surface-class counts; shape evidence; sourcing options and decisions; 7 contact sheets | ~35 min single session; generator ~1 s; sheets ~2 s | 5 small fixes: missing `flighty` record, double-quoted seed name lookup, `editorial` wrongly matched editor shape, `its-nice-that` campaign flag, one oracle probe definition |
+| Independent oracle | 12/12 PASS, 3/3 negative probes caught (`preflight-results.json`) | ~1.5 s | 2 fixes while authoring: label compare switched to generated reference name; probe 1 changed to a real rule contradiction |
+| Not run | Gate, verifier, Vitest, walks, app screenshots: no application code changed; stopped before interface work | — | — |
+
+Stop rule: eligible evidence 10 of 71; music, booking, learning, dashboard and editor insufficient; commerce catalogue-only (4 catalogues, 0 cart or checkout screens).
